@@ -1,0 +1,949 @@
+{
+  "game": {
+    "id": "match-weather-report",
+    "title": "Match Weather Report",
+    "titleAr": "نشرة طقس المباراة — مناخ مصر",
+    "subject": "Social Studies (Unit 1, Lesson 3)",
+    "storageKey": "kids_games_v1_match-weather-report",
+    "totalItems": 34,
+    "tierCounts": {
+      "1": 11,
+      "2": 11,
+      "3": 12
+    },
+    "note": "All scored items are single-correct MCQ, True/False, or single-correct map/region tap items verified visually from rendered PDF pages and source JPGs. Zero external assets or school branding."
+  },
+  "climateMapSummary": {
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 28,
+    "printed": 27,
+    "verifiedBy": "image",
+    "captionAr": "خريطة (١) الإقليمان المناخيان الرئيسيان في مصر",
+    "captionEn": "Map (1): The Two Main Climatic Regions in Egypt",
+    "legend": [
+      {
+        "labelAr": "إقليم البحر المتوسط (المعتدل)",
+        "labelEn": "Mediterranean (Temperate) Climatic Region",
+        "visualColor": "light yellow-green / olive-lime",
+        "suggestedHex": "#b8d84d",
+        "extentDescription": "Narrow coastal strip along the entire northern Mediterranean coast of Egypt, from the Libyan border across Marsa Matruh, covering the northern edge of the Nile Delta (NOT Cairo), and continuing across northern Sinai to the Palestinian border."
+      },
+      {
+        "labelAr": "الإقليم الصحراوي الحار",
+        "labelEn": "Hot Desert Climatic Region",
+        "visualColor": "warm pale yellow-tan / sand",
+        "suggestedHex": "#f7e29a",
+        "extentDescription": "Covers most of Egypt south of the narrow Mediterranean coastal strip — including the Nile Delta south of the coast, Cairo, the Western Desert, the Eastern Desert, the Red Sea coast, Upper Egypt, and most of Sinai."
+      },
+      {
+        "labelAr": "مدن",
+        "labelEn": "Cities",
+        "visualColor": "black circular dot (•)",
+        "suggestedHex": "#111111"
+      }
+    ],
+    "waterColor": "light sky blue",
+    "citiesShownOnB01P28": [
+      {
+        "nameAr": "مرسى مطروح",
+        "nameEn": "Marsa Matruh",
+        "region": "mediterranean",
+        "positionNote": "Northwestern Mediterranean coast, inside the green strip."
+      },
+      {
+        "nameAr": "القاهرة",
+        "nameEn": "Cairo",
+        "region": "desert",
+        "positionNote": "Just south of the Nile Delta apex, clearly inside the yellow-tan Hot Desert region."
+      },
+      {
+        "nameAr": "الغردقة",
+        "nameEn": "Hurghada",
+        "region": "desert",
+        "positionNote": "Red Sea coast south of the Gulf of Suez, inside the Hot Desert region."
+      },
+      {
+        "nameAr": "أسوان",
+        "nameEn": "Aswan",
+        "region": "desert",
+        "positionNote": "Southern Nile Valley just north of the dashed Tropic of Cancer line, inside the Hot Desert region."
+      }
+    ],
+    "otherLabelsOnB01P28": [
+      "البحر المتوسط",
+      "البحر الأحمر",
+      "خليج السويس",
+      "خليج العقبة",
+      "مدار السرطان",
+      "ليبيا",
+      "السودان",
+      "فلسطين",
+      "ش (North compass arrow)",
+      "0–100–200 كم (scale bar)"
+    ],
+    "tropicOfCancerNote": "Dashed horizontal line labeled «مدار السرطان» crosses southern Egypt slightly south of Aswan (أسوان), running through the upper part of Lake Nasser (lake is drawn unlabeled on p. 28).",
+    "exerciseMapP29Cities": {
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 29,
+      "printed": 28,
+      "note": "SEPARATE uncolored exercise map on B01 PDF p. 29 (printed 28) asking students to classify 8 cities into the two climatic regions. Do NOT label these as appearing on p. 28 — cite PDF 29 / printed 28 when used.",
+      "mediterraneanCities": [
+        { "nameAr": "السلوم", "nameEn": "Sallum" },
+        { "nameAr": "الإسكندرية", "nameEn": "Alexandria" },
+        { "nameAr": "دمياط", "nameEn": "Damietta" },
+        { "nameAr": "العريش", "nameEn": "Al-Arish" }
+      ],
+      "hotDesertCities": [
+        { "nameAr": "المنيا", "nameEn": "Minya" },
+        { "nameAr": "الخارجة", "nameEn": "Kharga" },
+        { "nameAr": "أسوان", "nameEn": "Aswan" },
+        { "nameAr": "مرسى علم", "nameEn": "Marsa Alam" }
+      ]
+    },
+    "revisionMap3ClimatePins": {
+      "source": "grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf",
+      "answerSource": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      "pdf": 1,
+      "printed": null,
+      "pins": [
+        {
+          "number": 5,
+          "promptAr": "مدار",
+          "answerAr": "السرطان",
+          "positionNote": "Dashed horizontal line across southern Egypt (Western Desert south border region)."
+        },
+        {
+          "number": 6,
+          "promptAr": "إقليم مناخي",
+          "modelAnswerShort": "الصحراوي",
+          "fullBookTerm": "الإقليم الصحراوي الحار",
+          "positionNote": "Number ٦ is positioned in the middle-south Western Desert, well inside the Hot Desert climatic region."
+        }
+      ]
+    }
+  },
+  "seasonsTable": {
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdfPages": [25, 26],
+    "printedPages": [24, 25],
+    "verifiedBy": "image",
+    "causeAr": "بسبب دوران كوكب الأرض حول الشمس مرة كل ٣٦٥ يومًا وربع، وهو ما يُعرَف بالدورة السنوية.",
+    "causeEn": "Because planet Earth revolves around the Sun once every 365.25 days (the annual revolution).",
+    "noteOnMonths": "B01 pp. 25–26 give exact START dates only (21 Dec, 21 Mar, 21 Jun, 23 Sep), NOT full month-range lists. Do not invent textbook month ranges as scored facts.",
+    "seasons": [
+      {
+        "id": "winter",
+        "nameAr": "فصل الشتاء",
+        "nameEn": "Winter",
+        "startDateAr": "٢١ ديسمبر",
+        "startDateEn": "December 21",
+        "sunPerpendicularAr": "مدار الجدي",
+        "sunPerpendicularEn": "Tropic of Capricorn",
+        "bookDescriptionAr": "يسود المناخ البارد، خاصة على المناطق الجبلية المرتفعة، والمناطق الداخلية البعيدة عن المسطحات المائية. تسقط الأمطار على معظم أنحاء مصر، وفي بعض المناطق تسقط على هيئة ثلوج مثل جبل سانت كاترين.",
+        "highlightsEn": "Cold climate especially over high mountains and inland areas far from water. Rain falls over most of Egypt; in some places it falls as snow such as Mount St. Catherine."
+      },
+      {
+        "id": "spring",
+        "nameAr": "فصل الربيع",
+        "nameEn": "Spring",
+        "startDateAr": "٢١ مارس",
+        "startDateEn": "March 21",
+        "sunPerpendicularAr": "دائرة الاستواء",
+        "sunPerpendicularEn": "Equator",
+        "bookDescriptionAr": "يسود مصر مناخ معتدل، مع نشاط حركة الرياح وخاصة رياح الخماسين المحمَّلة بالرمال والأتربة التي تصيب الإنسان ببعض أمراض الجهاز التنفسي كما تسبب أضرارًا للمحاصيل الزراعية.",
+        "highlightsEn": "Moderate climate with active winds, especially Khamaseen winds carrying sand and dust that cause respiratory illnesses in humans and damage agricultural crops."
+      },
+      {
+        "id": "summer",
+        "nameAr": "فصل الصيف",
+        "nameEn": "Summer",
+        "startDateAr": "٢١ يونيو",
+        "startDateEn": "June 21",
+        "sunPerpendicularAr": "مدار السرطان",
+        "sunPerpendicularEn": "Tropic of Cancer",
+        "bookDescriptionAr": "يتميز بارتفاع درجة الحرارة خاصة على المناطق الداخلية والمناطق الجنوبية من مصر، مع اعتدال درجة الحرارة فوق الجبال والسواحل الشمالية.",
+        "highlightsEn": "High temperatures especially in inland and southern areas of Egypt, with moderate temperatures over mountains and northern coasts."
+      },
+      {
+        "id": "autumn",
+        "nameAr": "فصل الخريف",
+        "nameEn": "Autumn",
+        "startDateAr": "٢٣ سبتمبر",
+        "startDateEn": "September 23",
+        "sunPerpendicularAr": "دائرة الاستواء",
+        "sunPerpendicularEn": "Equator",
+        "bookDescriptionAr": "يتميز باعتدال المناخ، وقد تسقط الأمطار في بعض أنحاء مصر، وخاصة الجهات الشرقية عند جبال البحر الأحمر وشبه جزيرة سيناء.",
+        "highlightsEn": "Moderate climate; rain may fall in some parts of Egypt, especially eastern areas near the Red Sea Mountains and Sinai Peninsula."
+      }
+    ]
+  },
+  "conflictsAndExclusions": [
+    {
+      "id": "conflict-sun-around-earth",
+      "source": "grade-5/social-studies/toddle/assessment-answers.pdf",
+      "pdf": 9,
+      "printed": 12,
+      "item": "الآداء المنزلي (الواجب) Q2: تتعاقب فصول السنة الأربعة على مصر بانتظام. اذكر السبب.",
+      "sheetText": "بسبب الدورة السنوية للشمس أو لدوران الشمس حول الأرض مرة كل ٣٦٥ وربع يوم من الغرب للشرق",
+      "conflict": "School answer sheet mistakenly states that the SUN revolves around the EARTH.",
+      "resolution": "FOLLOW B01 p. 26 (printed 25): Earth revolves around the Sun once every 365.25 days (دوران كوكب الأرض حول الشمس مرة كل ٣٦٥ يومًا وربع). This also matches Term 1 Revision Model Answers p. 5 Q6-1."
+    },
+    {
+      "id": "conflict-flat-plains",
+      "sources": [
+        "grade-5/social-studies/toddle/assessment-answers.pdf (PDF 11 / printed 14, Model ب Q4)",
+        "grade-5/social-studies/sources/assessments/climate/school-page-1.jpg (printed 14, Model ب Q4)",
+        "grade-5/social-studies/sources/assessments/climate/school-page-2.jpg (printed 13, Model ب Q4)"
+      ],
+      "item": "ماذا يحدث إذا كانت كل الأراضي في مصر سهلية منبسطة؟",
+      "sheetAnswers": {
+        "assessmentAnswersP11": "عدم تنوع مظاهر السطح وتأثر مناخ مصر بعامل الإرتفاع",
+        "schoolPage1": "سيؤدى إلى عدم تنوع مظاهر السطح وبالتالى يتأثر مناخها بمظاهر السطح",
+        "schoolPage2": "زادت التربه الخصبه زاد الإنتاج الزراعي"
+      },
+      "resolution": "EXCLUDED from scored items due to ambiguity and direct contradiction across school answer sheets (climate/elevation vs fertile soil/agriculture). Teach B01 p. 24's verified elevation fact instead."
+    },
+    {
+      "id": "conflict-model-c-photo",
+      "sources": [
+        "grade-5/social-studies/toddle/assessment-answers.pdf (PDF 12, Model ج Q1)",
+        "grade-5/social-studies/sources/assessments/climate/school-page-2.jpg (Model ج Q1)"
+      ],
+      "item": "Model ج Q1 photo next to water/trees: تعبر الصورة التي أمامك عن فصل ...",
+      "sheetAnswers": {
+        "schoolPage2": "الربيع (٢١ مارس)",
+        "assessmentAnswersP12": "الخريف أو الربيع (٢٣ سبتمبر / ٢١ مارس)"
+      },
+      "resolution": "EXCLUDED from scored items because the low-contrast printed photo is ambiguous even among teachers."
+    },
+    {
+      "id": "short-name-desert-region",
+      "sources": [
+        "grade-5/social-studies/toddle/اجابة درس مناخ مصر_202610182038_18728_433957.pdf (PDF 1, Q4ب-3)",
+        "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf (PDF 1, Map 3 item 6)"
+      ],
+      "conflict": "Both teacher sheets shorten the region name to «الصحراوي».",
+      "resolution": "FOLLOW B01 p. 28 (printed 27) full official name: «الإقليم الصحراوي الحار»."
+    },
+    {
+      "id": "opinion-best-season",
+      "sources": [
+        "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf (PDF 29 / printed 28, Q2ج)",
+        "grade-5/social-studies/toddle/assessment-answers.pdf (PDF 8 / printed 11, Q(ب)-3)"
+      ],
+      "conflict": "B01 asks «إلى أي مدى تتفق» (opinion/justify), while assessment-answers.pdf p. 8 states spring is not the best season because of Khamaseen winds.",
+      "resolution": "Do NOT score 'best season' opinions. Score only the verifiable fact: Khamaseen winds blow in spring, carry sand and dust, cause respiratory illnesses, and damage crops."
+    },
+    {
+      "id": "typos-in-sheets",
+      "sources": [
+        "grade-5/social-studies/toddle/assessment-answers.pdf (PDF 10: «اعتدال الحراة»)",
+        "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf (PDF 5, Q5-10: «بسس»)"
+      ],
+      "resolution": "Corrected spelling to «اعتدال الحرارة» and «بسبب» in any displayed Arabic text."
+    },
+    {
+      "id": "hot-desert-winter-wording",
+      "sources": [
+        "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf (PDF 28 / printed 27)",
+        "grade-5/social-studies/toddle/اجابة درس مناخ مصر_202610182038_18728_433957.pdf (PDF 1, table هـ-4)",
+        "grade-5/social-studies/toddle/assessment-answers.pdf (PDF 10)"
+      ],
+      "conflict": "B01 says «وانخفاضها شتاءً» (drop in temperature in winter); teacher sheets paraphrase as «شديد البرودة شتاءً» or «بارد شتاءً».",
+      "resolution": "FOLLOW B01 p. 28 phrasing («انخفاض درجة الحرارة شتاءً») in scored prompts/options."
+    }
+  ],
+  "items": [
+    {
+      "id": "mwr-t1-01",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Desk Check",
+      "prompt": "وصف حالة الجو خلال فترة زمنية قصيرة قد تكون يومًا أو أسبوعًا أو شهرًا يُسمّى:",
+      "promptEn": "Describing atmospheric conditions over a short period (a day, a week, or a month) is called:",
+      "options": ["الطقس", "المناخ", "الإقليم المناخي", "الدورة السنوية"],
+      "answer": 0,
+      "hint": "Short period (day/week/month) = الطقس (weather)! Like checking the forecast for today's football match.",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 23,
+      "printed": 22,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-02",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Season Forecast",
+      "prompt": "وصف حالة الجو خلال فترة زمنية طويلة قد تكون فصلًا أو سنة يُسمّى:",
+      "promptEn": "Describing atmospheric conditions over a long period (a season or a year) is called:",
+      "options": ["المناخ", "الطقس", "رياح الخماسين", "السيول"],
+      "answer": 0,
+      "hint": "Long period (season/year) = المناخ (climate) — the long-term pattern of heat, wind, and rain.",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 23,
+      "printed": 22,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-03",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Match-Day Live",
+      "prompt": "المذيع يقول: «اليوم الجو مشمس ودرجة الحرارة معتدلة في وقت المباراة». هذا التقرير يصف:",
+      "promptEn": "The presenter says: 'Today it is sunny and mild at match time.' This report describes:",
+      "options": ["الطقس", "المناخ", "الإقليم المناخي", "فصول السنة"],
+      "answer": 0,
+      "hint": "Just today's match = short time period (1 day) → الطقس (weather)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 23,
+      "printed": 22,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-04",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Season Preview",
+      "prompt": "المذيع يشرح حالة الحرارة والرياح والأمطار في مصر طوال عام كامل. هذا التقرير يصف:",
+      "promptEn": "The presenter explains Egypt's temperature, winds, and rain across an entire year. This report describes:",
+      "options": ["المناخ", "الطقس", "اليوم الدراسي", "الأسبوع فقط"],
+      "answer": 0,
+      "hint": "A full year is a long period of time → المناخ (climate)!",
+      "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      "pdf": 7,
+      "printed": null,
+      "citeLabel": "Term 1 Revision Model Answers · PDF 7 (Q8-1)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-05",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Key Elements",
+      "prompt": "تختلف أحوال المناخ في مصر من مكان لآخر ومن فترة لأخرى من حيث:",
+      "promptEn": "Climate conditions in Egypt differ from place to place and time to time in terms of:",
+      "options": [
+        "الحرارة والرياح والأمطار",
+        "الطول والعرض والارتفاع",
+        "المعادن والطاقة والمياه",
+        "الكتابة والزراعة والتجارة"
+      ],
+      "answer": 0,
+      "hint": "A weather report tracks three elements: temperature (الحرارة), wind (الرياح), and rain (الأمطار).",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 23,
+      "printed": 22,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-06",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Zone Definition",
+      "prompt": "«مساحة من الأرض لها نفس الخصائص المناخية من حيث الحرارة والرياح والمطر» — هذا تعريف:",
+      "promptEn": "'An area of land sharing the same climatic characteristics (temperature, wind, rain)' defines:",
+      "options": ["الإقليم المناخي", "الطقس اليومي", "مدار السرطان", "الدورة السنوية"],
+      "answer": 0,
+      "hint": "Same climate across an area of land = الإقليم المناخي (climatic region).",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 27,
+      "printed": 26,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 27 · p. 26",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-07",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "North Coast Report",
+      "prompt": "أي إقليم مناخي يقع في شمال مصر ويتميز بأنه حار جاف صيفًا ودافئ ممطر شتاءً؟",
+      "promptEn": "Which climatic region lies in northern Egypt and is hot and dry in summer, warm and rainy in winter?",
+      "options": [
+        "إقليم مناخ البحر المتوسط",
+        "الإقليم الصحراوي الحار",
+        "إقليم جبل سانت كاترين",
+        "إقليم وادي النيل فقط"
+      ],
+      "answer": 0,
+      "hint": "Northern coast along the Mediterranean Sea = إقليم مناخ البحر المتوسط (Mediterranean region).",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-08",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Majority Zone",
+      "prompt": "يمتد معظم مساحة الأراضي المصرية ضمن أي إقليم مناخي؟",
+      "promptEn": "Most of Egypt's land lies within which climatic region?",
+      "options": [
+        "الإقليم الصحراوي الحار",
+        "إقليم مناخ البحر المتوسط",
+        "الإقليم الجبلي الجليدي",
+        "الإقليم الاستوائي المطير"
+      ],
+      "answer": 0,
+      "hint": "Look at the big yellow-tan area on Egypt's climate map: most of Egypt is الإقليم الصحراوي الحار (Hot Desert).",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-09",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Rain Check",
+      "prompt": "ندرة الأمطار (التي قد تسقط فجأة على شكل سيول) من الخصائص المناخية التي تميّز:",
+      "promptEn": "Scarce rainfall (which may fall suddenly as flash floods) characterizes which region?",
+      "options": [
+        "الإقليم الصحراوي الحار",
+        "إقليم مناخ البحر المتوسط",
+        "الساحل الشمالي فقط",
+        "دائرة الاستواء"
+      ],
+      "answer": 0,
+      "hint": "Rare rain + sudden flash floods (سيول) = الإقليم الصحراوي الحار (Hot Desert).",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-10",
+      "tier": 1,
+      "type": "mcq",
+      "presenterTag": "Farm Watch",
+      "prompt": "تعتمد الزراعة في المناطق الشمالية لمصر (إقليم البحر المتوسط) على:",
+      "promptEn": "Agriculture in northern Egypt (Mediterranean climatic region) relies on:",
+      "options": [
+        "مياه الأمطار الشتوية",
+        "الثلوج الصيفية",
+        "رياح الخماسين",
+        "السيول المفاجئة صيفًا"
+      ],
+      "answer": 0,
+      "hint": "The Mediterranean region is warm and rainy in winter — farming there uses winter rainwater (مياه الأمطار الشتوية).",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t1-11",
+      "tier": 1,
+      "type": "tf",
+      "presenterTag": "History Stat",
+      "prompt": "ساعد مناخ مصر الجاف على بقاء الآثار المصرية صامدة عبر آلاف السنين.",
+      "promptEn": "True or False: Egypt's dry climate helped preserve ancient Egyptian monuments for thousands of years.",
+      "options": ["صواب", "خطأ"],
+      "answer": 0,
+      "hint": "True (صواب)! That's a Historical Fact box right beside the climate map on p. 27.",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27",
+      "verifiedBy": "image"
+    },
+
+    {
+      "id": "mwr-t2-01",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Factor 1: Globe",
+      "prompt": "أي عامل من العوامل المؤثرة في مناخ مصر هو السبب في وقوع معظم مساحة مصر في الإقليم الصحراوي الحار؟",
+      "promptEn": "Which climate factor causes most of Egypt's area to lie in the Hot Desert region?",
+      "options": [
+        "الموقع الفلكي",
+        "القرب من البحر المتوسط",
+        "مظاهر السطح والوديان",
+        "هبوب رياح الخماسين"
+      ],
+      "answer": 0,
+      "hint": "Astronomical location (الموقع الفلكي — latitude lines like the Tropic of Cancer) puts most of Egypt in the Hot Desert!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 24,
+      "printed": 23,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 24 · p. 23",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-02",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Factor 2: Sea Breeze",
+      "prompt": "لماذا تتميز المدن الساحلية القريبة من البحر باعتدال درجة حرارتها عن المناطق الداخلية؟",
+      "promptEn": "Why do coastal cities near the sea have more moderate temperatures than inland areas?",
+      "options": [
+        "بسبب القرب من المسطحات المائية",
+        "بسبب ارتفاعها مثل الجبال",
+        "بسبب هبوب رياح الخماسين",
+        "بسبب وقوعها في جنوب مصر"
+      ],
+      "answer": 0,
+      "hint": "Being close to bodies of water (القرب من المسطحات المائية) moderates coastal temperatures compared to inland areas.",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 24,
+      "printed": 23,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 24 · p. 23",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-03",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Factor 3: Elevation",
+      "prompt": "وفق عامل «مظاهر السطح»، ماذا يحدث لدرجة الحرارة في المناطق المنخفضة (مثل الوديان) مقارنةً بالمرتفعات؟",
+      "promptEn": "According to the landforms factor, how do temperatures in low areas (like valleys) compare to highlands?",
+      "options": [
+        "ترتفع في المناطق المنخفضة وتنخفض فوق المرتفعات",
+        "تنخفض في المناطق المنخفضة وترتفع فوق المرتفعات",
+        "تكون متساوية تمامًا على الجبال والوديان",
+        "تتساقط الثلوج في الوديان فقط"
+      ],
+      "answer": 0,
+      "hint": "Higher up = colder (like Mount St. Catherine). Lower down (valleys / الوديان) = warmer!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 24,
+      "printed": 23,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 24 · p. 23",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-04",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Annual Kickoff",
+      "prompt": "تتعاقب فصول السنة الأربعة على مصر بانتظام بسبب:",
+      "promptEn": "Egypt's four seasons succeed one another regularly because of:",
+      "options": [
+        "دوران كوكب الأرض حول الشمس مرة كل ٣٦٥ يومًا وربع",
+        "دوران الأرض حول نفسها مرة كل ٢٤ ساعة",
+        "دوران الشمس حول الأرض مرة كل عام",
+        "هبوب رياح الخماسين في الربيع"
+      ],
+      "answer": 0,
+      "hint": "Careful! The EARTH revolves around the SUN every 365.25 days (الدورة السنوية) — NOT the Sun around Earth, and NOT 24 hours!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 26,
+      "printed": 25,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-05",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Winter Start",
+      "prompt": "يبدأ فصل الشتاء في مصر يوم ٢١ ديسمبر عندما تتعامد أشعة الشمس على:",
+      "promptEn": "Winter begins in Egypt on December 21 when the Sun is perpendicular over the:",
+      "options": ["مدار الجدي", "مدار السرطان", "دائرة الاستواء", "خط جرينتش"],
+      "answer": 0,
+      "hint": "Dec 21 = Winter in Egypt because the Sun is overhead the southern Tropic of Capricorn (مدار الجدي)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 25,
+      "printed": 24,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-06",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Summer Start",
+      "prompt": "تتعامد أشعة الشمس على مدار السرطان يوم ٢١ يونيو، فيبدأ في مصر فصل:",
+      "promptEn": "The Sun is perpendicular over the Tropic of Cancer on June 21, starting which season in Egypt?",
+      "options": ["الصيف", "الشتاء", "الربيع", "الخريف"],
+      "answer": 0,
+      "hint": "Tropic of Cancer (مدار السرطان) crosses southern Egypt → direct rays on June 21 bring Summer (الصيف)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 25,
+      "printed": 24,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-07",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Equinox Check",
+      "prompt": "في فصلي الربيع (٢١ مارس) والخريف (٢٣ سبتمبر) تتعامد أشعة الشمس على:",
+      "promptEn": "In Spring (March 21) and Autumn (September 23), the Sun is perpendicular over:",
+      "options": ["دائرة الاستواء", "مدار السرطان", "مدار الجدي", "خط جرينتش"],
+      "answer": 0,
+      "hint": "Twice a year (Spring & Autumn), the Sun shines straight over the Equator (دائرة الاستواء)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 25,
+      "printed": 24,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-08",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Wind Alert",
+      "prompt": "تهب رياح الخماسين المحمَّلة بالرمال والأتربة على مصر في فصل:",
+      "promptEn": "Sand-and-dust-laden Khamaseen winds blow over Egypt during which season?",
+      "options": ["الربيع", "الشتاء", "الصيف", "الخريف"],
+      "answer": 0,
+      "hint": "Khamaseen (رياح الخماسين) hits during Spring (الربيع — starting March 21)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 26,
+      "printed": 25,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-09",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Autumn Rain Zone",
+      "prompt": "في فصل الخريف (٢٣ سبتمبر) يتميز المناخ بالاعتدال، وقد تسقط الأمطار خاصةً على الجهات الشرقية عند:",
+      "promptEn": "Autumn (Sept 23) is moderate, and rain may fall especially in the east near:",
+      "options": [
+        "جبال البحر الأحمر وشبه جزيرة سيناء",
+        "الصحراء الغربية وواحة سيوة",
+        "ساحل مرسى مطروح فقط",
+        "جنوب أسوان ومدار السرطان"
+      ],
+      "answer": 0,
+      "hint": "In autumn, rain may hit the eastern parts near the Red Sea Mountains and Sinai Peninsula (جبال البحر الأحمر وشبه جزيرة سيناء).",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 26,
+      "printed": 25,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-10",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Summer Cool Spots",
+      "prompt": "في فصل الصيف ترتفع الحرارة خاصةً بالمناطق الداخلية والجنوبية، بينما تعتدل فوق:",
+      "promptEn": "In summer temperatures are high inland and in the south, while moderate over:",
+      "options": [
+        "الجبال والسواحل الشمالية",
+        "الوديان والجنوب",
+        "الصحراء الداخلية فقط",
+        "جنوب أسوان فقط"
+      ],
+      "answer": 0,
+      "hint": "To beat the summer heat, head for mountains (high elevation) or northern coasts (near the Mediterranean Sea)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 26,
+      "printed": 25,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t2-11",
+      "tier": 2,
+      "type": "mcq",
+      "presenterTag": "Ancient Calendar",
+      "prompt": "قسّم المصريون القدماء العام الشمسي إلى ٣٦٥ يومًا، وجعلوا السنة الزراعية كم فصلًا؟",
+      "promptEn": "Ancient Egyptians used a 365-day solar calendar and divided the farming year into how many seasons?",
+      "options": [
+        "ثلاثة فصول (الفيضان، الزراعة، الحصاد)",
+        "أربعة فصول مناخية",
+        "فصلين فقط (الصيف والشتاء)",
+        "خمسة فصول"
+      ],
+      "answer": 0,
+      "hint": "3 farming seasons (ثلاثة فصول): Flood (الفيضان), Planting (الزراعة), and Harvest (الحصاد)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 25,
+      "printed": 24,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24",
+      "verifiedBy": "image"
+    },
+
+    {
+      "id": "mwr-t3-01",
+      "tier": 3,
+      "type": "tap-target",
+      "presenterTag": "Map Match: Coastal",
+      "mapRef": "B01-p28",
+      "targetCityAr": "مرسى مطروح",
+      "prompt": "المباراة في «مرسى مطروح» على الساحل الشمالي (المنطقة الخضراء في خريطة المناخ ص ٢٧). إلى أي إقليم مناخي تنتمي؟",
+      "promptEn": "Match day in Marsa Matruh on the northern coast (green strip on the p. 27 climate map). Which climatic region is it in?",
+      "options": ["إقليم البحر المتوسط (المعتدل)", "الإقليم الصحراوي الحار"],
+      "answer": 0,
+      "hint": "Marsa Matruh (مرسى مطروح) sits right inside the narrow green northern strip = Mediterranean region (إقليم البحر المتوسط المعتدل)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 (Climate Map)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-02",
+      "tier": 3,
+      "type": "tap-target",
+      "presenterTag": "Map Trap: Capital",
+      "mapRef": "B01-p28",
+      "targetCityAr": "القاهرة",
+      "prompt": "انتبه على الخريطة! المباراة في «القاهرة» جنوب رأس الدلتا. إلى أي إقليم مناخي تنتمي القاهرة على خريطة الكتاب؟",
+      "promptEn": "Map trap! Match day in Cairo, just south of the Nile Delta. Which climatic region contains Cairo on the textbook map?",
+      "options": ["الإقليم الصحراوي الحار", "إقليم البحر المتوسط (المعتدل)"],
+      "answer": 0,
+      "hint": "Look closely at B01 p. 27 map! The green Mediterranean strip hugs ONLY the northern coast — Cairo's dot is clearly inside the yellow-tan Hot Desert region (الإقليم الصحراوي الحار)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 (Climate Map)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-03",
+      "tier": 3,
+      "type": "tap-target",
+      "presenterTag": "Map Match: Red Sea",
+      "mapRef": "B01-p28",
+      "targetCityAr": "الغردقة",
+      "prompt": "البث المباشر من «الغردقة» على ساحل البحر الأحمر. إلى أي إقليم مناخي تنتمي؟",
+      "promptEn": "Live broadcast from Hurghada on the Red Sea coast. Which climatic region is it in?",
+      "options": ["الإقليم الصحراوي الحار", "إقليم البحر المتوسط (المعتدل)"],
+      "answer": 0,
+      "hint": "Being near the Red Sea helps moderate its coastal air a bit, BUT on Egypt's climate map Hurghada (الغردقة) is inside the Hot Desert region (الإقليم الصحراوي الحار)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 (Climate Map)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-04",
+      "tier": 3,
+      "type": "mcq",
+      "presenterTag": "Map Match: South & Line",
+      "mapRef": "B01-p28",
+      "prompt": "في خريطة المناخ، تقع مدينة «أسوان» في الإقليم الصحراوي الحار، وتقع شمال أي دائرة عرض متقطعة تمر بجنوب مصر؟",
+      "promptEn": "On the climate map, Aswan is in the Hot Desert region and lies just north of which dashed latitude line crossing southern Egypt?",
+      "options": ["مدار السرطان", "مدار الجدي", "دائرة الاستواء", "خط جرينتش"],
+      "answer": 0,
+      "hint": "The dashed line right below Aswan (أسوان) is the Tropic of Cancer (مدار السرطان) — also tested as Map 3 item 5 in the Term 1 revision!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 28,
+      "printed": 27,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 & Revision PDF 1",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-05",
+      "tier": 3,
+      "type": "mcq",
+      "presenterTag": "Revision Map 3 #6",
+      "mapRef": "rev-map3-p1",
+      "prompt": "في خريطة المراجعة (رقم ٣)، يشير الرقم (٦) في وسط وجنوب الصحراء الغربية إلى أي إقليم مناخي؟",
+      "promptEn": "On Term 1 Revision Map 3, pin #6 in the middle-south Western Desert points to which climatic region?",
+      "options": [
+        "الإقليم الصحراوي الحار",
+        "إقليم البحر المتوسط (المعتدل)",
+        "الإقليم الجليدي",
+        "إقليم الغابات المطيرة"
+      ],
+      "answer": 0,
+      "hint": "Pin #6 is deep in the Western Desert — that's the Hot Desert climatic region (الإقليم الصحراوي الحار)!",
+      "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      "pdf": 1,
+      "printed": null,
+      "citeLabel": "Term 1 Revision Map 3 (#6) · PDF 1 / B01 p. 27",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-06",
+      "tier": 3,
+      "type": "mcq",
+      "presenterTag": "City Sort (Ex. Map)",
+      "mapRef": "B01-p29",
+      "prompt": "في تدريبات الكتاب (خريطة المدن ص ٢٨)، أي مجموعة من المدن تنتمي كلها إلى «إقليم مناخ البحر المتوسط»؟",
+      "promptEn": "From the textbook exercise map (p. 28), which group of cities ALL belong to the Mediterranean climatic region?",
+      "options": [
+        "السلوم – الإسكندرية – دمياط – العريش",
+        "المنيا – الخارجة – أسوان – مرسى علم",
+        "الإسكندرية – المنيا – أسوان – دمياط",
+        "القاهرة – الغردقة – أسوان – الخارجة"
+      ],
+      "answer": 0,
+      "hint": "All 4 northern-coast cities (Sallum, Alexandria, Damietta, Al-Arish) sit along the Mediterranean Sea!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 29,
+      "printed": 28,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 29 · p. 28 (Exercise Map)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-07",
+      "tier": 3,
+      "type": "tf",
+      "presenterTag": "Boss Trap: Snow!",
+      "prompt": "تتكون الثلوج على قمة جبل سانت كاترين صيفًا.",
+      "promptEn": "True or False: Snow forms on the peak of Mount St. Catherine in summer.",
+      "options": ["صواب", "خطأ"],
+      "answer": 1,
+      "hint": "False (خطأ)! Snow piles up on Mount St. Catherine in WINTER (شتاءً), not summer! Check the two photos on B01 p. 22.",
+      "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      "pdf": 3,
+      "printed": null,
+      "citeLabel": "Term 1 Revision Model Answers · PDF 3 (Q3-7) & B01 p. 22",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-08",
+      "tier": 3,
+      "type": "tf",
+      "presenterTag": "Boss Trap: Orbit",
+      "prompt": "تستغرق الأرض ٢٤ ساعة لتكمل دورة كاملة حول الشمس.",
+      "promptEn": "True or False: Earth takes 24 hours to complete one full revolution around the Sun.",
+      "options": ["صواب", "خطأ"],
+      "answer": 1,
+      "hint": "False (خطأ)! 24 hours = Earth rotating around ITSELF (day & night). Around the SUN takes 365.25 days (the 4 seasons)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 30,
+      "printed": 29,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-2)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-09",
+      "tier": 3,
+      "type": "tf",
+      "presenterTag": "Boss Trap: Equinox",
+      "prompt": "يبدأ فصل الربيع في مصر عند تعامد الشمس على مدار السرطان.",
+      "promptEn": "True or False: Spring begins in Egypt when the Sun is perpendicular over the Tropic of Cancer.",
+      "options": ["صواب", "خطأ"],
+      "answer": 1,
+      "hint": "False (خطأ)! Tropic of Cancer = SUMMER (الصيف). Spring begins when the Sun is over the Equator (دائرة الاستواء)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 30,
+      "printed": 29,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-4)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-10",
+      "tier": 3,
+      "type": "tf",
+      "presenterTag": "Boss Trap: Autumn",
+      "prompt": "تتعامد الشمس على مدار الجدي خلال فصل الخريف في مصر.",
+      "promptEn": "True or False: The Sun is perpendicular over the Tropic of Capricorn during Autumn in Egypt.",
+      "options": ["صواب", "خطأ"],
+      "answer": 1,
+      "hint": "False (خطأ)! Tropic of Capricorn = WINTER (الشتاء). Autumn is over the Equator (دائرة الاستواء)!",
+      "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdf": 30,
+      "printed": 29,
+      "citeLabel": "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-5)",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-11",
+      "tier": 3,
+      "type": "mcq",
+      "presenterTag": "Dust Storm Alert",
+      "prompt": "ما النتائج المترتبة على نشاط رياح الخماسين في فصل الربيع؟",
+      "promptEn": "What are the results of active Khamaseen winds in spring?",
+      "options": [
+        "إصابة الإنسان ببعض أمراض الجهاز التنفسي وتضر بالمحاصيل الزراعية",
+        "تراكم الثلوج فوق جبل سانت كاترين",
+        "اعتدال الحرارة على السواحل الشمالية طوال العام",
+        "سقوط أمطار شتوية غزيرة على الإقليم الصحراوي"
+      ],
+      "answer": 0,
+      "hint": "Khamaseen carries sand & dust → respiratory illnesses in people (أمراض الجهاز التنفسي) and crop damage (أضرار للمحاصيل الزراعية)!",
+      "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      "pdf": 6,
+      "printed": null,
+      "citeLabel": "Term 1 Revision Model Answers · PDF 6 (Q6-6) & B01 p. 25",
+      "verifiedBy": "image"
+    },
+    {
+      "id": "mwr-t3-12",
+      "tier": 3,
+      "type": "mcq",
+      "presenterTag": "Presenter Twist!",
+      "prompt": "ماذا يحدث إذا تعامدت الشمس على مدار السرطان يوم ٢١ مارس؟",
+      "promptEn": "What would happen if the Sun were perpendicular over the Tropic of Cancer on March 21?",
+      "options": [
+        "يحل فصل الصيف بدلًا من الربيع",
+        "يحل فصل الشتاء بدلًا من الربيع",
+        "يحل فصل الخريف بدلًا من الصيف",
+        "لا يتغير فصل الربيع"
+      ],
+      "answer": 0,
+      "hint": "Whenever the Sun is perpendicular over the Tropic of Cancer, Egypt gets SUMMER (الصيف) — even if the calendar says March 21!",
+      "source": "grade-5/social-studies/toddle/assessment-answers.pdf",
+      "pdf": 12,
+      "printed": null,
+      "citeLabel": "Weekly Assessment Model Answers · PDF 12 (Model ج Q4)",
+      "verifiedBy": "image"
+    }
+  ],
+  "sourcesInspected": [
+    {
+      "path": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      "pdfPages": [23, 24, 25, 26, 27, 28, 29, 30],
+      "printedPages": [22, 23, 24, 25, 26, 27, 28, 29],
+      "method": "pdftoppm -r 200 -png + visual view_file"
+    },
+    {
+      "path": "grade-5/social-studies/toddle/اجابة درس مناخ مصر_202610182038_18728_433957.pdf",
+      "pdfPages": [1],
+      "printedPages": [29],
+      "method": "pdftoppm -r 200 -png + visual view_file (previously blank OCR!)"
+    },
+    {
+      "path": "grade-5/social-studies/toddle/assessment-answers.pdf",
+      "pdfPages": [8, 9, 10, 11, 12],
+      "printedPages": [11, 12, null, 14, null],
+      "method": "pdftoppm -r 200 -png + visual view_file"
+    },
+    {
+      "path": "grade-5/social-studies/sources/assessments/climate/school-page-1.jpg",
+      "pdfPages": [1],
+      "printedPages": [14],
+      "method": "direct visual view_file"
+    },
+    {
+      "path": "grade-5/social-studies/sources/assessments/climate/school-page-2.jpg",
+      "pdfPages": [1],
+      "printedPages": [13],
+      "method": "direct visual view_file"
+    },
+    {
+      "path": "grade-5/social-studies/sources/assessments/climate/school-page-3.jpg",
+      "pdfPages": [1],
+      "printedPages": [15],
+      "method": "direct visual view_file"
+    },
+    {
+      "path": "grade-5/social-studies/sources/assessments/climate/school-page-4.jpg",
+      "pdfPages": [1],
+      "printedPages": [14],
+      "method": "direct visual view_file"
+    },
+    {
+      "path": "grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf",
+      "pdfPages": [1, 3, 4, 6, 7],
+      "printedPages": [null, null, null, null, null],
+      "method": "pdftoppm -r 200 -png + visual view_file"
+    },
+    {
+      "path": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      "pdfPages": [1, 3, 4, 5, 6, 7],
+      "printedPages": [null, null, null, null, null, null],
+      "method": "pdftoppm -r 200 / -r 150 -png + visual view_file"
+    }
+  ]
+}
