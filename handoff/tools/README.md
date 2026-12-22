@@ -31,7 +31,6 @@ The built page is mostly recordings and far too big to read. These are the same 
 
 - **They are for reading only.** Make changes in the source files that the main `README.md` names, never here.
 - Two lines of `main-page.html` are huge (1769 and 2217), and so are a few lines in the games. Cut long lines when you search: `grep -n word main-page.html | cut -c1-200`.
-- They are exact copies, so they also hold the first name of Film Studio's main character, as the game does.
 
 ## checks: does it still work?
 

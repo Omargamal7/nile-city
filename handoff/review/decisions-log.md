@@ -162,5 +162,6 @@ The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it 
   - *Kept from the repo:* its newer `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md` and `handoff/original-games/agy/PROJECT.md`. The first three then got the corrections below.
   - *New:* `handoff/tools/` with everything the next agent would have to make again.
 - **O23. `ROADMAP.md` now says pages 17 and 18 for the pair lesson** (O20). `CLAUDE.md` says that both final storyboards are done and where they are.
+- **O24. No checks for names, passwords or keys.** The owner dropped them on 23 December: that rule came from another project.
 - **D15. All instruction files were read against each other.** Where two disagreed, the newer rule of the owner won, and the older line got a note or was corrected.
 - No agents were started, the games plan was not begun, and the game is unchanged.

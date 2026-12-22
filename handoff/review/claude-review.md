@@ -100,7 +100,7 @@ Other files in this folder: `method-and-storyboards-draft.md` (my own method and
 7. **«المسئولون»** ✔ on the sheet, «المسؤولون» in the bank. Safer to copy the sheet.
 8. **The question wording is adapted** ✔ The sheet says «ما المقصود بالمصطلحات التالية» and lists the words. The pilot asks «ما المقصود بالطقس؟». It should say that it is adapted.
 9. ? Whether these "Term 1 revision" files are the intended papers.
-10. ? Whether the lead character's first name in Film Studio belongs to someone in the family.
+10. ? Whether the lead character's first name in Film Studio belongs to someone in the family. *Dropped by the owner on 23 December (O24 in the log).*
 
 ### Added after the reviewers, each one checked on the page
 11. **The bank reads «المديرين» as a pair** ✔ in `ar18.json` item 1 and `ar19.json` item 1: «المديرَيْنِ … لأنه مثنّى». The sheet prints the word with no vowels on pp. 17, 18 and 19, so it could also be a plural. A teacher must decide. *Settled on 23 December: the owner reads it as two and the bank stays as it is (O19 in the log).*

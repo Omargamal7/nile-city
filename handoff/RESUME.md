@@ -50,7 +50,7 @@ A full review of Nile City, animation first. **The game must not change until th
 - **The pair lesson comes before page 17** and teaches only the pair. The masculine plural is a later question for the owner.
 - **No guessing.** Every claim needs a file, a page, a test or an official or community source. Mark what cannot be confirmed. Never invent Arabic or a school answer.
 - **A library,** if one is ever chosen: check its current documentation with Context7, confirm that its licence allows this use, and bundle it so the game works offline.
-- **Private:** no child's name or school's name in any file, and nothing about the family sent to outside services. In Film Studio write “the lead character”. Page 13's paragraph contains a name, so do not copy it whole. Never bring back the original build notes of the eight separate games (`original-games/agy/build-notes`): they name the school, so they were left out on purpose.
+- **Private:** no child's name or school's name in any file, and nothing about the family sent to outside services. In Film Studio write "the lead character".
 - **GitHub:** save work on a branch and open a pull request. Do not merge it. The owner does that.
 - **Plain, short language** for the owner.
 
@@ -68,7 +68,7 @@ A full review of Nile City, animation first. **The game must not change until th
 - The eight questions at the end of `review/final-storyboards.md`.
 - The teacher confirms that «المديرين» means two.
 - Five new Arabic recordings need a person to read or approve them.
-- Two older doubts from `review/claude-review.md`, section 5: are these “Term 1 revision” files the intended papers, and does the first name of Film Studio's lead character belong to someone in the family?
+- One older doubt from `review/claude-review.md`, section 5: are these “Term 1 revision” files the intended papers?
 - Nothing was tested on a real phone, on Safari or with the child. Page 76 of the Ministry Arabic book was checked by the owner, not by me.
 
 ## Do not use
