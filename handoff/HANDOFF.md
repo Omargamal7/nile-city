@@ -1,5 +1,7 @@
 # Handoff from Codex, 22 December 2026
 
+> **Background only.** The review described under "Do now" is finished. For the next step read `handoff/RESUME.md`. For the newest rules read the START HERE block in `CLAUDE.md`.
+
 ## Goal
 He can close the game, explain the idea in his own words, use it in a new situation, and gradually say it in Arabic.
 
@@ -80,7 +82,7 @@ Phases 1 and 2 were approved but NOT started. Codex stopped on its usage limit.
 - Animation today (code scan of checkpoint 17): CSS keyframes only. 44 in the full game, 6 in the pilots (arrive, bob, drift, popprop, runin, stride). No canvas, no animation library, no timeline tied to the narration.
 - Not confirmed: whether these "Term 1 revision" files are the intended midterm sheets. Pronunciation has not been checked by a person.
 
-## Do now: full review, animation first
+## FINISHED, do not repeat: full review, animation first
 Start with the two explanation pilots, then follow each one into its matching games, then sample the rest of the 15.
 Judge independently before reading Codex's conclusions. Play both pilots in a real browser at phone and tablet size, take screenshots, then sample the wider game.
 1. What works, and where the child would get lost, bored or pass by guessing. Quote the exact step.

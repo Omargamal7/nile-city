@@ -23,7 +23,7 @@ A full review of Nile City, animation first. **The game must not change until th
 ## Left
 1. **The fifth agent** compares the four reviews and writes the final storyboards. It was running when this was written.
 2. Check its work, send ZIP 20 with a check-in, then **stop**.
-3. Only after the owner says continue: the 15-games plan. A tested script is ready in `review/next-stage/`. Do not start it before.
+3. Only after the owner says continue: the 15-games plan. A script is in `review/next-stage/`, but **do not run it as it is**: it starts eight agents on Max. Propose a smaller version first, starting with the five games that follow the two explanations.
 4. The first three changes, the owner's decisions, and a plain-language summary: the two storyboards, what the reviewers changed and why, the 15-games plan, the first three changes, what the owner must decide.
 
 ## Exact next step
