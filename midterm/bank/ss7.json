@@ -1,0 +1,98 @@
+{
+ "title": "Two clues beat one",
+ "topic": "المقارنة والأمثلة والأماكن",
+ "hook": "You are packing for a camp. Can you point to one freshwater source and one way to power the lights?",
+ "teach": "A comparison works best when you use the same test on both things. For water, ask if it is salty. For energy, ask whether nature replaces it as you use it. For weather and climate, ask how long you are looking. If a question asks for one example of each, hold up two fingers and name one example per finger.",
+ "arabic": "مِيَاهُ نَهْرِ النِّيلِ عَذْبَةٌ، وَمِيَاهُ الْبَحْرِ الْأَحْمَرِ مَالِحَةٌ.",
+ "meaning": "The River Nile has fresh water and the Red Sea has salt water.",
+ "words": [
+  [
+   "وَجْهُ الِاخْتِلَاف",
+   "point of difference"
+  ],
+  [
+   "مِثَال",
+   "example"
+  ],
+  [
+   "عَاصِمَة",
+   "capital city"
+  ],
+  [
+   "قِمَّة جَبَلِيَّة",
+   "mountain peak"
+  ]
+ ],
+ "items": [
+  [
+   "س٨ ١. ما الفرق بين الطقس والمناخ من حيث المدة الزمنية فقط؟",
+   "الطقس يصف حالة الجو لفترة قصيرة، والمناخ يصفها لفترة طويلة.",
+   "The word فقط means only. Compare short and long periods. No need to list every part of a forecast."
+  ],
+  [
+   "٢. اقترح طريقة واحدة للحفاظ على المياه من التلوث.",
+   "مثال أول، عدم إلقاء المخلفات في النيل والترع. أو معالجة مياه الصرف قبل تصريفها.",
+   "Choose one action that keeps something harmful out of the water. Keeping rubbish out of canals or treating wastewater both work."
+  ],
+  [
+   "٣. اذكر مثالًا للمياه العذبة ومثالًا للمياه المالحة في مصر.",
+   "العذبة مثل نهر النيل أو بحيرة ناصر أو الأمطار. والمالحة مثل البحر المتوسط أو البحر الأحمر أو بحيرة البردويل.",
+   "Pair the Nile with the Red Sea. Lake Nasser and Lake Bardawil show why lake alone cannot tell you whether water is salty."
+  ],
+  [
+   "٤. اذكر مثالًا لطاقة متجددة ومثالًا لطاقة غير متجددة.",
+   "المتجددة مثل الشمس أو الرياح أو الطاقة الكهرومائية. وغير المتجددة مثل الفحم أو البترول أو الغاز الطبيعي.",
+   "Pick one from each group. Sunlight returns naturally. A lump of coal is used up when you burn it."
+  ],
+  [
+   "٥. ما أهم أعمال الملك خوفو في الدولة القديمة؟",
+   "بنى الهرم الأكبر بالجيزة، وهو من عجائب الدنيا السبع.",
+   "The Old Kingdom points to pyramids. Narrow it down to Khufu’s Great Pyramid at Giza."
+  ],
+  [
+   "٦. ما عاصمة الوحدة الأولى عام ٤٢٤٢ ق.م. وفق الورقة؟",
+   "أون (هليوبوليس)",
+   "The sheet pairs this early unity with On, also called Heliopolis. Men Nefer belongs to the later question about Menes.",
+   [
+    "من نفر",
+    "طيبة"
+   ]
+  ],
+  [
+   "٧. ما مشروع الاستزراع السمكي في كفر الشيخ؟",
+   "بركة غليون",
+   "Growing fish in a managed area is fish farming. Match the Delta governorate of Kafr El Sheikh with Ghalioun.",
+   [
+    "بنبان",
+    "جبل الزيت"
+   ]
+  ],
+  [
+   "٨. ما عاصمة مملكة الجنوب؟",
+   "مدينة نخب",
+   "The question asks for the capital of the southern kingdom. Thebes was in the south, but the capital asked for here is Nekheb.",
+   [
+    "أون",
+    "من نفر"
+   ]
+  ],
+  [
+   "٩. ما أعلى قمة جبلية في الصحراء الشرقية؟",
+   "جبل الشايب",
+   "The phrase Eastern Desert sets your search area. Saint Catherine is in Sinai, outside that area.",
+   [
+    "جبل سانت كاترين",
+    "جبل العوينات"
+   ]
+  ],
+  [
+   "١٠. ما الوادي الجاف بشبه جزيرة سيناء الذي يصب في البحر المتوسط؟",
+   "وادي العريش",
+   "Use both clues. The valley is in Sinai and runs north to the Mediterranean. A dry valley can carry water after rain.",
+   [
+    "فرع رشيد",
+    "خليج السويس"
+   ]
+  ]
+ ]
+}

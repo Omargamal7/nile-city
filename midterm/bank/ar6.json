@@ -1,0 +1,92 @@
+{
+  "title": "Hear the disappearing vowel",
+  "topic": "لم ألوّث ماء النهر • المجموعة ج",
+  "hook": "Why does the little sound at the start of a word disappear when you say it quickly with the word before it?",
+  "teach": "Say the word for son by itself. You hear a short vowel at the start. Now say and his son as one smooth phrase. You move straight from the word for and to the next consonant. The joining sound has disappeared, but you still write the plain alif. Try it with the two boys in the school sentence below.",
+  "arabic": "اِبْنِي وَابْنُهُ فِي الْمَدْرَسَةِ.",
+  "meaning": "My son and his son are at school.",
+  "words": [
+    [
+      "اِبْنِي",
+      "my son"
+    ],
+    [
+      "وَابْنُهُ",
+      "and his son"
+    ],
+    [
+      "أَحْجِزُ",
+      "I hold back"
+    ],
+    [
+      "صِفَات",
+      "qualities"
+    ]
+  ],
+  "items": [
+    [
+      "مرادف «أحجز» في «لم أحجز الماء الجاري» هو «أعطي».",
+      "خطأ",
+      "Picture a gate blocking flowing water. Holding it back is different from giving it to someone.",
+      [
+        "صواب"
+      ]
+    ],
+    [
+      "خير النيل أعظم من الذهب والفضة.",
+      "صواب",
+      "The lesson says the Nile does more good than gold and silver. Imagine a thirsty farmer choosing between a gold coin and water to keep his plants alive.",
+      [
+        "خطأ"
+      ]
+    ],
+    [
+      "اعترافات المصري القديم سُجّلت في نص «الخروج إلى الأنهار».",
+      "خطأ",
+      "The title is الخروج إلى النَّهَار, going out into daylight. The question swaps daylight for الأَنْهَار, meaning rivers. Look for the extra hamza.",
+      [
+        "صواب"
+      ]
+    ],
+    [
+      "ما صفات المصري القديم كما فهمت من النص؟",
+      "كان كريمًا رحيمًا، يحافظ على ماء النهر ويساعد المحتاجين.",
+      "He gave food to the hungry and water to the thirsty. Use those actions as evidence for generosity and kindness."
+    ],
+    [
+      "في رأيك ما واجبنا نحو نهر النيل؟",
+      "أحافظ على مياهه، فلا ألقي القمامة فيه ولا أسرف في استعمال الماء.",
+      "Give the duty and an action that proves it. Imagine what you would do with a wrapper by the river."
+    ],
+    [
+      "حوّل إلى جملة فعلية واضبط أواخر الكلمات. المعلّمون يساعدون الطلاب.",
+      "يُسَاعِدُ الْمُعَلِّمُونَ الطُّلَّابَ.",
+      "Start with the singular verb. The teachers are doing the helping, so keep their plural ending in oon. The students receive the help."
+    ],
+    [
+      "حوّل إلى جملة فعلية واضبط أواخر الكلمات. الطالب يكتب الواجب.",
+      "يَكْتُبُ الطَّالِبُ الْوَاجِبَ.",
+      "The verb is already singular. Move it to the front. Listen for the u on the doer and the a on the thing written."
+    ],
+    [
+      "حدّد همزة الوصل واضبطها. وقعت نظّارتي على الأرض وانكسرت.",
+      "اِنْكَسَرَتْ، اَلْأَرْض. في «الأرض» ضع خطًّا تحت الألف الأولى فقط.",
+      "Say the word for broke alone, then add and in front. Keep the plain alif even when the i sound disappears. In the word for the ground, only the first alif is a joining one."
+    ],
+    [
+      "حدّد همزة الوصل واضبطها. ابني وابنه في المدرسة.",
+      "اِبْنِي، اِبْنُهُ، اَلْمَدْرَسَة. عند الوصل نقول «وَابْنُهُ».",
+      "Mark the first alif of each word for son and the alif in the article on school. After and, the second word for son loses its opening vowel."
+    ],
+    [
+      "حسّن خطك. انسخ البيت.",
+      "النيل العذب هو الكوثرُ والجنةُ شاطئُه الأخضرُ.",
+      "Read the two halves first. Leave the same space between words as you copy them."
+    ],
+    [
+      "الإملاء. اكتب ما يُملى عليك.",
+      "للتدريب فقط: وقعت نظّارتي وانكسرت.",
+      "Ask a partner to dictate this line. Listen to the joined words and remember the written alif after and. Your teacher provides the exam text."
+    ]
+  ]
+}

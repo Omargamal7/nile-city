@@ -1,0 +1,367 @@
+NILE CITY   /   Independent teaching review   /   Checkpoint 17
+
+Please review these two Grade 5 pilots as an experienced bilingual primary teacher and a game designer. Give your independent assessment before proposing changes. Please skip code for this first pass.
+
+The learner is about ten, thinks in English, and struggles with school Arabic. Football, basketball and building things interest him. He often asks “Why am I learning this?” Our goal is for him to explain the idea in his own words, use it in a new situation and gradually answer the school question in Arabic. Keep exam content confined to the revision sheets. New scenarios are welcome as teaching tools. Work within these two lessons. Coins, shopping, avatars and room design belong to a later phase.
+
+For each pilot
+1. Walk through as this learner. Quote a specific moment worth keeping and the first point he might get lost or succeed by guessing. Explain what he could learn from each.
+2. Check the Arabic, the English explanations and the subject matter. Check the gap between what the game asks him to do and what the sheet requires. Separate errors from preferences. Cite the step.
+3. Storyboard a better short playable sequence. Give the exact words the child hears, including simple Arabic with vowel marks, and describe what he controls, what moves, and how the scene responds to a plausible mistake. Explain what the animation teaches. Design for a small phone, touch, offline use, replay and reduced motion.
+4. Give one fresh next-day challenge and what an adult should listen for. Show how to tell whether he needs help with the idea, the Arabic or the writing.
+
+Finish with the three changes to prioritise before a family test and one recommendation for a reusable lesson structure. Keep the review practical, ideally under 1,200 words. State what you could actually inspect. Treat predictions about the child as hypotheses. Do not claim you heard audio or observed the learner from this transcript.
+
+SOURCE TARGETS
+
+Arabic revision sheet, page 18, group ب, question 2 (أ), first two parsing items. The school asks for the grammatical analysis of the underlined word. In the first sentence the target is رسالتين. In the second it is الرسالتان.
+كتب الطالبان رسالتين.
+وصلت الرسالتان إلى المديرين.
+The Arabic answer models in the game are suggested answers.
+
+Social Studies revision sheet, page 6, question 7, items 4 and 5. These are open definitions. The numbers 11 and 12 in the game are positions on the page.
+ما المقصود بالطقس؟
+ما المقصود بالمناخ؟
+School key for weather
+وصف حالة الجو من حيث الحرارة والرياح والأمطار لفترة زمنية قصيرة.
+School key for climate
+وصف حالة الجو من حيث الحرارة والرياح والأمطار لفترة زمنية طويلة.
+
+CURRENT EXPERIENCE
+
+This is a text walkthrough extracted from the released two-lesson file. The illustrations change with choices. A spoken English prompt or explanation, spoken Arabic examples and answer audio are available on demand. Audio files are omitted here. The optional screenshots show selected moments. No changes to the pilots are assumed.
+
+The child can retry a missed choice. The game records the first response, retries, use of a concept clue, and English support separately. Hearing a recording does not count as a hint. Spoken answers are unscored and the example is optional. The school questions in these pilots use selectable answers. The two later checks become available on a subsequent local date after the lesson. The first record persists across replays.
+
+
+ARABIC   /   WHO GETS THE THANKS?
+
+Step 1   /   Your call
+Scene • Two football players in purple shirts wait together at the tunnel.
+The announcer says, “The coach thanked the two players.” You control the replay. Which clip should the fans see?
+
+Two players run in
+Coach thanks both
+After option 1 • Try another way — 
+That clip shows the pair running. The fans still need to see someone thank them. Look for the coach.
+After option 2 • That works! — 
+The coach gives the thanks. The same two players receive them. Now listen for the part of their name that tells you their job.
+
+See why
+
+Step 2   /   Who ran onto the pitch?
+Scene • The same two players run out onto the pitch.
+ـَانِ · doer
+
+A player runs in. His teammate joins him. Arabic has a special form for exactly two, called the dual. Here the two players do the running. Listen for the long “aan” sound at the end.
+
+رَكَضَ اللَّاعِبَانِ.
+
+The two players ran.
+
+لَاعِبٌ. لَاعِبَانِ. الْمُثَنَّى.
+
+One player → two players · the dual
+
+Now thank them
+
+Step 3   /   Who gets the thanks?
+Scene • The coach applauds and thanks both players.
+ـَيْنِ · object
+
+Still two players. Now the coach does the thanking. The pair receive his thanks, so their ending changes to “ayn”. The number stays the same. Their job changes.
+
+شَكَرَ الْمُدَرِّبُ اللَّاعِبَيْنِ.
+
+The coach thanked the two players.
+
+Compare the players
+Direct the replay
+
+Extra interaction after step 3   /   Direct the replay
+Scene • Two football players in purple shirts wait together at the tunnel.
+The stadium screen has room for one caption. Two players ran in. Which line tells the fans that both players ran?
+
+رَكَضَ اللَّاعِبُ.
+رَكَضَ اللَّاعِبَانِ.
+Correct choice • رَكَضَ اللَّاعِبَانِ.
+Feedback • The second player is in the replay! Both ran. You told the fans how many with a tiny change at the end.
+On a miss • That line only sends one player onto the pitch. Listen again for the longer ending that adds a teammate.
+
+Step 4   /   A new delivery
+Scene • Two closed books lie side by side on a wooden desk.
+A new delivery! Two books arrived at the school. In that sentence, what arrived?
+
+The school
+The two books
+After option 1 • Try another way — 
+Try asking “What arrived?” The school tells you where. Find the pair that arrived.
+After option 2 • That works! — 
+The books did the arriving. Even things can do the action in a sentence. The pair takes the ending with alif.
+
+وَصَلَ الْكِتَابَانِ إِلَى الْمَدْرَسَةِ.
+
+The two books arrived at school.
+
+Next
+
+Step 5   /   Finish the line
+Scene • Two closed books lie side by side on a wooden desk.
+Now say “I bought the two books.” Choose the last word. You can hear each choice before you decide.
+
+اِشْتَرَيْتُ …
+الْكِتَابَانِ.
+الْكِتَابَيْنِ.
+After option 1 • Try another way — 
+That ending fits when the two books do the action. Who did the buying here? Say “I bought” and point to yourself.
+After option 2 • That works! — 
+You did the buying. The two books are the object, so the ending has a yaa. Say the whole line like a reporter.
+
+اِشْتَرَيْتُ الْكِتَابَيْنِ.
+
+I bought the two books.
+
+Next
+
+Step 6   /   Your turn to speak
+Scene • Two football players in purple shirts wait together at the tunnel.
+Your turn on the radio. Pick two things nearby. Say they arrived. Now tell someone you saw both. Which ending did you change, and why?
+
+Try saying it in your own words. Start in English if you like. No microphone or typing needed.
+Hear an example
+Try the school questions
+Optional model • I used two pens. At first the pens arrived. Then I saw them. They changed from the doer to the object.
+
+وَصَلَ الْقَلَمَانِ. رَأَيْتُ الْقَلَمَيْنِ.
+
+The two pens arrived. I saw them both.
+
+
+Step 7   /   From your school sheet
+SHEET 18 · TASK 14
+أَعْرِبْ رِسَالَتَيْنِ فِي جُمْلَةِ كَتَبَ الطَّالِبَانِ رِسَالَتَيْنِ.
+فَاعِلٌ مَرْفُوعٌ بِالْأَلِفِ لِأَنَّهُ مُثَنًّى.
+اِسْمٌ مَجْرُورٌ بِالْيَاءِ لِأَنَّهُ مُثَنًّى.
+مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ لِأَنَّهُ مُثَنًّى.
+English support • The two pupils wrote two letters. What job does the word for two letters do? Choose the job and its ending.
+After option 1 • Try another way — 
+Ask who wrote and what they wrote. The pupils wrote. The letters are what they wrote.
+After option 2 • Try another way — 
+A preposition can also give this ending. Look right before the word. There is no preposition here.
+After option 3 • That works! — 
+What did the pupils write? Two letters. The letters are the object. A dual object takes yaa.
+
+Next
+
+Step 8   /   From your school sheet
+SHEET 18 · TASK 15
+أَعْرِبْ الرِّسَالَتَانِ فِي جُمْلَةِ وَصَلَتِ الرِّسَالَتَانِ.
+فَاعِلٌ مَرْفُوعٌ بِالْأَلِفِ لِأَنَّهُ مُثَنًّى.
+مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ لِأَنَّهُ مُثَنًّى.
+خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ.
+English support • The two letters arrived. What job does the word for the two letters do this time? Choose the job and its ending.
+After option 1 • That works! — 
+What arrived? The two letters. This time they do the action. The dual subject takes alif.
+
+Team talk
+After option 2 • Try another way — 
+No one is acting on the letters here. They arrive all by themselves.
+After option 3 • Try another way — 
+The sentence starts with a verb meaning “arrived”. Ask what arrived to find the doer.
+
+Later check 1   /   Trophy trouble
+Scene • Two gold trophies stand side by side at the stadium.
+Two trophies fell off a shelf. Which ending fits the pair in “The two trophies fell”?
+
+سَقَطَتِ …
+الْكَأْسَانِ.
+الْكَأْسَيْنِ.
+After option 1 • That works! — 
+The trophies fell. They did the action, so this pair takes alif. Now imagine catching them.
+
+سَقَطَتِ الْكَأْسَانِ.
+
+The two trophies fell.
+
+Next
+After option 2 • Try another way — 
+Ask what fell. No one caught the trophies yet. The pair do the falling.
+
+Later check 2   /   Make the catch
+Scene • Two gold trophies stand side by side at the stadium.
+I caught the two trophies. Which word completes my sentence?
+
+أَمْسَكْتُ …
+الْكَأْسَانِ.
+الْكَأْسَيْنِ.
+After option 1 • Try another way — 
+Point to the person catching. Are the trophies doing the catching or being caught?
+After option 2 • That works! — 
+You caught them. The trophies are now the object. Same number, new job.
+
+أَمْسَكْتُ الْكَأْسَيْنِ.
+
+I caught the two trophies.
+
+Team talk
+
+Concept clue • Ask two questions. How many? Exactly two. What job? A pair doing the action takes alif. A pair receiving the action takes yaa. After a preposition, a dual noun also takes yaa.
+School vocabulary • In a grammar question, start with the job. A doer is the subject. What receives the action is the object. Then name the mark. For a pair, the subject has alif. The object has yaa.
+فَاعِلٌ مَرْفُوعٌ بِالْأَلِفِ.
+مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ.
+Final prompt • Pick two things on your desk. Describe them doing something. Then describe someone moving them. What changes?
+
+SOCIAL STUDIES   /   PACK FOR KICK-OFF
+
+Step 1   /   Pack the kit
+Scene • A football boot and a zipped kit bag beside the pitch. A cloud is moving across the sun.
+You pack the kit for today’s match. Usually this month is dry. The forecast says rain at kick-off. What do you load on the bus?
+
+Pack rain jackets
+Leave jackets at home
+After option 1 • That works! — 
+It’s raining at kick-off. The jackets keep the team dry. A forecast is an estimate for a particular time. Even a usually dry month can have a rainy afternoon.
+
+See why
+After option 2 • Try another way — 
+The rain starts at kick-off. Your team is getting soaked. The usual pattern left out what could happen today. What could you add?
+
+Step 2   /   Pack for today
+Scene • Raindrops ripple in puddles on the pitch. A yellow hooded raincoat is ready to wear.
+Weather · today
+
+Weather describes the air over a short time. Rain, temperature and wind can all change before your match. For today, look at the latest forecast.
+
+الطَّقْسُ مُمْطِرٌ الْيَوْمَ.
+
+The weather is rainy today.
+
+Plan a season
+
+Step 3   /   Plan next summer
+Scene • Several years of summer records. Sunshine appears again and again, with an occasional rainy day.
+Climate · years
+
+Climate is the usual pattern over many years. Think of many seasons of match records. One rainy match can happen in a place with dry summers. Think about many years before choosing the season.
+
+الْمُنَاخُ هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ.
+
+Summers here are usually dry.
+
+Compare both reports
+Try a new situation
+
+Step 4   /   Pick a month
+Scene • A striped kite flies above the beach. Ribbons and waving palm leaves show the direction of the wind.
+You’re booking a kite festival for next year. You need the month that is usually windiest. Which information should you open?
+
+30 years of wind records
+Today’s wind speed
+After option 1 • That works! — 
+Now you can compare the same months over many years. Let’s check the club records before we book.
+
+Pick a month
+After option 2 • Try another way — 
+This afternoon’s gusts only tell you about one day. Can they tell you what usually happens every April?
+
+Extra interaction after step 4   /   Book the festival
+Scene • A striped kite flies above the beach. Ribbons and waving palm leaves show the direction of the wind.
+The club sent thirty years of wind records. Each bar shows the average number of good kite days in that month. Tap the month with the best chance to fly.
+
+9
+March
+18
+April
+12
+May
+Example club records · average kite days per month
+Correct choice • April
+Feedback • Book April. Eighteen good days on average gives us the best chance here. We still need a forecast before we head out.
+On a miss • That could still be a fun month. But can you find a taller bar? More good days gives our kite a better chance.
+
+Step 5   /   Report from the beach
+Scene • A striped kite flies above the beach. Ribbons and waving palm leaves show the direction of the wind.
+A kite is shaking in the wind right now. Which Arabic word describes the conditions right now?
+
+الْمُنَاخُ.
+الطَّقْسُ.
+After option 1 • Try another way — 
+That word describes a pattern over years. The kite can show you the wind today. How far back can this one kite see?
+After option 2 • That works! — 
+Right now is a short time. That makes it weather. Say the Arabic line, then describe the air outside your window.
+
+الطَّقْسُ عَاصِفٌ الْآنَ.
+
+It is windy now.
+
+Next
+
+Step 6   /   Your turn to speak
+Scene • A football boot and a zipped kit bag beside the pitch. A cloud is moving across the sun.
+Be our match reporter. Give one report for today. Then tell the team what summers are usually like where you live. How would you check the second report?
+
+Try saying it in your own words. Start in English if you like. No microphone or typing needed.
+Hear an example
+Try the school questions
+Optional model • Here is one possible report. It is raining today. Summers here are usually dry. Both can be true. I would check records from many summers.
+
+الطَّقْسُ مُمْطِرٌ الْيَوْمَ.
+الْمُنَاخُ هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ.
+
+Step 7   /   From your school sheet
+SHEET 6 · TASK 11
+مَا الْمَقْصُودُ بِالطَّقْسِ؟
+وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ طَوِيلَةٍ.
+وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ قَصِيرَةٍ.
+English support • What does weather mean? Listen for how long the description covers.
+After option 1 • Try another way — 
+That definition covers a long period. Could you get a record of many years by looking outside today?
+After option 2 • That works! — 
+The short period is the clue. Weather can change from the start of a match to the end.
+
+Next
+
+Step 8   /   From your school sheet
+SHEET 6 · TASK 12
+مَا الْمَقْصُودُ بِالْمُنَاخِ؟
+وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ طَوِيلَةٍ.
+وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ قَصِيرَةٍ.
+English support • What does climate mean? Check the time span in each definition.
+After option 1 • That works! — 
+The long period is the clue. Many years of observations tell you the usual pattern.
+
+Team talk
+After option 2 • Try another way — 
+A short report helps you dress today. Think how many winters you need to describe a usual winter.
+
+Later check 1   /   Snow on the mountain
+Scene • Snow falls on a mountain range. Snow rests on evergreen branches beside a small cabin.
+The mountain got snow this morning. Is this one report enough to say its winters are usually snowy?
+
+Yes, one morning
+No, more winters
+After option 1 • Try another way — 
+Imagine the rest of the winter was dry. Would one snowy morning tell the whole story?
+After option 2 • That works! — 
+One morning is a weather report. To know what usually happens you need records from many winters.
+
+Next
+
+Later check 2   /   Check the records
+Scene • Snow falls on a mountain range. Snow rests on evergreen branches beside a small cabin.
+The guide checks thirty years of winters. Which Arabic word fits the pattern she finds?
+
+الطَّقْسُ.
+الْمُنَاخُ.
+After option 1 • Try another way — 
+That word fits one short report. The guide combined reports from many different years.
+After option 2 • That works! — 
+That pattern over many years is climate. Tomorrow’s weather can still surprise you.
+
+Team talk
+
+Concept clue • Find the time clue. Today, now or this week points to weather. The usual pattern over many years points to climate. Rain, wind and heat can appear in both.
+School vocabulary • Both reports can mention heat, wind and rain. Listen to the last word. One definition says a short time. The other says a long time.
+فَتْرَةٌ زَمَنِيَّةٌ قَصِيرَةٌ.
+فَتْرَةٌ زَمَنِيَّةٌ طَوِيلَةٌ.
+Final prompt • Your friend says one hot day proves every summer is hot. What would you ask to see before you agree?

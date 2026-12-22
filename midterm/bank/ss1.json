@@ -1,0 +1,189 @@
+{
+ "title": "A treasure hunt along the Nile",
+ "topic": "خرائط مصر والموارد",
+ "hook": "You are flying over Egypt. How could you find the right desert without a street sign?",
+ "teach": "Trace the Nile from the big lake in the south to the branches at the top. Put your left hand west of the river. That is the Western Desert. Slide your right hand between the Nile and the Red Sea. That is the Eastern Desert. On each new map, start again at the river. The numbers change, but the places stay put.",
+ "arabic": "تَقَعُ الصَّحْرَاءُ الْغَرْبِيَّةُ غَرْبَ النِّيلِ، وَالصَّحْرَاءُ الشَّرْقِيَّةُ شَرْقَهُ.",
+ "meaning": "The Western Desert lies west of the Nile, and the Eastern Desert lies east of it.",
+ "words": [
+  [
+   "صَحْرَاء",
+   "desert"
+  ],
+  [
+   "شِبْهُ جَزِيرَة",
+   "peninsula"
+  ],
+  [
+   "بُحَيْرَة",
+   "lake"
+  ],
+  [
+   "هَضْبَة",
+   "plateau"
+  ],
+  [
+   "مُنْخَفَض",
+   "depression or low area"
+  ]
+ ],
+ "items": [
+  [
+   "الخريطة الأولى (١) ما اسم الصحراء؟",
+   "الصحراء الغربية",
+   "Place a finger on the Nile. Number one is on the left, or west, of the river.",
+   [
+    "الصحراء الشرقية",
+    "شبه جزيرة سيناء"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٢) ما اسم شبه الجزيرة؟",
+   "سيناء",
+   "Look for the triangle of land with water around much of it. That is the Sinai Peninsula.",
+   [
+    "الدلتا",
+    "الواحات البحرية"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٣) ما اسم بحيرة المياه العذبة؟",
+   "بحيرة ناصر",
+   "Trace the Nile south. It widens into Lake Nasser near Egypt’s southern border.",
+   [
+    "بحيرة البردويل",
+    "البحر الأحمر"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٤) ما البحر شمال مصر؟",
+   "البحر المتوسط",
+   "Follow the Nile north until its branches meet the sea at the top of the map. That sea is the Mediterranean.",
+   [
+    "البحر الأحمر",
+    "خليج السويس"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٥) ما البحر شرق مصر؟",
+   "البحر الأحمر",
+   "Follow the long sloping coastline on the right. The sea beside it is the Red Sea.",
+   [
+    "البحر المتوسط",
+    "بحيرة ناصر"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٦) ما اسم الصحراء؟",
+   "الصحراء الشرقية",
+   "The number sits in the strip east of the Nile and west of the Red Sea.",
+   [
+    "الصحراء الغربية",
+    "شبه جزيرة سيناء"
+   ]
+  ],
+  [
+   "الخريطة الثانية (١) ما اسم الهضبة؟",
+   "هضبة العبابدة",
+   "Find the high land in the southeast, between the southern Nile and the Red Sea. The school map marks the Ababda Plateau here.",
+   [
+    "هضبة مارمريكا",
+    "هضبة الجلف الكبير"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٢) ما اسم المنخفض؟",
+   "منخفض القطارة",
+   "Look at the arrow in the northern Western Desert. A depression is a low area. This one is Qattara.",
+   [
+    "جبل العوينات",
+    "هضبة العبابدة"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٣) ما محطة توليد الكهرباء من الشمس؟",
+   "بنبان",
+   "Near Aswan on the southern Nile, Benban uses sunlight. Match the word for sun to a solar station.",
+   [
+    "جبل الزيت",
+    "السد العالي"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٤) ما اسم الجبل؟",
+   "جبل العوينات",
+   "Follow the west border down to the southwest corner. The mountain there is Gebel Uweinat.",
+   [
+    "جبل المغارة",
+    "جبل الزيت"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٥) أين يُستخرج الحديد؟",
+   "الواحات البحرية",
+   "The marker is west of the river. Link Bahariya Oases to iron, the metal used for railway tracks.",
+   [
+    "منجم السكري",
+    "أم بجمة"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٦) ما اسم النهر؟",
+   "نهر النيل",
+   "A long line that widens into branches at the northern coast is the Nile. The number points to its main course.",
+   [
+    "قناة السويس",
+    "خليج السويس"
+   ]
+  ],
+  [
+   "الخريطة الثالثة (١) ما الممر الملاحي العالمي؟",
+   "قناة السويس",
+   "Follow the narrow shipping route beside Sinai that connects the Mediterranean and the Red Sea via the Gulf of Suez.",
+   [
+    "نهر النيل",
+    "بحيرة ناصر"
+   ]
+  ],
+  [
+   "الخريطة الثالثة (٢) ما اسم الهضبة؟",
+   "هضبة مارمريكا",
+   "Look just below the Mediterranean, far west of the Nile Delta. This is the northern plateau of Marmarica.",
+   [
+    "هضبة الجلف الكبير",
+    "هضبة العبابدة"
+   ]
+  ],
+  [
+   "الخريطة الثالثة (٣) أين يُستخرج الذهب؟",
+   "منجم السكري",
+   "Locate the mine in the Eastern Desert near the Red Sea. Sukari is the gold mine. Think of a gold medal.",
+   [
+    "الواحات البحرية",
+    "أبو طرطور"
+   ]
+  ],
+  [
+   "الخريطة الثالثة (٤) ما البحيرة المالحة؟",
+   "بحيرة البردويل",
+   "The marker sits on the northern coast of Sinai. Bardawil is salty. Lake Nasser is far away on the southern Nile.",
+   [
+    "بحيرة ناصر",
+    "بركة غليون"
+   ]
+  ],
+  [
+   "الخريطة الثالثة (٥) ما اسم المدار؟",
+   "مدار السرطان",
+   "The key names the Tropic of Cancer. The number is drawn very close to the border. The actual line crosses southern Egypt a little north of that border."
+  ],
+  [
+   "الخريطة الثالثة (٦) ما الإقليم المناخي؟",
+   "الإقليم الصحراوي",
+   "Number six is well inland in the Western Desert. The northern coastal strip has a different climate.",
+   [
+    "إقليم البحر المتوسط"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+{
+"title":"Make the camera freeze",
+"topic":"الحال والاسم المجرور والتنوّع",
+"hook":"Can a single Arabic word tell you how a player looks in a freeze-frame?",
+"teach":"Freeze a football match just before a penalty. How is the keeper standing? Alert and ready. That extra description tells you the keeper's state at that moment. The same thing happens when the pupil sits attentively in the reading. Ask how he sits. Then look at the word after the little word meaning in. That tiny word changes the ending of the noun that follows it.",
+"arabic":"يَجْلِسُ التِّلْمِيذُ مُنْتَبِهًا، وَيَرْغَبُ فِي نَهْضَةِ بَلَدِهِ.","meaning":"The pupil sits attentively and wants his country to progress.",
+"words":[["مُنْتَبِهًا","attentively"],["نَهْضَة","progress"],["بَلَدِهِ","his country"]],
+"items":[
+["ب · من فقرة ص٢٤، أعرب «منتبهًا» في «يجلس في الفصل منتبهًا».","حال منصوب وعلامة نصبه الفتحة.","Ask how he sits. Attentive describes his state while he sits, so the word gives his حال.",["فاعل مرفوع","اسم مجرور"]],
+["ب · أعرب «نهضة» في «في نهضة بلده».","اسم مجرور بفي وعلامة جرّه الكسرة، وهو مضاف.","The preposition في comes immediately before the noun. That is your clue to the kasra. The next word tells you whose progress.",["مفعول به منصوب","مبتدأ مرفوع"]],
+["ب · استخرج فعلًا مضارعًا.","يذاكرُ، ويصحّ أيضًا «يجلسُ».","Find an action the pupil does. He studies his lessons, so يذاكر is a present-tense verb."],
+["ب · استخرج مبتدأً.","التلميذُ.","The sentence begins by naming the pupil. All the actions that follow tell us about him."],
+["ب · استخرج فاعلًا.","فاعل «يذاكر» ضمير مستتر تقديره «هو» يعود على التلميذ.","Ask who studies. The hidden he is the pupil. The lessons are what he studies."],
+["ب · اكتب بخطّ جميل.","اختلاف رجال أمّتي رحمة بأمّتي.","Look at أمّتي and بأمّتي. Adding the small ب changes the beginning but keeps the hamza and doubled م."],
+["ب · اكتب ما يُملى عليك.","يُكتب النصّ الذي تسمعه. جملة للتدريب «يذاكر التلميذ الدروس حبًّا للعلم».","No dictation is printed here. Have someone read the practice line twice. After writing, check the dots and the doubled ب."],
+["ج · من «التنوّع حياة» · علينا العمل من أجل عالم ...","أجمل.","The final idea is a world made more beautiful by people working together. Listen for the word that means more beautiful."],
+["ج · سرّ جمال الحياة هو ...","التنوّع والاختلاف.","Imagine a garden with many colours. The variety itself is the secret of its beauty."],
+["ج · لكلّ منّا طبيعة وجمال مميّز.","صواب. كلّ شخص له ما يميّزه.","The flower comparison gives a clue. Different colours and scents can all be beautiful."],
+["ج · يجب أن يتماثل الناس في الفِكَر.","خطأ. نحترم اختلاف الأفكار ونتبادلها.","If everyone suggested exactly the same plan, you would have no new ideas to exchange."],
+["ج · بماذا يتميّز صديقك؟","يتميّز صديقي بالخيال، فهو يبني من المكعّبات بيوتًا لم أرَ مثلها.","Choose something special about your friend. Show the talent with an example, such as building an original house."],
+["٢ · من فقرة الجولة، مفرد «الجولات»","الجَوْلَة","The passage starts at the end of one tour. Replace the plural ending ات with ة."],
+["٢ · مضاد «الحديثة»","التقليديّة","Modern describes something new. The products in the passage follow older traditions."],
+["٢ · مرادف «ننتج»","نَصْنَعُ","The passage says that together we make something more beautiful. Make and produce have a similar meaning here."],
+["٢ · اذكر بعض أوجه الاختلاف بين الناس.","تختلف عاداتهم وملابسهم ولغاتهم ومنتجاتهم التقليديّة.","A guide could point out four clues on the tour. Customs, clothes, languages and products are all in the speaker’s list."],
+["٢ · كيف يساعد اختلاف تفكيرنا وصفاتنا في تقدّم مصر؟","إذا تعاون مَن يُجيد التصميم ومَن يُجيد الصنع، أنتجا أشياء نافعة للناس في مصر.","A designer can sketch a useful object and a maker can build it. Connect the different skills to a benefit for others."]
+]}

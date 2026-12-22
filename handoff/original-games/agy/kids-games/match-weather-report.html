@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Match Weather Report — Interactive Grade 5 Social Studies game covering Egypt's climate, weather vs climate, climate factors, seasons, and climatic regions.">
+<title>Match Weather Report | نشرة طقس المباراة</title>
+<style>
+  :root {
+    --turf-dark: #0a2e1d;
+    --turf-mid: #11472c;
+    --turf-light: #175c39;
+    --studio-navy: #0b1c2c;
+    --studio-slate: #132c42;
+    --studio-card: #fcfdf8;
+    --studio-card-soft: #f0f5ee;
+    --ink-dark: #0f2233;
+    --ink-muted: #455a6e;
+    --ink-light: #f4f8fb;
+    --gold: #f5c542;
+    --gold-dark: #a67400;
+    --lime: #b8d84d;
+    --lime-dark: #4f6b0e;
+    --desert: #f7e29a;
+    --desert-border: #d0aa38;
+    --water: #7cc9f2;
+    --water-deep: #3ea3dc;
+    --coral: #e8553d;
+    --coral-soft: #fdeceb;
+    --emerald: #138a4b;
+    --emerald-soft: #e6f7ed;
+    --amber-soft: #fff6db;
+    --border-soft: #cfdcd2;
+    --focus-ring: #f5c542;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-card: 0 12px 32px rgba(5, 19, 14, 0.32);
+    --shadow-btn: 0 3px 0 rgba(11, 28, 44, 0.22);
+    --font-en: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-ar: "DejaVu Sans", "Segoe UI", "Tahoma", system-ui, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    background: var(--turf-dark);
+    color: var(--ink-light);
+    font-family: var(--font-ar);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(184, 216, 77, 0.2), transparent 55%),
+      repeating-linear-gradient(
+        105deg,
+        var(--turf-dark) 0px,
+        var(--turf-dark) 44px,
+        var(--turf-mid) 44px,
+        var(--turf-mid) 88px
+      );
+    color: var(--ink-light);
+    line-height: 1.5;
+    padding-bottom: 32px;
+  }
+
+  /* Subtle stadium pitch markings overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 54%, transparent 180px, rgba(255, 255, 255, 0.04) 181px, rgba(255, 255, 255, 0.04) 184px, transparent 185px),
+      linear-gradient(to right, transparent calc(50% - 1.5px), rgba(255, 255, 255, 0.035) 50%, transparent calc(50% + 1.5px));
+    z-index: 0;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 14px 20px;
+  }
+
+  .ar {
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-family: var(--font-ar);
+  }
+
+  .en {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: var(--font-en);
+  }
+
+  body.hide-trans .trans {
+    display: none !important;
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* HEADER / BROADCAST TOP BAR */
+  .topbar {
+    background: linear-gradient(135deg, var(--studio-navy) 0%, var(--studio-slate) 100%);
+    border: 2px solid rgba(245, 197, 66, 0.35);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    font-family: var(--font-en);
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+
+  .back-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-badge {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1b5e3f, #0d3221);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: clamp(1.08rem, 2.3vw, 1.38rem);
+    line-height: 1.35;
+    color: #fff;
+    font-weight: 800;
+  }
+
+  .brand-text .subtitle {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #cfe4d6;
+    font-family: var(--font-en);
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    color: #eef5f0;
+    font-family: var(--font-en);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .toggle-btn[aria-pressed="true"] {
+    background: var(--gold);
+    color: #10202f;
+    border-color: #ffe285;
+  }
+
+  .toggle-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  .toggle-btn[aria-pressed="true"] .toggle-dot {
+    opacity: 1;
+    background: #10202f;
+  }
+
+  /* SCOREBOARD & PROGRESS */
+  .scoreboard {
+    background: var(--studio-navy);
+    border: 1.5px solid rgba(184, 216, 77, 0.45);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #fff;
+  }
+
+  .stat-pill .lbl {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #b7cfdf;
+    font-family: var(--font-en);
+  }
+
+  .stat-pill.score-pill strong {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-pill.streak-pill strong {
+    color: var(--lime);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-pill.clock-pill {
+    font-family: var(--font-en);
+    font-variant-numeric: tabular-nums;
+    color: #d9ecff;
+  }
+
+  .stat-pill.clock-pill.extra-time {
+    background: rgba(232, 85, 61, 0.25);
+    border-color: rgba(232, 85, 61, 0.65);
+    color: #ffd5ce;
+  }
+
+  .progress-wrap {
+    flex: 1 1 200px;
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: #c8dced;
+    gap: 8px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--lime), var(--gold));
+    transition: width 0.3s ease;
+  }
+
+  /* TIER SELECTOR */
+  .tier-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .tier-btn {
+    min-height: 56px;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    background: rgba(11, 28, 44, 0.85);
+    color: #edf5ef;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .tier-btn:hover {
+    border-color: var(--gold);
+    background: rgba(21, 50, 74, 0.95);
+  }
+
+  .tier-btn[aria-pressed="true"] {
+    background: linear-gradient(135deg, #f8d25a 0%, #e5aa1d 100%);
+    color: #0f202f;
+    border-color: #fff2be;
+    box-shadow: 0 5px 16px rgba(245, 197, 66, 0.35);
+  }
+
+  .tier-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tier-sub {
+    font-size: 0.76rem;
+    opacity: 0.9;
+    font-family: var(--font-en);
+  }
+
+  .tier-done-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--emerald);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 900;
+  }
+
+  /* MAIN STUDIO GRID */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.92fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  /* BROADCAST QUESTION CARD */
+  .desk-card {
+    background: var(--studio-card);
+    color: var(--ink-dark);
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--studio-navy);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .lower-third-bar {
+    background: linear-gradient(90deg, var(--studio-navy) 0%, #15405f 100%);
+    color: #fff;
+    padding: 9px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .on-air-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--coral);
+    color: #fff;
+    font-family: var(--font-en);
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .on-air-pill.rematch-mode {
+    background: #8b3dff;
+  }
+
+  .on-air-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    animation: pulseDot 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  .presenter-tag {
+    font-family: var(--font-en);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #fff6d2;
+  }
+
+  .desk-body {
+    padding: 16px 18px 18px;
+  }
+
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .topic-icon-box {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #e7f3ea, #d5eadc);
+    border: 2px solid #9cc2aa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prompt-block {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .prompt-ar {
+    margin: 0 0 6px;
+    font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+    line-height: 1.9;
+    font-weight: 700;
+    color: #0b2030;
+  }
+
+  .prompt-en {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    font-family: var(--font-en);
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+
+  .cite-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--studio-card-soft);
+    border: 1px solid var(--border-soft);
+  }
+
+  .cite {
+    display: inline-block;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: #2f4b5c;
+    font-family: var(--font-en);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .q-type-chip {
+    font-family: var(--font-en);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #143652;
+    color: #fff;
+  }
+
+  .map-tap-callout {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: #e9f6ff;
+    border: 1.5px dashed #2e84b8;
+    color: #0f3c5c;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .options-grid.tf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 2px solid #bdd0c6;
+    background: #ffffff;
+    color: #0c2233;
+    font-family: var(--font-ar);
+    font-size: 1.04rem;
+    line-height: 1.85;
+    font-weight: 700;
+    text-align: right;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .options-grid.tf-grid .option-btn {
+    justify-content: center;
+    text-align: center;
+    font-size: 1.15rem;
+    min-height: 62px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: #16653d;
+    background: #f1fbf4;
+    transform: translateY(-1px);
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-key {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #e9f1ed;
+    border: 1.5px solid #aac2b6;
+    color: #143652;
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .opt-label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .options-grid.tf-grid .opt-label {
+    flex: 0 0 auto;
+  }
+
+  .option-btn.is-correct {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: #084223;
+  }
+
+  .option-btn.is-correct .opt-key {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #fff;
+  }
+
+  .option-btn.is-wrong {
+    background: var(--coral-soft);
+    border-color: var(--coral);
+    color: #6b1a0f;
+  }
+
+  .option-btn.is-wrong .opt-key {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: #fff;
+  }
+
+  .option-btn.is-dim {
+    opacity: 0.65;
+  }
+
+  /* LIVE FEEDBACK */
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  .feedback.correct {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: #07381f;
+  }
+
+  .feedback.wrong {
+    background: var(--amber-soft);
+    border-color: #c98500;
+    color: #4f2f00;
+  }
+
+  .feedback-head {
+    font-weight: 900;
+    font-size: 1.04rem;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-ar {
+    margin: 0 0 4px;
+    font-weight: 600;
+    line-height: 1.85;
+  }
+
+  .feedback-en {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.48;
+    font-family: var(--font-en);
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+
+  .action-row {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .kbd-hint {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-family: var(--font-en);
+  }
+
+  .primary-btn {
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: var(--radius-md);
+    border: 2px solid #0b2618;
+    background: linear-gradient(135deg, #1a874d 0%, #0f6237 100%);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0b2618;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s ease, filter 0.12s ease;
+  }
+
+  .primary-btn:hover {
+    filter: brightness(1.07);
+  }
+
+  .primary-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0b2618;
+  }
+
+  .secondary-btn {
+    min-height: 50px;
+    padding: 0 18px;
+    border-radius: var(--radius-md);
+    border: 2px solid #163a59;
+    background: #fff;
+    color: #102a43;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .secondary-btn:hover {
+    background: #eef4f8;
+  }
+
+  .rematch-btn {
+    min-height: 52px;
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    border: 2px solid #4c1d95;
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #3b0764;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* SIDEBAR: RADAR MAP + SEASONS SUN-DIAL */
+  .radar-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .panel-card {
+    background: var(--studio-card);
+    color: var(--ink-dark);
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--studio-navy);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .panel-head {
+    background: var(--studio-navy);
+    color: #fff;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2px solid var(--lime);
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 800;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .map-badge {
+    font-family: var(--font-en);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: #162404;
+    white-space: nowrap;
+  }
+
+  .map-badge.ex-map {
+    background: var(--gold);
+    color: #1d1500;
+  }
+
+  .map-wrap {
+    padding: 10px 10px 6px;
+    background: #eef4f7;
+  }
+
+  .egypt-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 2px solid #2c4a5e;
+    background: var(--water);
+  }
+
+  .map-zone-interactive {
+    cursor: pointer;
+    transition: opacity 0.15s ease, stroke-width 0.15s ease;
+  }
+
+  .map-zone-interactive:hover,
+  .map-zone-interactive:focus-visible {
+    opacity: 0.88;
+    stroke: #0b1c2c !important;
+    stroke-width: 3px !important;
+    outline: none;
+  }
+
+  .city-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: radarPulse 1.5s ease-out infinite;
+  }
+
+  @keyframes radarPulse {
+    0% { transform: scale(0.7); opacity: 0.95; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 8px 12px 10px;
+    background: #fff;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-dark);
+    font-weight: 700;
+  }
+
+  .swatch {
+    width: 16px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1.5px solid #2c3e50;
+    flex: 0 0 16px;
+  }
+
+  .swatch.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #111;
+    flex: 0 0 10px;
+  }
+
+  .map-caption {
+    margin: 0;
+    padding: 0 12px 10px;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    background: #fff;
+    line-height: 1.55;
+  }
+
+  /* SEASONS SUN-DIAL REFERENCE STRIP */
+  .dial-toggle-btn {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    background: var(--studio-navy);
+    color: #fff;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    font-family: var(--font-ar);
+  }
+
+  .dial-toggle-btn:hover {
+    background: #142f48;
+  }
+
+  .dial-body {
+    padding: 10px 12px 12px;
+    background: #fafdf9;
+  }
+
+  .dial-body.spoiler-masked .dial-reveal-grid {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .dial-mask-note {
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--amber-soft);
+    border: 1px solid #d9a120;
+    font-size: 0.8rem;
+    color: #553500;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .dial-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dial-orbit-fact {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #16402a;
+    background: #e9f6ee;
+    border: 1px solid #a8d5ba;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    width: 100%;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .dial-reveal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .season-chip {
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid #cbd9cf;
+    background: #fff;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .season-chip.active-season {
+    border-color: var(--coral);
+    background: #fff5f2;
+    box-shadow: 0 0 0 2px rgba(232, 85, 61, 0.2);
+  }
+
+  .season-chip strong {
+    display: block;
+    color: #0e2436;
+  }
+
+  .season-chip .meta {
+    display: block;
+    color: #365063;
+    font-weight: 600;
+  }
+
+  /* SUMMARY VIEW */
+  .summary-card {
+    background: var(--studio-card);
+    color: var(--ink-dark);
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--gold);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .summary-hero {
+    background: linear-gradient(135deg, #0b1c2c 0%, #154731 100%);
+    color: #fff;
+    padding: 20px 18px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .summary-hero h2 {
+    margin: 8px 0 4px;
+    font-size: clamp(1.3rem, 3vw, 1.75rem);
+    line-height: 1.4;
+  }
+
+  .summary-hero p {
+    margin: 0;
+    color: #d6eadb;
+    font-size: 0.94rem;
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px 18px 8px;
+  }
+
+  .sum-box {
+    background: var(--studio-card-soft);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .sum-box .num {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #0f3b26;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sum-box .lbl {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .badges-section {
+    padding: 10px 18px 16px;
+  }
+
+  .badges-section h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: #102a43;
+  }
+
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+  }
+
+  .badge-tile {
+    border-radius: var(--radius-md);
+    border: 1.5px solid #cbd9cf;
+    background: #f5f8f6;
+    padding: 10px 8px;
+    text-align: center;
+    opacity: 0.55;
+  }
+
+  .badge-tile.unlocked {
+    opacity: 1;
+    background: linear-gradient(145deg, #fffbe8, #fef0b5);
+    border-color: #d9a00c;
+  }
+
+  .badge-tile .b-ico {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .badge-tile .b-name {
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: #0e2436;
+    display: block;
+    font-family: var(--font-en);
+  }
+
+  .badge-tile .b-ar {
+    font-size: 0.78rem;
+    color: #2f4b5c;
+    display: block;
+  }
+
+  .summary-actions {
+    padding: 4px 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* FOOTER */
+  .studio-footer {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(11, 28, 44, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.78rem;
+    color: #c8dced;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  @media (max-width: 920px) {
+    .studio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .app-shell {
+      padding: 8px 10px 18px;
+    }
+    .topbar {
+      padding: 10px;
+    }
+    .controls-bar {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .toggle-btn {
+      flex: 1 1 auto;
+      padding: 0 8px;
+      font-size: 0.78rem;
+    }
+    .tier-nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tier-btn {
+      padding: 6px 4px;
+      min-height: 54px;
+    }
+    .tier-title {
+      font-size: 0.82rem;
+    }
+    .tier-sub {
+      font-size: 0.68rem;
+    }
+    .desk-body {
+      padding: 12px 12px 14px;
+    }
+    .question-header {
+      gap: 8px;
+    }
+    .topic-icon-box {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+    }
+    .options-grid.tf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .summary-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 12px 12px 6px;
+    }
+    .sum-box .num {
+      font-size: 1.3rem;
+    }
+    .kbd-hint {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-group">
+      <a href="index.html" class="back-link">← Menu / <span class="ar" lang="ar" dir="rtl">القائمة</span></a>
+      <div class="brand-title">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" style="direction: ltr;">
+            <circle cx="20" cy="20" r="16" fill="#ffffff" stroke="#0b1c2c" stroke-width="2.2"/>
+            <polygon points="20,11 26,15.5 23.7,22.5 16.3,22.5 14,15.5" fill="#0b1c2c"/>
+            <path d="M20,11 V4 M26,15.5 L33,13 M23.7,22.5 L28.5,31 M16.3,22.5 L11.5,31 M14,15.5 L7,13" stroke="#0b1c2c" stroke-width="2"/>
+            <circle cx="31" cy="9" r="5" fill="#f5c542" stroke="#0b1c2c" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1><span class="ar" lang="ar" dir="rtl">نشرة طقس المباراة</span> <span class="en trans">· Match Weather Report</span></h1>
+          <p class="subtitle trans">Egypt Climate Desk · Social Studies G5 T1 (U1 L3)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar" role="group" aria-label="Broadcast Controls">
+      <button type="button" id="soundToggle" class="toggle-btn" aria-pressed="false">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span>🔊 SFX: <span id="soundState">OFF</span></span>
+      </button>
+      <button type="button" id="chillToggle" class="toggle-btn" aria-pressed="true">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span>☕ Chill: <span id="chillState">ON</span></span>
+      </button>
+      <button type="button" id="transToggle" class="toggle-btn" aria-pressed="true">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span>EN Hints: <span id="transState">ON</span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="scoreboard" role="status" aria-live="polite" aria-label="Match Scoreboard">
+    <div class="stat-row">
+      <div class="stat-pill score-pill">
+        <span>⚽</span>
+        <span class="lbl">SCORE</span>
+        <strong data-testid="score" id="scoreVal">0</strong>
+      </div>
+      <div class="stat-pill streak-pill">
+        <span>🔥</span>
+        <span class="lbl">STREAK</span>
+        <strong data-testid="streak" id="streakVal">0</strong>
+      </div>
+      <div class="stat-pill clock-pill" id="clockPill">
+        <span id="clockText">☕ Untimed</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="roundLabel" class="ar" lang="ar" dir="rtl">إحماء — الجولة ١</span>
+        <span id="qCounter" class="en">1 / 11</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tier-nav" aria-label="Match Tiers">
+    <button type="button" class="tier-btn" data-tier="1" aria-pressed="true">
+      <span class="tier-title"><span class="ar" lang="ar" dir="rtl">١. إحماء</span> <span class="tier-done-mark" id="tierDone1" hidden>✓</span></span>
+      <span class="tier-sub trans">Warm-Up · 11 Qs</span>
+    </button>
+    <button type="button" class="tier-btn" data-tier="2" aria-pressed="false">
+      <span class="tier-title"><span class="ar" lang="ar" dir="rtl">٢. الشوط الأساسي</span> <span class="tier-done-mark" id="tierDone2" hidden>✓</span></span>
+      <span class="tier-sub trans">Core · 11 Qs</span>
+    </button>
+    <button type="button" class="tier-btn" data-tier="3" aria-pressed="false">
+      <span class="tier-title"><span class="ar" lang="ar" dir="rtl">٣. النهائي</span> <span class="tier-done-mark" id="tierDone3" hidden>✓</span></span>
+      <span class="tier-sub trans">Boss · 12 Qs</span>
+    </button>
+  </nav>
+
+  <main id="mainContent">
+    <div class="studio-grid" id="playView">
+      <!-- LEFT / MAIN: BROADCAST DESK -->
+      <article class="desk-card" aria-label="Weather Desk Question">
+        <div class="lower-third-bar">
+          <span class="on-air-pill" id="onAirPill">
+            <span class="on-air-dot" aria-hidden="true"></span>
+            <span id="onAirText">ON AIR</span>
+          </span>
+          <span class="presenter-tag" id="presenterTag">Desk Check</span>
+        </div>
+
+        <div class="desk-body">
+          <div class="question-header">
+            <div class="topic-icon-box" id="topicIconBox" aria-hidden="true"></div>
+            <div class="prompt-block">
+              <p class="prompt-ar ar" lang="ar" dir="rtl" id="promptAr"></p>
+              <p class="prompt-en trans" id="promptEn"></p>
+            </div>
+          </div>
+
+          <div class="cite-row">
+            <small class="cite" id="citeLabel"></small>
+            <span class="q-type-chip" id="qTypeChip">MCQ</span>
+          </div>
+
+          <div class="map-tap-callout ar" lang="ar" dir="rtl" id="mapTapCallout" hidden>
+            📍 يمكنك اختيار الإقليم بالضغط على الزر بالأسفل أو مباشرةً على خريطة مصر!
+            <span class="en trans"> (Tap a button below or directly on the Egypt map!)</span>
+          </div>
+
+          <div class="options-grid" id="optionsGrid"></div>
+
+          <div id="feedback" class="feedback" aria-live="polite" hidden>
+            <p class="feedback-head" id="feedbackHead"></p>
+            <p class="feedback-ar ar" lang="ar" dir="rtl" id="feedbackAr"></p>
+            <p class="feedback-en trans" id="feedbackEn"></p>
+          </div>
+
+          <div class="action-row">
+            <span class="kbd-hint trans">Keys: 1–4 choose · Enter next</span>
+            <button type="button" id="nextBtn" class="primary-btn" hidden>
+              <span class="ar" lang="ar" dir="rtl" id="nextBtnAr">السؤال التالي</span>
+              <span class="en trans" id="nextBtnEn">Next →</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT / SECONDARY: LIVE RADAR MAP & SUN-DIAL -->
+      <aside class="radar-col" aria-label="Egypt Climate Map and Seasons Reference">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2><span class="ar" lang="ar" dir="rtl" id="mapTitleAr">رادار مناخ مصر</span></h2>
+            <span class="map-badge" id="mapBadge">B01 · p. 27</span>
+          </div>
+          <div class="map-wrap">
+            <svg id="egyptMapSvg" class="egypt-map-svg" viewBox="0 0 420 385" role="img" aria-label="Egypt two main climatic regions map" style="direction: ltr;">
+              <!-- Water background is SVG background (#7cc9f2) -->
+              <!-- Neighbor landmasses -->
+              <!-- Libya (west) -->
+              <rect x="0" y="32" width="53" height="310" fill="#ebe9de" stroke="none"/>
+              <!-- Sudan (south) -->
+              <rect x="0" y="336" width="420" height="49" fill="#ebe9de" stroke="none"/>
+              <!-- Palestine / Levant (NE corner) -->
+              <path d="M310,44 L317,114 L348,118 L345,100 L420,100 L420,0 L316,0 L310,44 Z" fill="#ebe9de" stroke="none"/>
+              <!-- Saudi side east of Red Sea (far east sliver) -->
+              <path d="M332,124 L350,155 L380,210 L420,275 L420,115 L348,115 Z" fill="#ebe9de" stroke="none"/>
+
+              <!-- EGYPT MAIN BODY: Hot Desert (#f7e29a) -->
+              <path id="zoneDesert"
+                    class="map-zone"
+                    d="M52,38 L78,42 L114,48 L148,57 L175,62 L190,54 L196,42 L215,36 L233,44 L249,53 L265,54 L288,49 L310,44 L317,114 L303,147 L290,158 L282,152 L253,94 L248,97 L246,118 L266,149 L285,174 L292,195 L302,224 L317,260 L341,298 L366,336 L52,336 Z"
+                    fill="#f7e29a" stroke="#6f6233" stroke-width="1.3"/>
+
+              <!-- MEDITERRANEAN STRIP (#b8d84d) — strictly northern coastal strip, EXCLUDING Cairo! -->
+              <path id="zoneMed"
+                    class="map-zone"
+                    d="M52,38 L78,42 L114,48 L148,57 L175,62 L190,54 L196,42 L215,36 L233,44 L249,53 L265,54 L288,49 L310,44 L312,68 L286,70 L262,72 L245,67 L229,63 L212,62 L192,66 L172,77 L141,79 L106,75 L74,71 L52,66 Z"
+                    fill="#b8d84d" stroke="#536b18" stroke-width="1.2"/>
+
+              <!-- Dashed Country Borders -->
+              <path d="M52,38 L52,336 L366,336" fill="none" stroke="#b93a32" stroke-width="1.3" stroke-dasharray="6,4"/>
+              <path d="M310,44 L317,114" fill="none" stroke="#b93a32" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+              <!-- Nile Valley green tint? Keep clean B01 p. 28 sky-blue river + delta branches -->
+              <!-- Lake Nasser -->
+              <path d="M242,296 C236,304 233,316 226,326 C221,331 224,336 228,336 L235,336 C238,327 244,316 249,303 C251,298 247,294 242,296 Z" fill="#46aee6" stroke="#1f7cb0" stroke-width="0.9"/>
+              <!-- Nile River -->
+              <path d="M246,298 C249,286 246,272 243,258 C241,246 247,237 254,225 C256,216 246,210 236,204 C225,196 218,184 214,170 C208,154 204,142 208,125 C212,111 215,101 215,91" fill="none" stroke="#2d9cdb" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Delta Branches (Rosetta & Damietta) -->
+              <path d="M215,91 C209,75 202,60 196,42" fill="none" stroke="#2d9cdb" stroke-width="2" stroke-linecap="round"/>
+              <path d="M215,91 C222,74 228,58 233,44" fill="none" stroke="#2d9cdb" stroke-width="2" stroke-linecap="round"/>
+              <!-- Fayoum small lake -->
+              <ellipse cx="195" cy="111" rx="7" ry="3.2" fill="#46aee6" stroke="#1f7cb0" stroke-width="0.7"/>
+
+              <!-- Tropic of Cancer dashed line -->
+              <line id="tropicLine" x1="52" y1="298" x2="341" y2="298" stroke="#2f3f4e" stroke-width="1.4" stroke-dasharray="6,4"/>
+              <text id="tropicLabel" x="195" y="293" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2c3b" font-family="DejaVu Sans, Arial, sans-serif">مدار السرطان</text>
+
+              <!-- Sea & Neighbor Labels -->
+              <text x="150" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d4466" font-family="DejaVu Sans, Arial, sans-serif">البحر المتوسط</text>
+              <text x="348" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#0d4466" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(57, 348, 218)">البحر الأحمر</text>
+              <text x="272" y="131" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0d4466" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(53, 272, 131)">خليج السويس</text>
+              <text x="319" y="133" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0d4466" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-68, 319, 133)">خليج العقبة</text>
+              <text x="26" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#4f5650" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-90, 26, 182)">ليبيا</text>
+              <text x="210" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4f5650" font-family="DejaVu Sans, Arial, sans-serif">السودان</text>
+              <text x="336" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4f5650" font-family="DejaVu Sans, Arial, sans-serif" transform="rotate(-72, 336, 62)">فلسطين</text>
+
+              <!-- North Compass Arrow (ش) -->
+              <g transform="translate(382,42)">
+                <text x="0" y="-17" text-anchor="middle" font-size="11" font-weight="800" fill="#10202f" font-family="DejaVu Sans, Arial, sans-serif">ش</text>
+                <polygon points="0,-13 4,0 0,13 -4,0" fill="#10202f"/>
+                <polygon points="0,-13 4,0 0,0" fill="#fff"/>
+                <line x1="-10" y1="0" x2="10" y2="0" stroke="#10202f" stroke-width="1.6"/>
+              </g>
+
+              <!-- Scale bar -->
+              <g transform="translate(65, 318)">
+                <line x1="0" y1="0" x2="72" y2="0" stroke="#10202f" stroke-width="1.8"/>
+                <line x1="0" y1="-4" x2="0" y2="4" stroke="#10202f" stroke-width="1.8"/>
+                <line x1="36" y1="-4" x2="36" y2="4" stroke="#10202f" stroke-width="1.5"/>
+                <line x1="72" y1="-4" x2="72" y2="4" stroke="#10202f" stroke-width="1.8"/>
+                <text x="0" y="-7" text-anchor="middle" font-size="8.5" font-weight="700" fill="#10202f">0</text>
+                <text x="36" y="-7" text-anchor="middle" font-size="8.5" font-weight="700" fill="#10202f">100</text>
+                <text x="72" y="-7" text-anchor="middle" font-size="8.5" font-weight="700" fill="#10202f">200</text>
+                <text x="90" y="3" text-anchor="middle" font-size="8.5" font-weight="700" fill="#10202f" font-family="DejaVu Sans, Arial, sans-serif">كم</text>
+              </g>
+
+              <!-- Active highlight ring container (neutral radar pulse) -->
+              <g id="mapPulseLayer"></g>
+
+              <!-- Main B01 p. 28 Cities (ONLY 4 cities!) -->
+              <g id="p28CitiesLayer">
+                <g data-city="مرسى مطروح">
+                  <circle cx="114" cy="52" r="4.2" fill="#111" stroke="#fff" stroke-width="1"/>
+                  <text x="114" y="66" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0d2010" font-family="DejaVu Sans, Arial, sans-serif">مرسى مطروح</text>
+                </g>
+                <g data-city="القاهرة">
+                  <circle cx="220" cy="96" r="4.2" fill="#111" stroke="#fff" stroke-width="1"/>
+                  <text x="231" y="99" text-anchor="start" font-size="10.5" font-weight="800" fill="#2c1d00" font-family="DejaVu Sans, Arial, sans-serif">القاهرة</text>
+                </g>
+                <g data-city="الغردقة">
+                  <circle cx="285" cy="174" r="4.2" fill="#111" stroke="#fff" stroke-width="1"/>
+                  <text x="276" y="177" text-anchor="end" font-size="10.5" font-weight="800" fill="#2c1d00" font-family="DejaVu Sans, Arial, sans-serif">الغردقة</text>
+                </g>
+                <g data-city="أسوان">
+                  <circle cx="247" cy="283" r="4.2" fill="#111" stroke="#fff" stroke-width="1"/>
+                  <text x="238" y="286" text-anchor="end" font-size="10.5" font-weight="800" fill="#2c1d00" font-family="DejaVu Sans, Arial, sans-serif">أسوان</text>
+                </g>
+              </g>
+
+              <!-- SEPARATE B01 p. 29 Exercise Map Cities (hidden unless viewing p. 29 item!) -->
+              <g id="p29CitiesLayer" style="display: none;">
+                <!-- Med strip exercise cities -->
+                <g data-p29="med">
+                  <circle cx="59" cy="43" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="64" y="57" text-anchor="start" font-size="9.5" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">السلوم</text>
+                </g>
+                <g data-p29="med">
+                  <circle cx="187" cy="57" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="169" y="72" text-anchor="middle" font-size="9.3" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">الإسكندرية</text>
+                </g>
+                <g data-p29="med">
+                  <circle cx="232" cy="46" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="232" y="61" text-anchor="middle" font-size="9.3" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">دمياط</text>
+                </g>
+                <g data-p29="med">
+                  <circle cx="288" cy="51" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="288" y="66" text-anchor="middle" font-size="9.3" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">العريش</text>
+                </g>
+                <!-- Hot desert exercise cities -->
+                <g data-p29="desert">
+                  <circle cx="206" cy="147" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="197" y="151" text-anchor="end" font-size="9.8" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">المنيا</text>
+                </g>
+                <g data-p29="desert">
+                  <circle cx="171" cy="242" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="162" y="246" text-anchor="end" font-size="9.8" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">الخارجة</text>
+                </g>
+                <g data-p29="desert">
+                  <circle cx="247" cy="283" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="238" y="286" text-anchor="end" font-size="9.8" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">أسوان</text>
+                </g>
+                <g data-p29="desert">
+                  <circle cx="316" cy="259" r="4" fill="#334155" stroke="#fff" stroke-width="1"/>
+                  <text x="307" y="263" text-anchor="end" font-size="9.5" font-weight="800" fill="#0f172a" font-family="DejaVu Sans, Arial, sans-serif">مرسى علم</text>
+                </g>
+              </g>
+
+              <!-- Revision Map 3 pin layer (only visible on mwr-t3-05) -->
+              <g id="revMapPinLayer" style="display: none;">
+                <circle cx="122" cy="215" r="15" fill="#e8553d" stroke="#fff" stroke-width="2.5"/>
+                <text x="122" y="220" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="DejaVu Sans, Arial, sans-serif">٦</text>
+              </g>
+            </svg>
+          </div>
+          <div class="map-legend" id="mapLegend">
+            <span class="legend-item"><span class="swatch" style="background: #b8d84d;"></span> <span class="ar" lang="ar" dir="rtl">إقليم البحر المتوسط (المعتدل)</span></span>
+            <span class="legend-item"><span class="swatch" style="background: #f7e29a;"></span> <span class="ar" lang="ar" dir="rtl">الإقليم الصحراوي الحار</span></span>
+            <span class="legend-item"><span class="swatch dot"></span> <span class="ar" lang="ar" dir="rtl">مدن</span></span>
+          </div>
+          <p class="map-caption ar" lang="ar" dir="rtl" id="mapCaption">خريطة (١) الإقليمان المناخيان الرئيسيان في مصر (الكتاب المدرسي ص ٢٧ / PDF 28).</p>
+        </div>
+
+        <!-- COMPACT SEASONS SUN-DIAL STRIP -->
+        <div class="panel-card">
+          <button type="button" id="dialToggle" class="dial-toggle-btn" aria-expanded="false" aria-controls="dialBody">
+            <span>☀️ <span class="ar" lang="ar" dir="rtl">قرص الفصول الأربعة والشمس</span> <span class="en trans">· Sun-Dial</span></span>
+            <span id="dialArrow">▼</span>
+          </button>
+          <div class="dial-body" id="dialBody" hidden>
+            <p class="dial-mask-note ar" lang="ar" dir="rtl" id="dialMaskNote" hidden>
+              🔒 القرص مخفي أثناء هذا السؤال حتى لا يكشف الإجابة — أجب أولًا ليظهر التوضيح!
+            </p>
+            <div class="dial-layout">
+              <svg id="sunDialSvg" viewBox="0 0 260 112" width="240" height="104" role="img" aria-label="Earth revolves around the Sun once every 365.25 days" style="direction: ltr;">
+                <!-- Orbit ellipse -->
+                <ellipse cx="130" cy="56" rx="102" ry="38" fill="#f3f9f5" stroke="#35684e" stroke-width="1.8" stroke-dasharray="5,4"/>
+                <!-- Sun center -->
+                <circle cx="130" cy="56" r="18" fill="#f5c542" stroke="#b57a00" stroke-width="2"/>
+                <text x="130" y="60" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4a2c00" font-family="DejaVu Sans, Arial, sans-serif">الشمس</text>
+                <!-- 4 Earth season nodes -->
+                <g transform="translate(130,18)">
+                  <circle r="10" fill="#2d9cdb" stroke="#0b1c2c" stroke-width="1.4"/>
+                  <circle r="4" cx="-3" cy="-2" fill="#4caf50"/>
+                </g>
+                <g transform="translate(232,56)">
+                  <circle r="10" fill="#2d9cdb" stroke="#0b1c2c" stroke-width="1.4"/>
+                  <circle r="4" cx="2" cy="-2" fill="#4caf50"/>
+                </g>
+                <g transform="translate(130,94)">
+                  <circle r="10" fill="#2d9cdb" stroke="#0b1c2c" stroke-width="1.4"/>
+                  <circle r="4" cx="-2" cy="2" fill="#4caf50"/>
+                </g>
+                <g transform="translate(28,56)">
+                  <circle r="10" fill="#2d9cdb" stroke="#0b1c2c" stroke-width="1.4"/>
+                  <circle r="4" cx="1" cy="2" fill="#4caf50"/>
+                </g>
+                <!-- Direction arrow -->
+                <path d="M180,23 L188,26 L181,31" fill="none" stroke="#1e5c3e" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <p class="dial-orbit-fact ar" lang="ar" dir="rtl">
+                🔄 يدور كوكب الأرض حول الشمس مرة كل ٣٦٥ يومًا وربع (الدورة السنوية)
+                <span class="en trans" style="display:block; font-size:0.74rem; color:#2b543f;">Earth revolves around the Sun every 365.25 days (NOT Sun around Earth!)</span>
+              </p>
+              <div class="dial-reveal-grid" id="seasonsGrid"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- END-OF-ROUND SUMMARY -->
+    <section class="summary-card" id="summaryView" hidden aria-label="Round Summary">
+      <div class="summary-hero">
+        <div style="font-size: 2.3rem;" aria-hidden="true" id="summaryEmoji">🏆</div>
+        <h2 id="summaryTitleAr" class="ar" lang="ar" dir="rtl">صافرة النهاية!</h2>
+        <p id="summarySubEn" class="en trans">Full-time whistle! Here is your Match Weather Report scorecard.</p>
+      </div>
+
+      <div class="summary-stats">
+        <div class="sum-box">
+          <span class="num" id="sumScore">0</span>
+          <span class="lbl"><span class="ar" lang="ar" dir="rtl">النقاط</span> <span class="trans">/ Score</span></span>
+        </div>
+        <div class="sum-box">
+          <span class="num" id="sumAccuracy">0%</span>
+          <span class="lbl"><span class="ar" lang="ar" dir="rtl">الدقة</span> <span class="trans">/ Accuracy</span></span>
+        </div>
+        <div class="sum-box">
+          <span class="num" id="sumStreak">0</span>
+          <span class="lbl"><span class="ar" lang="ar" dir="rtl">أطول سلسلة</span> <span class="trans">/ Best Streak</span></span>
+        </div>
+      </div>
+
+      <div class="badges-section">
+        <h3><span class="ar" lang="ar" dir="rtl">الأوسمة والشارات</span> <span class="en trans">· Badges</span></h3>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" id="rematchBtn" class="rematch-btn" hidden>
+          <span>🔁</span>
+          <span class="ar" lang="ar" dir="rtl" id="rematchBtnLabel">إعادة المحاولة في الأسئلة الفائتة</span>
+        </button>
+        <button type="button" id="playAgainBtn" class="primary-btn">
+          <span>⚽</span>
+          <span class="ar" lang="ar" dir="rtl">العب مرة أخرى</span>
+          <span class="en trans">· Play Again</span>
+        </button>
+        <button type="button" id="nextTierBtn" class="secondary-btn" hidden>
+          <span class="ar" lang="ar" dir="rtl" id="nextTierLabel">الجولة التالية</span>
+          <span class="en trans">→</span>
+        </button>
+        <a href="index.html" class="secondary-btn" style="text-decoration:none;">
+          <span>←</span>
+          <span class="en trans">Menu</span>
+          <span class="ar" lang="ar" dir="rtl">القائمة</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <span><strong class="ar" lang="ar" dir="rtl">مصدر البيانات:</strong> <span class="en">Ministry Social Studies G5 T1 (U1 L3) · Term 1 Revision &amp; Model Answers (image-verified)</span></span>
+    <span class="en">Offline-safe · Zero external calls · Local progress saved on this device</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "kids_games_v1_match-weather-report";
+
+  // Verified reference metadata from explorer_m3_climate/verified-items.json
+  const CLIMATE_MAP_SUMMARY = {
+    source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    pdf: 28,
+    printed: 27,
+    verifiedBy: "image",
+    captionAr: "خريطة (١) الإقليمان المناخيان الرئيسيان في مصر",
+    captionEn: "Map (1): The Two Main Climatic Regions in Egypt",
+    citiesShownOnB01P28: [
+      { nameAr: "مرسى مطروح", nameEn: "Marsa Matruh", region: "mediterranean" },
+      { nameAr: "القاهرة", nameEn: "Cairo", region: "desert" },
+      { nameAr: "الغردقة", nameEn: "Hurghada", region: "desert" },
+      { nameAr: "أسوان", nameEn: "Aswan", region: "desert" }
+    ],
+    exerciseMapP29Cities: {
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 29,
+      printed: 28,
+      mediterraneanCities: [
+        { nameAr: "السلوم", nameEn: "Sallum" },
+        { nameAr: "الإسكندرية", nameEn: "Alexandria" },
+        { nameAr: "دمياط", nameEn: "Damietta" },
+        { nameAr: "العريش", nameEn: "Al-Arish" }
+      ],
+      hotDesertCities: [
+        { nameAr: "المنيا", nameEn: "Minya" },
+        { nameAr: "الخارجة", nameEn: "Kharga" },
+        { nameAr: "أسوان", nameEn: "Aswan" },
+        { nameAr: "مرسى علم", nameEn: "Marsa Alam" }
+      ]
+    }
+  };
+
+  const SEASONS_TABLE = {
+    source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    pdfPages: [25, 26],
+    printedPages: [24, 25],
+    verifiedBy: "image",
+    causeAr: "بسبب دوران كوكب الأرض حول الشمس مرة كل ٣٦٥ يومًا وربع، وهو ما يُعرَف بالدورة السنوية.",
+    causeEn: "Because planet Earth revolves around the Sun once every 365.25 days (the annual revolution).",
+    seasons: [
+      {
+        id: "winter",
+        icon: "❄️",
+        nameAr: "فصل الشتاء",
+        nameEn: "Winter",
+        startDateAr: "٢١ ديسمبر",
+        startDateEn: "Dec 21",
+        sunPerpendicularAr: "مدار الجدي",
+        sunPerpendicularEn: "Tropic of Capricorn"
+      },
+      {
+        id: "spring",
+        icon: "🌬️",
+        nameAr: "فصل الربيع",
+        nameEn: "Spring",
+        startDateAr: "٢١ مارس",
+        startDateEn: "Mar 21",
+        sunPerpendicularAr: "دائرة الاستواء",
+        sunPerpendicularEn: "Equator"
+      },
+      {
+        id: "summer",
+        icon: "☀️",
+        nameAr: "فصل الصيف",
+        nameEn: "Summer",
+        startDateAr: "٢١ يونيو",
+        startDateEn: "Jun 21",
+        sunPerpendicularAr: "مدار السرطان",
+        sunPerpendicularEn: "Tropic of Cancer"
+      },
+      {
+        id: "autumn",
+        icon: "🍂",
+        nameAr: "فصل الخريف",
+        nameEn: "Autumn",
+        startDateAr: "٢٣ سبتمبر",
+        startDateEn: "Sep 23",
+        sunPerpendicularAr: "دائرة الاستواء",
+        sunPerpendicularEn: "Equator"
+      }
+    ]
+  };
+
+  // All 34 image-verified scored items (T1=11, T2=11, T3=12)
+  // Repo-relative source/pdf/printed/verifiedBy preserved verbatim; visible UI renders citeLabel only.
+  const ITEMS = [
+    {
+      id: "mwr-t1-01", tier: 1, type: "mcq", presenterTag: "Desk Check", icon: "sun-cloud",
+      prompt: "وصف حالة الجو خلال فترة زمنية قصيرة قد تكون يومًا أو أسبوعًا أو شهرًا يُسمّى:",
+      promptEn: "Describing atmospheric conditions over a short period (a day, a week, or a month) is called:",
+      options: ["الطقس", "المناخ", "الإقليم المناخي", "الدورة السنوية"],
+      answer: 0,
+      hintAr: "الفترة القصيرة (يوم أو أسبوع أو شهر) = الطقس.",
+      hint: "Short period (day/week/month) = الطقس (weather)! Like checking the forecast for today's football match.",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 23, printed: 22, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-02", tier: 1, type: "mcq", presenterTag: "Season Forecast", icon: "calendar",
+      prompt: "وصف حالة الجو خلال فترة زمنية طويلة قد تكون فصلًا أو سنة يُسمّى:",
+      promptEn: "Describing atmospheric conditions over a long period (a season or a year) is called:",
+      options: ["المناخ", "الطقس", "رياح الخماسين", "السيول"],
+      answer: 0,
+      hintAr: "الفترة الطويلة (فصل أو سنة) = المناخ.",
+      hint: "Long period (season/year) = المناخ (climate) — the long-term pattern of heat, wind, and rain.",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 23, printed: 22, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-03", tier: 1, type: "mcq", presenterTag: "Match-Day Live", icon: "pitch",
+      prompt: "المذيع يقول: «اليوم الجو مشمس ودرجة الحرارة معتدلة في وقت المباراة». هذا التقرير يصف:",
+      promptEn: "The presenter says: 'Today it is sunny and mild at match time.' This report describes:",
+      options: ["الطقس", "المناخ", "الإقليم المناخي", "فصول السنة"],
+      answer: 0,
+      hintAr: "الكلام عن «اليوم» فترة زمنية قصيرة ← إذن يصف الطقس.",
+      hint: "Just today's match = short time period (1 day) → الطقس (weather)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 23, printed: 22, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-04", tier: 1, type: "mcq", presenterTag: "Season Preview", icon: "thermo",
+      prompt: "المذيع يشرح حالة الحرارة والرياح والأمطار في مصر طوال عام كامل. هذا التقرير يصف:",
+      promptEn: "The presenter explains Egypt's temperature, winds, and rain across an entire year. This report describes:",
+      options: ["المناخ", "الطقس", "اليوم الدراسي", "الأسبوع فقط"],
+      answer: 0,
+      hintAr: "«طوال عام كامل» فترة طويلة ← إذن يصف المناخ.",
+      hint: "A full year is a long period of time → المناخ (climate)!",
+      source: "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      pdf: 7, printed: null, citeLabel: "Term 1 Revision Model Answers · PDF 7 (Q8-1)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-05", tier: 1, type: "mcq", presenterTag: "Key Elements", icon: "compass",
+      prompt: "تختلف أحوال المناخ في مصر من مكان لآخر ومن فترة لأخرى من حيث:",
+      promptEn: "Climate conditions in Egypt differ from place to place and time to time in terms of:",
+      options: [
+        "الحرارة والرياح والأمطار",
+        "الطول والعرض والارتفاع",
+        "المعادن والطاقة والمياه",
+        "الكتابة والزراعة والتجارة"
+      ],
+      answer: 0,
+      hintAr: "عناصر المناخ الثلاثة هي: الحرارة والرياح والأمطار.",
+      hint: "A weather report tracks three elements: temperature (الحرارة), wind (الرياح), and rain (الأمطار).",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 23, printed: 22, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 23 · p. 22", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-06", tier: 1, type: "mcq", presenterTag: "Zone Definition", icon: "compass",
+      prompt: "«مساحة من الأرض لها نفس الخصائص المناخية من حيث الحرارة والرياح والمطر» — هذا تعريف:",
+      promptEn: "'An area of land sharing the same climatic characteristics (temperature, wind, rain)' defines:",
+      options: ["الإقليم المناخي", "الطقس اليومي", "مدار السرطان", "الدورة السنوية"],
+      answer: 0,
+      hintAr: "مساحة لها نفس الخصائص المناخية = الإقليم المناخي.",
+      hint: "Same climate across an area of land = الإقليم المناخي (climatic region).",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 27, printed: 26, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 27 · p. 26", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-07", tier: 1, type: "mcq", presenterTag: "North Coast Report", icon: "rain",
+      prompt: "أي إقليم مناخي يقع في شمال مصر ويتميز بأنه حار جاف صيفًا ودافئ ممطر شتاءً؟",
+      promptEn: "Which climatic region lies in northern Egypt and is hot and dry in summer, warm and rainy in winter?",
+      options: [
+        "إقليم مناخ البحر المتوسط",
+        "الإقليم الصحراوي الحار",
+        "إقليم جبل سانت كاترين",
+        "إقليم وادي النيل فقط"
+      ],
+      answer: 0,
+      hintAr: "الشريط الأخضر الشمالي (حار جاف صيفًا ودافئ ممطر شتاءً) هو إقليم مناخ البحر المتوسط.",
+      hint: "Northern coast along the Mediterranean Sea = إقليم مناخ البحر المتوسط (Mediterranean region).",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-08", tier: 1, type: "mcq", presenterTag: "Majority Zone", icon: "sun",
+      prompt: "يمتد معظم مساحة الأراضي المصرية ضمن أي إقليم مناخي؟",
+      promptEn: "Most of Egypt's land lies within which climatic region?",
+      options: [
+        "الإقليم الصحراوي الحار",
+        "إقليم مناخ البحر المتوسط",
+        "الإقليم الجبلي الجليدي",
+        "الإقليم الاستوائي المطير"
+      ],
+      answer: 0,
+      hintAr: "معظم مساحة مصر تقع ضمن الإقليم الصحراوي الحار (المساحة الصفراء الكبيرة على الخريطة).",
+      hint: "Look at the big yellow-tan area on Egypt's climate map: most of Egypt is الإقليم الصحراوي الحار (Hot Desert).",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-09", tier: 1, type: "mcq", presenterTag: "Rain Check", icon: "rain",
+      prompt: "ندرة الأمطار (التي قد تسقط فجأة على شكل سيول) من الخصائص المناخية التي تميّز:",
+      promptEn: "Scarce rainfall (which may fall suddenly as flash floods) characterizes which region?",
+      options: [
+        "الإقليم الصحراوي الحار",
+        "إقليم مناخ البحر المتوسط",
+        "الساحل الشمالي فقط",
+        "دائرة الاستواء"
+      ],
+      answer: 0,
+      hintAr: "ندرة الأمطار والسيول المفاجئة تميز الإقليم الصحراوي الحار.",
+      hint: "Rare rain + sudden flash floods (سيول) = الإقليم الصحراوي الحار (Hot Desert).",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-10", tier: 1, type: "mcq", presenterTag: "Farm Watch", icon: "rain",
+      prompt: "تعتمد الزراعة في المناطق الشمالية لمصر (إقليم البحر المتوسط) على:",
+      promptEn: "Agriculture in northern Egypt (Mediterranean climatic region) relies on:",
+      options: [
+        "مياه الأمطار الشتوية",
+        "الثلوج الصيفية",
+        "رياح الخماسين",
+        "السيول المفاجئة صيفًا"
+      ],
+      answer: 0,
+      hintAr: "تعتمد الزراعة في إقليم مناخ البحر المتوسط على مياه الأمطار الشتوية.",
+      hint: "The Mediterranean region is warm and rainy in winter — farming there uses winter rainwater (مياه الأمطار الشتوية).",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t1-11", tier: 1, type: "tf", presenterTag: "History Stat", icon: "sun",
+      prompt: "ساعد مناخ مصر الجاف على بقاء الآثار المصرية صامدة عبر آلاف السنين.",
+      promptEn: "True or False: Egypt's dry climate helped preserve ancient Egyptian monuments for thousands of years.",
+      options: ["صواب", "خطأ"],
+      answer: 0,
+      hintAr: "صواب! هذه «حقيقة تاريخية» مذكورة بجانب خريطة المناخ ص ٢٧.",
+      hint: "True (صواب)! That's a Historical Fact box right beside the climate map on p. 27.",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-01", tier: 2, type: "mcq", presenterTag: "Factor 1: Globe", icon: "compass",
+      prompt: "أي عامل من العوامل المؤثرة في مناخ مصر هو السبب في وقوع معظم مساحة مصر في الإقليم الصحراوي الحار؟",
+      promptEn: "Which climate factor causes most of Egypt's area to lie in the Hot Desert region?",
+      options: [
+        "الموقع الفلكي",
+        "القرب من البحر المتوسط",
+        "مظاهر السطح والوديان",
+        "هبوب رياح الخماسين"
+      ],
+      answer: 0,
+      hintAr: "الموقع الفلكي لمصر (دوائر العرض) هو السبب في وقوع معظمها بالإقليم الصحراوي الحار.",
+      hint: "Astronomical location (الموقع الفلكي — latitude lines like the Tropic of Cancer) puts most of Egypt in the Hot Desert!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 24, printed: 23, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 24 · p. 23", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-02", tier: 2, type: "mcq", presenterTag: "Factor 2: Sea Breeze", icon: "rain",
+      prompt: "لماذا تتميز المدن الساحلية القريبة من البحر باعتدال درجة حرارتها عن المناطق الداخلية؟",
+      promptEn: "Why do coastal cities near the sea have more moderate temperatures than inland areas?",
+      options: [
+        "بسبب القرب من المسطحات المائية",
+        "بسبب ارتفاعها مثل الجبال",
+        "بسبب هبوب رياح الخماسين",
+        "بسبب وقوعها في جنوب مصر"
+      ],
+      answer: 0,
+      hintAr: "القرب من المسطحات المائية يساعد على اعتدال درجة حرارة المدن الساحلية.",
+      hint: "Being close to bodies of water (القرب من المسطحات المائية) moderates coastal temperatures compared to inland areas.",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 24, printed: 23, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 24 · p. 23", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-03", tier: 2, type: "mcq", presenterTag: "Factor 3: Elevation", icon: "snow",
+      prompt: "وفق عامل «مظاهر السطح»، ماذا يحدث لدرجة الحرارة في المناطق المنخفضة (مثل الوديان) مقارنةً بالمرتفعات؟",
+      promptEn: "According to the landforms factor, how do temperatures in low areas (like valleys) compare to highlands?",
+      options: [
+        "ترتفع في المناطق المنخفضة وتنخفض فوق المرتفعات",
+        "تنخفض في المناطق المنخفضة وترتفع فوق المرتفعات",
+        "تكون متساوية تمامًا على الجبال والوديان",
+        "تتساقط الثلوج في الوديان فقط"
+      ],
+      answer: 0,
+      hintAr: "كلما ارتفعنا قلت الحرارة (الجبال)، وترتفع الحرارة في المناطق المنخفضة مثل الوديان.",
+      hint: "Higher up = colder (like Mount St. Catherine). Lower down (valleys / الوديان) = warmer!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 24, printed: 23, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 24 · p. 23", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-04", tier: 2, type: "mcq", presenterTag: "Annual Kickoff", icon: "calendar", seasonReveal: "all",
+      prompt: "تتعاقب فصول السنة الأربعة على مصر بانتظام بسبب:",
+      promptEn: "Egypt's four seasons succeed one another regularly because of:",
+      options: [
+        "دوران كوكب الأرض حول الشمس مرة كل ٣٦٥ يومًا وربع",
+        "دوران الأرض حول نفسها مرة كل ٢٤ ساعة",
+        "دوران الشمس حول الأرض مرة كل عام",
+        "هبوب رياح الخماسين في الربيع"
+      ],
+      answer: 0,
+      hintAr: "تتعاقب الفصول بسبب دوران كوكب الأرض حول الشمس كل ٣٦٥ يومًا وربع (وليس الشمس حول الأرض!).",
+      hint: "Careful! The EARTH revolves around the SUN every 365.25 days (الدورة السنوية) — NOT the Sun around Earth, and NOT 24 hours!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 26, printed: 25, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-05", tier: 2, type: "mcq", presenterTag: "Winter Start", icon: "snow", seasonReveal: "winter",
+      prompt: "يبدأ فصل الشتاء في مصر يوم ٢١ ديسمبر عندما تتعامد أشعة الشمس على:",
+      promptEn: "Winter begins in Egypt on December 21 when the Sun is perpendicular over the:",
+      options: ["مدار الجدي", "مدار السرطان", "دائرة الاستواء", "خط جرينتش"],
+      answer: 0,
+      hintAr: "٢١ ديسمبر = فصل الشتاء، وتتعامد الشمس على مدار الجدي.",
+      hint: "Dec 21 = Winter in Egypt because the Sun is overhead the southern Tropic of Capricorn (مدار الجدي)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 25, printed: 24, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-06", tier: 2, type: "mcq", presenterTag: "Summer Start", icon: "sun", seasonReveal: "summer",
+      prompt: "تتعامد أشعة الشمس على مدار السرطان يوم ٢١ يونيو، فيبدأ في مصر فصل:",
+      promptEn: "The Sun is perpendicular over the Tropic of Cancer on June 21, starting which season in Egypt?",
+      options: ["الصيف", "الشتاء", "الربيع", "الخريف"],
+      answer: 0,
+      hintAr: "تعامد الشمس على مدار السرطان يوم ٢١ يونيو يبدأ به فصل الصيف في مصر.",
+      hint: "Tropic of Cancer (مدار السرطان) crosses southern Egypt → direct rays on June 21 bring Summer (الصيف)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 25, printed: 24, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-07", tier: 2, type: "mcq", presenterTag: "Equinox Check", icon: "compass", seasonReveal: "spring",
+      prompt: "في فصلي الربيع (٢١ مارس) والخريف (٢٣ سبتمبر) تتعامد أشعة الشمس على:",
+      promptEn: "In Spring (March 21) and Autumn (September 23), the Sun is perpendicular over:",
+      options: ["دائرة الاستواء", "مدار السرطان", "مدار الجدي", "خط جرينتش"],
+      answer: 0,
+      hintAr: "مرتين كل عام (الربيع والخريف) تتعامد أشعة الشمس على دائرة الاستواء.",
+      hint: "Twice a year (Spring & Autumn), the Sun shines straight over the Equator (دائرة الاستواء)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 25, printed: 24, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-08", tier: 2, type: "mcq", presenterTag: "Wind Alert", icon: "wind", seasonReveal: "spring",
+      prompt: "تهب رياح الخماسين المحمَّلة بالرمال والأتربة على مصر في فصل:",
+      promptEn: "Sand-and-dust-laden Khamaseen winds blow over Egypt during which season?",
+      options: ["الربيع", "الشتاء", "الصيف", "الخريف"],
+      answer: 0,
+      hintAr: "رياح الخماسين المحملة بالرمال والأتربة تهب في فصل الربيع.",
+      hint: "Khamaseen (رياح الخماسين) hits during Spring (الربيع — starting March 21)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 26, printed: 25, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-09", tier: 2, type: "mcq", presenterTag: "Autumn Rain Zone", icon: "rain", seasonReveal: "autumn",
+      prompt: "في فصل الخريف (٢٣ سبتمبر) يتميز المناخ بالاعتدال، وقد تسقط الأمطار خاصةً على الجهات الشرقية عند:",
+      promptEn: "Autumn (Sept 23) is moderate, and rain may fall especially in the east near:",
+      options: [
+        "جبال البحر الأحمر وشبه جزيرة سيناء",
+        "الصحراء الغربية وواحة سيوة",
+        "ساحل مرسى مطروح فقط",
+        "جنوب أسوان ومدار السرطان"
+      ],
+      answer: 0,
+      hintAr: "في الخريف قد تسقط الأمطار على الجهات الشرقية عند جبال البحر الأحمر وشبه جزيرة سيناء.",
+      hint: "In autumn, rain may hit the eastern parts near the Red Sea Mountains and Sinai Peninsula (جبال البحر الأحمر وشبه جزيرة سيناء).",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 26, printed: 25, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-10", tier: 2, type: "mcq", presenterTag: "Summer Cool Spots", icon: "thermo", seasonReveal: "summer",
+      prompt: "في فصل الصيف ترتفع الحرارة خاصةً بالمناطق الداخلية والجنوبية، بينما تعتدل فوق:",
+      promptEn: "In summer temperatures are high inland and in the south, while moderate over:",
+      options: [
+        "الجبال والسواحل الشمالية",
+        "الوديان والجنوب",
+        "الصحراء الداخلية فقط",
+        "جنوب أسوان فقط"
+      ],
+      answer: 0,
+      hintAr: "تعتدل درجة الحرارة صيفًا فوق الجبال والسواحل الشمالية.",
+      hint: "To beat the summer heat, head for mountains (high elevation) or northern coasts (near the Mediterranean Sea)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 26, printed: 25, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 26 · p. 25", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t2-11", tier: 2, type: "mcq", presenterTag: "Ancient Calendar", icon: "calendar",
+      prompt: "قسّم المصريون القدماء العام الشمسي إلى ٣٦٥ يومًا، وجعلوا السنة الزراعية كم فصلًا؟",
+      promptEn: "Ancient Egyptians used a 365-day solar calendar and divided the farming year into how many seasons?",
+      options: [
+        "ثلاثة فصول (الفيضان، الزراعة، الحصاد)",
+        "أربعة فصول مناخية",
+        "فصلين فقط (الصيف والشتاء)",
+        "خمسة فصول"
+      ],
+      answer: 0,
+      hintAr: "قسّم المصريون القدماء السنة الزراعية إلى ثلاثة فصول: الفيضان، الزراعة، الحصاد.",
+      hint: "3 farming seasons (ثلاثة فصول): Flood (الفيضان), Planting (الزراعة), and Harvest (الحصاد)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 25, printed: 24, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-01", tier: 3, type: "tap-target", presenterTag: "Map Match: Coastal", icon: "pitch",
+      mapRef: "B01-p28", targetCityAr: "مرسى مطروح", targetZone: "mediterranean",
+      prompt: "المباراة في «مرسى مطروح» على الساحل الشمالي (المنطقة الخضراء في خريطة المناخ ص ٢٧). إلى أي إقليم مناخي تنتمي؟",
+      promptEn: "Match day in Marsa Matruh on the northern coast (green strip on the p. 27 climate map). Which climatic region is it in?",
+      options: ["إقليم البحر المتوسط (المعتدل)", "الإقليم الصحراوي الحار"],
+      answer: 0,
+      hintAr: "مرسى مطروح داخل الشريط الأخضر الشمالي ← إقليم البحر المتوسط (المعتدل).",
+      hint: "Marsa Matruh (مرسى مطروح) sits right inside the narrow green northern strip = Mediterranean region (إقليم البحر المتوسط المعتدل)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 (Climate Map)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-02", tier: 3, type: "tap-target", presenterTag: "Map Trap: Capital", icon: "pitch",
+      mapRef: "B01-p28", targetCityAr: "القاهرة", targetZone: "desert",
+      prompt: "انتبه على الخريطة! المباراة في «القاهرة» جنوب رأس الدلتا. إلى أي إقليم مناخي تنتمي القاهرة على خريطة الكتاب؟",
+      promptEn: "Map trap! Match day in Cairo, just south of the Nile Delta. Which climatic region contains Cairo on the textbook map?",
+      options: ["الإقليم الصحراوي الحار", "إقليم البحر المتوسط (المعتدل)"],
+      answer: 0,
+      hintAr: "فخ الخريطة! الشريط الأخضر على الساحل الشمالي فقط — والقاهرة تقع داخل الإقليم الصحراوي الحار.",
+      hint: "Look closely at B01 p. 27 map! The green Mediterranean strip hugs ONLY the northern coast — Cairo's dot is clearly inside the yellow-tan Hot Desert region (الإقليم الصحراوي الحار)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 (Climate Map)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-03", tier: 3, type: "tap-target", presenterTag: "Map Match: Red Sea", icon: "pitch",
+      mapRef: "B01-p28", targetCityAr: "الغردقة", targetZone: "desert",
+      prompt: "البث المباشر من «الغردقة» على ساحل البحر الأحمر. إلى أي إقليم مناخي تنتمي؟",
+      promptEn: "Live broadcast from Hurghada on the Red Sea coast. Which climatic region is it in?",
+      options: ["الإقليم الصحراوي الحار", "إقليم البحر المتوسط (المعتدل)"],
+      answer: 0,
+      hintAr: "الغردقة على البحر الأحمر تقع ضمن الإقليم الصحراوي الحار على خريطة الكتاب.",
+      hint: "Being near the Red Sea helps moderate its coastal air a bit, BUT on Egypt's climate map Hurghada (الغردقة) is inside the Hot Desert region (الإقليم الصحراوي الحار)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 (Climate Map)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-04", tier: 3, type: "mcq", presenterTag: "Map Match: South & Line", icon: "compass",
+      mapRef: "B01-p28", targetCityAr: "أسوان", hideTropicLabel: true,
+      prompt: "في خريطة المناخ، تقع مدينة «أسوان» في الإقليم الصحراوي الحار، وتقع شمال أي دائرة عرض متقطعة تمر بجنوب مصر؟",
+      promptEn: "On the climate map, Aswan is in the Hot Desert region and lies just north of which dashed latitude line crossing southern Egypt?",
+      options: ["مدار السرطان", "مدار الجدي", "دائرة الاستواء", "خط جرينتش"],
+      answer: 0,
+      hintAr: "الخط المتقطع جنوب أسوان هو مدار السرطان.",
+      hint: "The dashed line right below Aswan (أسوان) is the Tropic of Cancer (مدار السرطان) — also tested as Map 3 item 5 in the Term 1 revision!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 & Revision PDF 1", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-05", tier: 3, type: "mcq", presenterTag: "Revision Map 3 #6", icon: "sun",
+      mapRef: "rev-map3-p1",
+      prompt: "في خريطة المراجعة (رقم ٣)، يشير الرقم (٦) في وسط وجنوب الصحراء الغربية إلى أي إقليم مناخي؟",
+      promptEn: "On Term 1 Revision Map 3, pin #6 in the middle-south Western Desert points to which climatic region?",
+      options: [
+        "الإقليم الصحراوي الحار",
+        "إقليم البحر المتوسط (المعتدل)",
+        "الإقليم الجليدي",
+        "إقليم الغابات المطيرة"
+      ],
+      answer: 0,
+      hintAr: "الرقم (٦) في وسط وجنوب الصحراء الغربية يشير إلى الإقليم الصحراوي الحار.",
+      hint: "Pin #6 is deep in the Western Desert — that's the Hot Desert climatic region (الإقليم الصحراوي الحار)!",
+      source: "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      pdf: 1, printed: null, citeLabel: "Term 1 Revision Map 3 (#6) · PDF 1 / B01 p. 27", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-06", tier: 3, type: "mcq", presenterTag: "City Sort (Ex. Map)", icon: "compass",
+      mapRef: "B01-p29",
+      prompt: "في تدريبات الكتاب (خريطة المدن ص ٢٨)، أي مجموعة من المدن تنتمي كلها إلى «إقليم مناخ البحر المتوسط»؟",
+      promptEn: "From the textbook exercise map (p. 28), which group of cities ALL belong to the Mediterranean climatic region?",
+      options: [
+        "السلوم – الإسكندرية – دمياط – العريش",
+        "المنيا – الخارجة – أسوان – مرسى علم",
+        "الإسكندرية – المنيا – أسوان – دمياط",
+        "القاهرة – الغردقة – أسوان – الخارجة"
+      ],
+      answer: 0,
+      hintAr: "المدن الأربع على الساحل الشمالي (السلوم، الإسكندرية، دمياط، العريش) تنتمي كلها لإقليم البحر المتوسط.",
+      hint: "All 4 northern-coast cities (Sallum, Alexandria, Damietta, Al-Arish) sit along the Mediterranean Sea!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 29, printed: 28, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 29 · p. 28 (Exercise Map)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-07", tier: 3, type: "tf", presenterTag: "Boss Trap: Snow!", icon: "snow", seasonReveal: "winter",
+      prompt: "تتكون الثلوج على قمة جبل سانت كاترين صيفًا.",
+      promptEn: "True or False: Snow forms on the peak of Mount St. Catherine in summer.",
+      options: ["صواب", "خطأ"],
+      answer: 1,
+      hintAr: "خطأ! تتكون الثلوج على جبل سانت كاترين شتاءً وليس صيفًا.",
+      hint: "False (خطأ)! Snow piles up on Mount St. Catherine in WINTER (شتاءً), not summer! Check the two photos on B01 p. 22.",
+      source: "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      pdf: 3, printed: null, citeLabel: "Term 1 Revision Model Answers · PDF 3 (Q3-7) & B01 p. 22", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-08", tier: 3, type: "tf", presenterTag: "Boss Trap: Orbit", icon: "calendar", seasonReveal: "all",
+      prompt: "تستغرق الأرض ٢٤ ساعة لتكمل دورة كاملة حول الشمس.",
+      promptEn: "True or False: Earth takes 24 hours to complete one full revolution around the Sun.",
+      options: ["صواب", "خطأ"],
+      answer: 1,
+      hintAr: "خطأ! ٢٤ ساعة لدوران الأرض حول نفسها، أما حول الشمس فتستغرق ٣٦٥ يومًا وربع.",
+      hint: "False (خطأ)! 24 hours = Earth rotating around ITSELF (day & night). Around the SUN takes 365.25 days (the 4 seasons)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 30, printed: 29, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-2)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-09", tier: 3, type: "tf", presenterTag: "Boss Trap: Equinox", icon: "sun", seasonReveal: "spring",
+      prompt: "يبدأ فصل الربيع في مصر عند تعامد الشمس على مدار السرطان.",
+      promptEn: "True or False: Spring begins in Egypt when the Sun is perpendicular over the Tropic of Cancer.",
+      options: ["صواب", "خطأ"],
+      answer: 1,
+      hintAr: "خطأ! مدار السرطان = الصيف، أما الربيع فيبدأ عند تعامد الشمس على دائرة الاستواء.",
+      hint: "False (خطأ)! Tropic of Cancer = SUMMER (الصيف). Spring begins when the Sun is over the Equator (دائرة الاستواء)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 30, printed: 29, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-4)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-10", tier: 3, type: "tf", presenterTag: "Boss Trap: Autumn", icon: "compass", seasonReveal: "autumn",
+      prompt: "تتعامد الشمس على مدار الجدي خلال فصل الخريف في مصر.",
+      promptEn: "True or False: The Sun is perpendicular over the Tropic of Capricorn during Autumn in Egypt.",
+      options: ["صواب", "خطأ"],
+      answer: 1,
+      hintAr: "خطأ! مدار الجدي = الشتاء، أما الخريف فتتعامد فيه الشمس على دائرة الاستواء.",
+      hint: "False (خطأ)! Tropic of Capricorn = WINTER (الشتاء). Autumn is over the Equator (دائرة الاستواء)!",
+      source: "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+      pdf: 30, printed: 29, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-5)", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-11", tier: 3, type: "mcq", presenterTag: "Dust Storm Alert", icon: "wind", seasonReveal: "spring",
+      prompt: "ما النتائج المترتبة على نشاط رياح الخماسين في فصل الربيع؟",
+      promptEn: "What are the results of active Khamaseen winds in spring?",
+      options: [
+        "إصابة الإنسان ببعض أمراض الجهاز التنفسي وتضر بالمحاصيل الزراعية",
+        "تراكم الثلوج فوق جبل سانت كاترين",
+        "اعتدال الحرارة على السواحل الشمالية طوال العام",
+        "سقوط أمطار شتوية غزيرة على الإقليم الصحراوي"
+      ],
+      answer: 0,
+      hintAr: "تسبب رياح الخماسين أمراض الجهاز التنفسي للإنسان وأضرارًا للمحاصيل الزراعية.",
+      hint: "Khamaseen carries sand & dust → respiratory illnesses in people (أمراض الجهاز التنفسي) and crop damage (أضرار للمحاصيل الزراعية)!",
+      source: "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+      pdf: 6, printed: null, citeLabel: "Term 1 Revision Model Answers · PDF 6 (Q6-6) & B01 p. 25", verifiedBy: "image"
+    },
+    {
+      id: "mwr-t3-12", tier: 3, type: "mcq", presenterTag: "Presenter Twist!", icon: "sun", seasonReveal: "summer",
+      prompt: "ماذا يحدث إذا تعامدت الشمس على مدار السرطان يوم ٢١ مارس؟",
+      promptEn: "What would happen if the Sun were perpendicular over the Tropic of Cancer on March 21?",
+      options: [
+        "يحل فصل الصيف بدلًا من الربيع",
+        "يحل فصل الشتاء بدلًا من الربيع",
+        "يحل فصل الخريف بدلًا من الصيف",
+        "لا يتغير فصل الربيع"
+      ],
+      answer: 0,
+      hintAr: "تعامد الشمس على مدار السرطان يعني قدوم فصل الصيف بدلًا من الربيع!",
+      hint: "Whenever the Sun is perpendicular over the Tropic of Cancer, Egypt gets SUMMER (الصيف) — even if the calendar says March 21!",
+      source: "grade-5/social-studies/toddle/assessment-answers.pdf",
+      pdf: 12, printed: null, citeLabel: "Weekly Assessment Model Answers · PDF 12 (Model ج Q4)", verifiedBy: "image"
+    }
+  ];
+
+  const BADGES = [
+    { id: "first_win", icon: "🏅", name: "First Win", nameAr: "أول فوز" },
+    { id: "weather_rookie", icon: "🌦️", name: "Weather Rookie", nameAr: "مبتدئ الطقس" },
+    { id: "forecast_pro", icon: "📡", name: "Forecast Pro", nameAr: "نجم النشرة" },
+    { id: "climate_captain", icon: "👑", name: "Climate Captain", nameAr: "كابتن المناخ" },
+    { id: "perfect_run", icon: "🌟", name: "Perfect Run", nameAr: "شوط مثالي" }
+  ];
+
+  const TIER_NAMES = {
+    1: { ar: "إحماء — الجولة ١", en: "Warm-Up" },
+    2: { ar: "الشوط الأساسي — الجولة ٢", en: "Core Match" },
+    3: { ar: "النهائي — الجولة ٣", en: "Boss Finale" }
+  };
+
+  const OPT_KEYS_AR = ["أ", "ب", "ج", "د"];
+
+  // Original inline SVG weather icons (all explicit style="direction: ltr;")
+  const ICONS = {
+    sun: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><circle cx="24" cy="24" r="10" fill="#f5c542" stroke="#9e6d00" stroke-width="2"/><g stroke="#d99400" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="4" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="44"/><line x1="4" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="44" y2="24"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="34" y1="34" x2="38" y2="38"/><line x1="38" y1="10" x2="34" y2="14"/><line x1="14" y1="34" x2="10" y2="38"/></g></svg>`,
+    "sun-cloud": `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><circle cx="19" cy="18" r="8" fill="#f5c542" stroke="#9e6d00" stroke-width="1.8"/><path d="M16,35 H35 C39,35 41,32 41,29 C41,26 39,24 36,24 C35,19 31,16 26,16 C21,16 17,20 17,25 C14,25 11,27 11,30 C11,33 13,35 16,35 Z" fill="#dbeafe" stroke="#2c5f8a" stroke-width="2"/></svg>`,
+    rain: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><path d="M12,28 H36 C40,28 42,25 42,21 C42,18 40,15 36,15 C35,10 30,7 25,7 C19,7 14,11 14,17 C10,17 7,20 7,23 C7,26 9,28 12,28 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><g stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"><line x1="16" y1="33" x2="14" y2="41"/><line x1="25" y1="33" x2="23" y2="41"/><line x1="34" y1="33" x2="32" y2="41"/></g></svg>`,
+    snow: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><polygon points="4,40 21,12 38,40" fill="#64748b" stroke="#1e293b" stroke-width="2"/><polygon points="20,40 31,20 44,40" fill="#475569" stroke="#1e293b" stroke-width="2"/><polygon points="15.2,21.5 21,12 26.8,21.5 23,19.5 21,22 18.5,19.5" fill="#fff"/><polygon points="27.2,27 31,20 35,27 31.8,25.5" fill="#fff"/><circle cx="11" cy="11" r="2.2" fill="#93c5fd"/><circle cx="37" cy="10" r="2.5" fill="#93c5fd"/></svg>`,
+    wind: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><path d="M5,19 H31 C35,19 37,16 37,13 C37,10 34,8 31,8 C28,8 26,10 26,12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><path d="M5,27 H36 C40,27 42,30 42,33 C42,36 39,38 36,38 C33,38 31,36 31,34" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#d97706"/><circle cx="20" cy="35" r="2.2" fill="#b45309"/><circle cx="40" cy="19" r="1.8" fill="#d97706"/></svg>`,
+    compass: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#0b1c2c" stroke-width="2.4"/><polygon points="24,10 29,24 24,22 19,24" fill="#e8553d"/><polygon points="24,38 29,24 24,26 19,24" fill="#334155"/><circle cx="24" cy="24" r="3" fill="#f5c542" stroke="#0b1c2c" stroke-width="1.2"/></svg>`,
+    thermo: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><path d="M20,9 A4,4 0 0,1 28,9 V28 A8,8 0 1,1 20,28 Z" fill="#fff" stroke="#1e293b" stroke-width="2.2"/><circle cx="24" cy="34" r="5" fill="#e8553d"/><rect x="22" y="17" width="4" height="17" rx="2" fill="#e8553d"/><line x1="31" y1="13" x2="36" y2="13" stroke="#1e293b" stroke-width="2"/><line x1="31" y1="19" x2="35" y2="19" stroke="#1e293b" stroke-width="2"/><line x1="31" y1="25" x2="36" y2="25" stroke="#1e293b" stroke-width="2"/></svg>`,
+    calendar: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><rect x="7" y="11" width="34" height="30" rx="5" fill="#fff" stroke="#0b1c2c" stroke-width="2.2"/><rect x="7" y="11" width="34" height="10" rx="4" fill="#166534"/><line x1="16" y1="6" x2="16" y2="14" stroke="#0b1c2c" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="6" x2="32" y2="14" stroke="#0b1c2c" stroke-width="3" stroke-linecap="round"/><rect x="14" y="26" width="6" height="5" rx="1" fill="#f5c542"/><rect x="22" y="26" width="6" height="5" rx="1" fill="#b8d84d"/><rect x="30" y="26" width="5" height="5" rx="1" fill="#7cc9f2"/></svg>`,
+    pitch: `<svg viewBox="0 0 48 48" width="42" height="42" style="direction: ltr;"><rect x="5" y="10" width="38" height="28" rx="4" fill="#16804a" stroke="#0b1c2c" stroke-width="2.2"/><line x1="24" y1="10" x2="24" y2="38" stroke="#fff" stroke-width="1.8"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="5" y="17" width="7" height="14" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="36" y="17" width="7" height="14" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`
+  };
+
+  // City coordinates on B01 p. 28 SVG
+  const CITY_COORDS_P28 = {
+    "مرسى مطروح": { x: 114, y: 52 },
+    "القاهرة": { x: 220, y: 96 },
+    "الغردقة": { x: 285, y: 174 },
+    "أسوان": { x: 247, y: 283 }
+  };
+
+  // Safe localStorage helpers
+  function defaultProgress() {
+    return {
+      bestScore: 0,
+      bestAccuracy: 0,
+      tiersCompleted: [false, false, false],
+      badges: [],
+      streakBest: 0,
+      totalPlayed: 0,
+      lastPlayed: ""
+    };
+  }
+
+  function loadProgress() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultProgress();
+      const parsed = JSON.parse(raw);
+      return {
+        bestScore: Number(parsed.bestScore) || 0,
+        bestAccuracy: Number(parsed.bestAccuracy) || 0,
+        tiersCompleted: Array.isArray(parsed.tiersCompleted) && parsed.tiersCompleted.length === 3
+          ? parsed.tiersCompleted.map(Boolean)
+          : [false, false, false],
+        badges: Array.isArray(parsed.badges) ? parsed.badges.filter(b => typeof b === "string") : [],
+        streakBest: Number(parsed.streakBest) || 0,
+        totalPlayed: Number(parsed.totalPlayed) || 0,
+        lastPlayed: typeof parsed.lastPlayed === "string" ? parsed.lastPlayed : ""
+      };
+    } catch {
+      return defaultProgress();
+    }
+  }
+
+  function saveProgress(prog) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prog));
+    } catch {
+      // Ignore storage quota or file:// restrictions silently
+    }
+  }
+
+  // Web Audio API synth SFX (no external audio files; OFF by default)
+  let audioCtx = null;
+  function playSfx(kind) {
+    if (!state.soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      if (kind === "correct") {
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.26);
+        });
+      } else if (kind === "wrong") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.1, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.27);
+      } else if (kind === "whistle") {
+        // Short stadium full-time whistle chirp
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(2480, now);
+        osc.frequency.linearRampToValueAtTime(2650, now + 0.08);
+        osc.frequency.linearRampToValueAtTime(2460, now + 0.16);
+        osc.frequency.linearRampToValueAtTime(2680, now + 0.28);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } else if (kind === "click") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(640, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+    } catch {
+      // Audio playback errors must never break gameplay
+    }
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildPreparedQuestion(item) {
+    const indexed = item.options.map((text, origIdx) => ({ text, isCorrect: origIdx === item.answer }));
+    // Keep True/False fixed as [صواب, خطأ]; shuffle MCQ and tap-target so answer is never predictable
+    const ordered = item.type === "tf" ? indexed : shuffleArray(indexed);
+    return {
+      item,
+      options: ordered,
+      correctIndex: ordered.findIndex(o => o.isCorrect)
+    };
+  }
+
+  // App state
+  const state = {
+    progress: loadProgress(),
+    tier: 1,
+    soundOn: false,
+    chillOn: true,
+    transOn: true,
+    inRematch: false,
+    queue: [],
+    qIndex: 0,
+    score: 0,
+    streak: 0,
+    bestRunStreak: 0,
+    firstTryCorrect: 0,
+    roundMissed: [],
+    answered: false,
+    dialUserOpen: false,
+    timerSec: 45,
+    timerId: null
+  };
+
+  // DOM refs
+  const els = {
+    soundToggle: document.getElementById("soundToggle"),
+    soundState: document.getElementById("soundState"),
+    chillToggle: document.getElementById("chillToggle"),
+    chillState: document.getElementById("chillState"),
+    transToggle: document.getElementById("transToggle"),
+    transState: document.getElementById("transState"),
+    scoreVal: document.getElementById("scoreVal"),
+    streakVal: document.getElementById("streakVal"),
+    clockPill: document.getElementById("clockPill"),
+    clockText: document.getElementById("clockText"),
+    roundLabel: document.getElementById("roundLabel"),
+    qCounter: document.getElementById("qCounter"),
+    progressFill: document.getElementById("progressFill"),
+    tierBtns: Array.from(document.querySelectorAll(".tier-btn")),
+    playView: document.getElementById("playView"),
+    summaryView: document.getElementById("summaryView"),
+    onAirPill: document.getElementById("onAirPill"),
+    onAirText: document.getElementById("onAirText"),
+    presenterTag: document.getElementById("presenterTag"),
+    topicIconBox: document.getElementById("topicIconBox"),
+    promptAr: document.getElementById("promptAr"),
+    promptEn: document.getElementById("promptEn"),
+    citeLabel: document.getElementById("citeLabel"),
+    qTypeChip: document.getElementById("qTypeChip"),
+    mapTapCallout: document.getElementById("mapTapCallout"),
+    optionsGrid: document.getElementById("optionsGrid"),
+    feedback: document.getElementById("feedback"),
+    feedbackHead: document.getElementById("feedbackHead"),
+    feedbackAr: document.getElementById("feedbackAr"),
+    feedbackEn: document.getElementById("feedbackEn"),
+    nextBtn: document.getElementById("nextBtn"),
+    nextBtnAr: document.getElementById("nextBtnAr"),
+    nextBtnEn: document.getElementById("nextBtnEn"),
+    // Map
+    mapTitleAr: document.getElementById("mapTitleAr"),
+    mapBadge: document.getElementById("mapBadge"),
+    zoneMed: document.getElementById("zoneMed"),
+    zoneDesert: document.getElementById("zoneDesert"),
+    tropicLine: document.getElementById("tropicLine"),
+    tropicLabel: document.getElementById("tropicLabel"),
+    mapPulseLayer: document.getElementById("mapPulseLayer"),
+    p28CitiesLayer: document.getElementById("p28CitiesLayer"),
+    p29CitiesLayer: document.getElementById("p29CitiesLayer"),
+    revMapPinLayer: document.getElementById("revMapPinLayer"),
+    mapLegend: document.getElementById("mapLegend"),
+    mapCaption: document.getElementById("mapCaption"),
+    // Sun-dial
+    dialToggle: document.getElementById("dialToggle"),
+    dialArrow: document.getElementById("dialArrow"),
+    dialBody: document.getElementById("dialBody"),
+    dialMaskNote: document.getElementById("dialMaskNote"),
+    seasonsGrid: document.getElementById("seasonsGrid"),
+    // Summary
+    summaryEmoji: document.getElementById("summaryEmoji"),
+    summaryTitleAr: document.getElementById("summaryTitleAr"),
+    summarySubEn: document.getElementById("summarySubEn"),
+    sumScore: document.getElementById("sumScore"),
+    sumAccuracy: document.getElementById("sumAccuracy"),
+    sumStreak: document.getElementById("sumStreak"),
+    badgesGrid: document.getElementById("badgesGrid"),
+    rematchBtn: document.getElementById("rematchBtn"),
+    rematchBtnLabel: document.getElementById("rematchBtnLabel"),
+    playAgainBtn: document.getElementById("playAgainBtn"),
+    nextTierBtn: document.getElementById("nextTierBtn"),
+    nextTierLabel: document.getElementById("nextTierLabel")
+  };
+
+  function renderSeasonsChips(activeId) {
+    els.seasonsGrid.innerHTML = "";
+    SEASONS_TABLE.seasons.forEach(s => {
+      const card = document.createElement("div");
+      card.className = "season-chip" + (activeId === s.id || activeId === "all" ? " active-season" : "");
+      card.innerHTML = `
+        <strong class="ar" lang="ar" dir="rtl">${s.icon} ${s.nameAr}</strong>
+        <span class="meta ar" lang="ar" dir="rtl">يبدأ: ${s.startDateAr}</span>
+        <span class="meta ar" lang="ar" dir="rtl">تعامد: ${s.sunPerpendicularAr}</span>
+        <span class="meta en trans">${s.nameEn} · ${s.startDateEn} · ${s.sunPerpendicularEn}</span>
+      `;
+      els.seasonsGrid.appendChild(card);
+    });
+  }
+
+  function updateTierButtons() {
+    els.tierBtns.forEach(btn => {
+      const t = Number(btn.getAttribute("data-tier"));
+      btn.setAttribute("aria-pressed", String(t === state.tier));
+      const mark = document.getElementById(`tierDone${t}`);
+      if (mark) mark.hidden = !state.progress.tiersCompleted[t - 1];
+    });
+  }
+
+  function stopClock() {
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function updateClockUi() {
+    if (state.chillOn) {
+      els.clockPill.classList.remove("extra-time");
+      els.clockText.textContent = "☕ Untimed";
+      return;
+    }
+    if (state.timerSec > 0) {
+      const s = String(state.timerSec).padStart(2, "0");
+      els.clockPill.classList.remove("extra-time");
+      els.clockText.textContent = `⏱️ 00:${s}`;
+    } else {
+      els.clockPill.classList.add("extra-time");
+      els.clockText.textContent = "⏱️ Extra Time";
+    }
+  }
+
+  function startClock() {
+    stopClock();
+    if (state.chillOn || !els.summaryView.hidden) {
+      updateClockUi();
+      return;
+    }
+    state.timerSec = 45;
+    updateClockUi();
+    state.timerId = setInterval(() => {
+      if (state.answered || state.chillOn) return;
+      state.timerSec = Math.max(0, state.timerSec - 1);
+      updateClockUi();
+    }, 1000);
+  }
+
+  function updateScoreboard() {
+    els.scoreVal.textContent = String(state.score);
+    els.streakVal.textContent = String(state.streak);
+    const total = state.queue.length || 1;
+    const shownIdx = Math.min(state.qIndex + 1, total);
+    els.qCounter.textContent = `${shownIdx} / ${total}`;
+    const pct = state.answered
+      ? Math.round(((state.qIndex + 1) / total) * 100)
+      : Math.round((state.qIndex / total) * 100);
+    els.progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    els.roundLabel.textContent = state.inRematch
+      ? `إعادة المحاولة في الفائتة (${total})`
+      : TIER_NAMES[state.tier].ar;
+  }
+
+  function clearMapInteractivity() {
+    [els.zoneMed, els.zoneDesert].forEach(z => {
+      z.classList.remove("map-zone-interactive");
+      z.removeAttribute("role");
+      z.removeAttribute("tabindex");
+      z.removeAttribute("aria-label");
+      z.dataset.zoneChoice = "";
+    });
+  }
+
+  function updateRadarMap(item, revealed) {
+    clearMapInteractivity();
+    els.mapPulseLayer.innerHTML = "";
+    els.revMapPinLayer.style.display = "none";
+    els.p28CitiesLayer.style.display = "inline";
+    els.p29CitiesLayer.style.display = "none";
+    els.zoneMed.setAttribute("fill", "#b8d84d");
+    els.zoneDesert.setAttribute("fill", "#f7e29a");
+    els.tropicLabel.style.display = item.hideTropicLabel && !revealed ? "none" : "inline";
+    els.mapTitleAr.textContent = "رادار مناخ مصر";
+    els.mapBadge.textContent = "B01 · p. 27";
+    els.mapBadge.classList.remove("ex-map");
+    els.mapCaption.textContent = "خريطة (١) الإقليمان المناخيان الرئيسيان في مصر (الكتاب المدرسي ص ٢٧ / PDF 28).";
+
+    // Handle p. 29 uncolored exercise map separation cleanly
+    if (item.mapRef === "B01-p29") {
+      els.p28CitiesLayer.style.display = "none";
+      els.p29CitiesLayer.style.display = "inline";
+      els.mapTitleAr.textContent = "خريطة التدريبات (٨ مدن)";
+      els.mapBadge.textContent = "Ex. Map · PDF 29 · p. 28";
+      els.mapBadge.classList.add("ex-map");
+      els.mapCaption.textContent = "خريطة تدريبات الكتاب غير الملوَّنة (ص ٢٨ / PDF 29) — مستقلّة عن مدن ص ٢٧.";
+
+      if (!revealed) {
+        els.zoneMed.setAttribute("fill", "#ebe5cf");
+        els.zoneDesert.setAttribute("fill", "#ebe5cf");
+        els.p29CitiesLayer.querySelectorAll("circle").forEach(c => c.setAttribute("fill", "#334155"));
+      } else {
+        els.zoneMed.setAttribute("fill", "#b8d84d");
+        els.zoneDesert.setAttribute("fill", "#f7e29a");
+        els.p29CitiesLayer.querySelectorAll('[data-p29="med"] circle').forEach(c => c.setAttribute("fill", "#265c0e"));
+        els.p29CitiesLayer.querySelectorAll('[data-p29="desert"] circle').forEach(c => c.setAttribute("fill", "#a65900"));
+      }
+      return;
+    }
+
+    // Handle Revision Map 3 pin #6
+    if (item.mapRef === "rev-map3-p1") {
+      els.revMapPinLayer.style.display = "inline";
+      els.mapTitleAr.textContent = "خريطة المراجعة (رقم ٣)";
+      els.mapBadge.textContent = "Rev Map 3 · PDF 1";
+      els.mapBadge.classList.add("ex-map");
+      els.mapCaption.textContent = "الرقم (٦) في وسط وجنوب الصحراء الغربية — خريطة المراجعة (٣).";
+      if (!revealed) {
+        els.zoneMed.setAttribute("fill", "#e8e3cf");
+        els.zoneDesert.setAttribute("fill", "#e8e3cf");
+      } else {
+        els.zoneMed.setAttribute("fill", "#b8d84d");
+        els.zoneDesert.setAttribute("fill", "#f7e29a");
+      }
+      return;
+    }
+
+    // Highlight active city pin with neutral broadcast radar ring (no answer color spoil)
+    if (item.targetCityAr && CITY_COORDS_P28[item.targetCityAr]) {
+      const { x, y } = CITY_COORDS_P28[item.targetCityAr];
+      els.mapPulseLayer.innerHTML = `
+        <circle class="city-pulse" cx="${x}" cy="${y}" r="11" fill="none" stroke="#e8553d" stroke-width="3"/>
+        <circle cx="${x}" cy="${y}" r="9.5" fill="none" stroke="#0b1c2c" stroke-width="2" stroke-dasharray="3,2"/>
+      `;
+    }
+
+    // Enable interactive zone click during tap-target questions before answering
+    if (item.type === "tap-target" && !revealed) {
+      els.zoneMed.classList.add("map-zone-interactive");
+      els.zoneMed.setAttribute("role", "button");
+      els.zoneMed.setAttribute("tabindex", "0");
+      els.zoneMed.setAttribute("aria-label", "Choose Mediterranean climatic region (إقليم البحر المتوسط المعتدل)");
+      els.zoneMed.dataset.zoneChoice = "إقليم البحر المتوسط (المعتدل)";
+
+      els.zoneDesert.classList.add("map-zone-interactive");
+      els.zoneDesert.setAttribute("role", "button");
+      els.zoneDesert.setAttribute("tabindex", "0");
+      els.zoneDesert.setAttribute("aria-label", "Choose Hot Desert climatic region (الإقليم الصحراوي الحار)");
+      els.zoneDesert.dataset.zoneChoice = "الإقليم الصحراوي الحار";
+    }
+  }
+
+  function updateSunDialForQuestion(item, revealed) {
+    if (item.seasonReveal) {
+      if (!revealed) {
+        // Mask spoilable details while active question is unanswered
+        els.dialBody.classList.add("spoiler-masked");
+        els.dialMaskNote.hidden = false;
+        renderSeasonsChips(null);
+      } else {
+        els.dialBody.classList.remove("spoiler-masked");
+        els.dialMaskNote.hidden = true;
+        renderSeasonsChips(item.seasonReveal);
+        if (state.dialUserOpen) {
+          els.dialBody.hidden = false;
+          els.dialToggle.setAttribute("aria-expanded", "true");
+          els.dialArrow.textContent = "▲";
+        }
+      }
+    } else {
+      els.dialBody.classList.remove("spoiler-masked");
+      els.dialMaskNote.hidden = true;
+      renderSeasonsChips(null);
+    }
+  }
+
+  function renderQuestion() {
+    if (state.qIndex >= state.queue.length) {
+      finishRound();
+      return;
+    }
+
+    const q = state.queue[state.qIndex];
+    const item = q.item;
+    state.answered = false;
+
+    els.playView.hidden = false;
+    els.summaryView.hidden = true;
+
+    els.onAirPill.classList.toggle("rematch-mode", state.inRematch);
+    els.onAirText.textContent = state.inRematch ? "REMATCH" : "ON AIR";
+    els.presenterTag.textContent = item.presenterTag;
+    els.topicIconBox.innerHTML = ICONS[item.icon] || ICONS.compass;
+    els.promptAr.textContent = item.prompt;
+    els.promptEn.textContent = item.promptEn;
+    els.citeLabel.textContent = item.citeLabel;
+    els.qTypeChip.textContent = item.type === "tf" ? "TRUE / FALSE" : item.type === "tap-target" ? "MAP TAP" : "MCQ";
+    els.mapTapCallout.hidden = item.type !== "tap-target";
+
+    els.feedback.hidden = true;
+    els.feedback.className = "feedback";
+    els.nextBtn.hidden = true;
+
+    els.optionsGrid.innerHTML = "";
+    els.optionsGrid.className = "options-grid" + (item.type === "tf" ? " tf-grid" : "");
+
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.dataset.idx = String(idx);
+      const badgeText = item.type === "tf"
+        ? (opt.text === "صواب" ? "✓" : "✗")
+        : OPT_KEYS_AR[idx] || String(idx + 1);
+      btn.innerHTML = `
+        <span class="opt-key" aria-hidden="true">${badgeText}</span>
+        <span class="opt-label ar" lang="ar" dir="rtl">${opt.text}</span>
+      `;
+      btn.addEventListener("click", () => handleAnswer(idx));
+      els.optionsGrid.appendChild(btn);
+    });
+
+    updateScoreboard();
+    updateRadarMap(item, false);
+    updateSunDialForQuestion(item, false);
+    startClock();
+  }
+
+  function handleAnswer(chosenIdx) {
+    if (state.answered) return;
+    state.answered = true;
+    stopClock();
+
+    const q = state.queue[state.qIndex];
+    const item = q.item;
+    const isCorrect = chosenIdx === q.correctIndex;
+
+    const btns = Array.from(els.optionsGrid.querySelectorAll(".option-btn"));
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.correctIndex) {
+        b.classList.add("is-correct");
+      } else if (i === chosenIdx && !isCorrect) {
+        b.classList.add("is-wrong");
+      } else {
+        b.classList.add("is-dim");
+      }
+    });
+
+    if (isCorrect) {
+      playSfx("correct");
+      const pts = state.inRematch ? 5 : 10;
+      state.score += pts;
+      state.streak += 1;
+      if (state.streak > state.bestRunStreak) state.bestRunStreak = state.streak;
+      if (!state.inRematch) state.firstTryCorrect += 1;
+      els.feedback.className = "feedback correct";
+      els.feedbackHead.innerHTML = `<span>⚽</span><span class="ar" lang="ar" dir="rtl">هدف رائع! إجابة صحيحة (+${pts})</span> <span class="en trans">· Great Call!</span>`;
+    } else {
+      playSfx("wrong");
+      state.streak = 0;
+      if (!state.roundMissed.some(m => m.id === item.id)) {
+        state.roundMissed.push(item);
+      }
+      els.feedback.className = "feedback wrong";
+      els.feedbackHead.innerHTML = `<span>💡</span><span class="ar" lang="ar" dir="rtl">قريبة! لنراجع المعلومة معًا</span> <span class="en trans">· Close! Added to Rematch</span>`;
+    }
+
+    els.feedbackAr.textContent = item.hintAr || "";
+    els.feedbackEn.textContent = item.hint || "";
+    els.feedback.hidden = false;
+
+    const isLast = state.qIndex + 1 >= state.queue.length;
+    els.nextBtnAr.textContent = isLast ? "صافرة النهاية والنتيجة" : "السؤال التالي";
+    els.nextBtnEn.textContent = isLast ? "Full-Time Summary →" : "Next →";
+    els.nextBtn.hidden = false;
+
+    updateScoreboard();
+    updateRadarMap(item, true);
+    updateSunDialForQuestion(item, true);
+  }
+
+  function handleZoneMapClick(zoneChoice) {
+    if (!zoneChoice || state.answered) return;
+    const q = state.queue[state.qIndex];
+    if (!q || q.item.type !== "tap-target") return;
+    const idx = q.options.findIndex(o => o.text === zoneChoice);
+    if (idx >= 0) handleAnswer(idx);
+  }
+
+  function advanceQuestion() {
+    if (!state.answered) return;
+    playSfx("click");
+    state.qIndex += 1;
+    renderQuestion();
+  }
+
+  function renderBadges() {
+    els.badgesGrid.innerHTML = "";
+    BADGES.forEach(b => {
+      const unlocked = state.progress.badges.includes(b.id);
+      const tile = document.createElement("div");
+      tile.className = "badge-tile" + (unlocked ? " unlocked" : "");
+      tile.innerHTML = `
+        <span class="b-ico" aria-hidden="true">${b.icon}</span>
+        <span class="b-name">${b.name}</span>
+        <span class="b-ar ar" lang="ar" dir="rtl">${b.nameAr}</span>
+      `;
+      els.badgesGrid.appendChild(tile);
+    });
+  }
+
+  function finishRound() {
+    stopClock();
+    playSfx("whistle");
+
+    const total = state.queue.length || 1;
+    const accuracy = state.inRematch
+      ? Math.round(((total - state.roundMissed.length) / total) * 100)
+      : Math.round((state.firstTryCorrect / total) * 100);
+
+    // Update persistent progress
+    const p = state.progress;
+    if (!state.inRematch) {
+      p.totalPlayed += 1;
+      p.tiersCompleted[state.tier - 1] = true;
+      if (!p.badges.includes("first_win")) p.badges.push("first_win");
+      if (state.tier === 1 && !p.badges.includes("weather_rookie")) p.badges.push("weather_rookie");
+      if (state.tier === 2 && !p.badges.includes("forecast_pro")) p.badges.push("forecast_pro");
+      if (state.tier === 3 && !p.badges.includes("climate_captain")) p.badges.push("climate_captain");
+      if (state.roundMissed.length === 0 && !p.badges.includes("perfect_run")) p.badges.push("perfect_run");
+    }
+    if (state.score > p.bestScore) p.bestScore = state.score;
+    if (accuracy > p.bestAccuracy) p.bestAccuracy = accuracy;
+    if (state.bestRunStreak > p.streakBest) p.streakBest = state.bestRunStreak;
+    p.lastPlayed = new Date().toISOString().slice(0, 10);
+    saveProgress(p);
+    updateTierButtons();
+
+    // Update summary UI
+    els.playView.hidden = true;
+    els.summaryView.hidden = false;
+
+    const missedCount = state.roundMissed.length;
+    if (missedCount === 0) {
+      els.summaryEmoji.textContent = "🏆";
+      els.summaryTitleAr.textContent = state.inRematch
+        ? "ممتاز! أصلحت كل الأسئلة الفائتة!"
+        : "شوط مثالي! كل التوقعات صحيحة!";
+      els.summarySubEn.textContent = state.inRematch
+        ? "Rematch complete! Zero missed questions remaining."
+        : "Perfect broadcast! Every single forecast hit the back of the net.";
+    } else {
+      els.summaryEmoji.textContent = "🎙️";
+      els.summaryTitleAr.textContent = `صافرة النهاية! أحسنت يا مذيع المباراة`;
+      els.summarySubEn.textContent = `You can replay ${missedCount} missed question(s) in a quick Rematch round.`;
+    }
+
+    els.sumScore.textContent = String(state.score);
+    els.sumAccuracy.textContent = `${accuracy}%`;
+    els.sumStreak.textContent = String(state.bestRunStreak);
+    renderBadges();
+
+    if (missedCount > 0) {
+      els.rematchBtn.hidden = false;
+      els.rematchBtnLabel.textContent = `إعادة المحاولة في الأسئلة الفائتة (${missedCount})`;
+    } else {
+      els.rematchBtn.hidden = true;
+    }
+
+    if (state.tier < 3) {
+      els.nextTierBtn.hidden = false;
+      els.nextTierLabel.textContent = `الجولة ${state.tier + 1}: ${TIER_NAMES[state.tier + 1].ar}`;
+    } else {
+      els.nextTierBtn.hidden = true;
+    }
+  }
+
+  function startTier(tierNum) {
+    state.tier = tierNum;
+    state.inRematch = false;
+    const tierItems = ITEMS.filter(it => it.tier === tierNum);
+    state.queue = shuffleArray(tierItems).map(buildPreparedQuestion);
+    state.qIndex = 0;
+    state.score = 0;
+    state.streak = 0;
+    state.bestRunStreak = 0;
+    state.firstTryCorrect = 0;
+    state.roundMissed = [];
+    updateTierButtons();
+    renderQuestion();
+  }
+
+  function startRematch() {
+    if (state.roundMissed.length === 0) return;
+    playSfx("click");
+    const missedCopy = state.roundMissed.slice();
+    state.inRematch = true;
+    state.queue = shuffleArray(missedCopy).map(buildPreparedQuestion);
+    state.qIndex = 0;
+    state.streak = 0;
+    state.roundMissed = [];
+    renderQuestion();
+  }
+
+  // Event bindings
+  els.soundToggle.addEventListener("click", () => {
+    state.soundOn = !state.soundOn;
+    els.soundToggle.setAttribute("aria-pressed", String(state.soundOn));
+    els.soundState.textContent = state.soundOn ? "ON" : "OFF";
+    if (state.soundOn) playSfx("click");
+  });
+
+  els.chillToggle.addEventListener("click", () => {
+    state.chillOn = !state.chillOn;
+    els.chillToggle.setAttribute("aria-pressed", String(state.chillOn));
+    els.chillState.textContent = state.chillOn ? "ON" : "OFF";
+    if (state.chillOn) {
+      stopClock();
+      updateClockUi();
+    } else if (!state.answered && !els.playView.hidden) {
+      startClock();
+    }
+    playSfx("click");
+  });
+
+  els.transToggle.addEventListener("click", () => {
+    state.transOn = !state.transOn;
+    els.transToggle.setAttribute("aria-pressed", String(state.transOn));
+    els.transState.textContent = state.transOn ? "ON" : "OFF";
+    document.body.classList.toggle("hide-trans", !state.transOn);
+    playSfx("click");
+  });
+
+  els.tierBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      playSfx("click");
+      startTier(Number(btn.getAttribute("data-tier")));
+    });
+  });
+
+  els.nextBtn.addEventListener("click", advanceQuestion);
+  els.rematchBtn.addEventListener("click", startRematch);
+  els.playAgainBtn.addEventListener("click", () => {
+    playSfx("click");
+    startTier(state.tier);
+  });
+  els.nextTierBtn.addEventListener("click", () => {
+    playSfx("click");
+    startTier(Math.min(3, state.tier + 1));
+  });
+
+  els.dialToggle.addEventListener("click", () => {
+    const isHidden = els.dialBody.hidden;
+    state.dialUserOpen = isHidden;
+    els.dialBody.hidden = !isHidden;
+    els.dialToggle.setAttribute("aria-expanded", String(isHidden));
+    els.dialArrow.textContent = isHidden ? "▲" : "▼";
+    playSfx("click");
+  });
+
+  // Map zone click & keyboard support
+  [els.zoneMed, els.zoneDesert].forEach(z => {
+    z.addEventListener("click", () => handleZoneMapClick(z.dataset.zoneChoice));
+    z.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleZoneMapClick(z.dataset.zoneChoice);
+      }
+    });
+  });
+
+  // Keyboard shortcuts (1-4 choose, Enter advance)
+  document.addEventListener("keydown", e => {
+    if (els.playView.hidden) return;
+    if (!state.answered && ["1", "2", "3", "4"].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      const btn = els.optionsGrid.querySelector(`.option-btn[data-idx="${idx}"]`);
+      if (btn && !btn.disabled) {
+        e.preventDefault();
+        btn.click();
+      }
+    } else if (state.answered && e.key === "Enter" && document.activeElement !== els.nextBtn) {
+      e.preventDefault();
+      advanceQuestion();
+    }
+  });
+
+  // Init
+  renderSeasonsChips(null);
+  startTier(1);
+})();
+</script>
+</body>
+</html>

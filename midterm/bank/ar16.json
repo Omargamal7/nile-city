@@ -1,0 +1,123 @@
+{
+ "title": "Decode the team radio",
+ "topic": "لغة النصر وحروف الجر والهمزة",
+ "hook": "If a coach radios a message, how can one tiny Arabic word tell you what it is made of?",
+ "teach": "Imagine telling a friend that a code is made of words. The little word meaning of links the code to its pieces. In Arabic, a noun after this linking word often has a small stroke underneath its last letter. Try spotting that pair in the passage. Then find the verb for speaking and ask who does it. You just found the subject.",
+ "arabic": "يَتَحَدَّثُ الْمُثَقَّفُ لُغَاتٍ مُخْتَلِفَةً. وَاللُّغَةُ مَجْمُوعَةٌ مِنَ الْكَلِمَاتِ وَالرُّمُوزِ وَالْأَصْوَاتِ.",
+ "meaning": "An educated person speaks different languages. Language is a collection of words, symbols and sounds.",
+ "words": [
+  [
+   "مِنْ",
+   "from or of"
+  ],
+  [
+   "المُثَقَّف",
+   "an educated person"
+  ],
+  [
+   "جُزْء",
+   "part"
+  ]
+ ],
+ "items": [
+  [
+   "ب • من فقرة ص١٥، استخرج حرف جر.",
+   "مِنْ في «مجموعةٌ من الكلماتِ».",
+   "Look between ‘a collection’ and ‘words’. The small word مِنْ connects the two ideas."
+  ],
+  [
+   "ب • استخرج اسمًا مجرورًا.",
+   "الكلماتِ، اسم مجرور بمِنْ، وعلامة جرّه الكسرة.",
+   "Start with مِنْ and read the next noun. Here the small stroke underneath the final ت marks the genitive."
+  ],
+  [
+   "ب • استخرج جمع مؤنث سالمًا مفعولًا به منصوبًا بالكسرة.",
+   "لُغَاتٍ، مفعول به منصوب بالكسرة لأنه جمع مؤنث سالم.",
+   "Ask ‘speaks what?’ The answer is languages. The ات plural here takes a kasra as its object sign."
+  ],
+  [
+   "ب • استخرج كلمة بها همزة متطرفة على السطر ووضّح السبب.",
+   "جُزْءٌ، كُتِبَت الهمزة على السطر لأن الزاي قبلها ساكنة.",
+   "Look just before the final hamza. In جُزْء the زْ has no vowel, so the hamza stands alone."
+  ],
+  [
+   "ب • اكتب في حدود ٥٠ كلمة عن أهمية اللغات في التواصل بين الشعوب.",
+   "تجمع اللغات بين الناس في كل مكان، فهي وسيلة للتعبير عن الأفكار والمشاعر. في مباراة لكرة القدم، قد يلعب أطفال من بلاد مختلفة في فريق واحد. فإذا فهم كل لاعب كلام زملائه، استطاعوا وضع خطة ناجحة، وتبادل الكرة، والاحتفال معًا بالفوز. لذلك أحب تعلم اللغات، وأحترم لغات الشعوب الأخرى.",
+   "Think of passing the ball. Describe what understanding a teammate lets you do, then finish with a reason to learn languages. Check word spacing and punctuation."
+  ],
+  [
+   "ب • حسِّن خطَّك.",
+   "تحيا مصر حرة مستقلة تحت قيادة حكيمة راشدة.",
+   "Practise the phrase حرة مستقلة first. Check the two dots on each ة and finish the whole sentence with a full stop."
+  ],
+  [
+   "ج • مرادف «تبعث» من فقرة «لغة النصر».",
+   "تُرسَل",
+   "In this line the messages are sent. The printed word تُرسَل describes what happens to them.",
+   [
+    "تُمنَع",
+    "تُخفَى"
+   ]
+  ],
+  [
+   "ج • مضاد «رَفَضَ».",
+   "أَقَرَّ",
+   "To refuse is to say no. The president accepted the idea, so look for the verb that means he approved.",
+   [
+    "عارَضَ",
+    "رَدَّ الفكرة"
+   ]
+  ],
+  [
+   "ج • مفرد «الشفرات».",
+   "الشِّفْرة",
+   "The passage names one code. Replace the plural ending ات with ة to get the singular here.",
+   [
+    "الشفرتان",
+    "الشفرات"
+   ]
+  ],
+  [
+   "ج • جمع «الرسالة».",
+   "الرسائل",
+   "Look at what was sent over the radios. The inside of the word changes when one message becomes many.",
+   [
+    "الرسالتان",
+    "الرسالة"
+   ]
+  ],
+  [
+   "ج • اقترح الجندي أحمد إدريس استخدام اللهجة النوبية.",
+   "صواب",
+   "The lesson credits Ahmed Idris with the idea. The president’s role in the printed lines is approving it."
+  ],
+  [
+   "ج • «استعمل الجيش المصري أجهزة الرادار» في إرسال الرسائل المذكورة.",
+   "خطأ في سياق الفقرة. أُرسلت الرسائل عبر أجهزة اللاسلكي.",
+   "The clue is the device named after عبر. The question is about sending those messages, so use the radios named in the passage."
+  ],
+  [
+   "ج • استنتج سببين للنصر في حرب السادس من أكتوبر.",
+   "استخدام اللغة النوبية شفرةً، وحُسن تنظيم الاتصال بين مرسلي الرسائل ومترجميها.",
+   "Think of two links in a chain. The code protected the meaning and the translators made it useful."
+  ],
+  [
+   "ج • أعرب «المثقَّفُ» في «يتحدَّثُ المثقَّفُ».",
+   "فاعل مرفوع، وعلامة رفعه الضمة الظاهرة.",
+   "Who speaks? The educated person does. The noun is singular, so the subject takes a damma.",
+   [
+    "مفعول به منصوب بالفتحة",
+    "اسم مجرور بالكسرة"
+   ]
+  ],
+  [
+   "ج • أعرب «يتواصلُ» في «يتواصل أفراد المجتمع».",
+   "فعل مضارع مرفوع، وعلامة رفعه الضمة الظاهرة.",
+   "This is what the people do. It means ‘communicate’, a present action with no word changing the normal ending.",
+   [
+    "فعل ماضٍ مبني على الفتح",
+    "خبر مرفوع بالضمة"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "title": "From a plant to a page",
+ "topic": "أكمل وفسّر بالمثال",
+ "hook": "Could you make a notebook, a mat and a shiny medal from three different resources?",
+ "teach": "Think like a maker. First choose what you want to make. Then look for the material that does the job. Ancient Egyptians used papyrus to make writing sheets. Reeds can be woven into mats. Gold from a mine can become jewellery. When a question asks why, connect the resource to what people could do with it.",
+ "arabic": "صَنَعَ الْمِصْرِيُّ الْقَدِيمُ الْوَرَقَ مِنَ الْبَرْدِيِّ. وَيُصْنَعُ الْحَصِيرُ مِنَ الْبُوصِ.",
+ "meaning": "Ancient Egyptians made paper from papyrus. Mats are made from reeds.",
+ "words": [
+  [
+   "الْبَرْدِيّ",
+   "papyrus"
+  ],
+  [
+   "الْبُوص",
+   "reeds"
+  ],
+  [
+   "الْحَصِير",
+   "woven mats"
+  ],
+  [
+   "بِمَ تُفَسِّرُ؟",
+   "How do you explain why?"
+  ]
+ ],
+ "items": [
+  [
+   "س٤ (أ) ١. معدن يُستخدم في صناعة الحُلي ويُستخرج من منجم السكري.",
+   "الذهب",
+   "Use both clues. Sukari is a gold mine and gold can be shaped into jewellery.",
+   [
+    "الحديد",
+    "البردي"
+   ]
+  ],
+  [
+   "٢. حفر الملك سنوسرت الثالث قناة ... لتربط البحر الأحمر والمتوسط عن طريق النيل.",
+   "سيزوستريس",
+   "Follow the route through the Nile. This ancient canal is the one the sheet pairs with Senusret the Third.",
+   [
+    "الإسكندرية",
+    "نهر النيل"
+   ]
+  ],
+  [
+   "٣. ما النبات الذي استخدمه المصري القديم في صناعة الورق؟",
+   "البردي",
+   "Imagine writing a message on a plant sheet. The plant used for those sheets was papyrus.",
+   [
+    "الذهب",
+    "الحديد"
+   ]
+  ],
+  [
+   "٤. ما النهر الذي يُعدّ المصدر الرئيسي للمياه العذبة في مصر؟",
+   "نهر النيل",
+   "The main freshwater source is the river that runs through Egypt and branches at its northern end.",
+   [
+    "الإسكندرية",
+    "سيزوستريس"
+   ]
+  ],
+  [
+   "٥. يُستخرج معدن ... من الواحات البحرية بالصحراء الغربية.",
+   "الحديد",
+   "Pair Bahariya with iron. The other metal in the word bank, gold, is paired with Sukari.",
+   [
+    "الذهب",
+    "البردي"
+   ]
+  ],
+  [
+   "٦. ما المدينة التي تقع على البحر المتوسط شمال مصر؟",
+   "الإسكندرية",
+   "Look for a city on the northern coast. Alexandria faces the Mediterranean.",
+   [
+    "نهر النيل",
+    "الواحات البحرية"
+   ]
+  ],
+  [
+   "س٤ (ب) ١. يُستخدم في صناعة الحصير نبات ...",
+   "البوص. الكلمة في نموذج الإجابة غير موجودة في اختيارات الورقة.",
+   "The question asks for the plant, reeds. The word bank gives the product, mats, instead of the plant. The key supplies البوص."
+  ],
+  [
+   "٢. في أي محافظة تقع محطة الزعفرانة لتوليد الكهرباء من الرياح؟",
+   "البحر الأحمر",
+   "Imagine the wind turbines by the Gulf of Suez. Here Red Sea is the name of the governorate where Zafarana is located.",
+   [
+    "مقدونيا",
+    "مجدو"
+   ]
+  ],
+  [
+   "٣. في أي معركة انتصر تحتمس الثالث؟",
+   "مجدو",
+   "Link Thutmose the Third with the battle name Megiddo. Macedonia is a region, not this battle.",
+   [
+    "مقدونيا",
+    "البحر الأحمر"
+   ]
+  ],
+  [
+   "٤. من الملكة التي شجعت ابنها أحمس على طرد الهكسوس؟",
+   "إياح حتب",
+   "The clue is her son Ahmose. His mother, Queen Ahhotep, encouraged the fight against the Hyksos.",
+   [
+    "مجدو",
+    "مقدونيا"
+   ]
+  ],
+  [
+   "٥. في أي إقليم وُلد الإسكندر الأكبر؟",
+   "مقدونيا",
+   "The birthplace clue points to Macedonia. Alexandria is the Egyptian city associated with his name.",
+   [
+    "البحر الأحمر",
+    "مجدو"
+   ]
+  ],
+  [
+   "٦. يبدأ الشتاء في مصر عندما تتعامد الشمس على مدار ...",
+   "الجدي",
+   "When the Sun is directly overhead at the southern tropic, Egypt in the north begins winter. That southern tropic is Capricorn.",
+   [
+    "السرطان",
+    "الاستواء"
+   ]
+  ],
+  [
+   "س٥ ١. بم تفسّر أهمية نهر النيل للمصري القديم؟",
+   "ساعد على معرفة الزراعة واستقرار المصري القديم على ضفافه وقيام الحضارة المصرية القديمة.",
+   "Join the steps. Water helped crops grow, people settled by the river and communities could develop into a civilisation."
+  ],
+  [
+   "٢. لماذا سُمّي عصر الدولة القديمة بعصر «بُناة الأهرامات»؟",
+   "لكثرة ما شيّده ملوكها من أهرامات ضخمة.",
+   "The nickname describes what these kings built. Give both clues in your answer, many pyramids and their enormous size."
+  ]
+ ]
+}

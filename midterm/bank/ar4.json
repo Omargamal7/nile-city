@@ -1,0 +1,92 @@
+{
+  "title": "Prove it with a clue",
+  "topic": "لم ألوّث ماء النهر • المجموعة أ",
+  "hook": "Can you prove someone was kind without using the word kind?",
+  "teach": "Imagine a teammate shares bread with a hungry friend and gives water to a thirsty player. You just found two clues that show generosity. Try that trick with the ancient Egyptian speaker. Then put the action first in an Arabic sentence. When you name both boys after the verb, the verb can use its short singular form. The word for two boys already tells us how many.",
+  "arabic": "أَعْطَيْتُ الْخُبْزَ لِلْجَوْعَى، وَأَعْطَيْتُ الْمَاءَ لِلْعَطْشَى.",
+  "meaning": "I gave bread to the hungry and water to the thirsty.",
+  "words": [
+    [
+      "الْجَوْعَى",
+      "hungry people"
+    ],
+    [
+      "الْعَطْشَى",
+      "thirsty people"
+    ],
+    [
+      "أَمْنَعُ",
+      "I prevent"
+    ],
+    [
+      "فِعْل",
+      "an action word"
+    ]
+  ],
+  "items": [
+    [
+      "المصري القديم كان بخيلًا لا يعطي المحتاجين الطعام والماء.",
+      "خطأ",
+      "He tells us he gave bread and water. That is evidence against being stingy.",
+      [
+        "صواب"
+      ]
+    ],
+    [
+      "المصري القديم حافظ على نهر النيل.",
+      "صواب",
+      "The words meaning I did not pollute the river show that he protected it.",
+      [
+        "خطأ"
+      ]
+    ],
+    [
+      "مرادف «أَمْنَعُ» هو «أُعْطِي».",
+      "خطأ",
+      "Imagine stopping the ball, then passing it. The first verb means to stop or prevent, while the second means to give.",
+      [
+        "صواب"
+      ]
+    ],
+    [
+      "بِمَ اعترف المصري القديم؟",
+      "اعترف بأنه لم يلوّث ماء النهر، ولم يمنع الفيضان في موسمه، ولم يحجز الماء الجاري، وأعطى الخبز للجوعى والماء للعطشى.",
+      "Find the three things beginning with the word for did not. Then add the two things he gave."
+    ],
+    [
+      "في رأيك ما واجبنا نحو نهر النيل؟",
+      "نحافظ على نظافته، ولا نرمي فيه المخلفات، ولا نهدر مياهه.",
+      "Use the speaker’s example, then add an action you can take at home."
+    ],
+    [
+      "حوّل إلى جملة فعلية واضبط أواخر الكلمات. الولدان يكتبان الدرس.",
+      "يَكْتُبُ الْوَلَدَانِ الدَّرْسَ.",
+      "Lead with one action word. The doer already carries the ending for two boys. The lesson is what they write, so its last letter takes a fatḥa."
+    ],
+    [
+      "حوّل إلى جملة فعلية. المهندس يبني البناء.",
+      "يَبْنِي الْمُهَنْدِسُ الْبِنَاءَ.",
+      "Start with builds. The engineer does the work, so his word ends in u. What he builds ends in a."
+    ],
+    [
+      "حدّد همزة الوصل واضبطها في «قال المدرّس للطالب الجديد، ما اسمك؟».",
+      "اِسْمُكَ. وفي أل التعريف أيضًا عند الابتداء: اَلْمُدَرِّس، اَلْجَدِيد.",
+      "Say the word for your name on its own with an initial i. Join it to the word before it and the initial sound drops out. Underline the plain first alif."
+    ],
+    [
+      "حدّد همزة الوصل واضبطها في «اثنان لا يشبعان، طالب علم وطالب مال».",
+      "اِثْنَانِ.",
+      "The word for two starts with a plain alif. Underline it and put a kasra below it when you start speaking there."
+    ],
+    [
+      "حسّن خطك. انسخ البيت.",
+      "النيل العذب هو الكوثرُ والجنةُ شاطئُه الأخضرُ.",
+      "Copy one half at a time. The poet pictures the Nile as abundant fresh water and its green bank as paradise."
+    ],
+    [
+      "الإملاء. اكتب ما يُملى عليك.",
+      "للتدريب فقط: لم أُلوّث ماء النهر.",
+      "Have someone read this example while you look away. Compare the hamza in the verb with the one at the end of the word for water. The teacher supplies the actual text."
+    ]
+  ]
+}

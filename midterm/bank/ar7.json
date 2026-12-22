@@ -1,0 +1,95 @@
+{
+  "title": "Catch the cause",
+  "topic": "بطل حلّ المشكلات • السبب والحلّ",
+  "hook": "Your team keeps losing the ball. Would shouting play better tell anyone what to fix?",
+  "teach": "Try telling the team exactly what goes wrong. Our passes are too long. Now the players know what to practise. The river story works the same way. Saying the Nile is polluted describes the result. Saying some people throw rubbish into it tells us one cause. Pick a fix that targets that cause. Try it, check whether it helps, then try another idea if needed.",
+  "arabic": "بَعْضُ النَّاسِ يَرْمُونَ الْقُمَامَةَ فِي النِّيلِ. نُحَدِّدُ السَّبَبَ، ثُمَّ نَبْحَثُ عَنْ حَلٍّ.",
+  "meaning": "Some people throw rubbish into the Nile. We identify the cause, then look for a solution.",
+  "words": [
+    [
+      "الْقُمَامَة",
+      "rubbish"
+    ],
+    [
+      "مُلَوَّث",
+      "polluted"
+    ],
+    [
+      "قِلَّةُ الْمِيَاه",
+      "water shortage"
+    ],
+    [
+      "رَيُّ الْمَحَاصِيل",
+      "watering crops"
+    ]
+  ],
+  "items": [
+    [
+      "أ • مضاد كلمة «حلّ» في «حلّ المشكلات».",
+      "تعقيد.",
+      "Solving untangles a problem. Making it more complicated takes you in the opposite direction."
+    ],
+    [
+      "أ • مرادف «يُلقون» في الفقرة.",
+      "يَرْمُونَ",
+      "Look for what some people do with the rubbish. Both words mean they throw.",
+      [
+        "يَجْمَعُونَ",
+        "يَحْفَظُونَ"
+      ]
+    ],
+    [
+      "أ • يعاني أخي الفلّاح من قلّة المياه لريّ المحاصيل. كيف يمكنني حل المشكلة؟",
+      "أبحث عن سبب نقص المياه، وأفكّر في حلول. أجرّب الريّ بالتنقيط لتصل المياه إلى الجذور دون هدر، وأراقب الزرع. إن لم ينجح الحلّ أجرّب غيره.",
+      "Picture tiny drops falling right on the roots. Try your idea on a few plants and check whether the soil stays damp. If it fails, try another idea."
+    ],
+    [
+      "أ • حوّل إلى الجمع. اشترى التلميذ قلمًا.",
+      "اشترى التلاميذُ أقلامًا.",
+      "One pupil becomes several pupils and a pen becomes pens. Keep the verb singular because it starts the sentence."
+    ],
+    [
+      "أ • حوّل إلى الجمع. يختار أحمد صاحبًا.",
+      "يختارُ أحمدُ وزملاؤُه أصحابًا. وإذا جمعنا المفعول به وحده نقول «يختارُ أحمدُ أصحابًا».",
+      "One friend becomes several friends. To make the group choosing friends plural too, include Ahmad’s classmates. Keep the first verb singular."
+    ],
+    [
+      "أ • اكتب رسالة رسمية إلى مدير المدرسة لطلب رحلة إلى منطقة السدّ العالي.",
+      "التاريخ: …\nالسيد الفاضل مدير المدرسة،\nتحية طيبة وبعد،\nأرجو من سيادتكم الموافقة على تنظيم رحلة مدرسية لزيارة منطقة السدّ العالي، لنتعرّف إلى أهميته في حفظ المياه ونربط ما درسناه بما نشاهده. ونعدكم بالالتزام بتعليمات المشرفين.\nوتفضّلوا بقبول فائق الاحترام.\nمقدّمه لسيادتكم: …",
+      "Write to the principal politely. Name the High Dam, ask for the trip, explain what the class will learn and finish with thanks and your signature."
+    ],
+    [
+      "أ • حسّن خطك. انسخ البيت.",
+      "لَعَمْرُكَ ما مِصْرُ بِمِصْرٍ وإنّما هِيَ الجَنَّةُ العُلْيا لِمَنْ يَتَذَكَّرُ.",
+      "Find the two mentions of Egypt. There is a small extra letter at the beginning of the second one. Make sure you copy it."
+    ],
+    [
+      "أ • الإملاء. اكتب ما يُملى عليك.",
+      "تدريب فقط: بعض الناس يرمون القمامة في النيل.",
+      "Close the example and have someone read it out. Check the ending for they in the verb. Use the teacher’s passage in class."
+    ],
+    [
+      "ب • مضاد «نظيف» من الفقرة.",
+      "مُلَوَّث",
+      "Clean water is free from rubbish. Find the adjective describing the Nile after rubbish gets in.",
+      [
+        "واضح",
+        "عَذْب"
+      ]
+    ],
+    [
+      "ب • مفرد «المشكلات».",
+      "الْمُشْكِلَة",
+      "Keep the word for the at the start. Change the plural ending to the round letter at the end of the singular.",
+      [
+        "الْمُشْكِلَتَان",
+        "الْحُلُول"
+      ]
+    ],
+    [
+      "ب • ما المشكلة التي يواجهها الفلّاح؟ وكيف يمكن حلّها؟",
+      "المشكلة قلّة المياه اللازمة لريّ المحاصيل. يمكن ترشيد استخدامها بالريّ بالتنقيط ومتابعة النتيجة.",
+      "Use the farmer’s clue from group A. Give the problem first, then a way to get more of the available water to the roots."
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+.demoar {
+  color: var(--ink);
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding-block: 12px 4px;
+  container-type: inline-size;
+}
+.demoar-question {font: 600 20px/1.25 var(--big); text-wrap: balance}
+.demoar-options {display: flex; flex-wrap: wrap; justify-content: center; gap: 8px}
+.demoar-options button {
+  font: 600 16px/1.15 var(--big);
+  min-height: 44px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+  padding: 8px 14px;
+  background: var(--paper);
+}
+.demoar-options button[aria-pressed=true] {background: var(--ink); color: white}
+@media (hover:hover) {
+  .demoar-options button[aria-pressed=false]:hover {background: var(--accent)}
+}
+.demoar-card {
+  margin: 2px auto 10px;
+  border-radius: 17px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 14px;
+  max-width: 820px;
+}
+.demoar-art {width: min(100%,235px); height: auto; margin: auto}
+.demoar-example {font-size: 16px; line-height: 1.5; text-wrap: balance}
+.demoar .demoar-example [lang=ar] {font: 700 22px/2 var(--ar); margin-bottom: 6px}
+.demoar-example mark {
+  background: #ffe89d;
+  color: inherit;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 3px;
+}
+.demoar-tip {max-width: 62ch; margin: auto; font-size: 16px; line-height: 1.45; text-wrap: pretty}
+@container (min-width: 570px) {
+  .demoar-card {grid-template-columns: 31% minmax(0,1fr); padding: 14px 18px; gap: 18px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .demoar-art {animation: demoar-arrive .2s ease-out}
+  @keyframes demoar-arrive {from {transform: translateY(4px) scale(.93)}}
+}

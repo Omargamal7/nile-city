@@ -1,0 +1,62 @@
+a0|The announcer says, “The coach thanked the two players.” You control the replay. Which clip should the fans see?
+a0yes|The coach gives the thanks. The same two players receive them. Now listen for the part of their name that tells you their job.
+a0no|That clip shows the pair running. The fans still need to see someone thank them. Look for the coach.
+a1|A player runs in. His teammate joins him. Arabic has a special form for exactly two, called the dual. Here the two players do the running. Listen for the long “aan” sound at the end.
+a2|Still two players. Now the coach does the thanking. The pair receive his thanks, so their ending changes to “ayn”. The number stays the same. Their job changes.
+a3|A new delivery! Two books arrived at the school. In that sentence, what arrived?
+a3yes|The books did the arriving. Even things can do the action in a sentence. The pair takes the ending with alif.
+a3no|Try asking “What arrived?” The school tells you where. Find the pair that arrived.
+a4|Now say “I bought the two books.” Choose the last word. You can hear each choice before you decide.
+a4yes|You did the buying. The two books are the object, so the ending has a yaa. Say the whole line like a reporter.
+a4no|That ending fits when the two books do the action. Who did the buying here? Say “I bought” and point to yourself.
+a5|Your turn on the radio. Pick two things nearby. Say they arrived. Now tell someone you saw both. Which ending did you change, and why?
+a5model|I used two pens. At first the pens arrived. Then I saw them. They changed from the doer to the object.
+aq1|The two pupils wrote two letters. What job does the word for two letters do? Choose the job and its ending.
+aq2|The two letters arrived. What job does the word for the two letters do this time? Choose the job and its ending.
+a6yes|What did the pupils write? Two letters. The letters are the object. A dual object takes yaa.
+a6no|Ask who wrote and what they wrote. The pupils wrote. The letters are what they wrote.
+a6prep|A preposition can also give this ending. Look right before the word. There is no preposition here.
+a7yes|What arrived? The two letters. This time they do the action. The dual subject takes alif.
+a7no|No one is acting on the letters here. They arrive all by themselves.
+a7other|The sentence starts with a verb meaning “arrived”. Ask what arrived to find the doer.
+at|Two trophies fell off a shelf. Which ending fits the pair in “The two trophies fell”?
+atyes|The trophies fell. They did the action, so this pair takes alif. Now imagine catching them.
+atno|Ask what fell. No one caught the trophies yet. The pair do the falling.
+atu|I caught the two trophies. Which word completes my sentence?
+atuyes|You caught them. The trophies are now the object. Same number, new job.
+atuno|Point to the person catching. Are the trophies doing the catching or being caught?
+ah|Ask two questions. How many? Exactly two. What job? A pair doing the action takes alif. A pair receiving the action takes yaa. After a preposition, a dual noun also takes yaa.
+w0|You pack the kit for today’s match. Usually this month is dry. The forecast says rain at kick-off. What do you load on the bus?
+w0yes|It’s raining at kick-off. The jackets keep the team dry. A forecast is an estimate for a particular time. Even a usually dry month can have a rainy afternoon.
+w0no|The rain starts at kick-off. Your team is getting soaked. The usual pattern left out what could happen today. What could you add?
+w1|Weather describes the air over a short time. Rain, temperature and wind can all change before your match. For today, look at the latest forecast.
+w2|Climate is the usual pattern over many years. Think of many seasons of match records. One rainy match can happen in a place with dry summers. Think about many years before choosing the season.
+w3|You’re booking a kite festival for next year. You need the month that is usually windiest. Which information should you open?
+w3yes|Now you can compare the same months over many years. Let’s check the club records before we book.
+w3no|This afternoon’s gusts only tell you about one day. Can they tell you what usually happens every April?
+w4|A kite is shaking in the wind right now. Which Arabic word describes the conditions right now?
+w4yes|Right now is a short time. That makes it weather. Say the Arabic line, then describe the air outside your window.
+w4no|That word describes a pattern over years. The kite can show you the wind today. How far back can this one kite see?
+w5|Be our match reporter. Give one report for today. Then tell the team what summers are usually like where you live. How would you check the second report?
+w5model|Here is one possible report. It is raining today. Summers here are usually dry. Both can be true. I would check records from many summers.
+wq1|What does weather mean? Listen for how long the description covers.
+wq2|What does climate mean? Check the time span in each definition.
+w6yes|The short period is the clue. Weather can change from the start of a match to the end.
+w6no|That definition covers a long period. Could you get a record of many years by looking outside today?
+w7yes|The long period is the clue. Many years of observations tell you the usual pattern.
+w7no|A short report helps you dress today. Think how many winters you need to describe a usual winter.
+wt|The mountain got snow this morning. Is this one report enough to say its winters are usually snowy?
+wtyes|One morning is a weather report. To know what usually happens you need records from many winters.
+wtno|Imagine the rest of the winter was dry. Would one snowy morning tell the whole story?
+wtu|The guide checks thirty years of winters. Which Arabic word fits the pattern she finds?
+wtuyes|That pattern over many years is climate. Tomorrow’s weather can still surprise you.
+wtuno|That word fits one short report. The guide combined reports from many different years.
+wh|Find the time clue. Today, now or this week points to weather. The usual pattern over many years points to climate. Rain, wind and heat can appear in both.
+afield|The stadium screen has room for one caption. Two players ran in. Which line tells the fans that both players ran?
+afieldno|That line only sends one player onto the pitch. Listen again for the longer ending that adds a teammate.
+afieldyes|The second player is in the replay! Both ran. You told the fans how many with a tiny change at the end.
+wfield|The club sent thirty years of wind records. Each bar shows the average number of good kite days in that month. Tap the month with the best chance to fly.
+wfieldno|That could still be a fun month. But can you find a taller bar? More good days gives our kite a better chance.
+wfieldyes|Book April. Eighteen good days on average gives us the best chance here. We still need a forecast before we head out.
+adict|In a grammar question, start with the job. A doer is the subject. What receives the action is the object. Then name the mark. For a pair, the subject has alif. The object has yaa.
+wdict|Both reports can mention heat, wind and rain. Listen to the last word. One definition says a short time. The other says a long time.

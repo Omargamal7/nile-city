@@ -1,0 +1,200 @@
+{
+ "title": "Build a stadium from a map",
+ "topic": "المعادن والطاقة وموقع مصر",
+ "hook": "Your stadium needs metal, electricity and drinking water. Where would you look for each one?",
+ "teach": "Imagine placing three pins on a map. Mark the iron ore west of the Nile. For power, look for moving air at the Gulf of Suez or moving water at the High Dam. Both can turn machines that make electricity. For fresh water, trace the Nile. A map can tell a builder which resources are close and which must travel.",
+ "arabic": "نُوَلِّدُ الْكَهْرَبَاءَ مِنَ الرِّيَاحِ فِي جَبَلِ الزَّيْتِ، وَمِنَ الْمِيَاهِ عِنْدَ السَّدِّ الْعَالِي.",
+ "meaning": "We generate electricity from wind at Gebel El Zeit and from water at the High Dam.",
+ "words": [
+  [
+   "خَلِيج",
+   "gulf"
+  ],
+  [
+   "فَرْع",
+   "branch"
+  ],
+  [
+   "مَنْجَم",
+   "mine"
+  ],
+  [
+   "وَاحَة",
+   "oasis"
+  ],
+  [
+   "طَاقَة مُتَجَدِّدَة",
+   "renewable energy"
+  ]
+ ],
+ "items": [
+  [
+   "الخريطة الأولى (١) ما اسم الخليج؟",
+   "خليج السويس",
+   "Trace the left arm of the Red Sea up the western side of Sinai. This is the Gulf of Suez.",
+   [
+    "خليج العقبة",
+    "البحر المتوسط"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٢) ما فرع النيل؟",
+   "فرع رشيد",
+   "At the Delta, follow the branch to your left, towards the west. It is the Rosetta branch, called Rashid in Arabic.",
+   [
+    "فرع دمياط",
+    "قناة السويس"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٣) أين يُستخرج الفوسفات؟",
+   "أبو طرطور",
+   "The marker is in the Western Desert, south of Bahariya. Pair Abu Tartur with phosphate, used to make fertiliser.",
+   [
+    "جبل المغارة",
+    "أم بجمة"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٤) أين يُستخرج الفحم؟",
+   "جبل المغارة",
+   "Look in northern Sinai. The coal mining area is Gebel Maghara. The manganese mine is farther south.",
+   [
+    "منجم السكري",
+    "أبو طرطور"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٥) ما اسم الهضبة؟",
+   "هضبة الجلف الكبير",
+   "Follow the west side down. The high land in this southwestern part of the desert is the Gilf Kebir Plateau.",
+   [
+    "هضبة مارمريكا",
+    "هضبة العبابدة"
+   ]
+  ],
+  [
+   "الخريطة الأولى (٦) ما منطقة الكثبان الرملية؟",
+   "بحر الرمال العظيم",
+   "This marker hugs the western border. The word sea here describes an enormous area of sand dunes.",
+   [
+    "منخفض القطارة",
+    "بركة غليون"
+   ]
+  ],
+  [
+   "الخريطة الثانية (١) ما الواحة؟",
+   "واحة سيوة",
+   "Find the oasis near Egypt’s western edge, south of the Mediterranean. This is Siwa.",
+   [
+    "الواحات البحرية",
+    "بنبان"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٢) ما مشروع الاستزراع السمكي؟",
+   "بركة غليون",
+   "On the northern Delta coast, fish are raised at the Ghalioun project. Look for a name linked to a pond.",
+   [
+    "بنبان",
+    "السد العالي"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٣) ما المعدن المستخرج هنا؟",
+   "الحديد",
+   "Look west of the Nile at Bahariya Oases. The question asks for the metal, so give iron instead of the place name.",
+   [
+    "الذهب",
+    "المنجنيز"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٤) ما محطة توليد الكهرباء من الرياح؟",
+   "جبل الزيت",
+   "Near the Gulf of Suez, wind turns turbines at Gebel El Zeit. Benban uses sunlight instead.",
+   [
+    "السد العالي",
+    "بنبان"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٥) ما منجم المنجنيز؟",
+   "أم بجمة",
+   "The marker lies in southwestern Sinai. Pair Umm Bogma with manganese. Maghara farther north gives coal.",
+   [
+    "جبل المغارة",
+    "منجم السكري"
+   ]
+  ],
+  [
+   "الخريطة الثانية (٦) ما محطة توليد الكهرباء من المساقط المائية؟",
+   "السد العالي",
+   "Trace the southern Nile towards Lake Nasser. Water flowing down through the High Dam turns turbines.",
+   [
+    "بنبان",
+    "جبل الزيت"
+   ]
+  ],
+  [
+   "س٢ (أ) ١. ما اسم خط الطول الرئيسي؟",
+   "جرينتش",
+   "On a globe, the zero line for longitude runs from pole to pole through Greenwich. It is the starting line for east and west.",
+   [
+    "الاستواء",
+    "السرطان",
+    "الجدي"
+   ]
+  ],
+  [
+   "س٢ (أ) ٢. ما أكبر دوائر العرض الرئيسية؟",
+   "الاستواء",
+   "Wrap a belt around the widest part of a ball. Earth’s widest latitude circle is the Equator.",
+   [
+    "السرطان",
+    "الجدي",
+    "جرينتش"
+   ]
+  ],
+  [
+   "س٢ (أ) ٣. ما المصدر الأساسي للمياه العذبة في مصر؟",
+   "نهر النيل",
+   "The river supplies fresh water. Water from the two seas is salty.",
+   [
+    "البحر الأحمر",
+    "البحر المتوسط",
+    "المحيط"
+   ]
+  ],
+  [
+   "س٢ (أ) ٤. تقع مصر في الركن الشمالي الشرقي من قارة ...",
+   "إفريقيا",
+   "Picture the outline of Africa. Most of Egypt is in its top right corner. Sinai extends into Asia.",
+   [
+    "آسيا",
+    "أوروبا",
+    "أستراليا"
+   ]
+  ],
+  [
+   "س٢ (أ) ٥. استقر المصري القديم على ضفاف النيل في العصر الحجري الحديث وعرف ...",
+   "الزراعة",
+   "People could water crops by the river and stay to tend them. That is the clue for farming.",
+   [
+    "الصناعة",
+    "التعدين",
+    "التجارة"
+   ]
+  ],
+  [
+   "س٢ (أ) ٦. أي مصادر الطاقة في مصر متجدد ونظيف؟",
+   "الطاقة الشمسية",
+   "Panels can collect sunlight again when the sun shines. Coal, oil and natural gas come from supplies that are used up.",
+   [
+    "الفحم",
+    "البترول",
+    "الغاز الطبيعي"
+   ]
+  ]
+ ]
+}

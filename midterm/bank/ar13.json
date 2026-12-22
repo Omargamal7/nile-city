@@ -1,0 +1,146 @@
+{
+  "title": "Who saved the match?",
+  "topic": "مراجعة الوحدة الأولى • النيل وحلّ المشكلات والنحو",
+  "hook": "Two teams turn up for one pitch. Who can save the match without kicking a ball?",
+  "teach": "A problem solver first names the problem. Two teams need one pitch. Try a plan. Each team uses half, then everyone checks if there is room to play. Now describe the rescue. The two captains shared the pitch. Who did the sharing? The two captains. What did they share? The pitch. Those same two questions help you spot the doer and the object in an Arabic sentence.",
+  "arabic": "قَسَمَ اللَّاعِبَانِ الْمَلْعَبَ نِصْفَيْنِ. هَكَذَا حَلَّا الْمُشْكِلَةَ.",
+  "meaning": "The two players divided the pitch into two halves. That is how they solved the problem.",
+  "words": [
+    [
+      "قُدْرَتُهُمْ",
+      "their ability"
+    ],
+    [
+      "حَلٌّ",
+      "a solution"
+    ],
+    [
+      "الْحَفِيدَانِ",
+      "the two grandsons"
+    ]
+  ],
+  "items": [
+    [
+      "سرّ الحياة • لولا نهر النيل ما كانت الحياة ممكنة. صح أم خطأ؟",
+      "صواب",
+      "The speaker says the Nile made the soil fertile. Without its water, people could not have grown the food they needed to live.",
+      [
+        "خطأ"
+      ]
+    ],
+    [
+      "نهر النيل ليس بحاجة إلى مساعدتنا. صح أم خطأ؟",
+      "خطأ",
+      "The speaker says the Nile still needs our help today. The word ليس reverses that message. Imagine the river asking you to keep rubbish out of it.",
+      [
+        "صواب"
+      ]
+    ],
+    [
+      "ما أهمية نهر النيل للمصريين؟",
+      "نشرب من مائه، ونسقي به الزرع الذي نأكل منه.",
+      "Picture a glass of water and a loaf of bread. The wheat in the bread needed water too."
+    ],
+    [
+      "بطل حلّ المشكلات • هات اسمًا موصولًا من الفقرة.",
+      "الَّذِي",
+      "In ما الذي يميّز الأبطال the word الذي connects the thing we are looking for to what it does."
+    ],
+    [
+      "هات من الفقرة مرادف «تحصل» في «تحصل على لقب».",
+      "تَنَالُ، ووردت في الفقرة «لِتَنَالَ».",
+      "Find the last question. Earning a title means getting it, and the opening لِ means in order to."
+    ],
+    [
+      "هات من الفقرة مضاد «عجزهم».",
+      "قُدْرَتُهُمْ",
+      "Someone who cannot do something lacks the ability. The heroes have that ability, and هم tells you it belongs to them."
+    ],
+    [
+      "هات من الفقرة مفرد «ألقاب».",
+      "لَقَب",
+      "One hero earns one title. Look at the word just before البطل in the final question."
+    ],
+    [
+      "ما خطوات حلّ المشكلات من وجهة نظرك؟",
+      "أحدّد المشكلة وأسبابها، وأفكّر في حلول، ثمّ أجرّب حلًّا. إن لم ينجح أجرّب غيره، وأشارك الآخرين ما تعلّمته.",
+      "Find the cause, think of ideas and try one. If it fails, try another. Explain to your team what worked so they can use it too."
+    ],
+    [
+      "اذكر مشكلة في المدرسة أو المنزل وكيف حللتها.",
+      "أراد فريقان اللعب في الملعب نفسه وقت الفُسحة. اقترحتُ أن نقسمه نصفين، فلعب الفريقان معًا دون خلاف.",
+      "Tell the problem, your idea and the result in that order. Swap in a problem you really solved."
+    ],
+    [
+      "حكاية عطاء • من قائل الأبيات؟ وماذا تعرف عنه؟",
+      "أحمد شوقي، شاعر مصريّ وُلد في القاهرة عام ١٨٦٨، ولُقِّبَ بأمير الشعراء.",
+      "Give the name above the poem and one fact about him. The textbook calls this Egyptian poet the Prince of Poets."
+    ],
+    [
+      "اشرح البيت الأول «النيل العذب هو الكوثر …».",
+      "ماء النيل عذب كأنه ماء الكوثر، وشاطئه الأخضر جميل كالجنّة.",
+      "Picture the fresh water first, then look up at the green bank. The poet makes a comparison for each."
+    ],
+    [
+      "اشرح البيت الثاني «ريّان الصفحة والمنظر …».",
+      "النيل ممتلئ بالماء، ويُعجب الشاعر بجمال منظره ونضارته.",
+      "Imagine a full river with fresh green banks. The cry ما أبهى shows how beautiful the poet finds it."
+    ],
+    [
+      "اشرح البيت الثالث «البحر الفيّاض القدس …».",
+      "النيل نهر عظيم مبارك غزير الماء، يروي الناس وما زرعوه.",
+      "The river seems as vast as a sea. Say who gets the water and remember the crops too."
+    ],
+    [
+      "حدّد تعبيرات جميلة في الأبيات وبيّن سرّ جمالها.",
+      "«والجنّة شاطئه الأخضر» شبّه الشاطئ بالجنّة لجماله. و«الساقي الناس وما غرسوا» صوّر النيل إنسانًا يسقي الناس وزرعهم ليدلّ على عطائه.",
+      "Quote the words and explain the picture they paint. One shows beauty and the other shows generosity."
+    ],
+    [
+      "فقرة الجدّة • استخرج مفعولًا به مفردًا وأعربه.",
+      "الصَّيْفَ مفعول به منصوب، وعلامة نصبه الفتحة الظاهرة.",
+      "What do the boys wait for? Summer. That single thing receives the action of waiting for something."
+    ],
+    [
+      "استخرج مفعولًا به جمعًا وبيّن نوعه.",
+      "قِصَصًا مفعول به، وهو جمع تكسير مفرده قِصَّة. ويصحّ أيضًا أَطْعِمَةً جمع طعام.",
+      "What does Grandma tell? Stories. The inside of the word changes from قِصّة to قِصَص, which makes it a broken plural."
+    ],
+    [
+      "أعرب «الجدّة» في «الجدّة فاطمة تعيش في قرية».",
+      "مبتدأ مرفوع، وعلامة رفعه الضمّة الظاهرة.",
+      "The sentence opens by naming Grandma. The rest of the sentence tells us where she lives.",
+      [
+        "مفعول به منصوب بالفتحة.",
+        "اسم مجرور بالكسرة."
+      ]
+    ],
+    [
+      "أعرب «تعيش» في «الجدّة فاطمة تعيش».",
+      "فعل مضارع مرفوع بالضمّة الظاهرة، وفاعله ضمير مستتر تقديره «هي». والجملة الفعليّة في محلّ رفع خبر.",
+      "She lives there now. The verb carries a hidden she, and the whole action tells us something about Grandma.",
+      [
+        "فعل ماضٍ مبنيّ على الفتح.",
+        "فعل مضارع منصوب بالفتحة."
+      ]
+    ],
+    [
+      "أعرب «الحفيدان» في «ينتظر الحفيدان الصيف».",
+      "فاعل مرفوع، وعلامة رفعه الألف لأنّه مثنّى.",
+      "Who is waiting? Two grandsons. As the doers, the pair take the dual ending ـانِ.",
+      [
+        "مفعول به منصوب بالياء لأنّه مثنّى.",
+        "فاعل مرفوع بالواو لأنّه جمع مذكّر سالم."
+      ]
+    ],
+    [
+      "أعرب «الجميع» في «يرحّب بهم الجميع».",
+      "فاعل مرفوع، وعلامة رفعه الضمّة الظاهرة.",
+      "Who welcomes the boys? Everyone. A doer can come at the end of an Arabic sentence.",
+      [
+        "مفعول به منصوب بالفتحة.",
+        "اسم مجرور بالكسرة."
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+from asset_order import ordered
+from pathlib import Path
+from collections import Counter
+import json,csv,base64,html,os,sys,re,hashlib
+r=Path(__file__).resolve().parent;root=r.parent
+def dump(x):return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+def files(n):return '\n'.join((r/f).read_text() for f in n.split() if (r/f).exists())
+def enc(p):return base64.b64encode(p.read_bytes()).decode('ascii')
+base=(root/'Nile-City-Club-Grade-5.html').read_text()
+def sub(old,new):
+ global base
+ assert base.count(old)==1,(old[:65],base.count(old))
+ base=base.replace(old,new)
+bank={}
+for name in [f'ar{i}' for i in range(2,34)]+[f'ss{i}' for i in range(1,8)]:
+ g=bank[name]=json.loads((r/'bank'/(name+'.json')).read_text())
+ for x in g['items']:
+  assert 3<=len(x)<=4 and all(isinstance(t,str) and t.strip() for t in x[:3])
+  if len(x)==4:assert len(set(x[3]+[x[1]]))==len(x[3])+1>1,(name,x)
+from help import add_help
+cards=add_help(bank,r)
+stories=[json.loads((r/f'listen{i}.json').read_text()) for i in range(1,4)]
+lessons=[item for v in bank.values() for item in v['items']]
+print('Pages',len(bank),'Activities',len(lessons),'Interactive',sum(len(x)==4 for x in lessons))
+papers={f.stem:'data:image/'+f.suffix[1:]+';base64,'+enc(f) for f in ordered((r/'paper').iterdir(), 'paper') if f.suffix in ['.webp','.png']}
+assert len(papers)==52,len(papers)
+audio={}
+for p in sorted((r/'audio').glob('*.mp3')):
+ if p.stat().st_size<1000:continue
+ audio['mid-'+p.stem]={'audio':enc(p)}
+print('new recordings',len(audio),Counter(k.split('-')[1]+('-question' if '-q' in k else '-other') for k in audio))
+for key in cards:
+ for lang in ("ar","en"):assert "mid-"+lang+"-coach-"+key in audio,key
+for name,lesson in bank.items():
+ for j,t in enumerate(lesson["help"]):
+  if t=="dict":assert f"mid-ar-dict-{name}-{j}" in audio,name
+for k,g in bank.items():
+ for t in ['en-'+k,'ar-'+k]+['ar-'+k+'-w'+str(i) for i in range(len(g['words']))]:assert 'mid-'+t in audio,t
+for u,passage in enumerate(stories,1):
+ for j in range(len(passage)):
+  for lang in ('en','ar'):assert f'mid-{lang}-pass{u}-{j}' in audio
+# Retain the 15 original games and their local player profiles. Add the new course as the main screen.
+sub('function home(){','function originalCity(){')
+sub('onclick="openStory(\'penalty-shootout\')">${icon(\'next\',20)} Try a penalty kick','onclick="home()">${icon(\'back\',20)} Midterm')
+sub('const tracks={','const tracks='+dump(audio)[:-1]+',')
+sub('Nile City Club · Grade 5</title>','Nile City Midterm · Grade 5</title>')
+sub('</style></head>',files('revision.css labAR.css labSS.css pilot.css')+'</style></head>')
+sub("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor")
+sub('function notebook(){','function notebook(){if(document.querySelector(".revision")){if(["learn","pilot"].includes(rView))pilotNotes();else midReport();return}')
+sub('onclick="home()">${icon(\'back\')} Nile City','onclick="originalCity()">${icon(\'back\')} Nile City')
+from pilot_build import pilot_sources
+data='const revCards='+dump(cards)+',revBank='+dump(bank)+',revSheets='+dump(papers)+',revRadio='+dump(stories)+';\n'
+sub('\nhome()\n</script>','\n'+data+files('labAR.js labSS.js revision.js')+'\n'+pilot_sources(audio)+'\nhome()\n</script>')
+out=r/'build'/'index.html'
+out.write_text(base)
+print('built',out,out.stat().st_size)
+sources=json.loads((r/'sources.json').read_text())
+with (r/'build'/'Coverage.csv').open('w',encoding='utf-8-sig') as f:
+ w=csv.writer(f);w.writerow(['Subject','PDF page','Printed page','Lesson','Arabic','Tasks','Marked choices','Unscored practice','Source','Answer reference','Verification'])
+ for k,v in bank.items():
+  ar=k[:2]=='ar';n=int(k[2:]);questions=len(v['items']);scored=sum(len(x)==4 for x in v['items'])
+  w.writerow(['Arabic' if ar else 'Social Studies',n,n if ar else 'Unnumbered',v['title'],v['topic'],questions,scored,questions-scored,sources[0 if ar else 1],'Suggested answers' if ar else sources[2]+' • PDF '+str(n),'Image'])
+ for i,sec in enumerate(stories):
+  w.writerow(['Arabic listening',147+i,146+i,sec[0][1],sec[0][0],0,0,0,'grade-5/arabic/B01-ministry-arabic-language-grade-5-t1.pdf','Bilingual reading','Image'])

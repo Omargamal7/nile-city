@@ -1,0 +1,107 @@
+{
+  "title": "Can you read a secret pass?",
+  "topic": "رسالة رسمية • لغة النصر • الإعراب",
+  "hook": "Your captain calls a move that only your team understands. What if the other team hears it?",
+  "teach": "Imagine that your team has agreed that the word mango means pass to the left. Everyone hears the word, but only your teammates know the plan. Now look at the passage. The people sending the messages spoke Nubian. The people at the other end translated them into Arabic. Follow the message from speaker to listener. That will help you explain why their plan worked.",
+  "arabic": "أُرْسِلَتِ الرَّسَائِلُ بِاللُّغَةِ النُّوبِيَّةِ، ثُمَّ تُرْجِمَتْ إِلَى اللُّغَةِ الْعَرَبِيَّةِ.",
+  "meaning": "The messages were sent in Nubian and then translated into Arabic.",
+  "words": [
+    [
+      "الشَّفْرَة",
+      "code"
+    ],
+    [
+      "الرَّسَائِل",
+      "messages"
+    ],
+    [
+      "أَقَرَّ",
+      "he approved"
+    ],
+    [
+      "يَتَوَاصَلُ",
+      "communicates"
+    ]
+  ],
+  "items": [
+    [
+      "صوّب الجملة التي تبدأ «ذهب الطبيب الى المستشفى ...».",
+      "ذهب الطبيب إلى المستشفى لعلاج المرضى، ووصف لهم الأدوية المناسبة وفقًا لحالتهم الصحية.",
+      "Put the hamza below the first letter of إلى. In الأدوية the article comes before أدوية, so the second alif carries a hamza above it."
+    ],
+    [
+      "اكتب رسالة رسمية إلى معلّمك تطلب فيها عرضًا مسرحيًا عن النيل عبر العصور، في حدود ٧٠ كلمة.",
+      "معلّمي الفاضل،\nتحيّة طيّبة وبعد،\nأرجو من سيادتكم أن تسمحوا لنا بإقامة عرض مسرحي يحكي قصّة نهر النيل عبر العصور. نبدأ بمشهد لفلّاح مصري قديم يروي أرضه، ثم نعرض رحلة قطرة ماء من النهر إلى بيوتنا اليوم. وفي المشهد الأخير، يتعاون الأطفال في تنظيف الشاطئ وحماية الماء من التلوّث. سنوزّع الأدوار بيننا ونصنع الديكور من الورق المستعمل. نرجو أن تختاروا لنا وقتًا مناسبًا للتدريب والعرض.\nوتفضّلوا بقبول فائق الاحترام والتقدير.\nتلميذكم المحبّ",
+      "Greet your teacher politely. Make one clear request, give a scene from the past and another from today, then close with thanks. Use your own details."
+    ],
+    [
+      "من فقرة «لغة النصر» هات مرادف «المستعملة».",
+      "المستخدمة",
+      "Both words describe something people used. Find the word describing the code.",
+      [
+        "السابقة",
+        "العربية"
+      ]
+    ],
+    [
+      "هات من الفقرة مضادّ «عارض».",
+      "أقرّ",
+      "If you oppose a plan, you say no. Here the president approved the idea.",
+      [
+        "رفض",
+        "اعترض"
+      ]
+    ],
+    [
+      "هات مفرد «الشفرات».",
+      "الشفرة",
+      "Look for the one code named in the passage. For this word the plural ending ات changes back to ة.",
+      [
+        "الرسالة",
+        "الفكرة"
+      ]
+    ],
+    [
+      "هات جمع «الرسالة».",
+      "الرسائل",
+      "This plural changes the inside of the word. Look for what was sent by radio.",
+      [
+        "الرسول",
+        "الرسالة"
+      ]
+    ],
+    [
+      "القائد الذي قاد مصر إلى النصر هو ...",
+      "الرئيس محمد أنور السادات",
+      "Look at the opening of the paragraph. It names the president who approved the idea."
+    ],
+    [
+      "العدوّ الذي كانت مصر تحاربه في حرب أكتوبر هو ...",
+      "إسرائيل",
+      "In the full story, Grandma says language experts in Israel could not understand the Egyptian army’s messages. That tells you which country Egypt was fighting."
+    ],
+    [
+      "استنتج سببين من أسباب النصر في حرب السادس من أكتوبر.",
+      "تعاون القادة والجنود، واستخدام اللغة النوبية شفرةً لحماية الرسائل.",
+      "The soldiers and their leaders worked together. Sending messages in Nubian meant the other side could hear them without understanding them."
+    ],
+    [
+      "أعرب «اللغة» في «واللغةُ مجموعةٌ من الكلمات».",
+      "مبتدأ مرفوع وعلامة رفعه الضمة.",
+      "What is this sentence about? Language. It starts the statement after the joining letter. The rest tells us what language is.",
+      [
+        "مفعول به منصوب",
+        "اسم مجرور"
+      ]
+    ],
+    [
+      "أعرب «أفراد» في «يتواصل أفرادُ المجتمع».",
+      "فاعل مرفوع وعلامة رفعه الضمة، وهو مضاف.",
+      "Who communicates? The members do. That makes members the subject of the verb. The next word tells us which group they belong to.",
+      [
+        "مفعول به منصوب",
+        "اسم مجرور"
+      ]
+    ]
+  ]
+}

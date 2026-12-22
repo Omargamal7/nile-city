@@ -1,0 +1,154 @@
+<!-- ===== Home ===== -->
+<style>
+#home{background:var(--nile);color:#fff;padding:clamp(20px,4vw,40px) max(16px,4vw) 56px}
+.wrap{max-width:1100px;margin:0 auto}
+.htop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.htop h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.lead{margin:10px 0 22px;font-size:18px;color:#dbe6f5;max-width:62ch}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.card h2{font-size:30px}}
+.card{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:var(--c-bg);color:var(--c-ink);box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.card .art{height:156px;position:relative;overflow:hidden;background:var(--c-art)}
+.card .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:32px;font-weight:800}
+.card p{margin:0}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}
+.tag{padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.1)}
+.tag.tried{background:#1f8a4c;color:#fff}
+.play{margin-top:auto;align-self:flex-start;background:var(--coral);color:#fff;font-weight:800;font-size:19px;padding:10px 24px;border-radius:14px;min-height:50px;box-shadow:0 4px 0 #b8432f}
+.play:active,.next:active,.big:active{transform:translateY(2px);box-shadow:none}
+.pickbar{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--nile2);border-radius:20px;padding:16px 18px}
+.pickbar p{margin:0;font-size:17px;color:#dbe6f5}
+.big{background:#fff;color:var(--nile);font-weight:800;font-size:19px;padding:10px 22px;border-radius:14px;min-height:50px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.plink{color:#cfe0f7;text-decoration:underline;font-weight:700;min-height:44px;padding:8px 4px}
+</style>
+<section id="home" class="scr on" aria-labelledby="home-h">
+  <div class="wrap">
+    <div class="htop"><h1 id="home-h">Game tryouts</h1><claude-share></claude-share></div>
+    <p class="lead">Try all four games. Each one takes about five minutes and uses lessons from your own books. Then pick one game for Social Studies and one for Arabic.</p>
+    <div class="cards" id="cards"></div>
+    <div class="pickbar">
+      <p id="pickmsg">Played them all? Choose your favourites.</p>
+      <button class="big" id="go-picks" type="button">Pick my games</button>
+    </div>
+    <p><button class="plink" id="go-parent" type="button">For parents: results and sources</button></p>
+  </div>
+</section>
+
+<!-- ===== Game shell ===== -->
+<style>
+#game{background:var(--g-bg);color:var(--g-ink)}
+.gbar{display:flex;align-items:center;gap:10px;padding:8px max(12px,3vw);background:var(--g-bar);color:var(--g-barink);position:sticky;top:0;z-index:20}
+.back{min-height:44px;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.2);font-weight:700;color:inherit}
+.gbar h2{font-size:clamp(22px,4vw,30px);font-weight:800;flex:1}
+.prog{font-size:15px;font-weight:700;white-space:nowrap}
+.msrow{display:flex;gap:6px;flex-wrap:wrap;padding:8px max(12px,3vw);background:var(--g-bar2)}
+.msc{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:2px 10px 2px 4px;border-radius:999px;background:rgba(255,255,255,.85);color:#1c1a17}
+.msc i{width:16px;height:16px;border-radius:50%;border:2px solid #6b6358;display:inline-block;flex:none}
+.msc.doing i{background:linear-gradient(90deg,#6b6358 50%,transparent 50%)}
+.msc.got i{background:var(--ok);border-color:var(--ok)}
+.msc.prac i{background:#e9a100;border-color:#e9a100}
+.stage{max-width:1000px;margin:0 auto;padding:16px max(14px,3vw) 72px}
+.howto{margin:0 0 4px;font-size:17px;font-weight:600}
+.ask{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 4px 0 rgba(0,0,0,.16);margin-top:14px}
+.q{margin:0 0 10px;font-size:19px;font-weight:700}
+.qa{font-size:clamp(24px,5vw,30px);line-height:1.9;margin:4px 0 8px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{min-height:54px;padding:10px 14px;border-radius:14px;background:#f1ede4;border:2px solid #d9d2c3;text-align:start;font-weight:600;font-size:17px;color:var(--ink)}
+.opt:hover{border-color:#9a8f7a}
+.opt.ok{background:#dff3e6;border-color:var(--ok)}
+.opt.no{background:#fbe3e0;border-color:var(--no);opacity:.8}
+.opt .ar,.opt[lang=ar]{font-size:22px}
+.opt small{display:block;font-size:14px;color:#5b554a}
+.fb{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:17px;color:var(--ink)}
+.fb:empty{display:none}
+.fb.hint{background:#fff1c9}
+.fb.good{background:#dff3e6}
+.fb.why{background:#e4ecfa}
+.fb .ar{font-size:21px}
+.next{margin-top:12px;background:var(--coral);color:#fff;font-weight:800;font-size:18px;padding:10px 24px;border-radius:14px;min-height:50px;box-shadow:0 4px 0 #b8432f}
+.mean{font-size:15px;font-weight:700;text-decoration:underline;min-height:40px;padding:4px 0;color:inherit}
+.en{color:#5b554a;font-size:16px;margin:2px 0 0}
+.panel{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 4px 0 rgba(0,0,0,.16);margin-top:14px}
+.panel h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.panel p{margin:6px 0}
+.end .score{font-size:46px;font-weight:800;line-height:1}
+.mslist{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.mslist li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#f6f2e9;border-radius:12px;padding:8px 12px}
+.badge{flex:none;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.badge.got{background:#d3efdd;color:#145c32}.badge.prac{background:#ffe9b8;color:#6e4a00}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;background:#f1ede4;border:2px solid #d9d2c3;font-weight:700;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--nile);color:#fff;border-color:var(--nile)}
+.shake{animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+<section id="game" class="scr" aria-labelledby="g-title">
+  <header class="gbar">
+    <button class="back" id="g-back" type="button">← Games</button>
+    <h2 id="g-title">Game</h2>
+    <span class="prog" id="g-prog"></span>
+  </header>
+  <div class="msrow" id="g-ms" aria-label="Milestones"></div>
+  <main class="stage" id="stage"></main>
+</section>
+
+<!-- ===== Picks ===== -->
+<style>
+#picks{background:var(--nile);color:#fff;padding:clamp(20px,4vw,40px) max(16px,4vw) 56px}
+#picks h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-bottom:8px}
+.pgrp{margin-top:22px}
+.pgrp h2{font-size:24px;font-weight:800;margin-bottom:10px}
+.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pbtn{background:#fff;color:#1c1a17;border-radius:18px;padding:14px 16px;text-align:start;min-height:84px;border:4px solid transparent;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.pbtn b{display:block;font-size:24px;font-weight:800}
+.pbtn span{font-size:15px;color:#5b554a}
+.pbtn[aria-pressed=true]{border-color:var(--coral);background:#fff3ef}
+#pick-note{margin-top:22px;font-size:18px;min-height:1.5em}
+</style>
+<section id="picks" class="scr" aria-labelledby="picks-h">
+  <div class="wrap">
+    <button class="back" id="p-back" type="button">← Games</button>
+    <h1 id="picks-h" style="margin-top:14px">Pick your games</h1>
+    <p class="lead" style="margin:0">Choose the one you’d most like to keep playing in each subject.</p>
+    <div class="pgrp"><h2>Social Studies</h2><div class="prow" id="pick-social"></div></div>
+    <div class="pgrp"><h2>Arabic</h2><div class="prow" id="pick-arabic"></div></div>
+    <p id="pick-note" role="status"></p>
+  </div>
+</section>
+
+<!-- ===== Parents ===== -->
+<style>
+#parent{background:var(--paper);color:var(--ink);padding:clamp(20px,4vw,40px) max(16px,4vw) 56px}
+#parent h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:14px 0 8px}
+#parent h2{font-size:24px;font-weight:800;margin:24px 0 8px}
+#parent .back{background:#ece6d8}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.rcard{background:#f6f2e9;border-radius:16px;padding:14px 16px}
+.rcard h3{font-size:22px;font-weight:800}
+.rcard ul{margin:6px 0 0;padding-inline-start:20px}
+.rcard p{margin:4px 0}
+.copybox{width:100%;min-height:180px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;border-radius:12px;border:2px solid #d9d2c3;padding:10px;margin-top:10px}
+.srcs{padding-inline-start:20px}
+.srcs li{margin:4px 0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.solid{background:var(--nile);color:#fff;font-weight:800;padding:10px 20px;border-radius:14px;min-height:48px}
+</style>
+<section id="parent" class="scr" aria-labelledby="parent-h">
+  <div class="wrap">
+    <button class="back" id="r-back" type="button">← Games</button>
+    <h1 id="parent-h">Results and sources</h1>
+    <p id="r-save"></p>
+    <div class="btnrow"><button class="solid" id="r-copy" type="button">Copy results</button><span id="r-copied" role="status"></span></div>
+    <textarea class="copybox" id="r-text" readonly hidden aria-label="Results text"></textarea>
+    <h2>Each game</h2>
+    <div class="rgrid" id="r-games"></div>
+    <h2>Picks</h2>
+    <p id="r-picks"></p>
+    <h2>Where the content comes from</h2>
+    <ul class="srcs" id="r-srcs"></ul>
+    <p>These are short tryouts. The game your child picks gets the full version: more items per milestone, a check-back on a later day, and a progress view.</p>
+  </div>
+</section>
+</div>
