@@ -29,5 +29,4 @@ Read handoff/HANDOFF.md after ROADMAP.md for background. RESUME.md says what to 
 - Never invent a school answer or an Arabic reading. Check the PDFs in midterm/ and flag doubt.
 - Coins, shop, character and room are phase 5. Do not build them yet.
 - Save a downloadable ZIP at every checkpoint.
-- No child's name or school's name in any file.
 - Built HTML files are mostly base64. Never read them whole.
