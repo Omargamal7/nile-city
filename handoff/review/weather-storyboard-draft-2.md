@@ -1,5 +1,7 @@
 # Weather and climate, second draft
 
+> **Old draft, kept for the record.** `final-storyboards.md` replaces it.
+
 This replaces the weather half of `method-and-storyboards-draft.md`. The Arabic half and the method stay as they are. The game has not been changed.
 
 ## Why there is a second draft

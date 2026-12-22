@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Doctor — Bones, Joints &amp; Healthy Growth</title>
+  <style>
+    :root {
+      --bg-deep: #07131e;
+      --bg-pitch: #0c2220;
+      --panel: #102436;
+      --panel-elev: #153047;
+      --panel-border: #254d69;
+      --text-main: #f2f8fd;
+      --text-muted: #aac6db;
+      --text-dim: #7ea0b9;
+      --mint: #34d399;
+      --mint-bright: #6ee7b7;
+      --mint-dark: #062519;
+      --emerald: #10b981;
+      --pitch-line: rgba(110, 231, 183, 0.16);
+      --gold: #fbbf24;
+      --gold-dark: #2a1d00;
+      --sky: #38bdf8;
+      --coral: #fb7185;
+      --coral-bg: rgba(251, 113, 133, 0.14);
+      --ok-bg: rgba(52, 211, 153, 0.15);
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse 900px 420px at 50% -80px, rgba(16, 185, 129, 0.24), transparent 65%),
+        radial-gradient(ellipse 680px 360px at 90% 100%, rgba(56, 189, 248, 0.14), transparent 65%),
+        linear-gradient(180deg, var(--bg-deep) 0%, #0b1b29 55%, var(--bg-pitch) 100%);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body.hide-trans .trans {
+      display: none !important;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 12px 36px;
+    }
+
+    @media (min-width: 720px) {
+      .app-shell {
+        padding: 18px 20px 48px;
+      }
+    }
+
+    /* Focus rings */
+    :where(a, button, [role="button"]):focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      background: var(--gold);
+      color: var(--gold-dark);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    /* Header / Stadium Clinic Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(16, 36, 54, 0.92);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: #0c1d2c;
+      border: 1px solid var(--panel-border);
+      color: var(--mint-bright);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .back-link:hover {
+      background: var(--panel-elev);
+      border-color: var(--mint);
+    }
+
+    .title-wrap {
+      min-width: 0;
+    }
+    .title-wrap h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+    .title-wrap .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .toggles-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      background: #0d2030;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .toggle-btn:hover {
+      background: var(--panel-elev);
+      color: var(--text-main);
+    }
+    .toggle-btn[aria-pressed="true"] {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--mint);
+      color: var(--mint-bright);
+    }
+
+    /* Tier selector bar */
+    .tier-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tier-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 58px;
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: 2px solid var(--panel-border);
+      background: var(--panel);
+      color: var(--text-muted);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+      text-align: center;
+    }
+    .tier-btn:hover {
+      border-color: var(--sky);
+      color: var(--text-main);
+    }
+    .tier-btn.active {
+      background: linear-gradient(180deg, #173a4f 0%, #102a3d 100%);
+      border-color: var(--mint);
+      color: var(--text-main);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.3), 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+    .tier-btn .tier-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tier-btn .tier-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+    .tier-btn.active .tier-sub {
+      color: var(--mint-bright);
+    }
+    .tier-check {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--gold-dark);
+      font-size: 0.72rem;
+      font-weight: 900;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+    .tier-btn.completed .tier-check {
+      display: inline-flex;
+    }
+
+    /* HUD Strip */
+    .hud-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(12, 29, 44, 0.92);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 680px) {
+      .hud-strip {
+        grid-template-columns: 1.35fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #0a1826;
+      border: 1px solid #204057;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+    .stat-pill strong {
+      color: var(--text-main);
+      font-weight: 900;
+    }
+    .stat-pill.streak-hot {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+    }
+    .stat-pill.streak-hot strong {
+      color: var(--gold);
+    }
+    .stat-pill.timer-pill {
+      border-color: var(--sky);
+      color: #bae6fd;
+    }
+    .stat-pill.timer-pill.urgent {
+      border-color: var(--coral);
+      color: #fecdd3;
+      background: var(--coral-bg);
+    }
+    .stat-pill.rematch-pill {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+    }
+
+    /* Wellness Meters (Diet / Sleep / Exercise) */
+    .wellness-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .gauge-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: #0a1826;
+      border: 1px solid #1e3c52;
+    }
+    .gauge-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .gauge-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #1a3145;
+      overflow: hidden;
+    }
+    .gauge-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .gauge-diet .gauge-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+    .gauge-sleep .gauge-fill { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .gauge-exercise .gauge-fill { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+    /* Progress Bar */
+    .case-progress {
+      height: 6px;
+      border-radius: 999px;
+      background: #132a3d;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .case-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--mint-bright), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    /* Main Stage Card */
+    .stage-card {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
+        var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+    @media (min-width: 720px) {
+      .stage-card {
+        padding: 22px;
+      }
+    }
+
+    /* Subtle stadium center line decoration */
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.08), transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 56px,
+          rgba(255, 255, 255, 0.014) 56px,
+          rgba(255, 255, 255, 0.014) 112px
+        );
+    }
+
+    .stage-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .case-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .case-badge.mode-tap {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: var(--mint-bright);
+    }
+    .case-badge.mode-tf {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .cite {
+      display: inline-block;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .prompt-text {
+      margin: 0 0 8px;
+      font-size: clamp(1.06rem, 2.7vw, 1.28rem);
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .trans {
+      margin: 0 0 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--sky);
+      background: rgba(56, 189, 248, 0.1);
+      color: #cceaff;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Two-column layout for desktop MCQ/TF and Tap */
+    .play-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 760px) {
+      .play-grid.layout-mcq {
+        grid-template-columns: 230px 1fr;
+      }
+      .play-grid.layout-tap {
+        grid-template-columns: minmax(320px, 410px) 1fr;
+        align-items: center;
+      }
+    }
+
+    /* Visual Clinic Card (MCQ/TF) */
+    .visual-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(52, 211, 153, 0.14), transparent 72%),
+        #0b1a28;
+      border: 1px solid #21445c;
+      min-height: 118px;
+    }
+    .visual-card svg {
+      width: 100%;
+      max-width: 190px;
+      height: auto;
+      display: block;
+    }
+    .visual-caption {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mint-bright);
+    }
+
+    /* Player X-Ray Interactive SVG Stage */
+    .player-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 6px 12px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 40% 32%, rgba(16, 185, 129, 0.2), transparent 68%),
+        linear-gradient(180deg, #091724 0%, #0a1f1c 100%);
+      border: 1px solid #25544d;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .player-stage svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tap-instruction {
+      margin: 8px 0 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .xray-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .xray-legend-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #0b1a28;
+      border: 1px solid #21445c;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .xray-legend-box strong {
+      color: var(--text-main);
+    }
+
+    /* SVG Zone Interactive Styling */
+    .zone-group {
+      cursor: pointer;
+      outline: none;
+    }
+    .zone-group .zone-hit {
+      fill: rgba(52, 211, 153, 0.01);
+      stroke: transparent;
+    }
+    .zone-group .zone-ring {
+      fill: rgba(56, 189, 248, 0.14);
+      stroke: rgba(125, 211, 252, 0.88);
+      stroke-width: 2.2;
+      transition: fill 0.16s ease, stroke 0.16s ease, stroke-width 0.16s ease;
+    }
+    .zone-group .zone-dot {
+      fill: #e0f2fe;
+      transition: fill 0.16s ease;
+    }
+    .zone-group:hover .zone-ring,
+    .zone-group:focus-visible .zone-ring {
+      fill: rgba(251, 191, 36, 0.3);
+      stroke: var(--gold);
+      stroke-width: 3.2;
+    }
+    .zone-group:focus-visible .zone-hit {
+      stroke: var(--gold);
+      stroke-width: 2.4;
+      stroke-dasharray: 5 3;
+      rx: 10;
+    }
+    .zone-group.zone-correct .zone-ring {
+      fill: rgba(52, 211, 153, 0.42);
+      stroke: #34d399;
+      stroke-width: 3.6;
+    }
+    .zone-group.zone-correct .zone-dot {
+      fill: #a7f3d0;
+    }
+    .zone-group.zone-wrong .zone-ring {
+      fill: rgba(251, 113, 133, 0.4);
+      stroke: #fb7185;
+      stroke-width: 3.6;
+    }
+    .zone-group.zone-wrong .zone-dot {
+      fill: #ffe4e6;
+    }
+    .zone-group.locked {
+      cursor: default;
+    }
+
+    /* Post-answer label callout inside SVG */
+    .svg-reveal-tag {
+      pointer-events: none;
+    }
+
+    /* Gentle x-ray scan line */
+    .scan-line {
+      pointer-events: none;
+      animation: scanSweep 4.2s ease-in-out infinite;
+    }
+    @keyframes scanSweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.18; }
+      50% { transform: translateY(330px); opacity: 0.45; }
+    }
+
+    /* Answer Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .options-grid.tf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--panel-border);
+      background: #0d2133;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.32;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--panel-elev);
+      border-color: var(--sky);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.86;
+    }
+    .opt-btn.tf-btn {
+      justify-content: center;
+      min-height: 68px;
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .opt-key {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #17364f;
+      color: var(--mint-bright);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--mint);
+      color: #ecfdf5;
+      opacity: 1;
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--mint);
+      color: var(--mint-dark);
+    }
+    .opt-btn.wrong {
+      background: var(--coral-bg);
+      border-color: var(--coral);
+      color: #fff1f2;
+      opacity: 1;
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--coral);
+      color: #4c0519;
+    }
+
+    /* Feedback live region */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--panel-border);
+      background: #0b1c2b;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feedback-box[hidden] {
+      display: none !important;
+    }
+    .feedback-box.is-correct {
+      border-color: var(--mint);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .feedback-box.is-wrong {
+      border-color: var(--coral);
+      background: rgba(251, 113, 133, 0.12);
+    }
+    .feedback-box.is-timeout {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .feedback-head {
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feedback-box.is-correct .feedback-head { color: var(--mint-bright); }
+    .feedback-box.is-wrong .feedback-head { color: #fda4af; }
+    .feedback-box.is-timeout .feedback-head { color: var(--gold); }
+
+    .feedback-hint {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.48;
+    }
+
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Primary Action Buttons */
+    .btn-primary, .btn-gold, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover, .btn-gold:hover, .btn-secondary:hover {
+      filter: brightness(1.08);
+    }
+    .btn-primary:active, .btn-gold:active, .btn-secondary:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--mint));
+      color: var(--mint-dark);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, var(--gold));
+      color: var(--gold-dark);
+    }
+    .btn-secondary {
+      background: #142c42;
+      border-color: var(--panel-border);
+      color: var(--text-main);
+    }
+
+    /* Celebration burst overlay */
+    .spark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: sparkFly 0.72s ease-out forwards;
+    }
+    @keyframes sparkFly {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(220deg); opacity: 0; }
+    }
+
+    /* Summary Card */
+    .summary-card[hidden] {
+      display: none !important;
+    }
+    .summary-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .summary-header .trophy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28), rgba(16, 185, 129, 0.16));
+      border: 2px solid var(--gold);
+      margin-bottom: 8px;
+    }
+    .summary-header h2 {
+      margin: 0 0 4px;
+      font-size: clamp(1.35rem, 3.8vw, 1.85rem);
+      font-weight: 900;
+    }
+    .summary-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 600px) {
+      .summary-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .summary-stat {
+      padding: 12px;
+      border-radius: 14px;
+      background: #0b1b29;
+      border: 1px solid #21445c;
+      text-align: center;
+    }
+    .summary-stat .s-val {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--mint-bright);
+    }
+    .summary-stat .s-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badges-panel {
+      padding: 14px;
+      border-radius: 16px;
+      background: #0b1b29;
+      border: 1px solid #21445c;
+      margin-bottom: 18px;
+    }
+    .badges-panel h3 {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+    }
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #1e3a50;
+      background: #0d2132;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-item.unlocked {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fef3c7;
+    }
+    .badge-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    /* Screen reader helper */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .scan-line {
+        display: none;
+      }
+      .spark-layer {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-stage" class="skip-link">Skip to game</a>
+  <div id="sparkLayer" class="spark-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <a href="#club" data-return class="back-link">← Game Hub</a>
+        <div class="title-wrap">
+          <h1>⚽ Team Doctor</h1>
+          <p class="subtitle">Bones, Joints &amp; Healthy Growth</p>
+        </div>
+      </div>
+
+      <nav class="toggles-nav" aria-label="Game controls">
+        <button type="button" id="soundToggle" class="toggle-btn" aria-pressed="false">
+          <span aria-hidden="true" id="soundIcon">🔇</span>
+          <span id="soundLabel">SFX Off</span>
+        </button>
+        <button type="button" id="chillToggle" class="toggle-btn" aria-pressed="true">
+          <span aria-hidden="true" id="chillIcon">😌</span>
+          <span id="chillLabel">Chill</span>
+        </button>
+        <button type="button" id="transToggle" class="toggle-btn" aria-pressed="true">
+          <span aria-hidden="true">💡</span>
+          <span id="transLabel">Tips On</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-stage">
+      <!-- Tier Selector -->
+      <section aria-label="Choose clinic level" class="tier-bar">
+        <button type="button" class="tier-btn active" data-tier="1" aria-pressed="true">
+          <span class="tier-check" aria-hidden="true">✓</span>
+          <span class="tier-name">Warm-Up</span>
+          <span class="tier-sub">Body Check · 12</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="2" aria-pressed="false">
+          <span class="tier-check" aria-hidden="true">✓</span>
+          <span class="tier-name">Core</span>
+          <span class="tier-sub">Training Clinic · 12</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="3" aria-pressed="false">
+          <span class="tier-check" aria-hidden="true">✓</span>
+          <span class="tier-name">Boss</span>
+          <span class="tier-sub">Match-Day · 12</span>
+        </button>
+      </section>
+
+      <!-- Scoreboard & Wellness Gauges -->
+      <div class="hud-strip">
+        <div class="hud-stats" role="status" aria-live="polite" aria-atomic="true">
+          <span class="stat-pill">Score: <strong data-testid="score" id="scoreVal">0</strong></span>
+          <span class="stat-pill" id="streakPill">Streak: <strong data-testid="streak" id="streakVal">0</strong></span>
+          <span class="stat-pill" id="casePill">Case <strong id="caseNum">1</strong>/<span id="caseTotal">12</span></span>
+          <span class="stat-pill rematch-pill" id="rematchPill" hidden>Rematch Round</span>
+          <span class="stat-pill timer-pill" id="timerPill" hidden>⏱ <strong id="timerVal">25</strong>s</span>
+        </div>
+
+        <div class="wellness-row" aria-label="Player wellness gauges">
+          <div class="gauge-chip gauge-diet">
+            <div class="gauge-label"><span>Diet</span><span id="dietPct">0%</span></div>
+            <div class="gauge-track"><div class="gauge-fill" id="dietFill"></div></div>
+          </div>
+          <div class="gauge-chip gauge-sleep">
+            <div class="gauge-label"><span>Sleep</span><span id="sleepPct">0%</span></div>
+            <div class="gauge-track"><div class="gauge-fill" id="sleepFill"></div></div>
+          </div>
+          <div class="gauge-chip gauge-exercise">
+            <div class="gauge-label"><span>Move</span><span id="exercisePct">0%</span></div>
+            <div class="gauge-track"><div class="gauge-fill" id="exerciseFill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-progress" aria-hidden="true">
+        <div class="case-progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Active Question Stage -->
+      <section class="stage-card" id="questionCard" aria-label="Active clinic case">
+        <div class="stage-inner">
+          <div class="case-meta">
+            <span class="case-badge" id="caseBadge">Multiple Choice</span>
+            <small class="cite" id="citeTag"></small>
+          </div>
+
+          <h2 class="prompt-text" id="promptText">Loading clinic case...</h2>
+          <p class="trans" id="tipText"></p>
+
+          <div class="play-grid layout-mcq" id="playGrid">
+            <!-- Left Visual (SVG scenario or Interactive Football Player) -->
+            <div id="visualHost"></div>
+
+            <!-- Right Options / Interactive Notes -->
+            <div id="interactHost"></div>
+          </div>
+
+          <!-- Feedback Live Region -->
+          <div class="feedback-box" id="feedbackBox" aria-live="polite" hidden>
+            <div class="feedback-head" id="feedbackHead"></div>
+            <p class="feedback-hint" id="feedbackHint"></p>
+            <div class="feedback-actions">
+              <small class="cite" id="feedbackCite"></small>
+              <button type="button" class="btn-primary" id="nextBtn">Next Case →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Round Summary & Rematch -->
+      <section class="stage-card summary-card" id="summaryCard" aria-label="Clinic round summary" hidden>
+        <div class="stage-inner">
+          <div class="summary-header">
+            <div class="trophy" aria-hidden="true">
+              <svg style="direction: ltr;" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                <path d="M18 14h28v14c0 9-6 16-14 16s-14-7-14-16V14z" fill="#fbbf24" stroke="#fef3c7" stroke-width="2.5"/>
+                <path d="M18 19h-7c0 9 3 13 8 14M46 19h7c0 9-3 13-8 14" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                <rect x="28" y="44" width="8" height="7" rx="2" fill="#f59e0b"/>
+                <rect x="20" y="51" width="24" height="6" rx="3" fill="#fef3c7"/>
+                <circle cx="32" cy="27" r="6" fill="#10b981"/>
+                <path d="M32 23v8M28 27h8" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 id="summaryTitle">Clinic Complete!</h2>
+            <p id="summarySub">Great match-day check-up, Doc!</p>
+          </div>
+
+          <div class="summary-stats">
+            <div class="summary-stat">
+              <span class="s-val" id="sumScore">0</span>
+              <span class="s-lbl">Round Score</span>
+            </div>
+            <div class="summary-stat">
+              <span class="s-val" id="sumAcc">0%</span>
+              <span class="s-lbl">Accuracy</span>
+            </div>
+            <div class="summary-stat">
+              <span class="s-val" id="sumStreak">0</span>
+              <span class="s-lbl">Best Streak</span>
+            </div>
+            <div class="summary-stat">
+              <span class="s-val" id="sumBest">0</span>
+              <span class="s-lbl">All-Time Best</span>
+            </div>
+          </div>
+
+          <div class="badges-panel">
+            <h3>Clinic Badges</h3>
+            <div class="badge-grid" id="badgeGrid"></div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn-gold" id="rematchBtn" hidden>🔁 Rematch Missed (0)</button>
+            <button type="button" class="btn-secondary" id="playAgainBtn">↻ Play Again</button>
+            <button type="button" class="btn-primary" id="nextTierBtn" hidden>Next Tier →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Offline Grade 5 Science Practice · Progress saves locally on this device.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "kids_games_v1_team-doctor";
+      const TIMER_SECONDS = 25;
+
+      // Neutral anatomical region descriptions used BEFORE answering so target names are never spoiled
+      const ZONE_PRE_LABELS = {
+        skull: "Head area",
+        ribs: "Chest side area",
+        backbone: "Back view center column",
+        shoulder: "Upper arm joint",
+        elbow: "Middle arm bending area",
+        wrist: "Lower arm near hand",
+        fingers: "Hand tip area",
+        waist: "Middle body bending area",
+        knee: "Middle leg bending area",
+        ankle: "Lower leg above foot"
+      };
+
+      // Exact textbook labels revealed ONLY after answering
+      const ZONE_REVEAL_LABELS = {
+        skull: "Skull",
+        ribs: "Ribs",
+        backbone: "Backbone",
+        shoulder: "Shoulder",
+        elbow: "Elbow",
+        wrist: "Wrist",
+        fingers: "Fingers",
+        waist: "Waist",
+        knee: "Knee",
+        ankle: "Ankle"
+      };
+
+      // Verified 36-item bank (12 per tier, single-correct, verifiedBy: "image")
+      const ITEMS = [
+        {
+          id: "td-t1-01",
+          tier: 1,
+          type: "tap-target",
+          targetZone: "skull",
+          prompt: "Head check-up before a header! Tap the hard bone structure that wraps and protects the soft brain like a helmet.",
+          promptEn: "Tip: Feel your head—it is hard all over to shield your brain.",
+          options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
+          answer: "skull",
+          hint: "The skull wraps and protects the soft brain like a helmet.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 13,
+          printed: 13,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-02",
+          tier: 1,
+          type: "tap-target",
+          targetZone: "ribs",
+          prompt: "Deep-breath chest check! Tap the cage-like thin bones lined up sideways that protect the heart and lungs.",
+          promptEn: "Tip: Take a deep breath and touch the sides of your chest.",
+          options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
+          answer: "ribs",
+          hint: "The ribs protect the heart and lungs in a cage-like shape.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 13,
+          printed: 13,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-03",
+          tier: 1,
+          type: "tap-target",
+          targetZone: "backbone",
+          prompt: "Tap the pillar of many small connected bones lined up vertically that supports the whole body and lets a player bend.",
+          promptEn: "Tip: This runs straight down the middle of your back.",
+          options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
+          answer: "backbone",
+          hint: "The backbone acts as the pillar supporting the whole body, letting you bend forward, backward, left, and right.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 13,
+          printed: 13,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-04",
+          tier: 1,
+          type: "tap-target",
+          targetZone: "shoulder",
+          prompt: "Throw-in check! Tap the arm joint that can rotate around in a full circle.",
+          promptEn: "Tip: Compare the top of your arm with the middle of your arm.",
+          options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
+          answer: "shoulder",
+          hint: "The shoulder joint can rotate around, unlike the elbow joint which bends in only one direction.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-05",
+          tier: 1,
+          type: "mcq",
+          prompt: "During a full skeleton scan, about how many connected bones make up the human body?",
+          promptEn: "Tip: Think of the textbook fact bubble on the Whole Body Skeleton page.",
+          options: ["About 26 connected bones", "About 106 connected bones", "About 206 connected bones", "About 506 connected bones"],
+          answer: 2,
+          hint: "The human body is made of about 206 connected bones.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 12,
+          printed: 12,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-06",
+          tier: 1,
+          type: "mcq",
+          prompt: "What is inside a joint that acts as a cushion so bones do not rub directly against each other and wear out?",
+          promptEn: "Tip: Without this cushion, connected bones would wear out.",
+          options: ["Cartilage", "Ribs", "Skull", "Muscles"],
+          answer: 0,
+          hint: "Joints have cartilage, which acts as a cushion so bones do not rub directly against each other and wear out.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-07",
+          tier: 1,
+          type: "mcq",
+          prompt: "Which joint can only bend in one direction?",
+          promptEn: "Tip: Try bending the middle of your arm—does it swing backwards?",
+          options: ["Shoulder joint", "Elbow joint", "Skull", "Ribs"],
+          answer: 1,
+          hint: "The elbow joint can only bend in one direction, while the shoulder joint can rotate around.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-08",
+          tier: 1,
+          type: "mcq",
+          prompt: "Which list shows ONLY arm-and-hand joints named in Lesson 1-2?",
+          promptEn: "Tip: Check all four bending parts from the top of your arm to the tips of your hands.",
+          options: [
+            "Shoulders, elbows, wrists, and fingers",
+            "Waist, knees, and ankles",
+            "Skull, ribs, and backbone",
+            "Shoulders, knees, and ankles"
+          ],
+          answer: 0,
+          hint: "Lesson 1-2 names shoulders, elbows, wrists, and fingers for arms and hands (and waist, knees, and ankles for legs).",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-09",
+          tier: 1,
+          type: "mcq",
+          prompt: "In which stage of human growth (when kids walk, talk, and go to school) do bones and muscles get stronger?",
+          promptEn: "Tip: Think about the stage right after infancy.",
+          options: ["Infancy", "Childhood", "Adulthood", "Old age"],
+          answer: 1,
+          hint: "In childhood, humans start walking, talking, and going to school, and their bones and muscles get stronger.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 65,
+          printed: 65,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-10",
+          tier: 1,
+          type: "tf",
+          prompt: "True or False: The elbow joint can rotate around in every direction, just like the shoulder joint.",
+          promptEn: "Tip: Try moving both joints to see the difference.",
+          options: ["True", "False"],
+          answer: 1,
+          hint: "False! The elbow joint can only bend in one direction, while the shoulder joint can rotate around.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-11",
+          tier: 1,
+          type: "tf",
+          prompt: "True or False: Bones support the body and protect organs, but they cannot contract and move by themselves like muscles.",
+          promptEn: "Tip: Remember Lesson 1-2 Exercise Q2(1): what is NOT a role of bones?",
+          options: ["True", "False"],
+          answer: 0,
+          hint: "True! Bones support and protect the body; muscles contract and pull bones to move you.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 11,
+          printed: 11,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t1-12",
+          tier: 1,
+          type: "tf",
+          prompt: "True or False: The backbone is one stiff bone, so it stops you from bending forward or sideways.",
+          promptEn: "Tip: Touch the bumpy row of small bones down the middle of your back.",
+          options: ["True", "False"],
+          answer: 1,
+          hint: "False! The backbone is made of many small connected bones, so you can bend forward, backward, left, and right.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 13,
+          printed: 13,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-01",
+          tier: 2,
+          type: "mcq",
+          prompt: "Clinic case: A player eats only snacks every day, stays up late, and skips exercise. Which 3 conditions does the Team Doctor prescribe?",
+          promptEn: "Tip: Check the 3 Conditions for Healthy Growth in Lesson 6-3.",
+          options: [
+            "Healthy diet, enough sleep, and proper exercise",
+            "Watching TV all day, late nights, and snacks",
+            "Only sleep, no food, and no exercise",
+            "Snacks every day, sitting still, and late nights"
+          ],
+          answer: 0,
+          hint: "To grow strong and healthy, you need a healthy diet, enough sleep, and proper exercise.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 69,
+          printed: 69,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-02",
+          tier: 2,
+          type: "mcq",
+          prompt: "A midfielder feels low on strength at camp. According to Lesson 6-3, how do you get the nutrients your body needs?",
+          promptEn: "Tip: Check Condition 1 (Healthy Diet) in the textbook.",
+          options: [
+            "Drinking milk and eating vegetables and fruits",
+            "Eating only snacks every day",
+            "Watching TV all day",
+            "Staying up late at night"
+          ],
+          answer: 0,
+          hint: "Get the nutrients your body needs by drinking milk and eating vegetables and fruits.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 69,
+          printed: 69,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-03",
+          tier: 2,
+          type: "mcq",
+          prompt: "Which food group gives stronger bones and teeth?",
+          promptEn: "Tip: Think of milk and foods made from milk.",
+          options: ["Grains", "Dairy", "Healthy fats", "Fruits"],
+          answer: 1,
+          hint: "Dairy gives stronger bones and teeth.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-04",
+          tier: 2,
+          type: "mcq",
+          prompt: "A goalkeeper wants food that builds and repairs body tissues. Which food group should the Team Doctor pick?",
+          promptEn: "Tip: One food group is listed specifically for building and repairing body tissues.",
+          options: ["Protein", "Grains", "Dairy", "Vegetables"],
+          answer: 0,
+          hint: "Protein builds and repairs body tissues.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-05",
+          tier: 2,
+          type: "mcq",
+          prompt: "According to the study binder, which food group gives the body energy?",
+          promptEn: "Tip: Look for the group whose short description is simply one word: 'energy'.",
+          options: ["Dairy", "Protein", "Grains", "Vegetables"],
+          answer: 2,
+          hint: "Grains give energy.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-06",
+          tier: 2,
+          type: "mcq",
+          prompt: "Which food group gives vitamins and minerals?",
+          promptEn: "Tip: Match the food group to 'vitamins and minerals' from the study binder.",
+          options: ["Vegetables", "Grains", "Dairy", "Protein"],
+          answer: 0,
+          hint: "Vegetables give vitamins and minerals.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-07",
+          tier: 2,
+          type: "mcq",
+          prompt: "Which food group protects the body and gives energy?",
+          promptEn: "Tip: It is not dairy, protein, or vegetables.",
+          options: ["Dairy", "Healthy fats", "Protein", "Vegetables"],
+          answer: 1,
+          hint: "Healthy fats protect the body and give energy.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-08",
+          tier: 2,
+          type: "mcq",
+          prompt: "At training camp, what does the study binder remind players to drink every day for a healthy diet?",
+          promptEn: "Tip: It goes along with a variety of healthy foods every day.",
+          options: ["Plenty of water", "Only sugary snacks", "Very little water", "Nothing until bedtime"],
+          answer: 0,
+          hint: "Drink plenty of water every day as part of a healthy diet.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-09",
+          tier: 2,
+          type: "tap-target",
+          targetZone: "knee",
+          prompt: "Running-drill tune-up! Tap the bending leg joint in the middle of the leg.",
+          promptEn: "Tip: Lesson 1-2 lists waist, knees, and ankles for bending your legs.",
+          options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
+          answer: "knee",
+          hint: "The knee is the bending joint in the middle of your leg (with waist above and ankle below).",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-10",
+          tier: 2,
+          type: "tf",
+          prompt: "True or False: Staying up late at night and watching TV all day are healthy habits that help your body grow strong.",
+          promptEn: "Tip: Remember the wrong choices in Lesson 6-3 Try (5).",
+          options: ["True", "False"],
+          answer: 1,
+          hint: "False! Staying up late and watching TV all day are unhealthy habits; you need healthy food, enough sleep, and proper exercise.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 70,
+          printed: 70,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-11",
+          tier: 2,
+          type: "tf",
+          prompt: "True or False: Dairy builds and repairs body tissues.",
+          promptEn: "Tip: Mix-up alert! Check which food group repairs tissues vs strengthens bones and teeth.",
+          options: ["True", "False"],
+          answer: 1,
+          hint: "False! Protein builds and repairs body tissues. Dairy gives stronger bones and teeth.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t2-12",
+          tier: 2,
+          type: "tf",
+          prompt: "True or False: While you sleep, your brain rests and your body is built.",
+          promptEn: "Tip: Check Condition 2 (Enough Sleep) in Lesson 6-3.",
+          options: ["True", "False"],
+          answer: 0,
+          hint: "True! During sleep, the human brain rests and the body is built.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 69,
+          printed: 69,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-01",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 1 (Late-Night Gamer): A striker stayed up past midnight before a quiz and match. Which sleep benefits explain why enough sleep helps?",
+          promptEn: "Tip: Check all three sleep benefits listed on binder page 39.",
+          options: [
+            "Helps the body grow, improves memory and learning, and gives energy for the next day",
+            "Replaces healthy food, stops growth, and makes the brain tired",
+            "Stops joints from moving and replaces water",
+            "Weakens the heart and keeps muscles small"
+          ],
+          answer: 0,
+          hint: "Sleep helps the body grow, improves memory and learning, and gives you energy for the next day.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-02",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 2 (Sofa Captain): A defender watches TV all day and skips sports. Which benefits of proper exercise is this player missing?",
+          promptEn: "Tip: Check all four exercise benefits listed in the study binder.",
+          options: [
+            "Strengthens heart and muscles, keeps bones strong, helps control weight, and makes you feel happy and active",
+            "Makes bones rub together and wear out faster",
+            "Replaces sleep so you never need to go to bed",
+            "Makes your heart and muscles weaker"
+          ],
+          answer: 0,
+          hint: "Exercise strengthens the heart and muscles, keeps bones strong, helps control weight, and makes you feel happy and active.",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-03",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 3 (Snack-Only Striker): What happens if a player's diet is only sugary snacks while skipping vegetables?",
+          promptEn: "Tip: Think about what Lesson 6-3 says healthy food gives your body.",
+          options: [
+            "The body misses important nutrients needed to grow strong and healthy",
+            "The skull turns soft like cartilage",
+            "The elbow starts rotating all the way around",
+            "The body grows extra ribs right away"
+          ],
+          answer: 0,
+          hint: "You need a healthy diet (including vegetables, fruits, and milk) to get the nutrients your body needs to grow strong and healthy.",
+          source: "grade-5/science/A02-ministry-science-grade-5-term-1-2026-2027-english-performance-and-assessments.pdf",
+          sourceLabel: "Grade 5 Science Assessment Book",
+          pdf: 40,
+          printed: 41,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-04",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 4 (Sleep-Only Plan): A rookie says, 'I will only sleep and skip a healthy diet—my muscles will grow strong anyway!' Why is this wrong?",
+          promptEn: "Tip: Can one healthy habit replace the other two?",
+          options: [
+            "Sleep rests the brain and builds the body, but a healthy diet is also needed for nutrients",
+            "Sleep makes the brain tired instead of resting it",
+            "A healthy diet is only for infancy, not childhood",
+            "Proper exercise makes muscles weaker, not stronger"
+          ],
+          answer: 0,
+          hint: "All three conditions work together: healthy diet supplies nutrients, sleep rests the brain and builds the body, and exercise strengthens heart and muscles.",
+          source: "grade-5/science/A02-ministry-science-grade-5-term-1-2026-2027-english-performance-and-assessments.pdf",
+          sourceLabel: "Grade 5 Science Assessment Book",
+          pdf: 39,
+          printed: 40,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-05",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 5 (Halftime Refuel): At halftime, the Team Doctor picks a food group that gives vitamins and natural energy. Which group is it?",
+          promptEn: "Tip: Compare 'vitamins and natural energy' with 'vitamins and minerals'!",
+          options: ["Fruits", "Healthy fats", "Dairy", "Grains"],
+          answer: 0,
+          hint: "Fruits give vitamins and natural energy (while vegetables give vitamins and minerals).",
+          source: "grade-5/science/assessments/2026-12-02-monthly-review.html",
+          sourceLabel: "Grade 5 Science Study Binder",
+          pdf: 14,
+          printed: 39,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-06",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 6 (Assessment Clue): 'Materials that help the body grow healthy and strong and give strength and energy, obtained from milk, vegetables, and fruits.' What is this term?",
+          promptEn: "Tip: Look at the underlined key word in Healthy Diet on B01 p. 69.",
+          options: ["Nutrients", "Cartilage", "Joints", "Ribs"],
+          answer: 0,
+          hint: "Those materials are nutrients—you get them from milk, vegetables, and fruits.",
+          source: "grade-5/science/A02-ministry-science-grade-5-term-1-2026-2027-english-performance-and-assessments.pdf",
+          sourceLabel: "Grade 5 Science Assessment Book",
+          pdf: 39,
+          printed: 40,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-07",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 7 (Match-Day Shield): A ball hits a player's chest and another player heads the ball. Which organs are protected by the ribs and skull?",
+          promptEn: "Tip: Match each protective bone structure to the soft organ(s) inside it.",
+          options: [
+            "Ribs protect the heart and lungs; skull protects the brain",
+            "Ribs protect the brain; skull protects the heart and lungs",
+            "Backbone protects the fingers; ribs protect the knees",
+            "Skull protects the lungs; wrist protects the brain"
+          ],
+          answer: 0,
+          hint: "The ribs protect the heart and lungs in a cage-like shape, and the skull wraps and protects the soft brain like a helmet.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 13,
+          printed: 13,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-08",
+          tier: 3,
+          type: "mcq",
+          prompt: "Case 8 (Joint Motion Check): Player A rotates an arm in a circle for a throw-in. Player B bends the middle of an arm in one direction. Which joints are they using?",
+          promptEn: "Tip: One joint rotates around; the other bends only one way.",
+          options: [
+            "Player A uses the shoulder joint; Player B uses the elbow joint",
+            "Player A uses the elbow joint; Player B uses the shoulder joint",
+            "Both players use only the ankle joint",
+            "Both joints can only bend in one direction"
+          ],
+          answer: 0,
+          hint: "The shoulder joint rotates around, while the elbow joint bends in only one direction.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-09",
+          tier: 3,
+          type: "tap-target",
+          targetZone: "ankle",
+          prompt: "Case 9 (Kick-Off Joint Check): Tap the lowest bending leg joint named in Lesson 1-2 that bends when your foot kicks a football.",
+          promptEn: "Tip: It is right above the foot.",
+          options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
+          answer: "ankle",
+          hint: "The ankle is the lowest leg joint named in Lesson 1-2 (waist, knees, and ankles).",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 9,
+          printed: 9,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-10",
+          tier: 3,
+          type: "tf",
+          prompt: "Case 10 (Exercise Fact Check): True or False — 'Moving your body makes your heart and muscles weaker.'",
+          promptEn: "Tip: Spot the mistake from Assessment Book Test (3) Q5!",
+          options: ["True", "False"],
+          answer: 1,
+          hint: "False! Moving your body (proper exercise) makes your heart and muscles stronger, and keeps bones strong.",
+          source: "grade-5/science/A02-ministry-science-grade-5-term-1-2026-2027-english-performance-and-assessments.pdf",
+          sourceLabel: "Grade 5 Science Assessment Book",
+          pdf: 40,
+          printed: 41,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-11",
+          tier: 3,
+          type: "tf",
+          prompt: "Case 11 (Sleep Fact Check): True or False — 'During sleep, the brain gets tired.'",
+          promptEn: "Tip: Spot the mistake from Assessment Book Test (2) Q5!",
+          options: ["True", "False"],
+          answer: 1,
+          hint: "False! During sleep, the brain rests and the body is built—sleep also improves memory and learning.",
+          source: "grade-5/science/A02-ministry-science-grade-5-term-1-2026-2027-english-performance-and-assessments.pdf",
+          sourceLabel: "Grade 5 Science Assessment Book",
+          pdf: 40,
+          printed: 41,
+          verifiedBy: "image"
+        },
+        {
+          id: "td-t3-12",
+          tier: 3,
+          type: "tf",
+          prompt: "Case 12 (Childhood Growth Check): True or False — During childhood (walking, talking, going to school), a player's bones and muscles get stronger.",
+          promptEn: "Tip: Remember Lesson 6-1 and Assessment Book Test (1) Q4.",
+          options: ["True", "False"],
+          answer: 0,
+          hint: "True! In childhood, humans walk, talk, and go to school, and their bones and muscles get stronger as their bodies grow.",
+          source: "grade-5/science/B01-ministry-science-grade-5-term-1-2026-2027-english-textbook.pdf",
+          sourceLabel: "Ministry Science Textbook (Grade 5)",
+          pdf: 65,
+          printed: 65,
+          verifiedBy: "image"
+        }
+      ];
+
+      // Wellness gauge mapping per question ID so Diet / Sleep / Move gauges light up meaningfully
+      const GAUGE_CATEGORY = {
+        "td-t1-01": "exercise", "td-t1-02": "exercise", "td-t1-03": "exercise", "td-t1-04": "exercise",
+        "td-t1-05": "exercise", "td-t1-06": "exercise", "td-t1-07": "exercise", "td-t1-08": "exercise",
+        "td-t1-09": "sleep",    "td-t1-10": "exercise", "td-t1-11": "exercise", "td-t1-12": "exercise",
+        "td-t2-01": "diet",     "td-t2-02": "diet",     "td-t2-03": "diet",     "td-t2-04": "diet",
+        "td-t2-05": "diet",     "td-t2-06": "diet",     "td-t2-07": "diet",     "td-t2-08": "diet",
+        "td-t2-09": "exercise", "td-t2-10": "sleep",    "td-t2-11": "diet",     "td-t2-12": "sleep",
+        "td-t3-01": "sleep",    "td-t3-02": "exercise", "td-t3-03": "diet",     "td-t3-04": "sleep",
+        "td-t3-05": "diet",     "td-t3-06": "diet",     "td-t3-07": "exercise", "td-t3-08": "exercise",
+        "td-t3-09": "exercise", "td-t3-10": "exercise", "td-t3-11": "sleep",    "td-t3-12": "sleep"
+      };
+
+      const BADGE_DEFS = [
+        { id: "first_win",     icon: "🩺", name: "First Check-Up" },
+        { id: "tier1_clear",   icon: "🩻", name: "Body Check Pro" },
+        { id: "tier2_clear",   icon: "🥤", name: "Clinic Captain" },
+        { id: "tier3_clear",   icon: "🏆", name: "Match-Day Doc" },
+        { id: "streak_5",      icon: "🔥", name: "5-in-a-Row" },
+        { id: "perfect_round", icon: "⭐", name: "Clean Sheet 100%" },
+        { id: "rematch_hero",  icon: "🔁", name: "Comeback Kid" }
+      ];
+
+      // Non-overlapping hitboxes in viewBox 0 0 360 410 (every box >= 56x56 SVG units)
+      const ZONES = [
+        { id: "skull",    cx: 134, cy: 48,  r: 23, dotY: 29, hx: 106, hy: 18,  hw: 56, hh: 56,  tagX: 134, tagY: 16 },
+        { id: "shoulder", cx: 74,  cy: 110, r: 14, hx: 46,  hy: 82,  hw: 56, hh: 56,  tagX: 74,  tagY: 79 },
+        { id: "ribs",     cx: 134, cy: 123, r: 21, hx: 106, hy: 92,  hw: 56, hh: 62,  tagX: 134, tagY: 88 },
+        { id: "elbow",    cx: 208, cy: 136, r: 14, hx: 180, hy: 108, hw: 56, hh: 56,  tagX: 208, tagY: 104 },
+        { id: "wrist",    cx: 38,  cy: 176, r: 13, hx: 10,  hy: 148, hw: 56, hh: 56,  tagX: 44,  tagY: 145 },
+        { id: "fingers",  cx: 256, cy: 204, r: 14, hx: 228, hy: 176, hw: 56, hh: 56,  tagX: 256, tagY: 173 },
+        { id: "waist",    cx: 134, cy: 206, r: 15, hx: 106, hy: 178, hw: 56, hh: 56,  tagX: 134, tagY: 175 },
+        { id: "knee",     cx: 96,  cy: 286, r: 15, hx: 68,  hy: 258, hw: 56, hh: 56,  tagX: 96,  tagY: 255 },
+        { id: "ankle",    cx: 184, cy: 354, r: 14, hx: 156, hy: 326, hw: 56, hh: 56,  tagX: 184, tagY: 322 },
+        { id: "backbone", cx: 313, cy: 94,  r: 18, hx: 282, hy: 48,  hw: 62, hh: 92,  tagX: 313, tagY: 156 }
+      ];
+
+      // Web Audio API synth (OFF by default)
+      let audioCtx = null;
+      function playSfx(kind) {
+        if (!state.soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+
+          const tone = (freq, start, dur, type, vol, endFreq) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, now + start);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
+            gain.gain.setValueAtTime(0.0001, now + start);
+            gain.gain.linearRampToValueAtTime(vol || 0.1, now + start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + start);
+            osc.stop(now + start + dur + 0.02);
+          };
+
+          if (kind === "correct") {
+            tone(523.25, 0, 0.12, "triangle", 0.12);
+            tone(659.25, 0.08, 0.14, "triangle", 0.12);
+            tone(783.99, 0.16, 0.22, "sine", 0.11);
+          } else if (kind === "wrong") {
+            tone(220, 0, 0.18, "sawtooth", 0.06, 165);
+          } else if (kind === "win") {
+            tone(523.25, 0, 0.12, "triangle", 0.12);
+            tone(659.25, 0.1, 0.12, "triangle", 0.12);
+            tone(783.99, 0.2, 0.14, "triangle", 0.12);
+            tone(1046.5, 0.32, 0.32, "sine", 0.13);
+          } else if (kind === "tap") {
+            tone(440, 0, 0.06, "sine", 0.06);
+          }
+        } catch (err) {
+          // Audio unavailable
+        }
+      }
+
+      // Safe localStorage helpers
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function defaultProgress() {
+        return {
+          bestScore: 0,
+          bestAccuracy: 0,
+          tiersCompleted: [false, false, false],
+          badges: [],
+          streakBest: 0,
+          totalPlayed: 0,
+          lastPlayed: todayStr()
+        };
+      }
+
+      function loadProgress() {
+        try {
+          const raw = clubStore.getItem(STORAGE_KEY);
+          if (!raw) return defaultProgress();
+          const parsed = JSON.parse(raw);
+          return {
+            bestScore: Number(parsed.bestScore) || 0,
+            bestAccuracy: Number(parsed.bestAccuracy) || 0,
+            tiersCompleted: Array.isArray(parsed.tiersCompleted) && parsed.tiersCompleted.length === 3
+              ? parsed.tiersCompleted.map(Boolean)
+              : [false, false, false],
+            badges: Array.isArray(parsed.badges) ? parsed.badges.filter(x => typeof x === "string") : [],
+            streakBest: Number(parsed.streakBest) || 0,
+            totalPlayed: Number(parsed.totalPlayed) || 0,
+            lastPlayed: typeof parsed.lastPlayed === "string" ? parsed.lastPlayed : todayStr()
+          };
+        } catch (e) {
+          return defaultProgress();
+        }
+      }
+
+      function saveProgress(prog) {
+        try {
+          clubStore.setItem(STORAGE_KEY, JSON.stringify(prog));
+        } catch (e) {
+          // Storage disabled
+        }
+      }
+
+      // Shuffle helper (Fisher-Yates)
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // State
+      const progress = loadProgress();
+      const state = {
+        tier: 1,
+        queue: [],
+        index: 0,
+        score: 0,
+        streak: 0,
+        roundBestStreak: 0,
+        correctCount: 0,
+        initialCorrectCount: 0,
+        initialTotal: 12,
+        missedQueue: [],
+        answered: false,
+        isRematch: false,
+        soundOn: false,
+        chillOn: true,
+        tipsOn: true,
+        timerLeft: TIMER_SECONDS,
+        timerId: null,
+        gauges: { diet: 0, sleep: 0, exercise: 0 },
+        currentOptions: [],
+        currentCorrectIdx: -1
+      };
+
+      // DOM refs
+      const el = {
+        soundToggle: document.getElementById("soundToggle"),
+        soundIcon: document.getElementById("soundIcon"),
+        soundLabel: document.getElementById("soundLabel"),
+        chillToggle: document.getElementById("chillToggle"),
+        chillIcon: document.getElementById("chillIcon"),
+        chillLabel: document.getElementById("chillLabel"),
+        transToggle: document.getElementById("transToggle"),
+        transLabel: document.getElementById("transLabel"),
+        tierBtns: Array.from(document.querySelectorAll(".tier-btn")),
+        scoreVal: document.getElementById("scoreVal"),
+        streakVal: document.getElementById("streakVal"),
+        streakPill: document.getElementById("streakPill"),
+        caseNum: document.getElementById("caseNum"),
+        caseTotal: document.getElementById("caseTotal"),
+        rematchPill: document.getElementById("rematchPill"),
+        timerPill: document.getElementById("timerPill"),
+        timerVal: document.getElementById("timerVal"),
+        progressFill: document.getElementById("progressFill"),
+        dietPct: document.getElementById("dietPct"),
+        dietFill: document.getElementById("dietFill"),
+        sleepPct: document.getElementById("sleepPct"),
+        sleepFill: document.getElementById("sleepFill"),
+        exercisePct: document.getElementById("exercisePct"),
+        exerciseFill: document.getElementById("exerciseFill"),
+        questionCard: document.getElementById("questionCard"),
+        summaryCard: document.getElementById("summaryCard"),
+        caseBadge: document.getElementById("caseBadge"),
+        citeTag: document.getElementById("citeTag"),
+        promptText: document.getElementById("promptText"),
+        tipText: document.getElementById("tipText"),
+        playGrid: document.getElementById("playGrid"),
+        visualHost: document.getElementById("visualHost"),
+        interactHost: document.getElementById("interactHost"),
+        feedbackBox: document.getElementById("feedbackBox"),
+        feedbackHead: document.getElementById("feedbackHead"),
+        feedbackHint: document.getElementById("feedbackHint"),
+        feedbackCite: document.getElementById("feedbackCite"),
+        nextBtn: document.getElementById("nextBtn"),
+        summaryTitle: document.getElementById("summaryTitle"),
+        summarySub: document.getElementById("summarySub"),
+        sumScore: document.getElementById("sumScore"),
+        sumAcc: document.getElementById("sumAcc"),
+        sumStreak: document.getElementById("sumStreak"),
+        sumBest: document.getElementById("sumBest"),
+        badgeGrid: document.getElementById("badgeGrid"),
+        rematchBtn: document.getElementById("rematchBtn"),
+        playAgainBtn: document.getElementById("playAgainBtn"),
+        nextTierBtn: document.getElementById("nextTierBtn"),
+        sparkLayer: document.getElementById("sparkLayer")
+      };
+
+      // Celebration burst (skips automatically if prefers-reduced-motion)
+      function burstSparks() {
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const colors = ["#34d399", "#6ee7b7", "#fbbf24", "#38bdf8", "#fef3c7"];
+          const cx = window.innerWidth * 0.5;
+          const cy = Math.min(window.innerHeight * 0.36, 300);
+          for (let i = 0; i < 16; i++) {
+            const dot = document.createElement("span");
+            dot.className = "spark";
+            const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.25);
+            const dist = 65 + Math.random() * 90;
+            dot.style.left = `${cx}px`;
+            dot.style.top = `${cy}px`;
+            dot.style.background = colors[i % colors.length];
+            dot.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+            dot.style.setProperty("--ty", `${Math.sin(angle) * dist - 20}px`);
+            el.sparkLayer.appendChild(dot);
+            window.setTimeout(() => dot.remove(), 780);
+          }
+        } catch (e) {
+          // Ignore visual error
+        }
+      }
+
+      // Timer helpers
+      function stopTimer() {
+        if (state.timerId !== null) {
+          window.clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function updateTimerUI() {
+        el.timerVal.textContent = String(state.timerLeft);
+        el.timerPill.classList.toggle("urgent", state.timerLeft <= 7);
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (state.chillOn || state.answered) {
+          el.timerPill.hidden = true;
+          return;
+        }
+        state.timerLeft = TIMER_SECONDS;
+        el.timerPill.hidden = false;
+        updateTimerUI();
+        state.timerId = window.setInterval(() => {
+          state.timerLeft = Math.max(0, state.timerLeft - 1);
+          updateTimerUI();
+          if (state.timerLeft === 0) {
+            stopTimer();
+            handleTimeout();
+          }
+        }, 1000);
+      }
+
+      function handleTimeout() {
+        if (state.answered) return;
+        const item = state.queue[state.index];
+        if (!item) return;
+        // Friendly timer expiry: reveal hint and lock without crashing; queue for rematch
+        state.answered = true;
+        state.streak = 0;
+        if (!state.missedQueue.some(q => q.id === item.id)) {
+          state.missedQueue.push(item);
+        }
+        if (item.type === "tap-target") {
+          revealSvgAnswer(item.answer, null);
+        } else {
+          lockOptionButtons(null, state.currentCorrectIdx);
+        }
+        playSfx("wrong");
+        updateHud();
+        showFeedback("timeout", "⏱ Time's up! Clinic hint:", item);
+      }
+
+      // Scenario SVG art for MCQ / TF questions (pure inline SVG, direction: ltr)
+      function pickScenarioKind(item) {
+        const p = (item.prompt + " " + item.hint).toLowerCase();
+        if (p.includes("206")) return "skeleton";
+        if (p.includes("cartilage")) return "cartilage";
+        if (p.includes("rotate") || p.includes("elbow") || p.includes("shoulder") || p.includes("arm-and-hand")) return "joint-motion";
+        if (p.includes("ribs") || p.includes("backbone") || p.includes("skull") || p.includes("cannot contract")) return "shield";
+        if (p.includes("sleep") || p.includes("midnight") || p.includes("tired")) return "sleep";
+        if (p.includes("childhood") || p.includes("stage")) return "growth";
+        if (p.includes("exercise") || p.includes("sports") || p.includes("moving your body") || p.includes("watches tv")) return "exercise";
+        return "diet";
+      }
+
+      function scenarioSvg(kind) {
+        if (kind === "skeleton") {
+          return {
+            caption: "Full Body Scan",
+            svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Full skeleton count clinic monitor">
+              <rect x="6" y="6" width="168" height="108" rx="14" fill="#0d2233" stroke="#25546b" stroke-width="2"/>
+              <g transform="translate(36, 14)" stroke="#bae6fd" stroke-width="2.6" stroke-linecap="round" fill="none">
+                <circle cx="24" cy="14" r="10" fill="#153752"/>
+                <line x1="24" y1="24" x2="24" y2="56"/>
+                <path d="M12 32h24M14 39h20M15 46h18"/>
+                <line x1="24" y1="28" x2="6" y2="48"/>
+                <line x1="24" y1="28" x2="42" y2="48"/>
+                <line x1="24" y1="56" x2="12" y2="86"/>
+                <line x1="24" y1="56" x2="36" y2="86"/>
+              </g>
+              <rect x="92" y="34" width="68" height="52" rx="10" fill="#10332b" stroke="#34d399" stroke-width="2"/>
+              <text x="126" y="56" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">SCAN</text>
+              <text x="126" y="75" text-anchor="middle" fill="#f2f8fd" font-size="16" font-weight="900">BONES</text>
+            </svg>`
+          };
+        }
+        if (kind === "cartilage") {
+          return {
+            caption: "Joint Cushion Zoom",
+            svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Two bones meeting at a joint with a cushion layer between them">
+              <rect x="6" y="6" width="168" height="108" rx="14" fill="#0d2233" stroke="#25546b" stroke-width="2"/>
+              <path d="M26 52h46c10 0 14 6 14 8s-4 8-14 8H26z" fill="#e2f2fc"/>
+              <circle cx="26" cy="48" r="10" fill="#e2f2fc"/>
+              <circle cx="26" cy="72" r="10" fill="#e2f2fc"/>
+              <path d="M154 52h-46c-10 0-14 6-14 8s4 8 14 8h46z" fill="#e2f2fc"/>
+              <circle cx="154" cy="48" r="10" fill="#e2f2fc"/>
+              <circle cx="154" cy="72" r="10" fill="#e2f2fc"/>
+              <ellipse cx="90" cy="60" rx="8" ry="22" fill="#34d399" opacity="0.9"/>
+              <ellipse cx="90" cy="60" rx="14" ry="28" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 3"/>
+            </svg>`
+          };
+        }
+        if (kind === "joint-motion") {
+          return {
+            caption: "Joint Movement Lab",
+            svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Comparing a rotating circle motion with a one-way bending motion">
+              <rect x="6" y="6" width="168" height="108" rx="14" fill="#0d2233" stroke="#25546b" stroke-width="2"/>
+              <circle cx="54" cy="56" r="24" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="6 4"/>
+              <path d="M72 39l6 10-11 1" fill="#34d399"/>
+              <circle cx="54" cy="56" r="7" fill="#e2f2fc"/>
+              <text x="54" y="98" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">ROTATE</text>
+              <line x1="90" y1="22" x2="90" y2="98" stroke="#21445c" stroke-width="2"/>
+              <path d="M114 70 L132 52 L152 38" fill="none" stroke="#e2f2fc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="132" cy="52" r="7" fill="#fbbf24"/>
+              <path d="M118 42 A20 20 0 0 1 138 30" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+              <path d="M134 25l8 5-7 5" fill="#fbbf24"/>
+              <text x="132" y="98" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">1-WAY</text>
+            </svg>`
+          };
+        }
+        if (kind === "shield") {
+          return {
+            caption: "Organ Protection",
+            svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Protective bone shield emblem with heart and lungs icons">
+              <rect x="6" y="6" width="168" height="108" rx="14" fill="#0d2233" stroke="#25546b" stroke-width="2"/>
+              <path d="M90 18l38 14v28c0 24-16 38-38 46-22-8-38-22-38-46V32l38-14z" fill="#10344d" stroke="#34d399" stroke-width="3"/>
+              <path d="M68 44c12-6 32-6 44 0M66 58c14-5 34-5 48 0M72 72c10-4 26-4 36 0" fill="none" stroke="#bae6fd" stroke-width="4" stroke-linecap="round"/>
+              <path d="M90 66c-9-7-15-16-9-22 4-4 8-1 9 2 1-3 5-6 9-2 6 6 0 15-9 22z" fill="#fb7185"/>
+            </svg>`
+          };
+        }
+        if (kind === "sleep") {
+          return {
+            caption: "Rest & Recharge",
+            svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Crescent moon and stars for restful sleep">
+              <rect x="6" y="6" width="168" height="108" rx="14" fill="#0e1b35" stroke="#4f6d9e" stroke-width="2"/>
+              <path d="M74 28a32 32 0 1 0 38 46 26 26 0 1 1-38-46z" fill="#fde68a"/>
+              <circle cx="118" cy="34" r="3" fill="#bae6fd"/>
+              <circle cx="136" cy="52" r="2.5" fill="#fef3c7"/>
+              <circle cx="44" cy="40" r="2.5" fill="#bae6fd"/>
+              <text x="128" y="42" fill="#93c5fd" font-size="14" font-weight="900">Z</text>
+              <text x="142" y="31" fill="#bfdbfe" font-size="11" font-weight="900">z</text>
+              <path d="M36 92q24-12 48 0t48 0t16 0" fill="none" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
+            </svg>`
+          };
+        }
+        if (kind === "growth") {
+          return {
+            caption: "Growth Stages",
+            svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Five ascending stages of human growth">
+              <rect x="6" y="6" width="168" height="108" rx="14" fill="#0d2233" stroke="#25546b" stroke-width="2"/>
+              <rect x="22" y="78" width="20" height="22" rx="5" fill="#38bdf8" opacity="0.65"/>
+              <rect x="50" y="60" width="20" height="40" rx="5" fill="#34d399"/>
+              <rect x="78" y="42" width="20" height="58" rx="5" fill="#38bdf8" opacity="0.65"/>
+              <rect x="106" y="28" width="20" height="72" rx="5" fill="#38bdf8" opacity="0.5"/>
+              <rect x="134" y="40" width="20" height="60" rx="5" fill="#38bdf8" opacity="0.4"/>
+              <circle cx="32" cy="70" r="6" fill="#bae6fd"/>
+              <circle cx="60" cy="50" r="7" fill="#a7f3d0"/>
+              <circle cx="88" cy="32" r="7.5" fill="#bae6fd"/>
+              <circle cx="116" cy="18" r="8" fill="#bae6fd"/>
+              <circle cx="144" cy="30" r="7.5" fill="#bae6fd"/>
+            </svg>`
+          };
+        }
+        if (kind === "exercise") {
+          return {
+            caption: "Match-Day Fitness",
+            svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Football and heartbeat pulse icon for proper exercise">
+              <rect x="6" y="6" width="168" height="108" rx="14" fill="#0b2421" stroke="#2b6659" stroke-width="2"/>
+              <circle cx="56" cy="60" r="28" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+              <polygon points="56,44 68,53 63,67 49,67 44,53" fill="#0f172a"/>
+              <path d="M56 32v12M79 50l-11 3M71 80l-8-13M41 80l8-13M33 50l11 3" stroke="#0f172a" stroke-width="2.2"/>
+              <path d="M98 62h14l7-20 9 36 8-22 6 6h16" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`
+          };
+        }
+        // diet
+        return {
+          caption: "Healthy Fuel",
+          svg: `<svg style="direction: ltr;" viewBox="0 0 180 120" role="img" aria-label="Milk carton, fruit, vegetable, and water drop for a healthy diet">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#0d2233" stroke="#25546b" stroke-width="2"/>
+            <!-- Milk -->
+            <rect x="26" y="42" width="30" height="52" rx="4" fill="#e2f2fc"/>
+            <path d="M26 42l8-12h14l8 12z" fill="#93c5fd"/>
+            <rect x="26" y="62" width="30" height="12" fill="#38bdf8"/>
+            <!-- Apple -->
+            <circle cx="84" cy="70" r="19" fill="#fb7185"/>
+            <path d="M84 51c0-6 4-10 9-10" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="92" cy="46" rx="6" ry="3.5" fill="#34d399" transform="rotate(-20 92 46)"/>
+            <!-- Carrot/Veg -->
+            <path d="M116 48c8 0 12 18 6 44-8-6-16-24-12-38 1-4 3-6 6-6z" fill="#f59e0b"/>
+            <path d="M115 47l-5-11M118 47l1-12M121 48l6-10" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+            <!-- Water Drop -->
+            <path d="M148 40c10 14 14 23 14 31a14 14 0 0 1-28 0c0-8 4-17 14-31z" fill="#38bdf8"/>
+          </svg>`
+        };
+      }
+
+      // Interactive Football Player X-Ray SVG (style="direction: ltr;", 10 non-overlapping >=56x56 zones)
+      function buildPlayerSvg() {
+        const zoneMarkup = ZONES.map(z => {
+          const preLabel = ZONE_PRE_LABELS[z.id];
+          const dotY = z.dotY || z.cy;
+          return `
+            <g class="zone-group" data-zone="${z.id}" role="button" tabindex="0" aria-label="${escapeHtml(preLabel)}">
+              <rect class="zone-hit" x="${z.hx}" y="${z.hy}" width="${z.hw}" height="${z.hh}" rx="12"></rect>
+              <circle class="zone-ring" cx="${z.cx}" cy="${z.cy}" r="${z.r}"${z.id === "skull" ? ' style="fill-opacity:0.08"' : ""}></circle>
+              <circle class="zone-dot" cx="${z.cx}" cy="${dotY}" r="4.5"></circle>
+            </g>`;
+        }).join("");
+
+        return `
+          <div class="player-stage">
+            <svg id="playerSvg" style="direction: ltr;" viewBox="0 0 360 410" role="group" aria-label="Football player body check diagram with selectable areas">
+              <!-- Subtle pitch turf floor oval -->
+              <ellipse cx="144" cy="390" rx="112" ry="14" fill="rgba(16, 185, 129, 0.25)" stroke="rgba(110, 231, 183, 0.35)" stroke-width="1.5"/>
+
+              <!-- Back-view Clinic Monitor Inset (keeps back column separate from chest ribs!) -->
+              <rect x="275" y="22" width="76" height="146" rx="14" fill="#081a28" stroke="#34d399" stroke-width="2" stroke-dasharray="6 3"/>
+              <text x="313" y="40" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="900" letter-spacing="0.06em">BACK VIEW</text>
+              <!-- Back jersey silhouette inside inset -->
+              <path d="M289 56 Q313 48 337 56 L341 96 L333 138 L293 138 L285 96 Z" fill="#133a49" stroke="#2f667a" stroke-width="1.5"/>
+              <!-- Small vertical connected bones column -->
+              <g fill="#e2f2fc" stroke="#0f293b" stroke-width="1.1">
+                <rect x="307" y="54" width="12" height="9" rx="3.5"/>
+                <rect x="306.5" y="65" width="13" height="9.5" rx="3.5"/>
+                <rect x="306" y="76.5" width="14" height="10" rx="3.5"/>
+                <rect x="306" y="88.5" width="14" height="10" rx="3.5"/>
+                <rect x="306" y="100.5" width="14" height="10" rx="3.5"/>
+                <rect x="306.5" y="112.5" width="13" height="9.5" rx="3.5"/>
+                <rect x="307.5" y="124" width="11" height="9" rx="3.5"/>
+              </g>
+
+              <!-- Football Player Body (Front View) -->
+              <!-- Left Arm (viewer's right, slightly raised out) -->
+              <path d="M168 102 L208 136 L242 178" fill="none" stroke="#c8946e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Sleeve (viewer's right) -->
+              <path d="M164 98 L194 123" fill="none" stroke="#10b981" stroke-width="28" stroke-linecap="round"/>
+              <!-- Open waving hand & fingers (viewer's right) -->
+              <circle cx="252" cy="196" r="11" fill="#c8946e"/>
+              <path d="M244 198l-5 10M250 202l-2 13M256 202l4 13M261 198l9 8" stroke="#c8946e" stroke-width="5.2" stroke-linecap="round"/>
+
+              <!-- Right Arm (viewer's left, relaxed athletic stance) -->
+              <path d="M98 102 L68 118 L52 146 L38 176" fill="none" stroke="#c8946e" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Sleeve (viewer's left) -->
+              <path d="M104 98 L72 114" fill="none" stroke="#10b981" stroke-width="28" stroke-linecap="round"/>
+              <!-- Hand (viewer's left) -->
+              <circle cx="31" cy="191" r="11" fill="#c8946e"/>
+
+              <!-- Legs -->
+              <!-- Standing leg (viewer's left) -->
+              <path d="M114 232 L96 286 L90 354" fill="none" stroke="#c8946e" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Tall soccer sock (viewer's left) -->
+              <path d="M94 304 L90 354" fill="none" stroke="#e2f2fc" stroke-width="25" stroke-linecap="round"/>
+              <path d="M93 314 L92 324" fill="none" stroke="#10b981" stroke-width="26"/>
+              <!-- Boot (viewer's left) -->
+              <path d="M74 358 L104 358 C108 370 100 378 88 378 L66 378 C62 372 66 362 74 358 Z" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+
+              <!-- Stepping leg (viewer's right) -->
+              <path d="M154 232 L170 288 L184 354" fill="none" stroke="#c8946e" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Tall soccer sock (viewer's right) -->
+              <path d="M174 306 L184 354" fill="none" stroke="#e2f2fc" stroke-width="25" stroke-linecap="round"/>
+              <path d="M177 316 L179 326" fill="none" stroke="#10b981" stroke-width="26"/>
+              <!-- Boot (viewer's right) -->
+              <path d="M170 358 L200 358 C208 364 214 372 210 378 L178 378 C170 378 168 368 170 358 Z" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+
+              <!-- Shorts -->
+              <path d="M94 188 H174 L182 252 H142 L134 228 L126 252 H86 Z" fill="#0f2538" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="94" y="188" width="80" height="12" rx="4" fill="#e2f2fc"/>
+
+              <!-- Neck -->
+              <rect x="122" y="68" width="24" height="22" rx="6" fill="#c8946e"/>
+
+              <!-- Jersey Torso -->
+              <path d="M92 94 Q134 80 176 94 L172 192 H96 Z" fill="#0e8a64" stroke="#34d399" stroke-width="2"/>
+              <rect x="118" y="88" width="32" height="103" fill="#09694c" opacity="0.55"/>
+              <!-- X-ray chest window showing ribs overlay -->
+              <rect x="104" y="96" width="60" height="62" rx="14" fill="#071b29" stroke="#7dd3fc" stroke-width="1.8" opacity="0.88"/>
+              <g fill="none" stroke="#e2f2fc" stroke-width="3.6" stroke-linecap="round">
+                <path d="M114 108 Q134 102 154 108"/>
+                <path d="M112 120 Q134 114 156 120"/>
+                <path d="M114 132 Q134 126 154 132"/>
+                <path d="M118 144 Q134 139 150 144"/>
+              </g>
+              <line x1="134" y1="103" x2="134" y2="147" stroke="#bae6fd" stroke-width="3.2" stroke-linecap="round"/>
+
+              <!-- Head & X-ray cap outline -->
+              <circle cx="134" cy="48" r="24" fill="#c8946e"/>
+              <!-- Hair / Athletic crop -->
+              <path d="M111 45 C111 22 157 22 157 45 C150 34 118 34 111 45 Z" fill="#1e293b"/>
+              <!-- Friendly eyes & smile -->
+              <circle cx="126" cy="48" r="2.6" fill="#0f172a"/>
+              <circle cx="142" cy="48" r="2.6" fill="#0f172a"/>
+              <path d="M126 57 Q134 64 142 57" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Subtle x-ray helmet arc -->
+              <path d="M112 46 A22 22 0 0 1 156 46" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3"/>
+
+              <!-- Classic Football next to right boot -->
+              <g transform="translate(238, 366)">
+                <circle cx="0" cy="0" r="22" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>
+                <polygon points="0,-10 9,-3 6,8 -6,8 -9,-3" fill="#0f172a"/>
+                <path d="M0,-22 V-10 M19,-6 L9,-3 M12,18 L6,8 M-12,18 L-6,8 M-19,-6 L-9,-3" stroke="#0f172a" stroke-width="2"/>
+              </g>
+
+              <!-- Subtle X-ray scan line -->
+              <line class="scan-line" x1="20" y1="22" x2="262" y2="22" stroke="#34d399" stroke-width="2.5" opacity="0.25"/>
+
+              <!-- Interactive non-overlapping hitboxes -->
+              ${zoneMarkup}
+
+              <!-- Post-answer label callout group -->
+              <g id="svgRevealLayer"></g>
+            </svg>
+            <p class="tap-instruction" id="tapInstruction">Tap a glowing blue circle on the player (or Back View).</p>
+          </div>`;
+      }
+
+      // Render current HUD
+      function updateHud() {
+        el.scoreVal.textContent = String(state.score);
+        el.streakVal.textContent = String(state.streak);
+        el.streakPill.classList.toggle("streak-hot", state.streak >= 3);
+        const total = Math.max(1, state.queue.length);
+        const shownNum = Math.min(state.index + 1, total);
+        el.caseNum.textContent = String(shownNum);
+        el.caseTotal.textContent = String(total);
+        el.rematchPill.hidden = !state.isRematch;
+
+        const pct = Math.round(((state.index + (state.answered ? 1 : 0)) / total) * 100);
+        el.progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+        // Update 3 Wellness Gauges (Diet / Sleep / Move)
+        const dPct = Math.min(100, state.gauges.diet);
+        const sPct = Math.min(100, state.gauges.sleep);
+        const ePct = Math.min(100, state.gauges.exercise);
+        el.dietPct.textContent = `${dPct}%`;
+        el.dietFill.style.width = `${dPct}%`;
+        el.sleepPct.textContent = `${sPct}%`;
+        el.sleepFill.style.width = `${sPct}%`;
+        el.exercisePct.textContent = `${ePct}%`;
+        el.exerciseFill.style.width = `${ePct}%`;
+
+        // Update tier checkmarks & active styling
+        el.tierBtns.forEach(btn => {
+          const t = Number(btn.getAttribute("data-tier"));
+          const isActive = t === state.tier;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+          btn.classList.toggle("completed", Boolean(progress.tiersCompleted[t - 1]));
+        });
+      }
+
+      // Start a tier round
+      function startTier(tierNum) {
+        stopTimer();
+        state.tier = tierNum;
+        const tierItems = ITEMS.filter(it => it.tier === tierNum);
+        state.queue = tierItems;
+        state.index = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.roundBestStreak = 0;
+        state.correctCount = 0;
+        state.initialCorrectCount = 0;
+        state.initialTotal = tierItems.length;
+        state.missedQueue = [];
+        state.answered = false;
+        state.isRematch = false;
+        state.gauges = { diet: 0, sleep: 0, exercise: 0 };
+
+        el.summaryCard.hidden = true;
+        el.questionCard.hidden = false;
+        renderQuestion();
+      }
+
+      // Start Rematch / Repair round with only missed items
+      function startRematch() {
+        if (!state.missedQueue.length) return;
+        stopTimer();
+        state.queue = state.missedQueue.slice();
+        state.missedQueue = [];
+        state.index = 0;
+        state.correctCount = 0;
+        state.answered = false;
+        state.isRematch = true;
+
+        el.summaryCard.hidden = true;
+        el.questionCard.hidden = false;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        stopTimer();
+        state.answered = false;
+        const item = state.queue[state.index];
+        if (!item) {
+          finishRound();
+          return;
+        }
+
+        el.feedbackBox.hidden = true;
+        el.feedbackBox.className = "feedback-box";
+
+        // Mode badge
+        if (item.type === "tap-target") {
+          el.caseBadge.textContent = "X-Ray Tap Check";
+          el.caseBadge.className = "case-badge mode-tap";
+        } else if (item.type === "tf") {
+          el.caseBadge.textContent = "True or False";
+          el.caseBadge.className = "case-badge mode-tf";
+        } else {
+          el.caseBadge.textContent = "Clinic Choice";
+          el.caseBadge.className = "case-badge";
+        }
+
+        const citeStr = `${item.sourceLabel} · PDF p. ${item.pdf} / printed p. ${item.printed}`;
+        el.citeTag.textContent = citeStr;
+        el.promptText.textContent = item.prompt;
+        el.tipText.textContent = item.promptEn;
+
+        if (item.type === "tap-target") {
+          el.playGrid.className = "play-grid layout-tap";
+          el.visualHost.innerHTML = buildPlayerSvg();
+          el.interactHost.innerHTML = `
+            <div class="xray-side-panel">
+              <div class="xray-legend-box">
+                <strong>How to check:</strong> Look at the glowing circles on the player (and the <strong>BACK VIEW</strong> box). Tap the matching bone or joint!
+              </div>
+              <div class="xray-legend-box">
+                <strong>Keyboard tip:</strong> Press <kbd>Tab</kbd> to move across the circles and <kbd>Enter</kbd> or <kbd>Space</kbd> to pick one.
+              </div>
+            </div>`;
+          bindZoneHandlers(item);
+        } else {
+          el.playGrid.className = "play-grid layout-mcq";
+          const art = scenarioSvg(pickScenarioKind(item));
+          el.visualHost.innerHTML = `
+            <div class="visual-card">
+              ${art.svg}
+              <span class="visual-caption">${escapeHtml(art.caption)}</span>
+            </div>`;
+
+          // Shuffle MCQ option display order while preserving exact TF order ["True", "False"]
+          if (item.type === "tf") {
+            state.currentOptions = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+          } else {
+            const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+            state.currentOptions = shuffle(indexed);
+          }
+          state.currentCorrectIdx = state.currentOptions.findIndex(o => o.isCorrect);
+
+          const keys = ["A", "B", "C", "D"];
+          const isTf = item.type === "tf";
+          el.interactHost.innerHTML = `
+            <div class="options-grid ${isTf ? "tf-grid" : ""}" id="optionsGrid">
+              ${state.currentOptions.map((opt, idx) => `
+                <button type="button" class="opt-btn ${isTf ? "tf-btn" : ""}" data-opt-idx="${idx}">
+                  ${isTf ? "" : `<span class="opt-key" aria-hidden="true">${keys[idx]}</span>`}
+                  <span>${escapeHtml(opt.text)}</span>
+                </button>
+              `).join("")}
+            </div>`;
+
+          el.interactHost.querySelectorAll(".opt-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.getAttribute("data-opt-idx"));
+              handleOptionAnswer(idx);
+            });
+          });
+        }
+
+        updateHud();
+        startTimer();
+      }
+
+      function bindZoneHandlers(item) {
+        const groups = Array.from(el.visualHost.querySelectorAll(".zone-group"));
+        groups.forEach(g => {
+          const zoneId = g.getAttribute("data-zone");
+          g.addEventListener("click", () => handleZoneAnswer(zoneId));
+          g.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleZoneAnswer(zoneId);
+            } else if (e.key === " ") {
+              e.preventDefault();
+            }
+          });
+          g.addEventListener("keyup", e => {
+            if (e.key === " ") {
+              e.preventDefault();
+              handleZoneAnswer(zoneId);
+            }
+          });
+        });
+      }
+
+      function revealSvgAnswer(correctZoneId, pickedZoneId) {
+        const groups = Array.from(el.visualHost.querySelectorAll(".zone-group"));
+        groups.forEach(g => {
+          const zid = g.getAttribute("data-zone");
+          g.classList.add("locked");
+          if (zid === correctZoneId) {
+            g.classList.add("zone-correct");
+            g.setAttribute("aria-label", `${ZONE_REVEAL_LABELS[zid]} — correct answer`);
+          } else if (zid === pickedZoneId && pickedZoneId !== correctZoneId) {
+            g.classList.add("zone-wrong");
+            g.setAttribute("aria-label", `${ZONE_REVEAL_LABELS[zid]} — your choice`);
+          } else {
+            g.setAttribute("aria-label", ZONE_REVEAL_LABELS[zid]);
+          }
+        });
+
+        // Show crisp label pill on the SVG ONLY after answering
+        const layer = el.visualHost.querySelector("#svgRevealLayer");
+        if (layer) {
+          const makeTag = (zid, colorBg, colorTxt) => {
+            const z = ZONES.find(x => x.id === zid);
+            if (!z) return "";
+            const label = ZONE_REVEAL_LABELS[zid];
+            const w = Math.max(54, label.length * 7.5 + 16);
+            const tx = Math.min(354 - w / 2, Math.max(6 + w / 2, z.tagX));
+            const ty = Math.max(16, z.tagY);
+            return `
+              <g class="svg-reveal-tag">
+                <rect x="${tx - w / 2}" y="${ty - 11}" width="${w}" height="20" rx="10" fill="${colorBg}" stroke="#062519" stroke-width="1.2"/>
+                <text x="${tx}" y="${ty + 3}" text-anchor="middle" fill="${colorTxt}" font-size="10.5" font-weight="900">${escapeHtml(label)}</text>
+              </g>`;
+          };
+          let html = makeTag(correctZoneId, "#34d399", "#062519");
+          if (pickedZoneId && pickedZoneId !== correctZoneId) {
+            html += makeTag(pickedZoneId, "#fb7185", "#4c0519");
+          }
+          layer.innerHTML = html;
+        }
+        const inst = document.getElementById("tapInstruction");
+        if (inst) {
+          inst.textContent = pickedZoneId === correctZoneId
+            ? `Correct! You found the ${ZONE_REVEAL_LABELS[correctZoneId]}.`
+            : `The correct area is the ${ZONE_REVEAL_LABELS[correctZoneId]} (highlighted green).`;
+        }
+      }
+
+      function lockOptionButtons(pickedIdx, correctIdx) {
+        const btns = Array.from(el.interactHost.querySelectorAll(".opt-btn"));
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === correctIdx) {
+            btn.classList.add("correct");
+          } else if (idx === pickedIdx && pickedIdx !== correctIdx) {
+            btn.classList.add("wrong");
+          }
+        });
+      }
+
+      function awardCorrect(item) {
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.roundBestStreak) state.roundBestStreak = state.streak;
+        if (state.streak > progress.streakBest) progress.streakBest = state.streak;
+        // Genuine points: 100 base + streak bonus up to +50 (half points on rematch repair)
+        const base = state.isRematch ? 50 : 100;
+        const bonus = Math.min(50, (state.streak - 1) * 10);
+        state.score += base + bonus;
+
+        // Fill corresponding wellness gauge
+        const cat = GAUGE_CATEGORY[item.id] || "exercise";
+        state.gauges[cat] = Math.min(100, state.gauges[cat] + 25);
+
+        playSfx("correct");
+        burstSparks();
+      }
+
+      function recordMiss(item) {
+        state.streak = 0;
+        if (!state.missedQueue.some(q => q.id === item.id)) {
+          state.missedQueue.push(item);
+        }
+        playSfx("wrong");
+      }
+
+      function handleZoneAnswer(zoneId) {
+        if (state.answered) return; // Anti-spam lock
+        const item = state.queue[state.index];
+        if (!item || item.type !== "tap-target") return;
+
+        state.answered = true;
+        stopTimer();
+        const isCorrect = zoneId === item.answer;
+        revealSvgAnswer(item.answer, zoneId);
+
+        if (isCorrect) {
+          awardCorrect(item);
+          showFeedback("correct", `✓ Spot-on, Doc! That's the ${ZONE_REVEAL_LABELS[item.answer]}.`, item);
+        } else {
+          recordMiss(item);
+          showFeedback("wrong", `✗ Close! You tapped the ${ZONE_REVEAL_LABELS[zoneId] || zoneId}.`, item);
+        }
+        updateHud();
+      }
+
+      function handleOptionAnswer(optIdx) {
+        if (state.answered) return; // Anti-spam lock
+        const item = state.queue[state.index];
+        if (!item) return;
+
+        state.answered = true;
+        stopTimer();
+        const isCorrect = optIdx === state.currentCorrectIdx;
+        lockOptionButtons(optIdx, state.currentCorrectIdx);
+
+        if (isCorrect) {
+          awardCorrect(item);
+          showFeedback("correct", "✓ Spot-on, Doc!", item);
+        } else {
+          recordMiss(item);
+          showFeedback("wrong", "✗ Not quite — check the Team Doctor note:", item);
+        }
+        updateHud();
+      }
+
+      function showFeedback(status, headline, item) {
+        el.feedbackBox.className = `feedback-box is-${status}`;
+        el.feedbackHead.textContent = headline;
+        el.feedbackHint.textContent = item.hint;
+        el.feedbackCite.textContent = `${item.sourceLabel} · PDF p. ${item.pdf} / printed p. ${item.printed}`;
+        const isLast = state.index >= state.queue.length - 1;
+        el.nextBtn.textContent = isLast ? "See Results →" : "Next Case →";
+        el.feedbackBox.hidden = false;
+      }
+
+      function advanceCase() {
+        if (!state.answered) return;
+        playSfx("tap");
+        state.index += 1;
+        if (state.index >= state.queue.length) {
+          finishRound();
+        } else {
+          renderQuestion();
+        }
+      }
+
+      function unlockBadge(id) {
+        if (!progress.badges.includes(id)) {
+          progress.badges.push(id);
+        }
+      }
+
+      function finishRound() {
+        stopTimer();
+        el.timerPill.hidden = true;
+        el.questionCard.hidden = true;
+        el.summaryCard.hidden = false;
+
+        let accuracy;
+        if (!state.isRematch) {
+          state.initialCorrectCount = state.correctCount;
+          accuracy = Math.round((state.correctCount / Math.max(1, state.initialTotal)) * 100);
+          progress.totalPlayed += 1;
+          progress.tiersCompleted[state.tier - 1] = true;
+          unlockBadge("first_win");
+          unlockBadge(`tier${state.tier}_clear`);
+          if (accuracy === 100) unlockBadge("perfect_round");
+        } else {
+          const repairedTotal = state.initialTotal - state.missedQueue.length;
+          accuracy = Math.round((repairedTotal / Math.max(1, state.initialTotal)) * 100);
+          if (state.missedQueue.length === 0) {
+            unlockBadge("rematch_hero");
+          }
+        }
+
+        if (state.score > progress.bestScore) progress.bestScore = state.score;
+        if (!state.isRematch && accuracy > progress.bestAccuracy) progress.bestAccuracy = accuracy;
+        if (state.roundBestStreak >= 5 || progress.streakBest >= 5) unlockBadge("streak_5");
+        progress.lastPlayed = todayStr();
+        saveProgress(progress);
+
+        // Render summary text
+        const missedCount = state.missedQueue.length;
+        if (state.isRematch && missedCount === 0) {
+          el.summaryTitle.textContent = "Rematch Cleared!";
+          el.summarySub.textContent = "Every missed case is now locked in. Awesome comeback!";
+        } else if (missedCount === 0) {
+          el.summaryTitle.textContent = "Clean Sheet — Clinic Champion!";
+          el.summarySub.textContent = "You nailed every single case in this tier!";
+        } else {
+          el.summaryTitle.textContent = state.isRematch ? "Rematch Progress!" : "Clinic Round Complete!";
+          el.summarySub.textContent = `You have ${missedCount} missed ${missedCount === 1 ? "case" : "cases"} ready for a rematch!`;
+        }
+
+        el.sumScore.textContent = String(state.score);
+        el.sumAcc.textContent = `${accuracy}%`;
+        el.sumStreak.textContent = String(state.roundBestStreak);
+        el.sumBest.textContent = String(progress.bestScore);
+
+        el.badgeGrid.innerHTML = BADGE_DEFS.map(b => {
+          const got = progress.badges.includes(b.id);
+          return `
+            <div class="badge-item ${got ? "unlocked" : ""}">
+              <span class="badge-icon" aria-hidden="true">${b.icon}</span>
+              <span>${escapeHtml(b.name)}</span>
+            </div>`;
+        }).join("");
+
+        if (missedCount > 0) {
+          el.rematchBtn.hidden = false;
+          el.rematchBtn.textContent = `🔁 Rematch Missed (${missedCount})`;
+        } else {
+          el.rematchBtn.hidden = true;
+        }
+
+        if (state.tier < 3) {
+          el.nextTierBtn.hidden = false;
+          el.nextTierBtn.textContent = `Next Tier: ${state.tier === 1 ? "Core" : "Boss"} →`;
+        } else {
+          el.nextTierBtn.hidden = true;
+        }
+
+        playSfx("win");
+        burstSparks();
+        updateHud();
+      }
+
+      // Wire controls
+      el.soundToggle.addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        el.soundToggle.setAttribute("aria-pressed", String(state.soundOn));
+        el.soundIcon.textContent = state.soundOn ? "🔊" : "🔇";
+        el.soundLabel.textContent = state.soundOn ? "SFX On" : "SFX Off";
+        if (state.soundOn) playSfx("tap");
+      });
+
+      el.chillToggle.addEventListener("click", () => {
+        state.chillOn = !state.chillOn;
+        el.chillToggle.setAttribute("aria-pressed", String(state.chillOn));
+        el.chillIcon.textContent = state.chillOn ? "😌" : "⏱";
+        el.chillLabel.textContent = state.chillOn ? "Chill" : "Timed";
+        if (state.chillOn) {
+          stopTimer();
+          el.timerPill.hidden = true;
+        } else if (!state.answered && !el.questionCard.hidden) {
+          startTimer();
+        }
+      });
+
+      el.transToggle.addEventListener("click", () => {
+        state.tipsOn = !state.tipsOn;
+        el.transToggle.setAttribute("aria-pressed", String(state.tipsOn));
+        el.transLabel.textContent = state.tipsOn ? "Tips On" : "Tips Off";
+        document.body.classList.toggle("hide-trans", !state.tipsOn);
+      });
+
+      el.tierBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = Number(btn.getAttribute("data-tier"));
+          playSfx("tap");
+          startTier(t);
+        });
+      });
+
+      el.nextBtn.addEventListener("click", advanceCase);
+      el.rematchBtn.addEventListener("click", () => {
+        playSfx("tap");
+        startRematch();
+      });
+      el.playAgainBtn.addEventListener("click", () => {
+        playSfx("tap");
+        startTier(state.tier);
+      });
+      el.nextTierBtn.addEventListener("click", () => {
+        playSfx("tap");
+        startTier(Math.min(3, state.tier + 1));
+      });
+
+      // Keyboard shortcut: Enter/ArrowRight when feedback is visible advances cleanly
+      document.addEventListener("keydown", e => {
+        if (!state.answered || el.feedbackBox.hidden) return;
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          advanceCase();
+        }
+      });
+
+      // Boot
+      startTier(1);
+    })();
+  </script>
+</body>
+</html>

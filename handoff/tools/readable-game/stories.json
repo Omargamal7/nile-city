@@ -1,0 +1,648 @@
+{
+ "penalty-shootout": {
+  "title": "Who kicked what?",
+  "why": "You’re calling the match on the radio. Your listeners can’t see the pitch. Change the last word and listen to what they picture.",
+  "topic": "المفعول به",
+  "source": "Arabic textbook · printed pp. 30, 61 and 76. Original match commentary.",
+  "try": "Pretend to kick a ball, then catch it. Say who did each action and which thing it happened to. Did the object change?",
+  "steps": [
+   {
+    "tab": "The kick",
+    "focus": "What got kicked?",
+    "ar": "رَكَلَ اللَّاعِبُ *الْكُرَةَ*.",
+    "meaning": "The player kicked the ball.",
+    "explain": "The player did the kicking. What did he kick? The ball. That makes the ball the direct object. Say the sentence and listen for the short ah sound at the end of the word for ball.",
+    "note": "الْكُرَةَ · The little stroke above the last letter is a fatḥa."
+   },
+   {
+    "tab": "The save",
+    "focus": "The ball stays",
+    "ar": "أَمْسَكَ الْحَارِسُ *الْكُرَةَ*.",
+    "meaning": "The keeper caught the ball.",
+    "explain": "New action, new player. Who caught something? The keeper. What did he catch? Still the ball. Find the action and ask what or whom it happened to. That works even when the words move around.",
+    "note": "الْمَفْعُولُ بِهِ · The person or thing the action happens to."
+   },
+   {
+    "tab": "Two shots",
+    "focus": "Two balls now",
+    "ar": "أَمْسَكَ الْحَارِسُ *الْكُرَتَيْنِ*.",
+    "meaning": "The keeper caught both balls.",
+    "explain": "Two shots, two saves. One word tells your listeners that he caught both balls. It is still the direct object, but now it is a pair. Listen for the ending that sounds like ayn.",
+    "note": "الْكُرَتَيْنِ · The dual object takes ياء."
+   },
+   {
+    "tab": "Three saves",
+    "focus": "A different ending",
+    "ar": "أَمْسَكَ الْحَارِسُ *الْكُرَاتِ*.",
+    "meaning": "The keeper caught the balls.",
+    "explain": "Now the keeper has made three saves. The word for balls is a sound feminine plural. As a direct object, this type takes a kasra. Listen for the short i sound instead of ah. The job stayed the same. The ending changed.",
+    "note": "الْكُرَاتِ · Look below the ت for the kasra. جمع مؤنث سالم منصوب بالكسرة."
+   }
+  ],
+  "words": [
+   [
+    "رَكَلَ",
+    "he kicked"
+   ],
+   [
+    "الْحَارِسُ",
+    "the keeper"
+   ],
+   [
+    "الْكُرَةَ",
+    "the ball"
+   ],
+   [
+    "الْمَفْعُولُ بِهِ",
+    "direct object"
+   ]
+  ]
+ },
+ "build-a-baller": {
+  "title": "How does your arm shoot a basket?",
+  "why": "A basketball player can bend and straighten the same arm. How does the arm move both ways if muscles can only pull?",
+  "topic": "Bones & muscles",
+  "source": "Science textbook · pp. 9, 12–13. Original jump shot demonstration.",
+  "try": "Mime a slow shot without a ball. Touch the front of your upper arm with your other hand. When does it feel firmer?",
+  "steps": [
+   {
+    "tab": "Get ready",
+    "focus": "A place to bend",
+    "explain": "Hold an imaginary basketball in front of you. Your bones give your arm support. Where the bones meet at the elbow, a joint lets your arm bend. The bones need a pull from muscles to move.",
+    "note": "A joint is where bones meet."
+   },
+   {
+    "tab": "Bend",
+    "focus": "Inner muscle pulls",
+    "explain": "Bring the ball up towards your shoulder. The inner muscle of your upper arm contracts. That means it gets shorter and thicker. It pulls your forearm up while the outer muscle relaxes.",
+    "note": "Inner muscle • contracts. Outer muscle • relaxes."
+   },
+   {
+    "tab": "Shoot",
+    "focus": "Outer muscle pulls",
+    "explain": "Now straighten your arm to shoot. The outer muscle contracts and pulls. The inner muscle relaxes. Switch between bend and shoot. Each muscle pulls in its own direction, so together they move your arm both ways.",
+    "note": "Outer muscle • contracts. Inner muscle • relaxes."
+   }
+  ],
+  "words": []
+ },
+ "team-doctor": {
+  "title": "What’s missing from match day?",
+  "why": "A teammate trains every afternoon but eats only crisps and stays up late. Build a day that helps a growing body.",
+  "topic": "Healthy growth",
+  "source": "Science textbook · pp. 65, 68–71. Original daily routine.",
+  "try": "Plan tomorrow with three drawings. Show a meal, a way to move and a time to sleep. Tell someone why you need all three.",
+  "steps": [
+   {
+    "tab": "Morning",
+    "focus": "A mix of foods",
+    "explain": "A bag of crisps is only one kind of food. Swap it for a breakfast of bread, an egg, some cucumber and milk. Add water. A varied diet gives your growing body different things it needs.",
+    "note": "Try naming a different breakfast with several food groups."
+   },
+   {
+    "tab": "Afternoon",
+    "focus": "Make time to move",
+    "explain": "Your teammate eats well today, then watches television all afternoon. What has been left out? Moving regularly helps bones and muscles grow stronger. Football is one way to move. A walk counts too.",
+    "note": "Exercise can be part of play."
+   },
+   {
+    "tab": "Night",
+    "focus": "Time for sleep",
+    "explain": "Training longer cannot replace a night of sleep. Children need enough sleep for healthy growth. When a late game keeps you up, plan to play earlier. Now your day includes food, exercise and sleep.",
+    "note": "All three matter. Doing more of one cannot replace another."
+   }
+  ],
+  "words": []
+ },
+ "plural-crafting": {
+  "title": "How many players heard the coach?",
+  "topic": "المفرد والمثنى والجمع",
+  "why": "The coach gave some advice before kick-off. You missed the team talk, but the end of one Arabic word tells you who heard it.",
+  "try": "Use three coins as players. Move one, then two, then all three onto the pitch. Say the word for the players each time. Can someone guess the number just by listening?",
+  "source": "Arabic textbook, pp. 61 and 76 · Examples adapted from the coach sentence and plural rules",
+  "steps": [
+   {
+    "tab": "One player",
+    "focus": "Just one",
+    "ar": "نَصَحَ الْمُدَرِّبُ *اللَّاعِبَ*.",
+    "meaning": "The coach advised the player.",
+    "explain": "Listen for the last word. Only one player got the advice. The tiny stroke above the last letter gives it a short A sound. Start with this word and see what changes when a teammate joins.",
+    "note": "مُفْرَد · One player receiving the advice takes a fatḥa (ـَ)."
+   },
+   {
+    "tab": "Two players",
+    "focus": "Exactly two",
+    "ar": "نَصَحَ الْمُدَرِّبُ *اللَّاعِبَيْنِ*.",
+    "meaning": "The coach advised the two players.",
+    "explain": "A second player joins. English adds the word two. Arabic can build that number into the ending itself. Listen for the sound of the word eye followed by an N. It tells you exactly two players got the advice.",
+    "note": "مُثَنًّى · The ending for a pair here is ـَيْنِ."
+   },
+   {
+    "tab": "Three boys",
+    "focus": "Three or more",
+    "ar": "نَصَحَ الْمُدَرِّبُ *اللَّاعِبِينَ*.",
+    "meaning": "The coach advised the players.",
+    "explain": "Now three boys are listening. The last two letters look the same as before. Listen for the long sound in the word green. It means a group here. The coach could be talking to eleven players too.",
+    "note": "جَمْعُ مُذَكَّرٍ سَالِمٌ · Compare ـِينَ for the group with ـَيْنِ for the pair."
+   },
+   {
+    "tab": "Three girls",
+    "focus": "A different team",
+    "ar": "نَصَحَ الْمُدَرِّبُ *اللَّاعِبَاتِ*.",
+    "meaning": "The coach advised the girls on the team.",
+    "explain": "Switch to the girls’ team. The word for a female player changes its ending to make a group. The girls receive the advice, so the little stroke goes under the final letter. Listen for the short vowel there.",
+    "note": "جَمْعُ مُؤَنَّثٍ سَالِمٌ · لَاعِبَة becomes لَاعِبَات. As the object it takes a kasra (ـِ)."
+   }
+  ],
+  "words": [
+   [
+    "نَصَحَ",
+    "he advised"
+   ],
+   [
+    "الْمُدَرِّبُ",
+    "the coach"
+   ],
+   [
+    "لَاعِبٌ",
+    "a male player"
+   ],
+   [
+    "لَاعِبَةٌ",
+    "a female player"
+   ]
+  ]
+ },
+ "spot-the-foul": {
+  "title": "Can you catch a spelling foul?",
+  "topic": "همزة القطع وألف الوصل والهمزة المتطرفة",
+  "why": "You’re writing the basketball highlights for your team. A tiny mark called a hamza can sit above a letter, below it or all by itself. How do you decide where it goes?",
+  "try": "Give a live commentary on a pretend pass. Say the first two highlighted words slowly with the little word for “and” attached. Point up when you hear a catch in your voice.",
+  "source": "Arabic textbook, pp. 17, 32, 63 and 109 · Spelling rules applied to a match report",
+  "steps": [
+   {
+    "tab": "Take off",
+    "focus": "A smooth start",
+    "ar": "*وَانْطَلَقَ* اللَّاعِبُ.",
+    "meaning": "And the player took off.",
+    "explain": "The very first letter means and. Listen as it joins the word for took off. Your voice runs straight into the N sound. The starting vowel disappears when the words join, so the tall letter stays plain.",
+    "note": "أَلِفُ الْوَصْلِ · اِنْطَلَقَ becomes وَانْطَلَقَ. Keep the plain ا."
+   },
+   {
+    "tab": "Pass",
+    "focus": "Hear the catch",
+    "ar": "*وَأَرْسَلَ* الْكُرَةَ إِلَى زَمِيلِهِ.",
+    "meaning": "And he passed the ball to his teammate.",
+    "explain": "Join and to the next action. This time your voice catches and starts again, like the tiny break in the middle of uh-oh. You still hear the start of the word, so keep the little mark.",
+    "note": "هَمْزَةُ الْقَطْعِ · أَرْسَلَ keeps its أ in وَأَرْسَلَ. Look below the alif in إِلَى too."
+   },
+   {
+    "tab": "Second half",
+    "focus": "Check the neighbour",
+    "ar": "*بَدَأَ* الشَّوْطُ الثَّانِي.",
+    "meaning": "The second half began.",
+    "explain": "Move to the end of the word for began. Look one letter back, to the right in Arabic. The little stroke above that letter makes a short A sound. That tells you to seat the final hamza on a tall letter.",
+    "note": "الْهَمْزَةُ الْمُتَطَرِّفَةُ · In بَدَأَ the fatḥa on دَ gives the final hamza its seat on أ."
+   },
+   {
+    "tab": "High shot",
+    "focus": "No seat needed",
+    "ar": "الْكُرَةُ فِي *الْهَوَاءِ*.",
+    "meaning": "The ball is in the air.",
+    "explain": "Stretch out the long vowel in the word for air. There is a whole tall letter making that long sound before the final hamza. Write the hamza by itself on the line. No extra seat needed.",
+    "note": "عَلَى السَّطْرِ · After a long vowel or a letter with sukūn (ـْ), write ء. Try هَوَاء and جُزْء."
+   }
+  ],
+  "words": [
+   [
+    "اِنْطَلَقَ",
+    "he took off"
+   ],
+   [
+    "أَرْسَلَ",
+    "he sent"
+   ],
+   [
+    "بَدَأَ",
+    "he began"
+   ],
+   [
+    "هَوَاءٌ",
+    "air"
+   ]
+  ]
+ },
+ "kit": {
+  "title": "Why did the teachers swap shirts?",
+  "topic": "الفاعل والمفعول به وعلامات الإعراب",
+  "why": "Two pupils send thank-you letters before prize day. Pretend each word is a player. Give the home shirt to whoever acts and the away shirt to whoever or whatever the action reaches.",
+  "try": "Take two scraps of paper and pretend they’re the letters. Act out writing and reading them. Then clap for the reader. Explain why the reader just changed shirts.",
+  "source": "Arabic first-term revision, week 7 · Adapted from the passage about two letters",
+  "steps": [
+   {
+    "tab": "Writers",
+    "focus": "Home shirt",
+    "ar": "كَتَبَ *الطَّالِبَانِ* رِسَالَتَيْنِ.",
+    "meaning": "The two pupils wrote two letters.",
+    "explain": "Find the action first. Someone wrote. Who held the pens? The two pupils did the writing, so they wear the home shirt. Because there are exactly two of them, look for the tall letter in the ending.",
+    "note": "فَاعِلٌ مَرْفُوعٌ بِالْأَلِفِ · A pair doing the action ends in ـَانِ."
+   },
+   {
+    "tab": "Letters",
+    "focus": "Away shirt",
+    "ar": "كَتَبَ الطَّالِبَانِ *رِسَالَتَيْنِ*.",
+    "meaning": "The two pupils wrote two letters.",
+    "explain": "Same sentence, different question. What did the pupils write? The two letters. Both words mean a pair, but only the letters are what got written. Give them the away shirt and look for the letter with two dots below.",
+    "note": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ · A pair receiving the action ends in ـَيْنِ."
+   },
+   {
+    "tab": "Readers",
+    "focus": "Teachers play home",
+    "ar": "قَرَأَ *الْمُعَلِّمُونَ* الرِّسَالَتَيْنِ.",
+    "meaning": "The teachers read the two letters.",
+    "explain": "Now the teachers open the letters. Who reads? The teachers do. They get the home shirt. This group has more than two people, so its ending changes. Find the small loop near the end of the highlighted word.",
+    "note": "فَاعِلٌ مَرْفُوعٌ بِالْوَاوِ · This sound masculine plural takes ـُونَ."
+   },
+   {
+    "tab": "Prize day",
+    "focus": "Teachers play away",
+    "ar": "كَرَّمَ الْمُدِيرُ *الْمُعَلِّمِينَ*.",
+    "meaning": "The principal honoured the teachers.",
+    "explain": "The principal hands out the awards. Who gets honoured? The very same teachers. They now receive the action, so switch them to the away shirt. Their number stayed the same. Their job in the sentence changed.",
+    "note": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ · The teachers switch from ـُونَ to ـِينَ."
+   }
+  ],
+  "words": [
+   [
+    "كَتَبَ",
+    "he wrote"
+   ],
+   [
+    "رِسَالَةٌ",
+    "a letter"
+   ],
+   [
+    "قَرَأَ",
+    "he read"
+   ],
+   [
+    "كَرَّمَ",
+    "he honoured"
+   ]
+  ]
+ },
+ "mine": {
+  "title": "Can one word tell you why?",
+  "topic": "استخراج الفاعل والمفعول به والمفعول لأجله",
+  "why": "You’re making a short film about a trip to the countryside. The whole script is in Arabic. Find one action at a time to work out what to film and why.",
+  "try": "Mime a trip to the countryside. Freeze like a film still. Someone can see what you’re doing, but can they tell why? Add a reason in your own words.",
+  "source": "Arabic first-term revision, term review · Short extracts adapted from the countryside passage",
+  "steps": [
+   {
+    "tab": "Sunrise",
+    "focus": "What rises?",
+    "ar": "تُشْرِقُ *الشَّمْسُ* صَبَاحًا.",
+    "meaning": "The sun rises in the morning.",
+    "explain": "Start with the action, rises. What rises? The sun. Point your camera at it. Morning tells us when to start filming. Even a thing like the sun can be the doer in a sentence.",
+    "note": "الْفَاعِلُ · الشَّمْسُ is the doer. صَبَاحًا answers مَتَى؟ (when)."
+   },
+   {
+    "tab": "The fields",
+    "focus": "Who is seen?",
+    "ar": "يَرَى الْإِنْسَانُ *الْفَلَّاحِينَ*.",
+    "meaning": "The visitor sees the farmers.",
+    "explain": "Film through the visitor’s eyes. The visitor does the looking. Who appears on camera? The farmers. The action of seeing reaches them. Listen to the long vowel near the end of the word for farmers.",
+    "note": "الْمَفْعُولُ بِهِ · الْفَلَّاحِينَ ends in ـِينَ here. It means a group of farmers."
+   },
+   {
+    "tab": "The reason",
+    "focus": "Why go?",
+    "ar": "يَذْهَبُ الْإِنْسَانُ لِلرِّيفِ *حُصُولًا* عَلَى الصَّفَاءِ الذِّهْنِيِّ.",
+    "meaning": "The visitor goes to the countryside to find peace of mind.",
+    "explain": "The countryside tells us where the visitor goes. But why go there? To get a clear mind. The highlighted word means getting. It starts the reason you need to add to the voice recording for your film.",
+    "note": "الْمَفْعُولُ لِأَجْلِهِ · Ask لِمَاذَا؟ (why). حُصُولًا introduces the reason."
+   },
+   {
+    "tab": "Birdsong",
+    "focus": "Which action?",
+    "ar": "تَتَنَاثَرُ الْأَشْجَارُ وَتُغَرِّدُ *الْعَصَافِيرُ*.",
+    "meaning": "The trees spread out and the birds sing.",
+    "explain": "There are two actions in this shot. Cover the part about the trees with your hand. Now ask who sings. The birds do. When a paragraph feels huge, keep just the action you need and find its doer.",
+    "note": "فَاعِلُ تُغَرِّدُ · الْعَصَافِيرُ sing. الْأَشْجَارُ go with تَتَنَاثَرُ."
+   }
+  ],
+  "words": [
+   [
+    "تُشْرِقُ",
+    "it rises"
+   ],
+   [
+    "يَرَى",
+    "he sees"
+   ],
+   [
+    "حُصُولًا عَلَى",
+    "to get"
+   ],
+   [
+    "تُغَرِّدُ",
+    "they sing"
+   ]
+  ]
+ },
+ "egypt-treasure-map": {
+  "title": "Can a river be your compass?",
+  "topic": "مظاهر سطح مصر",
+  "why": "Your teammate hid a treasure chest in the desert. Egypt has more than one! Try each clue to narrow down the search.",
+  "try": "Lay a shoelace down as the Nile. Put a coin on one side. Give someone a clue using east or west, then move the coin and change just one word.",
+  "source": "Social Studies · Term 1 revision maps and answer key, PDF pp. 1–2",
+  "steps": [
+   {
+    "tab": "Find the Nile",
+    "focus": "Your starting line",
+    "ar": "أَيْنَ *نَهْرُ النِّيلِ*؟",
+    "meaning": "Where is the Nile River?",
+    "explain": "Start with the long river that splits into branches near the top of Egypt. Trace it with your finger. With north at the top of the map, west is on your left and east is on your right.",
+    "note": "نَهْرٌ means river. شَمَالٌ means north."
+   },
+   {
+    "tab": "Go west",
+    "focus": "Left of the Nile",
+    "ar": "*الصَّحْرَاءُ الْغَرْبِيَّةُ* غَرْبَ النِّيلِ.",
+    "meaning": "The Western Desert is west of the Nile.",
+    "explain": "Your teammate says the chest is west of the river. Slide your finger left from the Nile. You can skip everything on the other side. Even the name Western Desert tells you which way to go.",
+    "note": "غَرْبٌ means west. الْغَرْبِيَّةُ means western."
+   },
+   {
+    "tab": "Go east",
+    "focus": "Between river and sea",
+    "ar": "*الصَّحْرَاءُ الشَّرْقِيَّةُ* بَيْنَ النِّيلِ وَالْبَحْرِ الْأَحْمَرِ.",
+    "meaning": "The Eastern Desert lies between the Nile and the Red Sea.",
+    "explain": "Change the clue to east. Move right from the Nile and stop before the Red Sea. Now you have two edges to guide you. The strip of land between them is the Eastern Desert.",
+    "note": "شَرْقٌ means east. بَيْنَ means between."
+   },
+   {
+    "tab": "Find the triangle",
+    "focus": "Two watery edges",
+    "ar": "*شِبْهُ جَزِيرَةِ سَيْنَاءَ* بَيْنَ خَلِيجِ السُّوَيْسِ وَخَلِيجِ الْعَقَبَةِ.",
+    "meaning": "The Sinai Peninsula lies between the Gulf of Suez and the Gulf of Aqaba.",
+    "explain": "Last clue. Two narrow arms of the Red Sea hug a triangle of land. Find the Gulf of Suez on the left and the Gulf of Aqaba on the right. Search the triangle between them. That is Sinai!",
+    "note": "خَلِيجٌ means gulf. شِبْهُ جَزِيرَةٍ means peninsula."
+   }
+  ],
+  "words": [
+   [
+    "نَهْرُ النِّيلِ",
+    "Nile River"
+   ],
+   [
+    "غَرْبَ",
+    "west of"
+   ],
+   [
+    "شَرْقَ",
+    "east of"
+   ],
+   [
+    "بَيْنَ",
+    "between"
+   ]
+  ]
+ },
+ "era-draft-league": {
+  "title": "Who gets a place on your team?",
+  "topic": "قيام الحضارة المصرية القديمة",
+  "why": "You’re picking an all-star team to build a civilization. First sort the cards by who made things possible. Then sort them by when people lived.",
+  "try": "Play two rounds with a friend. Say “river” or “army” for the first round, then “cave hunters” or “written records” for the second. Explain why the sorting rule changed.",
+  "source": "Social Studies book, pp. 41–43, 47 and 52 · Term 1 revision answers, PDF p. 3",
+  "steps": [
+   {
+    "tab": "River",
+    "focus": "A gift from nature",
+    "ar": "نَهْرُ النِّيلِ *عَامِلٌ طَبِيعِيٌّ*.",
+    "meaning": "The Nile River is a natural factor.",
+    "explain": "Imagine picking a place to build a village. The Nile supplied water for farming, so families could settle nearby. The river was there before the village. That makes it a natural factor, something nature provided that helped people.",
+    "note": "عَامِلٌ means something that helps bring about a result. طَبِيعِيٌّ means natural."
+   },
+   {
+    "tab": "Army",
+    "focus": "Organized by people",
+    "ar": "الْجَيْشُ الْمِصْرِيُّ *عَامِلٌ بَشَرِيٌّ*.",
+    "meaning": "The Egyptian army is a human factor.",
+    "explain": "Now the country needs protection. Could a river train a team to defend it? People had to organize an army. To sort a card, ask whether nature provided it or people made it happen.",
+    "note": "بَشَرٌ means people. بَشَرِيٌّ means human."
+   },
+   {
+    "tab": "Cave hunters",
+    "focus": "Before writing",
+    "ar": "سَكَنَ الْإِنْسَانُ الْكُهُوفَ فِي *الْعَصْرِ الْحَجَرِيِّ الْقَدِيمِ*.",
+    "meaning": "People lived in caves in the Old Stone Age.",
+    "explain": "Switch the sorting rule. This time the question is when. Picture hunters living in caves on high, flat land in the Old Stone Age. They lived before people in Egypt knew how to write. That puts them on the prehistoric team.",
+    "note": "مَا قَبْلَ التَّارِيخِ means prehistory, the time before written records."
+   },
+   {
+    "tab": "Written records",
+    "focus": "History in writing",
+    "ar": "بَدَأَتِ الْعُصُورُ التَّارِيخِيَّةُ بِمَعْرِفَةِ *الْكِتَابَةِ*.",
+    "meaning": "The historical eras began when people learned to write.",
+    "explain": "Imagine the team can finally write down every big event. Now someone years later can read what happened. That is why the book uses writing as the dividing line. A card about keeping written records goes on the historical team.",
+    "note": "الْعُصُورُ التَّارِيخِيَّةُ means the historical eras."
+   }
+  ],
+  "words": [
+   [
+    "عَامِلٌ طَبِيعِيٌّ",
+    "natural factor"
+   ],
+   [
+    "عَامِلٌ بَشَرِيٌّ",
+    "human factor"
+   ],
+   [
+    "الْكُهُوفُ",
+    "caves"
+   ],
+   [
+    "الْكِتَابَةُ",
+    "writing"
+   ]
+  ]
+ },
+ "match-weather-report": {
+  "title": "Should the team pack rain jackets?",
+  "topic": "الطقس ومناخ مصر",
+  "why": "You’re on air before the football final. The coach needs a plan for the whole season and a decision for today. Those take different clues.",
+  "try": "Use a water bottle as a microphone. Report the weather outside now. Then give the usual winter conditions in Alexandria. Which report helps you pack for today?",
+  "source": "Social Studies book, pp. 22, 24–25 and 27–28",
+  "steps": [
+   {
+    "tab": "Kickoff",
+    "focus": "One match",
+    "ar": "*الطَّقْسُ* مُشْمِسٌ الْيَوْمَ.",
+    "meaning": "The weather is sunny today.",
+    "explain": "Imagine sunshine over the pitch at kickoff. The word today gives you a clue. A report about a short stretch of time describes the weather. Check the latest forecast before deciding whether to bring a rain jacket.",
+    "note": "الْيَوْمَ means today. الطَّقْسُ means weather."
+   },
+   {
+    "tab": "Alexandria",
+    "focus": "A whole season",
+    "ar": "*الْمُنَاخُ* دَافِئٌ مُمْطِرٌ شِتَاءً عَلَى السَّاحِلِ الشَّمَالِيِّ.",
+    "meaning": "The northern coast has a warm, rainy winter climate.",
+    "explain": "Plan a whole winter of matches in Alexandria. The Mediterranean coast usually gets winter rain. That long-term pattern is climate. The team should have rain jackets ready, even if the sun shines during one particular match.",
+    "note": "الْمُنَاخُ means climate. شِتَاءً means in winter."
+   },
+   {
+    "tab": "Aswan",
+    "focus": "Same season, different place",
+    "ar": "*الْأَمْطَارُ نَادِرَةٌ* فِي الْإِقْلِيمِ الصَّحْرَاوِيِّ الْحَارِّ.",
+    "meaning": "Rain is rare in the hot desert region.",
+    "explain": "Move the tournament to Aswan, still in winter. Now you are in the hot desert region. Rain is rare here, so you expect fewer wet games. Rare means it can still happen. Check the weather on match day.",
+    "note": "نَادِرَةٌ means rare. الْإِقْلِيمُ means region."
+   },
+   {
+    "tab": "Spring",
+    "focus": "Watch for dust",
+    "ar": "تَهُبُّ *رِيَاحُ الْخَمَاسِينِ* فِي الرَّبِيعِ.",
+    "meaning": "The Khamaseen winds blow in spring.",
+    "explain": "Move the final to spring. The Khamaseen winds can carry sand and dust. Knowing the season tells you which warning to look for. The forecast tells you whether those winds are expected for your match.",
+    "note": "رِيَاحٌ means winds. الرَّبِيعُ means spring."
+   }
+  ],
+  "words": [
+   [
+    "الطَّقْسُ",
+    "weather"
+   ],
+   [
+    "الْمُنَاخُ",
+    "climate"
+   ],
+   [
+    "الْأَمْطَارُ",
+    "rain"
+   ],
+   [
+    "رِيَاحُ الْخَمَاسِينِ",
+    "Khamaseen winds"
+   ]
+  ]
+ },
+ "egypt": {
+  "title": "Can you build a stadium from a map?",
+  "topic": "الثروة المعدنية ومصادر الطاقة",
+  "why": "Fans need a train to the stadium, the winners want a prize, and the lights need power. The map can help you find supplies for all three.",
+  "try": "Draw a rail, a gold medal and a stadium light. Beside each one, sketch what it needs. Circle the power source you could use again tomorrow without digging up more fuel.",
+  "source": "Social Studies book, pp. 15–16, 70 and 72–73 · Term 1 revision answers",
+  "steps": [
+   {
+    "tab": "Train tracks",
+    "focus": "Iron for rails",
+    "ar": "نَسْتَخْرِجُ *الْحَدِيدَ* مِنَ الْوَاحَاتِ الْبَحْرِيَّةِ.",
+    "meaning": "We mine iron in the Bahariya Oases.",
+    "explain": "Work backwards from the train. It needs rails, and making rails takes iron. Look west of the Nile in the Western Desert. The Bahariya Oases are a source of iron. Now your train crew knows where to look.",
+    "note": "الْحَدِيدُ means iron. السِّكَكُ الْحَدِيدِيَّةُ means railways."
+   },
+   {
+    "tab": "Winner’s prize",
+    "focus": "Gold for jewellery",
+    "ar": "نَسْتَخْرِجُ *الذَّهَبَ* مِنْ مَنْجَمِ السُّكَّرِيِّ.",
+    "meaning": "We mine gold at the Sukari mine.",
+    "explain": "The winner wants a little gold medal to wear on a necklace. Gold is used to make jewellery. Cross to the Eastern Desert, between the Nile and the Red Sea, to find the Sukari gold mine.",
+    "note": "مَنْجَمٌ means mine. الْحُلِيُّ means jewellery."
+   },
+   {
+    "tab": "Burn coal",
+    "focus": "A shrinking fuel supply",
+    "ar": "*الْفَحْمُ* مَصْدَرٌ غَيْرُ مُتَجَدِّدٍ لِلطَّاقَةِ.",
+    "meaning": "Coal is a non-renewable energy source.",
+    "explain": "Time to power the floodlights. Pretend you have three blocks of coal. Burn one for each match and count what is left after three games. You cannot burn the same block twice. Coal is a fuel that can run out.",
+    "note": "غَيْرُ مُتَجَدِّدٍ means non-renewable."
+   },
+   {
+    "tab": "Use sunlight",
+    "focus": "Power that returns",
+    "ar": "*الطَّاقَةُ الشَّمْسِيَّةُ* طَاقَةٌ مُتَجَدِّدَةٌ.",
+    "meaning": "Solar energy is renewable energy.",
+    "explain": "Try a daytime match powered by sunlight, like the energy collected at Benban. Using sunlight today leaves tomorrow’s sunshine available. That is what renewable means. Wind and falling water can supply renewable energy too.",
+    "note": "الشَّمْسُ means the sun. مُتَجَدِّدَةٌ means renewable."
+   }
+  ],
+  "words": [
+   [
+    "الْحَدِيدُ",
+    "iron"
+   ],
+   [
+    "الذَّهَبُ",
+    "gold"
+   ],
+   [
+    "الْفَحْمُ",
+    "coal"
+   ],
+   [
+    "الطَّاقَةُ الشَّمْسِيَّةُ",
+    "solar energy"
+   ]
+  ]
+ },
+ "glitch": {
+  "title": "Can you fix a scrambled museum tour?",
+  "topic": "ترتيب أحداث تاريخ مصر القديمة",
+  "why": "The museum audio guide just mixed up four stops. If you know what each king or kingdom did, you can put the tour back in order.",
+  "try": "Draw four tiny signs for unity, pyramids, trade and victory. Shuffle them. Put them back in order and give a ten-second museum tour using the pictures as clues.",
+  "source": "Social Studies book, pp. 49 and 53–55 · Term review, p. 93",
+  "steps": [
+   {
+    "tab": "Unite",
+    "focus": "Two lands together",
+    "ar": "وَحَّدَ *الْمَلِكُ مِينَا* مِصْرَ الْعُلْيَا وَالسُّفْلَى.",
+    "meaning": "King Menes united Upper and Lower Egypt.",
+    "explain": "Start with two pieces of a map. Push them together. That action is your memory clue for King Menes, called Mena in Arabic. He united Upper and Lower Egypt. Put this stop before the great pyramid builders.",
+    "note": "وَحَّدَ means united. مِينَا is Menes."
+   },
+   {
+    "tab": "Build",
+    "focus": "The Old Kingdom",
+    "ar": "عَصْرُ *الدَّوْلَةِ الْقَدِيمَةِ* هُوَ عَصْرُ بُنَاةِ الْأَهْرَامَاتِ.",
+    "meaning": "The Old Kingdom was the age of the pyramid builders.",
+    "explain": "Next you see pyramids. So many were built during the Old Kingdom that they gave this period its nickname. If the guide says New Kingdom here, keep the picture and change New to Old.",
+    "note": "الْقَدِيمَةُ means old. بُنَاةُ الْأَهْرَامَاتِ means pyramid builders."
+   },
+   {
+    "tab": "Trade",
+    "focus": "The Middle Kingdom",
+    "ar": "سُمِّيَ عَصْرُ *الدَّوْلَةِ الْوُسْطَى* بِعَصْرِ الرَّخَاءِ الِاقْتِصَادِيِّ.",
+    "meaning": "The Middle Kingdom was called the age of economic prosperity.",
+    "explain": "Picture a busy market. Farmers grow crops, workers make things, and traders sell them. The kings encouraged these activities, so the economy grew. That explains the nickname economic prosperity. Put this stop between the Old and New Kingdoms.",
+    "note": "الْوُسْطَى means middle. الرَّخَاءُ means prosperity."
+   },
+   {
+    "tab": "Win",
+    "focus": "The New Kingdom",
+    "ar": "طَرَدَ *أَحْمَسُ* الْهِكْسُوسَ وَأَسَّسَ الدَّوْلَةَ الْحَدِيثَةَ.",
+    "meaning": "Ahmose drove out the Hyksos and founded the New Kingdom.",
+    "explain": "The last sign shows a victory. Ahmose drove out the Hyksos and founded the New Kingdom. Check the guide one last time. Menes brought two lands together. Ahmose drove invaders out. Two kings, two different jobs.",
+    "note": "طَرَدَ means drove out. الْحَدِيثَةُ means new."
+   }
+  ],
+  "words": [
+   [
+    "وَحَّدَ",
+    "united"
+   ],
+   [
+    "الدَّوْلَةُ الْقَدِيمَةُ",
+    "Old Kingdom"
+   ],
+   [
+    "الدَّوْلَةُ الْوُسْطَى",
+    "Middle Kingdom"
+   ],
+   [
+    "الدَّوْلَةُ الْحَدِيثَةُ",
+    "New Kingdom"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "files_written": [
+  "/tmp/claude-0/s/708339097026/scratchpad/wf1/tmp-editor/criticisms.md",
+  "/tmp/claude-0/s/708339097026/scratchpad/wf1/tmp-editor/final-storyboards.md",
+  "/tmp/claude-0/s/708339097026/scratchpad/wf1/tmp-editor/voice-lines.json",
+  "/tmp/claude-0/s/708339097026/scratchpad/wf1/tmp-editor/arabic-list.json"
+ ],
+ "book_check": [
+  {
+   "line_or_picture": "Lesson 2, the one idea: weather is a day, a week or a month. Climate is a season or a year.",
+   "agrees_with_page_22": true,
+   "note": "The same lengths as the book: يومًا أو أسبوعًا أو شهرًا, then فصلًا أو سنة."
+  },
+  {
+   "line_or_picture": "The wall: 91 squares, one square is one day, one whole season.",
+   "agrees_with_page_22": true,
+   "note": "A season is a long time in the book. No picture asks for many years."
+  },
+  {
+   "line_or_picture": "Screen 1: \"The forecast says rain today. Your teammate says it's dry here in summer.\"",
+   "agrees_with_page_22": true,
+   "note": "Today is a short time. A summer is a season, so a long time."
+  },
+  {
+   "line_or_picture": "الطَّقْسُ مُمْطِرٌ الْيَوْمَ and الطَّقْسُ مُشْمِسٌ الْيَوْمَ",
+   "agrees_with_page_22": true,
+   "note": "One day, called weather. They are shown only with one day, never over a week or a month."
+  },
+  {
+   "line_or_picture": "\"Weather describes the air over a short time.\"",
+   "agrees_with_page_22": true,
+   "note": "The book: وصف حالة الجو خلال فترة زمنية قصيرة."
+  },
+  {
+   "line_or_picture": "Screen 2, stop \"1 day\", word above: الطَّقْس",
+   "agrees_with_page_22": true,
+   "note": "The book: يومًا."
+  },
+  {
+   "line_or_picture": "Screen 2, stop \"1 week, 4 wet days of 7\", word above: الطَّقْس",
+   "agrees_with_page_22": true,
+   "note": "The book: أسبوعًا."
+  },
+  {
+   "line_or_picture": "Screen 2, stop \"1 month, 4 wet days of 30\", word above: الطَّقْس",
+   "agrees_with_page_22": true,
+   "note": "The book: شهرًا."
+  },
+  {
+   "line_or_picture": "Screen 2, stop \"The whole summer, 5 wet days of 91\", word above: الْمُنَاخ",
+   "agrees_with_page_22": true,
+   "note": "The book: فصلًا."
+  },
+  {
+   "line_or_picture": "الْمُنَاخُ هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ",
+   "agrees_with_page_22": true,
+   "note": "Climate over one season."
+  },
+  {
+   "line_or_picture": "\"Climate describes what it is usually like over a long time.\"",
+   "agrees_with_page_22": true,
+   "note": "\"A long time\" is the book's. \"Usually\" is our own help word. The book does not print it, and his written answer does not use it."
+  },
+  {
+   "line_or_picture": "\"Where did weather turn into climate? Tap it.\" The right answer is the whole summer.",
+   "agrees_with_page_22": true,
+   "note": "The book puts a month with weather and a season with climate, so the line falls exactly there."
+  },
+  {
+   "line_or_picture": "On screen: \"Still weather. In your book a day, a week and a month are all short times.\"",
+   "agrees_with_page_22": true,
+   "note": "This is what the book prints."
+  },
+  {
+   "line_or_picture": "\"So your teammate was right about the summer\" and his bubble \"It's usually dry here in summer.\"",
+   "agrees_with_page_22": true,
+   "note": "He speaks about a whole season."
+  },
+  {
+   "line_or_picture": "\"The longer we record, the clearer the pattern.\"",
+   "agrees_with_page_22": true,
+   "note": "The owner's own wording. The book does not say it, and it does not conflict. No fixed length is asked for."
+  },
+  {
+   "line_or_picture": "Screen 3 pictures: Today (1 day) and This week (7 days) under الطَّقْس. The whole season (91 days) under الْمُنَاخ.",
+   "agrees_with_page_22": true,
+   "note": "A day, a week and a season, each under the book's word."
+  },
+  {
+   "line_or_picture": "\"A cup is played here at this time every year.\"",
+   "agrees_with_page_22": true,
+   "note": "It says when the cup is played. It does not say what climate is."
+  },
+  {
+   "line_or_picture": "Next year's season runs along the wall. \"Rain came back almost every week. The drain keeps working.\"",
+   "agrees_with_page_22": true,
+   "note": "It is still one season at a time. No line says that climate needs many years."
+  },
+  {
+   "line_or_picture": "Labels: فترة زمنية قصيرة fits Today and This week. فترة زمنية طويلة fits only the whole season.",
+   "agrees_with_page_22": true,
+   "note": "A day and a week are short in the book. A season is long."
+  },
+  {
+   "line_or_picture": "\"For one match, check the weather. To build, check the climate.\"",
+   "agrees_with_page_22": true,
+   "note": "Short use, short time. Lasting use, long time."
+  },
+  {
+   "line_or_picture": "Fresh place: a wet week in a dry summer. It must be judged by the whole season.",
+   "agrees_with_page_22": true,
+   "note": "The season decides, as in the book."
+  },
+  {
+   "line_or_picture": "School answers: وصف حالة الجو من حيث الحرارة والرياح والأمطار لفترة زمنية قصيرة, and the same with طويلة.",
+   "agrees_with_page_22": true,
+   "note": "Checked against the printed key, page 6, items ٤ and ٥. The book says خلال where the key says لـ, and it leaves heat, wind and rain out of the definition. The meaning is the same. The key comes first."
+  },
+  {
+   "line_or_picture": "If he adds «قد تكون يومًا أو أسبوعًا أو شهرًا» or «قد تكون فصلًا أو سنة», it is accepted.",
+   "agrees_with_page_22": true,
+   "note": "Word for word from the book. A season or a year is never marked wrong."
+  },
+  {
+   "line_or_picture": "Another day: \"Is this one report enough to say its winters are usually snowy?\" Good answers: a whole winter, a year, many winters.",
+   "agrees_with_page_22": true,
+   "note": "One morning is short. A winter or a year is long. Many winters is accepted, not required."
+  },
+  {
+   "line_or_picture": "Another day: he writes الطقس for the snowy morning and المناخ for the whole winter.",
+   "agrees_with_page_22": true,
+   "note": "One day and one season."
+  },
+  {
+   "line_or_picture": "Another day, extra: the page 7 question about the length of time only.",
+   "agrees_with_page_22": true,
+   "note": "Shown as printed. The printed key gives both full lines."
+  }
+ ],
+ "limits_check": [
+  {
+   "limit": "1. Pure explanation before the 15 games, not a 16th game",
+   "pass": true,
+   "evidence": "No scores, streaks, levels, coins, characters or rooms on any screen. The adult only sees \"opened\", \"alone\" or \"with help\". The counts on screen are days of weather, not points."
+  },
+  {
+   "limit": "2a. Three screens or fewer",
+   "pass": true,
+   "evidence": "Both lessons have three screens. The door is the last beat of screen 3, and its voice is counted in the total."
+  },
+  {
+   "limit": "2b. About two minutes",
+   "pass": false,
+   "evidence": "Uncertain, not timed. Voice measured with the same computer voices: Arabic 70.1 s with the door, weather 66.6 s. Recorded again it varied by about a second. I estimate 45 to 50 s for his taps and quiet moments, so just under two minutes for a quick child. With one wrong build the voice is about 84 and 79 s, so that path will probably run over."
+  },
+  {
+   "limit": "3. Animated, and every movement teaches something",
+   "pass": true,
+   "evidence": "Every movement is listed with its reason on each screen. Cut because they taught nothing: names swapping places, the bounce, letters on the shirts, shivering, running drops, turning cards, live pen strokes and the second zoom."
+  },
+  {
+   "limit": "4. He cannot get through by guessing",
+   "pass": true,
+   "evidence": "On paper, not tested with a child. He points to his reason before he builds. Any wrong tap brings a fresh task that must be right in one go, and a wrong one is never repeated. Sums from the rules: blind tapping works at best 1 time in 16 for each go in Arabic, and 1 in 12 in weather. Always the same ending never works. Honest limit: a child who understands all but one step can still be lucky 1 time in 2. A child who keeps going until he remembers both tasks gets through, saved as \"with help\". Screens 1 and 2 do not stop a tapper."
+  },
+  {
+   "limit": "5. The Arabic is taught gradually",
+   "pass": true,
+   "evidence": "Pair: two endings, then two school words, then the kit words and letter names at the door, then the full line after the game. Weather: two words, then two phrases, then the full line. The table is in final-storyboards.md. The biggest step left is Kit Room's own first page."
+  },
+  {
+   "limit": "6. They lead to him writing the school answer. The school question and the next-day check come after the game",
+   "pass": true,
+   "evidence": "He first writes what he can, then works strip by strip, then writes the second answer without strips. Nothing from the school question is inside screens 1 to 3."
+  },
+  {
+   "limit": "7. Cut anything that does not teach the one idea",
+   "pass": true,
+   "evidence": "The cut list in final-storyboards.md shows each cut and where it went. The jackets stay because the last line uses them: for one match, check the weather."
+  },
+  {
+   "limit": "8a. Designed for offline, touch, phone and tablet, with a still version",
+   "pass": true,
+   "evidence": "No library and no network. About 1 MB of new sound. Every screen has its own still version: the same steps without the travel, and the ending still waits for the voice."
+  },
+  {
+   "limit": "8b. Shown to work on a real phone and tablet",
+   "pass": false,
+   "evidence": "Uncertain, not tested. Nothing is built yet. The animator found that coloured Arabic endings can break in Safari, and that a refused or interrupted sound breaks the test scene. I confirmed the sound faults in its code. The repairs were tried only on a computer."
+  },
+  {
+   "limit": "9. Revision sheet and key first, then the Ministry book, the guide only as support",
+   "pass": true,
+   "evidence": "Both weather recordings match the printed key word for word when vowel marks are ignored. The Arabic answer follows the worked example on page 22 of the Arabic sheet and is labelled as suggested, because there is no Arabic key. No answer comes from the guide."
+  },
+  {
+   "limit": "10. Weather and climate as settled from page 22",
+   "pass": true,
+   "evidence": "A day, a week and a month are weather. A season or a year is climate and is never marked wrong. No line asks for many years or says average. 26 lines and pictures about time were checked against the page."
+  },
+  {
+   "limit": "11. No change to the 15 games is assumed",
+   "pass": true,
+   "evidence": "Both doors open the games exactly as they are today. Every wished change is a question for the owner, with what happens if the answer is no. The question bank is also left alone."
+  }
+ ],
+ "questions_for_the_owner": [
+  {
+   "question": "May the two games open on the matching part when he comes through the door? Kit Room: only the row for a pair, then players 1 and 2, then an offer of the school question. Match Weather: its five weather questions in order, then the same offer. The older spoken lesson would be skipped.",
+   "why": "Kit Room's first page is long and silent. Match Weather mixes 11 questions, so he may meet farming or regions first. If no, he plays them as they are today and both lessons still work.",
+   "recommendation": "Yes, only through this door. From the menu both games stay as they are."
+  },
+  {
+   "question": "May the question bank be corrected in five places?",
+   "why": "Three places read المديرين as a pair (Arabic pages 17, 18 and 19), and page 17 even has a recording of it. The sheet prints no marks, so it could be more than two. The short answer for Social Studies page 7 is not the printed key. One hint on page 6 still says \"many years\".",
+   "recommendation": "Yes. Use the key's words, and a teacher's answer for المديرين."
+  },
+  {
+   "question": "Who can listen to the Arabic for about ten minutes?",
+   "why": "There are five new recordings, one noisy announcement, one old recording with a doubtful joining vowel, and the reading of المديرين. The lesson depends on hearing \"aan\" and \"ayn\" clearly.",
+   "recommendation": "One Arabic teacher, before the trial. If nobody can, start with the weather lesson. It has no new Arabic at all."
+  },
+  {
+   "question": "Which phone and tablet will he use?",
+   "why": "Three things can only be learned there: whether the voice goes on by itself, whether coloured Arabic endings are drawn right, and how the family opens the file.",
+   "recommendation": "Open the test scene on them first, before anything more is built."
+  },
+  {
+   "question": "Does he hear Arabic at home, with one ending for both jobs?",
+   "why": "Spoken Egyptian Arabic does that. If he hears it, the ending ـَانِ is the new thing for him. What he hears at home is not known.",
+   "recommendation": "Ask him in the trial. If yes, add one line to screen 2. If no, change nothing."
+  },
+  {
+   "question": "For the games round, not now: may Plural Crafting get questions where the pair does something?",
+   "why": "The pair ending ـان is offered ten times there and is never right. He could learn never to choose it.",
+   "recommendation": "Yes, when the 15 games are reviewed."
+  }
+ ],
+ "what_only_the_trial_can_answer": [
+  "How long each lesson really takes him. Time every screen.",
+  "Whether he can say why, in his own words: who did it first, then the ending.",
+  "Whether he hears the difference between \"aan\" and \"ayn\".",
+  "Whether \"arrived\" feels like doing something to him, after \"Even things can do it\".",
+  "Whether \"job\", \"did it\" and \"done to them\" make sense to him.",
+  "Whether he thinks before he taps, or taps to get on. Watch his hand and his mouth.",
+  "Whether the fresh task after a wrong tap feels fair, or like a punishment.",
+  "What he thinks the wall of squares is, and why the word changes at the whole summer. Good: what it is usually like. Warning: because there are more squares.",
+  "Whether he knows the words record, pattern, drain and sprinkler.",
+  "Whether he can finish a new pair sentence with a plain pencil and no colours.",
+  "What he can write the next day without help, and which word he stops at first.",
+  "What he hears at home for two players.",
+  "Whether the sound, the coloured endings and the still version work on the family's own phone and tablet."
+ ],
+ "biggest_changes": [
+  {
+   "change": "Everyone builds both Arabic sentences, in mixed order, and first taps who did it.",
+   "who_asked": "Arabic teacher, primary teacher and child view",
+   "why": "In the draft he could be right every time by the place of the word and never look at the ending."
+  },
+  {
+   "change": "Two tries no longer open the door. A wrong tap brings a fresh task, and a wrong fresh task is never repeated.",
+   "who_asked": "Primary teacher and animator. The rule that it is never repeated is mine.",
+   "why": "Swapping or copying the answer would otherwise get him through."
+  },
+  {
+   "change": "The names no longer swap places. The sentence waits with a gap, and only the ending arrives when he hears it.",
+   "who_asked": "Animator",
+   "why": "For almost two seconds the screen showed a wrong Arabic sentence, and too much changed at once."
+  },
+  {
+   "change": "The English line under the announcement is gone, and the puzzle is solved on screen 2.",
+   "who_asked": "Child view, Arabic teacher and primary teacher",
+   "why": "The English gave the answer away. Solving it once saves about eight seconds."
+  },
+  {
+   "change": "The letter و and the line about many people are gone.",
+   "who_asked": "Arabic teacher and child view",
+   "why": "It was a second idea and taught something wrong. That ending never fits books."
+  },
+  {
+   "change": "The two shirts at the door say مرفوع and منصوب aloud, with recordings that already exist.",
+   "who_asked": "Primary teacher and Arabic teacher",
+   "why": "Kit Room uses these words on a silent first page."
+  },
+  {
+   "change": "The forecast and the teammate now disagree, and both turn out to be right.",
+   "who_asked": "Child view and primary teacher. The link to weather and climate is mine.",
+   "why": "The old question was never answered. Now it leads straight to the one idea."
+  },
+  {
+   "change": "A wet week hides a dry summer, then a dry week hides a rainy winter. The shade became a sprinkler, and weeks with rain get a frame.",
+   "who_asked": "Primary teacher and Arabic teacher. The sprinkler and the wet week are mine.",
+   "why": "One week already gave the right answer, and two thirds of the squares were sunny, so a shade was a fair choice."
+  },
+  {
+   "change": "The long sentence about the north coast is cut. The weather lesson now has no new Arabic.",
+   "who_asked": "Arabic teacher, primary teacher and child view",
+   "why": "It had four new words in six seconds while the picture moved."
+  },
+  {
+   "change": "The school question shows the paper's own words. He tries first, then hears, says, covers, writes and checks one strip at a time.",
+   "who_asked": "Primary teacher and Arabic teacher",
+   "why": "He had to jump from saying three strips to writing a whole line."
+  }
+ ],
+ "summary_for_the_owner": "Both lessons are ready for you to read. Each has three screens: a puzzle, one thing to turn, then something to build. The school question comes after the game.\n\n**Arabic:** he now always builds both endings. Two shirts at the door say the words Kit Room uses.\n\n**Weather:** it follows page 22. A day, a week and a month are weather. A season or a year is climate. A wet week hides a dry summer, then a dry week hides a rainy winter. It needs no new Arabic.\n\nThe voice takes about 70 and 67 seconds. I expect just under two minutes each for a quick child, but nobody has timed it. Blind tapping rarely works. A child who understands nearly everything can still be lucky one time in two.\n\nAll 170 criticisms have a decision: 130 accepted, 39 partly, 1 rejected.\n\nNothing was built, and nothing has been tried on a phone. Before the Arabic trial, an Arabic speaker must check five new recordings and one unclear word on the sheet.\n\nI have six questions for you. The first is whether the two games may open on the matching part."
+}

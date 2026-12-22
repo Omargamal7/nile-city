@@ -1,10 +1,13 @@
 # Nile City handoff
 
-## START HERE (updated 22 December 2026, evening)
+## START HERE (updated 23 December 2026)
 If anything below or in another file disagrees with this block, this block wins.
 
 1. **Read `handoff/RESUME.md` first.** It says what is finished and the exact next step.
-2. **The review is finished.** Never repeat it, and never rerun the four reviewers. "Do now" in `handoff/HANDOFF.md` is history.
+2. **The review and both final storyboards are finished.** Never repeat the review, and never rerun the four reviewers. The last section of `handoff/HANDOFF.md` is history.
+   - The final storyboards for المثنّى and الطقس والمناخ: `handoff/review/final-storyboards.md`. They win over every older draft and over the two briefs in ROADMAP.md.
+   - In the same folder: every spoken line (`final-voice-lines.json`), every Arabic phrase with its source (`final-arabic-list.json`), and what the reviewers changed and why (`what-the-reviewers-changed.md`).
+   - Readable copies of the games, checks and the voice script: `handoff/tools/README.md`. Look there before you make a tool of your own.
 3. **Weather and climate follow page 22 of the Ministry book.** Weather is a short time (a day, a week or a month). Climate is a long time (a season or a year). Never say climate must be "many years", and never mark "a season or a year" as wrong. This replaces every older "many years" line, including the weather half of `handoff/review/method-and-storyboards-draft.md`.
 4. **Do not run `handoff/review/next-stage/games-workflow.js` as it is.** It starts eight agents on Max. Before any run with more than one agent, tell the owner how many agents, which effort level and why, then wait for a yes.
 5. **The game stays unchanged until the owner says go.**
