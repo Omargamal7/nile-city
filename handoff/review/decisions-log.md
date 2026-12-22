@@ -10,7 +10,7 @@ Newest at the bottom. Each line says what was decided and why, so nobody has to 
 - **O4.** Order of work: finish and check my own review, four independent reviewers, a fifth who decides, then a second round on the 15 games.
 - **O5.** The owner asked for `.claude/settings.json` (it turns workflows on). It is not part of the game. *(Not in the GitHub copy, see O22.)*
 - **O6.** Make a check-in ZIP every time something is finished: the review, the final storyboards, the 15-game plan, and later every working version. Names count up from `Nile-City-Checkpoint-18.zip` and are never reused. During the review a ZIP holds only the new files in `handoff/` and the test scenes. Once building starts it holds the full source and the playable game. Over 20 MB it is split. Every ZIP is tested, and listed in `handoff/CHECKPOINTS.md`.
-- **O7.** If GSAP or any other library is chosen: check its current documentation, confirm its licence allows this use, and bundle it so the game works offline.
+- **O7.** If GSAP or any other library is chosen: check its current documentation with Context7, confirm its licence allows this use, and bundle it so the game works offline.
 - **O8.** Every claim in the review must be checked against the files, the game and the printed sheets. Anything that cannot be confirmed is marked.
 - **O9.** After each finished step, and before and after each workflow, post a short update in the chat: Done, On track, Doubts, Need from me. The track to compare with: the pilots are pure explanation before the 15 games, short, animated, cannot be passed by guessing, teach the Arabic gradually, and lead to writing the school answer. No coins, characters or rooms yet. If something is off track, stop and ask.
 - **O10.** Keep each explanation short: the core idea in 3 screens or fewer and about 2 minutes, before the matching game. The school question and the next-day check come after the game, not inside the explanation. The reviewers must cut anything that does not teach the one idea.
@@ -111,7 +111,7 @@ Nothing in today's game marks "a season or a year" as wrong. Match Weather accep
 
 The primary teacher found three mistakes in my drafts. I checked each one in the game. All three are right:
 - **Match Weather does not open on weather and climate.** Round 1 mixes its 11 questions every time. In 12 starts, the first question was about weather or climate three times.
-- **Plural Crafting never makes ـان the right answer.** It is offered in ten questions and always wrong.
+- **Plural Crafting never makes the pair ending ـان the right answer.** It is offered in ten questions and always wrong.
 - **Penalty's four object-first sentences have no pair in them.**
 - Also right: the weather draft's 68 seconds left out one recording, **الطَّقْسُ مُمْطِرٌ الْيَوْمَ.** (3 s). The true total was 71.
 

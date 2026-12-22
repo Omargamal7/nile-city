@@ -49,8 +49,9 @@ A full review of Nile City, animation first. **The game must not change until th
 - **«المديرين» is read as two.** The question bank stays exactly as it is.
 - **The pair lesson comes before page 17** and teaches only the pair. The masculine plural is a later question for the owner.
 - **No guessing.** Every claim needs a file, a page, a test or an official or community source. Mark what cannot be confirmed. Never invent Arabic or a school answer.
-- **A library,** if one is ever chosen: check its current documentation and its licence, and bundle it for offline use.
-- **Private:** no child's name or school's name in any file, and nothing about the family sent to outside services. In Film Studio write “the lead character”. Page 13's paragraph contains a name, so do not copy it whole.
+- **A library,** if one is ever chosen: check its current documentation with Context7, confirm that its licence allows this use, and bundle it so the game works offline.
+- **Private:** no child's name or school's name in any file, and nothing about the family sent to outside services. In Film Studio write “the lead character”. Page 13's paragraph contains a name, so do not copy it whole. Never bring back the original build notes of the eight separate games (`original-games/agy/build-notes`): they name the school, so they were left out on purpose.
+- **GitHub:** save work on a branch and open a pull request. Do not merge it. The owner does that.
 - **Plain, short language** for the owner.
 
 ## Main decisions so far
