@@ -57,4 +57,5 @@ al=json.loads((T/'arabic-list.json').read_text(encoding='utf-8')); lst={plain(x[
 AR=r'[\u0600-\u06FF\u25a2][\u0600-\u06FF\u25a2\u0640 .،:؛()▒▢]*[\u0600-\u06FF\u25a2.▢]'
 un=sorted({m.strip(' .،:؛()') for m in re.findall(AR,f) if len(re.sub('[^\u0621-\u064a]','',m))>2 and not any(plain(m) in y or y in plain(m) for y in lst if len(y)>2)})
 print(f'5. Arabic: {len(al)} in the list, {sum(x["needs_a_person"] for x in al)} need a person; in the text but not in the list: {un}')
-print('6. words that must not appear:',[w for w in('Omar','عمر ','opus','claude') if w.lower() in f.lower()+c.lower()])
+words=sys.argv[2:] # names are never written in a file: give them on the command line, after the folder
+print('6. words that must not appear:',[w for w in words if w.lower() in f.lower()+c.lower()] if words else 'no words given')

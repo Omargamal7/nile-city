@@ -122,10 +122,35 @@ Saved word for word in `reviewers/`. 170 numbered criticisms in total. The fifth
 What I checked myself, on the page or in the code:
 - **Right: my test scene showed wrong Arabic for 1.8 seconds.** While the two names changed places, the old ending was still on the word. The names will not move any more. The new sentence stands ready with a gap, and only the ending arrives.
 - **Right: the sheet prints the long answer itself** (Arabic p. 22, question 4 (أ), item ١). My doubt about short or long form is settled.
-- **Right: the bank states a reading of «المديرين» that the sheet does not print** (`ar18.json` and `ar19.json`, item 1). For the owner and a teacher.
+- **Right: the bank states a reading of «المديرين» that the sheet does not print** (`ar18.json` and `ar19.json`, item 1). For the owner and a teacher. *(Settled, see O19.)*
 - **Right: older iPhones break a word when only its ending is coloured.** WebKit says so. Today's lessons colour whole words, so nothing is broken now.
 - **Right: a refused or interrupted sound breaks my test scene.** It is a fault of the test scene, not of the game. The build notes keep the fix.
 - **The older climate rule:** three reviewers noticed that their task text still said "average over many years" while the notes said otherwise. The newer rule is the owner's. The fifth agent got only that one.
 
 The fifth agent had started by itself with the older rule when the fourth reviewer finished. I stopped that one after a few seconds and started it again with page 22, the corrected weather lesson and the saved reviews. No finished review was repeated.
 
+## The final storyboards (22 and 23 December)
+
+The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it wrote them. I checked them, then made `final-storyboards.md`, `final-voice-lines.json` and `final-arabic-list.json` with the changes below. `what-the-reviewers-changed.md` says in plain words what the four reviewers changed.
+
+### The owner's decisions
+- **O18. He must never get stuck on screen 3.** The first fresh task stays. After two wrong fresh tasks he sees the answer with its reason, the door opens, and it is saved as “with help”. *Before:* the two tasks took turns until one was right, so a child who did not understand could go round for ever.
+- **O19. «المديرين» is read as two.** The question bank stays exactly as it is. One short line asks the teacher to confirm. This replaces every earlier doubt about the word in these files.
+- **O20. The pair lesson belongs before page 17, not page 18.** *Reason:* weekly assessment 7 starts on page 17 with الرسالة عبر الزمن. The Ministry Arabic book teaches the pair in the same lesson, on page 76, «المفعول به (المثنى وجمع المذكر السالم)». The owner checked the book. I have not seen that page. `midterm/pilot.js` links the lesson to `ar18` today. The change to `ar17` is written in the storyboard for the build.
+- **O21. The masculine plural stays out of this lesson.** The book teaches both together, because both take الياء. A later short explanation, “Pair or many?”, is now question 7 for the owner.
+
+### My decisions
+- **D10. «الطالبان» is his first school question.** *Reasons:* it is the first pair he must parse in weekly assessment 7. Its sentence holds both jobs. Kit Room's players 1 and 2 are the same two words in the same order. And it needs no new Arabic, because its answer is also the answer for «الرسالتان».
+- **D11. The same step wrong twice on screen 3: the right piece lights up.** This is my addition. *Reason:* the owner's rule covers the fresh tasks, but he could still have been held in the first round. In a fresh task, letters that are not an ending count as wrong the third time, for the same reason.
+- **D12. The school lines give less help each time.** Line 1 has the picture and the strips. Line 2 has his own first line beside him, and a strip only if he asks. Line 3 has nothing and can wait for another sitting. *Reason:* line 3 is the only one Kit Room has not already answered for him.
+- **D13. The page 17 sentence needs no new recording.** The first sentence of `ar-ar18` says exactly «كَتَبَ الطَّالِبَانِ رِسَالَتَيْنِ.» `ar-ar17-q13` was not used, because it was made from text without vowel marks.
+- **D14. One new line after the first weather fresh task:** “The grass dried up. It is usually dry here in summer.” *Reason:* the next task is another place, so “look at the pictures once more” no longer fitted.
+
+### What I found while checking
+- **An earlier pair than page 17:** page 13, question 4 (ب), item ٣, asks him to parse «الحفيدان», but only as the one who does it. So page 17 stays the right place, because both jobs meet there. Question 8 asks the owner about a small link from both pages.
+- **No exam page leads to a lesson today.** Only the home screen opens one.
+- **Guessing, counted again.** Arabic: “alone” 1 in 16, through a fresh task by luck 11 in 100, sees the answer 82 in 100. Weather: 1 in 18, 15 in 100, 79 in 100.
+- **The price of O18:** a child who only taps now reaches the game too. What shows it is “with help · answer shown”, the line he writes on paper, and another day.
+- **The longest path is longer but has an end:** about 113 seconds of voice in Arabic and 104 in weather, against 92 and 83 before.
+- **One more place says “many years”:** a line in the game's older lesson about latitude. It joins the list above.
+- **New recordings:** 52 in all, 47 English and 5 Arabic, about 234 seconds and 1.2 MB. The Arabic ones need a person.

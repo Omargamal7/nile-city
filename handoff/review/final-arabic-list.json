@@ -1,0 +1,512 @@
+[
+ {
+  "text": "المثنّى",
+  "where": "Lesson 1, title",
+  "source": "printed sheet, Arabic page 18, group أ, item ٤ (printed مثنى)",
+  "needs_a_person": false
+ },
+ {
+  "text": "شَكَرَ ▒▒▒ اللَّاعِبَيْنِ",
+  "where": "Lesson 1, screen 1, shown",
+  "source": "existing recording ar-pilot-thank, middle word covered. The crowd noise is new, so someone must hear that the ending stays clear",
+  "needs_a_person": true
+ },
+ {
+  "text": "شَكَرَ الْمُدَرِّبُ اللَّاعِبَيْنِ.",
+  "where": "Lesson 1, screens 1 and 2, spoken and shown",
+  "source": "existing recording ar-pilot-thank. The lesson depends on it, so listen once",
+  "needs_a_person": false
+ },
+ {
+  "text": "شُكْرًا!",
+  "where": "Lesson 1, screens 1 and 2, on the thank-you card, shown only",
+  "source": "new",
+  "needs_a_person": true
+ },
+ {
+  "text": "لَاعِبٌ. لَاعِبَانِ. الْمُثَنَّى.",
+  "where": "Lesson 1, screen 2, spoken",
+  "source": "existing recording ar-pilot-dual",
+  "needs_a_person": false
+ },
+ {
+  "text": "الْمُثَنَّى",
+  "where": "Lesson 1, screen 2, label",
+  "source": "existing recording ar-pilot-dual; printed sheet, Arabic page 18, group أ, item ٤",
+  "needs_a_person": false
+ },
+ {
+  "text": "شَكَرَ اللَّاعِبَـ▢▢ الْمُدَرِّبَ",
+  "where": "Lesson 1, screen 2, shown with a gap",
+  "source": "new",
+  "needs_a_person": true
+ },
+ {
+  "text": "شَكَرَ اللَّاعِبَانِ الْمُدَرِّبَ.",
+  "where": "Lesson 1, screen 2, spoken and shown",
+  "source": "new",
+  "needs_a_person": true
+ },
+ {
+  "text": "شَكَرَ الْمُدَرِّبُ اللَّاعِبَـ▢▢",
+  "where": "Lesson 1, screen 2, shown with a gap",
+  "source": "existing recording ar-pilot-thank, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "ـَانِ",
+  "where": "Lesson 1, the ending when they did it",
+  "source": "printed sheet, Arabic page 17, group أ, question 2 (أ), item ١ (الطالبان), and page 18, item ٢ (الرسالتان), both printed without marks; existing recording ar-pilot-books",
+  "needs_a_person": false
+ },
+ {
+  "text": "ـَيْنِ",
+  "where": "Lesson 1, the ending when it was done to them",
+  "source": "printed sheet, Arabic page 18, item ١ (رسالتَينِ); existing recording ar-pilot-bought",
+  "needs_a_person": false
+ },
+ {
+  "text": "ا ، ي ، ن",
+  "where": "Lesson 1, screen 3, the letters he builds with, and the two shirts",
+  "source": "printed sheet, Arabic page 18, items ١ and ٢ (letters inside the two words)",
+  "needs_a_person": false
+ },
+ {
+  "text": "وَصَلَ الْكِتَابَـ▢▢ إِلَى الْمَدْرَسَةِ",
+  "where": "Lesson 1, screen 3, shown with a gap",
+  "source": "existing recording ar-pilot-books, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "وَصَلَ الْكِتَابَانِ إِلَى الْمَدْرَسَةِ.",
+  "where": "Lesson 1, screen 3, spoken and shown, and again in the shown answer",
+  "source": "existing recording ar-pilot-books",
+  "needs_a_person": false
+ },
+ {
+  "text": "فَاعِلٌ.",
+  "where": "Lesson 1, screen 3, spoken and shown",
+  "source": "new recording. The word is on the printed sheet, Arabic page 24, item ٣ (printed فاعلًا)",
+  "needs_a_person": true
+ },
+ {
+  "text": "اِشْتَرَيْتُ الْكِتَابَـ▢▢",
+  "where": "Lesson 1, screen 3, shown with a gap",
+  "source": "existing recording ar-pilot-bought, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "اِشْتَرَيْتُ الْكِتَابَيْنِ.",
+  "where": "Lesson 1, screen 3, spoken and shown, and again in the shown answer",
+  "source": "existing recording ar-pilot-bought",
+  "needs_a_person": false
+ },
+ {
+  "text": "مَفْعُولٌ بِهِ.",
+  "where": "Lesson 1, screen 3, spoken and shown",
+  "source": "new recording. The words are on the printed sheet, Arabic page 22, question 4 (أ), item ١",
+  "needs_a_person": true
+ },
+ {
+  "text": "الْكِتَابَانِ.",
+  "where": "Lesson 1, screen 3, only after letters that are not an ending",
+  "source": "existing recording ar-pilot-booksA",
+  "needs_a_person": false
+ },
+ {
+  "text": "الْكِتَابَيْنِ.",
+  "where": "Lesson 1, screen 3, only after letters that are not an ending",
+  "source": "existing recording ar-pilot-booksB",
+  "needs_a_person": false
+ },
+ {
+  "text": "وَصَلَ الْقَلَمَـ▢▢",
+  "where": "Lesson 1, screen 3, the first fresh task, shown with a gap",
+  "source": "existing recording ar-pilot-pens, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "رَأَيْتُ الْقَلَمَـ▢▢",
+  "where": "Lesson 1, screen 3, the first fresh task, shown with a gap",
+  "source": "existing recording ar-pilot-pens, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "وَصَلَ الْقَلَمَانِ. رَأَيْتُ الْقَلَمَيْنِ.",
+  "where": "Lesson 1, screen 3, the first fresh task, only after a wrong tap",
+  "source": "existing recording ar-pilot-pens",
+  "needs_a_person": false
+ },
+ {
+  "text": "فَاعِلٌ مَرْفُوعٌ بِالْأَلِفِ.",
+  "where": "Lesson 1, the door, spoken",
+  "source": "existing recording ar-pilot-pDo",
+  "needs_a_person": false
+ },
+ {
+  "text": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ.",
+  "where": "Lesson 1, the door, spoken",
+  "source": "existing recording ar-pilot-pGet",
+  "needs_a_person": false
+ },
+ {
+  "text": "مرفوع",
+  "where": "Lesson 1, the door, and the table of how the Arabic grows",
+  "source": "existing recording ar-pilot-pDo. Kit Room prints it. It is not on the printed sheet",
+  "needs_a_person": false
+ },
+ {
+  "text": "منصوب",
+  "where": "Lesson 1, the door, and the table of how the Arabic grows",
+  "source": "printed sheet, Arabic page 22, question 4 (أ), item ١; existing recording ar-pilot-pGet",
+  "needs_a_person": false
+ },
+ {
+  "text": "الألف",
+  "where": "Lesson 1, the door, the name of the letter ا",
+  "source": "existing recording ar-pilot-pDo. Kit Room prints it",
+  "needs_a_person": false
+ },
+ {
+  "text": "الياء",
+  "where": "Lesson 1, the door, the name of the letter ي",
+  "source": "printed sheet, Arabic page 22, question 4 (أ), item ١",
+  "needs_a_person": false
+ },
+ {
+  "text": "مبتدأ",
+  "where": "Lesson 1, note for the adult only. He never sees it",
+  "source": "printed sheet, Arabic page 24, item ٢ (printed مبتدأً)",
+  "needs_a_person": false
+ },
+ {
+  "text": "فاعل ، مفعول به",
+  "where": "Lesson 1, note for the adult",
+  "source": "printed sheet, Arabic pages 24 and 22",
+  "needs_a_person": false
+ },
+ {
+  "text": "إلى",
+  "where": "Lesson 1, note for the adult",
+  "source": "printed sheet, Arabic page 18, group ب, question 2, the paragraph",
+  "needs_a_person": false
+ },
+ {
+  "text": "كتب الطالبان رسالتَين",
+  "where": "Lesson 1, school question, line 1, shown exactly as printed",
+  "source": "printed sheet, Arabic page 17, group أ, question 2, the paragraph and (أ) item ١ (this page prints no mark under the last letter)",
+  "needs_a_person": false
+ },
+ {
+  "text": "الطالبان",
+  "where": "Lesson 1, school question, line 1, the word he parses. Also player 1 in Kit Room",
+  "source": "printed sheet, Arabic page 17, group أ, question 2 (أ), item ١",
+  "needs_a_person": false
+ },
+ {
+  "text": "كتب الطالبان رسالتَينِ",
+  "where": "Lesson 1, school question, line 2, shown exactly as printed",
+  "source": "printed sheet, Arabic page 18, group ب, question 2, the paragraph and (أ) item ١",
+  "needs_a_person": false
+ },
+ {
+  "text": "أعرب ما تحته خط.",
+  "where": "Lesson 1, school question, all lines, shown exactly as printed",
+  "source": "printed sheet, Arabic page 17, group أ, question 2 (أ), and page 18, group ب, question 2 (أ)",
+  "needs_a_person": false
+ },
+ {
+  "text": "أَعْرِبْ رِسَالَتَيْنِ فِي جُمْلَةِ كَتَبَ الطَّالِبَانِ رِسَالَتَيْنِ.",
+  "where": "Lesson 1, school question, line 2, spoken",
+  "source": "existing recording ar-pilot-aq1",
+  "needs_a_person": false
+ },
+ {
+  "text": "كَتَبَ الطَّالِبَانِ رِسَالَتَيْنِ.",
+  "where": "Lesson 1, school question, line 1, spoken and shown with all marks",
+  "source": "printed sheet, Arabic pages 17 and 18; existing recording ar-ar18, its first sentence",
+  "needs_a_person": false
+ },
+ {
+  "text": "رسالة",
+  "where": "Lesson 1, school question, line 2, how the word changes",
+  "source": "printed sheet, Arabic page 18, question 1 (printed الرسالة)",
+  "needs_a_person": false
+ },
+ {
+  "text": "رسالتـ",
+  "where": "Lesson 1, school question, line 2, how the word changes, middle step",
+  "source": "printed sheet, Arabic page 18, item ١, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "رسالتَيْنِ",
+  "where": "Lesson 1, school question, line 2, how the word changes",
+  "source": "printed sheet, Arabic page 18, item ١ (the sheet leaves out the mark on ي)",
+  "needs_a_person": false
+ },
+ {
+  "text": "مفعول به منصوب",
+  "where": "Lesson 1, school question, line 2, the answer he compares with, and a strip if he asks",
+  "source": "printed sheet, Arabic page 22, question 4 (أ), item ١, the worked example. Used here as a suggested answer",
+  "needs_a_person": false
+ },
+ {
+  "text": "وعلامة نصبه الياء",
+  "where": "Lesson 1, school question, line 2, the answer he compares with, and a strip if he asks",
+  "source": "printed sheet, Arabic page 22, question 4 (أ), item ١, the worked example. Used here as a suggested answer",
+  "needs_a_person": false
+ },
+ {
+  "text": "لأنه مثنّى",
+  "where": "Lesson 1, school question, all lines, strip 3",
+  "source": "new. It follows لأنَّه جمع مذكَّر سالِم on the printed sheet, Arabic page 22",
+  "needs_a_person": true
+ },
+ {
+  "text": "مَفْعُولٌ بِهِ مَنْصُوبٌ، وَعَلَامَةُ نَصْبِهِ الْيَاءُ، لِأَنَّهُ مُثَنًّى.",
+  "where": "Lesson 1, school question, line 2, spoken",
+  "source": "new recording. Suggested answer, there is no Arabic key",
+  "needs_a_person": true
+ },
+ {
+  "text": "وصلت الرسالتان إلى المديرين",
+  "where": "Lesson 1, school question, line 3, shown exactly as printed",
+  "source": "printed sheet, Arabic page 18, group ب, question 2, the paragraph and (أ) item ٢",
+  "needs_a_person": false
+ },
+ {
+  "text": "أَعْرِبْ الرِّسَالَتَانِ فِي جُمْلَةِ وَصَلَتِ الرِّسَالَتَانِ.",
+  "where": "Lesson 1, school question, line 3, spoken",
+  "source": "existing recording ar-pilot-aq2. The first two words may need a joining vowel",
+  "needs_a_person": true
+ },
+ {
+  "text": "فاعل مرفوع",
+  "where": "Lesson 1, school question, line 1, strip 1, and the answer to line 3",
+  "source": "new. Suggested answer, same pattern as the printed sheet, Arabic page 22",
+  "needs_a_person": true
+ },
+ {
+  "text": "وعلامة رفعه الألف",
+  "where": "Lesson 1, school question, line 1, strip 2, and the answer to line 3",
+  "source": "new. Suggested answer, same pattern as the printed sheet, Arabic page 22",
+  "needs_a_person": true
+ },
+ {
+  "text": "فَاعِلٌ مَرْفُوعٌ، وَعَلَامَةُ رَفْعِهِ الْأَلِفُ، لِأَنَّهُ مُثَنًّى.",
+  "where": "Lesson 1, school question, lines 1 and 3, spoken",
+  "source": "new recording. Suggested answer, there is no Arabic key",
+  "needs_a_person": true
+ },
+ {
+  "text": "المديرين",
+  "where": "Lesson 1, school question, line 3. Shown as printed, never read aloud",
+  "source": "printed sheet, Arabic page 18, group ب, question 2, the paragraph. The owner reads it as two. Please confirm",
+  "needs_a_person": true
+ },
+ {
+  "text": "الْكَأْس",
+  "where": "Lesson 1, another day, one trophy, shown only",
+  "source": "new",
+  "needs_a_person": true
+ },
+ {
+  "text": "سَقَطَتِ الْكَأْسَـ▢▢",
+  "where": "Lesson 1, another day, shown with a gap",
+  "source": "existing recording ar-pilot-fell, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "سَقَطَتِ الْكَأْسَانِ.",
+  "where": "Lesson 1, another day, spoken",
+  "source": "existing recording ar-pilot-fell",
+  "needs_a_person": false
+ },
+ {
+  "text": "أَمْسَكْتُ الْكَأْسَـ▢▢",
+  "where": "Lesson 1, another day, shown with a gap",
+  "source": "existing recording ar-pilot-caught, ending left out",
+  "needs_a_person": false
+ },
+ {
+  "text": "أَمْسَكْتُ الْكَأْسَيْنِ.",
+  "where": "Lesson 1, another day, spoken",
+  "source": "existing recording ar-pilot-caught",
+  "needs_a_person": false
+ },
+ {
+  "text": "للطالبَينِ",
+  "where": "Lesson 1, another day, extra, shown only",
+  "source": "printed sheet, Arabic page 18, group ب, question 2, the paragraph",
+  "needs_a_person": false
+ },
+ {
+  "text": "الطقس والمناخ",
+  "where": "Lesson 2, title",
+  "source": "printed sheet, Social Studies page 7, question 8, item ١",
+  "needs_a_person": false
+ },
+ {
+  "text": "الطَّقْس",
+  "where": "Lesson 2, above every short picture",
+  "source": "printed sheet, Social Studies page 6, question 7, item ٤; page 22 of the Ministry Social Studies book",
+  "needs_a_person": false
+ },
+ {
+  "text": "الْمُنَاخ",
+  "where": "Lesson 2, above every long picture",
+  "source": "printed sheet, Social Studies page 6, question 7, item ٥; page 22 of the Ministry Social Studies book",
+  "needs_a_person": false
+ },
+ {
+  "text": "الطَّقْسُ مُمْطِرٌ الْيَوْمَ.",
+  "where": "Lesson 2, screen 2, spoken and shown",
+  "source": "existing recording ar-pilot-rain",
+  "needs_a_person": false
+ },
+ {
+  "text": "الْمُنَاخُ هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ.",
+  "where": "Lesson 2, screen 2, spoken and shown",
+  "source": "existing recording ar-pilot-years",
+  "needs_a_person": false
+ },
+ {
+  "text": "الطَّقْسُ مُشْمِسٌ الْيَوْمَ.",
+  "where": "Lesson 2, screen 3, spoken and shown",
+  "source": "existing recording ar-match-weather-report-0, already in the full game",
+  "needs_a_person": false
+ },
+ {
+  "text": "فَتْرَةٌ زَمَنِيَّةٌ قَصِيرَةٌ.",
+  "where": "Lesson 2, screen 3, label, spoken and shown; another day",
+  "source": "existing recording ar-pilot-pTime; printed key, Social Studies page 6, question 7, item ٤",
+  "needs_a_person": false
+ },
+ {
+  "text": "فَتْرَةٌ زَمَنِيَّةٌ طَوِيلَةٌ.",
+  "where": "Lesson 2, screen 3, label, spoken and shown, and again in the shown answer; another day",
+  "source": "existing recording ar-pilot-pLong; printed key, Social Studies page 6, question 7, item ٥",
+  "needs_a_person": false
+ },
+ {
+  "text": "ما المقصود بالمصطلحات التالية :",
+  "where": "Lesson 2, school question, shown exactly as printed",
+  "source": "printed sheet, Social Studies page 6, question 7",
+  "needs_a_person": false
+ },
+ {
+  "text": "٤- الطقس .",
+  "where": "Lesson 2, school question, shown exactly as printed",
+  "source": "printed sheet, Social Studies page 6, question 7, item ٤",
+  "needs_a_person": false
+ },
+ {
+  "text": "مَا الْمَقْصُودُ بِالطَّقْسِ؟",
+  "where": "Lesson 2, school question, item ٤, spoken",
+  "source": "existing recording ar-pilot-wq1",
+  "needs_a_person": false
+ },
+ {
+  "text": "لفترة زمنية قصيرة",
+  "where": "Lesson 2, school question, strip",
+  "source": "printed key, Social Studies page 6, question 7, item ٤",
+  "needs_a_person": false
+ },
+ {
+  "text": "وصف حالة الجو",
+  "where": "Lesson 2, school question, strip",
+  "source": "printed key, Social Studies page 6, question 7, items ٤ and ٥; page 22 of the Ministry Social Studies book",
+  "needs_a_person": false
+ },
+ {
+  "text": "من حيث الحرارة والرياح والأمطار",
+  "where": "Lesson 2, school question, strip",
+  "source": "printed key, Social Studies page 6, question 7, items ٤ and ٥",
+  "needs_a_person": false
+ },
+ {
+  "text": "وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ قَصِيرَةٍ.",
+  "where": "Lesson 2, school question, item ٤, spoken in parts, then whole",
+  "source": "existing recording ar-pilot-short; printed key, Social Studies page 6, question 7, item ٤",
+  "needs_a_person": false
+ },
+ {
+  "text": "٥- المناخ .",
+  "where": "Lesson 2, school question, shown exactly as printed",
+  "source": "printed sheet, Social Studies page 6, question 7, item ٥",
+  "needs_a_person": false
+ },
+ {
+  "text": "مَا الْمَقْصُودُ بِالْمُنَاخِ؟",
+  "where": "Lesson 2, school question, item ٥, spoken",
+  "source": "existing recording ar-pilot-wq2",
+  "needs_a_person": false
+ },
+ {
+  "text": "لفترة زمنية طويلة",
+  "where": "Lesson 2, school question, inside the line he writes",
+  "source": "printed key, Social Studies page 6, question 7, item ٥",
+  "needs_a_person": false
+ },
+ {
+  "text": "وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ طَوِيلَةٍ.",
+  "where": "Lesson 2, school question, item ٥, spoken",
+  "source": "existing recording ar-pilot-long; printed key, Social Studies page 6, question 7, item ٥",
+  "needs_a_person": false
+ },
+ {
+  "text": "قد تكون يومًا أو أسبوعًا أو شهرًا",
+  "where": "Lesson 2, school question, accepted if he adds it",
+  "source": "page 22 of the Ministry Social Studies book",
+  "needs_a_person": false
+ },
+ {
+  "text": "قد تكون فصلًا أو سنة",
+  "where": "Lesson 2, school question, accepted if he adds it",
+  "source": "page 22 of the Ministry Social Studies book",
+  "needs_a_person": false
+ },
+ {
+  "text": "وجه الاختلاف بين: الطقس والمناخ (من حيث المدة الزمنية فقط).",
+  "where": "Lesson 2, another day, extra, shown exactly as printed",
+  "source": "printed sheet, Social Studies page 7, question 8, item ١",
+  "needs_a_person": false
+ },
+ {
+  "text": "الرسالة عبر الزمن",
+  "where": "Lesson 1, note for the adult: the lesson this belongs to",
+  "source": "printed sheet, Arabic page 17",
+  "needs_a_person": false
+ },
+ {
+  "text": "المفعول به (المثنى وجمع المذكر السالم)",
+  "where": "Lesson 1, note for the adult: the heading in his book",
+  "source": "Ministry Arabic book, page 76. The owner checked it. I have not seen that page",
+  "needs_a_person": false
+ },
+ {
+  "text": "الحفيدان",
+  "where": "Question 8 for the owner. He never sees it in this lesson",
+  "source": "printed sheet, Arabic page 13, question 4 (ب), item ٣",
+  "needs_a_person": false
+ },
+ {
+  "text": "المعلِّمون",
+  "where": "Question 7 for the owner. He never sees it in this lesson",
+  "source": "printed sheet, Arabic page 18, group ب, question 2 (أ), item ٣",
+  "needs_a_person": false
+ },
+ {
+  "text": "الهديتين ، المعلِّمين",
+  "where": "Question 7 for the owner. He never sees them in this lesson",
+  "source": "printed sheet, Arabic page 17, group أ, question 2, the paragraph",
+  "needs_a_person": false
+ },
+ {
+  "text": "على جهودهم",
+  "where": "Question 7 for the owner. He never sees it in this lesson",
+  "source": "printed sheet, Arabic page 17, group أ, question 2, the paragraph, right after المعلِّمين",
+  "needs_a_person": false
+ }
+]

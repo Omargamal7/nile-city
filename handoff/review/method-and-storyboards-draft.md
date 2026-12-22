@@ -1,5 +1,7 @@
 # Explanation method and two storyboards, first draft
 
+> **Old draft, kept for the record.** `final-storyboards.md` replaces it.
+
 This is my own draft, before the reviewers. The final version will be `final-storyboards.md`. The game has not been changed.
 
 The middle screen of each lesson can be tried now: open `test-scenes/test-scene-2.html`.

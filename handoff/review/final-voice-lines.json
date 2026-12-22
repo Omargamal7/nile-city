@@ -1,0 +1,666 @@
+[
+ {
+  "lesson": "Arabic",
+  "screen": "1. The noisy announcement",
+  "language": "ar",
+  "text": "شَكَرَ الْمُدَرِّبُ اللَّاعِبَيْنِ.",
+  "recording": "ar-pilot-thank (with crowd noise added over the middle word)",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "1. The noisy announcement",
+  "language": "en",
+  "text": "Somebody said thanks. But who thanked who?",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "1. The noisy announcement",
+  "language": "en",
+  "text": "The Arabic tells you. Let's see how.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "2. Turn the thanks round",
+  "language": "ar",
+  "text": "لَاعِبٌ. لَاعِبَانِ. الْمُثَنَّى.",
+  "recording": "ar-pilot-dual",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "2. Turn the thanks round",
+  "language": "en",
+  "text": "First, the two players thanked the coach.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "2. Turn the thanks round",
+  "language": "ar",
+  "text": "شَكَرَ اللَّاعِبَانِ الْمُدَرِّبَ.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "2. Turn the thanks round",
+  "language": "en",
+  "text": "Then the coach thanked them.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "2. Turn the thanks round",
+  "language": "ar",
+  "text": "شَكَرَ الْمُدَرِّبُ اللَّاعِبَيْنِ.",
+  "recording": "ar-pilot-thank",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "2. Turn the thanks round",
+  "language": "en",
+  "text": "There is your announcement! Which part of the word changed?",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "2. Turn the thanks round",
+  "language": "en",
+  "text": "Same two players. New job. New ending.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "Two books arrived at school. What arrived? Tap it.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "Even things can do it. Build the ending.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "وَصَلَ الْكِتَابَانِ إِلَى الْمَدْرَسَةِ.",
+  "recording": "ar-pilot-books",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "School calls them,",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "فَاعِلٌ.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "You bought the two books. Who did the buying? Tap.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "اِشْتَرَيْتُ الْكِتَابَيْنِ.",
+  "recording": "ar-pilot-bought",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "School calls them,",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "مَفْعُولٌ بِهِ.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "Same place. New job. New ending.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "Now the red spot is empty. What arrived?",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "Now the white spot is empty. What did you buy?",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "الْكِتَابَانِ.",
+  "recording": "ar-pilot-booksA",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "الْكِتَابَيْنِ.",
+  "recording": "ar-pilot-booksB",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "One more. Two pens arrived. You saw them. Build both endings.",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "وَصَلَ الْقَلَمَانِ. رَأَيْتُ الْقَلَمَيْنِ.",
+  "recording": "ar-pilot-pens (its two halves can play in either order)",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "Last one. Two books arrived. You bought them. Build both endings.",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "Let me show you why.",
+  "recording": "new",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "The two books arrived. They did it, so their word ends like this.",
+  "recording": "new",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "وَصَلَ الْكِتَابَانِ إِلَى الْمَدْرَسَةِ.",
+  "recording": "ar-pilot-books",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "en",
+  "text": "You bought the two books. It was done to them, so their word ends like this.",
+  "recording": "new",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending",
+  "language": "ar",
+  "text": "اِشْتَرَيْتُ الْكِتَابَيْنِ.",
+  "recording": "ar-pilot-bought",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending, the door",
+  "language": "ar",
+  "text": "فَاعِلٌ مَرْفُوعٌ بِالْأَلِفِ.",
+  "recording": "ar-pilot-pDo",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "3. Build the ending, the door",
+  "language": "ar",
+  "text": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ.",
+  "recording": "ar-pilot-pGet",
+  "path": "always"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 1, page 17",
+  "language": "ar",
+  "text": "كَتَبَ الطَّالِبَانِ رِسَالَتَيْنِ.",
+  "recording": "ar-ar18 (its first sentence, already in the full game)",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 1, page 17",
+  "language": "en",
+  "text": "That means, say its job, its kit, its sign, and why.",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 1, page 17",
+  "language": "en",
+  "text": "Who wrote them?",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 1, page 17",
+  "language": "en",
+  "text": "One strip at a time. Hear it, say it, cover it, write it, check it.",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 1, page 17",
+  "language": "ar",
+  "text": "فَاعِلٌ مَرْفُوعٌ، وَعَلَامَةُ رَفْعِهِ الْأَلِفُ، لِأَنَّهُ مُثَنًّى.",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 2, page 18 item 1",
+  "language": "ar",
+  "text": "أَعْرِبْ رِسَالَتَيْنِ فِي جُمْلَةِ كَتَبَ الطَّالِبَانِ رِسَالَتَيْنِ.",
+  "recording": "ar-pilot-aq1",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 2, page 18 item 1",
+  "language": "en",
+  "text": "Now the other pair. What did they write? What must change in your line?",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 2, page 18 item 1",
+  "language": "ar",
+  "text": "مَفْعُولٌ بِهِ مَنْصُوبٌ، وَعَلَامَةُ نَصْبِهِ الْيَاءُ، لِأَنَّهُ مُثَنًّى.",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 3, page 18 item 2",
+  "language": "ar",
+  "text": "أَعْرِبْ الرِّسَالَتَانِ فِي جُمْلَةِ وَصَلَتِ الرِّسَالَتَانِ.",
+  "recording": "ar-pilot-aq2",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 3, page 18 item 2",
+  "language": "en",
+  "text": "What arrived? The same two messages. Write this line on your own.",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "School question, line 3, page 18 item 2",
+  "language": "ar",
+  "text": "فَاعِلٌ مَرْفُوعٌ، وَعَلَامَةُ رَفْعِهِ الْأَلِفُ، لِأَنَّهُ مُثَنًّى.",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "Another day",
+  "language": "en",
+  "text": "Two trophies fell. Say the word for them. What is its job, and how do you know?",
+  "recording": "new",
+  "path": "another day"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "Another day",
+  "language": "ar",
+  "text": "سَقَطَتِ الْكَأْسَانِ.",
+  "recording": "ar-pilot-fell",
+  "path": "another day"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "Another day",
+  "language": "en",
+  "text": "Then you caught them. What changes now?",
+  "recording": "new",
+  "path": "another day"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "Another day",
+  "language": "ar",
+  "text": "أَمْسَكْتُ الْكَأْسَيْنِ.",
+  "recording": "ar-pilot-caught",
+  "path": "another day"
+ },
+ {
+  "lesson": "Arabic",
+  "screen": "Another day, extra",
+  "language": "en",
+  "text": "The same two students. Now the gifts go to them. Look at the end of the word.",
+  "recording": "new",
+  "path": "another day"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "1. Pack for today",
+  "language": "en",
+  "text": "The forecast says rain today. Your teammate says it's dry here in summer. Do you pack the jackets?",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "1. Pack for today",
+  "language": "en",
+  "text": "It rained. So was your teammate wrong? Let's step back and see.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "ar",
+  "text": "الطَّقْسُ مُمْطِرٌ الْيَوْمَ.",
+  "recording": "ar-pilot-rain",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "en",
+  "text": "Weather describes the air over a short time.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "en",
+  "text": "Each square is one day. Blue means rain.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "ar",
+  "text": "الْمُنَاخُ هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ.",
+  "recording": "ar-pilot-years",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "en",
+  "text": "Climate describes what it is usually like over a long time.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "en",
+  "text": "Where did weather turn into climate? Tap it.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "en",
+  "text": "So your teammate was right about the summer.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "2. Step back",
+  "language": "en",
+  "text": "The longer we record, the clearer the pattern.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "ar",
+  "text": "الطَّقْسُ مُشْمِسٌ الْيَوْمَ.",
+  "recording": "ar-match-weather-report-0 (already in the full game)",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "A cup is played here at this time every year. Keep the pitch ready to play. Which picture will you trust?",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "Rain came back almost every week. The drain keeps working.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "ar",
+  "text": "فَتْرَةٌ زَمَنِيَّةٌ قَصِيرَةٌ.",
+  "recording": "ar-pilot-pTime",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "ar",
+  "text": "فَتْرَةٌ زَمَنِيَّةٌ طَوِيلَةٌ.",
+  "recording": "ar-pilot-pLong",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "For one match, check the weather. To build, check the climate.",
+  "recording": "new",
+  "path": "always"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "The pitch flooded again and again. Look at the pictures once more.",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "One more. This is your own pitch. It rained today. Pick a picture, label it, then build.",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "The grass dried up. It is usually dry here in summer.",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "Last one. The pitch by the sea. It is sunny today. Pick a picture, label it, then build.",
+  "recording": "new",
+  "path": "only after a wrong answer"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "Let me show you why.",
+  "recording": "new",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "en",
+  "text": "This week was dry, but the whole winter had rain almost every week. So trust the whole winter, and build the drain.",
+  "recording": "new",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "3. Build something that lasts",
+  "language": "ar",
+  "text": "فَتْرَةٌ زَمَنِيَّةٌ طَوِيلَةٌ.",
+  "recording": "ar-pilot-pLong",
+  "path": "only when the answer is shown"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "School question, item 4",
+  "language": "ar",
+  "text": "مَا الْمَقْصُودُ بِالطَّقْسِ؟",
+  "recording": "ar-pilot-wq1",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "School question, item 4",
+  "language": "en",
+  "text": "That means, what does weather mean?",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "School question, item 4",
+  "language": "en",
+  "text": "Start with the part you know. Hear it, say it, cover it, write it, check it.",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "School question, item 4",
+  "language": "ar",
+  "text": "وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ قَصِيرَةٍ.",
+  "recording": "ar-pilot-short (played in three parts, then whole)",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "School question, item 5",
+  "language": "ar",
+  "text": "مَا الْمَقْصُودُ بِالْمُنَاخِ؟",
+  "recording": "ar-pilot-wq2",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "School question, item 5",
+  "language": "en",
+  "text": "Now climate. Only one word changes. Which one?",
+  "recording": "new",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "School question, item 5",
+  "language": "ar",
+  "text": "وَصْفُ حَالَةِ الْجَوِّ مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ لِفَتْرَةٍ زَمَنِيَّةٍ طَوِيلَةٍ.",
+  "recording": "ar-pilot-long",
+  "path": "after the game"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "Another day",
+  "language": "en",
+  "text": "The mountain got snow this morning. Is this one report enough to say its winters are usually snowy?",
+  "recording": "en-pilot-wt",
+  "path": "another day"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "Another day",
+  "language": "en",
+  "text": "Here is the whole winter. What do you say now?",
+  "recording": "new",
+  "path": "another day"
+ },
+ {
+  "lesson": "Weather",
+  "screen": "Another day",
+  "language": "en",
+  "text": "Write the Arabic word for each picture. Then write short time or long time, in Arabic.",
+  "recording": "new",
+  "path": "another day"
+ }
+]

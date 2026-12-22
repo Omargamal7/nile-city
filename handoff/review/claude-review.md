@@ -92,7 +92,7 @@ Other files in this folder: `method-and-storyboards-draft.md` (my own method and
 ## 5. Doubts for a teacher or the owner
 
 1. **How long is climate?** ✔ The pilot says many years. Match Weather says «فصلًا أو سنة» (a season or a year) for climate and a day, a week or a month for weather, and names the ministry book as its source. ✔ The school key only says «لفترة زمنية قصيرة» and «لفترة زمنية طويلة». ✔ **Settled on 22 December.** The owner sent page 22 of the Ministry book. Weather is a short time «قد تكون يومًا أو أسبوعًا أو شهرًا». Climate is a long time «قد تكون فصلًا أو سنة». Today's lesson says "many years" in eleven spoken lines, which is stricter than the book. The lines are listed in `decisions-log.md`.
-2. **«إلى المديرين» on p. 18** ✔ has no vowels, so it can mean two principals or many. The bank says two. Do not draw exactly two.
+2. **«إلى المديرين» on p. 18** ✔ has no vowels, so it can mean two principals or many. The bank says two. Do not draw exactly two. *Settled on 23 December: the owner reads it as two and the bank stays as it is (O19 in the log).*
 3. **p. 7, question 8, item 1** ✔ asks for the difference between weather and climate "in length of time only". It is a third printed question on the same idea, and the pilot leaves it out. The printed key repeats both full definitions. The bank's answer is shorter.
 4. **Short or long form?** ✔ **Settled by the sheet itself.** Arabic p. 22, question 4 (أ), item ١ prints a worked example: «مفعول به منصوب وعلامة نصبه الياء؛ لأنَّه جمع مذكَّر سالِم.» That is the long form, with the reason. So he learns «وعلامة نصبه الياء», as the bank already has for these two items. How many marks each part is worth is still not known.
 5. **«أَعْرِبْ الرِّسَالَتَانِ»** ✔ is what the recording's text says. When the words are joined it should be أَعْرِبِ. Needs a teacher's ear.
@@ -103,7 +103,7 @@ Other files in this folder: `method-and-storyboards-draft.md` (my own method and
 10. ? Whether the lead character's first name in Film Studio belongs to someone in the family.
 
 ### Added after the reviewers, each one checked on the page
-11. **The bank reads «المديرين» as a pair** ✔ in `ar18.json` item 1 and `ar19.json` item 1: «المديرَيْنِ … لأنه مثنّى». The sheet prints the word with no vowels on pp. 17, 18 and 19, so it could also be a plural. A teacher must decide.
+11. **The bank reads «المديرين» as a pair** ✔ in `ar18.json` item 1 and `ar19.json` item 1: «المديرَيْنِ … لأنه مثنّى». The sheet prints the word with no vowels on pp. 17, 18 and 19, so it could also be a plural. A teacher must decide. *Settled on 23 December: the owner reads it as two and the bank stays as it is (O19 in the log).*
 12. **The bank's answer for Social Studies p. 7, question 8, item 1 is not the key's answer** ✔ The key prints both full definitions. The bank has one short sentence. The question asks about length of time only, so the short sentence may be enough. The owner decides.
 13. **Coloured endings on iPhones** ✔ WebKit says that before Safari 26.2 Arabic letters did not join when part of a word sat in its own element ([source](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/)). Today's lessons colour whole words, so they are safe. The new lesson colours only the ending, so it needs special care and a test on the family's own phone.
 
