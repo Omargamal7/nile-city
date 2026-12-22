@@ -21,10 +21,11 @@ A full review of Nile City, animation first. **The game must not change until th
 | Four independent reviews, word for word. **Never repeat them** | `review/reviewers/` |
 | The fifth agent's own files, untouched, with a decision on all 170 criticisms | `review/fifth-agent/output/` |
 | Page 22 of the Ministry book, the answer guide and their rules | `reference/` |
+| **Tools:** the games as readable files, checks with their results, the voice script, code samples | `tools/README.md` |
 | Check-in ZIPs, sent | `CHECKPOINTS.md` |
 
 ## Left
-1. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is ready in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max.
+1. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is ready in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing.
    - **Propose a smaller version first:** the five games that follow the two explanations. These are Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather.
    - Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
 2. The first three changes, the owner's decisions, and a plain-language summary.
@@ -34,7 +35,7 @@ A full review of Nile City, animation first. **The game must not change until th
 **Wait for the owner's “continue”.** Suggested setting for the next stage: effort High, Ultracode off. One agent can play five games and write one plan in one style. Several agents help only if the owner wants all 15 games at once. Post a check-in before and after it.
 
 ## The owner's rules
-- **The game stays unchanged** until the owner says go. Write only in `handoff/`.
+- **The game stays unchanged** until the owner says go. Write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.
 - **Stop before each new stage,** and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
 - **One agent where one is enough.**
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
@@ -66,7 +67,8 @@ A full review of Nile City, animation first. **The game must not change until th
 - The eight questions at the end of `review/final-storyboards.md`.
 - The teacher confirms that «المديرين» means two.
 - Five new Arabic recordings need a person to read or approve them.
+- Two older doubts from `review/claude-review.md`, section 5: are these “Term 1 revision” files the intended papers, and does the first name of Film Studio's lead character belong to someone in the family?
 - Nothing was tested on a real phone, on Safari or with the child. Page 76 of the Ministry Arabic book was checked by the owner, not by me.
 
 ## Do not use
-`review/test-scenes/test-scene-2.html` is out of date. For 1.8 seconds it shows a wrong Arabic sentence, and it still says climate is many years. Do not show it to the child. A repair is half done in `review/test-scenes/repair/` and is not tested.
+`review/test-scenes/test-scene-2.html` is out of date. For 1.8 seconds it shows a wrong Arabic sentence, and it still says climate is many years. Do not show it to the child. Do not finish the repair in `review/test-scenes/repair/` either: the real scenes are built from the final storyboards. The repaired letters and sound are in `tools/samples/thanks-scene.html`, tested on a computer only. An adult should open that file on his phone and tablet first. It is not for the child: its words and times are from a draft.

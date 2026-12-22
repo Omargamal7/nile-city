@@ -1,5 +1,7 @@
 # Test scenes
 
+> **Out of date since 23 December 2026. Do not show `test-scene-2.html` to the child.** For 1.8 seconds it shows a wrong Arabic sentence, and its weather half still says climate is many years. `../final-storyboards.md` replaces it. The code worth keeping, with the repaired letters and sound, is in `../../tools/samples/thanks-scene.html`. `repair/` is an unfinished, untested repair. Do not continue it.
+
 These are tests, not part of the game. Nothing in the game uses them.
 
 - `test-scene-2.html`: open it in any browser, also offline. **1 Thanks** is the middle screen of the Arabic explanation. **2 Step back** is the middle screen of the weather explanation. All sound, fonts and pictures are inside the file (642 KB).

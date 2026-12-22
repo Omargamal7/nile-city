@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs a Safari-type browser engine (WebKitGTK) into its own folder. The computer itself is not changed. Ubuntu 24.04, needs root, about 150 MB, a few minutes.
+# Installs a Safari-type browser engine (WebKitGTK) into its own folder. The computer itself is not changed. Ubuntu 24.04, needs root, about 160 MB, usually under a minute.
 #   timeout 600 unshare -m ./setup.sh new 2.52.6-0ubuntu0.24.04.2      the newer engine
 #   timeout 600 unshare -m ./setup.sh old 2.44.0-2                     the older engine
 # The folder is SAFARI_DIR, or /var/tmp/nile-safari. Never put it inside the project.

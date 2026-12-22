@@ -1,6 +1,6 @@
 export const meta = {
   name: 'fifteen-games',
-  description: 'Five agents play three games each, an editor merges one animation plan, two checkers try to break it',
+  description: 'NOT APPROVED YET. Eight agents on Max: five play three games each, an editor merges one animation plan, two checkers try to break it',
   phases: [
     { title: 'Play', detail: 'five agents, three games each: what is fun, what is boring, what to animate, which lesson' },
     { title: 'Merge', detail: 'one editor writes one plan with one shared style' },
@@ -8,8 +8,12 @@ export const meta = {
   ],
 }
 
-const W = '/tmp/claude-0/s/708339097026/scratchpad/wf2'
-const REPO = '/home/user/repo'
+// DO NOT RUN THIS AS IT IS. The owner's rule: first say how many agents, which effort level and why, then wait for a yes.
+// handoff/RESUME.md suggests a smaller start: one agent and the five games that follow the two explanations.
+// It has not been run yet. If the owner says yes: build the game, start the local server (handoff/tools/README.md), and pass
+// args = { repo: 'the full path of the project', temp: 'the full path of an empty folder outside the project' }
+const REPO = args.repo, W = args.temp
+const TOOLS = REPO + '/handoff/tools'
 const MODEL = { model: 'THE-MODEL-THE-OWNER-CHOSE', effort: 'max' }
 
 const LEARNER = 'The learner is about ten years old. He thinks in English, his strongest language. He is weak in school Arabic. He gets bored easily. He likes football and building things. Nothing else about him is known, so write the word assumption whenever you go beyond this.'
@@ -36,13 +40,12 @@ const LIMITS = 'THE OWNER\'S FIXED LIMITS (you may not argue with these)\n' +
   '7. In the Ministry book weather is a day, a week or a month, and climate is a season or a year. Match Weather already agrees, so its definition stays.\n'
 
 const FILES = 'FILES\n' +
-  '- The two final explanations and their style: ' + REPO + '/handoff/review/final-storyboards.md\n' +
-  '- The shared style to test, one page: ' + W + '/shared-style.md\n' +
-  '- A helper that opens any game in the real page, offline, at phone size: ' + W + '/play.js. Read it first. Example: const {open,look}=require("' + W + '/play"); const g=await open("kit",{w:390,h:664}); console.log(await look(g)); g.game is where the game runs, g.page is the whole page. Pass {lesson:true} to stay on the game\'s own short spoken lesson, {reduced:true} for the still version.\n' +
-  '- Readable code of the nine framed game files, without sound: ' + W + '/<name>.html (tryouts.html holds kit, mine, egypt and glitch).\n' +
-  '- Readable code of Film Studio, Rescue Egypt and Nile Diner, which live in the main page: ' + W + '/shell-games.js. The whole page without its sound: ' + W + '/full-game-readable.html (1.9 MB, search inside it).\n' +
-  '- The short spoken lesson before each game: ' + '/tmp/claude-0/s/708339097026/scratchpad/b/stories.json\n' +
-  '- The printed sheets as pictures: ' + W + '/pages/ (arabic-01 to 33, social-1 to 7, key-1 to 7). No Arabic key exists. The same pages as data: ' + REPO + '/midterm/bank/\n' +
+  '- The two final explanations: ' + REPO + '/handoff/review/final-storyboards.md. The shared style to test is in it, under "The method on one page" and "For the builder".\n' +
+  '- A helper that opens any game in the real page, offline, at phone size: ' + TOOLS + '/checks/open.js. Read it first. Example: const {openGame,look}=require("' + TOOLS + '/checks/open"); const g=await openGame("kit",{w:390,h:664}); console.log(await look(g)); await g.close(). g.game is where the game runs, g.page is the whole page. Pass {lesson:true} to stay on the lesson page in front of the game, {reduced:true} for the still version.\n' +
+  '- Readable code of the nine framed game files, without sound: ' + TOOLS + '/readable-game/games/<name>.html (tryouts.html holds kit, mine, egypt and glitch).\n' +
+  '- Readable code of Film Studio, Rescue Egypt and Nile Diner, which live in the main page: ' + TOOLS + '/readable-game/main-page.html, lines 1269 to 1768. The rest of that file is the whole page without its sound. Search inside it and cut long lines.\n' +
+  '- The lesson page in front of the twelve framed games: ' + TOOLS + '/readable-game/stories.json\n' +
+  '- The printed sheets: ' + REPO + '/midterm/Arabic.pdf (33 pages), Social-Studies.pdf and Social-Studies-Key.pdf (7 each). To see page 18: pdftoppm -r 100 -png -f 18 -l 18 ' + REPO + '/midterm/Arabic.pdf YOUR-FOLDER/arabic. No Arabic key exists. The same pages as data: ' + REPO + '/midterm/bank/\n' +
   '- Page 22 of the Ministry book: ' + REPO + '/handoff/reference/Ministry-Social-Studies-Grade-5-page-22.pdf\n' +
   '- The answer guide as text: ' + REPO + '/handoff/reference/Grade-5-Social-Studies-Answer-Guide-Transcript.md\n' +
   '- The teaching plan: ' + REPO + '/ROADMAP.md\n'
@@ -79,7 +82,7 @@ const GROUPS = [
 ]
 const playPrompt = (g) => 'You are a game designer and animator for children. Play three games for real and say how animation can make each one teach better and be more fun for this learner. Your three games are ' + g.games.map(x => x[0] + ' (' + x[1] + ')').join(', ') + '.\n\n' +
   LEARNER + '\n\n' + LIMITS + '\n' + FILES + '\nWHAT TO DO\n' +
-  '1. Read the shared style and the final explanations first.\n' +
+  '1. Read the final explanations and the shared style in them first.\n' +
   '2. Play each game at 390 by 664 with touch. At least eight rounds, with right and wrong answers, in more than one level where the game has levels. Take screenshots into ' + W + '/tmp-' + g.key + '/ and look at them. Then look once at 820 by 1180 and once with motion switched off.\n' +
   '3. For each game answer four questions. What is fun now? What is boring? What should be animated? Which lesson does it practise? Name the exact step, and copy the printed words of the sheet items it practises.\n' +
   '4. Judge each movement by one test: does the picture answer him? A movement that shows what his choice means comes first. A movement that only celebrates comes last. A wrong choice should show what he chose, short and plain, and never be funnier than the right one.\n' +
@@ -120,7 +123,7 @@ phase('Check')
 const CHECK = obj({ verdicts: { type: 'array', items: obj({ game: str(), verdict: pick('keep', 'change', 'drop'), why: str(), better: str('empty if keep') }) }, wrong_claims: list(obj({ claim: str(), what_is_true: str(), evidence: str() })), missing: list(str()), top_three: list(str()), summary: str() })
 const [asChild, asChecker] = await parallel([
   () => agent('Play a ten-year-old boy who is shown a plan for making 15 games more fun. You are a stand-in, not the real child, so your answers are guesses.\n\n' + LEARNER + '\n\n' +
-    'For each of the 15 games, open it for a minute (helper: ' + W + '/play.js, read it first), then read what the plan wants to animate. Say honestly: would you want to see it a second time? Do you have to think, or only watch? Is it babyish? Would you skip it? Which three would you want first? Where would you still be bored? For verdicts use keep, change or drop. Under wrong_claims put anything the plan says about a game that is not what you saw.\n\n' + RULES + '\n\nTHE PLAN\n' + JSON.stringify(plan), { ...MODEL, phase: 'Check', label: 'child view', schema: CHECK }),
+    'For each of the 15 games, open it for a minute (helper: ' + TOOLS + '/checks/open.js, read it first), then read what the plan wants to animate. Say honestly: would you want to see it a second time? Do you have to think, or only watch? Is it babyish? Would you skip it? Which three would you want first? Where would you still be bored? For verdicts use keep, change or drop. Under wrong_claims put anything the plan says about a game that is not what you saw.\n\n' + RULES + '\n\nTHE PLAN\n' + JSON.stringify(plan), { ...MODEL, phase: 'Check', label: 'child view', schema: CHECK }),
   () => agent('You are a fact checker. Try to break this plan. Assume each claim is wrong until you have seen it yourself.\n\n' + LIMITS + '\n' + FILES + '\n' +
     'For each of the 15 games open the game and its code. Check what the plan says is there now, what it says is boring or faulty, which printed page it practises, and whether the first movement can be built with moving, scaling and fading only. Check every fault and every fact difference against the page or the code. Check that no movement gives the answer away before he answers. Give one verdict for each game. List every wrong claim with the evidence.\n\n' + RULES + '\n\nTHE PLAN\n' + JSON.stringify(plan), { ...MODEL, phase: 'Check', label: 'fact checker', schema: CHECK }),
 ])

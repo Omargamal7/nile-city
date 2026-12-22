@@ -68,7 +68,7 @@ Other files in this folder: `method-and-storyboards-draft.md` (my own method and
 - The thanks turns round, and the same word changes its ending. (Which job.)
 - Two letters are written, then the same two arrive. (The school question.)
 - The team stays dry or gets soaked. (What his choice did.)
-- Today's pitch shrinks to one square among many years. (How long you look.)
+- Today's pitch shrinks to one square among many years. (How long you look.) *(Now one day in one whole season, see D8 in `decisions-log.md`.)*
 - Trophies fall, then someone catches them. (Which job, new example.)
 
 ### Where movement would only decorate
