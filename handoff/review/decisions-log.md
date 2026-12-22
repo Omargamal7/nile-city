@@ -1,0 +1,131 @@
+# Decisions and findings log
+
+Newest at the bottom. Each line says what was decided and why, so nobody has to rely on memory. Nothing in the game has been changed.
+
+## The owner's decisions
+
+- **O1.** The pilots are pure explanation and come before the 15 games. They must stay short, clear and animated, and must not become a 16th game. Each one leads into its matching games.
+- **O2.** Coins, characters and rooms come later.
+- **O3.** Do not change the game in this review. Save everything in `handoff/review/`. Stop and wait for the go.
+- **O4.** Order of work: finish and check my own review, four independent reviewers, a fifth who decides, then a second round on the 15 games.
+- **O5.** The owner asked for `.claude/settings.json` (it turns workflows on). It is not part of the game.
+- **O6.** Make a check-in ZIP every time something is finished: the review, the final storyboards, the 15-game plan, and later every working version. Names count up from `Nile-City-Checkpoint-18.zip` and are never reused. During the review a ZIP holds only the new files in `handoff/` and the test scenes. Once building starts it holds the full source and the playable game. Over 20 MB it is split. Every ZIP is tested, and listed in `handoff/CHECKPOINTS.md`.
+- **O7.** If GSAP or any other library is chosen: check its current documentation, confirm its licence allows this use, and bundle it so the game works offline.
+- **O8.** Every claim in the review must be checked against the files, the game and the printed sheets. Anything that cannot be confirmed is marked.
+- **O9.** After each finished step, and before and after each workflow, post a short update in the chat: Done, On track, Doubts, Need from me. The track to compare with: the pilots are pure explanation before the 15 games, short, animated, cannot be passed by guessing, teach the Arabic gradually, and lead to writing the school answer. No coins, characters or rooms yet. If something is off track, stop and ask.
+- **O10.** Keep each explanation short: the core idea in 3 screens or fewer and about 2 minutes, before the matching game. The school question and the next-day check come after the game, not inside the explanation. The reviewers must cut anything that does not teach the one idea.
+- **O11.** The Social Studies answer guide in `handoff/reference/` is a supporting reference only. The revision sheet and its key come first. None of its questions go into Exam Mode. Differences are listed there and the owner decides. For climate, explain with "average over many years" but keep the sheet's wording for his written answer. The reviewers get it too.
+
+## My decisions so far, with reasons
+
+- **D1. One switch per explanation.** The child flips one thing, and the picture, the sentence and the voice change together. Arabic: who gives the thanks. Weather: how long you look. *Reason:* today several things change at once. In every Arabic pair in the pilot the verb changes together with the job (ran / thanked, arrived / bought, fell / caught), so he cannot tell what caused the new ending. This is a design judgement, not a proven recipe.
+- **D2. The people stay where they are, and the thanks turns round.** *Reason:* in the first test scene the pair also swapped places. That could teach "the ending depends on the place", which is wrong.
+- **D3. Never say "nothing else changes" in the Arabic switch.** *Reason:* the word order and the coach's own ending change too.
+- **D4. The weather story keeps a decision about a permanent pitch.** *Reason:* ROADMAP.md asks for it, and ROADMAP.md wins over my draft, which had dropped it.
+- **D5. The school question follows the same two letters: first written, then arriving.** *Reason:* ROADMAP.md asks for it, and p. 18 of the sheet uses them.
+- **D6. The matching game keeps the pilot's colours, letters and words.** Red home kit = the one who does it (مرفوع). White and blue away kit = the one it is done to (منصوب). *Reason:* Kit Room already uses them, and the handoff says not to explain one idea in two different ways.
+- **D7. The pilot door opens Kit Room's play, not its spoken lesson.** *Reason:* its lesson would explain the same idea a second time.
+
+## Test scene, first version (outside the game)
+
+- The picture, the Arabic line and the buttons fit without scrolling at 390×664, 360×600, 820×1180, 1180×748 and 844×390.
+- The ending changed within 4 to 13 ms of the moment it is heard when the picture followed the voice on every frame, and within 2 to 29 ms when the picture ran freely and was corrected.
+- 60 frames a second in both cases, also with the processor slowed six times. This was Chromium on this computer, not a real phone.
+- Two faults seen in the pictures: the growing word touches its neighbour, and the guess buttons show at the same time as the swap button.
+
+## Checking my own review (before any reviewer sees it)
+
+- Every claim in `claude-review.md` was tested again against the files, the running game and the PDF pages. Mistakes are listed in its section 8.
+- **New fault found:** weather later check 2 asks about thirty years of winters and shows sunny summer calendars.
+- **Changed my mind:** Kit Room covers رسالتين but not الرسالتان. So after Kit Room the second school word is still a fair test, and the first one is guided practice.
+- **Not possible to confirm here:** the ministry book's own words on climate, a real phone, Safari, pronunciation, and how the child reacts.
+
+## Changes to my own storyboards before the reviewers see them
+
+- **A square in the zoom is this month in another year.** I first wrote "the same day in another year" and dropped it. *Reason:* the World Meteorological Organization lists 11.1 rainy days for Alexandria in January, so on most January days it does not rain. Day squares would show the opposite of "rainy in winter". Months show it correctly. Only a few squares are blue in the dry example, and the picture is labelled as practice numbers.
+- **"Never" against "usually".** The teammate says it never rains in summer. *Reason:* both reports are partly true, so he has to use "usually", which is the word climate needs.
+- **The two names swap places on screen before the ending changes.** *Reason:* in natural Arabic the word order changes too. Hiding that would be dishonest. The ending then changes on the same word, at the moment it is heard.
+- **A player card with three lines: job, letter, reason.** *Reason:* the school answer has exactly these three parts, and Kit Room already uses shirts and letters.
+- **Three screens: puzzle, switch, solve.** *Reason:* the owner's limit (O10). Steps 1 and 2 of the roadmap become the puzzle, 3 and 4 the switch, 5 and 6 the solving. Step 7 comes after the game and step 8 on another day.
+- **Cut from the explanations:** the long "one to two" text (Plural Crafting teaches it), "Direct the replay", "pick two things nearby", both kite screens, the two text-only weather screens, and the full grammar answers. *Reason:* none of them is needed for the one idea.
+- **The explanation teaches only a few school words:** مثنّى, فاعل and مفعول به in Arabic, and the two time phrases in weather. *Reason:* Kit Room itself asks for the job, then the kit (مرفوع or منصوب), then the letter, and shows the full answer line at the end. Teaching all of it first would explain the same thing twice.
+
+## Second opinion on my draft, before the reviewers (22 December)
+
+Changed, because the point was right:
+- **The word for a pair is now taught.** I had cut it, but «لأنه مثنّى» is a third of the school answer. One short moment at the start of screen 2 shows one player becoming two.
+- **He builds the ending on screen 3.** Two rounds with two options was still a coin flip. Rows of right answers also belong in the games.
+- **The north coast pitch is used only in winter.** The coast is hot and dry in summer, so "shade" was a fair answer that I would have marked wrong.
+- **Weather screen 3 asks what he wants to look at** (today, this week, thirty years) before he builds.
+- **The door teaches nothing.** I had added مرفوع and منصوب there. Kit Room teaches both itself.
+- **ـَيْنِ has a second use.** One line at the school question, where «إلى المديرين» shows it. No screen says ـَيْنِ always means the object.
+- **Two bugs in the test scene.** The English line under the climate sentence was still about today, and with motion switched off the arrow pointed the wrong way while the sentence was heard. Both fixed and tested.
+- **The 15 ms claim** is measured against a point I marked from the sound's loudness, not by ear. Reworded.
+
+Needs its own yes later, because it changes a game: starting Match Weather with its four weather and climate questions.
+
+## First workflow, how it is set up
+
+- Four reviewers work at the same time and cannot see each other's answers: the child's view, an Arabic teacher, a primary teacher, a game animator. All on the model and level the owner chose.
+- The child's view gets only what he would see and hear, screen by screen, and must answer before reading what happens next. It is not told the idea or the right answers. *Reason:* otherwise it would grade the plan and not feel it.
+- The Arabic teacher must give a verdict on each of the 56 Arabic phrases in the draft, not only on the ones that look wrong.
+- The owner's limits (3 screens, about 2 minutes, school question after the game) are given as fixed rules. Every reviewer must give a cut list.
+- None of them may read this log or my review. *Reason:* they should find the problems themselves.
+- The fifth agent runs only if all four answered.
+- A computer playing a ten-year-old is not the child. Its findings are guesses to test in the trial.
+
+## Getting ready for the 15 games (while the reviewers work)
+
+- All 15 games were opened once in the real Checkpoint 17 page at phone size (390 by 664), offline. All 15 open, with 0 page errors.
+- **Question for the owner:** Match Weather says climate is a long period "that may be a season or a year" («قد تكون فصلًا أو سنة») and names the Ministry book, p. 22. The owner's guide says "average over a long period". The sheet's key says «لفترة زمنية طويلة». The book page is not in this project, so I cannot check it. A photo of p. 22 would settle it.
+- **Seen, not decided:** Match Weather's own older spoken lesson is called "Should the team pack rain jackets?". It uses the same story as the new explanation. When the explanation opens the game, that lesson should be skipped, so he does not get the idea twice.
+
+## The Ministry book, page 22 (22 December)
+
+The owner sent the page. I read it as a picture. Its exact words are in `../reference/README.md`.
+
+- **O12. The owner's rule:** weather is a short time (a day, a week or a month). Climate is a long time (a season or a year). Teach "short time" and "long time" in the sheet's wording. Never mark "a season or a year" as wrong. Keep the wall, but do not say climate must be "many years". Say the longer we record, the clearer the pattern. Match Weather's definition stays. This replaces the earlier "average over many years" rule in O11.
+- **D8. The wall is now one whole season, one square for each day.** *Reason:* a season is what the book calls long, so the wall itself shows the definition. The word above it changes from الطقس to المناخ between "a month" and "the whole summer", which is where the book draws the line. *Checked:* the World Meteorological Organization lists 9.3, 11.1 and 9.1 rainy days for Alexandria in December, January and February, about 29 or 30 in one winter, and 0.0 in June, July and August.
+- **D9. On screen 3 he taps the picture that told him.** *Reason:* shade or drain is still one in two. A lucky guess now shows, as "which letters told you?" does in Arabic.
+- **How it was given to the reviewers:** none of the four had finished. They finish their first answers. Then I pause the workflow. The four roles look again at the corrected weather lesson with page 22, and only then does the fifth agent start, with everything.
+
+### What this changes in today's game, when we build
+These lines say or suggest that climate needs many years. They are not wrong science, but they are stricter than his book:
+- `midterm/pilot/lines.txt`: w2, w3yes, w4no, w6no, w7yes, w7no, wtyes, wtu, wtuyes, wtuno, wh. The kite chart (wfield) also uses thirty years of records, but it does not define climate.
+- `midterm/pilot.js`: "Over many years", "30 years of wind records", "Climate · years"
+- `midterm/labSS.js`, activity 6: "Many years" (سنوات كثيرة)
+- `midterm/coach.txt`, line `air`
+- `midterm/bank/ss6.json`, item 11, the English hint only. The question and the answer stay as they are.
+
+Nothing in today's game marks "a season or a year" as wrong. Match Weather accepts it.
+
+## New working rules from the owner (22 December, during the first workflow)
+
+- **O13. Save each review as soon as it finishes.** They are in `reviewers/`, word for word (`.md` to read, `.json` as raw data). A small saver does it by itself, so nothing is lost if a usage limit stops the work.
+- **O14. After the final storyboards and ZIP 20: stop.** The 15-games workflow does not start until the owner says continue.
+- **O15. Stop before each new stage,** and whenever the next work needs a different level. Say what the next stage is, which effort level it needs, whether Ultracode should be on or off, and why in one sentence. The owner switches it.
+- **O16. One agent where one is enough.** *Change made:* I had planned a second round of four agents for the corrected weather lesson. Dropped. The fifth agent gets page 22 and the corrected lesson, and I check the result against the page myself.
+- **O17. After a usage limit, continue from the saved files.** Finished reviews are never repeated.
+
+## Checked while the reviewers finished
+
+The primary teacher found three mistakes in my drafts. I checked each one in the game. All three are right:
+- **Match Weather does not open on weather and climate.** Round 1 mixes its 11 questions every time. In 12 starts, the first question was about weather or climate three times.
+- **Plural Crafting never makes ـان the right answer.** It is offered in ten questions and always wrong.
+- **Penalty's four object-first sentences have no pair in them.**
+- Also right: the weather draft's 68 seconds left out one recording, **الطَّقْسُ مُمْطِرٌ الْيَوْمَ.** (3 s). The true total was 71.
+
+## All four reviews are in (22 December)
+
+Saved word for word in `reviewers/`. 170 numbered criticisms in total. The fifth agent must decide on each one.
+
+What I checked myself, on the page or in the code:
+- **Right: my test scene showed wrong Arabic for 1.8 seconds.** While the two names changed places, the old ending was still on the word. The names will not move any more. The new sentence stands ready with a gap, and only the ending arrives.
+- **Right: the sheet prints the long answer itself** (Arabic p. 22, question 4 (أ), item ١). My doubt about short or long form is settled.
+- **Right: the bank states a reading of «المديرين» that the sheet does not print** (`ar18.json` and `ar19.json`, item 1). For the owner and a teacher.
+- **Right: older iPhones break a word when only its ending is coloured.** WebKit says so. Today's lessons colour whole words, so nothing is broken now.
+- **Right: a refused or interrupted sound breaks my test scene.** It is a fault of the test scene, not of the game. The build notes keep the fix.
+- **The older climate rule:** three reviewers noticed that their task text still said "average over many years" while the notes said otherwise. The newer rule is the owner's. The fifth agent got only that one.
+
+The fifth agent had started by itself with the older rule when the fourth reviewer finished. I stopped that one after a few seconds and started it again with page 22, the corrected weather lesson and the saved reviews. No finished review was repeated.
+

@@ -1,0 +1,9 @@
+# Checkpoints
+
+Never reuse a number. A ZIP cannot contain its own SHA-256, so each one is written here after the ZIP is made.
+
+| No. | Date | What is new | What is next | SHA-256 |
+|---|---|---|---|---|
+| 17 | 22 Dec 2026 | Codex baseline: full game, two pilots, 15 games | Review | in the original handoff |
+| 18 | 22 Dec 2026 | Checked review, decisions log, pictures of the first test scene. The game is unchanged | Storyboards, then the four reviewers | `b0ac8a9b036f5028f975778ac049a63e5bc9f7a39aaa82def9ae10698048202d` |
+| 19 | 22 Dec 2026 | My explanation method and two short storyboards, an improved test scene that opens in any browser, and the owner's answer guide. The game is unchanged | Four reviewers challenge the storyboards, a fifth writes the final ones | `605dc0d6bc62e7017cc2e02db113ae076bbd3ecd0aee836db926c05b05deff5a` |

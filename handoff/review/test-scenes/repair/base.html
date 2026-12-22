@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test scenes, not part of the game</title>
+<style>/*FONTS*/
+:root{--ink:#182f4e;--paper:#fffdf5;--butter:#ffdb60;--line:2.5px solid #182f4e;--big:Fredoka,system-ui,sans-serif;--body:Nunito,system-ui,sans-serif;--ar:"Noto Arabic",Tahoma,Arial,sans-serif;--red:#d7263d;--blue:#1e5bb8}
+*{box-sizing:border-box;margin:0}body{font:600 17px/1.35 var(--body);color:var(--ink);background:#dff6f4;min-height:100vh}
+main{max-width:900px;margin:auto;padding:6px 10px 10px;display:grid;gap:8px}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px}nav{display:flex;gap:6px}
+button{min-height:48px;padding:4px 12px;border:var(--line);border-radius:15px;background:#fff;color:var(--ink);font:600 17px var(--big);box-shadow:0 3px var(--ink);touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}button[aria-pressed=true]{background:var(--butter)}nav button{min-height:44px;font-size:14px}
+.stage{position:relative;aspect-ratio:560/300;border:var(--line);border-radius:17px;overflow:hidden;background:#51d8a4;isolation:isolate}
+.L{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line{background:var(--ink);color:#fff;border-radius:15px;display:grid;justify-items:center;padding:3px 8px;font:700 clamp(23px,7vw,34px)/1.8 var(--ar);direction:rtl;min-height:1.8em}.line.big{font-size:clamp(26px,9.2vw,46px)}.line.big>span{grid-area:1/1;white-space:nowrap}.gap{color:transparent;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 10px) 0 80%/100% 4px no-repeat}.hit{background:linear-gradient(currentColor,currentColor) 0 80%/100% 4px no-repeat}#carry{position:fixed;inset:auto 0 18px;margin:auto;width:min(300px,80vw);min-height:60px;background:var(--butter);z-index:9;font-size:20px}
+.w{display:inline-grid}.w>*{grid-area:1/1;text-align:center}.end{color:#ffb3bd}.endB{color:#a9ceff}
+.eng{text-align:center;font:600 16px/1.3 var(--big);min-height:1.3em}.q{text-align:center;font:600 18px/1.3 var(--big);min-height:2.6em;display:grid;place-items:center}
+.row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.row>button{flex:1 1 40%;max-width:320px}
+.chip{justify-self:center;font:600 14px var(--big);background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:2px 10px}
+.both{display:grid;gap:7px}.both figure{display:grid;gap:0;align-items:center;background:#fff;border:var(--line);border-radius:14px;padding:6px}.both .stage{border-width:2px;border-radius:10px}.both figcaption{text-align:center}.both b{display:block;font:700 clamp(24px,8vw,40px)/1.7 var(--ar)}.both .stage .L{height:auto;top:auto;bottom:0}
+.tile{position:absolute}.tile svg{display:block;width:100%;height:100%}.ruler{position:absolute;left:3%;right:3%;bottom:3%;height:9%;display:grid;place-items:center;font:600 clamp(12px,3.6vw,20px) var(--big);color:#fff;background:#182f4ed9;border-radius:9px}
+.note{font-size:13px;text-align:center}[hidden]{display:none!important}
+@media(min-width:700px) and (orientation:landscape){main{grid-template-columns:1.55fr 1fr;align-items:start}header{grid-column:1/3}.stage{grid-column:1;grid-row:2/7}.both{grid-column:1/3}.line,.eng,.q,.row,.chip,.note{grid-column:2}}
+</style></head><body><main id="m"></main><script>
+/*ART*/
+/*WEATHER*/
+const CLIPS=/*CLIPS*/;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),A=protoArt();
+// ---------- one clock: the voice. Every animation is paused and its time is set from the recording that is playing.
+const au=new Audio();let anims=[],tick=0,rate=1,token=0,stats=null;
+const add=(el,kf,dur,opt={})=>{const a=(typeof el==='string'?$(el):el).animate(kf,{duration:dur,fill:'both',easing:'linear',...opt});a.pause();anims.push(a);return a};
+const clear=()=>{cancelAnimationFrame(tick);anims.forEach(a=>a.cancel());anims=[]};
+const seek=ms=>anims.forEach(a=>{a.currentTime=ms});
+let cur=null,silent=false;const halt=()=>{token++;if(cur){const c=cur;cur=null;c.ok(false)}au.onpause=null;au.pause();$("#carry")?.remove()};const now=()=>performance.now();
+const LEN={A3give:4362,S2b:4310,S2c:4415,S2d:5381,A4model:4127,give:4700,get:4960,rain:3004,years:4284,T2a:4989,T2b:6243,T2c:4807};
+const ms=()=>!cur?0:cur.t0?Math.min(LEN[cur.key],(cur.held||now())-cur.t0)*rate:au.currentTime*1000;
+function say(key){return new Promise(ok=>{const t=++token;if(cur){const c=cur;cur=null;c.ok(false)}au.onpause=null;au.pause();$('#carry')?.remove();cur={key,t,ok};au.src='data:audio/mpeg;base64,'+CLIPS[key];au.playbackRate=rate;
+ au.onended=()=>{if(cur&&cur.t===t){cur=null;ok(true)}};au.onpause=()=>{if(!au.ended)hold(t)};au.onerror=()=>hold(t);if(silent)quiet(t);else au.play().catch(()=>hold(t))})}
+function hold(t){if(!cur||cur.t!==t||$('#carry'))return;const b=document.createElement('button');b.id='carry';b.textContent='▶ Carry on';b.onclick=()=>{b.remove();if(!cur)return;au.currentTime=0;au.play().catch(()=>{silent=true;quiet(cur.t)})};document.body.append(b)}
+function quiet(t){cur.t0=now();setTimeout(()=>{if(cur&&cur.t===t){const c=cur;cur=null;c.ok(true)}},LEN[cur.key]/rate)}      // no sound at all: the words are on screen, so run on the screen clock
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)au.pause()});
+function drive(key,dur){const p=say(key),t=token;let lastA=-1,lastN=0,prev=now();stats={frames:[],flip:null};
+ const step=n=>{if(t!==token)return;let m=ms();if(!cur){seek(dur);return}
+  if(!cur.t0){if(m===lastA&&!au.paused)m+=Math.min(300,(n-lastN)*au.playbackRate);else{lastA=m;lastN=n}}
+  seek(Math.min(m,dur));stats.frames.push(n-prev);prev=n;const w=$('.probe');if(w&&stats.flip===null&&+getComputedStyle(w).opacity>.5)stats.flip=m;tick=requestAnimationFrame(step)};
+ tick=requestAnimationFrame(step);return p.then(r=>{if(r)seek(dur);return r})}
+const BX={rpr:[25,205,250,95],rpb:[25,205,250,95],rcr:[293,205,250,95],rcb:[293,205,250,95],pn:[40,70,220,180],pr:[40,70,220,180],pb:[40,70,220,180],co:[325,70,190,180],ag:[250,70,80,44],at:[250,70,80,44],bu:[210,28,140,56]};const svg=(id,b,extra='')=>BX[id]?`<svg id="${id}" style="position:absolute;left:${BX[id][0]/5.6}%;top:${BX[id][1]/3}%;width:${BX[id][2]/5.6}%;height:${BX[id][3]/3}%" viewBox="${BX[id].join(" ")}" fill="none" stroke="${A.navy}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" ${extra}>${b}</svg>`:`<svg class="L" id="${id}" viewBox="0 0 560 300" fill="none" stroke="${A.navy}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" ${extra}>${b}</svg>`;
+const btn=(t,f,x='')=>`<button onclick="${f}" ${x}>${t}</button>`;
+const head=n=>`<header><span>Test scene · not part of the game</span><nav>${btn('1 Thanks','thanks()',`aria-pressed="${n===1}"`)}${btn('2 Step back','back()',`aria-pressed="${n===2}"`)}</nav></header>`;
+
+// ================= Scene 1: turn the thanks round =================
+const PX=150,CX=418,CUE={give:{key:'give',dur:4700,go:150,land:1300,end:2030},get:{key:'get',dur:4960,go:300,land:1700,end:3030}};
+const bg=`<g transform="scale(1 1.42)">${A.stadium()}</g>`;
+const pair=k=>{const L=k==='n'?[null,null,'']:k==='r'?['#d7263d','#8f1424','ا']:['#ffffff','#1e5bb8','ي'];const tag=x=>L[2]?`<g transform="translate(${x} 170)"><circle r="19" fill="${k==='r'?'#fff':'#1e5bb8'}" stroke-width="3"/><text y="${k==='r'?11:7}" text-anchor="middle" stroke="none" font-family="Noto Arabic" font-weight="700" font-size="30" fill="${k==='r'?'#b01328':'#fff'}">${L[2]}</text></g>`:'';return A.person(PX-50,150,0,false,L[0],L[1])+A.person(PX+50,150,1,false,L[0],L[1])};
+const ring=(x,c)=>`<ellipse cx="${x}" cy="238" rx="116" ry="25" fill="${c==='r'?'#d7263d':'#fff'}" ${c==='r'?'stroke="#8f1424"':'stroke="#1e5bb8"'} stroke-width="5"/><rect x="${x-84}" y="262" width="168" height="34" rx="12" fill="#182f4e" stroke="none"/><text x="${x}" y="287" text-anchor="middle" stroke="none" font-size="25" font-weight="700" font-family="Fredoka" fill="#fff" style="paint-order:stroke" >${c==='r'?'gives thanks':'gets thanks'}</text>`;
+const bub=`<g transform="translate(280 58)"><path d="M-56-26H56Q66-26 66-16V12Q66 22 56 22H-56Q-66 22-66 12V-16Q-66-26-56-26Z" fill="#fffdf4"/><text x="0" y="8" text-anchor="middle" font-size="29" font-weight="700" font-family="Noto Arabic" stroke="none" fill="${A.navy}" direction="rtl">شُكْرًا!</text></g>`;
+const arrow=d=>`<path d="${d==='give'?'M262 92H318m-14-13 15 13-15 13':'M318 92H262m14-13-15 13 15 13'}" stroke="#fff" stroke-width="13"/><path d="${d==='give'?'M262 92H318m-14-13 15 13-15 13':'M318 92H262m14-13-15 13 15 13'}" stroke="${A.navy}" stroke-width="6"/>`;
+const VERB='شَكَرَ',PLAYERS='اللَّاعِبَ',AAN='انِ',AYN='يْنِ',CO={give:'الْمُدَرِّبَ',get:'الْمُدَرِّبُ'},EN={give:'They thanked the coach.',get:'The coach thanked them.'};
+let side='give',guess=null,free=false;
+function thanks(){halt();clear();side='give';guess=null;free=false;rate=1;
+ $('#m').innerHTML=head(1)+`<div class="stage" role="img" aria-label="Two players on the left. The coach on the right.">${svg('bg',bg)}${svg('rpr',ring(PX,'r'))}${svg('rpb',ring(PX,'b'))}${svg('rcr',ring(CX,'r'))}${svg('rcb',ring(CX,'b'))}${svg('pn',pair('n'))}${svg('pr',pair('r'))}${svg('pb',pair('b'))}${svg('co',A.person(CX,146,2))}${svg('ag',arrow('give'))}${svg('at',arrow('get'))}${svg('bu',bub)}</div>
+ <div class="line big" lang="ar"><span id="gl">${VERB} ${PLAYERS}\u200d<span class="gap">\u200d${AAN}</span> ${CO.give}</span><span id="an">${VERB} ${PLAYERS}\u200d<span class="end hit">\u200d${AAN}</span> ${CO.give}</span><span id="tl">${VERB} ${CO.get} ${PLAYERS}\u200d<span class="gap">\u200d${AYN}</span></span><span id="yn">${VERB} ${CO.get} ${PLAYERS}\u200d<span class="endB hit">\u200d${AYN}</span></span></div>
+ <p class="eng" id="en"></p><p class="q" id="q">Two players and their coach.</p><div class="row" id="r">${btn('▶ Start','first()')}</div><p class="chip" id="g" hidden></p>`;
+ setSide('start')}
+const SHOW={start:{pn:1,gl:1},give:{pr:1,rpr:1,rcb:1,an:1},get:{pb:1,rcr:1,rpb:1,yn:1}},ALL=['rpr','rpb','rcr','rcb','pn','pr','pb','ag','at','bu','gl','an','tl','yn'];
+function setSide(s){ALL.forEach(i=>$('#'+i).style.opacity=SHOW[s][i]||0);if(s!=='start')$(s==='give'?'#ag':'#at').style.opacity=1}
+const pct=(x,c=280)=>((x-c)/140*100).toFixed(2)+'%';
+function timeline(from,to){clear();const t=CUE[to],D=t.dur,o=ms=>Math.min(1,Math.max(0,ms/D)),gx=to==='give'?PX:CX,rx=to==='give'?CX:PX,S=SHOW[from],E=SHOW[to];
+ const flip=(id,steps)=>{const k=[{opacity:steps[0][1],offset:0}];for(let i=1;i<steps.length;i++)k.push({opacity:steps[i-1][1],offset:o(steps[i][0]-1)},{opacity:steps[i][1],offset:o(steps[i][0])});k.push({opacity:steps.at(-1)[1],offset:1});add('#'+id,k,D)};
+ ['rpr','rpb','rcr','rcb','pn','pr','pb'].forEach(i=>{const a=S[i]||0,b=E[i]||0;if(a!==b)flip(i,[[0,a],[t.land,b]])});['ag','at'].forEach(i=>flip(i,[[0,0]]));
+ ['gl','an','tl','yn'].forEach(i=>{const w=(to==='give'?'gl':'tl')===i?1:0,b=E[i]||0;flip(i,[[0,w],[t.end,b]])});
+ const y=x=>`translate(${pct(x)},0%)`;
+ if(RM())add('#bu',[{transform:y(rx),opacity:0,offset:0},{transform:y(rx),opacity:0,offset:o(t.land-1)},{transform:y(rx),opacity:1,offset:o(t.land)},{transform:y(rx),opacity:1,offset:1}],D);
+ else add('#bu',[{transform:y(gx),opacity:0,offset:0},{transform:y(gx),opacity:1,offset:o(t.go),easing:'cubic-bezier(.4,0,.3,1)'},{transform:y(rx),opacity:1,offset:o(t.land)},{transform:y(rx),opacity:1,offset:1}],D);
+ document.querySelectorAll('.probe').forEach(e=>e.classList.remove('probe'));$(to==='give'?'#an':'#yn').classList.add('probe')}
+async function run(to){const f=to===side&&free?(to==='give'?'get':'give'):(free||side!=='give'||to!=='give'?side:'start');setSide(f);$('#en').textContent='';side=to;timeline(f,to);if(!await drive(CUE[to].key,CUE[to].dur))return false;clear();setSide(to);rest(to);$('#en').textContent=EN[to];return true}
+function rest(to){$('#bu').style.opacity=1;$('#bu').style.transform=`translate(${pct(to==='give'?CX:PX)},0)`}
+async function first(){$('#r').innerHTML='';$('#q').textContent='The two players thank the coach. Listen to the end of their name.';if(!await say('A3give'))return;$('#bu').style.opacity=0;if(!await run('give'))return;$('#q').textContent='Now the coach thanks them. Will that ending stay the same?';$('#r').innerHTML=btn('It stays the same',"pick('same')")+btn('It changes',"pick('change')");say('S2b')}
+async function pick(v){guess=v;$('#r').innerHTML='';$('#g').hidden=false;$('#g').textContent='Your guess: '+(v==='same'?'it stays the same':'it changes');$('#q').textContent='Watch the end of their name.';$('#bu').style.opacity=0;if(!await run('get'))return;$('#q').textContent='Same two players. New job. New ending.';if(!await say('S2c'))return;free=true;controls()}
+function controls(){$('#r').innerHTML=btn('⇄ Turn it round',"go(side==='give'?'get':'give')")+btn('↻ Again','go(side)')+btn('Slower','slow(this)',`aria-pressed="${rate<1}"`)+btn('See both','both()');$('#q').textContent='Turn it as often as you like. Then tell someone what changed, and why.'}
+async function go(to){$('#g').hidden=true;$('#bu').style.transform='';$('#bu').style.opacity=0;await run(to)}
+function slow(b){rate=rate<1?1:.65;b.setAttribute('aria-pressed',rate<1);go(side)}
+const mini=(s)=>`<div class="stage" style="aspect-ratio:560/268">${svg('',bg+ring(PX,s==='give'?'r':'b')+ring(CX,s==='give'?'b':'r')+pair(s==='give'?'r':'b')+A.person(CX,146,2)+`<g transform="translate(${(s==='give'?CX:PX)-280} 0)">${bub}</g>`+arrow(s))}</div>`;
+function both(){halt();clear();$('#m').innerHTML=head(1)+`<div class="both">${['give','get'].map(s=>`<figure>${mini(s)}<figcaption><b lang="ar" dir="rtl">${s==='give'?`${VERB} ${PLAYERS}\u200d<span style="color:var(--red)">\u200d${AAN}</span> ${CO.give}`:`${VERB} ${CO.get} ${PLAYERS}\u200d<span style="color:var(--blue)">\u200d${AYN}</span>`}</b>${EN[s]}</figcaption></figure>`).join('')}</div><p class="q">Tell someone what changed in the Arabic, and why.</p><div class="row">${btn('I said it','model(this)')}${btn('Back','again()')}</div>`;say('S2d')}
+function again(){const s=side;thanks();free=true;side=s;setSide(s);rest(s);$('#en').textContent=EN[s];controls()}
+function model(b){b.closest('.row').previousElementSibling.textContent='The same two players got a new job, so they got a new ending.';b.remove();say('A4model')}
+
+// ================= Scene 2: step back =================
+const N=30,COLS=6,ROWS=5,TW=84,TH=45,GX=(560-COLS*TW)/(COLS+1),GY=5,WET=[7,18,29];
+const tileArt=w=>`<svg viewBox="0 0 84 45"><rect width="84" height="45" rx="6" fill="${w?'#77a8cf':'#8ee2f6'}"/><path d="M0 31H84V39Q84 45 78 45H6Q0 45 0 39Z" fill="${w?'#2ab799':'#47d99e'}"/>${w?'<path d="M30 21C20 21 20 9 31 10Q34 1 44 5C54 3 59 12 53 16Q53 21 47 21Z" fill="#fff" stroke="#182f4e" stroke-width="2"/><path d="M33 25l-3 7M43 25l-3 7M53 25l-3 7" stroke="#1e5bb8" stroke-width="3" stroke-linecap="round"/>':'<circle cx="42" cy="16" r="9" fill="#ffdc50" stroke="#ffa62b" stroke-width="3"/>'}<rect x="1" y="1" width="82" height="43" rx="6" fill="none" stroke="#182f4e" stroke-width="2"/></svg>`;
+const pos=i=>({x:GX+(i%COLS)*(TW+GX),y:6+Math.floor(i/COLS)*(TH+GY)});
+const Z={many:{key:'years',dur:4280},day:{key:'rain',dur:3000}};
+const TXT={day:['الطَّقْسُ','مُمْطِرٌ الْيَوْمَ.','It is raining today.'],many:['الْمُنَاخُ','هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ.','It is usually dry here in summer.']};
+let view='day',zfree=false;
+function back(){halt();clear();view='day';zfree=false;rate=1;
+ $('#m').innerHTML=head(2)+`<div class="stage" role="img" aria-label="Today's rainy match, then the same month in thirty years" style="background:#182f4e">${Array.from({length:N},(_,i)=>{const p=pos(i);return `<div class="tile" data-i="${i}" style="left:${p.x/5.6}%;top:${p.y/3}%;width:${TW/5.6}%;height:${TH/3}%">${tileArt(WET.includes(i))}</div>`}).join('')}<div class="L" id="today" style="background:#77a8cf;overflow:hidden">${weatherPitch('rain').replace('style="display:block;width:100%;height:auto;overflow:hidden"','class="L" preserveAspectRatio="xMidYMid slice"')}</div><div class="ruler" id="ru1">1 day</div><div class="ruler" id="ru2">This month in 30 years</div></div>
+ <div class="line" lang="ar" style="font-size:clamp(20px,5.7vw,31px)"><span class="w"><span id="t1"><span class="endB">${TXT.day[0]}</span> ${TXT.day[1]}</span><span id="t2"><span style="color:#ffe48a">${TXT.many[0]}</span> ${TXT.many[1]}</span></span></div>
+ <p class="eng" id="en">${TXT.day[2]}</p><p class="q" id="q">Your teammate said, “It never rains here in summer.” So was your teammate wrong?</p><div class="row" id="r">${btn('Yes',"think('yes')")}${btn('No',"think('no')")}${btn("One day can't tell","think('cant')")}</div><p class="note" id="g">Made-up numbers, for practice.</p>`;setView('day');say('T2a')}
+function setView(v){const m=v==='many';$('#today').style.transform=m?shrunk():'none';$('#today').style.borderRadius=m?'6%':'0';document.querySelectorAll('.tile').forEach(t=>t.style.opacity=m?1:0);$('#ru1').style.opacity=m?0:1;$('#ru2').style.opacity=m?1:0;$('#t1').style.opacity=m?0:1;$('#t2').style.opacity=m?1:0}
+function shrunk(){const p=pos(N-1);return `translate(${((p.x+TW/2-280)/5.6).toFixed(2)}%,${((p.y+TH/2-150)/3).toFixed(2)}%) scale(${(TW/560).toFixed(4)},${(TH/300).toFixed(4)})`}
+function zoom(to,D,start,len,cue){clear();const o=ms=>Math.min(1,Math.max(0,ms/D)),m=to==='many',a=m?'translate(0%,0%) scale(1,1)':shrunk(),b=m?shrunk():'translate(0%,0%) scale(1,1)';
+ add('#today',[{transform:a,offset:0,easing:'linear'},{transform:a,offset:o(start),easing:'cubic-bezier(.4,0,.2,1)'},{transform:b,offset:o(start+len)},{transform:b,offset:1}],D);
+ document.querySelectorAll('.tile').forEach(t=>{const i=+t.dataset.i,s=m?start+len*.55+(N-1-i)*34:start+(i%7)*20;add(t,[{opacity:m?0:1,offset:0},{opacity:m?0:1,offset:o(s)},{opacity:m?1:0,offset:o(s+180)},{opacity:m?1:0,offset:1}],D)});
+ const f=(id,x,ms)=>add(id,[{opacity:x?0:1,offset:0},{opacity:x?0:1,offset:o(ms-1)},{opacity:x?1:0,offset:o(ms)},{opacity:x?1:0,offset:1}],D);f('#ru1',!m,start+len*.5);f('#ru2',m,start+len*.5);f('#t1',!m,cue);f('#t2',m,cue);
+ document.querySelectorAll('.probe').forEach(e=>e.classList.remove('probe'));$(m?'#t2':'#t1').classList.add('probe')}
+async function think(v){$('#r').innerHTML='';$('#en').textContent='';$('#q').textContent='That was one day. Each square is this month in another year. Blue means rain.';zoom('many',6170,1050,1500,6160);view='many';const ok=await drive('T2b',6170);if(!ok)return;clear();setView('many');$('#t1').style.opacity=0;$('#en').textContent=TXT.many[2];if(!await say('years'))return;$('#q').textContent='One wet day is weather. The average over many years is climate.';if(!await say('T2c'))return;zfree=true;zc()}
+function zc(){$('#q').textContent='Step in and out. Then tell someone the difference.';$('#r').innerHTML=btn('⇄ '+(view==='day'?'Step back':'Step in'),"zg(view==='day'?'many':'day')",'id="sw"')+btn('↻ Again','zg(view)')+btn('Slower','slow(this)',`aria-pressed="${rate<1}"`)}
+async function zg(to){setView(RM()?to:to==='many'?'day':'many');$('#en').textContent='';if(RM()){view=to;const s=$('#sw');if(s)s.textContent='⇄ '+(to==='day'?'Step back':'Step in');$('#en').textContent=TXT[to][2];await say(Z[to].key);return}zoom(to,Z[to].dur,60,1250,380);view=to;const s=$('#sw');if(s)s.textContent='⇄ '+(to==='day'?'Step back':'Step in');if(!await drive(Z[to].key,Z[to].dur))return;clear();setView(to);$('#en').textContent=TXT[to][2]}
+// test hooks
+window.T={anims:()=>anims,seek,timeline,zoom,setSide,setView,stats:()=>stats,shrunk};
+thanks();
+</script></body></html>

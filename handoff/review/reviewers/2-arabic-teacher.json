@@ -1,0 +1,1115 @@
+{
+ "rows": [
+  {
+   "no": 1,
+   "phrase": "المثنّى",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not with ال. The sheet prints «مثنى»: Arabic p. 18, group أ, item ٤; pp. 19 and 20, item ٤; p. 33, question 6 (أ), item ١",
+   "vowel_marks": "correct. Shadda on ن. Full form: الْمُثَنَّى",
+   "note": "It ends in ى, which sounds like a long “aa”. Egyptian print often leaves the dots off a final ي too («الجدى», «فى», Social Studies key p. 6). So he could read it as “muthannee”. Let him hear it.",
+   "needs_a_person": false
+  },
+  {
+   "no": 2,
+   "phrase": "مثنّى",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group أ, item ٤; pp. 19 and 20, item ٤; p. 33, question 6 (أ), item ١",
+   "vowel_marks": "correct. Shadda on ن. Full form: مُثَنًّى (p. 33 prints the tanween)",
+   "note": "Read on without stopping it is “muthannan”. At a stop it is “muthannaa”. Both are right.",
+   "needs_a_person": false
+  },
+  {
+   "no": 3,
+   "phrase": "ـَانِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "The ending of «الرسالتان», Arabic p. 18, group ب, question 2 (أ), item ٢. The sheet prints it without marks",
+   "vowel_marks": "correct. Fatha before ا, kasra under ن",
+   "note": "The sound to listen for is “aan”. The kasra is not heard at a stop.",
+   "needs_a_person": false
+  },
+  {
+   "no": 4,
+   "phrase": "ـَيْنِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "The ending of «رسالتَينِ», Arabic p. 18, group ب, question 2 (أ), item ١",
+   "vowel_marks": "correct. Fatha, sukoon on ي, kasra under ن. The sheet leaves the sukoon out: «ـَينِ»",
+   "note": "It must sound “ayn”, never “een”. “Een” is the plural ending.",
+   "needs_a_person": false
+  },
+  {
+   "no": 5,
+   "phrase": "الطَّقْس",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies p. 6, question 7, item ٤; p. 7, question 8, item ١",
+   "vowel_marks": "correct. No last vowel, which is fine for a label",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 6,
+   "phrase": "الْمُنَاخ",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies p. 6, question 7, item ٥; p. 7, question 8, item ١",
+   "vowel_marks": "correct. Damma on م is the form in the Cairo Academy's dictionary: https://app.turath.io/book/7517?page=4850",
+   "note": "Some dictionaries also list مَناخ with fatha. Keep the damma.",
+   "needs_a_person": false
+  },
+  {
+   "no": 7,
+   "phrase": "فاعل",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic pp. 24, 25 and 26, item ٣, and p. 31, question 4, item ٥, printed as «فاعلًا»",
+   "vowel_marks": "correct without marks. Full form: فَاعِلٌ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 8,
+   "phrase": "مفعول به",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 22, question 4 (أ), item ١, in the printed example. Also pp. 13, 15, 16, 17, 26, 28 and 33 as «مفعولًا به»",
+   "vowel_marks": "correct without marks. Full form: مَفْعُولٌ بِهِ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 9,
+   "phrase": "فترة زمنية قصيرة",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies key p. 6, question 7, item ٤, and p. 7, question 8, item ١, printed with لـ: «لفترة زمنية قصيرة»",
+   "vowel_marks": "correct without marks. Alone: فَتْرَةٌ زَمَنِيَّةٌ قَصِيرَةٌ",
+   "note": "The three words agree. All are feminine. In his written line it has لـ, so it sounds different: لِفَتْرَةٍ زَمَنِيَّةٍ قَصِيرَةٍ.",
+   "needs_a_person": false
+  },
+  {
+   "no": 10,
+   "phrase": "فترة زمنية طويلة",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies key p. 6, question 7, item ٥, and p. 7, question 8, item ١, printed with لـ: «لفترة زمنية طويلة»",
+   "vowel_marks": "correct without marks. Alone: فَتْرَةٌ زَمَنِيَّةٌ طَوِيلَةٌ",
+   "note": "Only the last word differs from row 9. That is what he must notice.",
+   "needs_a_person": false
+  },
+  {
+   "no": 11,
+   "phrase": "مرفوع",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not on the sheet. I looked at all 33 pages and did not see it",
+   "vowel_marks": "correct without marks. Full form: مَرْفُوعٌ",
+   "note": "It is the right school word. In the draft he first meets it in the game, on a busy page.",
+   "needs_a_person": false
+  },
+  {
+   "no": 12,
+   "phrase": "منصوب",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 22, question 4 (أ), item ١, in the printed example. p. 26 has «منصوبًا»",
+   "vowel_marks": "correct without marks. Full form: مَنْصُوبٌ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 13,
+   "phrase": "لأنه مثنّى",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not word for word. The pattern is on Arabic p. 22: «لأنَّه جمع مذكَّر سالِم»",
+   "vowel_marks": "correct. Full form: لِأَنَّهُ مُثَنًّى",
+   "note": "He must keep the hamza in لأنه when he writes.",
+   "needs_a_person": false
+  },
+  {
+   "no": 14,
+   "phrase": "الحرارة والرياح والأمطار",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies key p. 6, question 7, items ٤ and ٥. Also in the Ministry book, p. 22",
+   "vowel_marks": "correct without marks. After من حيث: الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ",
+   "note": "Same order as the key: heat, wind, rain.",
+   "needs_a_person": false
+  },
+  {
+   "no": 15,
+   "phrase": "إلى",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2, the paragraph («إلى المديرين»)",
+   "vowel_marks": "correct. Hamza under the alif. It ends in ى, not ي",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 16,
+   "phrase": "شَكَرَ ▒▒▒ اللَّاعِبَيْنِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct",
+   "note": "The Arabic is right, and the ending already settles the answer. The English under it, “thanked … the two players”, gives the answer away. See the findings.",
+   "needs_a_person": false
+  },
+  {
+   "no": 17,
+   "phrase": "شُكْرًا",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not seen on the sheet",
+   "vowel_marks": "correct",
+   "note": "He probably knows this word (assumption). It comes from the same root as شَكَرَ, so it helps him.",
+   "needs_a_person": false
+  },
+  {
+   "no": 18,
+   "phrase": "لَاعِبٌ. لَاعِبَانِ. الْمُثَنَّى",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct",
+   "note": "A stop after each word drops its last vowel: laa'ib, laa'ibaan. That is normal.",
+   "needs_a_person": false
+  },
+  {
+   "no": 19,
+   "phrase": "شَكَرَ اللَّاعِبَانِ الْمُدَرِّبَ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct. ـَانِ on the doers, fatha on الْمُدَرِّبَ",
+   "note": "The verb stays single before a pair, which is right. شكر may take its object directly: https://ontology.birzeit.edu/term/%D8%A7%D9%84%D8%B4%D9%91%D9%8F%D9%83%D9%92%D8%B1 . المدرِّب (coach) is one letter away from المدرِّس (teacher) on sheet p. 4.",
+   "needs_a_person": false
+  },
+  {
+   "no": 20,
+   "phrase": "ي",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Inside the ending of «رسالتَينِ», Arabic p. 18, item ١",
+   "vowel_marks": "correct. A single letter",
+   "note": "It needs both dots. In test scene 2 the dots fall outside the white circle, so it looks like ى.",
+   "needs_a_person": false
+  },
+  {
+   "no": 21,
+   "phrase": "شَكَرَ الْمُدَرِّبُ اللَّاعِبَيْنِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct. Damma on the coach, ـَيْنِ on the pair",
+   "note": "The coach's last vowel changes too, from fatha to damma. That is right, but it is a second change at the same moment.",
+   "needs_a_person": false
+  },
+  {
+   "no": 22,
+   "phrase": "مَفْعُولٌ بِهِ",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 22, question 4 (أ), item ١, in the printed example, without marks",
+   "vowel_marks": "correct",
+   "note": "Before ب the “n” may sound like “m”. At the end he stops on “bih”.",
+   "needs_a_person": false
+  },
+  {
+   "no": 23,
+   "phrase": "وَصَلَ الْكِتَابَـ▢▢ إِلَى الْمَدْرَسَةِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct for both pair endings. The fatha already printed on ب would be wrong if he builds ـُونَ",
+   "note": "One more reason to drop the و tile.",
+   "needs_a_person": false
+  },
+  {
+   "no": 24,
+   "phrase": "ن",
+   "status": "teaching example, correct",
+   "where_on_sheet": "The last letter of «رسالتَينِ» and «الرسالتان», Arabic p. 18, items ١ and ٢",
+   "vowel_marks": "correct. It takes kasra in the pair (نِ) and fatha in the plural (نَ)",
+   "note": "It is always the last letter here, so it is not a real choice.",
+   "needs_a_person": false
+  },
+  {
+   "no": 25,
+   "phrase": "وَصَلَ الْكِتَابَانِ إِلَى الْمَدْرَسَةِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not on the sheet. p. 8 has a close sentence: «حضر التلميذ إلى المدرسة»",
+   "vowel_marks": "correct",
+   "note": "The verb stays single before the pair, which is right.",
+   "needs_a_person": false
+  },
+  {
+   "no": 26,
+   "phrase": "فَاعِلٌ",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic pp. 24, 25 and 26, item ٣, and p. 31, question 4, item ٥, printed as «فاعلًا»",
+   "vowel_marks": "correct",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 27,
+   "phrase": "ـُونَ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "The ending of «المعلِّمون», Arabic p. 18, group ب, question 2 (أ), item ٣",
+   "vowel_marks": "correct as an ending. Damma before و, fatha on ن",
+   "note": "It is for people. It never joins الكتاب. The plural of كتاب is كُتُب.",
+   "needs_a_person": false
+  },
+  {
+   "no": 28,
+   "phrase": "اِشْتَرَيْتُ الْكِتَابَـ▢▢",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not on the sheet. p. 7 has «اشترى التلميذ قلمًا». p. 22, item ٣ starts with «شاهدتُ», also an “I” verb",
+   "vowel_marks": "correct. The first letter is a joining hamza, so it has no hamza sign and starts with kasra",
+   "note": "The doer is the small تُ, “I”.",
+   "needs_a_person": false
+  },
+  {
+   "no": 29,
+   "phrase": "اِشْتَرَيْتُ الْكِتَابَيْنِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct",
+   "note": "The pair stands right after the verb, just as in row 25. That makes these two sentences a fair test of the ending.",
+   "needs_a_person": false
+  },
+  {
+   "no": 30,
+   "phrase": "كتب",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2, first word of the paragraph",
+   "vowel_marks": "correct, but bare. Full form: كَتَبَ",
+   "note": "Without marks he may read كُتُب, “books”, right after building الْكِتَابَانِ. Print كَتَبَ, as Kit Room does.",
+   "needs_a_person": false
+  },
+  {
+   "no": 31,
+   "phrase": "الطالبان",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2, the paragraph. p. 17 (أ), item ١ asks him to parse it",
+   "vowel_marks": "correct without marks. Full form: الطَّالِبَانِ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 32,
+   "phrase": "رسالتين",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2 (أ), item ١, printed «رسالتَينِ»",
+   "vowel_marks": "correct, but bare. Use at least the sheet's marks: «رسالتَينِ»",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 33,
+   "phrase": "كتب الطالبان",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2, start of the paragraph",
+   "vowel_marks": "correct, but bare. Full form: كَتَبَ الطَّالِبَانِ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 34,
+   "phrase": "رسالة",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic pp. 7, 8, 14 and 31, in the writing tasks",
+   "vowel_marks": "correct without marks. Full form: رِسَالَةٌ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 35,
+   "phrase": "رسالتَيْنِ",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2 (أ), item ١, printed «رسالتَينِ»",
+   "vowel_marks": "correct. The draft adds a sukoon on ي that the sheet does not print. Both are right",
+   "note": "The ة of رسالة has opened into ت.",
+   "needs_a_person": false
+  },
+  {
+   "no": 36,
+   "phrase": "مفعول به منصوب",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 22, question 4 (أ), item ١: these exact words, for «المعلِّمِينَ»",
+   "vowel_marks": "correct without marks. Full form: مَفْعُولٌ بِهِ مَنْصُوبٌ",
+   "note": "For رسالتَينِ it is a suggested answer. The sheet prints only the question.",
+   "needs_a_person": false
+  },
+  {
+   "no": 37,
+   "phrase": "وعلامة نصبه الياء",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 22, question 4 (أ), item ١: these exact words",
+   "vowel_marks": "correct without marks. Full form: وَعَلَامَةُ نَصْبِهِ الْيَاءُ",
+   "note": "علامة, نصبه and الياء (the letter's name) are never explained in the draft.",
+   "needs_a_person": false
+  },
+  {
+   "no": 38,
+   "phrase": "وصلت",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2, the paragraph",
+   "vowel_marks": "correct, but bare. Here it is وَصَلَتِ, with kasra to join the next word",
+   "note": "Bare, he may read وَصَلْتُ, “I arrived”, because he has just met اِشْتَرَيْتُ (assumption). Print وَصَلَتِ.",
+   "needs_a_person": false
+  },
+  {
+   "no": 39,
+   "phrase": "الرسالتان",
+   "status": "on the sheet",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2 (أ), item ٢",
+   "vowel_marks": "correct without marks. Full form: الرِّسَالَتَانِ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 40,
+   "phrase": "إلى المديرين",
+   "status": "uncertain",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2, the paragraph. المديرين is also bare on pp. 17 and 19",
+   "vowel_marks": "doubtful: the marks on the ending of المديرين. The sheet prints none. الْمُدِيرَيْنِ (a pair) and الْمُدِيرِينَ (a plural) are both right after إلى",
+   "note": "The spelling is right. The reading is not known. It is the only ـين word in that paragraph with no mark to tell pair from plural. A teacher must decide. Until then: no vowels, no voice, and no number of people in the picture.",
+   "needs_a_person": true
+  },
+  {
+   "no": 41,
+   "phrase": "فاعل مرفوع",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not printed. It follows the pattern of the example on Arabic p. 22",
+   "vowel_marks": "correct without marks. Full form: فَاعِلٌ مَرْفُوعٌ",
+   "note": "Same words as /home/user/repo/midterm/bank/ar18.json, items[14].",
+   "needs_a_person": false
+  },
+  {
+   "no": 42,
+   "phrase": "وعلامة رفعه الألف",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not printed. It follows the pattern of the example on Arabic p. 22",
+   "vowel_marks": "correct without marks. Full form: وَعَلَامَةُ رَفْعِهِ الْأَلِفُ",
+   "note": "Same words as ar18.json, items[14].",
+   "needs_a_person": false
+  },
+  {
+   "no": 43,
+   "phrase": "المديرين",
+   "status": "uncertain",
+   "where_on_sheet": "Arabic p. 18, group ب, question 2, the paragraph. Also pp. 17 and 19",
+   "vowel_marks": "doubtful: the last two marks. Pair ـَيْنِ or plural ـِينَ. The sheet prints none",
+   "note": "Same doubt as row 40. The draft is right to leave it bare. The question bank is not: it says «المديرَيْنِ». See the findings.",
+   "needs_a_person": true
+  },
+  {
+   "no": 44,
+   "phrase": "ـين",
+   "status": "on the sheet",
+   "where_on_sheet": "The last letters of «رسالتَينِ», «للطالبَينِ» and «المديرين», Arabic p. 18, the paragraph",
+   "vowel_marks": "correct because it is bare. ـَيْنِ is a pair. ـِينَ is a plural",
+   "note": "Never add vowels to it on the line about المديرين.",
+   "needs_a_person": false
+  },
+  {
+   "no": 45,
+   "phrase": "سَقَطَتِ الْكَأْسَانِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct. كأس is feminine, so the verb takes ت. The ت takes kasra to join the next word",
+   "note": "He has never met كأس before this screen. Show the single word first: كَأْس.",
+   "needs_a_person": false
+  },
+  {
+   "no": 46,
+   "phrase": "أَمْسَكْتُ الْكَأْسَيْنِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct",
+   "note": "أمسك may take its object directly, or with بـ: https://ontology.birzeit.edu/term/%D8%A7%D9%85%D8%B3%D9%83+%D8%A8%D8%B4%D8%AF%D8%A9 . The doer is تُ, “I”.",
+   "needs_a_person": false
+  },
+  {
+   "no": 47,
+   "phrase": "الطقس والمناخ",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies p. 7, question 8, item ١",
+   "vowel_marks": "correct without marks. Full form: الطَّقْسُ وَالْمُنَاخُ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 48,
+   "phrase": "الطَّقْسُ مُمْطِرٌ الْيَوْمَ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct",
+   "note": "Joined, it sounds like “mumtiruni l-yawm”. It says “today”, so it fits only the first stop on screen 2, not the week or the month.",
+   "needs_a_person": false
+  },
+  {
+   "no": 49,
+   "phrase": "الْمُنَاخُ هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct. Shadda and tanween both on ف of جَافٌّ",
+   "note": "عَادَةً carries “usually”. Keep it. It fits the summer wall, where 2 of 91 squares are wet.",
+   "needs_a_person": false
+  },
+  {
+   "no": 50,
+   "phrase": "الطَّقْسُ مُشْمِسٌ الْيَوْمَ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "not on the sheet",
+   "vowel_marks": "correct",
+   "note": "Joined, it sounds like “mushmisuni l-yawm”. Already recorded in the full game.",
+   "needs_a_person": false
+  },
+  {
+   "no": 51,
+   "phrase": "الْمُنَاخُ دَافِئٌ مُمْطِرٌ شِتَاءً عَلَى السَّاحِلِ الشَّمَالِيِّ",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not on the sheet. The guide says the same about the north coast: «دافئ ممطر شتاءً» (book p. 29, (هـ), part ٤)",
+   "vowel_marks": "correct. No extra alif after the hamza of شِتَاءً, which is right",
+   "note": "True and well written, but too hard here. It brings four new words at once, and دَافِئٌ (warm) has no picture. See the findings.",
+   "needs_a_person": false
+  },
+  {
+   "no": 52,
+   "phrase": "الطقس",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies p. 6, question 7, item ٤",
+   "vowel_marks": "correct without marks. Full form: الطَّقْسُ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 53,
+   "phrase": "وصف حالة الجو",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies key p. 6, question 7, items ٤ and ٥. Also in the Ministry book, p. 22",
+   "vowel_marks": "correct without marks. Full form: وَصْفُ حَالَةِ الْجَوِّ",
+   "note": "None of these three words is explained before he has to write them.",
+   "needs_a_person": false
+  },
+  {
+   "no": 54,
+   "phrase": "من حيث الحرارة والرياح والأمطار",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies key p. 6, question 7, items ٤ and ٥",
+   "vowel_marks": "correct without marks. Full form: مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ",
+   "note": "Most grammarians raise the word after حيث: https://www.nebrasselhaq.com/article/765 . The pilot's recording text does that.",
+   "needs_a_person": false
+  },
+  {
+   "no": 55,
+   "phrase": "لفترة زمنية قصيرة",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies key p. 6, question 7, item ٤",
+   "vowel_marks": "correct without marks. Full form: لِفَتْرَةٍ زَمَنِيَّةٍ قَصِيرَةٍ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 56,
+   "phrase": "المناخ",
+   "status": "on the sheet",
+   "where_on_sheet": "Social Studies p. 6, question 7, item ٥",
+   "vowel_marks": "correct without marks. Full form: الْمُنَاخُ",
+   "note": "",
+   "needs_a_person": false
+  },
+  {
+   "no": 57,
+   "phrase": "ا (on the red shirt and on a tile; missing from the list)",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Inside the ending of «الرسالتان», Arabic p. 18, item ٢",
+   "vowel_marks": "correct. A single letter",
+   "note": "Alone in a circle it looks like the number 1. Print the joined shape: ـا.",
+   "needs_a_person": false
+  },
+  {
+   "no": 58,
+   "phrase": "و (a tile on screen 3; missing from the list)",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Inside the ending of «المعلِّمون», Arabic p. 18, item ٣",
+   "vowel_marks": "correct. A single letter",
+   "note": "No right answer on this screen uses it, and he has not been taught it. Cut it here.",
+   "needs_a_person": false
+  },
+  {
+   "no": 59,
+   "phrase": "ة opens into ت: رسالة, then رسالتَيْنِ (missing from the list)",
+   "status": "on the sheet",
+   "where_on_sheet": "رسالة on Arabic pp. 7, 8, 14 and 31. «رسالتَينِ» and «الرسالتان» on p. 18",
+   "vowel_marks": "correct",
+   "note": "The sheet shows both forms. I found no good page to link for this spelling rule.",
+   "needs_a_person": false
+  },
+  {
+   "no": 60,
+   "phrase": "يومًا أو أسبوعًا أو شهرًا (second weather draft; missing from the list)",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not on the sheet. Ministry book, p. 22: «قد تكون يومًا أو أسبوعًا أو شهرًا»",
+   "vowel_marks": "correct",
+   "note": "The draft leaves out قد تكون. Without it these words do not join his sentence.",
+   "needs_a_person": false
+  },
+  {
+   "no": 61,
+   "phrase": "فصلًا أو سنة (second weather draft; missing from the list)",
+   "status": "teaching example, correct",
+   "where_on_sheet": "Not on the sheet. Ministry book, p. 22: «قد تكون فصلًا أو سنة»",
+   "vowel_marks": "correct",
+   "note": "Same point: it needs قد تكون.",
+   "needs_a_person": false
+  }
+ ],
+ "grammar_claims": [
+  {
+   "claim": "The end of the word tells you the pair's job. When the two do it, ـَانِ.",
+   "where": "Lesson 1, the one idea",
+   "verdict": "correct but incomplete",
+   "evidence": "A raised pair ends in ا and ن: https://almerja.com/reading.php?idm=3437 . But ـَانِ is not only for the doer. It also marks a pair that starts the sentence. His sheet prints two: «الولَدان يكتُبان الدرس» (Arabic p. 4) and «الطبيبان يُعالِجان المريض» (p. 5). His Ministry book prints «أمامك صورتان» (p. 22). A Grade 5 teacher's video page lists the pair as مبتدأ, خبر and فاعل, all with الألف: https://www.youtube.com/watch?v=M2CZiB4iB8o (the teacher's own text, not the textbook). It also marks the pair in a passive sentence: https://al-maktaba.org/book/31874/11549",
+   "fix": "Keep the rule. Add to “Careful wording”: “Every sentence in this lesson starts with its verb. A pair that comes first also ends in ـَانِ, but school calls it مبتدأ. So no screen says ـَانِ always means فاعل.”"
+  },
+  {
+   "claim": "When it is done to them, ـَيْنِ. ـَيْنِ also comes after words like إلى.",
+   "where": "Lesson 1, the one idea and “Careful wording”",
+   "verdict": "correct",
+   "evidence": "«فالمثنى يُرفعُ بالألف… ويُنصب ويجرُّ بالياء», with the example «وأحسنتُ إلى المجتهديْنِ»: https://almerja.com/reading.php?idm=3437",
+   "fix": ""
+  },
+  {
+   "claim": "You can't be sure yet. The clue is at the end of the word.",
+   "where": "Lesson 1, screen 1",
+   "verdict": "misleading",
+   "evidence": "اللَّاعِبَيْنِ is fully shown and heard, and its ending already settles it: the two were thanked (rule: https://almerja.com/reading.php?idm=3437). He just does not know the rule yet. The line sounds as if the sentence does not say.",
+   "fix": "“There is a clue at the end of the word. Let's find out what it means.”"
+  },
+  {
+   "claim": "Same two players. New job. New ending.",
+   "where": "Lesson 1, screen 2",
+   "verdict": "correct",
+   "evidence": "Same word, new job, new ending: https://almerja.com/reading.php?idm=3437 . Its place in the sentence changes too, and the line does not say so. See the finding on word order.",
+   "fix": ""
+  },
+  {
+   "claim": "They thanked the coach. The coach thanked them.",
+   "where": "Lesson 1, screen 2, “Help in English”",
+   "verdict": "correct",
+   "evidence": "English also changes the word with the job: they, then them. English uses them after a verb and after a small word such as “to”: https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc . ـَيْنِ has the same two uses in this lesson.",
+   "fix": "Make this the main English help, not a side note. Call it help, not a rule, because it does not fit every Arabic sentence. That it will click for him is an assumption."
+  },
+  {
+   "claim": "They got the thanks. School calls that مَفْعُولٌ بِهِ.",
+   "where": "Lesson 1, screen 3",
+   "verdict": "misleading",
+   "evidence": "مفعول به is the one the action was done to: «ما وقع عليه فعل الفاعل», https://grammairearabe.fr.gd/%26%231575%3B%26%231604%3B%26%231605%3B%26%231601%3B%26%231593%3B%26%231608%3B%26%231604%3B-%26%231576%3B%26%231607%3B.htm . “Got” also fits people who receive something. In the same p. 18 paragraph the two students get the gifts («فأرسل المدير العام الهَدِيَّتَين للطالبَينِ»), and they are not مفعول به. “That” is unclear too: the school word names the two players, not the thanks.",
+   "fix": "“The coach thanked them. School calls them” مَفْعُولٌ بِهِ."
+  },
+  {
+   "claim": "The books did it. School calls that فَاعِلٌ.",
+   "where": "Lesson 1, screen 3, right build",
+   "verdict": "correct but incomplete",
+   "evidence": "فاعل is the one who did the verb or is described by it. It usually comes after the verb: https://learning.aljazeera.net/ar/node/19675 . So the books are فاعل here. But in «الولَدان يكتُبان الدرس» (Arabic p. 4) the two boys do the writing and are مبتدأ, because they come first. All the pilot's sentences start with the verb, so the line is safe here.",
+   "fix": "“The books arrived. School calls them” فَاعِلٌ. Keep every example verb-first, and tell the adult why."
+  },
+  {
+   "claim": "That ending says someone did it to the books. Who did the arriving?",
+   "where": "Lesson 1, screen 3, when he builds ـَيْنِ",
+   "verdict": "misleading",
+   "evidence": "The draft promises that no screen says ـَيْنِ means the object. This line says it. After إلى the same ending is right and nobody did anything to them: https://almerja.com/reading.php?idm=3437",
+   "fix": "“That is the ‘them’ ending. Who did the arriving?” If they and them are not used: “That ending is not for the ones who did it. Who did the arriving?”"
+  },
+  {
+   "claim": "That ending is for many people. How many books?",
+   "where": "Lesson 1, screen 3, when he builds ـُونَ",
+   "verdict": "misleading",
+   "evidence": "The first half is right: this plural is for people («أن يكون لعاقل»): https://almerja.com/reading.php?idm=3475 . The question and the extra lights are wrong teaching. They tell him that more books would make ـُونَ right. Three books are كُتُب, never الكتابون.",
+   "fix": "Cut the و tile, its lights and this line. If it must stay: “That ending is for three or more people. These are books.”"
+  },
+  {
+   "claim": "You did the buying. School calls the books مَفْعُولٌ بِهِ.",
+   "where": "Lesson 1, screen 3, after a wrong build",
+   "verdict": "correct",
+   "evidence": "The doer is the small تُ. A teaching page parses the same kind of sentence that way («قرأت كتابين»): https://www.twinkl.com/teaching-wiki/almfwl-bh",
+   "fix": ""
+  },
+  {
+   "claim": "exactly two (الْمُثَنَّى)",
+   "where": "Lesson 1, screen 2",
+   "verdict": "correct",
+   "evidence": "The pair means two, made by adding ان or ين to the single word: https://www.youtube.com/watch?v=M2CZiB4iB8o (a Grade 5 teacher's text)",
+   "fix": ""
+  },
+  {
+   "claim": "Red with ا for the ones who do it. White and blue with ي for the ones it is done to.",
+   "where": "Lesson 1, screens 2 and 3",
+   "verdict": "correct",
+   "evidence": "Kit Room and Word Mine use the same colours (/tmp/claude-0/s/708339097026/scratchpad/wf1/kit-room-and-word-mine.html). The colour follows the job, not the letter.",
+   "fix": "Never colour المديرين or للطالبَينِ blue. They end in ـين, but they are not مفعول به."
+  },
+  {
+   "claim": "Penalty Shootout has four sentences with the object first, where the place of the word cannot help him.",
+   "where": "Lesson 1, the door",
+   "verdict": "correct",
+   "evidence": "/tmp/claude-0/s/708339097026/scratchpad/wf1/penalty-shootout.html, items t3-04 to t3-07. None of them has a pair, and they are in the last level. The object may really come before the doer: https://grammairearabe.fr.gd/%26%231575%3B%26%231604%3B%26%231605%3B%26%231601%3B%26%231593%3B%26%231608%3B%26%231604%3B-%26%231576%3B%26%231607%3B.htm",
+   "fix": ""
+  },
+  {
+   "claim": "رسالة opens its ة into ت and the ending joins.",
+   "where": "Lesson 1, after the game",
+   "verdict": "correct",
+   "evidence": "The sheet shows both forms: رسالة (Arabic pp. 7, 8, 14, 31), «رسالتَينِ» and «الرسالتان» (p. 18). I found no good page to link for this rule.",
+   "fix": ""
+  },
+  {
+   "claim": "It ends the same way, but nobody did anything to them. It comes after a small word. So ـين has a second use.",
+   "where": "Lesson 1, after the game",
+   "verdict": "correct but incomplete",
+   "evidence": "After إلى a pair and a plural both end in the letters ين: https://almerja.com/reading.php?idm=3437 . But they sound different, ـَيْنِ and ـِينَ, and the sheet does not mark المديرين. So nobody can say it “ends the same way” out loud.",
+   "fix": "Cut the line, or point at «للطالبَينِ» in the same paragraph. The sheet prints its fatha and kasra, so it is clearly a pair, and it is the same two students. Say: “Same two students. A small word joins the front: to them. So the ending is ـَيْنِ again.” Light up the لـ, because it is stuck to the word."
+  },
+  {
+   "claim": "The picture does not show exactly two principals, because the sheet's word has no vowels.",
+   "where": "Lesson 1, after the game",
+   "verdict": "correct",
+   "evidence": "Arabic p. 18, seen as a picture. Every other ـين word in the paragraph has a mark that shows pair or plural. المديرين has none.",
+   "fix": ""
+  },
+  {
+   "claim": "The answer is labelled Suggested answer, because there is no Arabic key.",
+   "where": "Lesson 1, after the game",
+   "verdict": "correct but incomplete",
+   "evidence": "There is no Arabic key in the project. But Arabic p. 22, question 4 (أ), item ١ prints a worked example: «مفعول به منصوب وعلامة نصبه الياء؛ لأنَّه جمع مذكَّر سالِم.» The draft's line is that line with مثنّى.",
+   "fix": "Label: “Suggested answer. Same pattern as the sheet's example on p. 22.”"
+  },
+  {
+   "claim": "سَقَطَتِ الْكَأْسَانِ: the verb has ت, and the ت takes kasra.",
+   "where": "Lesson 1, another day",
+   "verdict": "correct",
+   "evidence": "A silent letter takes kasra so it can join the next one: https://learning.aljazeera.net/es/node/675 . كأس is feminine: https://www.islamweb.net/ar/library/content/122/6984/%D9%83%D8%A3%D8%B3 (seen in the search result; I did not open the page).",
+   "fix": ""
+  },
+  {
+   "claim": "A short time is weather. A long time, like a whole season, is climate.",
+   "where": "Lesson 2, second draft, screen 2",
+   "verdict": "correct",
+   "evidence": "Ministry book, p. 22: «فترة زمنية قصيرة قد تكون يومًا أو أسبوعًا أو شهرًا» and «فترة زمنية طويلة قد تكون فصلًا أو سنة». File: /home/user/repo/handoff/reference/Ministry-Social-Studies-Grade-5-page-22.pdf",
+   "fix": ""
+  },
+  {
+   "claim": "The word stays الطَّقْس for a day, a week and a month. It becomes الْمُنَاخ at the whole summer.",
+   "where": "Lesson 2, second draft, screen 2",
+   "verdict": "correct",
+   "evidence": "This is exactly where the book draws the line (p. 22). The word is right. The sentence under it is not, because it says اليوم. See the findings.",
+   "fix": ""
+  },
+  {
+   "claim": "The longer we record, the clearer the pattern.",
+   "where": "Lesson 2, second draft, screen 2",
+   "verdict": "correct",
+   "evidence": "A fair explanation, not the book's words. The owner's note asks for it (/home/user/repo/handoff/reference/README.md, rule 3). The weather agency's own figures for Alexandria use a 30-year period: https://worldweather.wmo.int/en/city.html?cityId=1268",
+   "fix": ""
+  },
+  {
+   "claim": "The average over many years is climate.",
+   "where": "Lesson 2, first draft, screen 2. Still shown and spoken in test-scene-2.html",
+   "verdict": "misleading",
+   "evidence": "His book accepts a season or a year (p. 22). README rule 3 says not to say it must be many years. The guide has «متوسط». The key and the book do not.",
+   "fix": "Use the second draft's line everywhere: “A short time is weather. A long time, like a whole season, is climate.”"
+  },
+  {
+   "claim": "If he adds يومًا أو أسبوعًا أو شهرًا, or فصلًا أو سنة, that is right too.",
+   "where": "Lesson 2, second draft, after the game",
+   "verdict": "correct but incomplete",
+   "evidence": "The book has «قد تكون» before them (p. 22). Without it the words do not join his line.",
+   "fix": "Accept «لفترة زمنية قصيرة قد تكون يومًا أو أسبوعًا أو شهرًا» and «لفترة زمنية طويلة قد تكون فصلًا أو سنة»."
+  },
+  {
+   "claim": "مِنْ حَيْثُ الْحَرَارَةُ وَالرِّيَاحُ وَالْأَمْطَارُ, with raised endings.",
+   "where": "Lesson 2, the text of the two definition recordings in /home/user/repo/midterm/pilot/arabic.txt",
+   "verdict": "correct",
+   "evidence": "Most grammarians raise the word after حيث: https://www.nebrasselhaq.com/article/765 and https://al-maktaba.org/book/31874/5271",
+   "fix": ""
+  }
+ ],
+ "findings": [
+  {
+   "where": "Lesson 1, screen 1, and screen 3 when the noisy line comes back",
+   "problem": "The answer leaks before he looks at the ending. The English under the Arabic says “thanked … the two players”. In English that already means the two players were thanked.",
+   "evidence": "/home/user/repo/handoff/review/method-and-storyboards-draft.md, Lesson 1, screen 1. English is his strongest language (CLAUDE.md).",
+   "severity": "important",
+   "fix": "Remove the English sentence. Put a small word list beside the line instead: شَكَرَ = thanked · اللَّاعِبَيْنِ = the two players · الْمُدَرِّب = the coach. Change the spoken line to: “There is a clue at the end of the word. Let's find out what it means.”",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 1, screens 1 to 3",
+   "problem": "Word order can do the work instead of the ending. In every thanks sentence the doer comes first. On screen 2 the place and the ending change at the same moment. He can learn “the first one did it” and never look at the end. He would have to unlearn that.",
+   "evidence": "Draft, screens 2 and 3. Across 21 languages children do worse when word order and endings disagree: https://pubmed.ncbi.nlm.nih.gov/40773338/ . Most of that work is on younger children, so using it for him is an assumption.",
+   "severity": "important",
+   "fix": "On screen 3 give everyone both builds, not only after a mistake: وَصَلَ الْكِتَابَـ▢▢ إِلَى الْمَدْرَسَةِ and اِشْتَرَيْتُ الْكِتَابَـ▢▢. The pair stands right after the verb in both, so its place cannot help him. Both recordings exist. Use a random order. Before each build he taps who did it: the books, or you. Both builds must be right. After two tries on one, the scene shows it. Voice time: about 6 s more (70 to 76), or about 12 s more if “You did the buying. School calls the books مَفْعُولٌ بِهِ” stays.",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 1, screen 3, wrong build ـَيْنِ",
+   "problem": "“That ending says someone did it to the books” teaches that ـَيْنِ means the object. That is the false rule the draft promises never to say. It breaks as soon as he meets a pair after إلى or لـ.",
+   "evidence": "Draft, “Careful wording”, against screen 3. Rule: https://almerja.com/reading.php?idm=3437 . Arabic p. 18: «للطالبَينِ».",
+   "severity": "important",
+   "fix": "“That is the ‘them’ ending. Who did the arriving?” Or: “That ending is not for the ones who did it. Who did the arriving?”",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 1, screen 3, wrong build ـُونَ",
+   "problem": "The و tile teaches a second idea, the plural, and teaches it wrongly. “How many books?” and the extra lights say that three books would take ـُونَ. They never do.",
+   "evidence": "This plural is for people: https://almerja.com/reading.php?idm=3475 . The fatha already printed on الْكِتَابَـ cannot take ـُونَ either.",
+   "severity": "important",
+   "fix": "Cut the و tile, the extra lights and the 3.6 s line. This leaves two likely endings, so one lucky build is right about half the time. That is why he must tap who did it first, and get both builds right.",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 1, screen 3",
+   "problem": "“They got the thanks” is a loose meaning for مفعول به. Two students who get gifts also “got” something, and there they are not مفعول به. He would have to unlearn it in Word Mine.",
+   "evidence": "Arabic p. 18: «فأرسل المدير العام الهَدِيَّتَين للطالبَينِ». Word Mine says of للطالبين: “is who it was sent to”.",
+   "severity": "important",
+   "fix": "“The coach thanked them. School calls them” مَفْعُولٌ بِهِ. For the books: “The books arrived. School calls them” فَاعِلٌ.",
+   "confidence": "high"
+  },
+  {
+   "where": "The door of Lesson 1, into Kit Room",
+   "problem": "This is the biggest jump in the Arabic. He has learned two jobs and two endings. Kit Room's first page shows three jobs, مرفوع and منصوب, four kinds of word and six signs. The draft also skips Kit Room's old spoken lesson “because it explains the same idea again”. That is only half true. Its steps 3 and 4 teach the plural, which the later cards need.",
+   "evidence": "kit-room-and-word-mine.html, “How it works” and its table. /home/user/repo/Nile-City-Club-Grade-5.html, lesson “kit”, step 3 قَرَأَ الْمُعَلِّمُونَ الرِّسَالَتَيْنِ and step 4 كَرَّمَ الْمُدِيرُ الْمُعَلِّمِينَ.",
+   "severity": "important",
+   "fix": "On the first visit show only the two pair cards and only the مثنى row of the table. Add one line under the shirts: “Red shirt: مَرْفُوعٌ. Blue shirt: مَنْصُوبٌ.” Play the old lesson's steps 3 and 4 just before the first plural card. This changes a game a little, so it needs the owner's yes.",
+   "confidence": "high"
+  },
+  {
+   "where": "After the game, both lessons",
+   "problem": "The drafts never show the sheet's own instruction. If he does not know أعرب, he cannot start, even when he knows the answer.",
+   "evidence": "Arabic p. 18, group ب, question 2 (أ): «أعرب ما تحته خط.» Social Studies p. 6, question 7: «ما المقصود بالمصطلحات التالية». A search of both drafts finds neither. Today's pilot does say them (/home/user/repo/midterm/pilot/arabic.txt: aq1, aq2, wq1, wq2).",
+   "severity": "important",
+   "fix": "Print the sheet's line at the top of the school question, with short English under it. «أعرب ما تحته خط.» = “Say its job, its sign and why.” «ما المقصود بالمصطلحات التالية» = “What do these words mean?”",
+   "confidence": "high"
+  },
+  {
+   "where": "After the game, Lesson 1, and the table “How the Arabic grows”",
+   "problem": "His first full line brings words that no step teaches: علامة, نصبه, رفعه, and the letter names الياء and الألف. Until now he has only seen ي and ا as shapes. The table does not mention them.",
+   "evidence": "Draft table, rows “Game” and “After the game”, against the three card lines.",
+   "severity": "important",
+   "fix": "Add to the “Game” row: “ا gets its name, الألف. ي gets its name, الياء.” Put short English under each card line: “done to them” / “its sign is الياء” / “because it is a pair”.",
+   "confidence": "high"
+  },
+  {
+   "where": "After the game, Lesson 2",
+   "problem": "وصف, حالة, الجو and من حيث are never explained. He would copy sounds, not write an answer.",
+   "evidence": "Second draft, screens 1 to 3, use none of these words. Key p. 6, question 7.",
+   "severity": "important",
+   "fix": "Put short English under each strip: وصف حالة الجو = “what the weather is like” · من حيث الحرارة والرياح والأمطار = “its heat, wind and rain” · لفترة زمنية قصيرة = “over a short time”.",
+   "confidence": "high"
+  },
+  {
+   "where": "Another day, Lesson 1",
+   "problem": "He must write “the two trophies” with no choices, but كأس appears nowhere before this screen. A mistake would then test the word, not the ending.",
+   "evidence": "Phrase list: كأس first appears in rows 45 and 46.",
+   "severity": "important",
+   "fix": "Show one trophy with its word first: كَأْس. Then two trophies fall, and he writes the pair.",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 2, second draft, screen 2, the stops “1 week” and “1 month”",
+   "problem": "The word above rightly stays الطَّقْس. But the only weather sentence says الْيَوْمَ, “today”. Under 7 or 30 squares the words and the picture disagree. He may learn that weather means only today. The draft does not say what the sentence does at these stops.",
+   "evidence": "/home/user/repo/handoff/review/weather-storyboard-draft-2.md, screen 2. Book p. 22: a day, a week or a month.",
+   "severity": "important",
+   "fix": "Show الطَّقْسُ مُمْطِرٌ الْيَوْمَ only at the first stop. At the week and the month show only the word الطَّقْس. No new recording.",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 2, second draft, screen 3, the sentence",
+   "problem": "الْمُنَاخُ دَافِئٌ مُمْطِرٌ شِتَاءً عَلَى السَّاحِلِ الشَّمَالِيِّ is the hardest line in the lesson. It has four new words, runs for 6.1 s, and plays while the picture is moving. دَافِئٌ (warm) has no picture.",
+   "evidence": "Second draft, screen 3. The screen 2 sentences have only مُمْطِرٌ, جَافٌّ, عَادَةً and الصَّيْفِ to learn.",
+   "severity": "important",
+   "fix": "Use the frame he already knows: الْمُنَاخُ هُنَا مُمْطِرٌ شِتَاءً. One new word, and شتاءً is printed in his book, p. 22. Do not add عَادَةً, because most of the winter squares are dry. New recording. I wrote this sentence, so it needs a teacher's yes.",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 2, second draft, screen 3, the winter wall",
+   "problem": "The voice says مُمْطِرٌ (rainy) over a wall where 61 of 91 squares are sunny. He could look at the whole winter and fairly choose the shade. The first draft warned about this: “If a square were one day, the north coast would look dry.”",
+   "evidence": "Second draft, screen 3: 30 of 91 squares are blue. First draft, “Why a square is a month”.",
+   "severity": "important",
+   "fix": "Light up the wet weeks as well as the wet days. Each of the 13 columns with any rain gets a blue frame. Then the picture says what the voice says: “almost every week”.",
+   "confidence": "medium"
+  },
+  {
+   "where": "Lesson 1, the voice for the school answer",
+   "problem": "The draft shows the long answer but lists no recording for it. The two old recordings say the short form. Playing them would put different words in his ear and on his page.",
+   "evidence": "arabic.txt: object = مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ لِأَنَّهُ مُثَنًّى, agent = فَاعِلٌ مَرْفُوعٌ بِالْأَلِفِ لِأَنَّهُ مُثَنًّى. A search of the 283 recordings in the full game finds none with مرفوع.",
+   "severity": "important",
+   "fix": "Record both long lines: مَفْعُولٌ بِهِ مَنْصُوبٌ، وَعَلَامَةُ نَصْبِهِ الْيَاءُ، لِأَنَّهُ مُثَنًّى. and فَاعِلٌ مَرْفُوعٌ، وَعَلَامَةُ رَفْعِهِ الْأَلِفُ، لِأَنَّهُ مُثَنًّى. Do not use the two old ones here.",
+   "confidence": "high"
+  },
+  {
+   "where": "Test scene 2, the shirts",
+   "problem": "The two letters he must learn are hard to read. ا alone in a white circle looks like the number 1. The two dots of ي fall outside the circle, so it looks like ى.",
+   "evidence": "/home/user/repo/handoff/review/test-scenes/test-scene-2.html and scene-2-pictures.png, seen as pictures.",
+   "severity": "important",
+   "fix": "Print the joined shapes ـا and ـيـ, larger. Move ي up so both dots sit inside the circle.",
+   "confidence": "high"
+  },
+  {
+   "where": "Test scene 2, the English under the weather sentences",
+   "problem": "The English leaves out the two words he is there to learn. It says “It is raining today.” under الطَّقْسُ… and “It is usually dry here in summer.” under الْمُنَاخُ…",
+   "evidence": "test-scene-2.html, the two lines under the sentences.",
+   "severity": "important",
+   "fix": "“The weather is rainy today.” and “The climate here is usually dry in summer.”",
+   "confidence": "high"
+  },
+  {
+   "where": "Question bank, not the draft: /home/user/repo/midterm/bank/ar18.json, items[1], and ar19.json, items[1]",
+   "problem": "Both state a reading the sheet does not print: «المديرَيْنِ … لأنه مثنّى». It could just as well be a plural. This breaks the project rule never to invent an Arabic reading.",
+   "evidence": "Arabic pp. 17, 18 and 19: المديرين has no vowels. Pair and plural both take ي after إلى: https://almerja.com/reading.php?idm=3437",
+   "severity": "important",
+   "fix": "Until a teacher decides, print المديرين bare and stop before the reason: «المديرين: اسم مجرور بعد إلى، وعلامة جرّه الياء.» That much is true for both readings. The wording is mine, so it needs a teacher's yes.",
+   "confidence": "high"
+  },
+  {
+   "where": "Question bank, not the draft: /home/user/repo/midterm/bank/ss7.json, items[0]",
+   "problem": "The stored answer is not the key's answer. It is a shorter sentence: «الطقس يصف حالة الجو لفترة قصيرة، والمناخ يصفها لفترة طويلة.»",
+   "evidence": "Social Studies key p. 7, question 8, item ١ prints both full definitions.",
+   "severity": "important",
+   "fix": "Use the key's words: «الطقس : وصف حالة الجو من حيث الحرارة والرياح والأمطار لفترة زمنية قصيرة . المناخ : وصف حالة الجو من حيث الحرارة والرياح والأمطار لفترة زمنية طويلة .» Keep the short sentence as the explanation. The owner decides.",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 1, after the game, the line about المديرين",
+   "problem": "The second use of ـين is taught with the one word nobody can read for sure. It is also the longest spoken line in the lesson, 7.9 s.",
+   "evidence": "Arabic p. 18. The same paragraph prints «للطالبَينِ» with fatha and kasra, clearly a pair, and the same two students.",
+   "severity": "minor",
+   "fix": "Cut it from the first day. If it stays, say it after he has written and point at «للطالبَينِ»: “Same two students. A small word joins the front: to them. So the ending is ـَيْنِ again.” Leave المديرين alone.",
+   "confidence": "high"
+  },
+  {
+   "where": "Lesson 1, the door and the school question",
+   "problem": "Bare words can be misread. كتب can be كُتُب, “books”, right after the two books. وصلت can be “I arrived”, right after “I bought”.",
+   "evidence": "Draft, the door and the school question. That he would misread them is an assumption.",
+   "severity": "minor",
+   "fix": "On his screens print كَتَبَ الطَّالِبَانِ رِسَالَتَيْنِ and وَصَلَتِ الرِّسَالَتَانِ with marks. Leave only المديرين bare.",
+   "confidence": "medium"
+  },
+  {
+   "where": "Lesson 1, screen 2",
+   "problem": "The coach's word changes too: الْمُدَرِّبَ becomes الْمُدَرِّبُ. This is right, but it is a second change at the same moment as the one that matters. In the test scene the start line also shows both nouns with fatha, which is not a finished sentence.",
+   "evidence": "Phrases 19 and 21. test-scene-2.html: the start line has اللَّاعِبَ and الْمُدَرِّبَ.",
+   "severity": "minor",
+   "fix": "Do not animate the coach's mark. In the test scene leave the last marks off until the ending arrives. Give the adult one line: “One person shows the job with a small mark. A pair shows it with letters.”",
+   "confidence": "medium"
+  },
+  {
+   "where": "Lesson 1, screens 1 to 3, the spoken lines",
+   "problem": "The same thing gets different names: “the end of the word”, “the end of their name”, “that ending”, “which letters”. “Name” can make him think of a person's name.",
+   "evidence": "Draft, spoken lines on screens 1, 2 and 3.",
+   "severity": "minor",
+   "fix": "Always say “the end of the word”. On screen 2: “The two players thank the coach. Listen to the end of the word for them.”",
+   "confidence": "medium"
+  },
+  {
+   "where": "Lesson 2, second draft, screen 3, the two tags",
+   "problem": "There are three pictures and two tags. فترة زمنية قصيرة is right for both Today and This week. The draft does not say that both count.",
+   "evidence": "Second draft, screen 3. Book p. 22: a day or a week is a short time.",
+   "severity": "minor",
+   "fix": "Accept فترة زمنية قصيرة on Today or on This week. Only The whole winter takes فترة زمنية طويلة.",
+   "confidence": "high"
+  },
+  {
+   "where": "Another day, Lesson 2",
+   "problem": "The next-day check has no Arabic in it. It checks the idea but not the two words he must know.",
+   "evidence": "Second draft, “Another day”: English only.",
+   "severity": "minor",
+   "fix": "Before anything is shown, he writes one word from memory under each picture: الطقس under the snowy morning, المناخ under the whole winter.",
+   "confidence": "medium"
+  },
+  {
+   "where": "Test scene 2, and the hint in /home/user/repo/midterm/bank/ss6.json, items[11]",
+   "problem": "The replaced climate rule is still alive. The scene says “The average over many years is climate.” The hint says “use observations from many years”.",
+   "evidence": "README rule 3: do not say climate must be many years. Book p. 22: a season or a year.",
+   "severity": "minor",
+   "fix": "Scene: “A short time is weather. A long time, like a whole season, is climate.” Hint: “Climate looks at a long time, such as a season or a year. Look for the Arabic word meaning long.”",
+   "confidence": "high"
+  }
+ ],
+ "school_answer_check": "Yes, I would accept all four lines as full answers.\n\nTHE TWO ARABIC LINES\n«مفعول به منصوب، وعلامة نصبه الياء، لأنه مثنّى» and «فاعل مرفوع، وعلامة رفعه الألف، لأنه مثنّى».\n\nEvidence:\n- The sheet prints a worked example on Arabic p. 22, question 4 (أ), item ١: «مفعول به منصوب وعلامة نصبه الياء؛ لأنَّه جمع مذكَّر سالِم.» It asks for the sign and the reason «كالمثال». The first line is that example with مثنّى in place of the plural.\n- The second line follows the same pattern. The sheet does not print it. I did not see مرفوع on any page.\n- Both lines match the bank (ar18.json, items[13] and items[14]).\n- A Grade 5 teacher's video page gives both lines for the pair, almost word for word, even for the word رسالتين: https://www.youtube.com/watch?v=M2CZiB4iB8o . It is the teacher's own text, not the textbook.\n- The short form «مفعول به منصوب بالياء لأنه مثنى» is also used in teaching. One page uses both forms side by side: https://www.twinkl.com/teaching-wiki/almfwl-bh\n\nJudgement:\n- Teach the long form, because the sheet prints it. The short form has the same three facts, so most teachers would probably accept it.\n- If he leaves out «لأنه مثنّى», the reason is missing, and p. 22 asks for the reason. I would not call that a full answer.\n- I found no marking scheme, so the marks for each part are uncertain.\n\nTHE TWO WEATHER LINES\nEvidence:\n- They match the key word for word (Social Studies key p. 6, question 7, items ٤ and ٥).\n- For p. 7, question 8, item ١ the question asks about time only, but the key prints both full definitions. So he should be able to write both.\n\nJudgement:\n- Adding the book's «قد تكون يومًا أو أسبوعًا أو شهرًا» or «قد تكون فصلًا أو سنة» is right.\n- The book's own definition has no heat, wind and rain. A teacher would probably accept it. The key has all three, so he should write them.\n- The guide's «متوسط أحوال الجو» would probably be accepted too, but it is not the sheet's wording.",
+ "differences_between_guide_and_key": [
+  {
+   "topic": "Weather: the definition",
+   "sheet_key": "«وصف حالة الجو من حيث الحرارة والرياح والأمطار لفترة زمنية قصيرة .» (key p. 6, question 7, item ٤, and p. 7, question 8, item ١)",
+   "guide": "«الطقس حالة الجو خلال مدة قصيرة» (book p. 37, question 9, part ٢)",
+   "note": "The key says “a description of”. The guide leaves it out. The Ministry book, p. 22, has it."
+  },
+  {
+   "topic": "Climate: description or average",
+   "sheet_key": "«وصف حالة الجو من حيث الحرارة والرياح والأمطار لفترة زمنية طويلة .» (key p. 6, question 7, item ٥, and p. 7, question 8, item ١)",
+   "guide": "«المناخ متوسط أحوال الجو خلال مدة طويلة» (book p. 37, question 9, part ٢)",
+   "note": "Only the guide says “average”. The Ministry book, p. 22, says «وصف حالة الجو خلال فترة زمنية طويلة قد تكون فصلًا أو سنة.» The README records this one as settled. My task text still had the older line, “average over many years”."
+  },
+  {
+   "topic": "Heat, wind and rain",
+   "sheet_key": "In both definitions: «من حيث الحرارة والرياح والأمطار»",
+   "guide": "Not in its weather or climate answer. It uses the same words for a climate region: «منطقة تتشابه في خصائصها المناخية من حيث الحرارة والرياح والأمطار» (general review, question 5, item ٣)",
+   "note": "The Ministry book, p. 22, has the same words in the robot's speech bubble, not in the definitions."
+  },
+  {
+   "topic": "Words for the time",
+   "sheet_key": "«لفترة زمنية»",
+   "guide": "«خلال مدة»",
+   "note": "The Ministry book has «خلال فترة زمنية». The meaning is the same."
+  },
+  {
+   "topic": "How long is short, how long is long",
+   "sheet_key": "No length given",
+   "guide": "No length given",
+   "note": "Only the Ministry book gives lengths: a day, a week or a month; a season or a year. Match Weather uses these."
+  },
+  {
+   "topic": "What the khamsin winds do",
+   "sheet_key": "«اصابة الإنسان ببعض أمراض الجهاز التنفسي وتضر بالمحاصيل الزراعية .» (key p. 6, question 6, item ٦)",
+   "guide": "«قد تثير أتربة رياح الخماسين الحساسية وأمراض الجهاز التنفسي» (book p. 29, (هـ), part ٢)",
+   "note": "The key adds harm to crops. The guide adds allergy. It is not in either lesson, but it matters for the games."
+  },
+  {
+   "topic": "Why the seasons change",
+   "sheet_key": "The Earth's trip round the Sun: «تعاقب الفصول الأربعة» (key p. 5, question 6, item ١)",
+   "guide": "The trip round the Sun «مع ميل محورها» (book p. 29, (ج), part ١; also pp. 28 and 37)",
+   "note": "The guide adds the tilt of the Earth's axis. The key does not mention it."
+  },
+  {
+   "topic": "Name of the desert climate region",
+   "sheet_key": "«الصحراوي» (key p. 1, map item ٦)",
+   "guide": "«الإقليم الصحراوي الحار» (book pp. 28 and 29)",
+   "note": "The guide adds “hot”."
+  },
+  {
+   "topic": "The Sun over the Tropic of Capricorn",
+   "sheet_key": "«يحل فصل الشتاء .» (key p. 6, question 6, item ٥)",
+   "guide": "Winter begins then (book p. 28, question ٣). Its general review, question 6, item ٣, describes cold, rain and snow",
+   "note": "They agree that it is winter. The longer answer may belong to another question, because the guide does not print its questions. Uncertain."
+  },
+  {
+   "topic": "Checked, no difference: snow on Mount Saint Catherine",
+   "sheet_key": "In winter, not summer (key p. 3, question 3, item ٧)",
+   "guide": "In winter (book pp. 22 to 24, and p. 37, question 5, item ٢)",
+   "note": "They agree. The Ministry book's pictures on p. 22 agree too."
+  }
+ ],
+ "recordings_a_person_must_hear": [
+  {
+   "what": "شَكَرَ الْمُدَرِّبُ اللَّاعِبَيْنِ (ar-pilot-thank), clean and with crowd noise",
+   "why": "The whole lesson hangs on this ending. It must sound “ayn”, never “een”. The noise must not cover it. The moment the picture changes was set by loudness, not by ear, so someone must check that it matches."
+  },
+  {
+   "what": "شَكَرَ اللَّاعِبَانِ الْمُدَرِّبَ (new)",
+   "why": "“aan” must be as clear as “ayn” in the other sentence, or he cannot hear the difference."
+  },
+  {
+   "what": "لَاعِبٌ. لَاعِبَانِ. الْمُثَنَّى (ar-pilot-dual)",
+   "why": "الْمُثَنَّى must end in “aa”, not “ee”. Computer voices can mix up ى and ي."
+  },
+  {
+   "what": "وَصَلَ الْكِتَابَانِ إِلَى الْمَدْرَسَةِ and اِشْتَرَيْتُ الْكِتَابَيْنِ (ar-pilot-books, ar-pilot-bought)",
+   "why": "These are the two builds. “aan” and “ayn” must be clear. The second must start with “ish”."
+  },
+  {
+   "what": "مَفْعُولٌ بِهِ and فَاعِلٌ (new)",
+   "why": "These are his first two school words. They must be slow and clear, with no odd stop between مَفْعُولٌ and بِهِ."
+  },
+  {
+   "what": "The two long school lines, if they are recorded",
+   "why": "They must match the words he writes. The old recordings, agent and object, say the short form and must not play here."
+  },
+  {
+   "what": "أَعْرِبْ الرِّسَالَتَانِ (aq2), if it is used again",
+   "why": "Read without a stop it needs a kasra: أَعْرِبِ. With a clear stop after أعرب it is fine as it is."
+  },
+  {
+   "what": "سَقَطَتِ الْكَأْسَانِ and أَمْسَكْتُ الْكَأْسَيْنِ (ar-pilot-fell, ar-pilot-caught)",
+   "why": "The first must join as “saqatati l-ka'saan”. The small catch in كأس must be heard."
+  },
+  {
+   "what": "الطَّقْسُ مُمْطِرٌ الْيَوْمَ and الطَّقْسُ مُشْمِسٌ الْيَوْمَ",
+   "why": "The joining sound is easy to get wrong: “mumtiruni l-yawm”, “mushmisuni l-yawm”."
+  },
+  {
+   "what": "الْمُنَاخُ هُنَا جَافٌّ عَادَةً فِي الصَّيْفِ (ar-pilot-years)",
+   "why": "“munaakh” with “u”, and a double “f” in جَافٌّ."
+  },
+  {
+   "what": "The north-coast sentence, or the shorter one that replaces it",
+   "why": "If the long one stays, check that it can be followed at his level. If the short one is used, a teacher must first say yes to الْمُنَاخُ هُنَا مُمْطِرٌ شِتَاءً."
+  },
+  {
+   "what": "The two time tags and the two full definitions (ar-pilot-pTime, ar-pilot-pLong, and the short and long definitions)",
+   "why": "قصيرة and طويلة are the only difference between the two answers. They must be the clearest words."
+  },
+  {
+   "what": "المديرين, in any recording",
+   "why": "No voice should read it until a teacher decides between الْمُدِيرَيْنِ and الْمُدِيرِينَ. A voice has to choose one."
+  }
+ ],
+ "cuts": [
+  {
+   "what": "The و tile, the extra lights and “That ending is for many people. How many books?” (Lesson 1, screen 3)",
+   "why": "It is a second idea, the plural, and it is taught wrongly. It saves 3.6 s. Plural Crafting teaches the plural."
+  },
+  {
+   "what": "The English sentence under the noisy line, “thanked … the two players”",
+   "why": "It gives the answer away. A small word list gives the same help."
+  },
+  {
+   "what": "The 7.9 s line about المديرين, from the first day",
+   "why": "It does not teach the one idea, and it uses a word with an uncertain reading. If it stays, one short line about «للطالبَينِ» is enough, after he has written."
+  },
+  {
+   "what": "The long north-coast sentence, 6.1 s (Lesson 2, screen 3)",
+   "why": "Four new words while the picture moves. The shorter sentence says what the wall shows."
+  },
+  {
+   "what": "“You did the buying. School calls the books مَفْعُولٌ بِهِ”, about 5 s, if time is short",
+   "why": "He has already heard مَفْعُولٌ بِهِ on the same screen. The ending he built is the point."
+  },
+  {
+   "what": "The optional question from p. 7, on the first day",
+   "why": "The key's answer is the same two lines he has just written. Move it to another day."
+  }
+ ],
+ "keep": [
+  {
+   "what": "The same two players in both sentences, with only the end of their word changing",
+   "why": "This is the one idea, shown and heard at the same moment."
+  },
+  {
+   "what": "وَصَلَ الْكِتَابَـ▢▢ and اِشْتَرَيْتُ الْكِتَابَـ▢▢",
+   "why": "The pair stands in the same place in both. Only the job and the ending change. This is the fairest test in the lesson."
+  },
+  {
+   "what": "“The coach thanked them”",
+   "why": "English makes the same change, from they to them. It is the best bridge for a child who thinks in English. That it will work for him is an assumption."
+  },
+  {
+   "what": "“exactly two”, with one player becoming two",
+   "why": "It is correct, and it stops him thinking that the pair means many."
+  },
+  {
+   "what": "One school word for each answer, then the questions “What did the two students write?” and “What arrived?”",
+   "why": "The meaning comes first and the school word second. These questions find the job without a grammar term."
+  },
+  {
+   "what": "The three-part card: job, sign, reason",
+   "why": "It has the same parts, in the same order, as the sheet's own example on p. 22."
+  },
+  {
+   "what": "The label “Suggested answer”, and no number of principals in the picture",
+   "why": "Both are honest about what the sheet does not print."
+  },
+  {
+   "what": "The four stops on the wall, with the word changing only at the whole summer",
+   "why": "It matches the Ministry book, p. 22, exactly, and prepares him for Match Weather."
+  },
+  {
+   "what": "Two opposite places: a dry summer with one wet day, and a wet winter with one sunny day",
+   "why": "He cannot learn “weather is rain, climate is dry”."
+  },
+  {
+   "what": "“It never rains” turning into “It usually doesn't rain”, with عَادَةً in the Arabic",
+   "why": "One word carries the idea in both languages."
+  },
+  {
+   "what": "The two definitions with only the last strip changing",
+   "why": "The two answers differ in one word, قصيرة or طويلة. He learns one line and gets both."
+  }
+ ],
+ "summary": "None of the 56 phrases is wrong. 29 are on the sheet or its key, 25 are correct teaching examples, and 2 are uncertain. I added five that the list missed. All vowel marks are correct.\n\nThe two uncertain rows are one word: المديرين. The sheet prints no vowels, so it could be a pair or a plural. A teacher must decide.\n\nThe Arabic is sound. The teaching around it has problems, but none is a blocker. These matter most:\n1. English under the noisy line, and word order, give the answer before he looks at the ending. Give everyone both builds on screen 3, random order, both right.\n2. Three spoken lines teach something he would have to unlearn: “someone did it to the books”, “got the thanks”, and “How many books?”.\n3. Kit Room's first page is too big a jump.\n4. The sheet's own word أعرب is never shown. The words in the written lines are not taught either.\n5. The second weather draft matches the Ministry book, p. 22. But its sentence says “today” under a week or a month, and its winter wall looks mostly sunny while the voice says “rainy”.\n\nTwo old problems are in the question bank, not in the draft: a vowelled المديرَيْنِ, and an answer on p. 7 that differs from the key.\n\nTwo instructions disagree. My task text says to explain climate as the average over many years. The newer README says not to say “many years”. I followed the README and the book page.\n\nLimits: I read the text of the recordings but did not hear them. I found no marking scheme. New Arabic sentences of mine are marked as needing a teacher's yes."
+}
