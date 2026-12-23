@@ -1,19 +1,24 @@
 # pair
-Checked: school questions partial · answers partial (grammar checked; Ministry source not checked) · choices yes (pair.js) · facts partial · Arabic yes (source text, not audio) · meaning yes · missing partial
-Pages opened: Arabic.pdf 17, 18, 22 (rendered images). B01 Arabic: not checked (local Begoodboy has no valid HEAD/books). No official Arabic key. Read pair.js and Arabic entries in handoff/review/final-voice-lines.json; no lesson folder.
+
+Reviewed against the read-only nile-latest snapshot, round 2 (2026-12-23). Existing sheet/key PDFs are byte-identical to the first-round copies. Checked: school questions and choices (target items) · answers (key or grammar rule) · facts (cited Ministry pages) · Arabic and meaning (source text) · missing (target/related items, not exhaustive). Actual recorded audio not checked.
+
+Pages opened visually: Arabic.pdf 17, 18, 22 (first-round sheet images; unchanged); B01 ministry Arabic printed 15, 76 (PDF page = printed + 1, verified from page footers). No official Arabic sheet key.
+
+## Ministry verification
+The book p. 76 (PDF 77) explicitly gives yaa as the accusative sign for a dual object; p. 15 identifies the subject as nominative and the object by its role. The sheet p. 22 supplies the model for the dual nominative alif. The pair strips correctly distinguish the cases. The book pages do not themselves give a full rule for the genitive dual or the nominative dual sign.
 
 ## Wrong
-Nothing found in the checked subject/object answers. The two signs and reasons agree with the dual forms in the questions.
+Nothing found.
 
 ## Doubtful
 | Where | It says | Why I doubt it | Source |
-|---|---|---|---|
-| pair.js: q1/q2/q3, pairSheet | Short excerpts of the passage | The correct target words and page numbers are present, but these are excerpts, not the complete printed question/passage. Make clear that the surrounding passage is omitted if exact reproduction is required. | Arabic.pdf 17–18, weekly evaluation 7, Q2(A) |
-| final-voice-lines.json, Build the ending / fresh tasks | "You bought the two books" / "You saw them" alongside اِشْتَرَيْتُ and رَأَيْتُ | The Arabic verbs are first-person singular ("I bought"/"I saw"). The English is defensible as an instruction to the child acting out the scene, not as a literal translation. The on-screen pairLines.buy.en correctly says "I bought". | pair.js pairLines.buy/pensSeen; Arabic.pdf 17–18 Q2 for the grammatical context |
+| --- | --- | --- | --- |
+| pair.js pairSheet / q1–q3 | Passage excerpts rather than complete passage. | The sheet asks extraction from the preceding passage; these are excerpts, not an exact reproduction of the full exercise. | Arabic.pdf pp. 17–18 Q2 |
+| final-voice-lines.json, build/fresh | You bought / you saw alongside first-person Arabic. | Defensible as instructions addressed to the player, not literal translations. On-screen I bought is correct. | pair.js pairLines; Arabic.pdf pp. 17–18; Ministry p. 76 |
 
 ## Not explained yet
 | Sheet page · task | What the child would still need |
-|---|---|
-| 18 · weekly evaluation 7, group A Q2(B)(4) | Extract a dual from the passage and parse it. The lesson parses selected examples, but does not require locating a dual independently in the full passage. This is a transfer/coverage gap rather than a wrong answer. |
+| --- | --- |
+| 18 · Q2(B)(4) | Independently extract and parse a dual from the full passage. |
 
-Other sheet pages and the Ministry rule page: not checked; the full-sheet missing-task inventory is incomplete. The extra genitive example at pairScreens.day is not a worked parsing answer. No source page has been copied into this repository.
+No lesson implementation changes. Counts reflect active findings only; previously corrected wording is not counted.
