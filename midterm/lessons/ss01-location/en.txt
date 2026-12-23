@@ -1,0 +1,15 @@
+ss01Guess|How can a pilot point to Egypt on a ball with no street names?
+ss01Lat|First, flat rings go around the ball. The middle one is huge, and the rings shrink toward the poles.
+ss01Lon|Next, standing lines run from pole to pole. Greenwich is the main line at zero degrees.
+ss01Big|Which flat ring is the biggest one on the globe?
+ss01BigNo|Look at the middle of the ball. The widest ring sits right at zero degrees.
+ss01BigYes|Yes, the Equator cuts the globe into two equal halves.
+ss01Stand|Which main line stands straight up from the North Pole to the South Pole?
+ss01StandNo|The Equator lies flat around the middle. Look for the green line going pole to pole.
+ss01Done|That crossing grid lets you pin any place on Earth.
+ss01Fresh|Look at the glowing flat ring passing right across south Egypt. What is it called?
+ss01FreshNo|Greenwich stands straight up west of Egypt. This glowing line lies flat across south Egypt.
+ss01FreshYes|Right, the Tropic of Cancer crosses south Egypt.
+ss01Means|The school asks what latitude circles are.
+ss01Strips|Write the answer in three short strips.
+ss01Later|The sheet asks for the biggest main latitude circle. Write its name and why it is the biggest.
