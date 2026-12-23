@@ -136,12 +136,13 @@ const screens={
    if(k==='drain'&&!ok){
     // The right piece for no reason he can point to. His picture opens wide, and he picks again.
     L.keep(d=>{d.run.wrong=true});slips++;const n=on;await L.wait(300,{before:()=>open(n)})
-    L.say(`${n===1?'1 day':'7 days'}. No rain here. What told you to build a drain?`)
+    const why=()=>L.say(`${n===1?'1 day':'7 days'}. No rain here. What told you to build a drain?`)
+    why()
     if(slips>1)card(LONG).classList.add('pkLit')
-    trust();if(slips>1)[1,7].forEach(x=>{card(x).disabled=true});return
+    trust();pairBeat=why;if(slips>1)[1,7].forEach(x=>{card(x).disabled=true});return   // Again says the reason again. It must not take his new choice away.
    }
    await t.season(k)
-   if(k==='sprinkler'){L.keep(d=>{d.run.wrong=true});slips++;await L.play('en-skyFlood');if(slips>1)card(LONG).classList.add('pkLit');trust();return}
+   if(k==='sprinkler'){L.keep(d=>{d.run.wrong=true});slips++;await L.play('en-skyFlood');if(slips>1)card(LONG).classList.add('pkLit');trust();pairBeat=()=>L.play('en-skyFlood');return}
    await L.play('en-skyDrain');L.next('Next '+icon('next',19),labels)
   })
   const labels=()=>{

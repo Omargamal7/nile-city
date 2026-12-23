@@ -13,4 +13,4 @@ ar09FreshNo|The hello is there. Look at the last line.
 ar09FreshYes|Yes. Without a name, nobody knows who wrote it.
 ar09Means|Write a formal letter to the headteacher. Ask for a school trip to the High Dam.
 ar09Strips|Use the polite words. Then add your own reason in the middle.
-ar09Later|Write to the student supervisor about a problem in the school yard. Give your idea to solve it.
+ar09Later|Write to the student supervisor about a problem in the school yard. Give your idea to solve it. About seventy words.

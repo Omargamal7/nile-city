@@ -3,8 +3,8 @@ ar04Guess|The headteacher gives them medals. Which one will he use?
 ar04Did|The teachers read it. They did it, so their word ends with waw and noon.
 ar04Got|Now the medals land on them. The waw turns into a yaa.
 ar04Coach|The coach advises the players. Pick the ending.
-ar04Oops|Now the players advise the coach! The advice must land on them.
-ar04Off|The officials praised the letters. Who did the praising? Pick their ending.
+ar04Oops|That ending says the players give the advice! But the advice must land on them.
+ar04Off|The officials praised the two writers' work. Who did the praising? Pick their ending.
 ar04OffNo|The officials did it. Nobody praised them.
 ar04Done|They did it: waw. It landed on them: yaa.
 ar04Fresh|The pupil thanked the teachers. Pick the ending.

@@ -4,7 +4,7 @@ const rows={
  where:['في القرية','in the village','start'],
  open:['كان يومًا مختلفًا','it was a different day','start'],
  story:['لعبت في الحقول مع أولاد عمي','I played in the fields with my cousins','mid'],
- feel:['كانت زيارة جدتي يومًا لا يُنسى','a day I will never forget','last'],
+ feel:['كانت زيارة جدتي يومًا لا يُنسى','visiting my grandmother was a day I will never forget','last'],
  name:['آدم','Adam','last']
 }
 const steps=[[['when','where'],'en-ar10When','ar-ar10P1','<span lang="ar">الزمان والمكان</span><br>when and where'],[['open','story'],'en-ar10Story','ar-ar10P2','<span lang="ar">الموضوع</span><br>the story'],[['feel','name'],'en-ar10Feel','ar-ar10P3','<span lang="ar">الجملة الختامية</span><br>the last line']]

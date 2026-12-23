@@ -5,7 +5,7 @@ ar06TapWhen|The tourists travel to Aswan. When? Tap the word that tells you.
 ar06Ask1|Ask when. Which word answers?
 ar06Aswan|Aswan is where they go. Now ask: when do they go?
 ar06Yes1|Yes. In winter.
-ar06TapWhere|The bus stop is near the square. Where exactly? Tap the word that puts it there.
+ar06TapWhere|Where is the bus stop? Tap the word that puts it there.
 ar06Ask2|That is the thing itself. Which word puts it in its place?
 ar06Square|The square is another thing. Which word says where the bus stop is?
 ar06Done|It tells when or where, so it gets the line on top.

@@ -6,7 +6,7 @@ ar02Look|Look at the last two letters. The line slips off this ending.
 ar02Yes|Yes. These two letters send the line below.
 ar02Land|The farmer watered the land. Where does the line go now?
 ar02Not|This word does not have those two letters. Here the line can stay on top.
-ar02Done|With those two letters, the line goes below. Without them, it stays on top.
+ar02Done|This plural ends in two special letters, so its line goes below. The land is one thing, so its line stays on top.
 ar02Fresh|The girls read the magazines. Where does the line go on the last word?
 ar02Means|The educated person speaks different languages. Take out the plural that has its line below.
 ar02Strips|Four small parts: the word, its job, its sign, and why.
