@@ -10,3 +10,4 @@ None confirmed within the checked sources. This is not a complete sign-off: the 
 | ss03b-daynight | 0 | 0 | 0 | Partial; see individual report |
 | ar01-object | 1 | 1 | 0 | Partial; see individual report |
 | ar02-feminine-plural | 1 | 0 | 0 | Partial; see individual report |
+| ar04-masculine-plural | 2 | 1 | 1 | Partial; see individual report |
