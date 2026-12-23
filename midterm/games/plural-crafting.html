@@ -1370,6 +1370,43 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* Compact framed workbench. All information is available without audio. */
+    [hidden]{display:none!important}
+    body.club .container{width:min(100% - 12px,760px);margin:6px auto}
+    #clubBar button,.cbPanel button{min-height:44px}
+    body.club .stage-card{padding:8px;gap:6px;border-width:2px}
+    body.club .stage-head{min-height:0;justify-content:center}
+    body.club .stage-tag{font-size:11px;padding:2px 6px}
+    body.club .prompt-box{padding:4px 7px}
+    body.club .prompt-ar{font-size:clamp(17px,3vw,23px);line-height:1.45}
+    body.club .prompt-en{font-size:13px;line-height:1.25;margin:3px 0}
+    body.club .workbench-panel{padding:5px;gap:4px}
+    body.club .workbench-header{display:none}
+    body.club .craft-grid{display:flex;flex-direction:row;flex-wrap:nowrap;gap:3px}
+    body.club .voxel-slot{width:auto;min-width:0;max-width:none;flex:1;padding:3px 2px;min-height:62px}
+    body.club .voxel-slot-label{font-size:9px;line-height:1.1}
+    body.club .voxel-slot-word{font-size:clamp(14px,4vw,23px);line-height:1.45;overflow-wrap:anywhere}
+    body.club .craft-op{font-size:15px}
+    .wordWorkshop{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;min-height:65px;background:#0d1726;border:2px solid #475569;border-radius:8px}
+    .wordBlock{font-size:clamp(16px,4vw,23px);text-align:center;padding:7px;background:#334155;border:2px solid #94a3b8;border-radius:5px;max-width:100%;overflow-wrap:anywhere}
+    .workPiece{font-size:30px;color:#94a3b8}
+    .resultBlock{border-color:#4ade80;background:#164735}
+    .letterPieces{display:inline-flex;gap:1px}.wrongEnding{font-size:12px;color:#fbbf24;text-decoration:line-through}
+    body.club .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    body.club .opt-btn{padding:4px;min-height:48px;gap:3px}
+    body.club .opt-key,body.club .opt-ending-chip{display:none}
+    body.club .opt-ar{font-size:clamp(16px,3.7vw,21px);line-height:1.4}
+    body.club .stage-footer{padding:0;border:0}
+    body.club .cite{font-size:10px;line-height:1.15}
+    body.club .feedback-box{padding:6px;gap:3px;min-height:0}
+    body.club .feedback-hint{font-size:13px;line-height:1.3;display:block}
+    body.club .feedback-title,body.club .feedback-ar-fix{font-size:14px;line-height:1.3}
+    body.club .answered .options-grid{display:none}
+    body.club .answered .prompt-box{display:none}
+    body.club .answered .stage-head{display:flex}
+    @media(prefers-reduced-motion:reduce){body.club *{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -1637,73 +1674,8 @@
       let save = loadSave();
 
       // === WEB AUDIO API SYNTH (OFF by default) ===
-      let audioCtx = null;
-      function getCtx() {
-        if (!state.soundOn) return null;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return null;
-            audioCtx = new Ctx();
-          }
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume().catch(function () {});
-          }
-          return audioCtx;
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function playTone(freq, dur, type, vol, slideTo) {
-        const ctx = getCtx();
-        if (!ctx) return;
-        try {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type || "square";
-          const now = ctx.currentTime;
-          osc.frequency.setValueAtTime(freq, now);
-          if (slideTo) {
-            osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
-          }
-          gain.gain.setValueAtTime(vol || 0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
-        } catch (e) {}
-      }
-
-      const sfx = {
-        clack: function () {
-          playTone(220, 0.06, "triangle", 0.08, 120);
-        },
-        craftOk: function () {
-          playTone(392, 0.09, "square", 0.06);
-          setTimeout(function () { playTone(523.25, 0.1, "square", 0.06); }, 70);
-          setTimeout(function () { playTone(659.25, 0.14, "triangle", 0.09); }, 140);
-        },
-        oreMine: function () {
-          playTone(587.33, 0.08, "triangle", 0.08);
-          setTimeout(function () { playTone(880, 0.09, "sine", 0.09); }, 65);
-          setTimeout(function () { playTone(1174.66, 0.18, "sine", 0.08); }, 135);
-        },
-        circuitPower: function () {
-          playTone(261.63, 0.18, "sawtooth", 0.05, 523.25);
-          setTimeout(function () { playTone(783.99, 0.2, "triangle", 0.09); }, 160);
-        },
-        miss: function () {
-          playTone(170, 0.16, "triangle", 0.1, 105);
-        },
-        fanfare: function () {
-          playTone(523.25, 0.1, "triangle", 0.08);
-          setTimeout(function () { playTone(659.25, 0.1, "triangle", 0.08); }, 95);
-          setTimeout(function () { playTone(783.99, 0.12, "triangle", 0.08); }, 190);
-          setTimeout(function () { playTone(1046.5, 0.25, "square", 0.06); }, 290);
-        }
-      };
+      function ensureAudio() { return club.audio(state.soundOn); }
+      const sfx = Object.fromEntries(Object.entries({clack:'tap',craftOk:'craft',oreMine:'dig',circuitPower:'power',miss:'wrong',fanfare:'win'}).map(([k,v])=>[k,()=>{ensureAudio();if(state.soundOn)club.sfx(v)}]));
 
       // === GAME STATE ===
       const state = {
@@ -1719,7 +1691,7 @@
         isRematch: false,
         locked: false,
         advancing: false,
-        soundOn: false,
+        soundOn: club.sound,
         chillOn: true,
         transOn: true,
         timerId: null,
@@ -1828,6 +1800,7 @@
       }
 
       function updateHUD() {
+        club.status({level:state.tier,n:state.index,total:state.deck.length,score:state.score,marks:state.marks});
         el.scoreVal.textContent = String(state.score);
         el.streakVal.textContent = String(state.streak);
         el.oreVal.textContent = String(state.oreMined);
@@ -2167,24 +2140,23 @@
           el.stageTag.textContent = item.type === "tf" ? "⚡ Circuit Rule Check" : "⚡ Boss Energy Circuit";
         }
 
-        // Hide pluralType badge on Tier 2 before answer? Showing it helps ESL learners understand what they craft on Tier 1/3; on Tier 2 keep hidden until answered so it doesn't give away the ore/non-ore rule!
-        if (item.tier === 2) {
-          el.typeBadge.textContent = "اختر الجمع الصحيح";
-        } else {
-          el.typeBadge.textContent = item.pluralType;
-        }
-
+        el.typeBadge.hidden = true;
+        el.typeBadge.textContent = item.pluralType;
+        el.stageTag.textContent = 'Build a word';
+        el.stageTag.className = 'stage-tag';
+        el.stageCard.classList.remove('answered');
         el.promptAr.textContent = item.prompt;
         renderBidiText(el.promptEn, item.promptEn);
 
-        // Visual mechanic
-        el.visualSlot.innerHTML = "";
+        // Neutral picture: no labels or completed words from the answer.
+        el.visualSlot.replaceChildren();
         if (item.tier === 1) {
           el.visualSlot.appendChild(buildCraftingVisual(item));
-        } else if (item.tier === 2) {
-          el.visualSlot.appendChild(buildOreVisual(item));
         } else {
-          el.visualSlot.appendChild(buildCircuitVisual(item));
+          const panel=document.createElement('div');panel.className='wordWorkshop';
+          panel.innerHTML='<span class="workPiece" aria-hidden="true">▦</span><span class="wordBlock ar" dir="rtl" lang="ar"></span><span class="workPiece" aria-hidden="true">▦</span>';
+          panel.querySelector('.wordBlock').textContent=item.baseWord || [...item.prompt.matchAll(/«([^»]+)»/g)].at(-1)?.[1] || 'Word workshop';
+          el.visualSlot.append(panel);
         }
 
         // Build choices (never shuffle T/F canonical order; shuffle MCQ so answer isn't always slot 0)
@@ -2267,6 +2239,8 @@
 
         updateHUD();
         startTimer();
+        const all=[...el.optionsGrid.children];
+        club.ask(item.id,{right:all.filter(b=>+b.dataset.origIdx===item.answer),wrong:all.filter(b=>+b.dataset.origIdx!==item.answer),see:[el.visualSlot,el.promptAr, ...(state.transOn?[el.promptEn]:[])]});
       }
 
       function revealAnswerUI(item, chosenOrigIdx, timedOut) {
@@ -2282,31 +2256,45 @@
           }
         });
 
-        // Reveal Tier-specific visual animations
-        if (item.tier === 1) {
-          const endSlot = document.getElementById("craftEndSlot");
-          const endText = document.getElementById("craftEndText");
-          const outSlot = document.getElementById("craftOutSlot");
-          const outText = document.getElementById("craftOutText");
-          if (endSlot && endText) {
-            const shownEnd = (!timedOut && item.endingOptions)
-              ? item.endingOptions[chosenOrigIdx]
-              : (item.endingOptions ? item.endingOptions[item.answer] : "—");
-            endText.textContent = shownEnd;
-            endSlot.classList.add(isCorrect ? "filled-ok" : "filled-bad");
-          }
-          if (outSlot && outText) {
-            outText.textContent = item.options[item.answer];
-            outSlot.classList.add("crafted");
-          }
-        } else if (item.tier === 2) {
-          el.typeBadge.textContent = item.pluralType;
-          const wrap = document.getElementById("oreSvgWrap");
-          if (wrap) {
-            wrap.classList.add(isCorrect ? "mined" : "missed");
+        el.stageCard.classList.add('answered');
+        el.typeBadge.hidden=false;
+        el.stageTag.textContent='Word built';
+        const right=item.options[item.answer];
+        if(item.tier===1){
+          const base=el.visualSlot.querySelector('.base-slot');
+          const end=document.getElementById('craftEndSlot');
+          const out=document.getElementById('craftOutSlot');
+          const endText=document.getElementById('craftEndText');
+          const outText=document.getElementById('craftOutText');
+          endText.textContent=item.endingOptions[chosenOrigIdx] || item.endingOptions[item.answer];
+          outText.textContent=right;out.classList.add('crafted');
+          if(!isCorrect){end.classList.add('filled-bad');const note=document.createElement('span');note.className='wrongEnding';note.textContent=item.endingOptions[chosenOrigIdx] || '';note.setAttribute('aria-label','Your ending');end.append(note);}
+          const land=()=>{endText.textContent=item.endingOptions[item.answer];end.classList.remove('filled-bad');end.classList.add('filled-ok');};
+          if(club.still())land();
+          else {
+            const bounce=isCorrect?Promise.resolve():end.animate([{transform:'translateX(0)'},{transform:'translateX(-18px)'},{transform:'translateX(0)'}],{duration:220}).finished;
+            bounce.then(()=>{if(!end.isConnected)return;land();const r=out.getBoundingClientRect();for(const block of [base,end]){const a=block.getBoundingClientRect();block.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+(r.left-a.left)+'px,'+(r.top-a.top)+'px)',opacity:.25}],{duration:400,easing:'ease-in-out'});}out.animate([{opacity:.2,transform:'scale(.88)'},{opacity:1,transform:'scale(1)'}],{duration:420});});
           }
         } else {
-          updateCircuitState(item, isCorrect);
+          const panel=el.visualSlot.firstElementChild;
+          const before=panel.querySelector('.wordBlock');
+          const result=document.createElement('span');result.className='wordBlock resultBlock ar';result.dir='rtl';result.lang='ar';result.textContent=right;
+          const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');panel.replaceChildren(before,arrow,result);
+          if(!club.still()){
+            if(item.oreBonus&&item.baseWord){
+              const pieces=document.createElement('span');pieces.className='letterPieces';pieces.dir='rtl';
+              for(const ch of Array.from(item.baseWord)){const n=document.createElement('span');n.textContent=ch;pieces.append(n);}
+              before.replaceChildren(pieces);[...pieces.children].forEach((n,i)=>n.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+((i%2?1:-1)*16)+'px,'+((i%3-1)*18)+'px)',opacity:0}],{duration:340,fill:'none'}));
+              setTimeout(()=>{if(before.isConnected)before.textContent=item.baseWord;},350);
+            }
+            if(item.oreBonus&&item.baseWord){
+              const fresh=document.createElement('span');fresh.className='letterPieces';fresh.dir='rtl';
+              for(const ch of Array.from(right)){const n=document.createElement('span');n.textContent=ch;fresh.append(n);}
+              result.replaceChildren(fresh);
+              [...fresh.children].forEach((n,i)=>n.animate([{transform:'translate('+((i%2?1:-1)*14)+'px,'+((i%3-1)*14)+'px)',opacity:0},{transform:'translate(0,0)',opacity:1}],{duration:320,delay:250,fill:'both'}));
+              setTimeout(()=>{if(result.isConnected)result.textContent=right;},590);
+            }else result.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:450});
+          }
         }
 
         // Feedback live region
@@ -2331,6 +2319,7 @@
         renderBidiText(el.feedbackHint, item.hint);
         el.nextBtn.hidden = false;
         el.nextBtn.focus({ preventScroll: true });
+        club.ready(el.nextBtn,el.feedbackBox);
       }
 
       function handleAnswer(chosenOrigIdx, btnEl) {
@@ -2340,6 +2329,7 @@
 
         const item = state.deck[state.index];
         const isCorrect = chosenOrigIdx === item.answer;
+        state.marks[state.index]=isCorrect?"yes":"no";club.answer(isCorrect);
 
         if (isCorrect) {
           state.correctCount += 1;
@@ -2380,6 +2370,7 @@
           state.missedIds.push(item.id);
         }
         sfx.miss();
+        state.marks[state.index]="no";club.answer(false);
         revealAnswerUI(item, -1, true);
         updateHUD();
       }
@@ -2477,7 +2468,8 @@
         }
 
         // Next Tier button
-        if (state.tier < 3) {
+        club.end(el.summaryCard,{right:state.correctCount,total});
+        if (state.tier < 3 && !club.part) {
           el.nextTierBtn.hidden = false;
           el.nextTierBtn.textContent = "Next: Tier " + (state.tier + 1) + " →";
         } else {
@@ -2492,9 +2484,10 @@
         if (state.isRematch) {
           state.deck = rematchList.slice();
         } else {
-          state.deck = ITEMS.filter(function (x) { return x.tier === tierNum; });
+          state.deck = club.pick(ITEMS,ITEMS.filter(function (x) { return x.tier === tierNum; }));
         }
         state.index = 0;
+        state.marks=state.deck.map(()=>null);
         state.score = 0;
         state.streak = 0;
         state.bestRoundStreak = 0;
@@ -2525,7 +2518,7 @@
 
       // === EVENT BINDINGS ===
       el.soundToggle.addEventListener("click", function () {
-        state.soundOn = !state.soundOn;
+        state.soundOn = !state.soundOn;club.sound=state.soundOn;
         el.soundToggle.setAttribute("aria-pressed", state.soundOn ? "true" : "false");
         el.soundState.textContent = state.soundOn ? "ON" : "OFF";
         if (state.soundOn) sfx.clack();
@@ -2600,6 +2593,8 @@
       });
 
       // === INIT ===
+      club.bar({levels:".tier-bar",tools:".toolbar",rules:".manual-drawer",gone:[".topbar",".hud-strip","body > footer"]});
+      el.soundToggle.setAttribute("aria-pressed",String(state.soundOn));el.soundState.textContent=state.soundOn?"ON":"OFF";
       renderTierChecks();
       renderManual();
       startTier(1, null);
