@@ -516,7 +516,172 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .pulse-ring { animation: none; opacity: 0.55; }
+    .why-glow, .why-draw, .why-pop, .why-wave { animation: none !important; }
+    .why-draw { stroke-dashoffset: 0 !important; }
     * { transition: none !important; }
+  }
+
+  /* Post-answer why-highlight animations */
+  @keyframes whyGlow {
+    0% { opacity: 0.15; }
+    45% { opacity: 0.72; }
+    100% { opacity: 0.48; }
+  }
+  @keyframes whyStroke {
+    0% { opacity: 0; stroke-dashoffset: 180; }
+    100% { opacity: 1; stroke-dashoffset: 0; }
+  }
+  @keyframes whyPop {
+    0% { transform: scale(0.4); opacity: 0; }
+    70% { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes whyWave {
+    0% { transform: scale(0.7); opacity: 0.9; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+  .why-glow { animation: whyGlow 0.9s ease-out forwards; }
+  .why-draw { stroke-dasharray: 180; animation: whyStroke 0.75s ease-out forwards; }
+  .why-pop { transform-box: fill-box; transform-origin: center; animation: whyPop 0.45s ease-out forwards; }
+  .why-wave { transform-box: fill-box; transform-origin: center; animation: whyWave 1.4s ease-out infinite; }
+  .why-connector { stroke-dasharray: 6 4; animation: whyStroke 0.55s ease-out forwards; }
+
+  /* Slim Club Bar compact responsive layout (all 5 screen sizes on one screen) */
+  body.club {
+    background-size: 20px 20px;
+  }
+  body.club main {
+    max-width: 1200px;
+    padding: 6px 8px 8px;
+  }
+  body.club .panel {
+    padding: 6px 8px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--border);
+  }
+  body.club .play-grid {
+    gap: 6px;
+  }
+  body.club .map-toolbar,
+  body.club .map-legend,
+  body.club footer,
+  body.club #backHomeBtn {
+    display: none !important;
+  }
+  body.club .map-frame {
+    border-width: 2px;
+    display: flex;
+    justify-content: center;
+    background: #17829e;
+  }
+  body.club #egyptMap {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 204px;
+  }
+  @media (min-width: 380px) and (max-width: 919px) {
+    body.club #egyptMap { max-height: 228px; }
+  }
+  @media (min-width: 720px) and (max-width: 919px) {
+    body.club #egyptMap { max-height: 440px; }
+  }
+  @media (min-width: 920px) {
+    body.club main { padding: 10px 14px; }
+    body.club .play-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(330px, 0.92fr);
+      gap: 12px;
+      align-items: start;
+    }
+    body.club #egyptMap {
+      width: 100%;
+      max-height: calc(100vh - 96px);
+    }
+  }
+  body.club .mode-row {
+    margin-bottom: 4px;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  body.club .mode-badge {
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    border-width: 1.5px;
+    white-space: nowrap;
+  }
+  body.club .cite {
+    font-size: 0.64rem;
+    padding: 1px 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.club .prompt-card {
+    padding: 5px 8px;
+    margin-bottom: 6px;
+  }
+  body.club .prompt-ar {
+    font-size: clamp(0.95rem, 2.7vw, 1.22rem);
+    line-height: 1.42;
+  }
+  body.club .prompt-en {
+    margin-top: 2px;
+    font-size: 0.77rem;
+    line-height: 1.22;
+  }
+  body.club .target-name-card {
+    margin-top: 4px;
+    padding: 4px 8px;
+  }
+  body.club .target-name-ar {
+    font-size: 1.04rem;
+    line-height: 1.35;
+  }
+  body.club .target-name-en {
+    font-size: 0.78rem;
+  }
+  body.club .choices-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  body.club .choice-btn {
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 0.88rem;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--border);
+    line-height: 1.22;
+  }
+  body.club .pin-quickbar {
+    margin-top: 5px;
+    gap: 5px;
+  }
+  body.club .pin-quick-btn {
+    min-height: 44px;
+    padding: 4px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--border);
+  }
+  body.club .feedback {
+    margin-top: 6px;
+    padding: 6px 8px;
+    min-height: 38px;
+    font-size: 0.82rem;
+  }
+  body.club .fb-head { font-size: 0.88rem; margin-bottom: 2px; }
+  body.club .fb-body { line-height: 1.42; }
+  body.club .action-row { margin-top: 6px; justify-content: flex-end; }
+  body.club .timer-wrap { margin-bottom: 5px; font-size: 0.76rem; }
+  body.club .summary-panel { padding: 14px; }
+  @media (min-width: 920px) {
+    body.club .panel { padding: 10px 12px; }
+    body.club .prompt-card { padding: 8px 10px; margin-bottom: 8px; }
+    body.club .prompt-ar { font-size: 1.28rem; line-height: 1.65; }
+    body.club .prompt-en { font-size: 0.88rem; }
+    body.club .choice-btn { min-height: 52px; font-size: 1.04rem; padding: 6px 10px; border-width: 2.5px; }
+    body.club .pin-quick-btn { min-height: 48px; font-size: 0.95rem; border-width: 2.5px; }
   }
 
   /* Play HUD */
@@ -918,6 +1083,9 @@
       <button id="transToggle" type="button" class="toggle-btn" aria-pressed="true" title="Show or hide English hints">
         <span aria-hidden="true">EN</span> Hints
       </button>
+      <button id="citiesToggle" type="button" class="toggle-btn" aria-pressed="false" title="Show or hide reference cities">
+        <span aria-hidden="true">🏙️</span> Cities
+      </button>
     </div>
   </div>
 </header>
@@ -935,9 +1103,6 @@
           </svg>
           <span dir="ltr">Egypt Map</span><span aria-hidden="true">·</span><span class="ar" lang="ar" dir="rtl">خريطة مصر</span>
         </div>
-        <button id="citiesToggle" type="button" class="mini-btn" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;">
-          <span dir="ltr">🏙️ Cities</span><span class="trans" aria-hidden="true">/</span><span class="trans ar" lang="ar" dir="rtl">مدن</span>
-        </button>
       </div>
 
       <div class="map-frame">
@@ -975,6 +1140,7 @@
           <g id="layerBase" clip-path="url(#mapBounds)"></g>
           <g id="layerGeo" clip-path="url(#mapBounds)"></g>
           <g id="layerOverlays" clip-path="url(#mapBounds)"></g>
+          <g id="layerWhy" pointer-events="none" clip-path="url(#mapBounds)"></g>
           <g id="layerCities" clip-path="url(#mapBounds)"></g>
           <g id="layerDiscovered" clip-path="url(#mapBounds)"></g>
           <g id="layerPins" clip-path="url(#mapBounds)"></g>
@@ -1200,13 +1366,14 @@
 
   // State
   let store = loadStore();
-  let soundOn = false;
+  let soundOn = club.sound;
   let chillOn = true;
   let transOn = true;
   let showCities = false;
 
   let currentModeInfo = null; // { kind: "tier"|"map", id: 1..6, label: "..." }
   let activeQueue = [];
+  let roundMarks = [];
   let currentIndex = 0;
   let isRematchRound = false;
   let score = 0;
@@ -1305,52 +1472,25 @@
     return `${y}-${m}-${day}`;
   }
 
-  // Web Audio API synth SFX (strictly offline, silent until user enables sound)
+  // Web Audio API synth SFX via shared club helper (ON by default)
   function ensureAudio() {
-    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
-  }
-  function playTone(freq, start, dur, type, gainVal) {
-    if (!soundOn || !audioCtx) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.type = type || "triangle";
-    osc.frequency.setValueAtTime(freq, now + start);
-    g.gain.setValueAtTime(0.0001, now + start);
-    g.gain.exponentialRampToValueAtTime(gainVal || 0.14, now + start + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-    osc.connect(g);
-    g.connect(audioCtx.destination);
-    osc.start(now + start);
-    osc.stop(now + start + dur + 0.03);
+    return club.audio(soundOn);
   }
   function sfxCorrect() {
-    ensureAudio();
-    playTone(523.25, 0, 0.11, "triangle", 0.14);
-    playTone(659.25, 0.09, 0.13, "triangle", 0.14);
-    playTone(783.99, 0.18, 0.2, "square", 0.08);
+    if (!soundOn) return;
+    club.sfx("right");
   }
   function sfxWrong() {
-    ensureAudio();
-    playTone(220, 0, 0.15, "sawtooth", 0.08);
-    playTone(174.61, 0.13, 0.22, "sawtooth", 0.07);
+    if (!soundOn) return;
+    club.sfx("wrong");
   }
   function sfxWin() {
-    ensureAudio();
-    playTone(523.25, 0, 0.12, "square", 0.08);
-    playTone(659.25, 0.1, 0.12, "square", 0.08);
-    playTone(783.99, 0.2, 0.14, "square", 0.09);
-    playTone(1046.5, 0.32, 0.32, "triangle", 0.15);
+    if (!soundOn) return;
+    club.sfx("win");
   }
   function sfxClick() {
-    ensureAudio();
-    playTone(440, 0, 0.045, "triangle", 0.06);
+    if (!soundOn) return;
+    club.sfx("dig");
   }
 
   // Formatting clean generic citations (NO school acronyms, NO broken links)
@@ -1731,6 +1871,187 @@
     });
   }
 
+  // Clear post-answer highlight overlay
+  function clearWhyLayer() {
+    const lw = $("layerWhy");
+    if (lw) lw.innerHTML = "";
+  }
+
+  // Build exact Western Desert polygon from mainland west edge + Delta edge + reversed Nile River
+  function getWesternDesertPts(g) {
+    const westEdge = g.egyptMainland.slice(0, 10);
+    const deltaEdge = [g.delta[1], g.delta[0]];
+    const nileDown = g.nileRiver.slice().reverse();
+    return westEdge.concat(deltaEdge, nileDown);
+  }
+
+  // Highlight the whole region, river, line, or point after answering
+  function renderWhyHighlight(item, isCorrect) {
+    const lw = $("layerWhy");
+    if (!lw) return;
+    lw.innerHTML = "";
+    const g = GAME_DATA.mapGeometry;
+    const pt = item.pinTarget;
+    const glowFill = isCorrect ? "#2ecc71" : "#f59e0b";
+    const glowStroke = isCorrect ? "#ffe680" : "#fff7d6";
+
+    const addPoly = (pts, fill, stroke, opacity) => {
+      svgEl("polygon", {
+        points: ptsStr(pts),
+        fill: fill || glowFill,
+        "fill-opacity": opacity != null ? opacity : 0.42,
+        stroke: stroke || glowStroke,
+        "stroke-width": 4,
+        "stroke-linejoin": "round",
+        class: "why-glow"
+      }, lw);
+    };
+    const addLine = (pts, color, width) => {
+      svgEl("polyline", {
+        points: ptsStr(pts),
+        fill: "none",
+        stroke: glowStroke,
+        "stroke-width": width + 6,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        opacity: 0.55,
+        class: "why-glow"
+      }, lw);
+      svgEl("polyline", {
+        points: ptsStr(pts),
+        fill: "none",
+        stroke: color || "#38e8ff",
+        "stroke-width": width,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        class: "why-draw"
+      }, lw);
+    };
+    const addSpot = (x, y, rx, ry, kind) => {
+      svgEl("ellipse", {
+        cx: x, cy: y, rx: rx, ry: ry,
+        fill: glowFill, "fill-opacity": 0.28,
+        stroke: glowStroke, "stroke-width": 3.2,
+        class: "why-glow"
+      }, lw);
+      svgEl("circle", {
+        cx: x, cy: y, r: Math.max(22, Math.min(rx, ry) * 0.7),
+        fill: "none", stroke: glowStroke, "stroke-width": 3,
+        class: "why-wave"
+      }, lw);
+      if (kind === "mountain") {
+        svgEl("polygon", {
+          points: `${x - 20},${y + 12} ${x},${y - 24} ${x + 20},${y + 12}`,
+          fill: "#b88246", stroke: "#ffe680", "stroke-width": 3, opacity: 0.85,
+          class: "why-pop"
+        }, lw);
+      } else if (kind === "dam") {
+        svgEl("rect", {
+          x: x - 20, y: y - 7, width: 40, height: 14, rx: 3,
+          fill: "#f0b636", stroke: "#172e4d", "stroke-width": 2.5,
+          class: "why-pop"
+        }, lw);
+      } else if (kind === "solar") {
+        for (let a = 0; a < 8; a++) {
+          const rad = (a * Math.PI) / 4;
+          svgEl("line", {
+            x1: x + Math.cos(rad) * 20, y1: y + Math.sin(rad) * 20,
+            x2: x + Math.cos(rad) * 34, y2: y + Math.sin(rad) * 34,
+            stroke: "#ffe66d", "stroke-width": 3.5, "stroke-linecap": "round",
+            class: "why-pop"
+          }, lw);
+        }
+      } else if (kind === "wind") {
+        svgEl("path", {
+          d: `M ${x - 36} ${y - 10} Q ${x - 10} ${y - 24} ${x + 28} ${y - 8}`,
+          fill: "none", stroke: "#e0f7fa", "stroke-width": 3.5, "stroke-linecap": "round",
+          class: "why-draw"
+        }, lw);
+        svgEl("path", {
+          d: `M ${x - 32} ${y + 10} Q ${x} ${y - 2} ${x + 34} ${y + 12}`,
+          fill: "none", stroke: "#ffe680", "stroke-width": 3, "stroke-linecap": "round",
+          class: "why-draw"
+        }, lw);
+      }
+    };
+
+    switch (item.id) {
+      case "m1-1": addPoly(getWesternDesertPts(g), "#f59e0b", "#ffe680", 0.44); break;
+      case "m1-2": addPoly(g.sinai, "#f59e0b", "#ffe680", 0.5); break;
+      case "m1-3": addLine(g.lakeNasser, "#42d4ff", 14); break;
+      case "m1-4": addPoly(g.medSea, "#38bdf8", "#e0f7ff", 0.48); break;
+      case "m1-5": addPoly(g.redSea, "#38bdf8", "#e0f7ff", 0.48); break;
+      case "m1-6": addPoly(g.easternDesert, "#f59e0b", "#ffe680", 0.45); break;
+      case "m2-6":
+        addLine(g.nileRiver, "#38e8ff", 9);
+        addLine(g.rosettaBranch, "#38e8ff", 5);
+        addLine(g.damiettaBranch, "#38e8ff", 5);
+        break;
+      case "m3-1": addLine(g.suezCanal, "#5ef2ff", 8); break;
+      case "m3-5":
+        addLine([{ svgX: 0, svgY: 457.7 }, { svgX: 650, svgY: 457.7 }], "#ff6b35", 5);
+        break;
+      case "m4-1": addPoly(g.gulfOfSuez, "#38e8ff", "#fff7d6", 0.65); break;
+      case "m5-6":
+        addLine(g.lakeNasser, "#42d4ff", 12);
+        addSpot(pt.svgX, pt.svgY, 34, 24, "dam");
+        break;
+      case "b01-med-climate": addPoly(g.medClimateStrip, "#22c55e", "#dcfce7", 0.55); break;
+      case "m2-1": addSpot(472, 435, 62, 54); break;
+      case "m2-2": addPoly(g.qattaraOutline, "#d97706", "#ffe680", 0.55); break;
+      case "m2-4": addSpot(pt.svgX, pt.svgY, 34, 30, "mountain"); break;
+      case "m3-2": addSpot(122, 62, 68, 28); break;
+      case "m3-4": addPoly(g.lakeBardawil, "#38e8ff", "#fff7d6", 0.72); break;
+      case "m3-6": addPoly(getWesternDesertPts(g), "#f97316", "#fde68a", 0.36); addPoly(g.easternDesert, "#f97316", "#fde68a", 0.36); break;
+      case "m4-2": addLine(g.rosettaBranch, "#38e8ff", 8); break;
+      case "m4-5": addSpot(92, 460, 50, 38); break;
+      case "m4-6": addSpot(70, 290, 42, 92); break;
+      case "m5-1": addSpot(pt.svgX, pt.svgY, 34, 28); break;
+      case "b01-damietta": addLine(g.damiettaBranch, "#38e8ff", 8); break;
+      case "b01-shayeb":
+      case "b01-st-catherine": addSpot(pt.svgX, pt.svgY, 30, 30, "mountain"); break;
+      case "b01-maaza": addSpot(398, 224, 52, 54); break;
+      case "m2-3": addSpot(pt.svgX, pt.svgY, 34, 34, "solar"); break;
+      case "m5-4": addSpot(pt.svgX, pt.svgY, 40, 30, "wind"); break;
+      default: addSpot(pt.svgX, pt.svgY, 36, 30); break;
+    }
+  }
+
+  // Draw revealed label pill with a crisp dashed line connecting the word directly to the pin point
+  function renderRevealTag(g, pt, labelText, strokeCol) {
+    const boxW = Math.max(106, Math.min(220, labelText.length * 8.2 + 28));
+    let bx = -boxW / 2;
+    if (pt.svgX + bx < 8) bx = 8 - pt.svgX;
+    if (pt.svgX + bx + boxW > 642) bx = 642 - boxW - pt.svgX;
+    const by = pt.svgY < 76 ? 34 : -58;
+    const anchorX = Math.max(bx + 14, Math.min(bx + boxW - 14, 0));
+    const anchorY = by > 0 ? by : by + 26;
+
+    // Dark outline + bright dashed tether from word pill to exact pin (behind pin circle)
+    const lBack = svgEl("line", {
+      x1: anchorX, y1: anchorY, x2: 0, y2: 0,
+      stroke: "#172e4d", "stroke-width": 5, "stroke-linecap": "round"
+    });
+    const lFront = svgEl("line", {
+      x1: anchorX, y1: anchorY, x2: 0, y2: 0,
+      stroke: strokeCol || "#f7c948", "stroke-width": 2.6, "stroke-linecap": "round",
+      class: "why-connector"
+    });
+    g.insertBefore(lFront, g.firstChild);
+    g.insertBefore(lBack, g.firstChild);
+
+    svgEl("rect", {
+      x: bx, y: by, width: boxW, height: 26, rx: 5,
+      fill: "#172e4d", stroke: strokeCol || "#f7c948", "stroke-width": 2.4
+    }, g);
+    const txt = svgEl("text", {
+      x: bx + boxW / 2, y: by + 17.5, "text-anchor": "middle",
+      fill: "#fff9e6", "font-size": 12.5, "font-weight": 800,
+      "font-family": transOn ? "sans-serif" : '"DejaVu Sans", sans-serif'
+    }, g);
+    txt.textContent = labelText;
+  }
+
   // Render Active Target Pin (Mode A) — ZERO answer spoiler!
   function renderSingleTargetPin(item, revealed, isCorrect) {
     const lp = $("layerPins");
@@ -1739,39 +2060,26 @@
     const g = svgEl("g", { transform: `translate(${pt.svgX},${pt.svgY})` }, lp);
 
     if (!revealed) {
-      svgEl("circle", { cx: 0, cy: 0, r: 22, fill: "none", stroke: "#f7c948", "stroke-width": 3.5, class: "pulse-ring" }, g);
-      svgEl("circle", { cx: 0, cy: 0, r: 16, fill: "#d9480f", stroke: "#fffdf6", "stroke-width": 3 }, g);
+      svgEl("circle", { cx: 0, cy: 0, r: 28, fill: "none", stroke: "#f7c948", "stroke-width": 4, class: "pulse-ring" }, g);
+      svgEl("circle", { cx: 0, cy: 2, r: 22.5, fill: "#172e4d", opacity: 0.42 }, g);
+      svgEl("circle", { cx: 0, cy: 0, r: 20, fill: "#d9480f", stroke: "#fffdf6", "stroke-width": 3.5 }, g);
       const numLabel = item.mapNumber != null ? String(item.mapNumber) : "?";
       const t = svgEl("text", {
-        x: 0, y: 5.5, "text-anchor": "middle",
-        fill: "#ffffff", "font-size": 15, "font-weight": 900, "font-family": "sans-serif"
+        x: 0, y: 7, "text-anchor": "middle",
+        fill: "#ffffff", "font-size": 20, "font-weight": 900, "font-family": "sans-serif"
       }, g);
       t.textContent = numLabel;
     } else {
       const col = isCorrect ? "#1f7a44" : "#b42d2d";
-      svgEl("circle", { cx: 0, cy: 0, r: 15, fill: col, stroke: "#fffdf6", "stroke-width": 3 }, g);
+      svgEl("circle", { cx: 0, cy: 2, r: 20, fill: "#172e4d", opacity: 0.4 }, g);
+      svgEl("circle", { cx: 0, cy: 0, r: 17.5, fill: col, stroke: "#fffdf6", "stroke-width": 3.2 }, g);
       const mark = svgEl("text", {
-        x: 0, y: 5, "text-anchor": "middle", fill: "#ffffff", "font-size": 14, "font-weight": 900
+        x: 0, y: 6, "text-anchor": "middle", fill: "#ffffff", "font-size": 17, "font-weight": 900
       }, g);
       mark.textContent = isCorrect ? "✓" : "!";
 
-      // Safe edge-clamped reveal tag in English + compact label (never clips off 650x560)
       const labelText = transOn ? pt.labelEn : pt.labelAr;
-      const boxW = Math.max(96, Math.min(200, labelText.length * 7.6 + 24));
-      let bx = -boxW / 2;
-      if (pt.svgX + bx < 8) bx = 8 - pt.svgX;
-      if (pt.svgX + bx + boxW > 642) bx = 642 - boxW - pt.svgX;
-      const by = pt.svgY < 60 ? 22 : -44;
-      svgEl("rect", {
-        x: bx, y: by, width: boxW, height: 24, rx: 4,
-        fill: "#221b12", stroke: "#f7c948", "stroke-width": 2
-      }, g);
-      const txt = svgEl("text", {
-        x: bx + boxW / 2, y: by + 16, "text-anchor": "middle",
-        fill: "#fff9e6", "font-size": 11.5, "font-weight": 800,
-        "font-family": transOn ? "sans-serif" : '"DejaVu Sans", sans-serif'
-      }, g);
-      txt.textContent = labelText;
+      renderRevealTag(g, pt, labelText, "#f7c948");
     }
   }
 
@@ -1809,20 +2117,21 @@
       if (!revealed) attrs.tabindex = "0";
       const g = svgEl("g", attrs, lp);
 
-      // Generous invisible hitbox circle (r=25 SVG units; guaranteed non-overlapping since pairwise >= 52px!)
-      svgEl("circle", { cx: 0, cy: 0, r: 25, fill: "transparent" }, g);
+      // Generous invisible hitbox circle (r=26 SVG units; guaranteed non-overlapping since pairwise >= 52px!)
+      svgEl("circle", { cx: 0, cy: 0, r: 26, fill: "transparent" }, g);
 
       if (!revealed) {
-        svgEl("circle", { cx: 0, cy: 0, r: 19, fill: "none", stroke: "#f0b636", "stroke-width": 2.4, opacity: 0.7 }, g);
+        svgEl("circle", { cx: 0, cy: 0, r: 23, fill: "none", stroke: "#f0b636", "stroke-width": 2.8, opacity: 0.85 }, g);
       }
+      svgEl("circle", { cx: 0, cy: 2, r: 21.5, fill: "#172e4d", opacity: 0.38 }, g);
       svgEl("circle", {
-        cx: 0, cy: 0, r: 16,
-        fill, stroke, "stroke-width": 2.8, class: "pin-badge-bg"
+        cx: 0, cy: 0, r: 19.5,
+        fill, stroke, "stroke-width": 3.2, class: "pin-badge-bg"
       }, g);
 
       const numTxt = svgEl("text", {
-        x: 0, y: 5.5, "text-anchor": "middle",
-        fill: textFill, "font-size": 15, "font-weight": 900, "font-family": "sans-serif"
+        x: 0, y: 6.5, "text-anchor": "middle",
+        fill: textFill, "font-size": 19, "font-weight": 900, "font-family": "sans-serif"
       }, g);
       numTxt.textContent = revealed && isTarget ? "✓" : String(idx + 1);
 
@@ -1845,21 +2154,7 @@
 
       if (revealed && isTarget) {
         const labelText = transOn ? pt.labelEn : pt.labelAr;
-        const boxW = Math.max(96, Math.min(200, labelText.length * 7.6 + 24));
-        let bx = -boxW / 2;
-        if (pt.svgX + bx < 8) bx = 8 - pt.svgX;
-        if (pt.svgX + bx + boxW > 642) bx = 642 - boxW - pt.svgX;
-        const by = pt.svgY < 60 ? 22 : -44;
-        svgEl("rect", {
-          x: bx, y: by, width: boxW, height: 24, rx: 4,
-          fill: "#221b12", stroke: "#ffe680", "stroke-width": 2
-        }, g);
-        const txt = svgEl("text", {
-          x: bx + boxW / 2, y: by + 16, "text-anchor": "middle",
-          fill: "#fff9e6", "font-size": 11.5, "font-weight": 800,
-          "font-family": transOn ? "sans-serif" : '"DejaVu Sans", sans-serif'
-        }, g);
-        txt.textContent = labelText;
+        renderRevealTag(g, pt, labelText, "#ffe680");
       }
     });
   }
@@ -1936,7 +2231,9 @@
       currentModeInfo = { kind: "map", id, label: id <= 5 ? `Map ${id}` : "Bonus" };
     }
     isRematchRound = false;
-    activeQueue = shuffleArray(pool);
+    const usual = club.part ? pool.slice() : shuffleArray(pool);
+    activeQueue = club.pick(GAME_DATA.items, usual);
+    roundMarks = Array(activeQueue.length).fill(null);
     totalQuestionsInRound = activeQueue.length;
     currentIndex = 0;
     score = 0;
@@ -1945,6 +2242,7 @@
     roundBestStreak = 0;
     missedItems = [];
     discoveredIds = new Set();
+    clearWhyLayer();
     updateHudStats();
     showView("play");
     loadQuestion();
@@ -1955,9 +2253,11 @@
     sfxClick();
     isRematchRound = true;
     activeQueue = shuffleArray(missedItems);
+    roundMarks = Array(activeQueue.length).fill(null);
     totalQuestionsInRound = activeQueue.length;
     currentIndex = 0;
     missedItems = [];
+    clearWhyLayer();
     updateHudStats();
     showView("play");
     loadQuestion();
@@ -1975,6 +2275,7 @@
   function loadQuestion() {
     answeredCurrent = false;
     stopTimer();
+    clearWhyLayer();
     const item = activeQueue[currentIndex];
     updateHudStats();
 
@@ -1994,6 +2295,8 @@
     elPinQuickbar.innerHTML = "";
 
     renderDiscoveredPins(item.id);
+    let rightBtns = [];
+    let wrongBtns = [];
 
     if (useModeB) {
       modeBadge.className = "mode-badge mode-b";
@@ -2015,7 +2318,7 @@
 
       renderFourChoicePins(pinChoices, item.id, -1, false);
 
-      // Synced 48px+ quick-tap strip below map for effortless mobile taps
+      // Synced 44px+ quick-tap strip below map for effortless mobile taps
       elPinQuickbar.classList.remove("hidden");
       pinChoices.forEach((_, idx) => {
         const b = document.createElement("button");
@@ -2025,6 +2328,8 @@
         b.textContent = `📍 Pin ${idx + 1}`;
         b.addEventListener("click", () => handleAnswer(idx));
         elPinQuickbar.appendChild(b);
+        if (idx === targetIdx) rightBtns.push(b);
+        else wrongBtns.push(b);
       });
     } else {
       modeBadge.className = "mode-badge";
@@ -2058,8 +2363,18 @@
         btn.textContent = opt.text;
         btn.addEventListener("click", () => handleAnswer(idx));
         elChoices.appendChild(btn);
+        if (idx === correctIdx) rightBtns.push(btn);
+        else wrongBtns.push(btn);
       });
     }
+
+    const lvlNum = currentModeInfo && currentModeInfo.kind === "tier" ? currentModeInfo.id : 1;
+    club.status({ level: lvlNum, n: currentIndex, total: totalQuestionsInRound, score, marks: roundMarks });
+    club.ask(item.id, {
+      right: rightBtns,
+      wrong: wrongBtns,
+      see: [$("egyptMap"), $("promptAr")]
+    });
 
     startTimer();
   }
@@ -2071,6 +2386,8 @@
 
     const { item, mode, correctOptionIdx, pinChoices } = currentRoundData;
     const isCorrect = selectedIdx === correctOptionIdx;
+    roundMarks[currentIndex] = isCorrect ? "yes" : "no";
+    club.answer(isCorrect);
 
     if (isCorrect) {
       sfxCorrect();
@@ -2089,7 +2406,8 @@
       missedItems.push(item);
     }
 
-    // Highlight UI controls & reveal map label
+    // Highlight full region / river / point & reveal map label with connector line
+    renderWhyHighlight(item, isCorrect);
     if (mode === "name-to-pin") {
       renderFourChoicePins(pinChoices, item.id, selectedIdx, true);
       elPinQuickbar.querySelectorAll("button").forEach((b, idx) => {
@@ -2157,8 +2475,12 @@
     elStreak.textContent = String(streak);
     $("progressFill").style.width = `${((currentIndex + 1) / totalQuestionsInRound) * 100}%`;
 
+    const lvlNum = currentModeInfo && currentModeInfo.kind === "tier" ? currentModeInfo.id : 1;
+    club.status({ level: lvlNum, n: currentIndex, total: totalQuestionsInRound, score, marks: roundMarks });
+
     elNextBtn.textContent = currentIndex + 1 < totalQuestionsInRound ? "Next →" : "See Summary →";
     elNextBtn.classList.remove("hidden");
+    club.ready(elNextBtn, elFeedback);
   }
 
   function advanceQuestion() {
@@ -2244,13 +2566,17 @@
       ul.appendChild(li);
     });
 
-    const showNextTier = currentModeInfo.kind === "tier" && currentModeInfo.id < 3;
+    const showNextTier = !club.part && currentModeInfo.kind === "tier" && currentModeInfo.id < 3;
     $("nextTierBtn").classList.toggle("hidden", !showNextTier);
     if (showNextTier) {
       $("nextTierBtn").textContent = `Next: Tier ${currentModeInfo.id + 1} →`;
     }
 
     showView("summary");
+    club.end(elSummaryView, {
+      right: isRematchRound ? totalQuestionsInRound - missedItems.length : correctCount,
+      total: totalQuestionsInRound
+    });
   }
 
   function escapeHtml(s) {
@@ -2338,9 +2664,16 @@
   });
 
   // Boot
+  elSound.setAttribute("aria-pressed", String(soundOn));
+  elSound.innerHTML = `<span aria-hidden="true">${soundOn ? "🔊" : "🔇"}</span> Sound`;
+  club.bar({
+    levels: ".tier-grid",
+    tools: ".toggles",
+    gone: [".topbar", "#startView", ".hud-bar", ".progress-track", "#quitBtn"]
+  });
   buildEgyptMap();
   renderHome();
-  showView("start");
+  startExpedition("tier", 1);
 })();
 </script>
 </body>
