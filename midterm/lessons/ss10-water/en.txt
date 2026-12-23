@@ -1,0 +1,16 @@
+ss10Guess|Both a river and a sea are blue water. Can you water crops directly from the Mediterranean Sea?
+ss10Types|Fresh water from the Nile, Lake Nasser, and rain is for drinking, farming, industry, homes, and fishing. Seas and northern lakes hold salty water.
+ss10Keep|Egypt protects fresh water by keeping waste out of the Nile and canals. Ain Sokhna turns seawater fresh, while Bahr El-Baqar treats farm drainage water.
+ss10MedQ|Is the Mediterranean Sea fresh water or salty water?
+ss10MedNo|Seas contain salt and cannot be drunk straight away. Pick salty water.
+ss10MedYes|Yes, the Mediterranean Sea is salty water.
+ss10DesQ|Which station in Egypt turns seawater into drinking water?
+ss10DesNo|Bahr El-Baqar treats farm drainage water, not seawater. Ain Sokhna is the seawater desalination station.
+ss10Done|Right, Ain Sokhna desalinates seawater.
+ss10FreshQ|What is the main source of fresh water in Egypt?
+ss10FreshNo|The Red Sea is salty. Pick the river flowing through Egypt.
+ss10FreshYes|Yes, the Nile River is Egypt's main fresh water source.
+ss10Means1|The school asks why fresh water matters in our lives.
+ss10Strips1|Write the answer in three short strips.
+ss10Means2|Now write one way to protect water from pollution.
+ss10Later|The sheet asks for one fresh water example and one salty water example in Egypt. Write both.
