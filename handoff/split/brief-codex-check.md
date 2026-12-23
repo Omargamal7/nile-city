@@ -15,14 +15,16 @@ This is a check of facts, Arabic and answers. It is not a new design review: do 
 ## The lessons, in this order
 The child can already open the first three, so a mistake there matters most.
 
-1. **Open now:** the pair (`midterm/pair.js`, spoken lines in `handoff/review/final-voice-lines.json`), `ss03-weather`, `ss03b-daynight`
+1. **Open now:** the pair (`midterm/pair.js`), `ss03-weather`, `ss03b-daynight`
 2. **Arabic rules:** `ar01-object`, `ar02-feminine-plural`, `ar04-masculine-plural`, `ar05-reason`, `ar06-when-where`
 3. **Spelling and writing:** `ar07-quiet-alif`, `ar08-hamza-on-line`, `ar09-formal-letter`, `ar10-diary`
 4. **Social Studies:** `ss01-location`, `ss02-surface`, `ss03c-seasons`, `ss03d-climate-regions`, `ss04-nature`, `ss05-civilization`, `ss06-prehistory`, `ss07-history`
 
 Each one is a folder in `midterm/lessons/`. Read `lesson.js` (what is on the screen, the choices, the right answer, the school questions and their strips), `en.txt` (spoken English), `ar.txt` (spoken Arabic), `art.js` (words inside the pictures) and `notes.md` (what the lesson says about its own sources).
 
-Never open the built HTML files `Nile-City-Arabic-Social-Studies.html` and `Nile-City-Two-Lessons.html` as text. They are many megabytes of recordings.
+Two exceptions: the pair lesson has no folder, and `ss03-weather` has no `en.txt` or `ar.txt`. The spoken lines of both are in `handoff/review/final-voice-lines.json`. Name their files `pair.md` and `ss03-weather.md`.
+
+Never open the built HTML files `Nile-City-Club-Grade-5.html` and `Nile-City-Two-Lessons.html` as text. They are many megabytes of recordings.
 
 ## Sources, in this order
 1. The sheets: `midterm/Arabic.pdf` and `midterm/Social-Studies.pdf`. Look at the pages **as pictures**. Text taken out of the PDF can be broken.
