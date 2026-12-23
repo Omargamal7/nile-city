@@ -13,12 +13,13 @@
 | `era-draft-league.html` | Social Studies | 36 | 3 | 0 |
 | `tryouts.html` (`egypt`) | Social Studies | 12 | 1 | 0 |
 | `tryouts.html` (`glitch`) | Social Studies | 9 | 0 | 0 |
-| `tryouts.html` (`kit`) | Arabic | (pending) | — | — |
-| `tryouts.html` (`mine`) | Arabic | (pending) | — | — |
-| `penalty-shootout.html` | Arabic | (pending) | — | — |
-| `plural-crafting.html` | Arabic | (pending) | — | — |
-| `spot-the-foul.html` | Arabic | (pending) | — | — |
-| `midterm/coreGames.js` | Shared | (pending) | — | — |
+| `tryouts.html` (`kit`) | Arabic | 9 (6 cards, 3 ref) | 0 | 1 |
+| `tryouts.html` (`mine`) | Arabic | 8 (2 levels) | 0 | 0 |
+| `penalty-shootout.html` | Arabic | 30 | 0 | 14 (+3 B01 hint refs) |
+| `plural-crafting.html` | Arabic | 30 | 0 | 7 |
+| `spot-the-foul.html` | Arabic | 30 | 0 | 20 (1 confirmed in R06) |
+| `midterm/coreGames.js` | Shared | 4 label mappings | 0 | 0 |
+| **Total** | | **234 questions + 4 UI labels** | **13** | **42** |
 
 ---
 
@@ -66,3 +67,42 @@ All 36 answers and map facts match `Social-Studies-Key` (PDF 1–2, 7) and `B01`
 ## `tryouts.html` — `glitch` (Social Studies — 9 checked)
 (8 facts + 1 timeline = 9 scored items.)
 No issues found. All 8 statements, fixes, explanations, dates (`3200 BC`, `332 BC`, `331 BC`, `31 BC`), and printed page citations (`p. 47`, `p. 49`, `p. 53`, `p. 54–55`, `p. 59–60`, `p. 61`, `p. 93`) match `B01`.
+
+---
+
+## `tryouts.html` — `kit` (Arabic — 9 checked: 6 cards + 3 referee checks)
+Eight of nine items (`cards[0..4]` and `ref[0..2]`) were verified against `rev2027` (`أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf.md`, PDF 18–19), `W01` (`W01-arabic-feminine-plural-worksheet-2026-10-29.pdf.md`, PDF 1), `R02`/`R03` (Dual worksheet & answers, PDF 1), and `R08` (Purpose-object answers, PDF 1). No factual or translation issues found.
+
+- **Left open (unreadable source):** `cards[5]` (`sc-5`, `kt-5`, `sg-5` — `نَزُورُ المَكْتَبَةَ حُبًّا فِي القِرَاءَةِ.`) cites `Arabic book, purpose-object lesson` (Arabic `B01`, damaged text layer) and does not appear in `R08`/`R09`/`R01`. Left open for `B01` source verification.
+
+---
+
+## `tryouts.html` — `mine` (Arabic — 8 checked: 2 levels, 8 jobs)
+No issues found. Both paragraphs and all 8 jobs (answers, hints, trap feedback, and `إعراب` lines) match `rev2027` (`أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf.md`, PDF 18–19 for Level 1 "The letters" and PDF 33 for Level 2 "The countryside").
+
+---
+
+## `penalty-shootout.html` (Arabic — 30 checked)
+All 16 items citing readable revision sheets/worksheets (`g1-t2-05`–`g1-t2-10`, `g1-t3-01`–`g1-t3-10`) were verified against `toddle/شيت الصف الخامس_051596.pdf.md` (PDF 1 & 4), `R07` (PDF 5, 8/10, 11), `rev2027` (PDF 15, 18, 22), `R02` (PDF 1), `R04` (PDF 1), and `W01` (PDF 1). All 16 answers, explanations, and cited pages match.
+
+- **Left open (unreadable source — Arabic `B01` damaged text layer, 14 items):** `g1-t1-01` through `g1-t1-10` (cite `B01` PDF 16/pr. 15 and PDF 31/pr. 30) and `g1-t2-01` through `g1-t2-04` (cite `B01` PDF 62–63/pr. 61–62 and PDF 77/pr. 76). Left open without relying on the damaged `B01` text layer.
+- **Unverified `B01` page references inside otherwise-verified hints (3 items):** `g1-t3-08` (`B01 p.61`), `g1-t3-09` (`B01 p.61`), and `g1-t3-10` (`B01 p.76`). Their questions and answers are verified in `W01` and `rev2027`, but the `B01` page numbers cited in their hints could not be checked.
+
+---
+
+## `plural-crafting.html` (Arabic — 30 checked)
+All 23 items citing readable revision sheets (`g2-t1-01`, `g2-t1-02`, `g2-t1-05`, `g2-t1-09`, `g2-t2-01`–`g2-t2-12`, `g2-t3-01`–`g2-t3-07`) were verified against `rev2027` (PDF 7, 8, 10, 12, 14, 15, 17, 18, 21, 26, 28, 32), `R06` (PDF 2/4, 13/15, 18/20), and `R07` (PDF 5, 9, 10). All 23 answers, explanations, English translations, and page numbers match.
+
+- **Left open (unreadable source — Arabic `B01` damaged text layer, 7 items):** `g2-t1-03`, `g2-t1-04` (cite `B01` PDF 62/pr. 61), `g2-t1-06`, `g2-t1-07`, `g2-t1-08`, `g2-t1-10`, and `g2-t3-08` (cite `B01` PDF 77/pr. 76). Left open without relying on the damaged `B01` text layer.
+
+---
+
+## `spot-the-foul.html` (Arabic — 30 checked)
+All 10 items citing readable revision sheets (`g3-t1-08`–`g3-t1-10`, `g3-t2-09`–`g3-t2-10`, `g3-t3-01`–`g3-t3-04`, `g3-t3-07`) were verified against `R06` (PDF 9–10), `R07` (PDF 6), and `rev2027` (PDF 14, 16, 22, 33). All 10 answers, error counts (7 fouls on p. 14; 5 fouls on p. 22), rules, and page numbers match.
+
+- **Left open (unreadable source — Arabic `B01` damaged text layer, 20 items):** `g3-t1-01`–`g3-t1-07` (cite `B01` PDF 18/pr. 17 and PDF 33/pr. 32), `g3-t2-01`–`g3-t2-08` (cite `B01` PDF 64/pr. 63, PDF 79/pr. 78, PDF 110/pr. 109, PDF 125/pr. 124), `g3-t3-05`, `g3-t3-06` (cite `B01` PDF 150/pr. 149), `g3-t3-08` (PDF 33/pr. 32), `g3-t3-09`, `g3-t3-10` (PDF 125/pr. 124). Note: `g3-t1-05` (`الإهْمال في العمل يؤدي إلى الفشل`) is independently confirmed on `R06` PDF 9–10 as its hint notes, though its `B01` p. 32 citation remains unverified.
+
+---
+
+## `midterm/coreGames.js` (Shared — 4 child-facing label mappings checked)
+No issues found. The only child-facing instructional/feedback strings in `midterm/coreGames.js` are the wrap-up prompt (`That's a wrap!` / `Now the school question`) and the Film Studio question-word mappings (`ماذا؟` = `What?`, `أين؟` = `Where?`, `متى؟` = `When?`, `لماذا؟` = `Why? But a different story`), all of which are accurate.
