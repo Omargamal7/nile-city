@@ -1,25 +1,26 @@
 # ss07-history
 
-Checked: school questions and answers yes · choices yes · facts partial (book not checked) · Arabic yes (without vowel marks) · meaning yes · missing partial. Read lesson.js, en.txt, ar.txt, art.js and notes.md.
-Pages opened: Social-Studies.pdf pp. 3–7 and corresponding key pages. B01 Social Studies printed pp. 52–55: not checked. Actual audio not checked.
+Reviewed against the read-only nile-latest snapshot, round 2 (2026-12-23). Existing sheet/key PDFs are byte-identical to the first-round copies. Checked: school questions and choices (target items) · answers (key or grammar rule) · facts (cited Ministry pages) · Arabic and meaning (source text) · missing (target/related items, not exhaustive). Actual recorded audio not checked.
+
+Pages opened visually: Social-Studies.pdf and matching Social-Studies-Key.pdf 3–7 (first-round sheet images; unchanged); B01 ministry Social Studies printed 49, 52–55 (PDF page = printed + 1, verified from page footers). No official Arabic sheet key.
+
+## Ministry verification
+P. 49 confirms Mena/Narmer and 3200 BC; p. 52 confirms first dynasty and Men-Nefer; pp. 53–55 confirm pyramids, prosperity and military glory and the kings named by the school key. The core strips and choices are correct.
 
 ## Wrong
-
-Nothing found against the key. The three results of Mena's unification, Middle Kingdom prosperity, Old Kingdom pyramid building and Khufu as Great Pyramid builder agree with pp. 3–7. The lesson uses the school date 3200 BC, as printed.
+Nothing found.
 
 ## Doubtful
-
-Nothing found requiring correction within the opened curriculum sources. Textbook chronology and spelling not checked.
+Nothing found.
 
 ## Not explained yet
-
 | Sheet page · task | What the child would still need |
-|---|---|
-| p. 3 Q2(8) | Ahmose expelled the Hyksos. |
-| p. 3 Q3(A)(10) | Ramses II is associated with war and peace. |
-| p. 4 Q4(A)(2) | The Sesostris canal. |
-| p. 4 Q4(B)(3) | Thutmose III won at Megiddo. |
-| p. 4 Q4(B)(4) | Queen Ahhotep encouraged Ahmose. |
-| p. 7 Q8(5) | Khufu is taught, but the Great Pyramid's status as one of the Seven Wonders is not stated. |
+| --- | --- |
+| 3 · Q2(8) | Ahmose expelled the Hyksos (book p. 54). |
+| 3 · Q3(A)(10) | Ramses II, war and peace (book p. 55). |
+| 4 · Q4(A)(2) | Sesostris canal (book p. 54). |
+| 4 · Q4(B)(3) | Thutmose III, Megiddo (book p. 55). |
+| 4 · Q4(B)(4) | Queen Ahhotep encouraged Ahmose (book p. 54). |
+| 7 · Q8(5) | The Great Pyramid's Seven Wonders status is missing from the lesson; the king and pyramid are taught (book p. 53, key p. 7). |
 
-The first five are deferred to revision in notes.md. The final item is partly covered (the king and pyramid are taught).
+No lesson implementation changes. Counts reflect active findings only; previously corrected wording is not counted.
