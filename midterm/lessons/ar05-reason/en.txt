@@ -1,0 +1,18 @@
+ar05Guess|The child eats healthy food. Does the sentence also say why?
+ar05Tap|Ask the sentence two questions. Watch which part answers.
+ar05What|What do I eat? Healthy food.
+ar05Why|Why do I eat it? To protect my health. This one word opens the reason.
+ar05Lines|It gets two small lines on top. Say what question it answers.
+ar05Tap3|Watch the traffic signals. Why? Tap the word that starts the reason.
+ar05NoDo|That is what you do. Now ask: why do I do it?
+ar05NoWhat|That is what you watch. Now ask: why do I watch it?
+ar05Yes|Yes. Why? To take care of your safety.
+ar05End|How do we write this word when it says why?
+ar05Top|Look for the two small lines on top.
+ar05Done|It answers why, so it gets the lines on top.
+ar05Fresh|I visited the arts festival. Why? Tap the word that starts the reason.
+ar05Ask|Ask why. Which word answers?
+ar05Means|The clever pupil goes to school out of love for learning. Explain the underlined word.
+ar05Means2|He cares about learning because he wants his country to rise. Explain the underlined word.
+ar05Strips|Two small parts: its job, and its sign.
+ar05Later|People go to the countryside to get a clear mind. Explain the underlined word.

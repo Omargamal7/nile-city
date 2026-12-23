@@ -29,7 +29,7 @@ def lesson_folders():
  # Every folder in midterm/lessons is one lesson. A folder whose name starts with _ is left out, except with LESSON_EXAMPLE=1.
  return [p for p in sorted((r/'lessons').iterdir()) if p.is_dir() and (p/'lesson.js').exists() and (p.name[0]!='_' or os.getenv('LESSON_EXAMPLE'))]
 def lesson_css():
- out=''
+ out=(r/'rule.css').read_text()
  for p in lesson_folders():
   if (p/'lesson.css').exists():
    css=(p/'lesson.css').read_text();mine='.L-'+lesson_id(p)
@@ -43,7 +43,7 @@ def pilot_sources(audio,small=False):
  en,ar=get(r/'pilot'/'lines.txt'),get(r/'pilot'/'arabic.txt')
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','lesson.js')]
+ js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','lesson.js','ruleKit.js')]
  silent=[]
  for p in lesson_folders():
   i=lesson_id(p);code=''.join((p/f).read_text()+'\n' for f in ('art.js','lesson.js') if (p/f).exists())

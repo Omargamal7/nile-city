@@ -50,8 +50,9 @@ Inside a screen, `L` has:
 | `L.full(svg)`, `L.piece(id, svg, [x,y,w,h], {shown:false})` | the background, and a piece that can move. x is its middle |
 | `L.play('en-key', {before, move, cues, lead, tail})` | plays a line and shows its words. `move` gives `[element, frames, from ms, to ms]`. `cues` gives `[ms, function]`. A move ends where a cue puts it |
 | `L.run(async()=>{…})` | a step that “Again” and “Slower” repeat. Set the start position in `before` |
+| **Careful** | What stands after `await L.run(…)` is lost when he taps Again. Put it inside the `run`, or use `ask` with several lines. After `await L.choose(…)` a plain `await L.play(…)` is fine |
 | `L.next(label, go, small, goSmall)` | the big button, and a small one. `L.next()` takes them away |
-| `L.buttons({name:html})`, `await L.choose(name, buttons, right, {ask, wrong, free})` | choices in a new order every time. After two wrong taps the right one lights up. `free:true` is his own guess, unmarked |
+| `L.buttons({name:html})`, `await L.choose(name, buttons, right, {ask, wrong, free})` | choices in a new order every time. `ask` is one line, or several in a row: `[['ar-key',{say:'Listen.'}],'en-key']`. After two wrong taps the right one lights up. `oops:k=>{…}` changes the picture so that he sees what a wrong answer means. `free:true` is his own guess, unmarked |
 | `L.show(id,on)`, `L.put(id,x)`, `L.slide(id,from,to,a,b)`, `L.lines(html)`, `L.ar(text)`, `L.say(text)`, `L.wait(ms)`, `L.still()` | small helpers. `L.still()` is true when he asked his device for less movement: show the end state without moving |
 | `L.to(name)`, `L.finish()` | the next screen, and the end (the school question opens) |
 
