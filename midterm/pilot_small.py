@@ -1,7 +1,7 @@
 from asset_order import ordered
 from pathlib import Path
 import base64,json
-from pilot_build import kit_room,lesson_css,pilot_sources,r
+from pilot_build import kit_room,match_weather,lesson_css,pilot_sources,r
 root=r.parent
 n=root/'nile'
 def snippet(s,start,end):
@@ -23,7 +23,7 @@ snippet(club,'const getClubData=', 'const pack=').replace('nileClub.extra.','nil
 snippet(rev,'function revMain(','function examHome()'),
 'const tracks='+json.dumps(audio,separators=(',',':'))+';',
 load('listen.js').split('function hear(')[0].replace("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor"),
-'const bundles='+json.dumps({'tryouts':kit_room()},ensure_ascii=False).replace('<','\\u003c')+';',
+'const bundles='+json.dumps({'tryouts':kit_room(),'match-weather-report':match_weather()},ensure_ascii=False).replace('<','\\u003c')+';',
 pilot_sources(audio,True),'home()'])
 out=root/'Nile-City-Two-Lessons.html'
 out.write_text(head+js+'\n'+foot)

@@ -1,0 +1,23 @@
+.L-ss03 .skyBubble{position:absolute;left:27%;top:39%;max-width:37%;background:#fff;border:var(--line);border-radius:15px;padding:5px 10px;font:600 clamp(14px,2.1vw,19px)/1.2 var(--big);margin:0}
+.L-ss03 .skyBubble:after{content:'';position:absolute;right:-9px;top:55%;width:13px;height:13px;background:#fff;border:var(--line);border-left:0;border-bottom:0;transform:rotate(45deg)}
+.L-ss03 .skyBubble.skyStill{position:relative;left:auto;top:auto;max-width:none;justify-self:center;font-size:19px}.L-ss03 .skyBubble.skyStill:after{display:none}.L-ss03 .skyBubble b{color:#b4430a}
+.L-ss03 .skyRain{left:0;top:0;width:100%;height:200%;pointer-events:none}
+.L-ss03 .lsRow button{align-content:start}.L-ss03 .lsPicks svg{max-height:92px}.L-ss03 .lsPicks small{font:500 14px/1.25 var(--body,inherit)}
+.L-ss03 .skyDay,.L-ss03 .skyRing{opacity:0}.L-ss03 .skyDay.on,.L-ss03 .skyRing.on{opacity:1}
+.L-ss03 .skyHead{justify-self:center;background:#182f4e;color:#fff;border-radius:14px;padding:2px 18px;font:600 21px/1.7 var(--big);min-width:170px;text-align:center}.L-ss03 .skyHead.climate{background:#0b6b57}.L-ss03 [lang=ar]{font-family:var(--ar);font-weight:700}
+.L-ss03 .skyCount{text-align:center;font:600 17px/1.3 var(--big);min-height:22px}.L-ss03 .skyCount:empty{min-height:0}.L-ss03 .skyPractice{display:block;font:500 14px var(--big);color:var(--muted)}
+.L-ss03 .skyLine{display:grid;gap:4px}.L-ss03 .skyThree svg{width:min(100%,280px);display:block;margin:auto}
+.L-ss03 .skyFour{display:grid;grid-template-columns:1fr 1fr;gap:8px}.L-ss03 .skyFour button{padding:5px;gap:2px;font-size:16px}.L-ss03 .skyFour svg{max-height:74px}.L-ss03 .skyFour small [lang=ar]{font-size:16px}
+.L-ss03 .skyCards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.L-ss03 .skyCard{border:var(--line);border-radius:14px;background:#fff;box-shadow:0 3px var(--ink);padding:4px;display:grid;gap:1px;place-items:center;align-content:start;font:600 15px/1.2 var(--big);min-width:0}.L-ss03 .skyCard svg{width:100%;height:auto;aspect-ratio:560/300;border-radius:8px}.L-ss03 .skyCard:disabled{opacity:1;box-shadow:none}.L-ss03 .skyCard i{font-style:normal}.L-ss03 .skyCard i [lang=ar]{font-size:17px;line-height:1.5}.L-ss03 .skyCard small{font-size:14px;color:var(--muted);border-radius:8px;padding:0 6px}
+.L-ss03 .skyCard em{font-style:normal}.L-ss03 .skyCard em:not(:empty){background:#182f4e;color:#fff;border-radius:9px;padding:0 5px;width:100%;text-align:center;display:block;margin-top:2px}.L-ss03 .skyCard em [lang=ar]{display:block;font-size:14px;line-height:1.9;text-wrap:balance}
+.L-ss03 .pkMine{outline:5px solid #ff9f1c}.L-ss03 .pkLit{outline:5px solid #ffce1f;box-shadow:0 0 0 8px var(--ink)}
+.L-ss03 .skyFlash{animation:skyFlash .5s 3}
+@keyframes skyFlash{50%{background:#ffce1f;color:#152b50}}
+.L-ss03 .skyLabels [lang=ar]{font-size:17px;line-height:1.5}.L-ss03 .skyLabels button{padding:4px 6px}
+.L-ss03 .skyPickers{display:grid;gap:9px;margin-top:3px}
+.L-ss03 .skyRow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.L-ss03 .skyRow button{border:var(--line);border-radius:14px;background:#fff;box-shadow:0 3px var(--ink);padding:4px 6px;display:grid;place-items:center;font:600 16px/1.2 var(--big);min-height:48px}.L-ss03 .skyRow button:disabled{opacity:1;box-shadow:none}.L-ss03 .skyRow svg{height:46px;width:auto}.L-ss03 .skyRow small{font-size:14px}
+.L-ss03 .skySign{position:absolute;left:10px;bottom:6px;background:#fff;border:var(--line);border-radius:10px;padding:1px 9px;font:600 15px var(--big)}
+.L-ss03 .skyNext{right:8px;top:8px;width:36%}.L-ss03 .skyNext svg{height:auto;display:block;border:2px solid #152b50;border-radius:8px}.L-ss03 .skyNext span{position:absolute;right:4px;bottom:-22px;background:#fff;border-radius:7px;padding:0 6px;font:600 14px var(--big)}
+.L-ss03 .skyWords{display:grid;grid-template-columns:1fr 1fr;gap:10px}.L-ss03 .skyWords>*{border:var(--line);border-radius:16px;background:#fff;box-shadow:0 3px var(--ink);padding:9px 5px;display:grid;place-items:center;gap:2px;font:600 16px/1.25 var(--big)}.L-ss03 .skyWords b{font-size:19px;line-height:1.6}.L-ss03 .skyWords b [lang=ar]{font-size:25px}.L-ss03 .skyWrite svg{width:100%;height:auto;border-radius:9px}
+.L-ss03 .skyPart{opacity:.3}.L-ss03 .skyPart.on{opacity:1}.L-ss03 .skyThree .skyPart{opacity:1}.L-ss03 #skyCard .skyPart{opacity:1}

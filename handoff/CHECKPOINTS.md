@@ -9,6 +9,7 @@ Never reuse a number. A ZIP cannot contain its own SHA-256, so each one is writt
 | 19 | 22 Dec 2026 | My explanation method and two short storyboards, an improved test scene that opens in any browser, and the owner's answer guide. The game is unchanged | Four reviewers challenge the storyboards, a fifth writes the final ones | `605dc0d6bc62e7017cc2e02db113ae076bbd3ecd0aee836db926c05b05deff5a` |
 | 20 | 23 Dec 2026 | Both final storyboards with the owner's changes, all spoken lines and Arabic phrases with their sources, the four reviews and what they changed. The game is unchanged | The two lessons, then the child's trial, then the plan for the 15 games (order changed by the owner on 23 December) | `c52367112b4327e6caaa5579ff977fd6ab554342d120f6f015d33ce1b542509f` |
 | 21 | 23 Dec 2026 | The Arabic pair lesson, built from its final storyboard, with its door into Kit Room and links on Arabic pages 13 and 17. Five ZIP parts hold the full source. The two playable pages are sent beside them | The owner listens to the Arabic and tries the lesson. Then the weather lesson, with its own go | Below the table |
+| 22 | 23 Dec 2026 | The weather and climate lesson with its door into Match Weather, a small lesson about day and night, one folder per lesson, and the six wording corrections. Five ZIP parts | The five Arabic rules | Below the table |
 
 After ZIP 20, on 23 December 2026, the same files went to the private GitHub repo, on the branch `checkpoint-20`, together with `handoff/tools/` and the corrected instruction files. No new ZIP was made.
 
@@ -27,3 +28,17 @@ Tested: extracted into an empty folder, all 1,816 files matched MANIFEST.csv, an
 | `Nile-City-Checkpoint-21-part-5-of-5.zip` | `fe2fdcb49adb237edf227e5c0b5c9b555afabf43e9a5b3e03ca23a88e2044819` |
 | `Nile-City-Full-Game.html` (the built `midterm/build/index.html`) | `57b384cdb326d11ccd1393adee0e3f5ac1605c92ce6e5a9418ab4cfea59fd284` |
 | `Nile-City-Two-Lessons.html` | `4db1dc0d2072f4ac9226f7f8219a9e1674102471b9a07c8c1cb1f268642a6174` |
+
+## Checkpoint 22
+
+Extract all five parts into the same folder. Tested: extracted into an empty folder, every file matched MANIFEST.csv, and the build gave the same full game.
+
+| File | SHA-256 |
+|---|---|
+| `Nile-City-Checkpoint-22-part-1-of-5.zip` | `4df7a7d87aae92aa17eab6fa7c276b0151ac8ff6212ec938ed496c946c9b1516` |
+| `Nile-City-Checkpoint-22-part-2-of-5.zip` | `a7fbb4490daee83704cfb2810daf349bcf037085e08ce63906ae94d694261ab5` |
+| `Nile-City-Checkpoint-22-part-3-of-5.zip` | `9e1d1c7ad6ce367eb0208d51e4271f49da92c3e1a9780a77122cd65cd88223dc` |
+| `Nile-City-Checkpoint-22-part-4-of-5.zip` | `06b3d46eb29209025d60f3da0a848fb6fb9cd8437346097cd09ee566f04b325d` |
+| `Nile-City-Checkpoint-22-part-5-of-5.zip` | `8ed8fcb6523bcc235f30bbf6a5b5049893cff0772413983346145ac3017a42ba` |
+| `Nile-City-Full-Game.html` | `e0d2cf512dbc2e80791042f383316ba33ad0a0d65b996965b1a1a02868112d86` |
+| `Nile-City-Lessons.html` | `8f41222b70d3f1293ba57ec779073a8a50cdb7c069aa938a0d7691d2b288f15d` |

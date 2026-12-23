@@ -44,7 +44,7 @@ button.pkPiece.pkLit:before{border:5px solid #ffce1f!important;box-shadow:0 0 0 
 @keyframes pkOpen{to{transform:scaleX(.22)}}
 .pkRoom{max-width:none;padding:0;gap:0}.pkRoom iframe{border:0;width:100%;height:calc(100dvh - 62px);min-height:460px;display:block}
 .pkPaper .pkLines{gap:9px}.pkPaper p{text-align:center}.pkSheet,.pkAnswer,.pkFirst{border:var(--line);border-radius:16px;background:white;padding:9px 10px;text-align:center}.pkSheet small,.pkAnswer small,.pkFirst small{font-size:14px;color:var(--muted)}
-.pkSheet [lang=ar]{font-size:clamp(20px,6vw,29px)}.pkSheet u{text-decoration-thickness:2.5px;text-underline-offset:.35em}.pkSheet .pkTaskLine{font-size:20px;border-radius:12px}.pkTaskLine.on{background:var(--butter)}
+.pkSheet [lang=ar]{font-size:clamp(20px,6vw,29px)}.pkSheet u{text-decoration-thickness:2.5px;text-underline-offset:.35em}.pkSheet .pkTaskLine{font-size:20px;border-radius:12px}.pkTaskLine.on{background:var(--butter)}.pkSheet p{text-wrap:balance}
 .pkBigText{font:600 24px/1.2 var(--big);text-align:center}
 .pkStrips{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pkStrip{width:100%;display:grid;justify-items:center;border:var(--line);border-radius:14px;background:white;padding:5px 9px;position:relative;overflow:hidden;min-height:52px;align-content:center;text-align:center}.pkStrip b{font:700 23px/1.6 var(--ar)}.pkStrip small{font-size:15px}
 .pkStrip.now{background:#fff3c4}.pkStrip.pkClosed{border-style:dashed;background:#eef1f4;font:600 16px var(--big);color:var(--muted)}

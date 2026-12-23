@@ -11,7 +11,7 @@ Both sheets cover the whole of term 1. The Arabic cover says «الفصل الد
 |---|---|---|---|---|
 | 1 | موقع مصر الفلكي | 8–13 | 1, 2, 3, 5, 6 | To do |
 | 1 | مظاهر سطح مصر | 14–21 | 1, 2, 5, 7 | To do |
-| 1 | مناخ مصر | 22–29 | 1, 3, 4, 5, 6, 7 | Weather and climate: storyboard ready. Seasons and regions: to do |
+| 1 | مناخ مصر | 22–29 | 1, 3, 4, 5, 6, 7 | Weather and climate: **built**. Day and night: **built**. Seasons and regions: to do |
 | 1 | النباتات الطبيعية والحيوانات البرية | 30–35 | 3, 4, 5, 6 | To do |
 | 2 | عوامل قيام الحضارة المصرية القديمة | 40–45 | 3, 4, 5 | To do |
 | 2 | حياة المصري القديم «عصور ما قبل التاريخ» | 46–51 | 2, 3, 5, 6, 7 | To do |
@@ -50,7 +50,7 @@ The sheet also asks for things that are not a title in this book's contents: tur
 Answers: the Arabic sheet has no printed key. `Begoodboy/grade-5/arabic/M01…model-answers-zakroly.pdf` is the same assessment book with the answers written in by hand. It is not an official key. Use it to compare, and flag every difference.
 
 ## What exists today
-- المثنّى: built. الطقس والمناخ: storyboard ready.
+- المثنّى: built. الطقس والمناخ: built. Day and night (part of مناخ مصر): built.
 - Every other topic has only the short "Show me how" cards and the page notes. No storyboard.
 
 **Who builds which lesson:** `handoff/split/the-split.md`.

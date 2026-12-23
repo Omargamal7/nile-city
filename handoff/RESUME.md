@@ -1,6 +1,6 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 23 December 2026, when the Arabic pair lesson was built.
+For an agent who has never seen the conversation. Updated on 23 December 2026, when the weather lesson was built.
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` once the owner has merged its pull request. **If there is no `midterm/pair.js`, you are on a version from before it.**
@@ -8,7 +8,7 @@ Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for
 ## Goal
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
 1. Build the Arabic pair lesson, المثنى. **Built. The owner approved the Arabic on 23 December.**
-2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Go given on 23 December. In progress.**
+2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Built on 23 December, all of it.**
 3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **Go given on 23 December. No stop for the child's trial, no stop between lessons.**
 4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
 5. A plan for the 15 games. The owner has not said when. Do not start it.
@@ -17,6 +17,8 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 | What | Where |
 |---|---|
 | **The Arabic pair lesson**, playable. It has three short screens, a door into Kit Room, the school question, and a check on another day | `midterm/pair.js`, `pair.css`, `pairArt.js`. Its test: `midterm/qa/pairtest.py` |
+| **The weather and climate lesson**, playable, with its door into Match Weather | `midterm/lessons/ss03-weather/`. Its tests: `midterm/qa/lessontest.py ss03`, `midterm/qa/weatherdoor.py` |
+| A small lesson about day and night. Its new Arabic recordings wait for an adult to listen | `midterm/lessons/ss03b-daynight/` |
 | Small links to it on Arabic exam pages 13 and 17 | `midterm/revision.js` |
 | **The two final storyboards** | `review/final-storyboards.md` |
 | Every spoken line, and every Arabic phrase with its source | `review/final-voice-lines.json`, `review/final-arabic-list.json` |
@@ -30,12 +32,12 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 
 ## Left
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
-2. **The weather and climate lesson,** from `review/final-storyboards.md`, together with the six wording corrections (O29 in the decisions log). The six corrections are done. The old weather lesson is out of the game.
+2. **The other lessons of both sheets,** shared as `split/the-split.md` says.
 3. The child tries both lessons, on his own devices, and again on another day.
 4. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing. Propose a smaller version first: the five games that follow the two lessons (Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather). Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
 
 ## Exact next step
-**Finish the weather lesson as `midterm/lessons/ss03-weather/`, then the five Arabic rules.** Until it is there, Learn Mode shows no weather tile. The old weather lesson is out of the game. The shared parts are ready: `midterm/pair.js` (the clock and the screens), `midterm/lesson.js` (what a lesson folder gets) and `midterm/lessons/ss03b-daynight/` (a complete small lesson to copy). Check any lesson with `python3 midterm/qa/lessontest.py <id> pictures`.
+**The five Arabic rules, one folder each in `midterm/lessons/`.** `handoff/lessons-list.md` says which are done. The shared parts are ready: `midterm/pair.js` (the clock and the screens), `midterm/lesson.js` (what a lesson folder gets) and `midterm/lessons/ss03b-daynight/` (a complete small lesson to copy). Check any lesson with `python3 midterm/qa/lessontest.py <id> pictures`.
 
 ## The owner's rules
 - **The game stays unchanged** until the owner says go. Without a go, write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.
@@ -44,7 +46,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 - **Nobody but the owner merges into `main`.** Claude takes the finished folders of the other tools into its own branch, after checking them.
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
-- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-22.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
+- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-23.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
 - **The explanations:** pure explanation before the games, never a 16th game. The core idea in 3 screens or fewer and about 2 minutes. Animated, and every movement teaches. The Arabic grows step by step. They lead to him writing the school answer. The school question and the next-day check come after the game. Cut what does not teach the one idea.
 - **He must never get stuck.** Two fresh tasks at most. Then the answer with its reason, the door opens, and it is saved as “with help”. Tapping without thinking never counts as “alone”.
 - **No coins, shop, characters or rooms yet.**
@@ -66,9 +68,6 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 - **First school question for the pair:** «الطالبان» on page 17. Then «رسالتَينِ» and «الرسالتان» on page 18.
 - **The wall:** one whole season, one square for each day.
 - **Long form for the written answer:** «وعلامة نصبه الياء». The Arabic sheet prints that pattern itself on p. 22.
-
-## For the weather build
-“Changes in today's files that this plan needs” in `review/final-storyboards.md` lists what is left. The Arabic lines there are done. The recording `ar-match-weather-report-0` still has to be brought in from the built game, and Match Weather has to go into the small file, the way `kit_room()` in `midterm/pilot_build.py` does it for Kit Room.
 
 ## Open
 - The owner's answers to the storyboard questions are in the note above them in `review/final-storyboards.md`. Question 5 is asked in the trial. Questions 6 and 7 come later.
