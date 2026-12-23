@@ -11,7 +11,7 @@ Also `midterm/coreGames.js`, only the lines a child reads.
 
 ## What to check it against
 - `midterm/Social-Studies.pdf`, `midterm/Social-Studies-Key.pdf`, `midterm/Arabic.pdf`: the school's revision sheets and the key. **The printed key wins.**
-- The Ministry books in `~/Begoodboy` on this computer (Arabic and Social Studies, B01). Read them, change nothing there. The text layer of the Arabic one is damaged in places: if a line looks broken, say so and don't lean on it.
+- The Ministry books in `~/Begoodboy` on this computer (Arabic and Social Studies, B01). Read them, change nothing there. The text layer of the Arabic one is damaged throughout (100 of the first 100 pages): never use it as proof. For Arabic rules use the revision sheet and its key, and leave the rest open.
 
 If a file has no readable text for you, write that down and leave the rows that need it open. Never fill a gap from memory.
 

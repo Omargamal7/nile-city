@@ -516,7 +516,179 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .pulse-ring { animation: none; opacity: 0.55; }
+    .why-glow, .why-draw, .why-pop, .why-wave { animation: none !important; }
+    .why-draw { stroke-dashoffset: 0 !important; }
     * { transition: none !important; }
+  }
+
+  /* Post-answer why-highlight animations */
+  @keyframes whyGlow {
+    0% { opacity: 0.15; }
+    45% { opacity: 0.72; }
+    100% { opacity: 0.48; }
+  }
+  @keyframes whyStroke {
+    0% { opacity: 0; stroke-dashoffset: 180; }
+    100% { opacity: 1; stroke-dashoffset: 0; }
+  }
+  @keyframes whyPop {
+    0% { transform: scale(0.4); opacity: 0; }
+    70% { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes whyWave {
+    0% { transform: scale(0.7); opacity: 0.9; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+  .why-glow { animation: whyGlow 0.9s ease-out forwards; }
+  .why-draw { stroke-dasharray: 180; animation: whyStroke 0.75s ease-out forwards; }
+  .why-pop { transform-box: fill-box; transform-origin: center; animation: whyPop 0.45s ease-out forwards; }
+  .why-wave { transform-box: fill-box; transform-origin: center; animation: whyWave 1.4s ease-out infinite; }
+  .why-connector { stroke-dasharray: 6 4; animation: whyStroke 0.55s ease-out forwards; }
+
+  /* Slim Club Bar compact responsive layout (all 5 screen sizes on one screen) */
+  body.club {
+    background-size: 20px 20px;
+  }
+  body.club main {
+    max-width: 1200px;
+    padding: 6px 8px 8px;
+  }
+  body.club .panel {
+    padding: 6px 8px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--border);
+  }
+  body.club .play-grid {
+    gap: 6px;
+  }
+  body.club .map-toolbar,
+  body.club .map-legend,
+  body.club footer,
+  body.club #backHomeBtn {
+    display: none !important;
+  }
+  body.club .map-frame {
+    border-width: 2px;
+    display: flex;
+    justify-content: center;
+    background: #17829e;
+  }
+  body.club #egyptMap {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 204px;
+  }
+  @media (min-width: 380px) and (max-width: 919px) {
+    body.club #egyptMap { max-height: 228px; }
+  }
+  @media (min-width: 720px) and (max-width: 919px) {
+    body.club #egyptMap { max-height: 440px; }
+  }
+  @media (min-width: 920px) {
+    body.club main { padding: 10px 14px; }
+    body.club .play-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(330px, 0.92fr);
+      gap: 12px;
+      align-items: start;
+    }
+    body.club #egyptMap {
+      width: 100%;
+      max-height: calc(100vh - 96px);
+    }
+  }
+  body.club .mode-row {
+    margin-bottom: 4px;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  body.club .mode-badge {
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    border-width: 1.5px;
+    white-space: nowrap;
+  }
+  body.club .cite {
+    font-size: 0.64rem;
+    padding: 1px 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.club .prompt-card {
+    padding: 5px 8px;
+    margin-bottom: 6px;
+  }
+  body.club .prompt-ar {
+    font-size: clamp(0.95rem, 2.7vw, 1.22rem);
+    line-height: 1.42;
+  }
+  body.club .prompt-en {
+    margin-top: 2px;
+    font-size: 0.77rem;
+    line-height: 1.22;
+  }
+  body.club .target-name-card {
+    margin-top: 4px;
+    padding: 4px 8px;
+  }
+  body.club .target-name-ar {
+    font-size: 1.04rem;
+    line-height: 1.35;
+  }
+  body.club .target-name-en {
+    font-size: 0.78rem;
+  }
+  body.club .choices-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  body.club .choice-btn {
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 0.88rem;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--border);
+    line-height: 1.22;
+  }
+  body.club .pin-quickbar {
+    margin-top: 5px;
+    gap: 5px;
+  }
+  body.club .pin-quick-btn {
+    min-height: 44px;
+    padding: 4px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--border);
+  }
+  body.club .feedback {
+    margin-top: 6px;
+    padding: 6px 8px;
+    min-height: 38px;
+    font-size: 0.82rem;
+  }
+  body.club .fb-head { font-size: 0.88rem; margin-bottom: 2px; }
+  body.club .fb-body { line-height: 1.42; }
+  body.club .action-row { margin-top: 6px; justify-content: flex-end; }
+  body.club .timer-wrap { margin-bottom: 5px; font-size: 0.76rem; }
+  body.club .summary-panel { padding: 14px; }
+  body.club .cbNext { justify-content: center; text-align: center; }
+  @media (max-width: 719px) {
+    /* After the answer the map stays in view: it shows where the place is. */
+    body.club.said .mode-row, body.club.said .prompt-en, body.club.said .target-name-en,
+    body.club.said .choice-btn:not(.correct):not(.wrong), body.club.said .pin-quickbar { display: none; }
+    body.club .fb-body { line-height: 1.35; }
+  }
+  @media (min-width: 920px) {
+    body.club .panel { padding: 10px 12px; }
+    body.club .prompt-card { padding: 8px 10px; margin-bottom: 8px; }
+    body.club .prompt-ar { font-size: 1.28rem; line-height: 1.65; }
+    body.club .prompt-en { font-size: 0.88rem; }
+    body.club .choice-btn { min-height: 52px; font-size: 1.04rem; padding: 6px 10px; border-width: 2.5px; }
+    body.club .pin-quick-btn { min-height: 48px; font-size: 0.95rem; border-width: 2.5px; }
   }
 
   /* Play HUD */
@@ -918,6 +1090,9 @@
       <button id="transToggle" type="button" class="toggle-btn" aria-pressed="true" title="Show or hide English hints">
         <span aria-hidden="true">EN</span> Hints
       </button>
+      <button id="citiesToggle" type="button" class="toggle-btn" aria-pressed="false" title="Show or hide reference cities">
+        <span aria-hidden="true">🏙️</span> Cities
+      </button>
     </div>
   </div>
 </header>
@@ -935,9 +1110,6 @@
           </svg>
           <span dir="ltr">Egypt Map</span><span aria-hidden="true">·</span><span class="ar" lang="ar" dir="rtl">خريطة مصر</span>
         </div>
-        <button id="citiesToggle" type="button" class="mini-btn" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;">
-          <span dir="ltr">🏙️ Cities</span><span class="trans" aria-hidden="true">/</span><span class="trans ar" lang="ar" dir="rtl">مدن</span>
-        </button>
       </div>
 
       <div class="map-frame">
@@ -975,6 +1147,7 @@
           <g id="layerBase" clip-path="url(#mapBounds)"></g>
           <g id="layerGeo" clip-path="url(#mapBounds)"></g>
           <g id="layerOverlays" clip-path="url(#mapBounds)"></g>
+          <g id="layerWhy" pointer-events="none" clip-path="url(#mapBounds)"></g>
           <g id="layerCities" clip-path="url(#mapBounds)"></g>
           <g id="layerDiscovered" clip-path="url(#mapBounds)"></g>
           <g id="layerPins" clip-path="url(#mapBounds)"></g>
@@ -1186,7 +1359,7 @@
   "use strict";
 
   // Embedded verbatim verified data (36 items + calibrated mapGeometry)
-  const GAME_DATA = {"projection":{"type":"equirectangular","viewBox":"0 0 650 560","width":650,"height":560,"lonMin":24.4,"lonMax":37.1,"latMin":21.6,"latMax":32.0,"formulaSvgX":"((lon - 24.4) / 12.7) * 650","formulaSvgY":"((32.0 - lat) / 10.4) * 560"},"mapGeometry":{"egyptMainland":[{"lon":25.0,"lat":22.0,"svgX":30.7,"svgY":538.5},{"lon":25.0,"lat":29.85,"svgX":30.7,"svgY":115.8},{"lon":24.85,"lat":30.65,"svgX":23.0,"svgY":72.7},{"lon":25.15,"lat":31.57,"svgX":38.4,"svgY":23.2},{"lon":25.95,"lat":31.53,"svgX":79.3,"svgY":25.3},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0},{"lon":27.95,"lat":31.08,"svgX":181.7,"svgY":49.5},{"lon":28.95,"lat":30.83,"svgX":232.9,"svgY":63.0},{"lon":29.55,"lat":30.98,"svgX":263.6,"svgY":54.9},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":30.95,"lat":31.58,"svgX":335.2,"svgY":22.6},{"lon":31.5,"lat":31.53,"svgX":363.4,"svgY":25.3},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":32.65,"lat":31.12,"svgX":422.2,"svgY":47.4},{"lon":33.3,"lat":31.12,"svgX":455.5,"svgY":47.4},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":34.9,"lat":29.5,"svgX":537.4,"svgY":134.6},{"lon":34.65,"lat":29.0,"svgX":524.6,"svgY":161.5},{"lon":34.5,"lat":28.5,"svgX":516.9,"svgY":188.5},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":33.8,"lat":27.9,"svgX":481.1,"svgY":220.8},{"lon":33.55,"lat":28.2,"svgX":468.3,"svgY":204.6},{"lon":33.15,"lat":28.9,"svgX":447.8,"svgY":166.9},{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.65,"lat":29.1,"svgX":422.2,"svgY":156.2},{"lon":33.1,"lat":28.35,"svgX":445.3,"svgY":196.5},{"lon":33.5,"lat":27.8,"svgX":465.7,"svgY":226.2},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8},{"lon":33.98,"lat":26.75,"svgX":490.3,"svgY":282.7},{"lon":34.28,"lat":26.1,"svgX":505.7,"svgY":317.7},{"lon":34.62,"lat":25.55,"svgX":523.1,"svgY":347.3},{"lon":34.9,"lat":25.07,"svgX":537.4,"svgY":373.2},{"lon":35.25,"lat":24.45,"svgX":555.3,"svgY":406.5},{"lon":35.55,"lat":23.95,"svgX":570.7,"svgY":433.5},{"lon":35.8,"lat":23.0,"svgX":583.5,"svgY":484.6},{"lon":36.9,"lat":22.0,"svgX":639.8,"svgY":538.5}],"sinai":[{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":32.65,"lat":31.12,"svgX":422.2,"svgY":47.4},{"lon":33.3,"lat":31.12,"svgX":455.5,"svgY":47.4},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":34.9,"lat":29.5,"svgX":537.4,"svgY":134.6},{"lon":34.65,"lat":29.0,"svgX":524.6,"svgY":161.5},{"lon":34.5,"lat":28.5,"svgX":516.9,"svgY":188.5},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":33.8,"lat":27.9,"svgX":481.1,"svgY":220.8},{"lon":33.55,"lat":28.2,"svgX":468.3,"svgY":204.6},{"lon":33.15,"lat":28.9,"svgX":447.8,"svgY":166.9},{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.35,"lat":30.6,"svgX":406.9,"svgY":75.4}],"easternDesert":[{"lon":31.35,"lat":30.05,"svgX":355.7,"svgY":105.0},{"lon":31.22,"lat":29.07,"svgX":349.1,"svgY":157.8},{"lon":30.88,"lat":28.1,"svgX":331.7,"svgY":210.0},{"lon":31.28,"lat":27.18,"svgX":352.1,"svgY":259.5},{"lon":31.75,"lat":26.6,"svgX":376.2,"svgY":290.8},{"lon":32.3,"lat":26.1,"svgX":404.3,"svgY":317.7},{"lon":32.78,"lat":26.15,"svgX":428.9,"svgY":315.0},{"lon":32.74,"lat":25.7,"svgX":426.9,"svgY":339.2},{"lon":32.92,"lat":24.6,"svgX":436.1,"svgY":398.5},{"lon":32.98,"lat":24.1,"svgX":439.1,"svgY":425.4},{"lon":32.92,"lat":23.6,"svgX":436.1,"svgY":452.3},{"lon":32.05,"lat":22.45,"svgX":391.5,"svgY":514.2},{"lon":31.7,"lat":22.0,"svgX":373.6,"svgY":538.5},{"lon":36.9,"lat":22.0,"svgX":639.8,"svgY":538.5},{"lon":35.8,"lat":23.0,"svgX":583.5,"svgY":484.6},{"lon":35.55,"lat":23.95,"svgX":570.7,"svgY":433.5},{"lon":35.25,"lat":24.45,"svgX":555.3,"svgY":406.5},{"lon":34.9,"lat":25.07,"svgX":537.4,"svgY":373.2},{"lon":34.62,"lat":25.55,"svgX":523.1,"svgY":347.3},{"lon":34.28,"lat":26.1,"svgX":505.7,"svgY":317.7},{"lon":33.98,"lat":26.75,"svgX":490.3,"svgY":282.7},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8},{"lon":33.5,"lat":27.8,"svgX":465.7,"svgY":226.2},{"lon":33.1,"lat":28.35,"svgX":445.3,"svgY":196.5},{"lon":32.65,"lat":29.1,"svgX":422.2,"svgY":156.2},{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.35,"lat":30.6,"svgX":406.9,"svgY":75.4},{"lon":32.05,"lat":30.72,"svgX":391.5,"svgY":68.9}],"delta":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5},{"lon":30.35,"lat":30.75,"svgX":304.5,"svgY":67.3},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":30.95,"lat":31.58,"svgX":335.2,"svgY":22.6},{"lon":31.5,"lat":31.53,"svgX":363.4,"svgY":25.3},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":32.28,"lat":31.25,"svgX":403.3,"svgY":40.4},{"lon":31.9,"lat":30.6,"svgX":383.9,"svgY":75.4},{"lon":31.35,"lat":30.05,"svgX":355.7,"svgY":105.0}],"nileRiver":[{"lon":31.7,"lat":22.0,"svgX":373.6,"svgY":538.5},{"lon":32.2,"lat":23.0,"svgX":399.2,"svgY":484.6},{"lon":32.88,"lat":23.97,"svgX":434.0,"svgY":432.4},{"lon":32.9,"lat":24.1,"svgX":435.0,"svgY":425.4},{"lon":32.88,"lat":24.6,"svgX":434.0,"svgY":398.5},{"lon":32.64,"lat":25.7,"svgX":421.7,"svgY":339.2},{"lon":32.72,"lat":26.16,"svgX":425.8,"svgY":314.5},{"lon":32.25,"lat":26.05,"svgX":401.8,"svgY":320.4},{"lon":31.7,"lat":26.6,"svgX":373.6,"svgY":290.8},{"lon":31.18,"lat":27.18,"svgX":347.0,"svgY":259.5},{"lon":30.8,"lat":28.1,"svgX":327.6,"svgY":210.0},{"lon":31.15,"lat":29.07,"svgX":345.5,"svgY":157.8},{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5}],"rosettaBranch":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5},{"lon":30.95,"lat":30.52,"svgX":335.2,"svgY":79.7},{"lon":30.65,"lat":31.02,"svgX":319.9,"svgY":52.8},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6}],"damiettaBranch":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5},{"lon":31.38,"lat":30.55,"svgX":357.2,"svgY":78.1},{"lon":31.65,"lat":31.05,"svgX":371.1,"svgY":51.2},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9}],"lakeNasser":[{"lon":31.7,"lat":22.0,"svgX":373.6,"svgY":538.5},{"lon":31.95,"lat":22.45,"svgX":386.4,"svgY":514.2},{"lon":32.25,"lat":22.85,"svgX":401.8,"svgY":492.7},{"lon":32.55,"lat":23.25,"svgX":417.1,"svgY":471.2},{"lon":32.8,"lat":23.62,"svgX":429.9,"svgY":451.2},{"lon":32.88,"lat":23.97,"svgX":434.0,"svgY":432.4}],"lakeBardawil":[{"lon":32.68,"lat":31.1,"svgX":423.8,"svgY":48.5},{"lon":32.95,"lat":31.18,"svgX":437.6,"svgY":44.2},{"lon":33.32,"lat":31.17,"svgX":456.5,"svgY":44.7},{"lon":33.48,"lat":31.12,"svgX":464.7,"svgY":47.4},{"lon":33.3,"lat":31.05,"svgX":455.5,"svgY":51.2},{"lon":32.95,"lat":31.04,"svgX":437.6,"svgY":51.7}],"suezCanal":[{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.4,"lat":30.35,"svgX":409.4,"svgY":88.8},{"lon":32.32,"lat":30.78,"svgX":405.4,"svgY":65.7},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3}],"gulfOfSuez":[{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.65,"lat":29.1,"svgX":422.2,"svgY":156.2},{"lon":33.1,"lat":28.35,"svgX":445.3,"svgY":196.5},{"lon":33.75,"lat":27.6,"svgX":478.5,"svgY":236.9},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":33.55,"lat":28.2,"svgX":468.3,"svgY":204.6},{"lon":33.15,"lat":28.9,"svgX":447.8,"svgY":166.9}],"gulfOfAqaba":[{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":34.5,"lat":28.5,"svgX":516.9,"svgY":188.5},{"lon":34.65,"lat":29.0,"svgX":524.6,"svgY":161.5},{"lon":34.9,"lat":29.5,"svgX":537.4,"svgY":134.6},{"lon":35.02,"lat":29.4,"svgX":543.5,"svgY":140.0},{"lon":34.78,"lat":28.8,"svgX":531.3,"svgY":172.3},{"lon":34.6,"lat":28.05,"svgX":522.0,"svgY":212.7}],"medSea":[{"lon":24.4,"lat":32.0,"svgX":0.0,"svgY":0.0},{"lon":37.1,"lat":32.0,"svgX":650.0,"svgY":0.0},{"lon":37.1,"lat":31.4,"svgX":650.0,"svgY":32.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":33.3,"lat":31.12,"svgX":455.5,"svgY":47.4},{"lon":32.65,"lat":31.12,"svgX":422.2,"svgY":47.4},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":31.5,"lat":31.53,"svgX":363.4,"svgY":25.3},{"lon":30.95,"lat":31.58,"svgX":335.2,"svgY":22.6},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":29.55,"lat":30.98,"svgX":263.6,"svgY":54.9},{"lon":28.95,"lat":30.83,"svgX":232.9,"svgY":63.0},{"lon":27.95,"lat":31.08,"svgX":181.7,"svgY":49.5},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0},{"lon":25.95,"lat":31.53,"svgX":79.3,"svgY":25.3},{"lon":25.15,"lat":31.57,"svgX":38.4,"svgY":23.2},{"lon":24.4,"lat":31.5,"svgX":0.0,"svgY":26.9}],"redSea":[{"lon":33.75,"lat":27.6,"svgX":478.5,"svgY":236.9},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8},{"lon":33.98,"lat":26.75,"svgX":490.3,"svgY":282.7},{"lon":34.28,"lat":26.1,"svgX":505.7,"svgY":317.7},{"lon":34.62,"lat":25.55,"svgX":523.1,"svgY":347.3},{"lon":34.9,"lat":25.07,"svgX":537.4,"svgY":373.2},{"lon":35.25,"lat":24.45,"svgX":555.3,"svgY":406.5},{"lon":35.55,"lat":23.95,"svgX":570.7,"svgY":433.5},{"lon":35.8,"lat":23.0,"svgX":583.5,"svgY":484.6},{"lon":36.9,"lat":22.0,"svgX":639.8,"svgY":538.5},{"lon":37.1,"lat":22.0,"svgX":650.0,"svgY":538.5},{"lon":37.1,"lat":28.3,"svgX":650.0,"svgY":199.2},{"lon":34.6,"lat":28.05,"svgX":522.0,"svgY":212.7},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9}],"tropicOfCancer":[{"lon":24.4,"lat":23.5,"svgX":0.0,"svgY":457.7},{"lon":37.1,"lat":23.5,"svgX":650.0,"svgY":457.7}],"medClimateStrip":[{"lon":25.15,"lat":31.57,"svgX":38.4,"svgY":23.2},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0},{"lon":28.95,"lat":30.83,"svgX":232.9,"svgY":63.0},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":34.2,"lat":30.72,"svgX":501.6,"svgY":68.9},{"lon":33.1,"lat":30.68,"svgX":445.3,"svgY":71.1},{"lon":32.25,"lat":30.75,"svgX":401.8,"svgY":67.3},{"lon":31.4,"lat":30.85,"svgX":358.3,"svgY":61.9},{"lon":30.25,"lat":30.72,"svgX":299.4,"svgY":68.9},{"lon":29.0,"lat":30.4,"svgX":235.4,"svgY":86.2},{"lon":27.24,"lat":30.82,"svgX":145.4,"svgY":63.5},{"lon":25.05,"lat":30.98,"svgX":33.3,"svgY":54.9}],"qattaraOutline":[{"lon":26.4,"lat":29.35,"svgX":102.4,"svgY":142.7},{"lon":27.05,"lat":29.85,"svgX":135.6,"svgY":115.8},{"lon":27.85,"lat":30.2,"svgX":176.6,"svgY":96.9},{"lon":28.55,"lat":30.15,"svgX":212.4,"svgY":99.6},{"lon":28.4,"lat":29.65,"svgX":204.7,"svgY":126.5},{"lon":27.55,"lat":29.25,"svgX":161.2,"svgY":148.1},{"lon":26.75,"lat":29.08,"svgX":120.3,"svgY":157.2}],"cityMarkers":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5,"labelAr":"القاهرة","labelEn":"Cairo"},{"lon":29.92,"lat":31.2,"svgX":282.5,"svgY":43.1,"labelAr":"الإسكندرية","labelEn":"Alexandria"},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0,"labelAr":"مرسى مطروح","labelEn":"Marsa Matrouh"},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8,"labelAr":"الغردقة","labelEn":"Hurghada"},{"lon":32.9,"lat":24.09,"svgX":435.0,"svgY":425.9,"labelAr":"أسوان","labelEn":"Aswan"}],"referenceLandmarks":[{"lon":33.95,"lat":28.54,"svgX":488.8,"svgY":186.3,"labelAr":"جبل سانت كاترين","labelEn":"Mt. Saint Catherine"},{"lon":33.48,"lat":27.0,"svgX":464.7,"svgY":269.2,"labelAr":"جبل شايب البنات","labelEn":"Gebel Shayeb El Banat"},{"lon":25.2,"lat":22.15,"svgX":40.9,"svgY":530.4,"labelAr":"جبل العوينات","labelEn":"Gebel El Uweinat"},{"lon":33.75,"lat":30.6,"svgX":478.5,"svgY":75.4,"labelAr":"وادي العريش","labelEn":"Wadi El Arish"},{"lon":30.75,"lat":29.3,"svgX":325.0,"svgY":145.4,"labelAr":"منخفض الفيوم","labelEn":"Fayoum Depression"}]},"items":[{"id":"m1-1","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":1,"type":"tap-target","prompt":"الرقم (١) يشير إلى الصحراء ................","promptEn":"Number (1) points to which desert west of the Nile?","options":["الشرقية","الغربية","سيناء","الرمال العظيم"],"answer":1,"pinTarget":{"lon":27.2,"lat":26.8,"svgX":143.3,"svgY":280.0,"labelAr":"الصحراء الغربية","labelEn":"Western Desert"},"hint":"The biggest desert in Egypt lies WEST of the Nile River — الصحراء الغربية (Western Desert).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-2","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":2,"type":"tap-target","prompt":"الرقم (٢) يشير إلى شبه جزيرة ................","promptEn":"Number (2) points to which peninsula between the two gulfs?","options":["سيناء","العربية","العبابدة","المعازة"],"answer":0,"pinTarget":{"lon":33.8,"lat":29.5,"svgX":481.1,"svgY":134.6,"labelAr":"شبه جزيرة سيناء","labelEn":"Sinai Peninsula"},"hint":"Look at the triangle of land between the Gulf of Suez and Gulf of Aqaba: شبه جزيرة سيناء (Sinai Peninsula).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-3","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":3,"type":"tap-target","prompt":"الرقم (٣) يشير إلى بحيرة عذبة هي بحيرة ................","promptEn":"Number (3) points to which freshwater lake in southern Egypt?","options":["البردويل","المنزلة","البرلس","ناصر"],"answer":3,"pinTarget":{"lon":32.55,"lat":23.05,"svgX":417.1,"svgY":481.9,"labelAr":"بحيرة ناصر","labelEn":"Lake Nasser"},"hint":"It is behind the High Dam in the far south of Egypt — one of the world's largest artificial freshwater lakes: بحيرة ناصر (Lake Nasser).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-4","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":4,"type":"tap-target","prompt":"الرقم (٤) يشير إلى البحر شمال مصر ................","promptEn":"Number (4) points to which sea north of Egypt?","options":["البحر الأحمر","البحر الميت","البحر المتوسط","بحيرة قارون"],"answer":2,"pinTarget":{"lon":28.5,"lat":31.62,"svgX":209.8,"svgY":20.5,"labelAr":"البحر المتوسط","labelEn":"Mediterranean Sea"},"hint":"At the top (north) edge of Egypt is the البحر المتوسط (Mediterranean Sea).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-5","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":5,"type":"tap-target","prompt":"الرقم (٥) يشير إلى البحر شرق مصر ................","promptEn":"Number (5) points to which sea east of Egypt?","options":["البحر المتوسط","البحر الأحمر","خليج السويس","بحيرة ناصر"],"answer":1,"pinTarget":{"lon":35.5,"lat":25.4,"svgX":568.1,"svgY":355.4,"labelAr":"البحر الأحمر","labelEn":"Red Sea"},"hint":"Along the right (east) border of Egypt is the البحر الأحمر (Red Sea).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-6","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":6,"type":"tap-target","prompt":"الرقم (٦) يشير إلى الصحراء ................","promptEn":"Number (6) points to which desert between the Nile and the Red Sea?","options":["الشرقية","الغربية","الكبرى","سيناء"],"answer":0,"pinTarget":{"lon":32.5,"lat":27.3,"svgX":414.6,"svgY":253.1,"labelAr":"الصحراء الشرقية","labelEn":"Eastern Desert"},"hint":"Between the Nile River and the Red Sea lies the mountainous الصحراء الشرقية (Eastern Desert).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-6","tier":1,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":6,"type":"tap-target","prompt":"نهر ................","promptEn":"Which river runs through Egypt from south to north?","options":["الفرات","دجلة","العريش","النيل"],"answer":3,"pinTarget":{"lon":30.9,"lat":27.9,"svgX":332.7,"svgY":220.8,"labelAr":"نهر النيل","labelEn":"Nile River"},"hint":"Egypt's main source of fresh water runs from Sudan all the way to the Delta: نهر النيل (Nile River).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-1","tier":1,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":1,"type":"tap-target","prompt":"ممر ملاحي عالمي ................","promptEn":"Which global shipping canal links the Red Sea and Mediterranean Sea?","options":["ترعة بحر يوسف","خليج العقبة","قناة السويس","خليج السويس"],"answer":2,"pinTarget":{"lon":32.35,"lat":30.55,"svgX":406.9,"svgY":78.1,"labelAr":"قناة السويس","labelEn":"Suez Canal"},"hint":"Just north of the Gulf of Suez, ships sail straight to the Mediterranean through قناة السويس (Suez Canal).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-5","tier":1,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":5,"type":"tap-target","prompt":"مدار ................","promptEn":"Which major circle of latitude crosses southern Egypt near Aswan?","options":["الجدي","السرطان","الاستواء","جرينتش"],"answer":1,"pinTarget":{"lon":27.5,"lat":23.5,"svgX":158.7,"svgY":457.7,"labelAr":"مدار السرطان","labelEn":"Tropic of Cancer"},"hint":"The dashed line at 23.5°N in southern Egypt is مدار السرطان (Tropic of Cancer).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m4-1","tier":1,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":1,"type":"tap-target","prompt":"خليج ................","promptEn":"Which gulf is on the western side of the Sinai Peninsula?","options":["السويس","العقبة","عدن","البردويل"],"answer":0,"pinTarget":{"lon":32.95,"lat":28.9,"svgX":437.6,"svgY":166.9,"labelAr":"خليج السويس","labelEn":"Gulf of Suez"},"hint":"The longer gulf on the WEST side of Sinai connects to the Suez Canal: خليج السويس (Gulf of Suez).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-6","tier":1,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":6,"type":"tap-target","prompt":"محطة لتوليد الكهرباء من المساقط المائية ................","promptEn":"Which hydroelectric power station sits at Aswan north of Lake Nasser?","options":["بنبان","جبل الزيت","الزعفرانة","السد العالي"],"answer":3,"pinTarget":{"lon":32.88,"lat":23.97,"svgX":434.0,"svgY":432.4,"labelAr":"السد العالي","labelEn":"High Dam"},"hint":"Built across the Nile at Aswan, it creates hydroelectric power and Lake Nasser: السد العالي (High Dam).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"b01-med-climate","tier":1,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"mcq","prompt":"الإقليم المناخي الذي يمتد على الساحل الشمالي لمصر هو ................","promptEn":"Which climate region runs along Egypt's northern Mediterranean coast?","options":["الإقليم الصحراوي الحار","الإقليم الاستوائي","إقليم البحر المتوسط (المعتدل)","إقليم الجليد القطبي"],"answer":2,"pinTarget":{"lon":29.0,"lat":30.8,"svgX":235.4,"svgY":64.6,"labelAr":"إقليم البحر المتوسط","labelEn":"Mediterranean Region"},"hint":"The green strip along Egypt's northern coast is إقليم البحر المتوسط (المعتدل) — hot dry summer, warm rainy winter.","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":28,"printed":27,"verifiedBy":"image"},{"id":"m2-1","tier":2,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":1,"type":"tap-target","prompt":"هضبة ................","promptEn":"Which plateau is in the southern Eastern Desert?","options":["المعازة","العبابدة","مارمريكا","الجلف الكبير"],"answer":1,"pinTarget":{"lon":33.4,"lat":23.8,"svgX":460.6,"svgY":441.5,"labelAr":"هضبة العبابدة","labelEn":"Al-Ababda Plateau"},"hint":"Remember the Eastern Desert's two plateaus: المعازة in the north, العبابدة in the south!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-2","tier":2,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":2,"type":"tap-target","prompt":"منخفض ................","promptEn":"Which large, sparsely populated depression is in the north Western Desert?","options":["القطارة","الفيوم","سيوة","الخارجة"],"answer":0,"pinTarget":{"lon":27.45,"lat":29.65,"svgX":156.1,"svgY":126.5,"labelAr":"منخفض القطارة","labelEn":"Qattara Depression"},"hint":"The largest depression in the Western Desert (rarely populated) is منخفض القطارة (Qattara Depression).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-4","tier":2,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":4,"type":"tap-target","prompt":"جبل ................","promptEn":"Which mountain stands in the far southwest corner of Egypt?","options":["سانت كاترين","شايب البنات","الحلال","العوينات"],"answer":3,"pinTarget":{"lon":25.2,"lat":22.15,"svgX":40.9,"svgY":530.4,"labelAr":"جبل العوينات","labelEn":"Gebel El Uweinat"},"hint":"Way down in the SW corner of the Western Desert borders Sudan & Libya: جبل العوينات (Gebel El Uweinat).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-2","tier":2,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":2,"type":"tap-target","prompt":"هضبة ................","promptEn":"Which plateau is in the far northwest of the Western Desert?","options":["الجلف الكبير","التيه","مارمريكا","العبابدة"],"answer":2,"pinTarget":{"lon":26.8,"lat":30.85,"svgX":122.8,"svgY":61.9,"labelAr":"هضبة مارمريكا","labelEn":"Marmarica Plateau"},"hint":"In the TOP-LEFT (NW) corner of Egypt sits هضبة مارمريكا (Marmarica Plateau).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-4","tier":2,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":4,"type":"tap-target","prompt":"بحيرة للمياه المالحة ................","promptEn":"Which northern saltwater lake lies on the north coast of Sinai?","options":["ناصر","البردويل","البرلس","مريوط"],"answer":1,"pinTarget":{"lon":33.15,"lat":31.14,"svgX":447.8,"svgY":46.3,"labelAr":"بحيرة البردويل","labelEn":"Lake Bardawil"},"hint":"East of the Suez Canal on the northern coast of Sinai is بحيرة البردويل (Lake Bardawil).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-6","tier":2,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":6,"type":"mcq","prompt":"إقليم مناخي ................","promptEn":"Which climate region covers most of Egypt (central and southern areas)?","options":["الصحراوي","البحر المتوسط","الاستوائي","القطبي"],"answer":0,"pinTarget":{"lon":27.7,"lat":25.8,"svgX":168.9,"svgY":333.8,"labelAr":"الإقليم الصحراوي الحار","labelEn":"Hot Desert Region"},"hint":"Most of Egypt is hot in summer, cold in winter, with rare rain — الإقليم الصحراوي الحار (Hot Desert Region).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m4-2","tier":2,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":2,"type":"tap-target","prompt":"فرع ................","promptEn":"Which is the WESTERN branch of the Nile Delta?","options":["دمياط","العريش","قنا","رشيد"],"answer":3,"pinTarget":{"lon":30.65,"lat":31.02,"svgX":319.9,"svgY":52.8,"labelAr":"فرع رشيد","labelEn":"Rosetta Branch"},"hint":"Look at the Delta's two branches: دمياط is on the right (east), and رشيد (Rosetta) is on the left (west)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m4-5","tier":2,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":5,"type":"tap-target","prompt":"هضبة ................","promptEn":"Which plateau is in the southwest Western Desert north of Uweinat?","options":["مارمريكا","التيه","الجلف الكبير","المعازة"],"answer":2,"pinTarget":{"lon":26.2,"lat":23.45,"svgX":92.1,"svgY":460.4,"labelAr":"هضبة الجلف الكبير","labelEn":"Gilf Kebir Plateau"},"hint":"Just north of Gebel El Uweinat in SW Egypt is هضبة الجلف الكبير (Gilf Kebir Plateau).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m4-6","tier":2,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":6,"type":"tap-target","prompt":"من الكثبان الرملية ................","promptEn":"Which giant sand-dune area stretches along the western border with Libya?","options":["هضبة مارمريكا","بحر الرمال العظيم","وادي العريش","الصحراء الشرقية"],"answer":1,"pinTarget":{"lon":25.65,"lat":26.6,"svgX":64.0,"svgY":290.8,"labelAr":"بحر الرمال العظيم","labelEn":"Great Sand Sea"},"hint":"Along Egypt's far west edge beside Libya lies بحر الرمال العظيم (the Great Sand Sea).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-1","tier":2,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":1,"type":"tap-target","prompt":"واحة ................","promptEn":"Which oasis lies in the northwest Western Desert near the Libyan border?","options":["سيوة","الخارجة","الداخلة","الفرافرة"],"answer":0,"pinTarget":{"lon":25.52,"lat":29.2,"svgX":57.3,"svgY":150.8,"labelAr":"واحة سيوة","labelEn":"Siwa Oasis"},"hint":"West of the Qattara Depression near Libya is واحة سيوة (Siwa Oasis) — powered by groundwater!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"b01-damietta","tier":2,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"الفرع الشرقي لنهر النيل في الدلتا هو فرع ................","promptEn":"Which is the EASTERN branch of the Nile Delta?","options":["رشيد","السويس","بورسعيد","دمياط"],"answer":3,"pinTarget":{"lon":31.55,"lat":30.92,"svgX":365.9,"svgY":58.2,"labelAr":"فرع دمياط","labelEn":"Damietta Branch"},"hint":"The east (right) branch of the Nile Delta flows out near Damietta: فرع دمياط.","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":16,"printed":15,"verifiedBy":"image"},{"id":"b01-shayeb","tier":2,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"أعلى قمة جبلية في الصحراء الشرقية (سلسلة جبال البحر الأحمر) هي جبل ................","promptEn":"What is the highest peak of the Red Sea Mountains in the Eastern Desert?","options":["سانت كاترين","العوينات","شايب البنات","الحلال"],"answer":2,"pinTarget":{"lon":33.48,"lat":27.0,"svgX":464.7,"svgY":269.2,"labelAr":"جبل شايب البنات","labelEn":"Gebel Shayeb El Banat"},"hint":"B01 p. 18 gives the full name: جبل شايب البنات (shortened to جبل الشايب in the revision model answer p. 7).","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":18,"printed":17,"verifiedBy":"image"},{"id":"m2-3","tier":3,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":3,"type":"tap-target","prompt":"أكبر محطة لتوليد الكهرباء من الشمس ................","promptEn":"Which is the largest solar power station in Egypt (near Aswan)?","options":["جبل الزيت","بنبان","الزعفرانة","الكريمات"],"answer":1,"pinTarget":{"lon":32.74,"lat":24.45,"svgX":426.9,"svgY":406.5,"labelAr":"بنبان","labelEn":"Benban Solar Park"},"hint":"Just northwest of Aswan sits Egypt's giant solar power station: بنبان (Benban).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-5","tier":3,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":5,"type":"tap-target","prompt":"منطقة لاستخراج الحديد ................","promptEn":"From which oasis area in the Western Desert is IRON extracted?","options":["الواحات البحرية","أبو طرطور","السكري","جبل المغارة"],"answer":0,"pinTarget":{"lon":28.86,"lat":28.35,"svgX":228.3,"svgY":196.5,"labelAr":"الواحات البحرية","labelEn":"Bahariya Oasis (Iron)"},"hint":"Remember the iron ore triangle on B01 p. 70: الحديد comes from الواحات البحرية (Bahariya Oasis)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-3","tier":3,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":3,"type":"tap-target","prompt":"منطقة لاستخراج الذهب ................","promptEn":"Which mine in the southern Eastern Desert extracts GOLD?","options":["أم بجمة","أبو طرطور","جبل المغارة","السكري"],"answer":3,"pinTarget":{"lon":34.72,"lat":24.94,"svgX":528.2,"svgY":380.2,"labelAr":"منجم السكري","labelEn":"Sukari Gold Mine"},"hint":"The yellow diamond in the southern Eastern Desert near the Red Sea is منجم السكري (Sukari)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m4-3","tier":3,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":3,"type":"tap-target","prompt":"منطقة لاستخراج الفوسفات ................","promptEn":"Which area in the Western Desert extracts PHOSPHATE?","options":["الواحات البحرية","السكري","أبو طرطور","أم بجمة"],"answer":2,"pinTarget":{"lon":30.08,"lat":25.43,"svgX":290.7,"svgY":353.8,"labelAr":"أبو طرطور","labelEn":"Abu Tartur (Phosphate)"},"hint":"South-central Western Desert (purple circle on B01 p. 70): الفوسفات is mined at أبو طرطور!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m4-4","tier":3,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":4,"type":"tap-target","prompt":"منطقة لاستخراج الفحم ................","promptEn":"Which area in northern Sinai extracts COAL?","options":["أم بجمة","جبل المغارة","السكري","الواحات البحرية"],"answer":1,"pinTarget":{"lon":33.4,"lat":30.7,"svgX":460.6,"svgY":70.0,"labelAr":"جبل المغارة","labelEn":"Gebel Maghara (Coal)"},"hint":"Black square in NORTH Sinai on B01 p. 70: الفحم (coal) is extracted at جبل المغارة!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-2","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":2,"type":"tap-target","prompt":"مشروع للاستزراع السمكي ................","promptEn":"Which fish-farming national project is on the northern Delta coast?","options":["بركة غليون","الدلتا الجديدة","شرق العوينات","العين السخنة"],"answer":0,"pinTarget":{"lon":30.52,"lat":31.42,"svgX":313.2,"svgY":31.2,"labelAr":"بركة غليون","labelEn":"Ghalioun Fish Farm"},"hint":"In Kafr El Sheikh on the coast near Rosetta mouth (fish icon on B01 p. 85): بركة غليون!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-3","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":3,"type":"mcq","prompt":"يستخرج من المنطقة رقم (٣) معدن ................","promptEn":"Which mineral is extracted from pin (3) — Bahariya Oasis in the Western Desert?","options":["الذهب","الفوسفات","المنجنيز","الحديد"],"answer":3,"pinTarget":{"lon":28.86,"lat":28.35,"svgX":228.3,"svgY":196.5,"labelAr":"الواحات البحرية (الحديد)","labelEn":"Bahariya (Iron)"},"hint":"Pin (3) marks Bahariya Oasis (الواحات البحرية), the main source of الحديد (iron ore)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-4","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":4,"type":"tap-target","prompt":"محطة لتوليد الكهرباء من الرياح ................","promptEn":"Which wind power station sits on the Red Sea coast at the Gulf of Suez entrance?","options":["بنبان","السد العالي","جبل الزيت","الكريمات"],"answer":2,"pinTarget":{"lon":33.48,"lat":27.95,"svgX":464.7,"svgY":218.1,"labelAr":"جبل الزيت","labelEn":"Gebel El Zeit (Wind)"},"hint":"At the southern entrance of the Gulf of Suez (wind turbine icon on B01 p. 70 & 85): جبل الزيت!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-5","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":5,"type":"tap-target","prompt":"منجم لاستخراج معدن المنجنيز ................","promptEn":"Which mine in west-central Sinai extracts MANGANESE?","options":["جبل المغارة","أم بجمة","السكري","أبو طرطور"],"answer":1,"pinTarget":{"lon":33.36,"lat":29.02,"svgX":458.6,"svgY":160.5,"labelAr":"منجم أم بجمة","labelEn":"Um Bogma (Manganese)"},"hint":"Don't mix it up with coal in north Sinai! West-central Sinai mines المنجنيز at منجم أم بجمة!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"b01-maaza","tier":3,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"توجد في شمال الصحراء الشرقية هضبة ................","promptEn":"Which plateau is in the NORTHERN Eastern Desert?","options":["المعازة","العبابدة","مارمريكا","التيه"],"answer":0,"pinTarget":{"lon":32.15,"lat":27.6,"svgX":396.7,"svgY":236.9,"labelAr":"هضبة المعازة","labelEn":"Al-Maaza Plateau"},"hint":"Eastern Desert plateaus: هضبة المعازة is NORTH, هضبة العبابدة is SOUTH (B01 p. 16 & p. 18).","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":18,"printed":17,"verifiedBy":"image"},{"id":"b01-st-catherine","tier":3,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"من الجبال الوعرة في جنوب شبه جزيرة سيناء جبل ................","promptEn":"Which rugged mountain stands in southern Sinai?","options":["العوينات","الحلال","شايب البنات","سانت كاترين"],"answer":3,"pinTarget":{"lon":33.95,"lat":28.54,"svgX":488.8,"svgY":186.3,"labelAr":"جبل سانت كاترين","labelEn":"Mt. Saint Catherine"},"hint":"Southern Sinai has rugged mountains including جبل سانت كاترين and جبل موسى (B01 p. 19).","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":19,"printed":18,"verifiedBy":"image"},{"id":"b01-sharq-uweinat","tier":3,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"مشروع زراعي كبير في جنوب غرب الصحراء الغربية هو مشروع ................","promptEn":"Which major agricultural national project is in southwest Egypt?","options":["بركة غليون","العين السخنة","شرق العوينات","جبل الزيت"],"answer":2,"pinTarget":{"lon":28.5,"lat":22.65,"svgX":209.8,"svgY":503.5,"labelAr":"شرق العوينات","labelEn":"East Uweinat Project"},"hint":"Look at the green farming project icon in far south Western Desert on B01 p. 85: شرق العوينات!","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":85,"printed":84,"verifiedBy":"image"}]};
+  const GAME_DATA = {"projection":{"type":"equirectangular","viewBox":"0 0 650 560","width":650,"height":560,"lonMin":24.4,"lonMax":37.1,"latMin":21.6,"latMax":32.0,"formulaSvgX":"((lon - 24.4) / 12.7) * 650","formulaSvgY":"((32.0 - lat) / 10.4) * 560"},"mapGeometry":{"egyptMainland":[{"lon":25.0,"lat":22.0,"svgX":30.7,"svgY":538.5},{"lon":25.0,"lat":29.85,"svgX":30.7,"svgY":115.8},{"lon":24.85,"lat":30.65,"svgX":23.0,"svgY":72.7},{"lon":25.15,"lat":31.57,"svgX":38.4,"svgY":23.2},{"lon":25.95,"lat":31.53,"svgX":79.3,"svgY":25.3},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0},{"lon":27.95,"lat":31.08,"svgX":181.7,"svgY":49.5},{"lon":28.95,"lat":30.83,"svgX":232.9,"svgY":63.0},{"lon":29.55,"lat":30.98,"svgX":263.6,"svgY":54.9},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":30.95,"lat":31.58,"svgX":335.2,"svgY":22.6},{"lon":31.5,"lat":31.53,"svgX":363.4,"svgY":25.3},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":32.65,"lat":31.12,"svgX":422.2,"svgY":47.4},{"lon":33.3,"lat":31.12,"svgX":455.5,"svgY":47.4},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":34.9,"lat":29.5,"svgX":537.4,"svgY":134.6},{"lon":34.65,"lat":29.0,"svgX":524.6,"svgY":161.5},{"lon":34.5,"lat":28.5,"svgX":516.9,"svgY":188.5},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":33.8,"lat":27.9,"svgX":481.1,"svgY":220.8},{"lon":33.55,"lat":28.2,"svgX":468.3,"svgY":204.6},{"lon":33.15,"lat":28.9,"svgX":447.8,"svgY":166.9},{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.65,"lat":29.1,"svgX":422.2,"svgY":156.2},{"lon":33.1,"lat":28.35,"svgX":445.3,"svgY":196.5},{"lon":33.5,"lat":27.8,"svgX":465.7,"svgY":226.2},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8},{"lon":33.98,"lat":26.75,"svgX":490.3,"svgY":282.7},{"lon":34.28,"lat":26.1,"svgX":505.7,"svgY":317.7},{"lon":34.62,"lat":25.55,"svgX":523.1,"svgY":347.3},{"lon":34.9,"lat":25.07,"svgX":537.4,"svgY":373.2},{"lon":35.25,"lat":24.45,"svgX":555.3,"svgY":406.5},{"lon":35.55,"lat":23.95,"svgX":570.7,"svgY":433.5},{"lon":35.8,"lat":23.0,"svgX":583.5,"svgY":484.6},{"lon":36.9,"lat":22.0,"svgX":639.8,"svgY":538.5}],"sinai":[{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":32.65,"lat":31.12,"svgX":422.2,"svgY":47.4},{"lon":33.3,"lat":31.12,"svgX":455.5,"svgY":47.4},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":34.9,"lat":29.5,"svgX":537.4,"svgY":134.6},{"lon":34.65,"lat":29.0,"svgX":524.6,"svgY":161.5},{"lon":34.5,"lat":28.5,"svgX":516.9,"svgY":188.5},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":33.8,"lat":27.9,"svgX":481.1,"svgY":220.8},{"lon":33.55,"lat":28.2,"svgX":468.3,"svgY":204.6},{"lon":33.15,"lat":28.9,"svgX":447.8,"svgY":166.9},{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.35,"lat":30.6,"svgX":406.9,"svgY":75.4}],"easternDesert":[{"lon":31.35,"lat":30.05,"svgX":355.7,"svgY":105.0},{"lon":31.22,"lat":29.07,"svgX":349.1,"svgY":157.8},{"lon":30.88,"lat":28.1,"svgX":331.7,"svgY":210.0},{"lon":31.28,"lat":27.18,"svgX":352.1,"svgY":259.5},{"lon":31.75,"lat":26.6,"svgX":376.2,"svgY":290.8},{"lon":32.3,"lat":26.1,"svgX":404.3,"svgY":317.7},{"lon":32.78,"lat":26.15,"svgX":428.9,"svgY":315.0},{"lon":32.74,"lat":25.7,"svgX":426.9,"svgY":339.2},{"lon":32.92,"lat":24.6,"svgX":436.1,"svgY":398.5},{"lon":32.98,"lat":24.1,"svgX":439.1,"svgY":425.4},{"lon":32.92,"lat":23.6,"svgX":436.1,"svgY":452.3},{"lon":32.05,"lat":22.45,"svgX":391.5,"svgY":514.2},{"lon":31.7,"lat":22.0,"svgX":373.6,"svgY":538.5},{"lon":36.9,"lat":22.0,"svgX":639.8,"svgY":538.5},{"lon":35.8,"lat":23.0,"svgX":583.5,"svgY":484.6},{"lon":35.55,"lat":23.95,"svgX":570.7,"svgY":433.5},{"lon":35.25,"lat":24.45,"svgX":555.3,"svgY":406.5},{"lon":34.9,"lat":25.07,"svgX":537.4,"svgY":373.2},{"lon":34.62,"lat":25.55,"svgX":523.1,"svgY":347.3},{"lon":34.28,"lat":26.1,"svgX":505.7,"svgY":317.7},{"lon":33.98,"lat":26.75,"svgX":490.3,"svgY":282.7},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8},{"lon":33.5,"lat":27.8,"svgX":465.7,"svgY":226.2},{"lon":33.1,"lat":28.35,"svgX":445.3,"svgY":196.5},{"lon":32.65,"lat":29.1,"svgX":422.2,"svgY":156.2},{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.35,"lat":30.6,"svgX":406.9,"svgY":75.4},{"lon":32.05,"lat":30.72,"svgX":391.5,"svgY":68.9}],"delta":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5},{"lon":30.35,"lat":30.75,"svgX":304.5,"svgY":67.3},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":30.95,"lat":31.58,"svgX":335.2,"svgY":22.6},{"lon":31.5,"lat":31.53,"svgX":363.4,"svgY":25.3},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":32.28,"lat":31.25,"svgX":403.3,"svgY":40.4},{"lon":31.9,"lat":30.6,"svgX":383.9,"svgY":75.4},{"lon":31.35,"lat":30.05,"svgX":355.7,"svgY":105.0}],"nileRiver":[{"lon":31.7,"lat":22.0,"svgX":373.6,"svgY":538.5},{"lon":32.2,"lat":23.0,"svgX":399.2,"svgY":484.6},{"lon":32.88,"lat":23.97,"svgX":434.0,"svgY":432.4},{"lon":32.9,"lat":24.1,"svgX":435.0,"svgY":425.4},{"lon":32.88,"lat":24.6,"svgX":434.0,"svgY":398.5},{"lon":32.64,"lat":25.7,"svgX":421.7,"svgY":339.2},{"lon":32.72,"lat":26.16,"svgX":425.8,"svgY":314.5},{"lon":32.25,"lat":26.05,"svgX":401.8,"svgY":320.4},{"lon":31.7,"lat":26.6,"svgX":373.6,"svgY":290.8},{"lon":31.18,"lat":27.18,"svgX":347.0,"svgY":259.5},{"lon":30.8,"lat":28.1,"svgX":327.6,"svgY":210.0},{"lon":31.15,"lat":29.07,"svgX":345.5,"svgY":157.8},{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5}],"rosettaBranch":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5},{"lon":30.95,"lat":30.52,"svgX":335.2,"svgY":79.7},{"lon":30.65,"lat":31.02,"svgX":319.9,"svgY":52.8},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6}],"damiettaBranch":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5},{"lon":31.38,"lat":30.55,"svgX":357.2,"svgY":78.1},{"lon":31.65,"lat":31.05,"svgX":371.1,"svgY":51.2},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9}],"lakeNasser":[{"lon":31.7,"lat":22.0,"svgX":373.6,"svgY":538.5},{"lon":31.95,"lat":22.45,"svgX":386.4,"svgY":514.2},{"lon":32.25,"lat":22.85,"svgX":401.8,"svgY":492.7},{"lon":32.55,"lat":23.25,"svgX":417.1,"svgY":471.2},{"lon":32.8,"lat":23.62,"svgX":429.9,"svgY":451.2},{"lon":32.88,"lat":23.97,"svgX":434.0,"svgY":432.4}],"lakeBardawil":[{"lon":32.68,"lat":31.1,"svgX":423.8,"svgY":48.5},{"lon":32.95,"lat":31.18,"svgX":437.6,"svgY":44.2},{"lon":33.32,"lat":31.17,"svgX":456.5,"svgY":44.7},{"lon":33.48,"lat":31.12,"svgX":464.7,"svgY":47.4},{"lon":33.3,"lat":31.05,"svgX":455.5,"svgY":51.2},{"lon":32.95,"lat":31.04,"svgX":437.6,"svgY":51.7}],"suezCanal":[{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.4,"lat":30.35,"svgX":409.4,"svgY":88.8},{"lon":32.32,"lat":30.78,"svgX":405.4,"svgY":65.7},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3}],"gulfOfSuez":[{"lon":32.55,"lat":29.97,"svgX":417.1,"svgY":109.3},{"lon":32.65,"lat":29.1,"svgX":422.2,"svgY":156.2},{"lon":33.1,"lat":28.35,"svgX":445.3,"svgY":196.5},{"lon":33.75,"lat":27.6,"svgX":478.5,"svgY":236.9},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":33.55,"lat":28.2,"svgX":468.3,"svgY":204.6},{"lon":33.15,"lat":28.9,"svgX":447.8,"svgY":166.9}],"gulfOfAqaba":[{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9},{"lon":34.5,"lat":28.5,"svgX":516.9,"svgY":188.5},{"lon":34.65,"lat":29.0,"svgX":524.6,"svgY":161.5},{"lon":34.9,"lat":29.5,"svgX":537.4,"svgY":134.6},{"lon":35.02,"lat":29.4,"svgX":543.5,"svgY":140.0},{"lon":34.78,"lat":28.8,"svgX":531.3,"svgY":172.3},{"lon":34.6,"lat":28.05,"svgX":522.0,"svgY":212.7}],"medSea":[{"lon":24.4,"lat":32.0,"svgX":0.0,"svgY":0.0},{"lon":37.1,"lat":32.0,"svgX":650.0,"svgY":0.0},{"lon":37.1,"lat":31.4,"svgX":650.0,"svgY":32.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":33.3,"lat":31.12,"svgX":455.5,"svgY":47.4},{"lon":32.65,"lat":31.12,"svgX":422.2,"svgY":47.4},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":31.5,"lat":31.53,"svgX":363.4,"svgY":25.3},{"lon":30.95,"lat":31.58,"svgX":335.2,"svgY":22.6},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":29.55,"lat":30.98,"svgX":263.6,"svgY":54.9},{"lon":28.95,"lat":30.83,"svgX":232.9,"svgY":63.0},{"lon":27.95,"lat":31.08,"svgX":181.7,"svgY":49.5},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0},{"lon":25.95,"lat":31.53,"svgX":79.3,"svgY":25.3},{"lon":25.15,"lat":31.57,"svgX":38.4,"svgY":23.2},{"lon":24.4,"lat":31.5,"svgX":0.0,"svgY":26.9}],"redSea":[{"lon":33.75,"lat":27.6,"svgX":478.5,"svgY":236.9},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8},{"lon":33.98,"lat":26.75,"svgX":490.3,"svgY":282.7},{"lon":34.28,"lat":26.1,"svgX":505.7,"svgY":317.7},{"lon":34.62,"lat":25.55,"svgX":523.1,"svgY":347.3},{"lon":34.9,"lat":25.07,"svgX":537.4,"svgY":373.2},{"lon":35.25,"lat":24.45,"svgX":555.3,"svgY":406.5},{"lon":35.55,"lat":23.95,"svgX":570.7,"svgY":433.5},{"lon":35.8,"lat":23.0,"svgX":583.5,"svgY":484.6},{"lon":36.9,"lat":22.0,"svgX":639.8,"svgY":538.5},{"lon":37.1,"lat":22.0,"svgX":650.0,"svgY":538.5},{"lon":37.1,"lat":28.3,"svgX":650.0,"svgY":199.2},{"lon":34.6,"lat":28.05,"svgX":522.0,"svgY":212.7},{"lon":34.25,"lat":27.73,"svgX":504.1,"svgY":229.9}],"tropicOfCancer":[{"lon":24.4,"lat":23.5,"svgX":0.0,"svgY":457.7},{"lon":37.1,"lat":23.5,"svgX":650.0,"svgY":457.7}],"medClimateStrip":[{"lon":25.15,"lat":31.57,"svgX":38.4,"svgY":23.2},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0},{"lon":28.95,"lat":30.83,"svgX":232.9,"svgY":63.0},{"lon":29.9,"lat":31.2,"svgX":281.5,"svgY":43.1},{"lon":30.4,"lat":31.45,"svgX":307.1,"svgY":29.6},{"lon":31.82,"lat":31.5,"svgX":379.8,"svgY":26.9},{"lon":32.3,"lat":31.27,"svgX":404.3,"svgY":39.3},{"lon":33.82,"lat":31.14,"svgX":482.1,"svgY":46.3},{"lon":34.24,"lat":31.3,"svgX":503.6,"svgY":37.7},{"lon":34.2,"lat":30.72,"svgX":501.6,"svgY":68.9},{"lon":33.1,"lat":30.68,"svgX":445.3,"svgY":71.1},{"lon":32.25,"lat":30.75,"svgX":401.8,"svgY":67.3},{"lon":31.4,"lat":30.85,"svgX":358.3,"svgY":61.9},{"lon":30.25,"lat":30.72,"svgX":299.4,"svgY":68.9},{"lon":29.0,"lat":30.4,"svgX":235.4,"svgY":86.2},{"lon":27.24,"lat":30.82,"svgX":145.4,"svgY":63.5},{"lon":25.05,"lat":30.98,"svgX":33.3,"svgY":54.9}],"qattaraOutline":[{"lon":26.4,"lat":29.35,"svgX":102.4,"svgY":142.7},{"lon":27.05,"lat":29.85,"svgX":135.6,"svgY":115.8},{"lon":27.85,"lat":30.2,"svgX":176.6,"svgY":96.9},{"lon":28.55,"lat":30.15,"svgX":212.4,"svgY":99.6},{"lon":28.4,"lat":29.65,"svgX":204.7,"svgY":126.5},{"lon":27.55,"lat":29.25,"svgX":161.2,"svgY":148.1},{"lon":26.75,"lat":29.08,"svgX":120.3,"svgY":157.2}],"cityMarkers":[{"lon":31.24,"lat":30.04,"svgX":350.1,"svgY":105.5,"labelAr":"القاهرة","labelEn":"Cairo"},{"lon":29.92,"lat":31.2,"svgX":282.5,"svgY":43.1,"labelAr":"الإسكندرية","labelEn":"Alexandria"},{"lon":27.24,"lat":31.35,"svgX":145.4,"svgY":35.0,"labelAr":"مرسى مطروح","labelEn":"Marsa Matrouh"},{"lon":33.82,"lat":27.25,"svgX":482.1,"svgY":255.8,"labelAr":"الغردقة","labelEn":"Hurghada"},{"lon":32.9,"lat":24.09,"svgX":435.0,"svgY":425.9,"labelAr":"أسوان","labelEn":"Aswan"}],"referenceLandmarks":[{"lon":33.95,"lat":28.54,"svgX":488.8,"svgY":186.3,"labelAr":"جبل سانت كاترين","labelEn":"Mt. Saint Catherine"},{"lon":33.48,"lat":27.0,"svgX":464.7,"svgY":269.2,"labelAr":"جبل شايب البنات","labelEn":"Gebel Shayeb El Banat"},{"lon":25.2,"lat":22.15,"svgX":40.9,"svgY":530.4,"labelAr":"جبل العوينات","labelEn":"Gebel El Uweinat"},{"lon":33.75,"lat":30.6,"svgX":478.5,"svgY":75.4,"labelAr":"وادي العريش","labelEn":"Wadi El Arish"},{"lon":30.75,"lat":29.3,"svgX":325.0,"svgY":145.4,"labelAr":"منخفض الفيوم","labelEn":"Fayoum Depression"}]},"items":[{"id":"m1-1","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":1,"type":"tap-target","prompt":"الرقم (١) يشير إلى الصحراء ................","promptEn":"Number (1) points to which desert on Egypt's map?","options":["الشرقية","الغربية","سيناء","الرمال العظيم"],"answer":1,"pinTarget":{"lon":27.2,"lat":26.8,"svgX":143.3,"svgY":280.0,"labelAr":"الصحراء الغربية","labelEn":"Western Desert"},"hint":"The biggest desert in Egypt lies WEST of the Nile River — الصحراء الغربية (Western Desert).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-2","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":2,"type":"tap-target","prompt":"الرقم (٢) يشير إلى شبه جزيرة ................","promptEn":"Number (2) points to which peninsula between the two gulfs?","options":["سيناء","العربية","العبابدة","المعازة"],"answer":0,"pinTarget":{"lon":33.8,"lat":29.5,"svgX":481.1,"svgY":134.6,"labelAr":"شبه جزيرة سيناء","labelEn":"Sinai Peninsula"},"hint":"Look at the triangle of land between the Gulf of Suez and Gulf of Aqaba: شبه جزيرة سيناء (Sinai Peninsula).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-3","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":3,"type":"tap-target","prompt":"الرقم (٣) يشير إلى بحيرة عذبة هي بحيرة ................","promptEn":"Number (3) points to which freshwater lake in southern Egypt?","options":["البردويل","المنزلة","البرلس","ناصر"],"answer":3,"pinTarget":{"lon":32.55,"lat":23.05,"svgX":417.1,"svgY":481.9,"labelAr":"بحيرة ناصر","labelEn":"Lake Nasser"},"hint":"It is behind the High Dam in the far south of Egypt — one of the world's largest artificial freshwater lakes: بحيرة ناصر (Lake Nasser).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-4","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":4,"type":"tap-target","prompt":"الرقم (٤) يشير إلى البحر شمال مصر ................","promptEn":"Number (4) points to which sea north of Egypt?","options":["البحر الأحمر","البحر الميت","البحر المتوسط","بحيرة قارون"],"answer":2,"pinTarget":{"lon":28.5,"lat":31.62,"svgX":209.8,"svgY":20.5,"labelAr":"البحر المتوسط","labelEn":"Mediterranean Sea"},"hint":"At the top (north) edge of Egypt is the البحر المتوسط (Mediterranean Sea).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-5","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":5,"type":"tap-target","prompt":"الرقم (٥) يشير إلى البحر شرق مصر ................","promptEn":"Number (5) points to which sea east of Egypt?","options":["البحر المتوسط","البحر الأحمر","خليج السويس","بحيرة ناصر"],"answer":1,"pinTarget":{"lon":35.5,"lat":25.4,"svgX":568.1,"svgY":355.4,"labelAr":"البحر الأحمر","labelEn":"Red Sea"},"hint":"Along the right (east) border of Egypt is the البحر الأحمر (Red Sea).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m1-6","tier":1,"mapGroup":1,"mapLabel":"خريطة المراجعة (١)","mapNumber":6,"type":"tap-target","prompt":"الرقم (٦) يشير إلى الصحراء ................","promptEn":"Number (6) points to which desert between the Nile and the Red Sea?","options":["الشرقية","الغربية","الكبرى","سيناء"],"answer":0,"pinTarget":{"lon":32.5,"lat":27.3,"svgX":414.6,"svgY":253.1,"labelAr":"الصحراء الشرقية","labelEn":"Eastern Desert"},"hint":"Between the Nile River and the Red Sea lies the mountainous الصحراء الشرقية (Eastern Desert).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-6","tier":1,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":6,"type":"tap-target","prompt":"نهر ................","promptEn":"Which river runs through Egypt from south to north?","options":["الفرات","دجلة","العريش","النيل"],"answer":3,"pinTarget":{"lon":30.9,"lat":27.9,"svgX":332.7,"svgY":220.8,"labelAr":"نهر النيل","labelEn":"Nile River"},"hint":"Egypt's main source of fresh water runs from Sudan all the way to the Delta: نهر النيل (Nile River).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-1","tier":1,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":1,"type":"tap-target","prompt":"ممر ملاحي عالمي ................","promptEn":"Which global shipping canal links the Red Sea and Mediterranean Sea?","options":["ترعة بحر يوسف","خليج العقبة","قناة السويس","خليج السويس"],"answer":2,"pinTarget":{"lon":32.35,"lat":30.55,"svgX":406.9,"svgY":78.1,"labelAr":"قناة السويس","labelEn":"Suez Canal"},"hint":"Just north of the Gulf of Suez, ships sail straight to the Mediterranean through قناة السويس (Suez Canal).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-5","tier":1,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":5,"type":"tap-target","prompt":"مدار ................","promptEn":"Which major circle of latitude crosses southern Egypt near Aswan?","options":["الجدي","السرطان","الاستواء","جرينتش"],"answer":1,"pinTarget":{"lon":27.5,"lat":23.5,"svgX":158.7,"svgY":457.7,"labelAr":"مدار السرطان","labelEn":"Tropic of Cancer"},"hint":"The dashed line at 23.5°N in southern Egypt is مدار السرطان (Tropic of Cancer).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m4-1","tier":1,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":1,"type":"tap-target","prompt":"خليج ................","promptEn":"Which gulf is on the western side of the Sinai Peninsula?","options":["السويس","العقبة","عدن","البردويل"],"answer":0,"pinTarget":{"lon":32.95,"lat":28.9,"svgX":437.6,"svgY":166.9,"labelAr":"خليج السويس","labelEn":"Gulf of Suez"},"hint":"The longer gulf on the WEST side of Sinai connects to the Suez Canal: خليج السويس (Gulf of Suez).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-6","tier":1,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":6,"type":"tap-target","prompt":"محطة لتوليد الكهرباء من المساقط المائية ................","promptEn":"Which hydroelectric power station sits at Aswan north of Lake Nasser?","options":["بنبان","جبل الزيت","الزعفرانة","السد العالي"],"answer":3,"pinTarget":{"lon":32.88,"lat":23.97,"svgX":434.0,"svgY":432.4,"labelAr":"السد العالي","labelEn":"High Dam"},"hint":"Built across the Nile at Aswan, it creates hydroelectric power and Lake Nasser: السد العالي (High Dam).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"b01-med-climate","tier":1,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"mcq","prompt":"الإقليم المناخي الذي يمتد على الساحل الشمالي لمصر هو ................","promptEn":"Which climate region runs along Egypt's northern coast?","options":["الإقليم الصحراوي الحار","الإقليم الاستوائي","إقليم البحر المتوسط (المعتدل)","إقليم الجليد القطبي"],"answer":2,"pinTarget":{"lon":29.0,"lat":30.8,"svgX":235.4,"svgY":64.6,"labelAr":"إقليم البحر المتوسط","labelEn":"Mediterranean Region"},"hint":"The green strip along Egypt's northern coast is إقليم البحر المتوسط (المعتدل) — hot dry summer, warm rainy winter.","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":28,"printed":27,"verifiedBy":"image"},{"id":"m2-1","tier":2,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":1,"type":"tap-target","prompt":"هضبة ................","promptEn":"Which plateau is in the southern Eastern Desert?","options":["المعازة","العبابدة","مارمريكا","الجلف الكبير"],"answer":1,"pinTarget":{"lon":33.4,"lat":23.8,"svgX":460.6,"svgY":441.5,"labelAr":"هضبة العبابدة","labelEn":"Al-Ababda Plateau"},"hint":"Remember the Eastern Desert's two plateaus: المعازة in the north, العبابدة in the south!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-2","tier":2,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":2,"type":"tap-target","prompt":"منخفض ................","promptEn":"Which large, sparsely populated depression is in the north Western Desert?","options":["القطارة","الفيوم","سيوة","الخارجة"],"answer":0,"pinTarget":{"lon":27.45,"lat":29.65,"svgX":156.1,"svgY":126.5,"labelAr":"منخفض القطارة","labelEn":"Qattara Depression"},"hint":"The largest depression in the Western Desert (rarely populated) is منخفض القطارة (Qattara Depression).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-4","tier":2,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":4,"type":"tap-target","prompt":"جبل ................","promptEn":"Which mountain stands in the far southwest corner of Egypt?","options":["سانت كاترين","شايب البنات","الحلال","العوينات"],"answer":3,"pinTarget":{"lon":25.2,"lat":22.15,"svgX":40.9,"svgY":530.4,"labelAr":"جبل العوينات","labelEn":"Gebel El Uweinat"},"hint":"Way down in the SW corner of the Western Desert borders Sudan & Libya: جبل العوينات (Gebel El Uweinat).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-2","tier":2,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":2,"type":"tap-target","prompt":"هضبة ................","promptEn":"Which plateau is in the far northwest of the Western Desert?","options":["الجلف الكبير","التيه","مارمريكا","العبابدة"],"answer":2,"pinTarget":{"lon":26.8,"lat":30.85,"svgX":122.8,"svgY":61.9,"labelAr":"هضبة مارمريكا","labelEn":"Marmarica Plateau"},"hint":"In the TOP-LEFT (NW) corner of Egypt sits هضبة مارمريكا (Marmarica Plateau).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-4","tier":2,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":4,"type":"tap-target","prompt":"بحيرة للمياه المالحة ................","promptEn":"Which northern saltwater lake lies on the north coast of Sinai?","options":["ناصر","البردويل","البرلس","مريوط"],"answer":1,"pinTarget":{"lon":33.15,"lat":31.14,"svgX":447.8,"svgY":46.3,"labelAr":"بحيرة البردويل","labelEn":"Lake Bardawil"},"hint":"East of the Suez Canal on the northern coast of Sinai is بحيرة البردويل (Lake Bardawil).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-6","tier":2,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":6,"type":"mcq","prompt":"إقليم مناخي ................","promptEn":"Which climate region covers most of Egypt (central and southern areas)?","options":["الصحراوي","البحر المتوسط","الاستوائي","القطبي"],"answer":0,"pinTarget":{"lon":27.7,"lat":25.8,"svgX":168.9,"svgY":333.8,"labelAr":"الإقليم الصحراوي الحار","labelEn":"Hot Desert Region"},"hint":"Most of Egypt is hot in summer, cold in winter, with rare rain — الإقليم الصحراوي الحار (Hot Desert Region).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m4-2","tier":2,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":2,"type":"tap-target","prompt":"فرع ................","promptEn":"Which is the WESTERN branch of the Nile Delta?","options":["دمياط","العريش","قنا","رشيد"],"answer":3,"pinTarget":{"lon":30.65,"lat":31.02,"svgX":319.9,"svgY":52.8,"labelAr":"فرع رشيد","labelEn":"Rosetta Branch"},"hint":"Look at the Delta's two branches: دمياط is on the right (east), and رشيد (Rosetta) is on the left (west)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m4-5","tier":2,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":5,"type":"tap-target","prompt":"هضبة ................","promptEn":"Which plateau is in the southwest Western Desert north of Uweinat?","options":["مارمريكا","التيه","الجلف الكبير","المعازة"],"answer":2,"pinTarget":{"lon":26.2,"lat":23.45,"svgX":92.1,"svgY":460.4,"labelAr":"هضبة الجلف الكبير","labelEn":"Gilf Kebir Plateau"},"hint":"Just north of Gebel El Uweinat in SW Egypt is هضبة الجلف الكبير (Gilf Kebir Plateau).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m4-6","tier":2,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":6,"type":"tap-target","prompt":"من الكثبان الرملية ................","promptEn":"Which giant sand-dune area stretches along the western border with Libya?","options":["هضبة مارمريكا","بحر الرمال العظيم","وادي العريش","الصحراء الشرقية"],"answer":1,"pinTarget":{"lon":25.65,"lat":26.6,"svgX":64.0,"svgY":290.8,"labelAr":"بحر الرمال العظيم","labelEn":"Great Sand Sea"},"hint":"Along Egypt's far west edge beside Libya lies بحر الرمال العظيم (the Great Sand Sea).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-1","tier":2,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":1,"type":"tap-target","prompt":"واحة ................","promptEn":"Which oasis lies in the northwest Western Desert near the Libyan border?","options":["سيوة","الخارجة","الداخلة","الفرافرة"],"answer":0,"pinTarget":{"lon":25.52,"lat":29.2,"svgX":57.3,"svgY":150.8,"labelAr":"واحة سيوة","labelEn":"Siwa Oasis"},"hint":"West of the Qattara Depression near Libya is واحة سيوة (Siwa Oasis) — powered by groundwater!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"b01-damietta","tier":2,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"الفرع الشرقي لنهر النيل في الدلتا هو فرع ................","promptEn":"Which is the EASTERN branch of the Nile Delta?","options":["رشيد","السويس","بورسعيد","دمياط"],"answer":3,"pinTarget":{"lon":31.55,"lat":30.92,"svgX":365.9,"svgY":58.2,"labelAr":"فرع دمياط","labelEn":"Damietta Branch"},"hint":"The east (right) branch of the Nile Delta flows out near Damietta: فرع دمياط.","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":16,"printed":15,"verifiedBy":"image"},{"id":"b01-shayeb","tier":2,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"أعلى قمة جبلية في الصحراء الشرقية (سلسلة جبال البحر الأحمر) هي جبل ................","promptEn":"What is the highest peak of the Red Sea Mountains in the Eastern Desert?","options":["سانت كاترين","العوينات","شايب البنات","الحلال"],"answer":2,"pinTarget":{"lon":33.48,"lat":27.0,"svgX":464.7,"svgY":269.2,"labelAr":"جبل شايب البنات","labelEn":"Gebel Shayeb El Banat"},"hint":"B01 p. 18 gives the full name: جبل شايب البنات (shortened to جبل الشايب in the revision model answer p. 7).","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":18,"printed":17,"verifiedBy":"image"},{"id":"m2-3","tier":3,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":3,"type":"tap-target","prompt":"أكبر محطة لتوليد الكهرباء من الشمس ................","promptEn":"Which is the largest solar power station in Egypt (near Aswan)?","options":["جبل الزيت","بنبان","الزعفرانة","الكريمات"],"answer":1,"pinTarget":{"lon":32.74,"lat":24.45,"svgX":426.9,"svgY":406.5,"labelAr":"بنبان","labelEn":"Benban Solar Park"},"hint":"Just northwest of Aswan sits Egypt's giant solar power station: بنبان (Benban).","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m2-5","tier":3,"mapGroup":2,"mapLabel":"خريطة المراجعة (٢)","mapNumber":5,"type":"tap-target","prompt":"منطقة لاستخراج الحديد ................","promptEn":"From which oasis area in the Western Desert is IRON extracted?","options":["الواحات البحرية","أبو طرطور","السكري","جبل المغارة"],"answer":0,"pinTarget":{"lon":28.86,"lat":28.35,"svgX":228.3,"svgY":196.5,"labelAr":"الواحات البحرية","labelEn":"Bahariya Oasis (Iron)"},"hint":"Remember the iron ore triangle on B01 p. 70: الحديد comes from الواحات البحرية (Bahariya Oasis)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m3-3","tier":3,"mapGroup":3,"mapLabel":"خريطة المراجعة (٣)","mapNumber":3,"type":"tap-target","prompt":"منطقة لاستخراج الذهب ................","promptEn":"Which mine in the southern Eastern Desert extracts GOLD?","options":["أم بجمة","أبو طرطور","جبل المغارة","السكري"],"answer":3,"pinTarget":{"lon":34.72,"lat":24.94,"svgX":528.2,"svgY":380.2,"labelAr":"منجم السكري","labelEn":"Sukari Gold Mine"},"hint":"The yellow diamond in the southern Eastern Desert near the Red Sea is منجم السكري (Sukari)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":1,"printed":null,"verifiedBy":"image"},{"id":"m4-3","tier":3,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":3,"type":"tap-target","prompt":"منطقة لاستخراج الفوسفات ................","promptEn":"Which area in the Western Desert extracts PHOSPHATE?","options":["الواحات البحرية","السكري","أبو طرطور","أم بجمة"],"answer":2,"pinTarget":{"lon":30.08,"lat":25.43,"svgX":290.7,"svgY":353.8,"labelAr":"أبو طرطور","labelEn":"Abu Tartur (Phosphate)"},"hint":"South-central Western Desert (purple circle on B01 p. 70): الفوسفات is mined at أبو طرطور!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m4-4","tier":3,"mapGroup":4,"mapLabel":"خريطة المراجعة (٤)","mapNumber":4,"type":"tap-target","prompt":"منطقة لاستخراج الفحم ................","promptEn":"Which area in northern Sinai extracts COAL?","options":["أم بجمة","جبل المغارة","السكري","الواحات البحرية"],"answer":1,"pinTarget":{"lon":33.4,"lat":30.7,"svgX":460.6,"svgY":70.0,"labelAr":"جبل المغارة","labelEn":"Gebel Maghara (Coal)"},"hint":"Black square in NORTH Sinai on B01 p. 70: الفحم (coal) is extracted at جبل المغارة!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-2","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":2,"type":"tap-target","prompt":"مشروع للاستزراع السمكي ................","promptEn":"Which fish-farming national project is on the northern Delta coast?","options":["بركة غليون","الدلتا الجديدة","شرق العوينات","العين السخنة"],"answer":0,"pinTarget":{"lon":30.52,"lat":31.42,"svgX":313.2,"svgY":31.2,"labelAr":"بركة غليون","labelEn":"Ghalioun Fish Farm"},"hint":"In Kafr El Sheikh on the coast near Rosetta mouth (fish icon on B01 p. 85): بركة غليون!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-3","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":3,"type":"mcq","prompt":"يستخرج من المنطقة رقم (٣) معدن ................","promptEn":"Which mineral is extracted from the area at pin (3)?","options":["الذهب","الفوسفات","المنجنيز","الحديد"],"answer":3,"pinTarget":{"lon":28.86,"lat":28.35,"svgX":228.3,"svgY":196.5,"labelAr":"الواحات البحرية (الحديد)","labelEn":"Bahariya (Iron)"},"hint":"Pin (3) marks Bahariya Oasis (الواحات البحرية), the main source of الحديد (iron ore)!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-4","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":4,"type":"tap-target","prompt":"محطة لتوليد الكهرباء من الرياح ................","promptEn":"Which wind power station sits on the Red Sea coast at the Gulf of Suez entrance?","options":["بنبان","السد العالي","جبل الزيت","الكريمات"],"answer":2,"pinTarget":{"lon":33.48,"lat":27.95,"svgX":464.7,"svgY":218.1,"labelAr":"جبل الزيت","labelEn":"Gebel El Zeit (Wind)"},"hint":"At the southern entrance of the Gulf of Suez (wind turbine icon on B01 p. 70 & 85): جبل الزيت!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"m5-5","tier":3,"mapGroup":5,"mapLabel":"خريطة المراجعة (٥)","mapNumber":5,"type":"tap-target","prompt":"منجم لاستخراج معدن المنجنيز ................","promptEn":"Which mine in west-central Sinai extracts MANGANESE?","options":["جبل المغارة","أم بجمة","السكري","أبو طرطور"],"answer":1,"pinTarget":{"lon":33.36,"lat":29.02,"svgX":458.6,"svgY":160.5,"labelAr":"منجم أم بجمة","labelEn":"Um Bogma (Manganese)"},"hint":"Don't mix it up with coal in north Sinai! West-central Sinai mines المنجنيز at منجم أم بجمة!","source":"grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf","sourceAnswer":"grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf","pdf":2,"printed":null,"verifiedBy":"image"},{"id":"b01-maaza","tier":3,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"توجد في شمال الصحراء الشرقية هضبة ................","promptEn":"Which plateau is in the NORTHERN Eastern Desert?","options":["المعازة","العبابدة","مارمريكا","التيه"],"answer":0,"pinTarget":{"lon":32.15,"lat":27.6,"svgX":396.7,"svgY":236.9,"labelAr":"هضبة المعازة","labelEn":"Al-Maaza Plateau"},"hint":"Eastern Desert plateaus: هضبة المعازة is NORTH, هضبة العبابدة is SOUTH (B01 p. 16 & p. 18).","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":18,"printed":17,"verifiedBy":"image"},{"id":"b01-st-catherine","tier":3,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"من الجبال الوعرة في جنوب شبه جزيرة سيناء جبل ................","promptEn":"Which rugged mountain stands in southern Sinai?","options":["العوينات","الحلال","شايب البنات","سانت كاترين"],"answer":3,"pinTarget":{"lon":33.95,"lat":28.54,"svgX":488.8,"svgY":186.3,"labelAr":"جبل سانت كاترين","labelEn":"Mt. Saint Catherine"},"hint":"Southern Sinai has rugged mountains including جبل سانت كاترين and جبل موسى (B01 p. 19).","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":19,"printed":18,"verifiedBy":"image"},{"id":"b01-sharq-uweinat","tier":3,"mapGroup":6,"mapLabel":"تعزيز من كتاب الوزارة","mapNumber":null,"type":"tap-target","prompt":"مشروع زراعي كبير في جنوب غرب الصحراء الغربية هو مشروع ................","promptEn":"Which major agricultural national project is in southwest Egypt?","options":["بركة غليون","العين السخنة","شرق العوينات","جبل الزيت"],"answer":2,"pinTarget":{"lon":28.5,"lat":22.65,"svgX":209.8,"svgY":503.5,"labelAr":"شرق العوينات","labelEn":"East Uweinat Project"},"hint":"Look at the green farming project icon in far south Western Desert on B01 p. 85: شرق العوينات!","source":"grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf","pdf":85,"printed":84,"verifiedBy":"image"}]};
   const STORAGE_KEY = "kids_games_v1_egypt-treasure-map";
 
   const BADGE_DEFS = [
@@ -1200,13 +1373,14 @@
 
   // State
   let store = loadStore();
-  let soundOn = false;
+  let soundOn = club.sound;
   let chillOn = true;
   let transOn = true;
   let showCities = false;
 
   let currentModeInfo = null; // { kind: "tier"|"map", id: 1..6, label: "..." }
   let activeQueue = [];
+  let roundMarks = [];
   let currentIndex = 0;
   let isRematchRound = false;
   let score = 0;
@@ -1305,52 +1479,25 @@
     return `${y}-${m}-${day}`;
   }
 
-  // Web Audio API synth SFX (strictly offline, silent until user enables sound)
+  // Web Audio API synth SFX via shared club helper (ON by default)
   function ensureAudio() {
-    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
-  }
-  function playTone(freq, start, dur, type, gainVal) {
-    if (!soundOn || !audioCtx) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.type = type || "triangle";
-    osc.frequency.setValueAtTime(freq, now + start);
-    g.gain.setValueAtTime(0.0001, now + start);
-    g.gain.exponentialRampToValueAtTime(gainVal || 0.14, now + start + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-    osc.connect(g);
-    g.connect(audioCtx.destination);
-    osc.start(now + start);
-    osc.stop(now + start + dur + 0.03);
+    return club.audio(soundOn);
   }
   function sfxCorrect() {
-    ensureAudio();
-    playTone(523.25, 0, 0.11, "triangle", 0.14);
-    playTone(659.25, 0.09, 0.13, "triangle", 0.14);
-    playTone(783.99, 0.18, 0.2, "square", 0.08);
+    if (!soundOn) return;
+    club.sfx("right");
   }
   function sfxWrong() {
-    ensureAudio();
-    playTone(220, 0, 0.15, "sawtooth", 0.08);
-    playTone(174.61, 0.13, 0.22, "sawtooth", 0.07);
+    if (!soundOn) return;
+    club.sfx("wrong");
   }
   function sfxWin() {
-    ensureAudio();
-    playTone(523.25, 0, 0.12, "square", 0.08);
-    playTone(659.25, 0.1, 0.12, "square", 0.08);
-    playTone(783.99, 0.2, 0.14, "square", 0.09);
-    playTone(1046.5, 0.32, 0.32, "triangle", 0.15);
+    if (!soundOn) return;
+    club.sfx("win");
   }
   function sfxClick() {
-    ensureAudio();
-    playTone(440, 0, 0.045, "triangle", 0.06);
+    if (!soundOn) return;
+    club.sfx("dig");
   }
 
   // Formatting clean generic citations (NO school acronyms, NO broken links)
@@ -1731,6 +1878,192 @@
     });
   }
 
+  // Clear post-answer highlight overlay
+  function clearWhyLayer() {
+    const lw = $("layerWhy");
+    if (lw) lw.innerHTML = "";
+  }
+
+  // Build exact Western Desert polygon from mainland west edge + Delta edge + reversed Nile River
+  function getWesternDesertPts(g) {
+    const westEdge = g.egyptMainland.slice(0, 10);
+    const deltaEdge = [g.delta[1], g.delta[0]];
+    const nileDown = g.nileRiver.slice().reverse();
+    return westEdge.concat(deltaEdge, nileDown);
+  }
+
+  // Highlight the whole region, river, line, or point after answering
+  function renderWhyHighlight(item, isCorrect) {
+    const lw = $("layerWhy");
+    if (!lw) return;
+    lw.innerHTML = "";
+    const g = GAME_DATA.mapGeometry;
+    const pt = item.pinTarget;
+    const glowFill = isCorrect ? "#2ecc71" : "#f59e0b";
+    const glowStroke = isCorrect ? "#ffe680" : "#fff7d6";
+
+    const addPoly = (pts, fill, stroke, opacity) => {
+      svgEl("polygon", {
+        points: ptsStr(pts),
+        fill: fill || glowFill,
+        "fill-opacity": opacity != null ? opacity : 0.42,
+        stroke: stroke || glowStroke,
+        "stroke-width": 4,
+        "stroke-linejoin": "round",
+        class: "why-glow"
+      }, lw);
+    };
+    const addLine = (pts, color, width) => {
+      svgEl("polyline", {
+        points: ptsStr(pts),
+        fill: "none",
+        stroke: glowStroke,
+        "stroke-width": width + 6,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        opacity: 0.55,
+        class: "why-glow"
+      }, lw);
+      svgEl("polyline", {
+        points: ptsStr(pts),
+        fill: "none",
+        stroke: color || "#38e8ff",
+        "stroke-width": width,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        class: "why-draw"
+      }, lw);
+    };
+    const addSpot = (x, y, rx, ry, kind) => {
+      svgEl("ellipse", {
+        cx: x, cy: y, rx: rx, ry: ry,
+        fill: glowFill, "fill-opacity": 0.28,
+        stroke: glowStroke, "stroke-width": 3.2,
+        class: "why-glow"
+      }, lw);
+      svgEl("circle", {
+        cx: x, cy: y, r: Math.max(22, Math.min(rx, ry) * 0.7),
+        fill: "none", stroke: glowStroke, "stroke-width": 3,
+        class: "why-wave"
+      }, lw);
+      if (kind === "mountain") {
+        svgEl("polygon", {
+          points: `${x - 20},${y + 12} ${x},${y - 24} ${x + 20},${y + 12}`,
+          fill: "#b88246", stroke: "#ffe680", "stroke-width": 3, opacity: 0.85,
+          class: "why-pop"
+        }, lw);
+      } else if (kind === "dam") {
+        svgEl("rect", {
+          x: x - 20, y: y - 7, width: 40, height: 14, rx: 3,
+          fill: "#f0b636", stroke: "#172e4d", "stroke-width": 2.5,
+          class: "why-pop"
+        }, lw);
+      } else if (kind === "solar") {
+        for (let a = 0; a < 8; a++) {
+          const rad = (a * Math.PI) / 4;
+          svgEl("line", {
+            x1: x + Math.cos(rad) * 20, y1: y + Math.sin(rad) * 20,
+            x2: x + Math.cos(rad) * 34, y2: y + Math.sin(rad) * 34,
+            stroke: "#ffe66d", "stroke-width": 3.5, "stroke-linecap": "round",
+            class: "why-pop"
+          }, lw);
+        }
+      } else if (kind === "wind") {
+        svgEl("path", {
+          d: `M ${x - 36} ${y - 10} Q ${x - 10} ${y - 24} ${x + 28} ${y - 8}`,
+          fill: "none", stroke: "#e0f7fa", "stroke-width": 3.5, "stroke-linecap": "round",
+          class: "why-draw"
+        }, lw);
+        svgEl("path", {
+          d: `M ${x - 32} ${y + 10} Q ${x} ${y - 2} ${x + 34} ${y + 12}`,
+          fill: "none", stroke: "#ffe680", "stroke-width": 3, "stroke-linecap": "round",
+          class: "why-draw"
+        }, lw);
+      }
+    };
+
+    switch (item.id) {
+      case "m1-1": addPoly(getWesternDesertPts(g), "#f59e0b", "#ffe680", 0.44); break;
+      case "m1-2": addPoly(g.sinai, "#f59e0b", "#ffe680", 0.5); break;
+      case "m1-3": addLine(g.lakeNasser, "#42d4ff", 14); break;
+      case "m1-4": addPoly(g.medSea, "#38bdf8", "#e0f7ff", 0.48); break;
+      case "m1-5": addPoly(g.redSea, "#38bdf8", "#e0f7ff", 0.48); break;
+      case "m1-6": addPoly(g.easternDesert, "#f59e0b", "#ffe680", 0.45); break;
+      case "m2-6":
+        addLine(g.nileRiver, "#38e8ff", 9);
+        addLine(g.rosettaBranch, "#38e8ff", 5);
+        addLine(g.damiettaBranch, "#38e8ff", 5);
+        break;
+      case "m3-1": addLine(g.suezCanal, "#5ef2ff", 8); break;
+      case "m3-5":
+        addLine([{ svgX: 0, svgY: 457.7 }, { svgX: 650, svgY: 457.7 }], "#ff6b35", 5);
+        break;
+      case "m4-1": addPoly(g.gulfOfSuez, "#38e8ff", "#fff7d6", 0.65); break;
+      case "m5-6":
+        addLine(g.lakeNasser, "#42d4ff", 12);
+        addSpot(pt.svgX, pt.svgY, 34, 24, "dam");
+        break;
+      case "b01-med-climate": addPoly(g.medClimateStrip, "#22c55e", "#dcfce7", 0.55); break;
+      case "m2-1": addSpot(472, 435, 62, 54); break;
+      case "m2-2": addPoly(g.qattaraOutline, "#d97706", "#ffe680", 0.55); break;
+      case "m2-4": addSpot(pt.svgX, pt.svgY, 34, 30, "mountain"); break;
+      case "m3-2": addSpot(122, 62, 68, 28); break;
+      case "m3-4": addPoly(g.lakeBardawil, "#38e8ff", "#fff7d6", 0.72); break;
+      case "m3-6": addPoly(getWesternDesertPts(g), "#f97316", "#fde68a", 0.36); addPoly(g.easternDesert, "#f97316", "#fde68a", 0.36); break;
+      case "m4-2": addLine(g.rosettaBranch, "#38e8ff", 8); break;
+      case "m4-5": addSpot(92, 460, 50, 38); break;
+      case "m4-6": addSpot(70, 290, 42, 92); break;
+      case "m5-1": addSpot(pt.svgX, pt.svgY, 34, 28); break;
+      case "b01-damietta": addLine(g.damiettaBranch, "#38e8ff", 8); break;
+      case "b01-shayeb":
+      case "b01-st-catherine": addSpot(pt.svgX, pt.svgY, 30, 30, "mountain"); break;
+      case "b01-maaza": addSpot(398, 224, 52, 54); break;
+      case "m2-3": addSpot(pt.svgX, pt.svgY, 34, 34, "solar"); break;
+      case "m5-4": addSpot(pt.svgX, pt.svgY, 40, 30, "wind"); break;
+      default: addSpot(pt.svgX, pt.svgY, 36, 30); break;
+    }
+  }
+
+  // Draw revealed label pill with a crisp dashed line connecting the word directly to the pin point
+  // The Arabic name stands on top, the English one under it. On a small map the letters are drawn bigger, so that he can still read them.
+  function renderRevealTag(g, pt, labelText, strokeCol) {
+    const shown = $("egyptMap").getBoundingClientRect(), zoom = Math.min(shown.width / 650, shown.height / 560) || 1;
+    const fs = 15 * Math.min(2.1, Math.max(1, .8 / zoom)), lines = [...new Set([pt.labelAr, transOn ? pt.labelEn : ""])].filter(Boolean), high = lines.length * fs * 1.3 + 10;
+    const boxW = Math.max(100, Math.min(420, Math.max(...lines.map(t => t.length)) * fs * .62 + 24));
+    let bx = -boxW / 2;
+    if (pt.svgX + bx < 8) bx = 8 - pt.svgX;
+    if (pt.svgX + bx + boxW > 642) bx = 642 - boxW - pt.svgX;
+    const by = pt.svgY < high + 34 ? 30 : -30 - high;
+    const anchorX = Math.max(bx + 14, Math.min(bx + boxW - 14, 0));
+    const anchorY = by > 0 ? by : by + high;
+
+    // Dark outline + bright dashed tether from word pill to exact pin (behind pin circle)
+    const lBack = svgEl("line", {
+      x1: anchorX, y1: anchorY, x2: 0, y2: 0,
+      stroke: "#172e4d", "stroke-width": 5, "stroke-linecap": "round"
+    });
+    const lFront = svgEl("line", {
+      x1: anchorX, y1: anchorY, x2: 0, y2: 0,
+      stroke: strokeCol || "#f7c948", "stroke-width": 2.6, "stroke-linecap": "round",
+      class: "why-connector"
+    });
+    g.insertBefore(lFront, g.firstChild);
+    g.insertBefore(lBack, g.firstChild);
+
+    svgEl("rect", {
+      x: bx, y: by, width: boxW, height: high, rx: 7,
+      fill: "#172e4d", stroke: strokeCol || "#f7c948", "stroke-width": 2.4
+    }, g);
+    lines.forEach((line, i) => {
+      const txt = svgEl("text", {
+        x: bx + boxW / 2, y: by + 5 + fs * (1 + i * 1.3), "text-anchor": "middle",
+        fill: i ? "#ffe9a8" : "#fff9e6", "font-size": i ? fs * .86 : fs, "font-weight": 800,
+        "font-family": '"DejaVu Sans", sans-serif'
+      }, g);
+      txt.textContent = line;
+    });
+  }
+
   // Render Active Target Pin (Mode A) — ZERO answer spoiler!
   function renderSingleTargetPin(item, revealed, isCorrect) {
     const lp = $("layerPins");
@@ -1739,39 +2072,26 @@
     const g = svgEl("g", { transform: `translate(${pt.svgX},${pt.svgY})` }, lp);
 
     if (!revealed) {
-      svgEl("circle", { cx: 0, cy: 0, r: 22, fill: "none", stroke: "#f7c948", "stroke-width": 3.5, class: "pulse-ring" }, g);
-      svgEl("circle", { cx: 0, cy: 0, r: 16, fill: "#d9480f", stroke: "#fffdf6", "stroke-width": 3 }, g);
+      svgEl("circle", { cx: 0, cy: 0, r: 28, fill: "none", stroke: "#f7c948", "stroke-width": 4, class: "pulse-ring" }, g);
+      svgEl("circle", { cx: 0, cy: 2, r: 22.5, fill: "#172e4d", opacity: 0.42 }, g);
+      svgEl("circle", { cx: 0, cy: 0, r: 20, fill: "#d9480f", stroke: "#fffdf6", "stroke-width": 3.5 }, g);
       const numLabel = item.mapNumber != null ? String(item.mapNumber) : "?";
       const t = svgEl("text", {
-        x: 0, y: 5.5, "text-anchor": "middle",
-        fill: "#ffffff", "font-size": 15, "font-weight": 900, "font-family": "sans-serif"
+        x: 0, y: 7, "text-anchor": "middle",
+        fill: "#ffffff", "font-size": 20, "font-weight": 900, "font-family": "sans-serif"
       }, g);
       t.textContent = numLabel;
     } else {
       const col = isCorrect ? "#1f7a44" : "#b42d2d";
-      svgEl("circle", { cx: 0, cy: 0, r: 15, fill: col, stroke: "#fffdf6", "stroke-width": 3 }, g);
+      svgEl("circle", { cx: 0, cy: 2, r: 20, fill: "#172e4d", opacity: 0.4 }, g);
+      svgEl("circle", { cx: 0, cy: 0, r: 17.5, fill: col, stroke: "#fffdf6", "stroke-width": 3.2 }, g);
       const mark = svgEl("text", {
-        x: 0, y: 5, "text-anchor": "middle", fill: "#ffffff", "font-size": 14, "font-weight": 900
+        x: 0, y: 6, "text-anchor": "middle", fill: "#ffffff", "font-size": 17, "font-weight": 900
       }, g);
       mark.textContent = isCorrect ? "✓" : "!";
 
-      // Safe edge-clamped reveal tag in English + compact label (never clips off 650x560)
       const labelText = transOn ? pt.labelEn : pt.labelAr;
-      const boxW = Math.max(96, Math.min(200, labelText.length * 7.6 + 24));
-      let bx = -boxW / 2;
-      if (pt.svgX + bx < 8) bx = 8 - pt.svgX;
-      if (pt.svgX + bx + boxW > 642) bx = 642 - boxW - pt.svgX;
-      const by = pt.svgY < 60 ? 22 : -44;
-      svgEl("rect", {
-        x: bx, y: by, width: boxW, height: 24, rx: 4,
-        fill: "#221b12", stroke: "#f7c948", "stroke-width": 2
-      }, g);
-      const txt = svgEl("text", {
-        x: bx + boxW / 2, y: by + 16, "text-anchor": "middle",
-        fill: "#fff9e6", "font-size": 11.5, "font-weight": 800,
-        "font-family": transOn ? "sans-serif" : '"DejaVu Sans", sans-serif'
-      }, g);
-      txt.textContent = labelText;
+      renderRevealTag(g, pt, labelText, "#f7c948");
     }
   }
 
@@ -1809,20 +2129,21 @@
       if (!revealed) attrs.tabindex = "0";
       const g = svgEl("g", attrs, lp);
 
-      // Generous invisible hitbox circle (r=25 SVG units; guaranteed non-overlapping since pairwise >= 52px!)
-      svgEl("circle", { cx: 0, cy: 0, r: 25, fill: "transparent" }, g);
+      // Generous invisible hitbox circle (r=26 SVG units; guaranteed non-overlapping since pairwise >= 52px!)
+      svgEl("circle", { cx: 0, cy: 0, r: 26, fill: "transparent" }, g);
 
       if (!revealed) {
-        svgEl("circle", { cx: 0, cy: 0, r: 19, fill: "none", stroke: "#f0b636", "stroke-width": 2.4, opacity: 0.7 }, g);
+        svgEl("circle", { cx: 0, cy: 0, r: 23, fill: "none", stroke: "#f0b636", "stroke-width": 2.8, opacity: 0.85 }, g);
       }
+      svgEl("circle", { cx: 0, cy: 2, r: 21.5, fill: "#172e4d", opacity: 0.38 }, g);
       svgEl("circle", {
-        cx: 0, cy: 0, r: 16,
-        fill, stroke, "stroke-width": 2.8, class: "pin-badge-bg"
+        cx: 0, cy: 0, r: 19.5,
+        fill, stroke, "stroke-width": 3.2, class: "pin-badge-bg"
       }, g);
 
       const numTxt = svgEl("text", {
-        x: 0, y: 5.5, "text-anchor": "middle",
-        fill: textFill, "font-size": 15, "font-weight": 900, "font-family": "sans-serif"
+        x: 0, y: 6.5, "text-anchor": "middle",
+        fill: textFill, "font-size": 19, "font-weight": 900, "font-family": "sans-serif"
       }, g);
       numTxt.textContent = revealed && isTarget ? "✓" : String(idx + 1);
 
@@ -1845,21 +2166,7 @@
 
       if (revealed && isTarget) {
         const labelText = transOn ? pt.labelEn : pt.labelAr;
-        const boxW = Math.max(96, Math.min(200, labelText.length * 7.6 + 24));
-        let bx = -boxW / 2;
-        if (pt.svgX + bx < 8) bx = 8 - pt.svgX;
-        if (pt.svgX + bx + boxW > 642) bx = 642 - boxW - pt.svgX;
-        const by = pt.svgY < 60 ? 22 : -44;
-        svgEl("rect", {
-          x: bx, y: by, width: boxW, height: 24, rx: 4,
-          fill: "#221b12", stroke: "#ffe680", "stroke-width": 2
-        }, g);
-        const txt = svgEl("text", {
-          x: bx + boxW / 2, y: by + 16, "text-anchor": "middle",
-          fill: "#fff9e6", "font-size": 11.5, "font-weight": 800,
-          "font-family": transOn ? "sans-serif" : '"DejaVu Sans", sans-serif'
-        }, g);
-        txt.textContent = labelText;
+        renderRevealTag(g, pt, labelText, "#ffe680");
       }
     });
   }
@@ -1936,7 +2243,9 @@
       currentModeInfo = { kind: "map", id, label: id <= 5 ? `Map ${id}` : "Bonus" };
     }
     isRematchRound = false;
-    activeQueue = shuffleArray(pool);
+    const usual = club.part ? pool.slice() : shuffleArray(pool);
+    activeQueue = club.pick(GAME_DATA.items, usual);
+    roundMarks = Array(activeQueue.length).fill(null);
     totalQuestionsInRound = activeQueue.length;
     currentIndex = 0;
     score = 0;
@@ -1945,6 +2254,7 @@
     roundBestStreak = 0;
     missedItems = [];
     discoveredIds = new Set();
+    clearWhyLayer();
     updateHudStats();
     showView("play");
     loadQuestion();
@@ -1955,9 +2265,11 @@
     sfxClick();
     isRematchRound = true;
     activeQueue = shuffleArray(missedItems);
+    roundMarks = Array(activeQueue.length).fill(null);
     totalQuestionsInRound = activeQueue.length;
     currentIndex = 0;
     missedItems = [];
+    clearWhyLayer();
     updateHudStats();
     showView("play");
     loadQuestion();
@@ -1975,6 +2287,7 @@
   function loadQuestion() {
     answeredCurrent = false;
     stopTimer();
+    clearWhyLayer();
     const item = activeQueue[currentIndex];
     updateHudStats();
 
@@ -1994,6 +2307,8 @@
     elPinQuickbar.innerHTML = "";
 
     renderDiscoveredPins(item.id);
+    let rightBtns = [];
+    let wrongBtns = [];
 
     if (useModeB) {
       modeBadge.className = "mode-badge mode-b";
@@ -2015,7 +2330,7 @@
 
       renderFourChoicePins(pinChoices, item.id, -1, false);
 
-      // Synced 48px+ quick-tap strip below map for effortless mobile taps
+      // Synced 44px+ quick-tap strip below map for effortless mobile taps
       elPinQuickbar.classList.remove("hidden");
       pinChoices.forEach((_, idx) => {
         const b = document.createElement("button");
@@ -2025,6 +2340,8 @@
         b.textContent = `📍 Pin ${idx + 1}`;
         b.addEventListener("click", () => handleAnswer(idx));
         elPinQuickbar.appendChild(b);
+        if (idx === targetIdx) rightBtns.push(b);
+        else wrongBtns.push(b);
       });
     } else {
       modeBadge.className = "mode-badge";
@@ -2058,8 +2375,18 @@
         btn.textContent = opt.text;
         btn.addEventListener("click", () => handleAnswer(idx));
         elChoices.appendChild(btn);
+        if (idx === correctIdx) rightBtns.push(btn);
+        else wrongBtns.push(btn);
       });
     }
+
+    const lvlNum = currentModeInfo && currentModeInfo.kind === "tier" ? currentModeInfo.id : 1;
+    club.status({ level: lvlNum, n: currentIndex, total: totalQuestionsInRound, score, marks: roundMarks });
+    club.ask(item.id, {
+      right: rightBtns,
+      wrong: wrongBtns,
+      see: [$("egyptMap"), $("promptAr")]
+    });
 
     startTimer();
   }
@@ -2071,6 +2398,8 @@
 
     const { item, mode, correctOptionIdx, pinChoices } = currentRoundData;
     const isCorrect = selectedIdx === correctOptionIdx;
+    roundMarks[currentIndex] = isCorrect ? "yes" : "no";
+    club.answer(isCorrect);
 
     if (isCorrect) {
       sfxCorrect();
@@ -2089,7 +2418,8 @@
       missedItems.push(item);
     }
 
-    // Highlight UI controls & reveal map label
+    // Highlight full region / river / point & reveal map label with connector line
+    renderWhyHighlight(item, isCorrect);
     if (mode === "name-to-pin") {
       renderFourChoicePins(pinChoices, item.id, selectedIdx, true);
       elPinQuickbar.querySelectorAll("button").forEach((b, idx) => {
@@ -2157,8 +2487,12 @@
     elStreak.textContent = String(streak);
     $("progressFill").style.width = `${((currentIndex + 1) / totalQuestionsInRound) * 100}%`;
 
+    const lvlNum = currentModeInfo && currentModeInfo.kind === "tier" ? currentModeInfo.id : 1;
+    club.status({ level: lvlNum, n: currentIndex, total: totalQuestionsInRound, score, marks: roundMarks });
+
     elNextBtn.textContent = currentIndex + 1 < totalQuestionsInRound ? "Next →" : "See Summary →";
     elNextBtn.classList.remove("hidden");
+    club.ready(elNextBtn, elFeedback);
   }
 
   function advanceQuestion() {
@@ -2244,13 +2578,17 @@
       ul.appendChild(li);
     });
 
-    const showNextTier = currentModeInfo.kind === "tier" && currentModeInfo.id < 3;
+    const showNextTier = !club.part && currentModeInfo.kind === "tier" && currentModeInfo.id < 3;
     $("nextTierBtn").classList.toggle("hidden", !showNextTier);
     if (showNextTier) {
       $("nextTierBtn").textContent = `Next: Tier ${currentModeInfo.id + 1} →`;
     }
 
     showView("summary");
+    club.end(elSummaryView, {
+      right: isRematchRound ? totalQuestionsInRound - missedItems.length : correctCount,
+      total: totalQuestionsInRound
+    });
   }
 
   function escapeHtml(s) {
@@ -2338,9 +2676,16 @@
   });
 
   // Boot
+  elSound.setAttribute("aria-pressed", String(soundOn));
+  elSound.innerHTML = `<span aria-hidden="true">${soundOn ? "🔊" : "🔇"}</span> Sound`;
+  club.bar({
+    levels: ".tier-grid",
+    tools: ".toggles",
+    gone: [".topbar", "#startView", ".hud-bar", ".progress-track", "#quitBtn"]
+  });
   buildEgyptMap();
   renderHome();
-  showView("start");
+  startExpedition("tier", 1);
 })();
 </script>
 </body>
