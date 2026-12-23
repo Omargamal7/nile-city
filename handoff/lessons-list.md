@@ -9,17 +9,17 @@ Both sheets cover the whole of term 1. The Arabic cover says «الفصل الد
 ## Social Studies: 11 lessons
 | Unit | Lesson | Book pages | Sheet pages | Explanation |
 |---|---|---|---|---|
-| 1 | موقع مصر الفلكي | 8–13 | 1, 2, 3, 5, 6 | To do |
-| 1 | مظاهر سطح مصر | 14–21 | 1, 2, 5, 7 | To do |
-| 1 | مناخ مصر | 22–29 | 1, 3, 4, 5, 6, 7 | Weather and climate: **built**. Day and night: **built**. Seasons and regions: to do |
-| 1 | النباتات الطبيعية والحيوانات البرية | 30–35 | 3, 4, 5, 6 | To do |
-| 2 | عوامل قيام الحضارة المصرية القديمة | 40–45 | 3, 4, 5 | To do |
-| 2 | حياة المصري القديم «عصور ما قبل التاريخ» | 46–51 | 2, 3, 5, 6, 7 | To do |
-| 2 | حياة المصري القديم «العصور التاريخية» | 52–57 | 3, 4, 5, 6, 7 | To do |
-| 2 | مصر في عصري البطالمة والرومان | 58–63 | 3, 4, 5, 6 | To do |
-| 3 | الثروة المعدنية ومصادر الطاقة | 68–75 | 1 to 7 | To do |
-| 3 | موارد المياه | 76–82 | 1, 2, 3, 4, 5, 7 | To do |
-| 3 | المشروعات القومية (رؤية مصر للمستقبل) | 83–90 | 1, 2, 3, 7 | To do |
+| 1 | موقع مصر الفلكي | 8–13 | 1, 2, 3, 5, 6 | Built: `ss01` |
+| 1 | مظاهر سطح مصر | 14–21 | 1, 2, 5, 7 | Built: `ss02` |
+| 1 | مناخ مصر | 22–29 | 1, 3, 4, 5, 6, 7 | Built: `ss03` (weather and climate), `ss03b` (day and night), `ss03c` (seasons), `ss03d` (climate regions) |
+| 1 | النباتات الطبيعية والحيوانات البرية | 30–35 | 3, 4, 5, 6 | Built: `ss04` |
+| 2 | عوامل قيام الحضارة المصرية القديمة | 40–45 | 3, 4, 5 | Built: `ss05` |
+| 2 | حياة المصري القديم «عصور ما قبل التاريخ» | 46–51 | 2, 3, 5, 6, 7 | Built: `ss06` |
+| 2 | حياة المصري القديم «العصور التاريخية» | 52–57 | 3, 4, 5, 6, 7 | Built: `ss07` |
+| 2 | مصر في عصري البطالمة والرومان | 58–63 | 3, 4, 5, 6 | Built: `ss08` |
+| 3 | الثروة المعدنية ومصادر الطاقة | 68–75 | 1 to 7 | Built: `ss09a` (minerals), `ss09b` (energy) |
+| 3 | موارد المياه | 76–82 | 1, 2, 3, 4, 5, 7 | Built: `ss10` |
+| 3 | المشروعات القومية (رؤية مصر للمستقبل) | 83–90 | 1, 2, 3, 7 | Antigravity is building it: `ss11` |
 
 Answers: the printed key, `midterm/Social-Studies-Key.pdf`.
 
@@ -34,24 +34,23 @@ The contents page says «بائع الزهور». The sheet prints «محل ال
 
 | Skill in the book | Book pages | Sheet pages | Explanation |
 |---|---|---|---|
-| المفعول به (المفرد وجمع التكسير) | 15, 30 | 13, 23, 26, 28 | To do |
-| إعراب المفعول به (جمع المؤنث السالم) | 61 | 15–17 | To do |
-| المفعول به (المثنى وجمع المذكر السالم) | 76 | 13, 17–20, 22, 33 | المثنى: built. جمع المذكر السالم: to do |
-| المفعول لأجله | 107 | 23, 26, 33 | To do |
-| إعراب ظرفي الزمان والمكان | 122 | 26, 28, 29, 31, 33 | To do |
-| همزة القطع وألف الوصل | 17, 32 | 4–6, 14, 22, 31, 33 | To do |
-| الهمزة المتطرفة على السطر | 63, 78 | 16, 17 | To do |
+| المفعول به (المفرد وجمع التكسير) | 15, 30 | 13, 23, 26, 28 | Built: `ar01` |
+| إعراب المفعول به (جمع المؤنث السالم) | 61 | 15–17 | Built: `ar02` |
+| المفعول به (المثنى وجمع المذكر السالم) | 76 | 13, 17–20, 22, 33 | Built: المثنى in `midterm/pair.js`, جمع المذكر السالم in `ar04` |
+| المفعول لأجله | 107 | 23, 26, 33 | Built: `ar05` |
+| إعراب ظرفي الزمان والمكان | 122 | 26, 28, 29, 31, 33 | Built: `ar06` |
+| همزة القطع وألف الوصل | 17, 32 | 4–6, 14, 22, 31, 33 | Built: `ar07` |
+| الهمزة المتطرفة على السطر | 63, 78 | 16, 17 | Built: `ar08` |
 | الهمزة المتطرفة على الألف | 109, 124 | No question of its own found | Leave out unless the owner asks |
-| الرسالة الرسمية | 19, 34, 111 | 7, 8, 14, 31, 32 | To do |
-| اليوميات | 65, 80, 126 | 18–20, 23, 31 | To do |
+| الرسالة الرسمية | 19, 34, 111 | 7, 8, 14, 31, 32 | Built: `ar09` |
+| اليوميات | 65, 80, 126 | 18–20, 23, 31 | Built: `ar10` |
 
 The sheet also asks for things that are not a title in this book's contents: turning a noun sentence into a verb sentence (4–6), الفاعل, المبتدأ, حرف الجر والاسم المجرور, العطف, الاسم الموصول, الضمير, اسم الإشارة and الحال. Each goes into the lesson where the sheet asks for it. For these, look for the book's own words first, and ask the owner if there are none.
 
 Answers: the Arabic sheet has no printed key. `Begoodboy/grade-5/arabic/M01…model-answers-zakroly.pdf` is the same assessment book with the answers written in by hand. It is not an official key. Use it to compare, and flag every difference.
 
-## What exists today
-- المثنّى: built. الطقس والمناخ: built. Day and night (part of مناخ مصر): built.
-- Every other topic has only the short "Show me how" cards and the page notes. No storyboard.
+## What exists today (23 December 2026)
+Every topic in the two tables has its explanation, except المشروعات القومية, which Antigravity is still building. The 12 texts are `tx01` to `tx12`, in the order of the first Arabic table. What each lesson covers, and what it leaves to the revision pages, stands in its own `notes.md`.
 
 **Who builds which lesson:** `handoff/split/the-split.md`.
 

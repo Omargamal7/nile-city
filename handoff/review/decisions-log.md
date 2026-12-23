@@ -197,3 +197,6 @@ The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it 
 - **The older weather lesson was taken out** while its replacement is built, so nobody meets “many years” in it.
 - **The owner's lesson index** (made with ChatGPT from Checkpoint 17) was compared with the question bank: it counts all 543 tasks, each exactly once, and nothing in it is missing from our list. Its advice to stop for the child's trial is older than O35.
 - **Not said:** where the plan for the 15 games comes now.
+- **O37. The recordings of Checkpoint 22 are good** (owner, 17:45 Cairo, after hearing the seven clips). **Vowel marks matter little in Social Studies:** no time on them there, and no lesson waits for them. Arabic lessons keep them.
+- **O38. Other tools check finished lessons and only write down what they find** (owner, 17:47 to 17:58 Cairo): ChatGPT in its chat, because Codex ran out of credit, and Gemini (Neon). Claude checks every finding against the source and makes the change. Record: `check-decisions.md`.
+- **Learn Mode's home page now has groups** (rules, spelling and writing, reading texts; land and weather, ancient Egypt, what Egypt has) and two buttons that jump to a subject, because it holds almost 40 lessons. The group follows from the lesson's order number, so a new folder falls into place by itself.

@@ -27,7 +27,7 @@ The id is the folder name up to the first dash. Every voice key starts with the 
 - A school question is copied from the sheet, letter by letter (`midterm/Social-Studies.pdf`, `midterm/Arabic.pdf`).
 - A school answer for Social Studies is copied from the printed key, `midterm/Social-Studies-Key.pdf`, same page number. `midterm/bank/ss*.json` sometimes words it differently: **the key wins**. Look at the page as a picture (`pdftoppm -r 100 -f 5 -l 5 -png …`), because text taken out of these PDFs can be broken.
 - Facts come from the Ministry book. If the book, the sheet and the key disagree, do not choose. Write it in `notes.md` under “Doubts”.
-- **Never invent Arabic.** Every Arabic word on the screen or in `ar.txt` stands in the sheet, the key or the book, and `notes.md` says where (file and page). Leave vowel marks out if the source has none. Claude adds them before recording, and an adult listens.
+- **Never invent Arabic.** Every Arabic word on the screen or in `ar.txt` stands in the sheet, the key or the book, and `notes.md` says where (file and page). Leave vowel marks out if the source has none. Claude adds them before recording, and an adult listens. In Social Studies the owner said that vowel marks matter little: never hold a lesson back over them.
 - Weather is a short time (a day, a week, a month). Climate is a long time (a season, a year). Never write “many years”.
 
 ## What lesson.js gives you
@@ -50,6 +50,8 @@ Inside a screen, `L` has:
 | `L.full(svg)`, `L.piece(id, svg, [x,y,w,h], {shown:false})` | the background, and a piece that can move. x is its middle |
 | `L.play('en-key', {before, move, cues, lead, tail})` | plays a line and shows its words. `move` gives `[element, frames, from ms, to ms]`. `cues` gives `[ms, function]`. A move ends where a cue puts it |
 | `L.run(async()=>{…})` | a step that “Again” and “Slower” repeat. Set the start position in `before` |
+| Shared pictures | `ruleKit` (rules, `midterm/ruleKit.js`) and `textKit` (the 12 texts, `midterm/textKit.js`). `textKit.course` builds a whole text lesson from its words: see any `tx` folder |
+| Long sentences | `.pkLine` never breaks. Add the class `ruText` for a long Arabic sentence. The button kinds `'one'` and `'three'` put one or three choices in a row |
 | **Careful** | What stands after `await L.run(…)` is lost when he taps Again. Put it inside the `run`, or use `ask` with several lines. After `await L.choose(…)` a plain `await L.play(…)` is fine |
 | `L.next(label, go, small, goSmall)` | the big button, and a small one. `L.next()` takes them away |
 | `L.buttons({name:html})`, `await L.choose(name, buttons, right, {ask, wrong, free})` | choices in a new order every time. `ask` is one line, or several in a row: `[['ar-key',{say:'Listen.'}],'en-key']`. After two wrong taps the right one lights up. `oops:k=>{…}` changes the picture so that he sees what a wrong answer means. `free:true` is his own guess, unmarked |

@@ -12,9 +12,9 @@ From this directory on Linux or macOS with Python 3.10+ and a UTF-8 locale, run
 python3 build.py
 ```
 
-This rebuilds both games. The flag `--verify-17` compares the release files with Checkpoint 17. It only fits that old version (commit `1e6aeac`). Open `midterm/build/index.html` for the full game. The smaller standalone file is regenerated at the root and copied to the same build folder. The full game includes Exam Mode, 15 original games, three listening passages and both pilots. The small game has separate local progress. It also holds Kit Room, so that the pair lesson's door opens there too.
+This rebuilds both games. The flag `--verify-17` compares the release files with Checkpoint 17. It only fits that old version (commit `1e6aeac`). Open `midterm/build/index.html` for the full game. The smaller standalone file is regenerated at the root and copied to the same build folder. The full game includes Exam Mode, 15 original games, three listening passages and all the lessons. The small game has separate local progress. It also holds Kit Room, so that the pair lesson's door opens there too.
 
-To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py 22` using an unused number (`handoff/CHECKPOINTS.md` lists the used ones). This creates a player ZIP. Keep the editable source separately.
+To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py 24` using an unused number (`handoff/CHECKPOINTS.md` lists the used ones). This creates a player ZIP. Keep the editable source separately.
 
 ## File guide
 
@@ -23,8 +23,9 @@ To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and ope
 | `midterm/pair.js`, `pair.css` | The whole pair lesson: its clock, screens, door, school question and another day |
 | `midterm/pairvoice.py`, `pilot/pair_times.json` | The two recordings that are cut or mixed, and the length of every recording in the lesson |
 | `midterm/lessons/` | Every other lesson, one folder each. How to write one: `midterm/lessons/README.md`. Its check: `midterm/qa/lessontest.py` |
+| `midterm/ruleKit.js`, `rule.css`, `textKit.js` | Pictures and layout shared by several lesson folders: the Arabic rules, and the 12 texts |
 | `midterm/lesson.js` | What every lesson folder gets: its record, choices, the school question, another day, the adult's notes |
-| `midterm/pilot.js`, `pilot.css` | The home tiles, notes and layout |
+| `midterm/pilot.js`, `pilot.css` | The home tiles in their groups, notes and layout |
 | `midterm/pairArt.js`, `weatherArt.js` | Illustrated scenes for the two pilots |
 | `midterm/pilot/lines.txt`, `arabic.txt` | English and Arabic spoken scripts, keyed by line ID |
 | `midterm/pilot_build.py`, `pilot_small.py`, `build_game.py` | Shared lesson assembly, small game and full game |
