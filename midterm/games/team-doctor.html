@@ -972,6 +972,194 @@
       white-space: nowrap !important;
     }
 
+    /* Post-answer body & scenario why-animations */
+    @keyframes tdWhyPulse {
+      0%, 100% { transform: scale(1); opacity: 0.96; }
+      50% { transform: scale(1.09); opacity: 0.65; }
+    }
+    @keyframes tdHeaderBounce {
+      0%, 100% { transform: translate(0, 0); }
+      45% { transform: translate(18px, -18px); }
+    }
+    @keyframes tdSpinArc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes tdRock {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes tdRibExpand {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(1.12); }
+    }
+    .td-why-pulse { transform-box: fill-box; transform-origin: center; animation: tdWhyPulse 1.1s ease-in-out infinite; }
+    .td-why-header { transform-box: fill-box; transform-origin: center; animation: tdHeaderBounce 1.1s ease-in-out 2; }
+    .td-why-spin { transform-box: fill-box; transform-origin: center; animation: tdSpinArc 2.6s linear infinite; }
+    .td-why-rock { transform-box: fill-box; transform-origin: center; animation: tdRock 1.05s ease-in-out 2; }
+    .td-why-rib { transform-box: fill-box; transform-origin: center; animation: tdRibExpand 1.15s ease-in-out 2; }
+    .visual-card.why-active {
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45), 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+    .visual-card.why-active svg {
+      transform-origin: center;
+      animation: tdWhyPulse 1.2s ease-in-out 1;
+    }
+
+    /* Slim Club Bar compact layout (body always on screen across all 5 sizes) */
+    body.club {
+      padding: 0;
+    }
+    body.club .app-shell {
+      max-width: 1180px;
+      padding: 4px 8px 8px;
+      margin: 0 auto;
+    }
+    body.club .stage-card {
+      border-radius: 14px;
+    }
+    body.club .stage-inner {
+      padding: 7px 9px;
+    }
+    body.club .case-meta {
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    body.club .case-badge {
+      font-size: 0.66rem;
+      padding: 2px 8px;
+    }
+    body.club .cite {
+      font-size: 0.64rem;
+    }
+    body.club .prompt-text {
+      font-size: 0.88rem;
+      line-height: 1.25;
+      margin: 0 0 4px;
+    }
+    body.club #tipText {
+      font-size: 0.72rem;
+      line-height: 1.2;
+      margin: 0 0 5px;
+      padding: 3px 7px;
+    }
+    body.club .play-grid {
+      gap: 6px;
+    }
+    body.club .visual-card {
+      padding: 5px 8px;
+      min-height: 0;
+      border-radius: 12px;
+      flex-direction: row;
+      gap: 8px;
+    }
+    body.club .visual-card svg {
+      width: auto;
+      max-width: 138px;
+      max-height: 86px;
+      flex: 0 0 auto;
+    }
+    body.club .visual-caption {
+      margin: 0;
+      font-size: 0.66rem;
+      line-height: 1.2;
+    }
+    body.club .player-stage {
+      padding: 4px 4px 6px;
+      border-radius: 12px;
+    }
+    body.club .player-stage svg {
+      width: auto;
+      max-width: 100%;
+      max-height: 315px;
+    }
+    body.club .tap-instruction {
+      margin: 4px 0 0;
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+    body.club .options-grid {
+      gap: 4px;
+    }
+    body.club .opt-btn {
+      min-height: 44px;
+      padding: 4px 8px;
+      gap: 7px;
+      font-size: 0.76rem;
+      line-height: 1.16;
+      border-radius: 10px;
+    }
+    body.club .opt-key {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      font-size: 0.7rem;
+    }
+    body.club .feedback-box {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: 12px;
+    }
+    body.club .feedback-head { font-size: 0.86rem; margin-bottom: 2px; }
+    body.club .feedback-hint { font-size: 0.78rem; line-height: 1.3; margin: 0 0 4px; }
+    body.club .feedback-actions { gap: 6px; }
+    body.club .summary-card .stage-inner { padding: 14px; }
+    @media (max-width: 759px) {
+      body.club #citeTag,
+      body.club .xray-side-panel { display: none !important; }
+      body.club .stage-inner {
+        display: flex;
+        flex-direction: column;
+      }
+      body.club .play-grid {
+        display: contents;
+      }
+      body.club #visualHost { order: 1; margin-bottom: 5px; }
+      body.club .case-meta { order: 2; }
+      body.club #promptText { order: 3; }
+      body.club #tipText { order: 4; }
+      body.club #interactHost { order: 5; }
+      body.club #feedbackBox { order: 6; }
+    }
+    @media (min-width: 380px) and (max-width: 759px) {
+      body.club .visual-card svg { max-height: 98px; }
+      body.club .player-stage svg { max-height: 345px; }
+    }
+    @media (min-width: 760px) {
+      body.club .app-shell { padding: 10px 14px; }
+      body.club .stage-inner { padding: 12px 14px; }
+      body.club .prompt-text { font-size: 1.15rem; line-height: 1.36; margin-bottom: 6px; }
+      body.club #tipText { font-size: 0.86rem; margin-bottom: 10px; }
+      body.club .play-grid.layout-mcq {
+        grid-template-columns: 240px 1fr;
+        gap: 14px;
+      }
+      body.club .play-grid.layout-tap {
+        grid-template-columns: minmax(310px, 390px) 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+      body.club .visual-card {
+        flex-direction: column;
+        padding: 12px;
+      }
+      body.club .visual-card svg {
+        max-width: 210px;
+        max-height: 180px;
+        width: 100%;
+      }
+      body.club .visual-caption { margin-top: 8px; font-size: 0.74rem; }
+      body.club .player-stage svg {
+        max-height: calc(100vh - 200px);
+      }
+      body.club .opt-btn {
+        min-height: 50px;
+        padding: 8px 12px;
+        font-size: 0.94rem;
+      }
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1823,49 +2011,12 @@
         { id: "backbone", cx: 313, cy: 94,  r: 18, hx: 282, hy: 48,  hw: 62, hh: 92,  tagX: 313, tagY: 156 }
       ];
 
-      // Web Audio API synth (OFF by default)
-      let audioCtx = null;
+      // Web Audio API synth via shared club helper (ON by default)
+      function ensureAudio() { return club.audio(state.soundOn); }
       function playSfx(kind) {
         if (!state.soundOn) return;
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          const now = audioCtx.currentTime;
-
-          const tone = (freq, start, dur, type, vol, endFreq) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type || "sine";
-            osc.frequency.setValueAtTime(freq, now + start);
-            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
-            gain.gain.setValueAtTime(0.0001, now + start);
-            gain.gain.linearRampToValueAtTime(vol || 0.1, now + start + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + start);
-            osc.stop(now + start + dur + 0.02);
-          };
-
-          if (kind === "correct") {
-            tone(523.25, 0, 0.12, "triangle", 0.12);
-            tone(659.25, 0.08, 0.14, "triangle", 0.12);
-            tone(783.99, 0.16, 0.22, "sine", 0.11);
-          } else if (kind === "wrong") {
-            tone(220, 0, 0.18, "sawtooth", 0.06, 165);
-          } else if (kind === "win") {
-            tone(523.25, 0, 0.12, "triangle", 0.12);
-            tone(659.25, 0.1, 0.12, "triangle", 0.12);
-            tone(783.99, 0.2, 0.14, "triangle", 0.12);
-            tone(1046.5, 0.32, 0.32, "sine", 0.13);
-          } else if (kind === "tap") {
-            tone(440, 0, 0.06, "sine", 0.06);
-          }
-        } catch (err) {
-          // Audio unavailable
-        }
+        const map = { correct: "right", wrong: "wrong", win: "win", tap: "tap" };
+        club.sfx(map[kind] || "tap");
       }
 
       // Safe localStorage helpers
@@ -1954,9 +2105,10 @@
         missedQueue: [],
         answered: false,
         isRematch: false,
-        soundOn: false,
+        soundOn: club.sound,
         chillOn: true,
         tipsOn: true,
+        marks: [],
         timerLeft: TIMER_SECONDS,
         timerId: null,
         gauges: { diet: 0, sleep: 0, exercise: 0 },
@@ -2081,6 +2233,8 @@
         // Friendly timer expiry: reveal hint and lock without crashing; queue for rematch
         state.answered = true;
         state.streak = 0;
+        state.marks[state.index] = "no";
+        club.answer(false);
         if (!state.missedQueue.some(q => q.id === item.id)) {
           state.missedQueue.push(item);
         }
@@ -2089,8 +2243,10 @@
         } else {
           lockOptionButtons(null, state.currentCorrectIdx);
         }
+        triggerBodyWhy(item);
         playSfx("wrong");
         updateHud();
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
         showFeedback("timeout", "⏱ Time's up! Clinic hint:", item);
       }
 
@@ -2352,6 +2508,9 @@
               <!-- Interactive non-overlapping hitboxes -->
               ${zoneMarkup}
 
+              <!-- Post-answer body job animation layer -->
+              <g id="svgWhyLayer" pointer-events="none"></g>
+
               <!-- Post-answer label callout group -->
               <g id="svgRevealLayer"></g>
             </svg>
@@ -2394,19 +2553,57 @@
         });
       }
 
+      // Post-answer visual highlight showing the body part doing its job (still under prefers-reduced-motion)
+      function triggerBodyWhy(item) {
+        if (item.type === "tap-target") {
+          const whyLayer = el.visualHost.querySelector("#svgWhyLayer");
+          if (!whyLayer) return;
+          const jobArt = {
+            skull:
+              '<circle cx="134" cy="48" r="30" fill="none" stroke="#34d399" stroke-width="3.5" stroke-dasharray="6 4" class="td-why-pulse"/>' +
+              '<g class="td-why-header"><circle cx="182" cy="22" r="9" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/><polygon points="182,17 186,21 184,26 180,26 178,21" fill="#0f172a"/></g>',
+            ribs:
+              '<g class="td-why-rib"><rect x="104" y="96" width="60" height="62" rx="14" fill="none" stroke="#34d399" stroke-width="3.5"/></g>' +
+              '<circle cx="134" cy="126" r="10" fill="#fb7185" opacity="0.82" class="td-why-pulse"/>',
+            backbone:
+              '<g class="td-why-rock"><rect x="294" y="50" width="38" height="90" rx="10" fill="none" stroke="#34d399" stroke-width="3.5"/></g>',
+            shoulder:
+              '<circle cx="74" cy="110" r="24" fill="none" stroke="#34d399" stroke-width="3.5" stroke-dasharray="7 5" class="td-why-spin"/>',
+            elbow:
+              '<path d="M188 122 A24 24 0 0 1 228 150" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" class="td-why-rock"/>',
+            wrist:
+              '<path d="M20 162 Q38 148 56 162" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" class="td-why-rock"/>',
+            fingers:
+              '<circle cx="256" cy="204" r="22" fill="none" stroke="#34d399" stroke-width="3.5" class="td-why-pulse"/>',
+            waist:
+              '<path d="M88 192 Q74 208 88 224 M180 192 Q194 208 180 224" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" class="td-why-rock"/>',
+            knee:
+              '<path d="M74 270 Q62 288 78 306" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" class="td-why-rock"/>',
+            ankle:
+              '<path d="M164 338 Q184 326 204 338" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" class="td-why-rock"/>'
+          };
+          whyLayer.innerHTML = jobArt[item.answer] || "";
+        } else {
+          const card = el.visualHost.querySelector(".visual-card");
+          if (card) card.classList.add("why-active");
+        }
+      }
+
       // Start a tier round
       function startTier(tierNum) {
         stopTimer();
         state.tier = tierNum;
-        const tierItems = ITEMS.filter(it => it.tier === tierNum);
-        state.queue = tierItems;
+        const usual = ITEMS.filter(it => it.tier === tierNum);
+        const picked = club.pick(ITEMS, usual);
+        state.queue = picked;
+        state.marks = new Array(picked.length).fill(null);
         state.index = 0;
         state.score = 0;
         state.streak = 0;
         state.roundBestStreak = 0;
         state.correctCount = 0;
         state.initialCorrectCount = 0;
-        state.initialTotal = tierItems.length;
+        state.initialTotal = picked.length;
         state.missedQueue = [];
         state.answered = false;
         state.isRematch = false;
@@ -2422,6 +2619,7 @@
         if (!state.missedQueue.length) return;
         stopTimer();
         state.queue = state.missedQueue.slice();
+        state.marks = new Array(state.queue.length).fill(null);
         state.missedQueue = [];
         state.index = 0;
         state.correctCount = 0;
@@ -2460,7 +2658,12 @@
         const citeStr = `${item.sourceLabel} · PDF p. ${item.pdf} / printed p. ${item.printed}`;
         el.citeTag.textContent = citeStr;
         el.promptText.textContent = item.prompt;
-        el.tipText.textContent = item.promptEn;
+        el.tipText.textContent = item.promptEn || "";
+        // Hide tips that hint directly at the body target until after answering
+        el.tipText.hidden = item.type === "tap-target";
+
+        let rightEls = [];
+        let wrongEls = [];
 
         if (item.type === "tap-target") {
           el.playGrid.className = "play-grid layout-tap";
@@ -2475,6 +2678,9 @@
               </div>
             </div>`;
           bindZoneHandlers(item);
+          const allZones = Array.from(el.visualHost.querySelectorAll(".zone-group"));
+          rightEls = allZones.filter(g => g.getAttribute("data-zone") === item.answer);
+          wrongEls = allZones.filter(g => g.getAttribute("data-zone") !== item.answer);
         } else {
           el.playGrid.className = "play-grid layout-mcq";
           const art = scenarioSvg(pickScenarioKind(item));
@@ -2505,15 +2711,23 @@
               `).join("")}
             </div>`;
 
-          el.interactHost.querySelectorAll(".opt-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-              const idx = Number(btn.getAttribute("data-opt-idx"));
-              handleOptionAnswer(idx);
-            });
+          const btns = Array.from(el.interactHost.querySelectorAll(".opt-btn"));
+          btns.forEach(btn => {
+            const idx = Number(btn.getAttribute("data-opt-idx"));
+            btn.addEventListener("click", () => handleOptionAnswer(idx));
+            if (idx === state.currentCorrectIdx) rightEls.push(btn);
+            else wrongEls.push(btn);
           });
         }
 
         updateHud();
+        const activeSvg = el.visualHost.querySelector("svg");
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
+        club.ask(item.id, {
+          right: rightEls,
+          wrong: wrongEls,
+          see: [activeSvg, el.promptText]
+        });
         startTimer();
       }
 
@@ -2631,7 +2845,10 @@
         state.answered = true;
         stopTimer();
         const isCorrect = zoneId === item.answer;
+        state.marks[state.index] = isCorrect ? "yes" : "no";
+        club.answer(isCorrect);
         revealSvgAnswer(item.answer, zoneId);
+        triggerBodyWhy(item);
 
         if (isCorrect) {
           awardCorrect(item);
@@ -2641,6 +2858,7 @@
           showFeedback("wrong", `✗ Close! You tapped the ${ZONE_REVEAL_LABELS[zoneId] || zoneId}.`, item);
         }
         updateHud();
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
       }
 
       function handleOptionAnswer(optIdx) {
@@ -2651,7 +2869,10 @@
         state.answered = true;
         stopTimer();
         const isCorrect = optIdx === state.currentCorrectIdx;
+        state.marks[state.index] = isCorrect ? "yes" : "no";
+        club.answer(isCorrect);
         lockOptionButtons(optIdx, state.currentCorrectIdx);
+        triggerBodyWhy(item);
 
         if (isCorrect) {
           awardCorrect(item);
@@ -2661,9 +2882,11 @@
           showFeedback("wrong", "✗ Not quite — check the Team Doctor note:", item);
         }
         updateHud();
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
       }
 
       function showFeedback(status, headline, item) {
+        el.tipText.hidden = false;
         el.feedbackBox.className = `feedback-box is-${status}`;
         el.feedbackHead.textContent = headline;
         el.feedbackHint.textContent = item.hint;
@@ -2671,6 +2894,7 @@
         const isLast = state.index >= state.queue.length - 1;
         el.nextBtn.textContent = isLast ? "See Results →" : "Next Case →";
         el.feedbackBox.hidden = false;
+        club.ready(el.nextBtn, el.feedbackBox);
       }
 
       function advanceCase() {
@@ -2753,7 +2977,7 @@
           el.rematchBtn.hidden = true;
         }
 
-        if (state.tier < 3) {
+        if (state.tier < 3 && !club.part) {
           el.nextTierBtn.hidden = false;
           el.nextTierBtn.textContent = `Next Tier: ${state.tier === 1 ? "Core" : "Boss"} →`;
         } else {
@@ -2763,6 +2987,10 @@
         playSfx("win");
         burstSparks();
         updateHud();
+        club.end(el.summaryCard, {
+          right: state.isRematch ? state.initialTotal - state.missedQueue.length : state.correctCount,
+          total: state.initialTotal
+        });
       }
 
       // Wire controls
@@ -2826,6 +3054,14 @@
       });
 
       // Boot
+      el.soundToggle.setAttribute("aria-pressed", String(state.soundOn));
+      el.soundIcon.textContent = state.soundOn ? "🔊" : "🔇";
+      el.soundLabel.textContent = state.soundOn ? "SFX On" : "SFX Off";
+      club.bar({
+        levels: ".tier-bar",
+        tools: ".toggles-nav",
+        gone: [".top-bar", ".hud-strip", ".case-progress", ".footer-note"]
+      });
       startTier(1);
     })();
   </script>
