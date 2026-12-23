@@ -53,7 +53,7 @@ In a second terminal in this directory, run
 python3 midterm/qa/pairtest.py lite paths
 python3 midterm/qa/pairtest.py paths            # also: phones, tablets, laptops, sound
 python3 midterm/qa/lessontest.py ss03            # any lesson folder, by its id
-python3 midterm/qa/weatherdoor.py                # the weather lesson's door into Match Weather
+python3 midterm/qa/doortest.py                   # every lesson's door into its games and back
 python3 midterm/qa/check11.py
 ```
 

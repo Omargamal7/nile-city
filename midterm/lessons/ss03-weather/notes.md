@@ -29,4 +29,4 @@ Built from `handoff/review/final-storyboards.md`, which the owner approved.
 - The three pictures on the wall are one season each. That is a pattern to look at, not proof of a place's climate. The longer we record, the clearer the pattern.
 - `ar-sunny` is a recording from Match Weather that was not in the small file before.
 
-Its test: `midterm/qa/lessontest.py ss03`, and `midterm/qa/weatherdoor.py` for the door.
+Its test: `midterm/qa/lessontest.py ss03`, and `midterm/qa/doortest.py ss03` for the door.
