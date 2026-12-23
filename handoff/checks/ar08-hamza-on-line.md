@@ -1,12 +1,19 @@
 # ar08-hamza-on-line
-Checked: school questions yes (target prompts) · answers partial (rule and examples checked; Ministry not checked) · choices yes · facts partial · Arabic yes (source text) · meaning yes · missing partial
-Pages opened: Arabic.pdf 15, 16, 17 (rendered images; p15 supplies the preceding passage). B01 Arabic printed 63, 78, 109: not checked. Read lesson.js, en.txt, ar.txt, art.js label code, notes.md. No official Arabic key or actual audio checked.
+
+Reviewed against the read-only nile-latest snapshot, round 2 (2026-12-23). Existing sheet/key PDFs are byte-identical to the first-round copies. Checked: school questions and choices (target items) · answers (key or grammar rule) · facts (cited Ministry pages) · Arabic and meaning (source text) · missing (target/related items, not exhaustive). Actual recorded audio not checked.
+
+Pages opened visually: Arabic.pdf 15, 16, 17 (first-round sheet images; unchanged); B01 ministry Arabic printed 63, 78, 109 (PDF page = printed + 1, verified from page footers). No official Arabic sheet key.
+
+## Ministry verification
+P. 63 explicitly requires a preceding consonant with sukun or a long vowel for final hamza on the line, and has the exact examples and three choices. P. 78 contains the lamp-light question. P. 109 gives بدأ and the fatha-on-alif contrast. The selected spellings and reason match; جزء and أجزاء both fit the school passage.
 
 ## Wrong
-Nothing found. The sheet's target word جزء is present and أجزاء is another suitable answer; the spelling choices بدء، الذكاء، مملوء follow the stated rule. The example بدأ has fatha before the final hamza, so the hamza is on alif.
+Nothing found.
 
 ## Doubtful
-Nothing found in the checked sources. The later textbook exercise is not checked.
+Nothing found.
 
 ## Not explained yet
-Nothing found among p16 and p17 Q2(B)(4), the repeated extraction/reason prompt. The p16 preceding passage is on p15; the p17 preceding passage is on p16. Other pages and the Ministry book: not checked.
+Nothing found.
+
+No lesson implementation changes. Counts reflect active findings only; previously corrected wording is not counted.
