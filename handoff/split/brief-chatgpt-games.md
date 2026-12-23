@@ -15,7 +15,7 @@ Read `midterm/games/README.md` first: it has every call, the test and the rules.
 The test is `python3 midterm/qa/gametest.py <game> <folder>`. Look at the pictures it makes. If you can't look at pictures, say so in the report, and measure with `getBoundingClientRect` in Chrome instead.
 
 ## How to work
-1. Base: branch `cli/project-thread-dj7p8n`, commit `BASE_SHA`. Make your own branch from it, chatgpt/games. The computer has little free space, so take a small copy without the recordings:
+1. Base: branch `cli/project-thread-dj7p8n`, commit `295177d416`. Make your own branch from it, chatgpt/games. The computer has little free space, so take a small copy without the recordings:
 ```
 git clone --depth 1 --filter=blob:none --sparse -b cli/project-thread-dj7p8n https://github.com/omargamal7/nile-city.git ~/nile-games
 cd ~/nile-games

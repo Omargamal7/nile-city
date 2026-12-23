@@ -30,7 +30,7 @@ Read `midterm/games/README.md` first. It has the calls, the test and the rules; 
 - **Team Doctor:** the body picture is off the screen on a phone. Show it beside or above the question. After the answer the right place on the body lights up and does its job.
 
 ## How to work
-1. Base: branch `cli/project-thread-dj7p8n`, commit `BASE_SHA`. Make your own branch from it, antigravity/clubhouse. The computer has little free space, so take a small copy without the recordings:
+1. Base: branch `cli/project-thread-dj7p8n`, commit `295177d416`. Make your own branch from it, antigravity/clubhouse. The computer has little free space, so take a small copy without the recordings:
 ```
 git clone --depth 1 --filter=blob:none --sparse -b cli/project-thread-dj7p8n https://github.com/omargamal7/nile-city.git ~/nile-house
 cd ~/nile-house

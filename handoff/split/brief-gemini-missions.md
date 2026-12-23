@@ -29,7 +29,7 @@ Write `handoff/built/check_missions.py` (plain Python) that checks all of this: 
 Read the questions of these files: `midterm/games/plural-crafting.html`, `spot-the-foul.html`, `era-draft-league.html`, `match-weather-report.html`, `egypt-treasure-map.html`, `build-a-baller.html`, `team-doctor.html`, `tryouts.html`. For each question look at what he sees **before** he answers: the question, its English line, its tip, labels, the answers' order and length. Write the ones where that text names or clearly gives away the right answer into `handoff/built/giveaways.md`, a table: game, question id, the exact words, why, and an English wording that doesn't. Never change the games yourself; other tools own them. Never reword Arabic: only say that it gives the answer away. An English translation of the question is not a giveaway by itself. Leave out what is only a matter of taste.
 
 ## How to work
-1. Base: branch `cli/project-thread-dj7p8n`, commit `BASE_SHA`. Make your own branch from it, gemini/missions. The computer has little free space, so take a small copy without the recordings:
+1. Base: branch `cli/project-thread-dj7p8n`, commit `295177d416`. Make your own branch from it, gemini/missions. The computer has little free space, so take a small copy without the recordings:
 ```
 git clone --depth 1 --filter=blob:none --sparse -b cli/project-thread-dj7p8n https://github.com/omargamal7/nile-city.git ~/nile-missions
 cd ~/nile-missions
