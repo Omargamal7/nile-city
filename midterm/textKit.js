@@ -36,7 +36,9 @@ const textKit=(()=>{
  const house=(x,y,s=1,roof=true)=>g(x,y,r(-50,-20,100,80,'#fff0cf')+r(-12,18,24,42,'#7a5a8c')+(roof?p('M-64-20 0-70 64-20Z','#c9512f'):''),s)
  const radio=(x,y,s=1)=>g(x,y,edge('M22-26V-58',navy,4)+r(-34,-28,68,56,'#4d6b46',7)+o(-12,2,14,14,'#dfe8d2')+r(10,-10,16,8,'#ffd23f',2,2)+r(10,6,16,8,'#fa684e',2,2),s)
  const drop=(x,y,s=1)=>g(x,y,p('M0-16Q14 4 10 12 0 20-10 12-14 4 0-16Z','#4db7ec',3),s)
- const pigeon=(x,y,s=1)=>g(x,y,p('M-44 4Q-20-24 12-14 20-30 34-24 44-18 48-12L36-8Q30 18-4 18-24 18-44 4Z','#c5cbdc')+p('M-14-6Q-26-44 0-52 10-26 8-4Z','#8f9ab8')+`<circle cx="33" cy="-16" r="3" fill="${navy}" stroke="none"/>`+edge('M4 18V32M-4 32H12','#fa684e',4)+g(4,40,r(-13,-6,26,12,'#fffdf4',5,2.5)),s)
+ const pigeon=(x,y,s=1,note=true)=>g(x,y,p('M-44 4Q-20-24 12-14 20-30 34-24 44-18 48-12L36-8Q30 18-4 18-24 18-44 4Z','#c5cbdc')+p('M-14-6Q-26-44 0-52 10-26 8-4Z','#8f9ab8')+`<circle cx="33" cy="-16" r="3" fill="${navy}" stroke="none"/>`+edge('M4 18V32M-4 32H12','#fa684e',4)+(note?g(4,40,r(-13,-6,26,12,'#fffdf4',5,2.5)):''),s)
+ const shirt=(x,y,s=1,c='#d7263d')=>g(x,y,p('M-19-42L-7-46Q0-37 7-46L19-42 45-23 34-7 24-13V44H-24V-13L-34-7-45-23Z',c),s)
+ const sign=(t,x,y,c='#ffe9a8')=>edge(`M${x} ${y}V${y+70}`,'#8a5a3c',8)+label(t,x,y,c)
  const person=(x,y,s,i,c,t)=>g(x,y,pairKit.person(0,0,i,false,c,t),s)
  // A layer is as big as the whole picture, so that a thing is drawn where it stands. go() moves it by dx, dy.
  const shift=(x,y)=>`translate(${x/5.6}%,${y/3}%)`
@@ -85,5 +87,5 @@ const textKit=(()=>{
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  }})
- return {box,p,g,o,r,flat,edge,text,label,sky,field,pitch,room,river,ball,goal,bottle,wheat,plant,tree,flower,vase,boat,bin,wrapper,loaf,paper,phone,laptop,heart,tick,cross,bubble,house,radio,drop,pigeon,person,boy,girl,farmer,teacher,layer,at,go,cover,course}
+ return {box,p,g,o,r,flat,edge,text,label,sky,field,pitch,room,river,ball,goal,bottle,wheat,plant,tree,flower,vase,boat,bin,wrapper,loaf,paper,phone,laptop,heart,tick,cross,bubble,house,radio,drop,shirt,sign,pigeon,person,boy,girl,farmer,teacher,layer,at,go,cover,course}
 })();

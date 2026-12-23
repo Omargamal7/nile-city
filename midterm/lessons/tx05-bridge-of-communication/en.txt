@@ -1,0 +1,16 @@
+tx05Guess|The crowd is so loud that you cannot hear a word. Where does your teammate want the ball?
+tx05Try|You understood the hand, and he got the ball. Now his thumb says: great pass!
+tx05S1|The text asks: what if everybody lived alone on an island? Could you live without your family and friends?
+tx05S2|No. People need each other. Communication is the bridge between us.
+tx05S3|We cross the bridge with words, with signals, or with the face. Even silence can say something.
+tx05Idea|The message arrives when the other person understands it.
+tx05Use|This call has no sound. Your friend sees your tower and makes this face. What do you do?
+tx05UseNo|Crash! The face was a message too. What did it try to tell you?
+tx05UseYes|Yes. Now your friend can show you the weak part, and you fix the tower.
+tx05Fresh|Your friend missed a penalty. He sits there and says nothing. What do you do?
+tx05FreshNo|He said nothing, but look at him. What could his silence mean?
+tx05FreshYes|Right. Silence can be a message, so you ask.
+tx05Means1|The school asks why a person cannot live without family or friends.
+tx05Strips|Three short parts. Think of the two islands and the bridge.
+tx05Means2|Now name three ways to communicate.
+tx05Later|Silence can show how someone feels. Is that right or wrong for this text?

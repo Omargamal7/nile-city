@@ -1,0 +1,18 @@
+// A toy bridge that bends, a leaking hose, a net with a hole. The hero looks for the cause first.
+const {box,p,g,r,o,flat,edge,label,text,sky,field,pitch,river,room,plant,ball,goal,wrapper,bin,drop,boy,girl,person,layer,at,go,cover,course,bubble,tick,sign}=textKit
+const table=room+r(40,250,480,20,'#a9683f',5)+edge('M80 270V300M480 270V300','#7a4a2c',12)
+const towers=r(70,130,40,120,'#fa684e')+r(450,130,40,120,'#fa684e')
+const flatDeck=r(56,120,448,20,'#ffd23f',5)
+const bentDeck=p('M56 120Q280 196 504 120V140Q280 216 56 140Z','#ffd23f')
+const block=r(248,142,64,108,'#7552db',5)+edge('M248 178H312M248 214H312','#5439ae',4)
+const bus=g(280,92,r(-52,-32,104,46,'#2a9d6f',9)+r(-42,-24,24,18,'#dff3ff',3,2.5)+r(-10,-24,24,18,'#dff3ff',3,2.5)+r(22,-24,22,18,'#dff3ff',3,2.5)+o(-28,16,11,11,'#32395f')+o(28,16,11,11,'#32395f'))
+const cape=p('M64 116Q34 170 44 206L92 190 118 130Z','#e3304c')
+const glass=o(292,232,38,38,'#ffffff55',6)+edge('M320 260 346 286','#8a5a3c',11)
+const hose=edge('M0 236H372Q396 236 396 214','#1f8e5d',15)+edge('M196 230 204 242','#152b50',6)
+const spray=drop(180,196,1)+drop(204,184,1.1)+drop(228,198,1)
+const patch=r(182,224,38,25,'#ffd23f',5)
+const puddle=flat('<path d="M110 262Q200 240 300 262 200 286 110 262Z" fill="#4db7ec"/>')
+const lake=flat('<path d="M20 270Q200 236 380 270 200 300 20 270Z" fill="#4db7ec"/>')
+const beds=(dry)=>[420,466,512].map(x=>plant(x,226,1.05,dry)).join('')
+const hole=p('M-24-14-6-20 14-14 20 4 6 20-16 14Z','#51d8a4',4)
+const knot=edge('M242 112H318M242 132H318M256 96V152M280 92V156M304 96V152','#fff',4)

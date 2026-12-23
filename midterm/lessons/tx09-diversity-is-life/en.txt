@@ -1,0 +1,16 @@
+tx09Guess|You want to build a low bridge. Your friend wants a high one. Why?
+tx09Try|Bump! The boat cannot get through. Your friend saw something that you missed. Now the boat can pass.
+tx09S1|The text says that every person is different. Each of us has something special inside.
+tx09S2|If everyone thought the same, we could not learn anything new. So we share our ideas.
+tx09S3|When we respect the differences, we can live together in peace, like flowers in one garden.
+tx09Idea|Respect does not mean that you must agree. It means that you really listen.
+tx09Use|You drew a pitch for the school yard. Your friend drew trees. What do you do?
+tx09UseNo|Now you will never know why the trees are there. What could you learn from the other plan?
+tx09UseYes|Yes. The trees give shade to the players. Together you made a better plan.
+tx09Fresh|You wrote that ten and ten make two. Your friend sees that a zero is missing. What is special about her?
+tx09FreshNo|She did not agree with you this time, and that helped. What did she see?
+tx09FreshYes|Right. She sees small things that others miss.
+tx09Means1|The school asks why we must respect differences.
+tx09Strips|Two short parts. They stand in the text just like this.
+tx09Means2|What is special about your friend? Think of a real friend.
+tx09Later|Complete the sentence: the secret of the beauty of life is what?
