@@ -972,9 +972,224 @@
       white-space: nowrap !important;
     }
 
+    /* Post-answer body & scenario why-animations */
+    @keyframes tdWhyPulse {
+      0%, 100% { transform: scale(1); opacity: 0.96; }
+      50% { transform: scale(1.09); opacity: 0.65; }
+    }
+    @keyframes tdHeaderBounce {
+      0%, 100% { transform: translate(0, 0); }
+      45% { transform: translate(18px, -18px); }
+    }
+    @keyframes tdSpinArc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes tdRock {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes tdRibExpand {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(1.12); }
+    }
+    @keyframes tdHinge { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-105deg); } }
+    @keyframes tdTurn { to { transform: rotate(-360deg); } }
+    @keyframes tdPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+    @keyframes tdArrow { 50% { transform: translateX(8px); } }
+    @keyframes tdSway { 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+    @keyframes tdIn { 50% { transform: translateX(var(--go)); } }
+    @keyframes tdBulge { 50% { transform: scale(.72, 1.5); } }
+    .td-hinge { animation: tdHinge 2.2s ease-in-out infinite; }
+    .td-turn { animation: tdTurn 3s linear infinite; }
+    .td-pop { transform-box: fill-box; transform-origin: center; animation: tdPop .4s ease-out both; }
+    .td-arrow { animation: tdArrow .9s ease-in-out infinite; }
+    .td-sway { transform-box: fill-box; transform-origin: bottom; animation: tdSway 3s ease-in-out infinite; }
+    .td-squeeze-l { --go: 7px; animation: tdIn 1.4s ease-in-out infinite; }
+    .td-squeeze-r { --go: -7px; animation: tdIn 1.4s ease-in-out infinite; }
+    .td-squeeze-m { transform-box: fill-box; transform-origin: center; animation: tdBulge 2.2s ease-in-out infinite; }
+    .td-why-pulse { transform-box: fill-box; transform-origin: center; animation: tdWhyPulse 1.1s ease-in-out infinite; }
+    .td-why-header { transform-box: fill-box; transform-origin: center; animation: tdHeaderBounce 1.1s ease-in-out 2; }
+    .td-why-spin { transform-box: fill-box; transform-origin: center; animation: tdSpinArc 2.6s linear infinite; }
+    .td-why-rock { transform-box: fill-box; transform-origin: center; animation: tdRock 1.05s ease-in-out 2; }
+    .td-why-rib { transform-box: fill-box; transform-origin: center; animation: tdRibExpand 1.15s ease-in-out 2; }
+    .visual-card.why-active {
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45), 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+    .visual-card.why-active svg {
+      transform-origin: center;
+      animation: tdWhyPulse 1.2s ease-in-out 1;
+    }
+
+    /* Slim Club Bar compact layout (body always on screen across all 5 sizes) */
+    body.club {
+      padding: 0;
+    }
+    body.club .app-shell {
+      max-width: 1180px;
+      padding: 4px 8px 8px;
+      margin: 0 auto;
+    }
+    body.club .stage-card {
+      border-radius: 14px;
+    }
+    body.club .stage-inner {
+      padding: 7px 9px;
+    }
+    body.club .case-meta {
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    body.club .case-badge {
+      font-size: 0.66rem;
+      padding: 2px 8px;
+    }
+    body.club .cite {
+      font-size: 0.64rem;
+    }
+    body.club .prompt-text {
+      font-size: 0.88rem;
+      line-height: 1.25;
+      margin: 0 0 4px;
+    }
+    body.club #tipText {
+      font-size: 0.72rem;
+      line-height: 1.2;
+      margin: 0 0 5px;
+      padding: 3px 7px;
+    }
+    body.club .play-grid {
+      gap: 6px;
+    }
+    body.club .visual-card {
+      padding: 5px 8px;
+      min-height: 0;
+      border-radius: 12px;
+      flex-direction: row;
+      gap: 8px;
+    }
+    body.club .visual-card svg {
+      width: auto;
+      max-width: 138px;
+      max-height: 86px;
+      flex: 0 0 auto;
+    }
+    body.club .visual-caption {
+      margin: 0;
+      font-size: 0.66rem;
+      line-height: 1.2;
+    }
+    body.club .player-stage {
+      padding: 4px 4px 6px;
+      border-radius: 12px;
+    }
+    body.club .player-stage svg {
+      width: auto;
+      max-width: 100%;
+      max-height: 315px;
+    }
+    body.club .tap-instruction {
+      margin: 4px 0 0;
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+    body.club .options-grid {
+      gap: 4px;
+    }
+    body.club .opt-btn {
+      min-height: 44px;
+      padding: 4px 8px;
+      gap: 7px;
+      font-size: 0.76rem;
+      line-height: 1.16;
+      border-radius: 10px;
+    }
+    body.club .opt-key {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      font-size: 0.7rem;
+    }
+    body.club .feedback-box {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: 12px;
+    }
+    body.club .feedback-head { font-size: 0.86rem; margin-bottom: 2px; }
+    body.club .feedback-hint { font-size: 0.78rem; line-height: 1.3; margin: 0 0 4px; }
+    body.club .feedback-actions { gap: 6px; }
+    body.club .summary-card .stage-inner { padding: 14px; }
+    @media (max-width: 759px) {
+      body.club #citeTag,
+      body.club .xray-side-panel { display: none !important; }
+      body.club .stage-inner {
+        display: flex;
+        flex-direction: column;
+      }
+      body.club .play-grid {
+        display: contents;
+      }
+      body.club #visualHost { order: 1; margin-bottom: 5px; }
+      body.club .case-meta { order: 2; }
+      body.club #promptText { order: 3; }
+      body.club #tipText { order: 4; }
+      body.club #interactHost { order: 5; }
+      body.club #feedbackBox { order: 6; }
+    }
+    @media (min-width: 380px) and (max-width: 759px) {
+      body.club .visual-card svg { max-height: 98px; }
+      body.club .player-stage svg { max-height: 345px; }
+    }
+    body.club .visual-card.why-scene { flex-direction: column; }
+    body.club .visual-card.why-scene svg { width: 100%; max-width: 420px; max-height: 192px; height: auto; }
+    body.club .visual-card.why-scene ~ .tap-instruction { display: none; }
+    @media (max-width: 759px) {
+      /* After the answer the picture shows why, so it stays in view. What he no longer needs steps aside. */
+      body.club.said #tipText, body.club.said .case-meta, body.club.said .cite, body.club.said .tap-instruction,
+      body.club.said .opt-btn:not(.correct):not(.wrong) { display: none !important; }
+    }
+    @media (max-width: 599px) {
+      body.club.said .player-stage svg { max-height: min(280px, 100vh - 370px) !important; width: auto; }
+    }
+    @media (min-width: 760px) {
+      body.club .app-shell { padding: 10px 14px; }
+      body.club .stage-inner { padding: 12px 14px; }
+      body.club .prompt-text { font-size: 1.15rem; line-height: 1.36; margin-bottom: 6px; }
+      body.club #tipText { font-size: 0.86rem; margin-bottom: 10px; }
+      body.club .play-grid.layout-mcq {
+        grid-template-columns: 240px 1fr;
+        gap: 14px;
+      }
+      body.club .play-grid.layout-tap {
+        grid-template-columns: minmax(310px, 390px) 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+      body.club .visual-card {
+        flex-direction: column;
+        padding: 12px;
+      }
+      body.club .visual-card svg {
+        max-width: 210px;
+        max-height: 180px;
+        width: 100%;
+      }
+      body.club .visual-caption { margin-top: 8px; font-size: 0.74rem; }
+      body.club .player-stage svg {
+        max-height: calc(100vh - 200px);
+      }
+      body.club .opt-btn {
+        min-height: 50px;
+        padding: 8px 12px;
+        font-size: 0.94rem;
+      }
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
+        animation-delay: 0s !important;
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
@@ -1372,7 +1587,7 @@
           tier: 1,
           type: "tf",
           prompt: "True or False: The backbone is one stiff bone, so it stops you from bending forward or sideways.",
-          promptEn: "Tip: Touch the bumpy row of small bones down the middle of your back.",
+          promptEn: "Tip: Think about how your back moves when you bend.",
           options: ["True", "False"],
           answer: 1,
           hint: "False! The backbone is made of many small connected bones, so you can bend forward, backward, left, and right.",
@@ -1427,7 +1642,7 @@
           tier: 2,
           type: "mcq",
           prompt: "Which food group gives stronger bones and teeth?",
-          promptEn: "Tip: Think of milk and foods made from milk.",
+          promptEn: "Tip: Check the food groups from Lesson 6-3.",
           options: ["Grains", "Dairy", "Healthy fats", "Fruits"],
           answer: 1,
           hint: "Dairy gives stronger bones and teeth.",
@@ -1487,7 +1702,7 @@
           tier: 2,
           type: "mcq",
           prompt: "Which food group protects the body and gives energy?",
-          promptEn: "Tip: It is not dairy, protein, or vegetables.",
+          promptEn: "Tip: Match this job to its food group from the study binder.",
           options: ["Dairy", "Healthy fats", "Protein", "Vegetables"],
           answer: 1,
           hint: "Healthy fats protect the body and give energy.",
@@ -1533,7 +1748,7 @@
           tier: 2,
           type: "tf",
           prompt: "True or False: Staying up late at night and watching TV all day are healthy habits that help your body grow strong.",
-          promptEn: "Tip: Remember the wrong choices in Lesson 6-3 Try (5).",
+          promptEn: "Tip: Check Lesson 6-3 on habits for healthy growth.",
           options: ["True", "False"],
           answer: 1,
           hint: "False! Staying up late and watching TV all day are unhealthy habits; you need healthy food, enough sleep, and proper exercise.",
@@ -1548,7 +1763,7 @@
           tier: 2,
           type: "tf",
           prompt: "True or False: Dairy builds and repairs body tissues.",
-          promptEn: "Tip: Mix-up alert! Check which food group repairs tissues vs strengthens bones and teeth.",
+          promptEn: "Tip: Check each food group's job in the study binder.",
           options: ["True", "False"],
           answer: 1,
           hint: "False! Protein builds and repairs body tissues. Dairy gives stronger bones and teeth.",
@@ -1578,7 +1793,7 @@
           tier: 3,
           type: "mcq",
           prompt: "Case 1 (Late-Night Gamer): A striker stayed up past midnight before a quiz and match. Which sleep benefits explain why enough sleep helps?",
-          promptEn: "Tip: Check all three sleep benefits listed on binder page 39.",
+          promptEn: "Tip: Think about what sleep does for a player's body and mind.",
           options: [
             "Helps the body grow, improves memory and learning, and gives energy for the next day",
             "Replaces healthy food, stops growth, and makes the brain tired",
@@ -1598,7 +1813,7 @@
           tier: 3,
           type: "mcq",
           prompt: "Case 2 (Sofa Captain): A defender watches TV all day and skips sports. Which benefits of proper exercise is this player missing?",
-          promptEn: "Tip: Check all four exercise benefits listed in the study binder.",
+          promptEn: "Tip: Think about how regular exercise helps a player.",
           options: [
             "Strengthens heart and muscles, keeps bones strong, helps control weight, and makes you feel happy and active",
             "Makes bones rub together and wear out faster",
@@ -1744,7 +1959,7 @@
           tier: 3,
           type: "tf",
           prompt: "Case 10 (Exercise Fact Check): True or False — 'Moving your body makes your heart and muscles weaker.'",
-          promptEn: "Tip: Spot the mistake from Assessment Book Test (3) Q5!",
+          promptEn: "Tip: Check what regular exercise does to your heart and muscles.",
           options: ["True", "False"],
           answer: 1,
           hint: "False! Moving your body (proper exercise) makes your heart and muscles stronger, and keeps bones strong.",
@@ -1759,7 +1974,7 @@
           tier: 3,
           type: "tf",
           prompt: "Case 11 (Sleep Fact Check): True or False — 'During sleep, the brain gets tired.'",
-          promptEn: "Tip: Spot the mistake from Assessment Book Test (2) Q5!",
+          promptEn: "Tip: Check what happens to your brain while you sleep.",
           options: ["True", "False"],
           answer: 1,
           hint: "False! During sleep, the brain rests and the body is built—sleep also improves memory and learning.",
@@ -1823,49 +2038,12 @@
         { id: "backbone", cx: 313, cy: 94,  r: 18, hx: 282, hy: 48,  hw: 62, hh: 92,  tagX: 313, tagY: 156 }
       ];
 
-      // Web Audio API synth (OFF by default)
-      let audioCtx = null;
+      // Web Audio API synth via shared club helper (ON by default)
+      function ensureAudio() { return club.audio(state.soundOn); }
       function playSfx(kind) {
         if (!state.soundOn) return;
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          const now = audioCtx.currentTime;
-
-          const tone = (freq, start, dur, type, vol, endFreq) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type || "sine";
-            osc.frequency.setValueAtTime(freq, now + start);
-            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
-            gain.gain.setValueAtTime(0.0001, now + start);
-            gain.gain.linearRampToValueAtTime(vol || 0.1, now + start + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + start);
-            osc.stop(now + start + dur + 0.02);
-          };
-
-          if (kind === "correct") {
-            tone(523.25, 0, 0.12, "triangle", 0.12);
-            tone(659.25, 0.08, 0.14, "triangle", 0.12);
-            tone(783.99, 0.16, 0.22, "sine", 0.11);
-          } else if (kind === "wrong") {
-            tone(220, 0, 0.18, "sawtooth", 0.06, 165);
-          } else if (kind === "win") {
-            tone(523.25, 0, 0.12, "triangle", 0.12);
-            tone(659.25, 0.1, 0.12, "triangle", 0.12);
-            tone(783.99, 0.2, 0.14, "triangle", 0.12);
-            tone(1046.5, 0.32, 0.32, "sine", 0.13);
-          } else if (kind === "tap") {
-            tone(440, 0, 0.06, "sine", 0.06);
-          }
-        } catch (err) {
-          // Audio unavailable
-        }
+        const map = { correct: "right", wrong: "wrong", win: "win", tap: "tap" };
+        club.sfx(map[kind] || "tap");
       }
 
       // Safe localStorage helpers
@@ -1954,9 +2132,10 @@
         missedQueue: [],
         answered: false,
         isRematch: false,
-        soundOn: false,
+        soundOn: club.sound,
         chillOn: true,
         tipsOn: true,
+        marks: [],
         timerLeft: TIMER_SECONDS,
         timerId: null,
         gauges: { diet: 0, sleep: 0, exercise: 0 },
@@ -2081,6 +2260,8 @@
         // Friendly timer expiry: reveal hint and lock without crashing; queue for rematch
         state.answered = true;
         state.streak = 0;
+        state.marks[state.index] = "no";
+        club.answer(false);
         if (!state.missedQueue.some(q => q.id === item.id)) {
           state.missedQueue.push(item);
         }
@@ -2089,8 +2270,10 @@
         } else {
           lockOptionButtons(null, state.currentCorrectIdx);
         }
+        triggerBodyWhy(item);
         playSfx("wrong");
         updateHud();
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
         showFeedback("timeout", "⏱ Time's up! Clinic hint:", item);
       }
 
@@ -2352,6 +2535,9 @@
               <!-- Interactive non-overlapping hitboxes -->
               ${zoneMarkup}
 
+              <!-- Post-answer body job animation layer -->
+              <g id="svgWhyLayer" pointer-events="none"></g>
+
               <!-- Post-answer label callout group -->
               <g id="svgRevealLayer"></g>
             </svg>
@@ -2394,19 +2580,94 @@
         });
       }
 
+      // The picture after an answer, chosen by the question's id, so that it never says something the question does not say.
+      // A row is [what it is, what it does, the words under it]; a word alone is a drawing from tdDraw.
+      const TD_WHY = {
+        "1-05": [["🦴", "206", "About 206 connected bones"]], "1-06": "cushion", "1-07": "hinge", "1-08": "arm", "1-09": [["🧒", "🦴💪", "Bones and muscles get stronger"]],
+        "1-10": "both", "1-11": "pull", "1-12": "spine",
+        "2-01": [["🥗😴🏃", "💪", "Food + sleep + exercise"]], "2-02": [["🥛🥕🍎", "💪", "Milk, vegetables and fruits"]], "2-03": [["🥛", "🦴🦷", "Dairy: stronger bones and teeth"]],
+        "2-04": [["🍗🥚", "🔧💪", "Protein: builds and repairs"]], "2-05": [["🌾🍞", "⚡", "Grains: energy"]], "2-06": [["🥕🥦", "✨", "Vegetables: vitamins and minerals"]],
+        "2-07": [["🥑", "🛡️⚡", "Healthy fats: protect and give energy"]], "2-08": [["💧💧💧", "🏃", "Plenty of water every day"]], "2-10": [["🥗😴🏃", "💪", "Food + sleep + exercise"]],
+        "2-11": [["🍗🥚", "🔧💪", "Protein: builds and repairs"], ["🥛", "🦴🦷", "Dairy: bones and teeth"]], "2-12": [["😴", "🧠💪", "The brain rests, the body is built"]],
+        "3-01": [["😴", "🧠📚⚡", "Grow, remember, energy for tomorrow"]], "3-02": [["🏃", "❤️💪🦴😊", "Exercise makes all of these stronger"]], "3-03": [["🥕🍎🥛", "💪", "These have the nutrients. Snacks don't."]],
+        "3-04": [["😴🥗", "💪", "Sleep and food work together"]], "3-05": [["🍎🍊", "✨⚡", "Fruits: vitamins and natural energy"]], "3-06": [["🥛🥕🍎", "💪⚡", "Nutrients: strength and energy"]],
+        "3-07": "shields", "3-08": "both", "3-10": [["🏃", "❤️💪", "Moving makes them stronger"]], "3-11": [["😴", "🧠", "The brain rests"]], "3-12": [["🧒", "🦴💪", "Bones and muscles get stronger"]]
+      };
+      const tdWords = (x, y, t, size = 15) => `<text x="${x}" y="${y}" text-anchor="middle" fill="#f2f8fd" font-size="${size}" font-weight="800">${t}</text>`;
+      const tdBone = (x, y, w) => `<g fill="#e2f2fc" stroke="#0f172a" stroke-width="2"><circle cx="${x}" cy="${y - 7}" r="9"/><circle cx="${x}" cy="${y + 7}" r="9"/><circle cx="${x + w}" cy="${y - 7}" r="9"/><circle cx="${x + w}" cy="${y + 7}" r="9"/><rect x="${x}" y="${y - 8}" width="${w}" height="16" stroke="none"/><path d="M${x + 6} ${y - 8}h${w - 12}M${x + 6} ${y + 8}h${w - 12}"/></g>`;
+      const tdHinge = (x, t = "Elbow: one direction") => `<g transform="translate(${x} 0)">${tdBone(0, 104, 62)}<g class="td-hinge" style="transform-origin:72px 104px">${tdBone(82, 104, 54)}</g><circle cx="72" cy="104" r="10" fill="#34d399" stroke="#0f172a" stroke-width="2"/>${tdWords(68, 152, t)}</g>`;
+      const tdTurn = x => `<g transform="translate(${x} 0)"><circle cx="66" cy="76" r="50" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-dasharray="6 5"/><g class="td-turn" style="transform-origin:66px 76px">${tdBone(76, 76, 40)}</g><circle cx="66" cy="76" r="11" fill="#34d399" stroke="#0f172a" stroke-width="2"/>${tdWords(66, 152, "Shoulder: full circle")}</g>`;
+      const tdDraw = {
+        cushion: () => `<g class="td-squeeze-l">${tdBone(70, 74, 88)}</g><g class="td-squeeze-r">${tdBone(202, 74, 88)}</g><ellipse class="td-why-pulse" cx="180" cy="74" rx="11" ry="27" fill="#34d399" stroke="#0f172a" stroke-width="2"/>` + tdWords(180, 142, "Cartilage: the soft cushion", 17),
+        hinge: () => tdHinge(112), both: () => tdTurn(20) + tdHinge(200),
+        arm: () => `<path d="M60 46L140 84L236 60L292 76" fill="none" stroke="#e2f2fc" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>` + [[60, 46, "shoulder"], [140, 84, "elbow"], [236, 60, "wrist"], [296, 77, "fingers"]].map(([x, y, t], i) => `<g class="td-pop" style="animation-delay:${i * 420}ms"><circle cx="${x}" cy="${y}" r="13" fill="#34d399" stroke="#0f172a" stroke-width="2.5"/>${tdWords(x, 132 - (i % 2) * 6, t)}</g>`).join(""),
+        pull: () => tdBone(60, 108, 100) + `<g class="td-hinge" style="transform-origin:172px 108px">${tdBone(184, 108, 90)}</g><ellipse class="td-squeeze-m" cx="140" cy="78" rx="62" ry="17" fill="#fb7185" stroke="#0f172a" stroke-width="2.5"/>` + tdWords(180, 152, "The muscle pulls, the bone moves", 16),
+        spine: () => `<g class="td-sway">` + Array.from({ length: 9 }, (_, i) => `<rect x="${180 - 20 - (i % 2)}" y="${8 + i * 13}" width="40" height="10" rx="5" fill="#e2f2fc" stroke="#0f172a" stroke-width="1.8"/>`).join("") + `</g>` + tdWords(180, 150, "Many small bones, so it bends", 17),
+        shields: () => [[90, "🧠", "Skull: brain"], [264, "❤️", "Ribs: heart and lungs"]].map(([x, e, t], i) => `<text x="${x}" y="86" text-anchor="middle" font-size="44">${e}</text><circle class="td-why-pulse" cx="${x}" cy="70" r="46" fill="none" stroke="#34d399" stroke-width="6" ${i ? 'stroke-dasharray="16 7"' : ""}/>${tdWords(x, 146, t)}`).join("")
+      };
+      function whyScene(item) {
+        const w = TD_WHY[item.id.slice(4)], fit = (t, size) => Math.min(size, 104 / [...t.replace(/\uFE0F/g, "")].length);
+        if (!w) return "";
+        const inside = typeof w === "string" ? tdDraw[w]() : w.map(([a, b, t], i) => {
+          const y = w.length > 1 ? 40 + i * 80 : 72, size = w.length > 1 ? 30 : 42;
+          return `<text x="96" y="${y + size * .34}" text-anchor="middle" font-size="${fit(a, size)}" fill="#f2f8fd" font-weight="900">${a}</text><path class="td-arrow" d="M170 ${y}h30m-9-8l9 8-9 8" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text class="td-pop" style="animation-delay:.45s" x="276" y="${y + size * .34}" text-anchor="middle" font-size="${/^\d/.test(b) ? size : fit(b, size)}" fill="#6ee7b7" font-weight="900">${b}</text>${tdWords(180, y + (w.length > 1 ? 32 : 68), t, w.length > 1 ? 14 : 16.5)}`;
+        }).join("");
+        return `<svg style="direction: ltr;" viewBox="0 0 360 164" role="img" aria-label="${item.hint.replace(/"/g, "")}"><rect x="2" y="2" width="356" height="160" rx="14" fill="#0d2233" stroke="#25546b" stroke-width="2"/>${inside}</svg>`;
+      }
+
+      // Post-answer visual highlight showing the body part doing its job (still under prefers-reduced-motion)
+      function triggerBodyWhy(item) {
+        if (item.type === "tap-target") {
+          const whyLayer = el.visualHost.querySelector("#svgWhyLayer");
+          if (!whyLayer) return;
+          const jobArt = {
+            skull:
+              '<circle cx="134" cy="48" r="30" fill="none" stroke="#34d399" stroke-width="3.5" stroke-dasharray="6 4" class="td-why-pulse"/>' +
+              '<g class="td-why-header"><circle cx="182" cy="22" r="9" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/><polygon points="182,17 186,21 184,26 180,26 178,21" fill="#0f172a"/></g>',
+            ribs:
+              '<g class="td-why-rib"><rect x="104" y="96" width="60" height="62" rx="14" fill="none" stroke="#34d399" stroke-width="3.5"/></g>' +
+              '<circle cx="134" cy="126" r="10" fill="#fb7185" opacity="0.82" class="td-why-pulse"/>',
+            backbone:
+              '<g class="td-why-rock"><rect x="294" y="50" width="38" height="90" rx="10" fill="none" stroke="#34d399" stroke-width="3.5"/></g>',
+            shoulder:
+              '<circle cx="74" cy="110" r="24" fill="none" stroke="#34d399" stroke-width="3.5" stroke-dasharray="7 5" class="td-why-spin"/>',
+            elbow:
+              '<path d="M188 122 A24 24 0 0 1 228 150" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" class="td-why-rock"/>',
+            wrist:
+              '<path d="M20 162 Q38 148 56 162" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" class="td-why-rock"/>',
+            fingers:
+              '<circle cx="256" cy="204" r="22" fill="none" stroke="#34d399" stroke-width="3.5" class="td-why-pulse"/>',
+            waist:
+              '<path d="M88 192 Q74 208 88 224 M180 192 Q194 208 180 224" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" class="td-why-rock"/>',
+            knee:
+              '<path d="M74 270 Q62 288 78 306" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" class="td-why-rock"/>',
+            ankle:
+              '<path d="M164 338 Q184 326 204 338" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" class="td-why-rock"/>'
+          };
+          whyLayer.innerHTML = jobArt[item.answer] || "";
+        } else {
+          const card = el.visualHost.querySelector(".visual-card");
+          const scene = card && whyScene(item);
+          if (card) card.classList.add("why-active");
+          if (scene) { card.innerHTML = scene; card.classList.add("why-scene"); }
+        }
+      }
+
       // Start a tier round
       function startTier(tierNum) {
         stopTimer();
         state.tier = tierNum;
-        const tierItems = ITEMS.filter(it => it.tier === tierNum);
-        state.queue = tierItems;
+        const usual = ITEMS.filter(it => it.tier === tierNum);
+        const picked = club.pick(ITEMS, usual);
+        state.queue = picked;
+        state.marks = new Array(picked.length).fill(null);
         state.index = 0;
         state.score = 0;
         state.streak = 0;
         state.roundBestStreak = 0;
         state.correctCount = 0;
         state.initialCorrectCount = 0;
-        state.initialTotal = tierItems.length;
+        state.initialTotal = picked.length;
         state.missedQueue = [];
         state.answered = false;
         state.isRematch = false;
@@ -2422,6 +2683,7 @@
         if (!state.missedQueue.length) return;
         stopTimer();
         state.queue = state.missedQueue.slice();
+        state.marks = new Array(state.queue.length).fill(null);
         state.missedQueue = [];
         state.index = 0;
         state.correctCount = 0;
@@ -2460,7 +2722,12 @@
         const citeStr = `${item.sourceLabel} · PDF p. ${item.pdf} / printed p. ${item.printed}`;
         el.citeTag.textContent = citeStr;
         el.promptText.textContent = item.prompt;
-        el.tipText.textContent = item.promptEn;
+        el.tipText.textContent = item.promptEn || "";
+        // Hide tips that hint directly at the body target until after answering
+        el.tipText.hidden = item.type === "tap-target";
+
+        let rightEls = [];
+        let wrongEls = [];
 
         if (item.type === "tap-target") {
           el.playGrid.className = "play-grid layout-tap";
@@ -2475,6 +2742,9 @@
               </div>
             </div>`;
           bindZoneHandlers(item);
+          const allZones = Array.from(el.visualHost.querySelectorAll(".zone-group"));
+          rightEls = allZones.filter(g => g.getAttribute("data-zone") === item.answer);
+          wrongEls = allZones.filter(g => g.getAttribute("data-zone") !== item.answer);
         } else {
           el.playGrid.className = "play-grid layout-mcq";
           const art = scenarioSvg(pickScenarioKind(item));
@@ -2505,15 +2775,23 @@
               `).join("")}
             </div>`;
 
-          el.interactHost.querySelectorAll(".opt-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-              const idx = Number(btn.getAttribute("data-opt-idx"));
-              handleOptionAnswer(idx);
-            });
+          const btns = Array.from(el.interactHost.querySelectorAll(".opt-btn"));
+          btns.forEach(btn => {
+            const idx = Number(btn.getAttribute("data-opt-idx"));
+            btn.addEventListener("click", () => handleOptionAnswer(idx));
+            if (idx === state.currentCorrectIdx) rightEls.push(btn);
+            else wrongEls.push(btn);
           });
         }
 
         updateHud();
+        const activeSvg = el.visualHost.querySelector("svg");
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
+        club.ask(item.id, {
+          right: rightEls,
+          wrong: wrongEls,
+          see: [activeSvg, el.promptText]
+        });
         startTimer();
       }
 
@@ -2631,7 +2909,10 @@
         state.answered = true;
         stopTimer();
         const isCorrect = zoneId === item.answer;
+        state.marks[state.index] = isCorrect ? "yes" : "no";
+        club.answer(isCorrect);
         revealSvgAnswer(item.answer, zoneId);
+        triggerBodyWhy(item);
 
         if (isCorrect) {
           awardCorrect(item);
@@ -2641,6 +2922,7 @@
           showFeedback("wrong", `✗ Close! You tapped the ${ZONE_REVEAL_LABELS[zoneId] || zoneId}.`, item);
         }
         updateHud();
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
       }
 
       function handleOptionAnswer(optIdx) {
@@ -2651,7 +2933,10 @@
         state.answered = true;
         stopTimer();
         const isCorrect = optIdx === state.currentCorrectIdx;
+        state.marks[state.index] = isCorrect ? "yes" : "no";
+        club.answer(isCorrect);
         lockOptionButtons(optIdx, state.currentCorrectIdx);
+        triggerBodyWhy(item);
 
         if (isCorrect) {
           awardCorrect(item);
@@ -2661,9 +2946,11 @@
           showFeedback("wrong", "✗ Not quite — check the Team Doctor note:", item);
         }
         updateHud();
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: state.marks });
       }
 
       function showFeedback(status, headline, item) {
+        el.tipText.hidden = false;
         el.feedbackBox.className = `feedback-box is-${status}`;
         el.feedbackHead.textContent = headline;
         el.feedbackHint.textContent = item.hint;
@@ -2671,6 +2958,7 @@
         const isLast = state.index >= state.queue.length - 1;
         el.nextBtn.textContent = isLast ? "See Results →" : "Next Case →";
         el.feedbackBox.hidden = false;
+        club.ready(el.nextBtn, el.feedbackBox);
       }
 
       function advanceCase() {
@@ -2753,7 +3041,7 @@
           el.rematchBtn.hidden = true;
         }
 
-        if (state.tier < 3) {
+        if (state.tier < 3 && !club.part) {
           el.nextTierBtn.hidden = false;
           el.nextTierBtn.textContent = `Next Tier: ${state.tier === 1 ? "Core" : "Boss"} →`;
         } else {
@@ -2763,6 +3051,10 @@
         playSfx("win");
         burstSparks();
         updateHud();
+        club.end(el.summaryCard, {
+          right: state.isRematch ? state.initialTotal - state.missedQueue.length : state.correctCount,
+          total: state.initialTotal
+        });
       }
 
       // Wire controls
@@ -2826,6 +3118,14 @@
       });
 
       // Boot
+      el.soundToggle.setAttribute("aria-pressed", String(state.soundOn));
+      el.soundIcon.textContent = state.soundOn ? "🔊" : "🔇";
+      el.soundLabel.textContent = state.soundOn ? "SFX On" : "SFX Off";
+      club.bar({
+        levels: ".tier-bar",
+        tools: ".toggles-nav",
+        gone: [".top-bar", ".hud-strip", ".case-progress", ".footer-note"]
+      });
       startTier(1);
     })();
   </script>

@@ -6,7 +6,7 @@
 .house p{margin:0}
 .house .hTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .house .hCoins{display:inline-flex;align-items:center;gap:6px;background:#fffdf7;border:2.5px solid #172e4d;border-radius:999px;padding:4px 12px;font:800 1.1rem/1 Fredoka,system-ui,sans-serif;box-shadow:0 3px 0 #172e4d;min-height:44px}
-.house .hBack{border-color:transparent;background:none;box-shadow:none;padding-left:4px;margin-right:auto}
+.house .hBtn.hBack{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border-color:transparent;background:none;box-shadow:none;padding-left:4px;margin-right:auto}
 .house .hNav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .house .hTab{position:relative;border:2.5px solid #172e4d;background:#fffdf7;border-radius:20px;padding:6px 12px;font:700 14px/1 Fredoka,system-ui,sans-serif;box-shadow:0 2px 0 #172e4d;min-height:44px}
 .house .hTab.on{background:#ffdb58}
