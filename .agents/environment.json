@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v pdftoppm >/dev/null 2>&1; then sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg poppler-utils; fi; NODE_ROOT=\"$(npm root -g)\"; if ! NODE_PATH=\"$NODE_ROOT\" node -e \"require('playwright')\" >/dev/null 2>&1; then PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -g playwright@1.65.2 || PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -g playwright; fi; CHROME_BIN=\"$(find /opt/ms-playwright -path '*/chrome-linux64/chrome' -type f 2>/dev/null | head -n 1 || true)\"; if [ -z \"$CHROME_BIN\" ] && [ -x /usr/bin/google-chrome ]; then CHROME_BIN=/usr/bin/google-chrome; fi; touch ~/.bashrc; grep -qxF \"export NODE_PATH=\\\"$NODE_ROOT\\\"\" ~/.bashrc || echo \"export NODE_PATH=\\\"$NODE_ROOT\\\"\" >> ~/.bashrc; if [ -n \"$CHROME_BIN\" ]; then grep -qxF \"export CHROMIUM=\\\"$CHROME_BIN\\\"\" ~/.bashrc || echo \"export CHROMIUM=\\\"$CHROME_BIN\\\"\" >> ~/.bashrc; fi; LC_ALL=C.UTF-8 python3 build.py",
+  "terminals": [
+    {
+      "name": "nile-city-server",
+      "command": "python3 -m http.server 3000 --bind 127.0.0.1 --directory midterm/build"
+    }
+  ]
+}
