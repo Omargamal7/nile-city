@@ -9,7 +9,7 @@ Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
 1. Build the Arabic pair lesson, المثنى. **Built. The owner approved the Arabic on 23 December.**
 2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Go given on 23 December. In progress.**
-3. Then straight on to the other lessons of both revision sheets, one at a time, in the order of `handoff/lessons-list.md`. **Go given on 23 December. No stop for the child's trial, no stop between lessons.**
+3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **Go given on 23 December. No stop for the child's trial, no stop between lessons.**
 4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
 5. A plan for the 15 games. The owner has not said when. Do not start it.
 
@@ -30,17 +30,18 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 
 ## Left
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
-2. **The weather and climate lesson,** from `review/final-storyboards.md`, together with the six wording corrections (O29 in the decisions log). The old weather lesson is still in the game. It says “many years”, so do not show it to the child.
+2. **The weather and climate lesson,** from `review/final-storyboards.md`, together with the six wording corrections (O29 in the decisions log). The six corrections are done. The old weather lesson is out of the game.
 3. The child tries both lessons, on his own devices, and again on another day.
 4. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing. Propose a smaller version first: the five games that follow the two lessons (Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather). Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
 
 ## Exact next step
-**Finish the weather lesson, then go on with `handoff/lessons-list.md`.** `midterm/pair.js` already has what the weather lesson can reuse: one clock that follows the voice, “Carry on” after an interruption, a run without sound, the door into a game, and the check on another day.
+**Finish the weather lesson as `midterm/lessons/ss03-weather/`, then the five Arabic rules.** Until it is there, Learn Mode shows no weather tile. The old weather lesson is out of the game. The shared parts are ready: `midterm/pair.js` (the clock and the screens), `midterm/lesson.js` (what a lesson folder gets) and `midterm/lessons/ss03b-daynight/` (a complete small lesson to copy). Check any lesson with `python3 midterm/qa/lessontest.py <id> pictures`.
 
 ## The owner's rules
 - **The game stays unchanged** until the owner says go. Without a go, write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.
 - **Stop before each new stage** (not between the lessons: the owner lifted that on 23 December), and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
-- **One agent where one is enough.**
+- **Three tools, never the same file** (23 December): `handoff/split/the-split.md`. Claude itself works as one agent in one thread. For more, say how many, which effort level and why, and wait for a yes.
+- **Nobody but the owner merges into `main`.** Claude takes the finished folders of the other tools into its own branch, after checking them.
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
 - **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-22.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.

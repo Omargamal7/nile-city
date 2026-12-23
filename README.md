@@ -22,7 +22,9 @@ To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and ope
 |---|---|
 | `midterm/pair.js`, `pair.css` | The whole pair lesson: its clock, screens, door, school question and another day |
 | `midterm/pairvoice.py`, `pilot/pair_times.json` | The two recordings that are cut or mixed, and the length of every recording in the lesson |
-| `midterm/pilot.js`, `pilot.css` | The weather lesson, the home tiles, notes and layout |
+| `midterm/lessons/` | Every other lesson, one folder each. How to write one: `midterm/lessons/README.md`. Its check: `midterm/qa/lessontest.py` |
+| `midterm/lesson.js` | What every lesson folder gets: its record, choices, the school question, another day, the adult's notes |
+| `midterm/pilot.js`, `pilot.css` | The home tiles, notes and layout |
 | `midterm/pairArt.js`, `weatherArt.js` | Illustrated scenes for the two pilots |
 | `midterm/pilot/lines.txt`, `arabic.txt` | English and Arabic spoken scripts, keyed by line ID |
 | `midterm/pilot_build.py`, `pilot_small.py`, `build_game.py` | Shared lesson assembly, small game and full game |

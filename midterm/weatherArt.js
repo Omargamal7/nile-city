@@ -4,7 +4,7 @@ function weatherPitch(mode='start'){
   start:'A football boot and a zipped kit bag beside the pitch. A cloud is moving across the sun.',
   rain:'Raindrops ripple in puddles on the pitch. A yellow hooded raincoat is ready to wear.',
   dry:'Bright sun above the dry pitch. A football and a bottle of water wait beside the goal.',
-  years:'Several years of summer records. Sunshine appears again and again, with an occasional rainy day.',
+  years:'Records of the whole summer. Sunshine appears again and again, with an occasional rainy day.',
   kite:'A striped kite flies above the beach. Ribbons and waving palm leaves show the direction of the wind.',
   snow:'Snow falls on a mountain range. Snow rests on evergreen branches beside a small cabin.'
  };

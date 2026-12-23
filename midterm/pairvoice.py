@@ -24,7 +24,7 @@ if '--times' not in sys.argv:
     clean = read('ar-pilot-thank')
     rng = np.random.default_rng(17)
     crowd = np.zeros(len(clean))
-    for name in ['ar-ar18', 'ar-pilot-aq1', 'ar-pilot-aq2', 'ar-pilot-pens', 'en-pilot-w0', 'en-pilot-w1', 'en-pilot-w2', 'en-pilot-w3']:
+    for name in ['ar-ar18', 'ar-pilot-aq1', 'ar-pilot-aq2', 'ar-pilot-pens', 'en-pilot-skyPack', 'en-pilot-skyTrust', 'en-pilot-skyOwn', 'en-pilot-skyLast']:
         voice = read(name)[::-1]
         for _ in range(4):
             speed = rng.uniform(.8, 1.35)
@@ -37,7 +37,9 @@ if '--times' not in sys.argv:
     write('ar-pilot-pairNoisy', clean * voice + crowd * level)
 
 # How long each recording is, in milliseconds. If a phone plays no sound at all, the lesson runs on these times.
-used = set(re.findall(r"'((?:en|ar)-[A-Za-z0-9]+)'", (root / 'pair.js').read_text())) if (root / 'pair.js').exists() else set()
+used = set()
+for code in [root / 'pair.js', *(root / 'lessons').glob('*/lesson.js')]:
+    used |= set(re.findall(r"'((?:en|ar)-[A-Za-z0-9]+)'", code.read_text()))
 times = {k: round(len(read(k.replace('-', '-pilot-', 1))) / RATE * 1000) for k in sorted(used) if (audio / (k.replace('-', '-pilot-', 1) + '.mp3')).exists()}
 (root / 'pilot' / 'pair_times.json').write_text(json.dumps(times, indent=0) + '\n')
 print(len(times), 'lengths written')

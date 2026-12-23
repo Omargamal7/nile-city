@@ -4,6 +4,9 @@ const pairData=()=>{const s=shelf();s.pilots??={};return s.pilots.pair??={at:'he
 const pairDue=()=>{const d=pairData();return !!d.finished&&d.finished<today()&&!d.day?.date}
 const pairLabel=()=>{const d=pairData();return pairDue()?'New challenge':d.at==='menu'?'Play again':/^q/.test(d.at)?'School question':d.at!=='hear'||d.run.pick?'Continue':'Start'}
 const pairKeep=change=>{change(pairData());saveClub()}
+// Which lesson is on the screen. The weather lesson (sky.js) uses the same clock, screens and strips.
+const pairMe={k:'a',title:'Who gets the thanks?',subject:'ar',data:pairData,foot:()=>revBtn('Kit Room','pairRoom()','link tiny')+revBtn('Play the lesson again','pairRestart()','link tiny')}
+let pairNow=pairMe
 const pairStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---------- One clock. The voice moves the pictures, and only one thing plays at a time.
@@ -26,7 +29,9 @@ function pairRoll(){
  t.moves.forEach(m=>m.cancel())
  t.moves=(t.move?.()||[]).map(([el,frames,start,end])=>{
   const m=el.animate(frames,{delay:start,duration:Math.max(1,end-start),fill:'backwards',easing:'cubic-bezier(.4,0,.3,1)'});m.pause();return m})
- t.length=name=>t.to?t.to-t.from:pairTimes[name]||0
+ // A line that has no recording yet runs in silence, for about as long as it takes to say.
+ t.mute=!!t.name&&!tracks['mid-'+t.lang+'-pilot-'+t.key]
+ t.length=name=>t.to?t.to-t.from:pairTimes[name]||(t.mute?500+65*((t.lang==='en'?pilotEn:pilotAr)[t.key]||'').length:0)
  t.voice=t.name?t.length(t.name):0
  t.at=0;t.next=0;t.speaking=false;t.over=false;t.last=performance.now()
  pairTick=requestAnimationFrame(pairStep)
@@ -40,7 +45,7 @@ function pairStep(now){
  const end=t.lead+t.voice
  if(t.name&&!t.over){
   if(!t.speaking&&at>=t.lead){at=t.lead;t.speaking=true;pairSpeak(t)}
-  if(t.speaking&&!pairNoSound){
+  if(t.speaking&&!pairNoSound&&!t.mute){
    if(activeVoice!==t.label){pairHold(t);return}
    const heard=t.lead+Math.max(0,playerAudio.currentTime*1000-t.from)
    if(t.to&&playerAudio.currentTime*1000>=t.to){stopVoice();t.over=true}
@@ -62,7 +67,7 @@ function pairStep(now){
  pairTick=requestAnimationFrame(pairStep)
 }
 function pairSpeak(t){
- if(pairNoSound)return
+ if(pairNoSound||t.mute)return
  activeVoice=t.label={key:t.name,btn:document.createElement('button'),label:''}
  playerAudio.src='data:audio/mpeg;base64,'+tracks['mid-'+t.lang+'-pilot-'+t.key].audio
  playerAudio.preservesPitch=true;playerAudio.playbackRate=pairRate
@@ -83,13 +88,13 @@ function pairHold(t){
  t.home.append(b)
 }
 playerAudio.addEventListener('ended',()=>{if(pairTape?.speaking)pairTape.over=true})
-playerAudio.addEventListener('pause',()=>{const t=pairTape;if(t?.speaking&&!t.over&&!playerAudio.ended&&playerAudio.paused&&!pairNoSound)pairHold(t)})
-document.addEventListener('visibilitychange',()=>{const t=pairTape;if(document.hidden&&t&&t.name)pairHold(t)})
+playerAudio.addEventListener('pause',()=>{const t=pairTape;if(t?.speaking&&!t.mute&&!t.over&&!playerAudio.ended&&playerAudio.paused&&!pairNoSound)pairHold(t)})
+document.addEventListener('visibilitychange',()=>{const t=pairTape;if(document.hidden&&t&&t.name&&!t.mute)pairHold(t)})
 function pairDo(beat){pairBeat=beat;return beat()}
 function pairAgain(){pairBeat?.()}
 function pairSlower(){
  pairRate=pairRate<1?1:.7
- if(pairRate<1)pairKeep(d=>{d.run.slower=true})
+ if(pairRate<1){pairNow.data().run.slower=true;saveClub()}
  $('#pairSlow').setAttribute('aria-pressed',String(pairRate<1))
  pairAgain()
 }
@@ -110,10 +115,10 @@ const pairPic=name=>pairKit.box(...pairKit.parts[name],'aria-hidden="true"')
 const pairTurtle='<svg viewBox="0 0 32 24" width="29" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17Q6 5 15 5 23 5 24 17ZM12 6 10 17M18 6 20 17M7 11H23M24 14Q30 13 30 9 28 6 25 9M8 17V21M21 17V21"/></svg>'
 const pairLoop='<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12A8 8 0 1 1 17.500 6.200M18 2V7H13"/></svg>'
 function pairScreen(n,stage,work,kind=''){
- revMain('pilot',`<section class="pair ${kind}"><header class="pkTop">${revBtn(icon('back',17)+' Learn Mode','home()','link')}
+ revMain('pilot',`<section class="pair ${kind} L-${pairNow.k}"><header class="pkTop">${revBtn(icon('back',17)+' Learn Mode','home()','link')}
  ${n?`<span class="pkSteps" role="img" aria-label="Screen ${n} of 3">${[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')}</span>`:'<span></span>'}
  <span class="pkTools"><button aria-label="Again" title="Again" onclick="pairAgain()">${pairLoop}</button><button id="pairSlow" aria-label="Slower" title="Slower" aria-pressed="${pairRate<1}" onclick="pairSlower()">${pairTurtle}</button></span></header>
- <h1 class="pkHide" tabindex="-1">${pilotLessons.a.title}</h1>${stage}<div class="pkWork">${work}</div></section>`,'ar')
+ <h1 class="pkHide" tabindex="-1">${pairNow.title}</h1>${stage}<div class="pkWork">${work}</div></section>`,pairNow.subject)
  pairOne('h1').focus({preventScroll:true})
 }
 const pairBasics='<div class="pkLines"></div><p class="pkSay" role="status"></p><div class="pkDo"></div>'
@@ -543,9 +548,14 @@ const pairAnswers={
 const pairStripNames=['The job and its kit','The sign','Why']
 const pairSource='Suggested answer. Same pattern as the Arabic sheet’s example on page 22.'
 const pairStrip=(a,i)=>`<b lang="ar" dir="rtl">${a.strips[i][0]}</b><small>${a.strips[i][1]}</small>`
-const pairHearStrip=(a,i,o={})=>pairPlay(a.clip,{from:a.cuts[i],to:a.cuts[i+1],...o})
+// A strip is a part of one long recording (clip and cuts), or it has its own recording as its third entry.
+const pairHearStrip=(a,i)=>a.clip?pairPlay(a.clip,{from:a.cuts[i],to:a.cuts[i+1],...a.with?.(i)}):a.strips[i][2]?pairPlay(a.strips[i][2],{tail:200}):pairWait(200)
+async function pairHearAll(a){
+ if(a.clip)return pairPlay(a.clip,{lead:300,...a.with?.()})
+ for(let i=0;i<a.strips.length;i++)await pairHearStrip(a,i)
+}
 const pairSheet=(page,line,task='')=>`<div class="pkSheet"><small>Arabic sheet · page ${page}</small><p lang="ar" dir="rtl">«${line}»</p>${task?`<p class="pkTaskLine" lang="ar" dir="rtl">«${task}»</p>`:''}</div>`
-const pairFoot=()=>`<footer class="pkFoot">${revBtn('Kit Room','pairRoom()','link tiny')}${revBtn('Play the lesson again','pairRestart()','link tiny')}</footer>`
+const pairFoot=()=>`<footer class="pkFoot">${pairNow.foot()}</footer>`
 function pairPaper(stage,work,kind=''){
  pairScreen(0,stage,`<div class="pkLines">${work}</div><p class="pkSay" role="status"></p><div class="pkDo"></div>${pairFoot()}`,'pkPaper '+kind)
 }
@@ -559,37 +569,42 @@ const pairWriting={before:()=>{pairShow('spotRed');pairShow('letters',0);pairSho
  cues:[[1100,()=>{pairShow('pens',0);pairShow('letters');pairShow('spotWhite')}]]}
 // He compares his paper with the answer and ticks for himself. Nothing is graded.
 function pairCompare(n,a,next,small,goSmall){
- const t=pairData().school[n]?.ticks||{}
- pairOne('.pkLines').innerHTML=`<div class="pkAnswer"><p lang="ar" dir="rtl">${a.strips.map((s,i)=>`<button data-i="${i}">${s[0]}${i<2?'،':'.'}</button>`).join(' ')}</p><small>${pairSource}</small></div>
- <p class="pkTickAsk">Look at your paper. Tick what you wrote.</p><div class="pkTicks">${['job','kit','sign','why'].map(x=>`<label><input type="checkbox" data-tick="${x}" ${t[x]?'checked':''}> ${x}</label>`).join('')}</div>`
+ const t=pairNow.data().school[n]?.ticks||{},keep=change=>{change(pairNow.data().school[n]??={});saveClub()}
+ pairOne('.pkLines').innerHTML=`<div class="pkAnswer"><p lang="ar" dir="rtl">${a.strips.map((s,i)=>`<button data-i="${i}">${s[0]}${a.plain?'':i<2?'،':'.'}</button>`).join(' ')}</p><small>${a.source||pairSource}</small></div>
+ <p class="pkTickAsk">Look at your paper. Tick what you wrote.</p><div class="pkTicks">${(a.ticks||['job','kit','sign','why']).map(x=>`<label><input type="checkbox" data-tick="${x}" ${t[x]?'checked':''}> ${x}</label>`).join('')}</div>`
  pairAll('.pkAnswer button').forEach(b=>b.onclick=()=>pairDo(()=>pairHearStrip(a,+b.dataset.i)))
- pairAll('[data-tick]').forEach(b=>b.onchange=()=>pairKeep(d=>{((d.school[n]??={}).ticks??={})[b.dataset.tick]=b.checked}))
- pairKeep(d=>{(d.school[n]??={}).date??=today()})
+ pairAll('[data-tick]').forEach(b=>b.onchange=()=>keep(q=>{(q.ticks??={})[b.dataset.tick]=b.checked}))
+ keep(q=>{q.date??=today()})
  pairSay('')
  pairNext(...next,small,goSmall)
- pairDo(()=>pairPlay(a.clip,{lead:300}))
+ pairDo(()=>pairHearAll(a))
 }
-pairScreens.q1=()=>{
- const a=pairAnswers.did
- const strips=i=>{
-  const covered=on=>{pairOne('.pkStrip.now').classList.toggle('pkCovered',on)}
-  pairOne('.pkLines').innerHTML=`<ol class="pkStrips">${a.strips.map((_,j)=>j<=i?`<li class="pkStrip ${j===i?'now':''}">${pairStrip(a,j)}</li>`:`<li class="pkStrip pkClosed">${pairStripNames[j]}</li>`).join('')}</ol>`
+// Hear it, say it, cover it, write it, check it. One strip at a time, each in its own place on the line.
+function pairStrips(a,intro,done){
+ const order=a.order||a.strips.map((_,i)=>i),names=a.names||pairStripNames,last=order.length-1
+ const step=i=>{
+  const now=order[i],covered=on=>{pairOne('.pkStrip.now').classList.toggle('pkCovered',on)}
+  pairOne('.pkLines').innerHTML=`<ol class="pkStrips">${a.strips.map((_,j)=>order.indexOf(j)<=i?`<li class="pkStrip ${j===now?'now':''}">${pairStrip(a,j)}</li>`:`<li class="pkStrip pkClosed">${names[j]}</li>`).join('')}</ol>`
   pairSay('Hear it. Say it.')
   pairNext('Cover it',()=>{
    covered(true);pairSay('Now write it on your paper.')
    pairNext('Check it',()=>{covered(false);pairSay('The same? Good. Not yet? Fix your line.')
-    pairNext(i<2?'Next strip '+icon('next',19):'See the whole line '+icon('next',19),()=>i<2?strips(i+1):pairCompare(1,a,['The other pair '+icon('next',19),()=>pairTo('q2')]))})
+    pairNext(i<last?'Next strip '+icon('next',19):'See the whole line '+icon('next',19),()=>i<last?step(i+1):done())})
   })
   return pairDo(async()=>{
-   if(!i)await pairPlay('en-pairStrips',{tail:200})
-   pairSay('Hear it. Say it.');await pairHearStrip(a,i)
+   if(!i&&intro)await pairPlay(intro,{tail:200})
+   pairSay('Hear it. Say it.');await pairHearStrip(a,now)
   })
  }
+ step(0)
+}
+pairScreens.q1=()=>{
+ const a=pairAnswers.did
  const write=()=>{
   pairPaper(pairWriters(),`<div class="pkBigText">Write what you can first.</div><div class="pkLine" lang="ar" dir="rtl">كَتَبَ <u>الطَّالِبَانِ</u> رِسَالَتَيْنِ.</div>`)
   pairWriting.before();pairWriting.cues[0][1]();pairShow('spotRed');pairBeat=null
   pairSay('Take your pen and paper.')
-  pairNext('I tried '+icon('next',19),()=>{pairPaper('','');strips(0)})
+  pairNext('I tried '+icon('next',19),()=>{pairPaper('','');pairStrips(a,'en-pairStrips',()=>pairCompare(1,a,['The other pair '+icon('next',19),()=>pairTo('q2')]))})
  }
  const who=()=>{
   pairPaper(pairWriters(),'<div class="pkLine pkBig" lang="ar" dir="rtl">كَتَبَ <u>الطَّالِبَانِ</u> رِسَالَتَيْنِ.</div>')
@@ -702,7 +717,7 @@ pairScreens.day=()=>{
  pairSay('One trophy.');pairNext('Now two '+icon('next',19),first);pairBeat=null
 }
 
-function pairStart(at){pairTo(at||(pairDue()?'day':pairData().at))}
+function pairStart(at){pairNow=pairMe;pairTo(at||(pairDue()?'day':pairData().at))}
 function pairRestart(){pairKeep(d=>{d.run={}});pairTo('hear')}
 
 // ---------- For the adult

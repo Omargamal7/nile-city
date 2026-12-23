@@ -1,0 +1,116 @@
+// The shared part of every lesson that lives in its own folder, midterm/lessons/<id>-<name>/. How to write one: midterm/lessons/README.md.
+// It runs on the clock and the screens of pair.js. Only one tool changes this file; the others change only their own folders.
+const lessons={}
+const lessonData=id=>{const s=shelf();s.pilots??={};return s.pilots[id]??={at:Object.keys(lessons[id].screens)[0],run:{},school:{}}}
+const lessonDue=id=>{const d=lessonData(id);return !!lessons[id].later&&!!d.finished&&d.finished<today()&&!d.day?.date}
+const lessonLabel=id=>{const d=lessonData(id);return lessonDue(id)?'New challenge':d.at==='menu'?'Play again':/^q\d/.test(d.at)?'School question':d.opened?'Continue':'Start'}
+const lessonPath=[]                                   // The answers of the step on the screen, for the automatic checks only.
+function lesson(o){
+ if(lessons[o.id])throw Error('Two lessons are called '+o.id)
+ const first=Object.keys(o.screens)[0]
+ const me={k:o.id,title:o.title,subject:o.subject,data:()=>lessonData(o.id),foot:()=>revBtn('Play the lesson again',`lessonStart('${o.id}','again')`,'link tiny')}
+ const L=o.L={
+  get data(){return lessonData(o.id)},
+  keep(change){change(L.data);saveClub()},
+  // Go to a screen, to q1, q2 (the school questions), to day (another day) or to menu.
+  to(at){
+   if(!o.screens[at]&&!/^(q\d|day|menu)$/.test(at))throw Error('No screen called '+at)
+   L.keep(d=>{d.at=at;d.opened??=today()});lessonPath.length=0;pairBeat=null
+   if(o.screens[at])o.screens[at](L)
+   else if(at==='menu')lessonMenu(o)
+   else if(at==='day')lessonPaper(o,'day',o.later)
+   else lessonPaper(o,+at.slice(1),o.school[at.slice(1)-1])
+  },
+  // n is 1, 2 or 3. The stage is a picture of 560 by 300. The work is what stands under it.
+  screen(n,stage,work='',kind=''){pairScreen(n,stage?`<div class="pkStage">${stage}</div>`:'',`<div class="pkLines">${work}</div>${'<p class="pkSay" role="status"></p><div class="pkDo"></div>'}`,kind+(stage?'':' pkOnly'))},
+  lines(html){pairOne('.pkLines').innerHTML=html},
+  run:pairDo,play:pairPlay,wait:pairWait,say:pairSay,next:pairNext,piece:pairPiece,full:pairFull,slide:pairSlide,put:pairPut,show:pairShow,still:pairStill,one:pairOne,all:pairAll,mix:pairMix,
+  ar:text=>`<div class="pkLine" lang="ar" dir="rtl">${text}</div>`,
+  // Buttons in a new order every time. Gives them back by name, ready for choose().
+  buttons(parts,kind=''){
+   const names=Object.keys(parts)
+   pairOne('.pkDo').innerHTML=`<div class="pkPicks lsPicks ${kind}">${pairMix(o.id+names.join(),names).map(k=>`<button data-name="${k}">${parts[k]}</button>`).join('')}</div>`
+   return Object.fromEntries(names.map(k=>[k,pairOne(`.lsPicks [data-name="${k}"]`)]))
+  },
+  // Waits for the right one of some buttons, or of some pieces made with {tap:'…'}.
+  // A wrong tap says why. After two wrong taps the right one lights up and is the only one left.
+  // The first tap is kept for the adult, and one wrong tap means a fresh task later (L.data.run.wrong).
+  choose(name,buttons,right,{ask,wrong,free}={}){
+   return new Promise(ok=>{
+    let slips=0
+    lessonPath.splice(0,9,{right:buttons[right],wrong:Object.keys(buttons).filter(k=>k!==right).map(k=>buttons[k])})
+    for(const [k,b] of Object.entries(buttons)){
+     b.disabled=false
+     b.onclick=()=>{
+      L.keep(d=>{(d.run.first??={})[name]??=k===right?'right':k})
+      if(k===right||free){for(const x of Object.values(buttons)){x.disabled=true;x.classList.remove('pkLit')}b.classList.add(free?'pkMine':'pkRight');lessonPath.length=0;ok(k);return}
+      L.keep(d=>{d.run.wrong=true});slips++;b.disabled=true
+      if(slips>1){for(const x of Object.values(buttons))x.disabled=true;buttons[right].disabled=false;buttons[right].classList.add('pkLit')}
+      const why=wrong&&typeof wrong==='object'?wrong[k]:wrong
+      if(why)pairDo(()=>pairPlay(why))
+     }
+    }
+    if(ask)pairDo(()=>pairPlay(ask))
+   })
+  },
+  // The end of the lesson. The first time through stays on record; later times are kept beside it.
+  finish(){L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.first??={...d.run};d.latest={...d.run}});L.to(o.school?.length?'q1':'menu')}
+ }
+ o.start=at=>{
+  pairNow=me
+  if(at==='again'){L.keep(d=>{d.run={}});at=first}
+  const d=L.data
+  if(!at&&/^q\d/.test(d.at)&&!o.school?.[d.at.slice(1)-1])d.at=first
+  L.to(at||(lessonDue(o.id)?'day':o.screens[d.at]||/^(q\d|menu)$/.test(d.at)?d.at:first))
+ }
+ lessons[o.id]=o
+}
+function lessonStart(id,at){lessons[id].start(at)}
+
+// ---------- The school question, on paper. The first one goes strip by strip. In the others he writes first and opens a strip only if he needs it.
+const lessonBook={ar:'Arabic sheet',ss:'Social Studies sheet'}
+function lessonPaper(o,n,q){
+ const L=o.L,day=n==='day',names=q.names||q.strips.map((_,i)=>'Part '+(i+1)),a={...q,names,ticks:q.ticks||names,plain:true}
+ const sheet=`${q.page?`<div class="pkSheet"><small>${lessonBook[o.subject]} · page ${q.page}</small>${q.lines.map(l=>`<p lang="ar" dir="rtl">«${l}»</p>`).join('')}</div>`:`<div class="pkLine pkBig" lang="ar" dir="rtl">${(q.lines||[]).join('<br>')}</div>`}`
+ const stage=q.stage?`<div class="pkStage pkLow">${q.stage()}</div>`:''
+ const paper=(top,work)=>{lessonPath.length=0;pairPaper(top,work)}
+ const last=()=>{
+  if(day)L.keep(d=>{(d.day??={}).date??=today()});else if(n===o.school.length)L.keep(d=>{d.finished??=today()})
+  paper('','')
+  pairCompare(n,a,day||n===o.school.length?['Done for today',()=>L.to('menu')]:['Next question '+icon('next',19),()=>L.to('q'+(n+1))])
+ }
+ const strips=()=>{paper('','');pairStrips(a,q.intro||'',last)}
+ const write=()=>{
+  if(n===1){
+   paper(stage,sheet+'<div class="pkBigText">Write what you can first.</div>');pairBeat=null
+   pairSay('Take your pen and paper.');pairNext('I tried '+icon('next',19),strips);return
+  }
+  paper(stage,sheet+`<ol class="pkStrips">${names.map((x,i)=>`<li><button class="pkStrip pkClosed" data-i="${i}">${x}</button></li>`).join('')}</ol>`)
+  pairSay('Write it on your paper. Tap a strip only if you need it.');pairBeat=null
+  pairAll('.pkStrip').forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.i
+   if(b.classList.contains('pkClosed')){b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);L.keep(d=>{const s=day?(d.day??={}):(d.school[n]??={});s.strips=[...new Set([...(s.strips||[]),i])]})}
+   else if(b.classList.toggle('pkCovered'))return
+   pairSay('Hear it. Say it. Tap it to cover it. Then write it.');pairDo(()=>pairHearStrip(a,i))
+  })
+  pairNext('Compare '+icon('next',19),last)
+ }
+ paper(stage,sheet);pairNext('Next '+icon('next',19),write)
+ pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
+}
+function lessonMenu(o){
+ const L=o.L,d=L.data,page=/^(ar|ss)\d+$/.test(o.page||'')&&!pilotSmall
+ pairScreen(0,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<h2>${o.menu||o.title}</h2>
+ <p>${lessonDue(o.id)?'Your new challenge is ready.':d.day?.date?'You did the challenge. Say it to someone at home.':o.later?'A new challenge comes on another day.':''}</p>
+ <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],page&&['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary'],o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')
+ pairBeat=null
+}
+
+// ---------- For the adult
+function lessonNotes(o){
+ const d=o.L.data,r=d.latest||d.run
+ if(!d.opened)return ''
+ const ticks=n=>{const q=d.school[n];return q?.date?(Object.keys(q.ticks||{}).filter(x=>q.ticks[x]).join(', ')||'no ticks')+(q.strips?.length?' · opened '+q.strips.length+' strips':''):'—'}
+ const rows=[['Opened',d.opened],['Whole lesson',d.first?(d.first.result==='alone'?'Alone the first time':'With help the first time'):'not finished yet'],...Object.entries(r.first||{}).map(([k,v])=>[o.asks?.[k]||k,v==='right'?'right first time':'first tap: '+(o.names?.[v]||v)]),...(o.school||[]).map((_,i)=>['School question '+(i+1)+', his own ticks',ticks(i+1)]),...(o.later?[['Another day',d.day?.date||(lessonDue(o.id)?'ready now':'not yet')]]:[])]
+ return `<section class="pLedger p${o.subject==='ar'?'a':'w'}"><h3>${o.title}</h3>${rows.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}${o.listen?`<p><b>Listen for</b><br>${o.listen}</p>`:''}</section>`
+}

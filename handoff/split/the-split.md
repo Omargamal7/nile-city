@@ -1,0 +1,19 @@
+# Who does what (23 December 2026)
+
+The owner wants the lessons faster, shared between three tools, without mixing anything up (voice call, 16:26 Cairo: “Yes, please”). Each lesson is one folder that the build finds by itself, so **no two tools ever edit the same file.**
+
+| Tool | Owns | Branch | Files it may write |
+|---|---|---|---|
+| **Claude** | Weather and climate, day and night, and the rest of مناخ مصر · five Arabic rules (المفعول به, جمع المؤنث السالم, جمع المذكر السالم, المفعول لأجله, ظرفا الزمان والمكان) · spelling and writing (همزة الوصل, الهمزة على السطر, الرسالة, اليوميات) · building the 12 texts from ChatGPT's drafts · all recordings · every shared file | `cli/project-thread-dj7p8n` | everything not named below |
+| **Antigravity** | Ten Social Studies lessons, listed in its brief | `antigravity/social-studies` | only the folders `midterm/lessons/ss01-…`, `ss02-…`, `ss04-…` to `ss11-…` |
+| **ChatGPT** | The written explanation for the 12 Arabic texts. Words only, no code | `chatgpt/arabic-texts` | only `handoff/drafts/arabic-texts/` |
+
+**Shared files that only Claude changes:** `midterm/*.js`, `*.css`, `*.py` · `midterm/bank/`, `audio/`, `pilot/`, `qa/` · `midterm/lessons/README.md` · `build.py` · `CLAUDE.md`, `ROADMAP.md`, `README.md` · all of `handoff/` except the drafts folder · both built HTML files, `MANIFEST.csv` and the ZIPs.
+
+## How the parts come together
+1. Antigravity and ChatGPT push finished pieces to their own branch, one lesson or text per commit. Each opens one pull request against `cli/project-thread-dj7p8n`. Nobody merges it.
+2. Claude takes over a finished folder, checks every Arabic word and every answer against the sheet, the key and the book, runs the checks, and records the voices.
+3. An adult listens to new Arabic before the child hears it.
+4. The owner merges Claude's pull request into `main`. No tool merges, and no tool pushes to `main`.
+
+If a tool needs a change in a shared file, it writes the request in its pull request. Claude makes the change. The tool then runs `git fetch origin && git merge origin/cli/project-thread-dj7p8n`.

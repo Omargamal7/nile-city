@@ -53,6 +53,8 @@ Answers: the Arabic sheet has no printed key. `Begoodboy/grade-5/arabic/M01…mo
 - المثنّى: built. الطقس والمناخ: storyboard ready.
 - Every other topic has only the short "Show me how" cards and the page notes. No storyboard.
 
+**Who builds which lesson:** `handoff/split/the-split.md`.
+
 ## Order (proposed 23 December)
 1. الطقس والمناخ
 2. Five Arabic rules: المفعول به, جمع المؤنث السالم, جمع المذكر السالم, المفعول لأجله, ظرفا الزمان والمكان

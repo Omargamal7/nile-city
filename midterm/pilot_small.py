@@ -1,7 +1,7 @@
 from asset_order import ordered
 from pathlib import Path
 import base64,json
-from pilot_build import kit_room,pilot_sources,r
+from pilot_build import kit_room,lesson_css,pilot_sources,r
 root=r.parent
 n=root/'nile'
 def snippet(s,start,end):
@@ -11,7 +11,7 @@ a=load('app.js')
 rev=(r/'revision.js').read_text()
 club=(root/'comparison/club.js').read_text()
 assets=(n/'shell.html').read_text()
-head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+'</style>')
+head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+lesson_css()+'</style>')
 foot=assets[assets.rindex('</script>'):]
 audio={'mid-'+p.stem:{'audio':base64.b64encode(p.read_bytes()).decode()} for p in ordered((r/'audio').glob('*-pilot-*.mp3'), 'pilot')}
 js='\n'.join([load('art.js'),
