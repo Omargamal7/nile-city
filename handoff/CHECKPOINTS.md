@@ -43,3 +43,18 @@ Extract all five parts into the same folder. Tested: extracted into an empty fol
 | `Nile-City-Checkpoint-22-part-5-of-5.zip` | `8ed8fcb6523bcc235f30bbf6a5b5049893cff0772413983346145ac3017a42ba` |
 | `Nile-City-Full-Game.html` | `e0d2cf512dbc2e80791042f383316ba33ad0a0d65b996965b1a1a02868112d86` |
 | `Nile-City-Lessons.html` | `8f41222b70d3f1293ba57ec779073a8a50cdb7c069aa938a0d7691d2b288f15d` |
+
+## Checkpoint 23
+
+Extract all six parts into the same folder. Tested: extracted into an empty folder, all 2,911 files matched MANIFEST.csv, and the build gave the same two pages.
+
+| File | SHA-256 |
+|---|---|
+| `Nile-City-Checkpoint-23-part-1-of-6.zip` | `bc17fd3c4d0c4c7e065205e309ea66b8ae12c93f0c649b5764fdbff1b07e0c66` |
+| `Nile-City-Checkpoint-23-part-2-of-6.zip` | `cf0b60d01bfaace99283c9a7b3381bd159492ee14a569f53209650629a64d2a8` |
+| `Nile-City-Checkpoint-23-part-3-of-6.zip` | `a82ed016e092ad82461d5d11d3eeabb981744b681ebbf5daeb9edd2e56773dd9` |
+| `Nile-City-Checkpoint-23-part-4-of-6.zip` | `11dd1e119c25c2700b3fb7c642ae84fffa09d7889fd29cace6ad31f6867d3962` |
+| `Nile-City-Checkpoint-23-part-5-of-6.zip` | `406cc6275a405117ae5fba014356ccf5b20e5db5033c0e3bb6898e052e89d894` |
+| `Nile-City-Checkpoint-23-part-6-of-6.zip` | `056f2bb25fda6972951dd16cacbf047686d3e6f2c6d16c331853f162084e528a` |
+| `Nile-City-Full-Game.html` | `b98d2a698ca778f21fc6f01b32923b3710554d124f39b8a0dbc14e8606b91cc6` |
+| `Nile-City-Lessons.html` | `b2a3e6c2b50f831978c534c0c532d456ad286072308746633df079f28abcb953` |
