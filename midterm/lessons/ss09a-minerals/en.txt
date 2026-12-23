@@ -1,0 +1,16 @@
+ss09aGuess|A ring needs gold, and a train wheel needs iron. Where do we get these metals?
+ss09aDig|Mining means getting minerals and energy sources out from deep underground. Egypt has treasures under its deserts.
+ss09aLink|Each mineral has its own job. Gold makes jewellery, iron builds heavy machines, and phosphate helps make fertilizers for farms.
+ss09aPhosQ|What is phosphate ore used to make?
+ss09aPhosNo|Jewellery needs gold. Look at what stands above the purple rock.
+ss09aPhosYes|Yes, phosphate goes into farm fertilizers and insect sprays.
+ss09aIronQ|Where in the Western Desert is iron mined?
+ss09aIronNo|Gold comes from Sukari Mine, in the Eastern Desert. Which one is an oasis in the west?
+ss09aDone|Right, iron comes from Bahariya Oasis.
+ss09aFresh|Which mineral is dug from Sukari Mine and used to make jewellery?
+ss09aFreshNo|Iron is for trains and heavy machines. What is a ring made of?
+ss09aFreshYes|Yes, gold comes from Sukari Mine.
+ss09aMeans1|The school asks what mining means.
+ss09aStrips1|Write the answer in two short strips.
+ss09aMeans2|Now write why phosphate is important.
+ss09aLater|The sheet asks for the mineral used for jewellery from Sukari Mine. Write its name.

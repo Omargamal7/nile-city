@@ -11,7 +11,7 @@ Never reuse a number. A ZIP cannot contain its own SHA-256, so each one is writt
 | 21 | 23 Dec 2026 | The Arabic pair lesson, built from its final storyboard, with its door into Kit Room and links on Arabic pages 13 and 17. Five ZIP parts hold the full source. The two playable pages are sent beside them | The owner listens to the Arabic and tries the lesson. Then the weather lesson, with its own go | Below the table |
 | 22 | 23 Dec 2026 | The weather and climate lesson with its door into Match Weather, a small lesson about day and night, one folder per lesson, and the six wording corrections. Five ZIP parts | The five Arabic rules | Below the table |
 
-After ZIP 20, on 23 December 2026, the same files went to the private GitHub repo, on the branch `checkpoint-20`, together with `handoff/tools/` and the corrected instruction files. No new ZIP was made.
+After ZIP 20, on 23 December 2026, the same files went to the private GitHub repo, on the branch `checkpoint-20` (merged into `main` and deleted on 23 December), together with `handoff/tools/` and the corrected instruction files. No new ZIP was made.
 
 ## Checkpoint 21
 

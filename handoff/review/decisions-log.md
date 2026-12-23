@@ -157,7 +157,7 @@ The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it 
 
 ## Moving to GitHub (23 December)
 
-- **O22. The work goes on from the private GitHub repo,** so that a new conversation can continue without this one. It is on the branch `checkpoint-20`. Only the owner merges its pull request. The old folder's own git history is never pushed.
+- **O22. The work goes on from the private GitHub repo,** so that a new conversation can continue without this one. It is on the branch `checkpoint-20`. (That branch was merged into `main` with pull request 1 and deleted on 23 December, at the owner's request.) Only the owner merges its pull request. The old folder's own git history is never pushed.
   - *Left out on purpose:* the original build notes of the eight separate games, because they name the school. *(The owner had them put back on 23 December, commit `1e6aeac`.)* And `.claude/settings.json`, because it switches workflows on, and the owner decides that before each stage (O15).
   - *Kept from the repo:* its newer `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md` and `handoff/original-games/agy/PROJECT.md`. The first three then got the corrections below.
   - *New:* `handoff/tools/` with everything the next agent would have to make again.
