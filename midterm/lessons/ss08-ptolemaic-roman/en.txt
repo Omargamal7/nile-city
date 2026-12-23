@@ -1,0 +1,16 @@
+ss08Guess|Egyptians were living under harsh Persian rule. Why did they welcome Alexander's ships?
+ss08Pt|Alexander freed Egypt from the Persians. When he died, Ptolemy the First started Ptolemaic rule and finished Alexandria.
+ss08Rom|In 31 BC, the Battle of Actium ended Ptolemaic rule and made Egypt a Roman province. Later, harsh Roman rule sparked revolts until the Islamic conquest in 641 AD.
+ss08ActQ|What happened to Egypt after the Battle of Actium in 31 BC?
+ss08ActNo|Persian rule ended long before Actium. After this sea battle, Rome took over Egypt.
+ss08ActYes|Yes, Ptolemaic rule ended and Egypt became a Roman province.
+ss08AfterQ|Who ruled Egypt right after Alexander the Great died?
+ss08AfterNo|Octavius fought at Actium much later. Ptolemy the First founded the Ptolemaic state.
+ss08Done|Right, you followed the whole timeline cleanly.
+ss08Fresh|When the Romans treated Egyptians unfairly, what did Egyptians do?
+ss08FreshNo|People do not cheer unfair rule and heavy taxes. They pushed back against the Romans.
+ss08FreshYes|Yes, Egyptians rose up in revolts against them.
+ss08Means1|The school asks what happened because of the Battle of Actium in 31 BC.
+ss08Strips1|Write the answer in two short strips.
+ss08Means2|Now write why ancient Egyptians welcomed Alexander the Great.
+ss08Later|The sheet asks what happened when the Romans treated Egyptians badly. Write their reaction.
