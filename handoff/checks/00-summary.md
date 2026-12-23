@@ -24,3 +24,6 @@ None confirmed within the checked sources. This is not a complete sign-off: the 
 | ss04-nature | 0 | 1 | 2 | Partial; see individual report |
 | ss05-civilization | 0 | 0 | 0 | Partial; see individual report |
 | ss06-prehistory | 0 | 0 | 4 | Partial; see individual report |
+| ss07-history | 0 | 0 | 6 | Partial; see individual report |
+
+**Scope:** All 20 requested lesson reports are present. No independent Ministry-book checks were possible during this pass: the isolated Begoodboy clone had no HEAD or working-tree books. Missing counts are grouped findings, not unique sheet-question counts. The first three lessons are the ones open to the child today. No lesson implementation or audio files were changed.
