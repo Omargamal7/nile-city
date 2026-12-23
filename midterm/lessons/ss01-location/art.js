@@ -19,9 +19,9 @@ const latLines=`<g clip-path="url(#ss01c)" fill="none">
 <ellipse cx="280" cy="240" rx="84" ry="11" stroke="#c7f2ff" stroke-width="3" opacity=".8"/>
 </g>`
 const latLabels=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none">
-<rect x="410" y="135" width="136" height="30" rx="12" fill="#ffd23f"/><text x="478" y="156" text-anchor="middle" fill="${ink}" font-size="16">Equator · 0°</text>
-<rect x="410" y="92" width="136" height="30" rx="12" fill="#ff865f"/><text x="478" y="113" text-anchor="middle" fill="${ink}" font-size="15">Cancer · 23.5°N</text>
-<rect x="410" y="45" width="124" height="28" rx="11" fill="#2b4c85" stroke="#c7f2ff" stroke-width="2"/><text x="472" y="64" text-anchor="middle" fill="#e6f9ff" font-size="14">Smaller ring</text>
+<rect x="410" y="135" width="136" height="30" rx="12" fill="#ffd23f"/><text x="478" y="156" text-anchor="middle" fill="${ink}" font-size="21">Equator</text>
+<rect x="410" y="92" width="136" height="30" rx="12" fill="#ff865f"/><text x="478" y="113" text-anchor="middle" fill="${ink}" font-size="21">Cancer</text>
+<rect x="410" y="45" width="124" height="28" rx="11" fill="#2b4c85" stroke="#c7f2ff" stroke-width="2"/><text x="472" y="64" text-anchor="middle" fill="#e6f9ff" font-size="19">Smaller</text>
 </g>`
 const lonLines=`<g clip-path="url(#ss01c)" fill="none">
 <path d="M280 32Q206 150 280 268" stroke="#ffffff" stroke-width="3" opacity=".55"/>
@@ -31,9 +31,9 @@ const lonLines=`<g clip-path="url(#ss01c)" fill="none">
 <path d="M262 32V268" stroke="#79e2c1" stroke-width="7"/>
 </g>`
 const lonLabels=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none">
-<rect x="14" y="135" width="134" height="30" rx="12" fill="#79e2c1"/><text x="81" y="156" text-anchor="middle" fill="${ink}" font-size="15">Greenwich · 0°</text>
-<circle cx="280" cy="32" r="5" fill="#fff"/><text x="280" y="19" text-anchor="middle" fill="#fff" font-size="13">N Pole</text>
-<circle cx="280" cy="268" r="5" fill="#fff"/><text x="280" y="290" text-anchor="middle" fill="#fff" font-size="13">S Pole</text>
+<rect x="14" y="135" width="134" height="30" rx="12" fill="#79e2c1"/><text x="81" y="156" text-anchor="middle" fill="${ink}" font-size="21">Greenwich</text>
+<circle cx="280" cy="32" r="5" fill="#fff"/><text x="280" y="19" text-anchor="middle" fill="#fff" font-size="17">N Pole</text>
+<circle cx="280" cy="268" r="5" fill="#fff"/><text x="280" y="290" text-anchor="middle" fill="#fff" font-size="17">S Pole</text>
 </g>`
 const pin=`<g transform="translate(290 100)"><path d="M0 0C-10-12-10-24 0-24S10-12 0 0Z" fill="#ffd23f" stroke="${ink}" stroke-width="3"/><circle cy="-14" r="4" fill="${ink}" stroke="none"/></g>`
 const cancerGlow=`<g clip-path="url(#ss01c)" fill="none"><ellipse cx="280" cy="108" rx="112" ry="13" stroke="#ffffff" stroke-width="12" opacity=".75"/><ellipse cx="280" cy="108" rx="112" ry="13" stroke="#ff5252" stroke-width="6" stroke-dasharray="10 6"/></g>`

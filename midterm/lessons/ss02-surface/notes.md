@@ -27,5 +27,5 @@
 ## Doubts
 - Printed key p. 5 item 10 has a typo: `بسس حركات انكسارية فى باطن الأرض .` (`بسس` instead of `بسبب`, and `فى` without dots). The lesson strips use standard `بسبب` and `في` — please confirm with the teacher/adult.
 - Ministry book p. 17 calls the Eastern Desert peak `جبل شايب البنات`, while the printed key p. 7 calls it `جبل الشايب`.
-- All Arabic words lack vowel marks in their sources; vowel marks must be added before recording, and an adult must listen.
-- Block cross-section is simplified and not to scale. Not tested on a real phone, Safari, or with the child.
+- All Arabic words lack vowel marks in their sources. They were added for the recordings; an adult must listen.
+- Block cross-section is simplified and not to scale. Not tested on a real phone or with the child.

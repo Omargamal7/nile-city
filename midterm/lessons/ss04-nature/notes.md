@@ -26,5 +26,5 @@
 ## Doubts
 - **Open doubt (`4 · 7`):** Sheet p. 4 Q4 (ب) #1 asks `يستخدم في صناعة الحصير نبات ...` and the printed word bank lists `(إياح حتب – مجدو – مقدونيا – البحر الأحمر – الجدي – الحصير)` — `البوص` is NOT in the choices, while the printed key p. 4 says `البوص`. Book p. 31 confirms `نبات البوص` is used for mats. Left open for the teacher/adult; not resolved here.
 - Note that `key-5.png` prints `بالإنقراض` with hamza under alif. Copied verbatim from the printed key.
-- Vowel marks were left out where sources printed none; add them before recording, and an adult must listen.
-- Not tested on a real phone, Safari, or with the child.
+- Vowel marks were left out where sources printed none; they were added for the recordings only, and an adult must listen.
+- Not tested on a real phone or with the child.

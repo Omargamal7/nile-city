@@ -37,7 +37,7 @@ lesson({id:'ss02',order:202,subject:'ss',title:'How did Egypt get its mountains?
    })
    L.next('Crack the ground',()=>L.run(async()=>{
     L.next();await crack()
-    L.lines(L.ar('حركات انكسارية')+'<p class="pkEn on">Cracks push rock UP to build mountains.</p>')
+    L.lines(L.ar('حركات انكسارية')+'<p class="pkEn on">Cracks push rock up to build mountains.</p>')
     await L.play('ar-ss02Fault',{lead:200,tail:200})
     L.next('Add water and wind',()=>L.run(async()=>{
      L.next();await carve()
@@ -71,5 +71,5 @@ lesson({id:'ss02',order:202,subject:'ss',title:'How did Egypt get its mountains?
    names:['What caused it','Where'],source:'The school’s printed key, page 5 (typo «بسس» corrected to «بسبب»).'}
  ],
  later:{page:7,lines:['١٠- وادي جاف بشبه جزيرة سيناء ويصب في البحر المتوسط .'],mean:'en-ss02Later',
-  strips:[['وادي العريش','Wadi El-Arish','ar-ss02LaterAns']],names:['Dry valley name'],ticks:['named it','said why it is dry'],source:'The school’s printed key, page 7.'}
+  strips:[['وادي العريش','Wadi El-Arish','ar-ss02LaterAns']],names:['Dry valley name'],source:'The school’s printed key, page 7.'}
 })

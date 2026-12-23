@@ -12,4 +12,4 @@ ss01FreshNo|Greenwich stands straight up west of Egypt. This glowing line lies f
 ss01FreshYes|Right, the Tropic of Cancer crosses south Egypt.
 ss01Means|The school asks what latitude circles are.
 ss01Strips|Write the answer in three short strips.
-ss01Later|The sheet asks for the biggest main latitude circle. Write its name and why it is the biggest.
+ss01Later|The sheet asks for the biggest main latitude circle. Write its name.

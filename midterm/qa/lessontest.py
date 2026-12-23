@@ -24,12 +24,13 @@ def healthy(where):
   for(const e of document.querySelectorAll('.pair .pkLine,.pair .pkTag,.pair .pkSheet p,.pair .lsPicks button'))if(e.scrollWidth>e.clientWidth+4)out.push('too wide '+e.innerText+' '+e.scrollWidth+' in '+e.clientWidth)
   return out}""")
  assert not bad,(where,bad)
-def play(name,wrong,at=''):
+def play(name,wrong,at='',again=False):
  ev(f"pairNoSound=false;pairRate=9;{'' if at else 'delete shelf().pilots;'}home()");healthy(name+' home')
  if at:ev(f"lessonStart('{ID}','{at}')")
  else:cl(f'[data-pilot="{ID}"]')
  seen=[];n=0
  for _ in range(90):
+  if again:wait(25);ev("document.querySelector('.pair [aria-label=Again]')?.click()")
   until('!pairTape||lessonPath.length||document.querySelector(".pair .pkGo")')
   where=ev(f"lessonData('{ID}').at");seen+=[where] if where not in seen else []
   if where=='menu':break
@@ -38,6 +39,7 @@ def play(name,wrong,at=''):
   if ev("!!document.querySelector('.pkRoom iframe')"):          # a game opened by the lesson's door has its own test
    ev(f"lessonStart('{ID}','q1')");continue
   if ev('lessonPath.length'):
+   assert ev('!!lessonPath[0].right?.isConnected'),'The right button is not on the screen at '+where
    ev("""wrong=>{const p=lessonPath[0],w=p.wrong.filter(b=>!b.disabled);(wrong&&w.length&&p.right&&!p.right.classList.contains('pkLit')?w[0]:p.right).click()}""",wrong);wait(60);continue
   if ev("!!document.querySelector('.pair .pkGo')"):ev("document.querySelector('.pair .pkGo').click()");wait(30);continue
   wait(100)
@@ -56,6 +58,7 @@ page.set_viewport_size({'width':412,'height':915})
 if ev(f"!!lessons['{ID}'].later"):
  ev(f"lessonData('{ID}').finished='2020-01-01';home()");assert ev(f"lessonDue('{ID}')")
  print('another day:',play('later',False,'day'));assert ev(f"!!lessonData('{ID}').day.date&&!lessonDue('{ID}')")
+print('taps Again all the time:',play('again',True,again=True))
 page.emulate_media(reduced_motion='no-preference');print('moving pictures:',play('moving',True))
 # On a small phone the picture, the words and the buttons fit without scrolling much.
 page.set_viewport_size({'width':360,'height':640})

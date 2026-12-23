@@ -21,8 +21,8 @@ const wildSide=`<g>${papyrus(92,238,1.1)}${papyrus(146,242,.9)}${cactus(228,214,
 const farmSide=`<g>${farmer}<g stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"><path d="M312 222h160v16H312Z" fill="#a86438"/><path d="M332 222v-16m26 16v-20m26 20v-18m26 18v-20" stroke="#2f9e66" stroke-width="4"/></g></g>`
 const splitLine=`<path d="M280 76V236" stroke="${ink}" stroke-width="3" stroke-dasharray="8 6" opacity=".6"/>
 <g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none">
-<rect x="74" y="80" width="128" height="30" rx="12" fill="#152b50"/><text x="138" y="100" text-anchor="middle" fill="#ffd23f" font-size="15">Wild bank</text>
-<rect x="358" y="80" width="128" height="30" rx="12" fill="#fa684e"/><text x="422" y="100" text-anchor="middle" fill="#fff" font-size="15">Farm plot</text>
+<rect x="74" y="80" width="128" height="30" rx="12" fill="#152b50"/><text x="138" y="100" text-anchor="middle" fill="#ffd23f" font-size="20">Wild bank</text>
+<rect x="358" y="80" width="128" height="30" rx="12" fill="#fa684e"/><text x="422" y="100" text-anchor="middle" fill="#fff" font-size="20">Farm plot</text>
 </g>`
 const growPlants=`<g>${papyrus(100,244,1.2)}${papyrus(160,248,.95)}${cactus(390,214,1.05)}${cactus(450,214,.82)}</g>`
 const gazelle=`<g transform="translate(262 192)" stroke="${ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -38,5 +38,5 @@ const reserveShield=`<g stroke-linejoin="round"><rect x="44" y="66" width="472" 
 <g transform="translate(280 66)"><path d="M0-24l24 8v18q0 20-24 30-24-10-24-30V-16Z" fill="#ffd23f" stroke="${ink}" stroke-width="3.5"/><path d="M-9 2l6 6 13-14" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/></g>
 </g>`
 const paperScroll=`<g transform="translate(280 146)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"><rect x="-66" y="-44" width="132" height="88" rx="8" fill="#fff3c4"/><path d="M-46-20h92M-46 0h76M-46 20h60" stroke="#c7833a" stroke-width="4" stroke-linecap="round"/><rect x="-74" y="-50" width="148" height="14" rx="7" fill="#d98c4a"/><rect x="-74" y="36" width="148" height="14" rx="7" fill="#d98c4a"/></g>`
-const wildTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="190" y="22" width="180" height="32" rx="12" fill="#152b50"/><text x="280" y="43" text-anchor="middle" fill="#ffd23f" font-size="15">Grew with NO farmer</text></g>`
-const safeTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="44" y="22" width="176" height="30" rx="12" fill="#1f9d63"/><text x="132" y="42" text-anchor="middle" fill="#fff" font-size="15">Protected reserve</text></g>`
+const wildTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="190" y="22" width="180" height="32" rx="12" fill="#152b50"/><text x="280" y="43" text-anchor="middle" fill="#ffd23f" font-size="20">No farmer</text></g>`
+const safeTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="44" y="22" width="176" height="30" rx="12" fill="#1f9d63"/><text x="132" y="42" text-anchor="middle" fill="#fff" font-size="20">Protected reserve</text></g>`

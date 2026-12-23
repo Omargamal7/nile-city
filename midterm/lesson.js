@@ -35,7 +35,7 @@ function lesson(o){
   // Waits for the right one of some buttons, or of some pieces made with {tap:'…'}.
   // A wrong tap says why. After two wrong taps the right one lights up and is the only one left.
   // The first tap is kept for the adult, and one wrong tap means a fresh task later (L.data.run.wrong).
-  choose(name,buttons,right,{ask,wrong,free}={}){
+  choose(name,buttons,right,{ask,wrong,free,oops}={}){
    return new Promise(ok=>{
     let slips=0
     lessonPath.splice(0,9,{right:buttons[right],wrong:Object.keys(buttons).filter(k=>k!==right).map(k=>buttons[k])})
@@ -43,14 +43,16 @@ function lesson(o){
      b.disabled=false
      b.onclick=()=>{
       L.keep(d=>{(d.run.first??={})[name]??=k===right?'right':k})
-      if(k===right||free){for(const x of Object.values(buttons)){x.disabled=true;x.classList.remove('pkLit')}b.classList.add(free?'pkMine':'pkRight');lessonPath.length=0;ok(k);return}
+      if(k===right||free){for(const x of Object.values(buttons)){x.disabled=true;x.classList.remove('pkLit')}b.classList.add(free?'pkMine':'pkRight');lessonPath.length=0;pairBeat=null;ok(k);return}
       L.keep(d=>{d.run.wrong=true});slips++;b.disabled=true
       if(slips>1){for(const x of Object.values(buttons))x.disabled=true;buttons[right].disabled=false;buttons[right].classList.add('pkLit')}
       const why=wrong&&typeof wrong==='object'?wrong[k]:wrong
-      if(why)pairDo(()=>pairPlay(why))
+      // oops(k) changes the picture, so that he sees what his answer would mean.
+      if(why)pairDo(()=>pairPlay(why,{before:()=>oops?.(k)}));else oops?.(k)
      }
     }
-    if(ask)pairDo(()=>pairPlay(ask))
+    // One line, or several in a row: ['ar-key','en-key'], or with its own options: [['ar-key',{say:'Listen.'}],'en-key'].
+    if(ask)pairDo(async()=>{for(const a of [].concat(ask))await pairPlay(...[].concat(a))})
    })
   },
   // The end of the lesson. The first time through stays on record; later times are kept beside it.

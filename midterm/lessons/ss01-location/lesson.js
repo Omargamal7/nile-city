@@ -60,5 +60,5 @@ lesson({id:'ss01',order:201,subject:'ss',title:'Where is Egypt on the ball?',lab
    names:['Shape','Size','Where'],source:'The school’s printed key, page 6.'}
  ],
  later:{page:2,lines:['٢- أكبر دوائر العرض الرئيسية هي دائرة .......'],mean:'en-ss01Later',
-  strips:[['الاستواء','the Equator, the biggest flat circle','ar-ss01LaterAns']],names:['Biggest circle'],ticks:['named it','why it is biggest'],source:'The school’s printed key, page 2.'}
+  strips:[['الاستواء','the Equator, the biggest flat circle','ar-ss01LaterAns']],names:['Biggest circle'],source:'The school’s printed key, page 2.'}
 })

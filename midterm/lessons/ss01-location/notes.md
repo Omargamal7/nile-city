@@ -24,6 +24,6 @@
 **Left to revision pages:** `2 · 16` (Egypt in NE Africa — visible on the globe, practised in revision) and `4 · 6` (Alexandria on the Mediterranean).
 
 ## Doubts
-- Vowel marks were left out where the sheet, key, or book printed none; they need to be added before recording, and an adult must listen to the Arabic recordings.
+- Vowel marks were left out where the sheet, key, or book printed none; they were added for the recordings only, and an adult must listen.
 - The globe drawing is simplified and not to scale.
-- Not tested on a real phone, Safari, or with the child.
+- Not tested on a real phone or with the child.

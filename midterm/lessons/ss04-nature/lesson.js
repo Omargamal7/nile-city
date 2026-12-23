@@ -18,7 +18,7 @@ lesson({id:'ss04',order:206,subject:'ss',title:'Who planted the wild reeds?',lab
  screens:{
   async see(L){
    L.screen(1,stage(L));L.show('wild',1);L.show('farm',1)
-   await L.choose('guess',L.buttons({farmer:'A farmer planted them',alone:'Nobody — grew alone'}),'alone',{ask:'en-ss04Guess',free:true})
+   await L.choose('guess',L.buttons({farmer:'A farmer planted them',alone:'Nobody'}),'alone',{ask:'en-ss04Guess',free:true})
    L.next('See how '+icon('next',19),()=>L.to('grow'))
   },
   async grow(L){
@@ -33,7 +33,7 @@ lesson({id:'ss04',order:206,subject:'ss',title:'Who planted the wild reeds?',lab
      L.next();await protect()
      L.lines(L.ar('المحميات الطبيعية')+'<p class="pkEn on">Safe places for rare plants and animals.</p>')
      await L.play('ar-ss04Res',{lead:200,tail:200})
-     L.say('<b>Wild life grows alone — reserves keep it safe!</b>')
+     L.say('<b>Wild plants grow alone. Reserves keep them safe.</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await sprout();await protect()}))
     }))
    }))
