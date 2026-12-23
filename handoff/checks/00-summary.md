@@ -20,3 +20,4 @@ None confirmed within the checked sources. This is not a complete sign-off: the 
 | ss01-location | 1 | 0 | 2 | Partial; see individual report |
 | ss02-surface | 0 | 1 | 1 | Partial; see individual report |
 | ss03c-seasons | 0 | 2 | 1 | Partial; see individual report |
+| ss03d-climate-regions | 0 | 1 | 1 | Partial; see individual report |
