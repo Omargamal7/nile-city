@@ -1,6 +1,6 @@
-# Nile City · editable Checkpoint 21
+# Nile City · editable Checkpoint 22
 
-**To play the two pilots**, extract this ZIP and open `Nile-City-Two-Lessons.html` in a browser. Narration is built in. The Arabic pair lesson is new. The weather lesson is still the older version. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
+**To play the lessons**, extract this ZIP and open `Nile-City-Two-Lessons.html` in a browser. Narration is built in. The Arabic pair lesson and the weather lesson are new, and there is a small one about day and night. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
 
 **To continue development**, use this whole extracted folder. Start with [CLAUDE.md](CLAUDE.md) and the roadmap. No previous ZIP, account, online service or speech engine is needed to build or play. The adult should keep a separate copy of the original ZIP before editing.
 
@@ -51,12 +51,12 @@ In a second terminal in this directory, run
 ```sh
 python3 midterm/qa/pairtest.py lite paths
 python3 midterm/qa/pairtest.py paths            # also: phones, tablets, laptops, sound
-python3 midterm/qa/pilottest.py lite
-python3 midterm/qa/pilottest.py
+python3 midterm/qa/lessontest.py ss03            # any lesson folder, by its id
+python3 midterm/qa/weatherdoor.py                # the weather lesson's door into Match Weather
 python3 midterm/qa/check11.py
 ```
 
-For another port, set NILE_URL to the local server root including its port. `pairtest.py` plays the pair lesson: every path through it, wrong answers, the door, the school question, another day, interruptions and no sound. Its parts can run at the same time. With `MOTION=no-preference` it runs with the moving pictures. `pilottest.py` exercises the weather lesson at four widths, playback without browser voices, local profiles, reload and a simulated next day. The last checks the full audio inventory and every revision task at three widths. Look for zero bad clips, zero overflow and empty error lists. The tests write screenshots under `midterm/qa/`. They verify behaviour. Understanding still needs to be observed with the child.
+For another port, set NILE_URL to the local server root including its port. `pairtest.py` plays the pair lesson: every path through it, wrong answers, the door, the school question, another day, interruptions and no sound. Its parts can run at the same time. With `MOTION=no-preference` it runs with the moving pictures. `lessontest.py` plays one lesson folder on five screen sizes, all right and wrong first, and on another day. `weatherdoor.py` plays the five questions that the weather lesson opens in Match Weather. The last checks the full audio inventory and every revision task at three widths. Look for zero bad clips, zero overflow and empty error lists. The tests write screenshots under `midterm/qa/`. They verify behaviour. Understanding still needs to be observed with the child.
 
 ## Changing narration
 

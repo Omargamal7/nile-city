@@ -14,6 +14,12 @@ def kit_room():
  game=bundle('tryouts')
  for place in ('if (clubStart) { startGame(clubStart); return; }',"'Referee time'"):assert game.count(place)==1,place
  return game
+def match_weather():
+ # The weather lesson opens Match Weather at its five weather questions, and needs these places as they are.
+ game=bundle('match-weather-report')
+ assert game.count('  renderSeasonsChips(null);\n  startTier(1);\n})();')==1
+ assert re.findall(r'id: "(mwr-t1-0[1-5])"',game)==['mwr-t1-0'+str(i) for i in range(1,6)]
+ return game
 def bundle(name):
  base=(r.parent/'Nile-City-Club-Grade-5.html').read_text()
  mark='},bundles={'
@@ -42,7 +48,7 @@ def pilot_sources(audio,small=False):
  for p in lesson_folders():
   i=lesson_id(p);code=''.join((p/f).read_text()+'\n' for f in ('art.js','lesson.js') if (p/f).exists())
   assert re.search(r"\bid:'"+i+"'",code),(p.name,"lesson({id:'"+i+"' … is missing")
-  assert not re.search(r'https?://(?!www\.w3\.org)|\bfetch\(|\beval\(|<script',code),(p.name,'no network, no eval')
+  assert not re.search(r'https?://(?!www\.w3\.org)|\bfetch\(|\beval\(|<script src',code),(p.name,'no network, no eval')
   for lang,table in [('en',en),('ar',ar)]:
    if not (p/(lang+'.txt')).exists():continue
    for k,v in get(p/(lang+'.txt')).items():

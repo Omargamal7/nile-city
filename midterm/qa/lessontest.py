@@ -1,5 +1,6 @@
 """Plays one lesson folder from start to end, by itself, with moving and still pictures and on five screen sizes.
   python3 midterm/qa/lessontest.py ss01            every check on the small file (needs a server on port 3000, see README.md)
+  python3 midterm/qa/lessontest.py ss01 phone laptop   only these sizes (phone, small, tablet, upright, laptop); "later" tests only another day
   python3 midterm/qa/lessontest.py ss01 pictures   also saves a picture of every step in midterm/qa/pictures/
 It plays once with every answer right, and once with every answer wrong first.
 """
@@ -34,6 +35,8 @@ def play(name,wrong,at=''):
   if where=='menu':break
   wait(60);healthy(name+' '+where);n+=1
   if save:page.screenshot(path=str(pics/f'{ID}-{name}-{n:02d}-{where}.png'),full_page=True)
+  if ev("!!document.querySelector('.pkRoom iframe')"):          # a game opened by the lesson's door has its own test
+   ev(f"lessonStart('{ID}','q1')");continue
   if ev('lessonPath.length'):
    ev("""wrong=>{const p=lessonPath[0],w=p.wrong.filter(b=>!b.disabled);(wrong&&w.length&&p.right&&!p.right.classList.contains('pkLit')?w[0]:p.right).click()}""",wrong);wait(60);continue
   if ev("!!document.querySelector('.pair .pkGo')"):ev("document.querySelector('.pair .pkGo').click()");wait(30);continue
@@ -43,10 +46,12 @@ def play(name,wrong,at=''):
  return seen
 assert ev(f"!!lessons['{ID}']"),'No lesson with this id in the small file. Build it first.'
 print(ID,ev(f"lessons['{ID}'].title"))
-for name,(w,h) in ({} if "later" in sys.argv else SIZES).items():
+only=[a for a in sys.argv[2:] if a in SIZES]
+for name,(w,h) in ({} if "later" in sys.argv else {k:v for k,v in SIZES.items() if not only or k in only}).items():
  page.set_viewport_size({'width':w,'height':h})
  print(name,'all right:',play(name,False),ev(f"lessonData('{ID}').first.result"))
  print(name,'wrong first:',play(name+'-wrong',True),ev(f"lessonData('{ID}').first.result"))
+if only:print('Only',only);sys.exit()
 page.set_viewport_size({'width':412,'height':915})
 if ev(f"!!lessons['{ID}'].later"):
  ev(f"lessonData('{ID}').finished='2020-01-01';home()");assert ev(f"lessonDue('{ID}')")

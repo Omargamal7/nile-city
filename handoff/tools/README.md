@@ -42,13 +42,11 @@ Run them from any folder. `node handoff/tools/checks/NAME.js` or `python3 handof
 | `open-games.js` | Do all 15 games open? | Yes. No errors, nothing asked from the internet |
 | `recordings.py` | Does every recording in the game contain sound? | 1,725 recordings, 196 minutes, none bad. After the pair lesson: 1,716, 193 minutes, none bad |
 | `exam-tasks.js 390` | Do all revision tasks of Exam Mode fit the screen and have their recordings? | 543 tasks. All fit at 390 and at 320 wide |
-| `pilot-screens.js w 390 664` | What is on each screen of the old weather explanation, and what does each answer change? | No errors. The pair lesson has its own test, `midterm/qa/pairtest.py` |
-| `next-day.js` | Old weather explanation: does the next-day check come? Can he replay the lesson? | It comes. “Start over” only gives him the same check again, not the lesson |
 | `kit-room-place.js` | Does Kit Room keep his place? What stands in front of Kit Room and Match Weather? | It keeps his place. A lesson page stands in front, with “Play game” at the top |
 | `match-weather-first.js` | Which question comes first in Match Weather? | Any of the 11 questions of round 1. It is mixed every time |
 | `round-one.js` | Which questions are in round 1 of a game? | Match Weather: 34 questions, 11 in round 1 |
 | `reacting-picture.js 390 664` | Can he see the picture react when he answers? | On a phone: Penalty Shootout 62%, Build a Baller 30%, Spot the Foul 22%, the other four 0% |
-| `known-faults.js` | Are the faults from the review still there? | Four faults, one line OK. After the pair lesson: three faults, one OK, because the pair's own line went away with the old lesson. A line turns to OK when its fault is repaired |
+| `known-faults.js` | Are the faults from the review still there? | Four faults, one line OK. After the pair lesson: three faults, one OK, because the pair's own line went away with the old lesson. After the weather lesson: the same, without the line about the old weather lesson. A line turns to OK when its fault is repaired |
 | `guessing.py` | How far does guessing get him in the new storyboards? | The same as the table in `handoff/review/final-storyboards.md` |
 | `storyboards.py` | Do the storyboards, the voice lines and the Arabic list still agree? Give it words that must not appear | 170 of 170 points decided. 83 voice lines, 52 new recordings (5 Arabic). 85 Arabic phrases, 14 need a person |
 
@@ -59,6 +57,7 @@ Run them from any folder. `node handoff/tools/checks/NAME.js` or `python3 handof
 | File | What it is |
 |---|---|
 | `say.py` | Records new lines with the game's two voices and the same settings as the pilots |
+| `listening_list.py` | Makes the page on which an adult checks new Arabic recordings |
 | `loudness.py` | Shows when each word starts in a recording, so that a picture can move with it |
 | `voice-lines-measured.json` | The 83 voice lines of the final storyboards, each with its length in seconds (`s`). The new ones were recorded once, only to measure them |
 

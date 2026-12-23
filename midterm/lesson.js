@@ -54,7 +54,8 @@ function lesson(o){
    })
   },
   // The end of the lesson. The first time through stays on record; later times are kept beside it.
-  finish(){L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.first??={...d.run};d.latest={...d.run}});L.to(o.school?.length?'q1':'menu')}
+  record(){L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.first??={...d.run};d.latest={...d.run}})},
+  finish(){L.record();L.to(o.school?.length?'q1':'menu')}
  }
  o.start=at=>{
   pairNow=me
@@ -71,7 +72,7 @@ function lessonStart(id,at){lessons[id].start(at)}
 const lessonBook={ar:'Arabic sheet',ss:'Social Studies sheet'}
 function lessonPaper(o,n,q){
  const L=o.L,day=n==='day',names=q.names||q.strips.map((_,i)=>'Part '+(i+1)),a={...q,names,ticks:q.ticks||names,plain:true}
- const sheet=`${q.page?`<div class="pkSheet"><small>${lessonBook[o.subject]} · page ${q.page}</small>${q.lines.map(l=>`<p lang="ar" dir="rtl">«${l}»</p>`).join('')}</div>`:`<div class="pkLine pkBig" lang="ar" dir="rtl">${(q.lines||[]).join('<br>')}</div>`}`
+ const sheet=`${q.page?`<div class="pkSheet"><small>${lessonBook[o.subject]} · page ${q.page}</small>${q.lines.map(l=>`<p lang="ar" dir="rtl">«${l.replace(/ ([:.؟])$/,'\u00a0$1')}»</p>`).join('')}</div>`:`<div class="pkLine pkBig" lang="ar" dir="rtl">${(q.lines||[]).join('<br>')}</div>`}`
  const stage=q.stage?`<div class="pkStage pkLow">${q.stage()}</div>`:''
  const paper=(top,work)=>{lessonPath.length=0;pairPaper(top,work)}
  const last=()=>{
