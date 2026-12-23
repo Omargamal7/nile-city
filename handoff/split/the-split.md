@@ -7,8 +7,9 @@ The owner wants the lessons faster, shared between three tools, without mixing a
 | **Claude** | Weather and climate, day and night, and the rest of مناخ مصر · five Arabic rules (المفعول به, جمع المؤنث السالم, جمع المذكر السالم, المفعول لأجله, ظرفا الزمان والمكان) · spelling and writing (همزة الوصل, الهمزة على السطر, الرسالة, اليوميات) · building the 12 texts from ChatGPT's drafts · all recordings · every shared file | `cli/project-thread-dj7p8n` | everything not named below |
 | **Antigravity** | Ten Social Studies lessons, listed in its brief | `antigravity/social-studies` | only the folders `midterm/lessons/ss01-…`, `ss02-…`, `ss04-…` to `ss11-…` |
 | **ChatGPT** | The written explanation for the 12 Arabic texts. Words only, no code | `chatgpt/arabic-texts` | only `handoff/drafts/arabic-texts/` |
+| **ChatGPT**, second job (17:47 Cairo, after its 12 drafts were in) | Checks finished lessons that it did not write and writes down what it finds. Fixes nothing. Brief: `brief-codex-check.md` | `chatgpt/lesson-check` | only `handoff/checks/` |
 
-**Shared files that only Claude changes:** `midterm/*.js`, `*.css`, `*.py` · `midterm/bank/`, `audio/`, `pilot/`, `qa/` · `midterm/lessons/README.md` · `build.py` · `CLAUDE.md`, `ROADMAP.md`, `README.md` · all of `handoff/` except the drafts folder · both built HTML files, `MANIFEST.csv` and the ZIPs.
+**Shared files that only Claude changes:** `midterm/*.js`, `*.css`, `*.py` · `midterm/bank/`, `audio/`, `pilot/`, `qa/` · `midterm/lessons/README.md` · `build.py` · `CLAUDE.md`, `ROADMAP.md`, `README.md` · all of `handoff/` except the drafts and checks folders · both built HTML files, `MANIFEST.csv` and the ZIPs.
 
 ## How the parts come together
 1. Antigravity and ChatGPT push finished pieces to their own branch, one lesson or text per commit. Each opens one pull request against `cli/project-thread-dj7p8n`. Nobody merges it.
