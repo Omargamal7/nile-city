@@ -7,7 +7,7 @@ Newest at the bottom. Each line says what was decided and why, so nobody has to 
 - **O1.** The pilots are pure explanation and come before the 15 games. They must stay short, clear and animated, and must not become a 16th game. Each one leads into its matching games.
 - **O2.** Coins, characters and rooms come later.
 - **O3.** Do not change the game in this review. Save everything in `handoff/review/`. Stop and wait for the go.
-- **O4.** Order of work: finish and check my own review, four independent reviewers, a fifth who decides, then a second round on the 15 games.
+- **O4.** Order of work: finish and check my own review, four independent reviewers, a fifth who decides, then a second round on the 15 games. *(Order changed, see O25.)*
 - **O5.** The owner asked for `.claude/settings.json` (it turns workflows on). It is not part of the game. *(Not in the GitHub copy, see O22.)*
 - **O6.** Make a check-in ZIP every time something is finished: the review, the final storyboards, the 15-game plan, and later every working version. Names count up from `Nile-City-Checkpoint-18.zip` and are never reused. During the review a ZIP holds only the new files in `handoff/` and the test scenes. Once building starts it holds the full source and the playable game. Over 20 MB it is split. Every ZIP is tested, and listed in `handoff/CHECKPOINTS.md`.
 - **O7.** If GSAP or any other library is chosen: check its current documentation with Context7, confirm its licence allows this use, and bundle it so the game works offline.
@@ -102,7 +102,7 @@ Nothing in today's game marks "a season or a year" as wrong. Match Weather accep
 ## New working rules from the owner (22 December, during the first workflow)
 
 - **O13. Save each review as soon as it finishes.** They are in `reviewers/`, word for word (`.md` to read, `.json` as raw data). A small saver does it by itself, so nothing is lost if a usage limit stops the work.
-- **O14. After the final storyboards and ZIP 20: stop.** The 15-games workflow does not start until the owner says continue.
+- **O14. After the final storyboards and ZIP 20: stop.** The 15-games workflow does not start until the owner says continue. *(Now it also waits for the child's trial, see O25.)*
 - **O15. Stop before each new stage,** and whenever the next work needs a different level. Say what the next stage is, which effort level it needs, whether Ultracode should be on or off, and why in one sentence. The owner switches it.
 - **O16. One agent where one is enough.** *Change made:* I had planned a second round of four agents for the corrected weather lesson. Dropped. The fifth agent gets page 22 and the corrected lesson, and I check the result against the page myself.
 - **O17. After a usage limit, continue from the saved files.** Finished reviews are never repeated.
@@ -158,10 +158,29 @@ The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it 
 ## Moving to GitHub (23 December)
 
 - **O22. The work goes on from the private GitHub repo,** so that a new conversation can continue without this one. It is on the branch `checkpoint-20`. Only the owner merges its pull request. The old folder's own git history is never pushed.
-  - *Left out on purpose:* the original build notes of the eight separate games, because they name the school. And `.claude/settings.json`, because it switches workflows on, and the owner decides that before each stage (O15).
+  - *Left out on purpose:* the original build notes of the eight separate games, because they name the school. *(The owner had them put back on 23 December, commit `1e6aeac`.)* And `.claude/settings.json`, because it switches workflows on, and the owner decides that before each stage (O15).
   - *Kept from the repo:* its newer `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md` and `handoff/original-games/agy/PROJECT.md`. The first three then got the corrections below.
   - *New:* `handoff/tools/` with everything the next agent would have to make again.
 - **O23. `ROADMAP.md` now says pages 17 and 18 for the pair lesson** (O20). `CLAUDE.md` says that both final storyboards are done and where they are.
 - **O24. No checks for names, passwords or keys.** The owner dropped them on 23 December: that rule came from another project.
 - **D15. All instruction files were read against each other.** Where two disagreed, the newer rule of the owner won, and the older line got a note or was corrected.
 - No agents were started, the games plan was not begun, and the game is unchanged.
+
+## Before the build (23 December, second conversation)
+
+- **O25. New order.** Build the two lessons first: the Arabic pair, then weather and climate. The child tries them. Only then plan the 15 games. One agent, no parallel threads, no workflows. Stop at the end of each stage.
+- **O26. The door opens the matching part of the game** (question 1). Kit Room: the pair row, players 1 and 2, then the school question. Match Weather: its five weather questions, then the same. From the menu both games stay as they are.
+- **O27. His devices** (question 4): Nothing Phone 2, Lenovo Tab M10 HD (2nd Gen), another 10-inch tablet (model to come) and a MacBook Air 6,2 that runs Linux. **Android and Linux only.** No macOS, Safari, iPhone or iPad, so the Safari repair and the Safari tests are dropped. Test in Chrome.
+- **O28. The owner or another adult listens to the Arabic** before the child hears it (question 3).
+- **O29. The six places that say “many years” or miss the key's words are corrected** (question 2), together with the weather lesson.
+- **O30. Pages 13 and 17 get a small link to the pair lesson** (question 8).
+- **O31. Go for the Arabic pair lesson only,** 23 December. The weather lesson and O29 need their own go.
+
+## The pair lesson, built (23 December)
+
+- **It follows `final-storyboards.md`.** Its state, its clock and its screens are in `midterm/pair.js`. The older Arabic lesson is gone from the game, with its 42 recordings. Git keeps them (commit `1e6aeac`).
+- **Kit Room is not changed on disk.** The build takes it from the frozen base and adds two small hooks. They only work when he comes through the lesson's door. From the menu it plays and saves as before (tested).
+- **The small two-lesson file now holds Kit Room too,** so the door opens there as well.
+- **The noisy announcement** uses the game's own voices, backwards and mixed, as the crowd. No outside sound was added.
+- **The pictures follow the voice,** and stop with it. If the device plays no sound at all, the lesson runs on the measured lengths.
+- **On the smallest phone sizes (360×640 and 390×664) some screens need a small scroll.** The Nothing Phone 2 size (412×915) needs none in the test. The real devices still have to be tried.

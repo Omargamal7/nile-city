@@ -1,14 +1,15 @@
-// Measures every screen of one explanation as it is today: words, answers, listen buttons, picture, small buttons, and what each answer changes.
+// Measures every screen of the old weather explanation as it is today: words, answers, listen buttons, picture, small buttons, and what each answer changes.
 // It knows today's right answers. After the rebuild, update KEY and the order of the screens.
-//   node pilot-screens.js a 390 664      a = the pair, w = weather and climate
+//   node pilot-screens.js w 390 664
+// The pair lesson was rebuilt on 23 December 2026. Its screens are tested in midterm/qa/pairtest.py.
 const { openPage } = require('./open')
-const KEY = { a: { 0: 1, 3: 1, 4: 1, 6: 2, 7: 0, t: 0, u: 1, field: 1 }, w: { 0: 0, 3: 0, 4: 1, 6: 1, 7: 0, t: 1, u: 1, field: 1 } }
-const ORDER = { a: ['0', '1', '2', 'field', '3', '4', '5', '6', '7', 't', 'u'], w: ['0', '1', '2', '3', 'field', '4', '5', '6', '7', 't', 'u'] }
+const KEY = { w: { 0: 0, 3: 0, 4: 1, 6: 1, 7: 0, t: 1, u: 1, field: 1 } }
+const ORDER = { w: ['0', '1', '2', '3', 'field', '4', '5', '6', '7', 't', 'u'] }
 ;(async () => {
-  const k = process.argv[2] === 'w' ? 'w' : 'a', w = +process.argv[3] || 390, h = +process.argv[4] || 664
+  const k = 'w', w = +process.argv[3] || 390, h = +process.argv[4] || 664
   const p = await openPage({ url: 'Nile-City-Two-Lessons.html', w, h }), page = p.page
   const open = async s => {
-    await page.evaluate(([k, s]) => { if (s === 'field') { pilotStart(k, k === 'a' ? 2 : 3); pilotField() } else pilotStart(k, pilotSteps.indexOf(s)) }, [k, s])
+    await page.evaluate(([k, s]) => { if (s === 'field') { pilotStart(k, 3); pilotField() } else pilotStart(k, pilotSteps.indexOf(s)) }, [k, s])
     await page.waitForTimeout(60)
   }
   const measure = () => page.evaluate(() => {

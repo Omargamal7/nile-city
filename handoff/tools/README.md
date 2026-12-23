@@ -2,7 +2,7 @@
 
 Saved on 23 December 2026 from the review, so that nobody has to make them again. Nothing here is part of the game and nothing here changes it. Every script was run once from this folder before it was saved.
 
-**None of this has been tried on a real phone or tablet, in real Safari, or with the child.**
+**None of this has been tried on a real phone or tablet, or with the child.** The results below are from before the pair lesson was rebuilt, unless a line says so.
 
 ## Before you start
 
@@ -40,19 +40,19 @@ Run them from any folder. `node handoff/tools/checks/NAME.js` or `python3 handof
 |---|---|---|
 | `open.js` | Not a check. The helper the others use. `openGame('kit')` opens any of the 15 games, and `look(g)` lists the words and buttons he can see. Start here if you want to play a game | |
 | `open-games.js` | Do all 15 games open? | Yes. No errors, nothing asked from the internet |
-| `recordings.py` | Does every recording in the game contain sound? | 1,725 recordings, 196 minutes, none bad |
+| `recordings.py` | Does every recording in the game contain sound? | 1,725 recordings, 196 minutes, none bad. After the pair lesson: 1,716, 193 minutes, none bad |
 | `exam-tasks.js 390` | Do all revision tasks of Exam Mode fit the screen and have their recordings? | 543 tasks. All fit at 390 and at 320 wide |
-| `pilot-screens.js a 390 664` | What is on each screen of an explanation, and what does each answer change? `a` is the pair, `w` is weather | No errors. After the rebuild, update the right answers at the top |
-| `next-day.js` | Does the next-day check come? Can he replay the lesson? | It comes. “Start over” only gives him the same check again, not the lesson |
+| `pilot-screens.js w 390 664` | What is on each screen of the old weather explanation, and what does each answer change? | No errors. The pair lesson has its own test, `midterm/qa/pairtest.py` |
+| `next-day.js` | Old weather explanation: does the next-day check come? Can he replay the lesson? | It comes. “Start over” only gives him the same check again, not the lesson |
 | `kit-room-place.js` | Does Kit Room keep his place? What stands in front of Kit Room and Match Weather? | It keeps his place. A lesson page stands in front, with “Play game” at the top |
 | `match-weather-first.js` | Which question comes first in Match Weather? | Any of the 11 questions of round 1. It is mixed every time |
 | `round-one.js` | Which questions are in round 1 of a game? | Match Weather: 34 questions, 11 in round 1 |
 | `reacting-picture.js 390 664` | Can he see the picture react when he answers? | On a phone: Penalty Shootout 62%, Build a Baller 30%, Spot the Foul 22%, the other four 0% |
-| `known-faults.js` | Are the faults from the review still there? | Four faults, one line OK. A line turns to OK when its fault is repaired |
+| `known-faults.js` | Are the faults from the review still there? | Four faults, one line OK. After the pair lesson: three faults, one OK, because the pair's own line went away with the old lesson. A line turns to OK when its fault is repaired |
 | `guessing.py` | How far does guessing get him in the new storyboards? | The same as the table in `handoff/review/final-storyboards.md` |
 | `storyboards.py` | Do the storyboards, the voice lines and the Arabic list still agree? Give it words that must not appear | 170 of 170 points decided. 83 voice lines, 52 new recordings (5 Arabic). 85 Arabic phrases, 14 need a person |
 
-**The project's own tests** are in `midterm/qa/`. They need Playwright for Python, which was not installed here, so they were not run in this review.
+**The project's own tests** are in `midterm/qa/`. They need Playwright for Python: `python3 -m venv venv && venv/bin/pip install playwright==1.66.1`, and `CHROMIUM=/opt/pw-browsers/chromium` in a cloud session. All of them passed after the pair lesson was built.
 
 ## voice: recording new lines
 
@@ -81,6 +81,8 @@ printf 'hello|Pack the kit.\n' | venv/bin/python say.py en
 - The recordings that already exist, with their words and lengths, are listed in `handoff/review/fifth-agent/clip-seconds.md`. Stop at “New lines already measured”: from there on it is an old draft.
 
 ## safari-check: a browser engine like Safari's
+
+> Not needed any more. On 23 December 2026 the owner said: Android and Linux only, no Safari.
 
 It opens a page in WebKitGTK, which is built on the same engine as Safari, and takes pictures. It found the broken Arabic letters. **It is a useful warning light, not a replacement for a real iPhone or iPad.**
 

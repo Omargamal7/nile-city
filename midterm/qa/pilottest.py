@@ -12,17 +12,17 @@ print(ev("""async()=>{let ctx=new AudioContext(),bad=[],n=0;for(let [k,v] of Obj
 for w in (360,390,820,1280):
  page.set_viewport_size(dict(width=w,height=844))
  ev('home()');verify()
- for k in 'aw':
+ for k in 'w':
   for i in range(10):
    ev(f"pilotStart('{k}',{i})");verify()
    if i in (1,2):ev('pilotCompare()');verify();ev('modal.close()')
    elif i==5:ev('pilotModel()');verify()
-   if i==(2 if k=='a' else 3):
+   if i==3:
     ev("pilotField();pilotFieldPick(0);pilotFieldPick(1)");verify()
     if w==390: shot(k+'field')
 print('4 widths, all lessons, models, charts OK',errors[:2])
 ev('delete shelf().pilots;home()')
-for k in 'aw':
+for k in 'w':
  cl('[data-pilot="'+k+'"]')
  for i in range(8):
   assert ev('ps')==i
@@ -43,7 +43,7 @@ for k in 'aw':
   if i==2:cl('text=Compare');cl('dialog .pSound');wait(350);assert ev('playerAudio.currentTime>0');cl('dialog .x')
   if i==5:cl('text=Hear an example')
   cl('.pNext')
-  if i==(2 if k=='a' else 3):
+  if i==3:
    assert ev("!!document.querySelector('.pOpt,.pBar')")
    page.locator('.pOpt,.pBar').nth(0).click()
    page.locator('.pOpt,.pBar').nth(1).click()
@@ -53,12 +53,12 @@ for k in 'aw':
  assert ev("!pilotDue('"+k+"')")
 verify()
 print('lesson runs ok',ev("JSON.stringify(shelf().pilots).length"))
-cl('.user');page.locator('dialog .choice').nth(1).click();assert ev("player===1&&!pilotData('a').finished")
-ev("pilotStart('a',3);home()");cl('[data-pilot="a"]');assert ev('ps===3')
+cl('.user');page.locator('dialog .choice').nth(1).click();assert ev("player===1&&!pilotData('w').finished")
+ev("pilotStart('w',3);home()");cl('[data-pilot="w"]');assert ev('ps===3')
 page.context.set_offline(False);page.reload(timeout=30000);page.context.set_offline(True)
-assert ev("pilotData('a').finished===today() && pilotData('w').finished===today()")
+assert ev("pilotData('w').finished===today()")
 ev("""()=>{const Real=Date;window.Date=class extends Real{constructor(...args){super(...(args.length?args:[Real.now()+86400000]))}};home()}""")
-for k in 'aw':
+for k in 'w':
  assert ev("!!pilotDue('"+k+"')")
  cl('[data-pilot="'+k+'"]')
  for i in [8,9]:

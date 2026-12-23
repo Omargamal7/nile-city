@@ -1,6 +1,6 @@
 # Nile City · Grade 5 teaching roadmap
 
-**Current checkpoint 17.** Two playable, illustrated lessons exist. The next work is confined to phases 1 and 2. The revised method and both final storyboards are written (23 December 2026, `handoff/review/final-storyboards.md`). Building them and the child trial are still ahead. The owner also asked for a plan for animating the 15 games. It is a plan only, and it waits for the owner's “continue”.
+**Current checkpoint 21.** The Arabic pair lesson is rebuilt from its final storyboard. The weather lesson is still the older one, and comes next when the owner says go. The work is confined to phases 1 and 2. The revised method and both final storyboards are written (23 December 2026, `handoff/review/final-storyboards.md`). The weather lesson and the child trial are still ahead. The owner also asked for a plan for animating the 15 games. It is a plan only, and it comes after the child has tried both lessons.
 
 **What counts as success?** The learner can tell someone why the idea matters, use it in a new situation and start a school answer in Arabic without seeing the model first. Record help separately. A correct tap by itself tells us very little.
 

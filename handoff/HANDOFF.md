@@ -11,7 +11,7 @@ He can close the game, explain the idea in his own words, use it in a new situat
 | README.md, build.py | Codex's build guide. Run `LC_ALL=C.UTF-8 python3 build.py --verify-17` first: it recreates the full game at midterm/build/index.html |
 | ROADMAP.md | The agreed roadmap, the eight steps and the two pilot briefs. It wins if this file disagrees |
 | Nile-City-Two-Lessons.html | The two explanation pilots alone |
-| midterm/ | Editable lessons, question bank, 1,442 audio clips, revision sheets and key |
+| midterm/ | Editable lessons, question bank, 1,433 audio clips, revision sheets and key |
 | Nile-City-Club-Grade-5.html | The 15 games, merged into one file |
 | handoff/original-games/agy/ | Separate originals of 8 games, from before the merge |
 | handoff/original-games/tryouts/ | Source of 4 games (Egypt Craft, Time Glitch, Kit Room, Word Mine), from before the merge |

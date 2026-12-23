@@ -1,11 +1,12 @@
-// Finishes each explanation, moves its finish date back, and opens it again: does the next-day check come, and can he still replay the lesson?
+// Finishes the old weather explanation, moves its finish date back, and opens it again: does the next-day check come, and can he still replay the lesson?
+// The pair lesson was rebuilt on 23 December 2026. Its other day is tested in midterm/qa/pairtest.py.
 //   node next-day.js
 const { openPage } = require('./open')
 ;(async () => {
   const p = await openPage({ url: 'Nile-City-Two-Lessons.html' }), page = p.page
   const see = () => page.evaluate(() => JSON.stringify({ step: ps, title: document.querySelector('.pGame h1')?.textContent,
     buttons: [...document.querySelectorAll('button')].filter(x => x.offsetParent).map(x => x.textContent.trim()).join(' | ') }))
-  for (const [k, name] of [['a', 'the pair'], ['w', 'weather and climate']]) {
+  for (const [k, name] of [['w', 'weather and climate']]) {
     await page.tap(`[data-pilot="${k}"]`)
     for (let i = 0; i < 14 && !await page.locator('.pWrap').count(); i++) {
       const answers = page.locator('.pOpt,.pBar'), n = await answers.count()

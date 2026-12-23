@@ -4,7 +4,7 @@ import shutil
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 pw=sync_playwright().start()
 browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
-page=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+page=browser.new_page(viewport={'width':390,'height':844},reduced_motion=os.getenv('MOTION','reduce'))
 page.set_default_timeout(3900)
 errors=[];requests=[]
 page.on('request',lambda r: requests.append(r.url[:80]) if r.url.startswith('http') else None)

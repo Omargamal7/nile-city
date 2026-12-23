@@ -28,7 +28,8 @@ const say = (fault, what, seen) => console.log(`${fault ? 'FAULT' : 'OK   '} | $
   const errors = p.errs.length
   await p.close()
   const q = await openPage({ url: 'Nile-City-Two-Lessons.html' })
-  for (const [k, name] of [['a', 'the pair'], ['w', 'weather and climate']]) {
+  // The pair lesson was rebuilt on 23 December 2026. Its own test is midterm/qa/pairtest.py.
+  for (const [k, name] of [['w', 'weather and climate']]) {
     const tries = await q.page.evaluate(k => {
       const d = pilotData(k); Object.assign(d, { pos: 0, tries: {}, done: {}, support: {} }); delete d.finished; delete d.reviewed
       for (const i of [0, 3, 4, 6, 7, 8, 9]) { pilotStart(k, i); pilotCheck(1) }

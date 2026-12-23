@@ -61,6 +61,7 @@ function midLesson(k){
  <div class="revBody"><div class="revExplain"><p>${a.teach}</p>${line(a.arabic,a.meaning)}
  ${rs==='ar'&&[2,3,13,22,23,24,25,30].includes(p)?revBtn(speaker()+' Listen to the story','listenPage('+u+',0,true)','pill colored'):''}</div>
  <div class="revExplain"><h3>Tap to hear a word</h3><div class="words">${a.words.map(([word,meaning],i)=>`<button class="gloss wordAudio" onclick="reading('mid-ar-${k}-w${i}',this)"><span class="wordPlay">${speaker()}</span>${AR(word)}<strong>${meaning}</strong></button>`).join('')}</div></div></div>
+ ${k==='ar13'||k==='ar17'?`<div class="row pairLink">${revBtn(icon('next',18)+' Two of them? Which ending? Short lesson',"pilotStart('a')")}</div>`:''}
  ${act?'<section class="miniact">'+act+'</section>':''}
  ${coachMenu(a)}
  <details class="worked" ontoggle="if(this.open && this.isConnected){const v=revData();(v.peek ||= {})['${k}-0']=true;saveClub()}"><summary>Show me a worked example</summary>${revModel(a.items[0])}</details>

@@ -10,22 +10,23 @@ If anything below or in another file disagrees with this block, this block wins.
    - Readable copies of the games, checks and the voice script: `handoff/tools/README.md`. Look there before you make a tool of your own.
 3. **Weather and climate follow page 22 of the Ministry book.** Weather is a short time (a day, a week or a month). Climate is a long time (a season or a year). Never say climate must be "many years", and never mark "a season or a year" as wrong. This replaces every older "many years" line, including the weather half of `handoff/review/method-and-storyboards-draft.md`.
 4. **Do not run `handoff/review/next-stage/games-workflow.js` as it is.** It starts eight agents on Max. Before any run with more than one agent, tell the owner how many agents, which effort level and why, then wait for a yes.
-5. **The game stays unchanged until the owner says go.**
+5. **Order of work (owner, 23 December):** build the Arabic pair lesson, then the weather lesson, then the child tries both. Only after that, plan the 15 games. Each stage needs its own go, and the game stays unchanged without one. RESUME.md says which stage is open.
 6. **Before each new stage, check the instruction files against each other** (this file, ROADMAP, HANDOFF, RESUME, decisions-log, and any brief or script about to run). When a rule changes, fix every file that states the old one in the same step.
 7. Do not show the child `handoff/review/test-scenes/test-scene-2.html`. It has a wrong Arabic sentence.
 
 Then read ROADMAP.md. The family wants the child to understand and explain two ideas, then write the school answer in Arabic. English is his strongest language. Practical sports and building examples help.
 
-This is the **Checkpoint 17 baseline**. The next scope is phases 1 and 2 only, subject to the owner's directions. Preserve the rest of the game, all revision questions, local progress and offline audio. Work in the source files described in README.md. Check the printed sheet and key before changing the wording of a school question. Keep new teaching examples separate from exam material.
+This is **Checkpoint 21**: Checkpoint 17 with the new Arabic pair lesson (`midterm/pair.js`). The old weather lesson is still in it and says “many years”, so do not show that one to the child. The scope is phases 1 and 2 only, subject to the owner's directions. Preserve the rest of the game, all revision questions, local progress and offline audio. Work in the source files described in README.md. Check the printed sheet and key before changing the wording of a school question. Keep new teaching examples separate from exam material.
 
-Run `python3 build.py --verify-17` before changes. After edits run `python3 build.py`, update the tests as appropriate and test both versions. Report what still requires a child's trial. Stop for that trial before expanding to more lessons or building the shop. Keep the project private.
+`python3 build.py --verify-17` only matches the untouched Checkpoint 17 (commit `1e6aeac` on `main`). Since the pair lesson, the build differs on purpose. After edits run `python3 build.py`, update the tests as appropriate and test both versions. Report what still requires a child's trial. Stop for that trial before expanding to more lessons or building the shop. Keep the project private.
 
 ## Added at handoff to Claude
 Read handoff/HANDOFF.md after ROADMAP.md for background. RESUME.md says what to do now.
 
 - Three parts: explanation pilots, 15 games, 543 revision tasks. The pilots are pure explanation and come before the games. The 15 games are the foundation of the play.
 - The learner is about ten, thinks in English and is weak in school Arabic.
-- The finished game must work offline on phone and tablet, by touch, with prefers-reduced-motion. Bundle any library. No CDN or network calls.
+- His devices run Android and Linux only (Nothing Phone 2, Lenovo Tab M10 HD 2nd Gen, one more 10-inch tablet, a MacBook Air with Linux). Test in Chrome. No macOS, Safari, iPhone or iPad work.
+- The finished game must work offline on phone, tablet and laptop, by touch and by mouse, with prefers-reduced-motion. Bundle any library. No CDN or network calls.
 - Never invent a school answer or an Arabic reading. Check the PDFs in midterm/ and flag doubt.
 - Coins, shop, character and room are phase 5. Do not build them yet.
 - Save a downloadable ZIP at every checkpoint.
