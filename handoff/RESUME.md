@@ -3,7 +3,7 @@
 For an agent who has never seen the conversation. Updated on 23 December 2026, 22:50 Cairo: all 37 lessons and all 15 games are done, with the clubhouse (Checkpoint 24).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
-**Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` once the owner has merged its pull request. **If there is no `midterm/pair.js`, you are on a version from before it.**
+**Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` since the evening of 23 December (Checkpoint 24). **If there is no `midterm/pair.js`, you are on a version from before it.**
 
 ## Goal
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
@@ -52,22 +52,19 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 ## Who holds which branch
 | Branch | Who | What |
 |---|---|---|
-| `cli/project-thread-dj7p8n` (pull request 2) | Claude | Everything that is finished. The owner merges it |
-| `chatgpt/lesson-check` | ChatGPT, in its chat | Finished: findings on 25 lessons in `handoff/checks/`, two rounds, all answered |
-| `gemini/text-check` | Gemini | Finished: findings on the 12 texts in `handoff/checks-texts/`, all answered |
-| `antigravity/games-plan` | Antigravity | Finished: the plan for the games. The owner chose “Clubhouse with quests” |
-| `gemini/facts` | Gemini | Finished: the explanations in seven games against the books, all answered. Brief: `split/brief-gemini-facts.md` |
-| `antigravity/clubhouse` | Antigravity | Finished and joined: clubhouse, garden and four games. Brief: `split/brief-antigravity-clubhouse.md` |
-| `chatgpt/games` | ChatGPT | Finished and joined: three games. Brief: `split/brief-chatgpt-games.md` |
-| `gemini/missions` | Gemini | Finished and joined: 88 missions, and a list of questions that give the answer away. Brief: `split/brief-gemini-missions.md` |
-| `antigravity/social-studies` (pull request 4) | Antigravity | Finished. All ten lessons are already in pull request 2, corrected. Do not merge it: its versions are older |
-| `chatgpt/arabic-texts` (pull request 5) | ChatGPT | Finished. The drafts of the 12 texts, used for `tx01` to `tx12` |
+| `main` | | **Everything.** The owner asked for the merge on 23 December, 22:38 Cairo. Start new work from here |
+| `cli/project-thread-dj7p8n` (pull request 2) | Claude | Merged into `main` |
+| `antigravity/social-studies`, `antigravity/clubhouse`, `antigravity/games-plan` | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
+| `chatgpt/arabic-texts`, `chatgpt/lesson-check`, `chatgpt/games` | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |
+| `gemini/text-check`, `gemini/missions`, `gemini/facts` | Gemini | Finished and joined. Findings: `handoff/checks-texts/` and `handoff/built/facts.md` |
+
+The drafts, findings and plan are history. The lessons and games were corrected after them: what was changed is in `review/check-decisions.md`. Never copy a lesson from a draft.
 
 ## The owner's rules
 - **The owner's go for the games** came on 23 December, 21:33 Cairo, and at 21:38: “you can take any decision you want, since it's gonna be on a branch”. The Arabic question bank and Exam Mode stay as they are.
 - **Stop before each new stage** (not between the lessons: the owner lifted that on 23 December), and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
 - **Three tools, never the same file** (23 December): `handoff/split/the-split.md`. Claude itself works as one agent in one thread. For more, say how many, which effort level and why, and wait for a yes.
-- **Nobody but the owner merges into `main`.** Claude takes the finished folders of the other tools into its own branch, after checking them.
+- **Merging into `main` is the owner's word each time.** The last one: 23 December, 22:38 Cairo, for Checkpoint 24. Claude takes the finished folders of the other tools into its own branch, after checking them.
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
 - **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-25.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
@@ -83,7 +80,7 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 - **No guessing.** Every claim needs a file, a page, a test or an official or community source. Mark what cannot be confirmed. Never invent Arabic or a school answer.
 - **A library,** if one is ever chosen: check its current documentation with Context7, confirm that its licence allows this use, and bundle it so the game works offline.
 - **Private:** nothing about the family sent to outside services. In Film Studio write "the lead character".
-- **GitHub:** save work on a branch and open a pull request. Do not merge it. The owner does that.
+- **GitHub:** save work on a branch and open a pull request. Do not merge it unless the owner asks for it.
 - **Plain, short language** for the owner.
 
 ## Main decisions so far

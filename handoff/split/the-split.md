@@ -17,7 +17,9 @@ The owner wants the lessons faster, shared between three tools, without mixing a
 1. Antigravity and ChatGPT push finished pieces to their own branch, one lesson or text per commit. Each opens one pull request against `cli/project-thread-dj7p8n`. Nobody merges it.
 2. Claude takes over a finished folder, checks every Arabic word and every answer against the sheet, the key and the book, runs the checks, and records the voices.
 3. An adult listens to new Arabic before the child hears it.
-4. The owner merges Claude's pull request into `main`. No tool merges, and no tool pushes to `main`.
+4. Claude's pull request goes into `main` only when the owner says so (done for Checkpoint 24 on 23 December). No other tool merges, and no tool pushes to `main`.
+
+**All jobs below are finished and joined (23 December, 22:45 Cairo).**
 
 If a tool needs a change in a shared file, it writes the request in its pull request. Claude makes the change. The tool then runs `git fetch origin && git merge origin/cli/project-thread-dj7p8n`.
 
