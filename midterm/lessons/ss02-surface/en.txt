@@ -1,0 +1,15 @@
+ss02Guess|These tall mountains rise beside the Red Sea. What built them?
+ss02Crack|Deep underground, huge cracks break the rock. One block drops down, and the other shoots up to become mountains.
+ss02Carve|On top, outside forces get to work. Rainwater carves dry valleys, and wind piles sand into dunes.
+ss02How|What formed the Red Sea Mountains?
+ss02HowNo|Wind only moves loose sand. Mountains need strong cracks pushing solid rock up from inside.
+ss02HowYes|Right, cracking movements deep underground pushed them up.
+ss02Peak|Which one is the highest mountain peak in the Eastern Desert?
+ss02PeakNo|Wadi El-Arish is a flat dry valley in Sinai. Pick the mountain name.
+ss02Done|Great job. Inside forces lift mountains, and outside forces carve valleys.
+ss02Fresh|Look at this dry valley in Sinai reaching the Mediterranean Sea. What is it called?
+ss02FreshNo|Jabal El-Shayeb is a mountain peak in the Eastern Desert. This is a dry valley in Sinai.
+ss02FreshYes|Yes, Wadi El-Arish flows across Sinai to the sea when rains fall.
+ss02Means|The school asks why the Red Sea Mountains formed.
+ss02Strips|Write the answer in two short strips.
+ss02Later|The sheet asks for the dry valley in Sinai that ends at the Mediterranean Sea. Write its name.
