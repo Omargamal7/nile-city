@@ -185,3 +185,11 @@ The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it 
 - **The pictures follow the voice,** and stop with it. If the device plays no sound at all, the lesson runs on the measured lengths.
 - **On the smallest phone sizes (360×640 and 390×664) some screens need a small scroll.** The Nothing Phone 2 size (412×915) needs none in the test. The real devices still have to be tried.
 - **O32. The Arabic of the pair lesson is approved.** After the listening list (20 recordings and 2 written words: شُكْرًا! and الْكَأْس) the owner wrote “everything is correct”, 23 December. This closes the listening check in O28 for this lesson only. It is not a go for the weather lesson.
+
+## After the pair lesson (23 December, afternoon)
+
+- **O33. Go for the weather lesson, with the six corrections of O29,** and then “the rest of the lessons” (16:07 Cairo).
+- **O34. The rest of the lessons means everything in both revision sheets,** Social Studies and Arabic. The pair and the weather lessons are the pilots for the child to try.
+- **O35. No stop for the child's trial.** Asked whether to stop after the weather lesson or go on, the owner said to go straight on, because this has to be finished today (16:18 Cairo). This replaces the stop in O25 for the lessons. One agent and one lesson at a time still hold, and an adult still listens to new Arabic before the child does (O28).
+- **The exact lessons are found.** They are in the contents pages of the two Ministry books, in the owner's repository `Begoodboy`. The list, with book and sheet pages, is `handoff/lessons-list.md`. Both sheets cover the whole of term 1, which closes the older doubt about “Term 1 revision”.
+- **Not said:** where the plan for the 15 games comes now.

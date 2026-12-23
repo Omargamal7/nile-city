@@ -61,7 +61,7 @@ Codex proposed this order for every lesson and the owner agreed. The two pilots 
 7. School connection: the real revision-sheet question
 8. Do I remember? A fresh situation on a later day
 
-The method is not settled until the pilots are refined, animated and tried with the child. Do not roll it out to other lessons before that.
+The method is not settled until the pilots are refined, animated and tried with the child. (Changed by the owner on 23 December: the other lessons do not wait for the trial. They follow the weather lesson, see `lessons-list.md`. What the trial shows is then corrected in all of them.)
 
 23 December: the final storyboards keep this order. Steps 1 to 6 are three short screens, step 7 comes after the matching game, step 8 on another day. The gaps below are still in the game. The storyboards answer each one.
 

@@ -8,11 +8,10 @@ Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for
 ## Goal
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
 1. Build the Arabic pair lesson, المثنى. **Built. The owner approved the Arabic on 23 December.**
-2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Not started. Needs its own go.**
-3. The child tries both lessons.
-4. Only then a plan for the 15 games, in one shared style.
-
-**Each stage needs its own go, and the game stays unchanged without one.**
+2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Go given on 23 December. In progress.**
+3. Then straight on to the other lessons of both revision sheets, one at a time, in the order of `handoff/lessons-list.md`. **Go given on 23 December. No stop for the child's trial, no stop between lessons.**
+4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
+5. A plan for the 15 games. The owner has not said when. Do not start it.
 
 ## Finished
 | What | Where |
@@ -36,11 +35,11 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 4. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing. Propose a smaller version first: the five games that follow the two lessons (Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather). Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
 
 ## Exact next step
-**Stop and wait for the owner.** He tries the lesson on his devices, and says go for the weather lesson when he wants it. Approving the Arabic was not that go. `midterm/pair.js` already has what the weather lesson can reuse: one clock that follows the voice, “Carry on” after an interruption, a run without sound, the door into a game, and the check on another day.
+**Finish the weather lesson, then go on with `handoff/lessons-list.md`.** `midterm/pair.js` already has what the weather lesson can reuse: one clock that follows the voice, “Carry on” after an interruption, a run without sound, the door into a game, and the check on another day.
 
 ## The owner's rules
 - **The game stays unchanged** until the owner says go. Without a go, write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.
-- **Stop before each new stage,** and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
+- **Stop before each new stage** (not between the lessons: the owner lifted that on 23 December), and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
 - **One agent where one is enough.**
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
@@ -67,13 +66,12 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 - **The wall:** one whole season, one square for each day.
 - **Long form for the written answer:** «وعلامة نصبه الياء». The Arabic sheet prints that pattern itself on p. 22.
 
-## For the weather build, when the owner says go
+## For the weather build
 “Changes in today's files that this plan needs” in `review/final-storyboards.md` lists what is left. The Arabic lines there are done. The recording `ar-match-weather-report-0` still has to be brought in from the built game, and Match Weather has to go into the small file, the way `kit_room()` in `midterm/pilot_build.py` does it for Kit Room.
 
 ## Open
 - The owner's answers to the storyboard questions are in the note above them in `review/final-storyboards.md`. Question 5 is asked in the trial. Questions 6 and 7 come later.
 - The model of the third tablet.
-- One older doubt from `review/claude-review.md`, section 5: are these “Term 1 revision” files the intended papers?
 - **Nothing was tested on a real phone or tablet, or with the child.** All tests ran in Chromium on Linux, at the sizes of phones, tablets and laptops. Page 76 of the Ministry Arabic book was checked by the owner, not by me.
 
 ## Do not use
