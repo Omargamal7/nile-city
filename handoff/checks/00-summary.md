@@ -1,0 +1,8 @@
+# Lesson check summary
+
+## Wrong findings visible today
+None confirmed within the checked sources. This is not a complete sign-off: the local Ministry-book repository is unavailable; actual audio and full-sheet coverage are not verified.
+
+| Lesson | Wrong | Doubtful | Missing | Scope |
+|---|---:|---:|---:|---|
+| pair | 0 | 2 | 1 | Partial; see individual report |
