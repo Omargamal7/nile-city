@@ -1,0 +1,16 @@
+ss06Guess|Early Egyptians lived in caves up on the high plateaus. Why did they leave and walk down to the Nile?
+ss06Down|When the plateaus dried up, food ran out. People moved down to the Nile, learned farming, tamed animals, and built mud-brick homes.
+ss06Write|Everything before humans learned to write is called prehistory. Once they wrote, historical ages began.
+ss06LifeQ|What did ancient Egyptians start doing beside the Nile?
+ss06LifeNo|They left caves behind when the plateaus dried out. Look at the crops and mud-brick house beside the river.
+ss06LifeYes|Yes, they farmed, kept animals, and settled in houses.
+ss06EndQ|What new skill ended prehistory and started historical ages?
+ss06EndNo|No, cars came thousands of years later. Prehistory ended when people learned to write.
+ss06Done|Right, writing ended prehistory.
+ss06Fresh|In the Old Stone Age, early Egyptians discovered fire. How did it help them?
+ss06FreshNo|Plastic toys did not exist back then. Fire cooked food, kept them warm, and scared wild animals away.
+ss06FreshYes|Yes, fire cooked food, gave warmth, and pushed danger away.
+ss06Means1|The school asks what happened when ancient Egyptians moved down to live beside the Nile.
+ss06Strips1|Write the answer in three short strips.
+ss06Means2|Now write what prehistory means.
+ss06Later|The sheet asks what happened when early Egyptians discovered fire in the Old Stone Age. Write what they used it for.
