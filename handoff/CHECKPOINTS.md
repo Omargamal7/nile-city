@@ -16,4 +16,14 @@ After ZIP 20, on 23 December 2026, the same files went to the private GitHub rep
 
 Extract all five parts into the same folder. Then `python3 build.py` makes the full game again.
 
-The SHA-256 values are in this file on GitHub.
+Tested: extracted into an empty folder, all 1,816 files matched MANIFEST.csv, and the build gave the same full game.
+
+| File | SHA-256 |
+|---|---|
+| `Nile-City-Checkpoint-21-part-1-of-5.zip` | `4bf01af55e47ac40be23450119e60ecb4e11be62ead23d49cc4fc3fad40f6236` |
+| `Nile-City-Checkpoint-21-part-2-of-5.zip` | `c398d622cfa419c1421035f9e2bf7a7a18ccffea4818a350a91e1692a524ee5b` |
+| `Nile-City-Checkpoint-21-part-3-of-5.zip` | `6d4eaea9c57254653ce9cf2b6bc176c6b0295e9e387d572a8bdc85a1ea3b1345` |
+| `Nile-City-Checkpoint-21-part-4-of-5.zip` | `2dd6471ac8e2186245fb826453e88ae2350044f42b1aa0fc316499e1ef993e6e` |
+| `Nile-City-Checkpoint-21-part-5-of-5.zip` | `fe2fdcb49adb237edf227e5c0b5c9b555afabf43e9a5b3e03ca23a88e2044819` |
+| `Nile-City-Full-Game.html` (the built `midterm/build/index.html`) | `57b384cdb326d11ccd1393adee0e3f5ac1605c92ce6e5a9418ab4cfea59fd284` |
+| `Nile-City-Two-Lessons.html` | `4db1dc0d2072f4ac9226f7f8219a9e1674102471b9a07c8c1cb1f268642a6174` |
