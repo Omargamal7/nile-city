@@ -22,3 +22,4 @@ None confirmed within the checked sources. This is not a complete sign-off: the 
 | ss03c-seasons | 0 | 2 | 1 | Partial; see individual report |
 | ss03d-climate-regions | 0 | 1 | 1 | Partial; see individual report |
 | ss04-nature | 0 | 1 | 2 | Partial; see individual report |
+| ss05-civilization | 0 | 0 | 0 | Partial; see individual report |
