@@ -45,3 +45,14 @@ ChatGPT opened the pages of the Ministry book for its first 20 reports and check
 | ss01, ss02, ss03d | Repeated from the first round | Already changed | |
 | ar05, ar09, ss08 | Known differences between the sheet, the key and the book | No change | The lessons follow the sheet |
 | all | Places on the map: practice | No change now | The revision pages have the maps. **An idea for a later lesson: one map lesson for all the places on pages 1 and 2 of the Social Studies sheet** |
+
+## Third round: the explanations in the games (23 December, 22:45 Cairo)
+Gemini checked 234 questions of seven games (`handoff/built/facts.md`). No school answer was wrong. It could not read the Ministry's Arabic book, so it left 42 Arabic questions open. Claude opened those 13 book pages as pictures and compared all 42.
+
+| Game | Finding | Decision | Why |
+|---|---|---|---|
+| Treasure Map | Nine hints gave the PDF page, not the page printed in the book | Changed. They now say “p. 69 of your book”, without the file name “B01” | Pages 15, 17, 18, 69 and 84, looked at |
+| Era Draft | نخب was called Nekhen in English. That is another city | Changed: Nekheb | Book p. 49 |
+| Era Draft, Rescue Egypt | Three source lines were one page off | Changed: pp. 42, 42 and 69 | The same pages |
+| Penalty Shootout, Plural Crafting, Spot the Foul, Kit Room | 42 Arabic questions not checked | Checked by Claude: every sentence, rule and answer is as in the book. One source line was one page off (`g1-t2-04`, p. 61) | Arabic book pp. 15, 17, 30, 32, 61, 62, 63, 76, 78, 108, 109, 124, 149 |
+| Penalty, Match Weather, Team Doctor | Hints named the file “B01”, which tells a child nothing | Changed: “your Arabic book, p. 61”, “p. 22 of your book” | |

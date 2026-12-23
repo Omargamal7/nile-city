@@ -1,6 +1,6 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 23 December 2026, 22:55 Cairo: all 37 lessons and all 15 games are done, with the clubhouse (Checkpoint 24).
+For an agent who has never seen the conversation. Updated on 23 December 2026, 22:50 Cairo: all 37 lessons and all 15 games are done, with the clubhouse (Checkpoint 24).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` once the owner has merged its pull request. **If there is no `midterm/pair.js`, you are on a version from before it.**
@@ -46,8 +46,8 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 3. **The owner tries the game on the real devices.** The full game is one page of 110 MB. In Chromium on a computer slowed down six times it opened in 14 seconds, and the page with the lessons alone (30 MB) in 5. Nobody has tried it on the Lenovo tablet. If it is slow there, use the lessons page, or make the recordings smaller.
 4. **The child's trial.** What it shows is corrected in all lessons.
 5. **The games stage is built.** All 15 games (`midterm/games/`, `midterm/coreGames.*`), the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), and a door from every lesson that has a matching game (`midterm/door.js`). Every game has a picture that shows why an answer is right. In Match Weather, Era Draft, Build-a-Baller and Team Doctor it is chosen by the question's id, so a new question needs its own row there. Left:
-   - **The check of every explanation** against the books (`split/brief-gemini-facts.md`): branch `gemini/facts`. Correct what it finds, after looking at the page yourself, and write the answers in `review/check-decisions.md`.
-   - **One listening page** with all recordings that nobody has heard yet, in the folder of Checkpoint 24. The games stage needed no new recording.
+   - Nothing to build. The explanations of the games were checked against the books (`review/check-decisions.md`, third round).
+   - Waiting for the owner: steps 2, 3 and 4 above, and the two questions under “Open” (third tablet, map lesson).
 
 ## Who holds which branch
 | Branch | Who | What |
@@ -56,7 +56,7 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 | `chatgpt/lesson-check` | ChatGPT, in its chat | Finished: findings on 25 lessons in `handoff/checks/`, two rounds, all answered |
 | `gemini/text-check` | Gemini | Finished: findings on the 12 texts in `handoff/checks-texts/`, all answered |
 | `antigravity/games-plan` | Antigravity | Finished: the plan for the games. The owner chose “Clubhouse with quests” |
-| `gemini/facts` | Gemini | **Open:** checks every explanation in the games against the books. Brief: `split/brief-gemini-facts.md` |
+| `gemini/facts` | Gemini | Finished: the explanations in seven games against the books, all answered. Brief: `split/brief-gemini-facts.md` |
 | `antigravity/clubhouse` | Antigravity | Finished and joined: clubhouse, garden and four games. Brief: `split/brief-antigravity-clubhouse.md` |
 | `chatgpt/games` | ChatGPT | Finished and joined: three games. Brief: `split/brief-chatgpt-games.md` |
 | `gemini/missions` | Gemini | Finished and joined: 88 missions, and a list of questions that give the answer away. Brief: `split/brief-gemini-missions.md` |
@@ -94,6 +94,7 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 - **Long form for the written answer:** «وعلامة نصبه الياء». The Arabic sheet prints that pattern itself on p. 22.
 
 ## Open
+- A map lesson for all the places on pages 1 and 2 of the Social Studies sheet: the owner decides.
 - The owner's answers to the storyboard questions are in the note above them in `review/final-storyboards.md`. Question 5 is asked in the trial. Questions 6 and 7 come later.
 - The model of the third tablet.
 - **Nothing was tested on a real phone or tablet, or with the child.** All tests ran in Chromium on Linux, at the sizes of phones, tablets and laptops. Page 76 of the Ministry Arabic book was checked by the owner, not by me.
