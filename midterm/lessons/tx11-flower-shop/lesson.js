@@ -8,8 +8,8 @@ course({id:'tx11',order:121,title:'Which flower is the best?',label:'حَائِ�
   move:L=>[go(L,'daisy',[0,0],[-152,-96],200,900),go(L,'daisy',[-152,-96],[-152,-22],900,1500)],cues:[[900,L=>at(L,'daisy',-152,-96)],[1500,L=>at(L,'daisy',-152,-22)]]},
  scene:L=>L.full(garden),
  story:[
-  {art:boy(110,120,.95)+girl(230,120,.95),line:'en-tx11S1',say:'ar-tx11S1',words:[['لِكُلِّ إِنْسَانٍ','every person has'],['ذَوْقَهُ الْمُخْتَلِفَ','a different taste']]},
-  {art:[[320,'rose'],[372,'daisy'],[424,'rose'],[476,'daisy']].map(([x,k])=>flower(x,168,k,.9)).join(''),line:'en-tx11S2',say:'ar-tx11S2',words:[['جَمِيعَ الزُّهُورِ','all the flowers'],['لَا تَتَنَافَسُ أَوْ تَتَعَارَكُ','do not compete or fight']]},
+  {art:boy(110,120,.95)+girl(230,120,.95),line:'en-tx11S1',say:'ar-tx11S1',words:[['لِكُلِّ إِنْسَانٍ','every person has'],['ذَوْقُهُ الْمُخْتَلِفُ','a different taste']]},
+  {art:[[320,'rose'],[372,'daisy'],[424,'rose'],[476,'daisy']].map(([x,k])=>flower(x,168,k,.9)).join(''),line:'en-tx11S2',say:'ar-tx11S2',words:[['جَمِيعُ الزُّهُورِ','all the flowers'],['لَا تَتَنَافَسُ أَوْ تَتَعَارَكُ','do not compete or fight']]},
   {art:inside(110,152)+can,line:'en-tx11S3',say:'ar-tx11S3',words:[['نَرْوِيَ الزَّهْرَةَ','we water the flower'],['الَّتِي فِي دَاخِلِنَا','that is inside us']]}
  ],idea:'en-tx11Idea',
  use:{stage:L=>L.full(pitch+goal(280,110,1.7))+layer(L,'b',person(430,150,1.05,1,'#fa684e','#c9412a'))+layer(L,'a',boy(110,150,1.05))+layer(L,'x',ball(160,262,1.1)),set:L=>{at(L,'b',0,0);at(L,'x',0,0)},

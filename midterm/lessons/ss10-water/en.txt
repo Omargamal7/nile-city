@@ -1,5 +1,5 @@
 ss10Guess|A river and a sea are both blue. Can you water your crops from the sea?
-ss10Types|The Nile, Lake Nasser and the rain are fresh water. We drink it, and farms, factories and homes need it. The seas and the lakes in the north are salty.
+ss10Types|The Nile, Lake Nasser and the rain are fresh water. We need it for drinking, farms, factories and homes. The seas and the lakes in the north are salty.
 ss10Keep|So keep waste out of the Nile. At Bahr El-Baqar, used water from farms is cleaned. And at Ain Sokhna, a station takes the salt out of sea water.
 ss10MedQ|Is the Mediterranean Sea fresh water or salty water?
 ss10MedNo|Think of the taste of the sea. What is in it?

@@ -1,5 +1,5 @@
 ss09bGuess|Every home and every stadium needs electricity. Which power never runs out?
-ss09bDirty|Coal, oil and natural gas make smoke when we burn them. And one day, they will run out. So they are called non-renewable.
+ss09bDirty|Coal, oil and natural gas make the air dirty when we burn them. And one day, they will run out. So they are called non-renewable.
 ss09bClean|Sun, wind and falling water are clean, and there is always more. So they are called renewable.
 ss09bCleanQ|Which one is clean and renewable?
 ss09bCleanNo|Coal makes smoke, and it runs out. What comes back every morning?

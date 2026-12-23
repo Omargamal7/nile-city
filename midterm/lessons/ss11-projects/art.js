@@ -13,8 +13,9 @@ const canalSide=`<rect x="280" y="92" width="280" height="208" fill="#f6d591" st
 <rect x="280" y="218" width="280" height="82" fill="#2b7cb3" stroke="${ink}" stroke-width="3"/>
 <rect x="320" y="124" width="82" height="96" fill="#4db7ec" stroke="${ink}" stroke-width="3"/>
 ${ship(361,152,1)}${ship(361,196,-1)}`
-const lanes=(a,b,y,h,w)=>`<g stroke="${ink}" stroke-width="3"><rect x="${a}" y="${y}" width="${w}" height="${h}" fill="#4db7ec"/><rect x="${b}" y="${y}" width="${w}" height="${h}" fill="#4db7ec"/></g>
-<g fill="none" stroke="#fffdf4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M${a+w/2} ${y+34}v-20m-9 9 9-10 9 10"/><path d="M${b+w/2} ${y+h-34}v20m-9-9 9 10 9-10"/></g>`
+// The old canal runs from sea to sea. The new lane (from x=b) leaves it and joins it again, as on the map on page 87.
+const lanes=(a,b,y,h,w)=>`<g stroke="${ink}" stroke-width="3" stroke-linejoin="round"><path d="M${a} ${y}H${a+w}V${y+9}H${b+w}V${y+h-9}H${a+w}V${y+h}H${a}Z" fill="#4db7ec"/><rect x="${a+w}" y="${y+28}" width="${b-a-w}" height="${h-56}" rx="6" fill="#f6d591"/></g>
+<g fill="none" stroke="#fffdf4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M${a+w/2} ${y+34}v-20m-9 9 9-10 9 10"/><path d="M${b+w/2} ${y+h-38}v20m-9-9 9 10 9-10"/></g>`
 const newLane=lanes(320,440,124,96,82)+ship(361,186,1)+ship(481,154,-1)
 const fishTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="24" y="248" width="232" height="34" rx="12" fill="#1f9d63"/><text x="140" y="271" text-anchor="middle" fill="#fff" font-size="19">Birket Ghalioun · fish</text></g>`
 const canalTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="308" y="248" width="224" height="34" rx="12" fill="#152b50"/><text x="420" y="271" text-anchor="middle" fill="#ffd23f" font-size="19">Suez · both ways</text></g>`

@@ -15,7 +15,7 @@
 | Words | From |
 |---|---|
 | Title | Ministry book, printed p. 117 (PDF p. 118), and Arabic sheet, page 26. Only the contents of the book say «بائع الزهور» |
-| The words of the three steps | Ministry book, printed p. 118 (PDF p. 119). In step 2, «جَمِيعَ الزُّهُورِ» and «لَا تَتَنَافَسُ أَوْ تَتَعَارَكُ» stand in two parts of the same sentence |
+| The words of the three steps | Ministry book, printed p. 118 (PDF p. 119). In step 2, «جَمِيعَ الزُّهُورِ» and «لَا تَتَنَافَسُ أَوْ تَتَعَارَكُ» stand in two parts of the same sentence. In the book both openings follow «أَنَّ» and take a fatha («ذَوْقَهُ الْمُخْتَلِفَ», «جَمِيعَ»). Here they stand alone, so they take a damma (found by Gemini) |
 | “Our talents” (أي نُطوِّر مواهبنا وقدراتنا) | Arabic sheet, page 32 |
 | The three questions | Arabic sheet, pages 26 and 32 |
 | The strips | `midterm/bank/ar26.json` 13, `ar32.json` 14 and 15, word for word |

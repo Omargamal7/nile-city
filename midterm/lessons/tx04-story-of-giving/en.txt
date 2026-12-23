@@ -10,7 +10,7 @@ tx04UseYes|Yes. The river left its dark mud there, and the poet makes it a paint
 tx04Fresh|Someone writes: the garden is a rainbow. What does that mean?
 tx04FreshNo|The garden is still on the ground. What do a rainbow and these flowers share?
 tx04FreshYes|Right. It is a picture made of words, just like the loom.
-tx04Means1|The school asks you to explain the first two lines of the poem in your own words.
+tx04Means1|The school asks you to explain the first two lines on this page in your own words.
 tx04Strips|Three parts: the water, the cotton, and the picture.
 tx04Means2|Now find words in the poem that paint a picture.
 tx04Later|Who wrote this poem, and what do you know about him?

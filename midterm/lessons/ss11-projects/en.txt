@@ -1,6 +1,6 @@
 ss11Guess|Egypt is building some very big projects. What are they for?
-ss11Fish|In Kafr El-Sheikh there are huge ponds full of fish. They feed people in Egypt, and the extra fish is sold to other countries.
-ss11Canal|In 2015 a new lane opened beside the Suez Canal. Now ships can sail both ways at once, and the trip takes less time.
+ss11Fish|In Kafr El-Sheikh there are huge ponds full of fish. They are there to feed people in Egypt, and to sell the extra fish to other countries.
+ss11Canal|In 2015 a new lane was dug beside one part of the Suez Canal. Now ships can sail both ways at once, and the trip takes less time.
 ss11CanalQ|Ships from the whole world use it. It joins the Mediterranean Sea and the Red Sea. What is it?
 ss11CanalNo|The Nile is a river. Which one did people dig between two seas?
 ss11CanalYes|Yes. The Suez Canal joins the two seas.

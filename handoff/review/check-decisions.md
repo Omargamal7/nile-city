@@ -28,4 +28,20 @@ ChatGPT checks the lessons it did not write (`handoff/checks/`, branch `chatgpt/
 | ss07 | The Great Pyramid as one of the Seven Wonders was not said | Added to the question about Khufu | Key p. 7 Q8(5) |
 | all | Tasks “not explained yet” | No change now | Each lesson explains one idea. These are single facts, and the revision pages teach them. `notes.md` of each lesson names them |
 
-ChatGPT did not open the Ministry book for any of these. Claude had checked them against the book while building.
+## Second round (evening of 23 December)
+ChatGPT opened the pages of the Ministry book for its first 20 reports and checked `ss08` to `ss11`. Gemini checked the 12 texts against the reviewed transcript of the sheet and 15 pages of the book. No school answer was wrong.
+
+| Lesson | Finding | Decision | Why |
+|---|---|---|---|
+| tx11 | «ذَوْقَهُ الْمُخْتَلِفَ» and «جَمِيعَ الزُّهُورِ» have a fatha only because they follow «أَنَّ» in the book. Alone they need a damma | Changed, recorded again | Book p. 118, looked at again |
+| tx11 | “I come!” is not natural English | Changed: “I’m coming!” | |
+| tx04 | The page starts at the third line of the poem, so “the first two lines of the poem” is wrong | Changed: “the first two lines on this page” | Sheet p. 11, looked at again |
+| tx03 | Page 26 was not given to the checker | Checked by Claude: the words are as in the book | Book p. 26 |
+| ss09a | Mining is not only “deep” | Changed: “under the ground” | Book p. 70 |
+| ss09b | “Smoke” does not fit natural gas | Changed: “make the air dirty” | Book pp. 71, 72 |
+| ss10 | “We drink it” could mean straight from the river | Changed: “We need it for drinking” | Key p. 5 Q5(3) |
+| ss11 | Selling the extra fish is an aim | Changed | Book p. 85 |
+| ss11 | The new lane is not a second canal from sea to sea | Picture and line changed | Map in the book, p. 87 |
+| ss01, ss02, ss03d | Repeated from the first round | Already changed | |
+| ar05, ar09, ss08 | Known differences between the sheet, the key and the book | No change | The lessons follow the sheet |
+| all | Places on the map: practice | No change now | The revision pages have the maps. **An idea for a later lesson: one map lesson for all the places on pages 1 and 2 of the Social Studies sheet** |
