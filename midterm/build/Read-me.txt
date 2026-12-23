@@ -2,7 +2,7 @@ NILE CITY   /   GRADE 5   /   MID-YEAR REVISION
 
 Extract the ZIP. Open index.html in a browser. The game and narration are inside the HTML file. The PDFs are optional printable copies.
 
-Choose Learn Mode for the two lessons. The Arabic lesson about two people or things (المثنّى) is new. It has three short screens, then a door into Kit Room, then the school question on paper, and a check that opens on a later day. Small links on Arabic pages 13 and 17 open it too. The weather lesson is still the older version and will be replaced. Use Learning notes to see first attempts and where help was needed. Learn Mode keeps a separate record.
+Choose Learn Mode for the 37 lessons: 22 for Arabic (rules, spelling and writing, reading texts) and 15 for Social Studies. Each has up to three short screens, then the school question on paper, and a check that opens on a later day. The lesson about two people or things (المثنّى) has a door into Kit Room, and the weather lesson has one into Match Weather. Before your child hears the new Arabic recordings, an adult should go through the listening list. Use Learning notes to see first attempts and where help was needed. Learn Mode keeps a separate record.
 
 Choose Exam Mode for all school pages. Choose Arabic or Social Studies, then a page. Listen to the idea, try the mini activity, open the worked example and play a short round. Look at Sheet to see the original text or map. Arabic page 1 is the cover. The three Listening stories come from the Arabic textbook, PDF pages 147–149. For the previous games choose 15 games.
 
@@ -12,4 +12,4 @@ The Arabic answers are suggestions based on the school exercises and textbook. U
 
 Keep the same file location, browser and player slot for local progress. Clearing local data can erase it. The two player slots are for convenience and use no names or passwords. The original games and mid-year review track progress separately.
 
-For a smaller download use Nile-City-Two-Lessons.html by itself. This separate file contains just Learn Mode, the two lessons with their recordings, and Kit Room. It has separate local notes. Stay with the same file for the later check. Neither file requires a microphone. An English meaning is marked separately from a concept clue. Audio playback does not affect the record.
+For a smaller download use Nile-City-Two-Lessons.html by itself. This separate file contains just Learn Mode, all the lessons with their recordings, and Kit Room. It has separate local notes. Stay with the same file for the later check. Neither file requires a microphone. An English meaning is marked separately from a concept clue. Audio playback does not affect the record.

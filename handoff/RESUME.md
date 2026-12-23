@@ -1,6 +1,6 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 23 December 2026, when all lessons but one were built (Checkpoint 23).
+For an agent who has never seen the conversation. Updated on 23 December 2026, when all 37 lessons were built (Checkpoint 23).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` once the owner has merged its pull request. **If there is no `midterm/pair.js`, you are on a version from before it.**
@@ -9,9 +9,9 @@ Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
 1. Build the Arabic pair lesson, المثنى. **Built. The owner approved the Arabic on 23 December.**
 2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Built on 23 December, all of it.**
-3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **All built except المشروعات القومية (`ss11`), which Antigravity is building.** No stop for the child's trial, no stop between lessons.**
+3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **All 37 built.** No stop for the child's trial, no stop between lessons.**
 4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
-5. A plan for the 15 games. The owner has not said when. Do not start it.
+5. A plan for the 15 games. **Antigravity writes it since the evening of 23 December, as a plan only,** on the branch `antigravity/games-plan`, folder `handoff/games-plan/`: which game fits which lesson, a review of the 15 games, and ideas for rewards. Nothing in the games changes until the owner says go.
 
 ## Finished
 | What | Where |
@@ -19,7 +19,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 | **The Arabic pair lesson**, playable. It has three short screens, a door into Kit Room, the school question, and a check on another day | `midterm/pair.js`, `pair.css`, `pairArt.js`. Its test: `midterm/qa/pairtest.py` |
 | **The weather and climate lesson**, playable, with its door into Match Weather | `midterm/lessons/ss03-weather/`. Its tests: `midterm/qa/lessontest.py ss03`, `midterm/qa/weatherdoor.py` |
 | A small lesson about day and night. The owner listened to its recordings on 23 December: good | `midterm/lessons/ss03b-daynight/` |
-| **All the other lessons**: Arabic rules, spelling and writing (`ar01` to `ar10`), Social Studies (`ss01` to `ss10`) and the 12 texts (`tx01` to `tx12`) | `midterm/lessons/`, one folder each. The list: `handoff/lessons-list.md` |
+| **All the other lessons**: Arabic rules, spelling and writing (`ar01` to `ar10`), Social Studies (`ss01` to `ss11`) and the 12 texts (`tx01` to `tx12`) | `midterm/lessons/`, one folder each. The list: `handoff/lessons-list.md` |
 | Small links to the pair lesson on Arabic exam pages 13 and 17 | `midterm/revision.js` |
 | **The two final storyboards** | `review/final-storyboards.md` |
 | Every spoken line, and every Arabic phrase with its source | `review/final-voice-lines.json`, `review/final-arabic-list.json` |
@@ -33,16 +33,16 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 
 ## Left
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
-2. **The last Social Studies lesson, المشروعات القومية.** Antigravity builds it (`ss11`). Claude checks it against the key and the book, records it and takes it in.
+2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
 3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 23.
 4. **The findings of the two checkers.** ChatGPT writes to `handoff/checks/` (branch `chatgpt/lesson-check`), Gemini to `handoff/checks-texts/` (branch `gemini/text-check`). Claude checks each finding against the source and decides. Decisions so far: `handoff/review/check-decisions.md`.
 5. The child tries the lessons, on his own devices, and again on another day.
 6. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing. Propose a smaller version first: the five games that follow the two lessons (Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather). Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
 
 ## Exact next step
-1. `git fetch origin`. If `antigravity/social-studies` holds a finished `ss11` folder, check it (key, book, `python3 midterm/qa/lessontest.py ss11 pictures`, look at the pictures), record it and take it in.
-2. Read new findings in `handoff/checks/` and `handoff/checks-texts/` on the two check branches and fix what a source proves.
-3. Then a small checkpoint with both. After that the lessons are finished: ask the owner what comes next. Do not start the 15 games.
+1. `git fetch origin` and read new findings in `handoff/checks/` (branch `chatgpt/lesson-check`: now the pages of the Ministry book, and `ss08` to `ss11`) and `handoff/checks-texts/` (branch `gemini/text-check`). Compare each one with its source, fix what is proved, write the decision into `handoff/review/check-decisions.md`, record changed lines again, test those lessons.
+2. Then a small checkpoint. The lessons are finished then, apart from what the listening and the child's trial show.
+3. The owner decides about the games after reading `handoff/games-plan/`. Do not edit that folder and do not change a game before that.
 
 ## The owner's rules
 - **The game stays unchanged** until the owner says go. Without a go, write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.

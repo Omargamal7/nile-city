@@ -10,7 +10,7 @@ ss03cEqNo|That is the middle line. It gives spring or autumn.
 ss03cPutYes|Yes. The light is far from Egypt, so it is winter.
 ss03cAfter|Now it is spring. The Earth travels three more months. What comes next?
 ss03cAfterNo|Follow the trip. Winter, spring, and then?
-ss03cDone|The Earth goes around the Sun, and the seasons take turns.
+ss03cDone|The Earth goes around the Sun, and it always leans the same way. So the seasons take turns.
 ss03cFresh|The straight light lands on the line that crosses Egypt. Which season is it there?
 ss03cFreshNo|In winter the straight light is far away from Egypt, in the south.
 ss03cFreshYes|Yes. Straight light on Egypt means summer.

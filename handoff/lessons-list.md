@@ -19,7 +19,7 @@ Both sheets cover the whole of term 1. The Arabic cover says «الفصل الد
 | 2 | مصر في عصري البطالمة والرومان | 58–63 | 3, 4, 5, 6 | Built: `ss08` |
 | 3 | الثروة المعدنية ومصادر الطاقة | 68–75 | 1 to 7 | Built: `ss09a` (minerals), `ss09b` (energy) |
 | 3 | موارد المياه | 76–82 | 1, 2, 3, 4, 5, 7 | Built: `ss10` |
-| 3 | المشروعات القومية (رؤية مصر للمستقبل) | 83–90 | 1, 2, 3, 7 | Antigravity is building it: `ss11` |
+| 3 | المشروعات القومية (رؤية مصر للمستقبل) | 83–90 | 1, 2, 3, 7 | Built: `ss11` |
 
 Answers: the printed key, `midterm/Social-Studies-Key.pdf`.
 
@@ -50,7 +50,7 @@ The sheet also asks for things that are not a title in this book's contents: tur
 Answers: the Arabic sheet has no printed key. `Begoodboy/grade-5/arabic/M01…model-answers-zakroly.pdf` is the same assessment book with the answers written in by hand. It is not an official key. Use it to compare, and flag every difference.
 
 ## What exists today (23 December 2026)
-Every topic in the two tables has its explanation, except المشروعات القومية, which Antigravity is still building. The 12 texts are `tx01` to `tx12`, in the order of the first Arabic table. What each lesson covers, and what it leaves to the revision pages, stands in its own `notes.md`.
+Every topic in the two tables has its explanation: 37 lessons, 22 for Arabic and 15 for Social Studies. The 12 texts are `tx01` to `tx12`, in the order of the first Arabic table. What each lesson covers, and what it leaves to the revision pages, stands in its own `notes.md`.
 
 **Who builds which lesson:** `handoff/split/the-split.md`.
 

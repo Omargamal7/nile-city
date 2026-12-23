@@ -1,7 +1,7 @@
 ss03dGuess|It is one summer day in Egypt. One child stands by the sea. One child stands in the desert. Who is hotter?
 ss03dPick|Visit three places on the same summer day. Watch the thermometer.
 ss03dSea|Near the sea, the water keeps the air mild.
-ss03dDesert|Far from the sea, it gets very hot. And it almost never rains.
+ss03dDesert|Far from the sea, summer is very hot. And it almost never rains.
 ss03dMount|High on the mountain, it is cooler. In winter it can even snow here.
 ss03dStrip|Now give places with the same climate one colour. A thin strip in the north, by the sea, is mild and gets rain in winter.
 ss03dRest|Almost all the rest is hot desert.
@@ -10,7 +10,7 @@ ss03dFarmNo|It almost never rains there. Look at the plants.
 ss03dFarmYes|Yes. The north gets rain in winter.
 ss03dSix|This is number six, from your map question. Which climate region is it in?
 ss03dSixNo|The Mediterranean region is only the thin green strip by the sea.
-ss03dDone|North strip, mild and rainy in winter. All the rest, hot desert.
+ss03dDone|The north strip is mild, with rain in winter. The rest is desert, with very hot summers.
 ss03dFresh|This is Aswan, in the south. Very hot in summer, and almost no rain. Which region is it in?
 ss03dFreshNo|The sea is far away from Aswan.
 ss03dMeans|Look at the map. Number six is a climate region. Which one?

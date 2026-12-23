@@ -2,7 +2,7 @@ ss02Guess|These tall mountains rise beside the Red Sea. What built them?
 ss02Crack|Deep underground, huge cracks break the rock. One block drops down, and the other shoots up to become mountains.
 ss02Carve|On top, outside forces get to work. Rainwater carves dry valleys, and wind piles sand into dunes.
 ss02How|What formed the Red Sea Mountains?
-ss02HowNo|Wind only moves loose sand. Mountains need strong cracks pushing solid rock up from inside.
+ss02HowNo|Wind piles up loose sand. These mountains are solid rock. What pushed them up from inside?
 ss02HowYes|Right, cracking movements deep underground pushed them up.
 ss02Peak|Which one is the highest mountain peak in the Eastern Desert?
 ss02PeakNo|Wadi El-Arish is a flat dry valley in Sinai. Pick the mountain name.

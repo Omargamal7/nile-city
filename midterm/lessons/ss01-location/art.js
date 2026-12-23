@@ -28,7 +28,7 @@ const lonLines=`<g clip-path="url(#ss01c)" fill="none">
 <path d="M280 32Q354 150 280 268" stroke="#ffffff" stroke-width="3" opacity=".55"/>
 <path d="M280 32Q166 150 280 268" stroke="#ffffff" stroke-width="3" opacity=".4"/>
 <path d="M280 32Q394 150 280 268" stroke="#ffffff" stroke-width="3" opacity=".4"/>
-<path d="M262 32V268" stroke="#79e2c1" stroke-width="7"/>
+<path d="M280 32Q244 150 280 268" stroke="#79e2c1" stroke-width="7"/>
 </g>`
 const lonLabels=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none">
 <rect x="14" y="135" width="134" height="30" rx="12" fill="#79e2c1"/><text x="81" y="156" text-anchor="middle" fill="${ink}" font-size="21">Greenwich</text>
@@ -38,5 +38,5 @@ const lonLabels=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600"
 const pin=`<g transform="translate(290 100)"><path d="M0 0C-10-12-10-24 0-24S10-12 0 0Z" fill="#ffd23f" stroke="${ink}" stroke-width="3"/><circle cy="-14" r="4" fill="${ink}" stroke="none"/></g>`
 const cancerGlow=`<g clip-path="url(#ss01c)" fill="none"><ellipse cx="280" cy="108" rx="112" ry="13" stroke="#ffffff" stroke-width="12" opacity=".75"/><ellipse cx="280" cy="108" rx="112" ry="13" stroke="#ff5252" stroke-width="6" stroke-dasharray="10 6"/></g>`
 const eqGlow=`<g clip-path="url(#ss01c)" fill="none"><ellipse cx="280" cy="150" rx="119" ry="15" stroke="#ffffff" stroke-width="10" opacity=".45"/><ellipse cx="280" cy="150" rx="119" ry="15" stroke="#ffd23f" stroke-width="6"/></g>`
-const greenGlow=`<g clip-path="url(#ss01c)" fill="none"><path d="M262 32V268" stroke="#ffffff" stroke-width="11" opacity=".45"/><path d="M262 32V268" stroke="#79e2c1" stroke-width="7"/></g>`
+const greenGlow=`<g clip-path="url(#ss01c)" fill="none"><path d="M280 32Q244 150 280 268" stroke="#ffffff" stroke-width="11" opacity=".45"/><path d="M280 32Q244 150 280 268" stroke="#79e2c1" stroke-width="7"/></g>`
 const egyptTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="700" stroke="none"><rect x="14" y="64" width="106" height="30" rx="12" fill="#fa684e"/><text x="67" y="85" text-anchor="middle" fill="#fff" font-size="16">Egypt</text><path d="M120 82L272 104" stroke="#fa684e" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g>`
