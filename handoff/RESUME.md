@@ -11,7 +11,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Built on 23 December, all of it.**
 3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **All 37 built.** No stop for the child's trial, no stop between lessons.**
 4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
-5. A plan for the 15 games. **Antigravity writes it since the evening of 23 December, as a plan only,** on the branch `antigravity/games-plan`, folder `handoff/games-plan/`: which game fits which lesson, a review of the 15 games, and ideas for rewards. Nothing in the games changes until the owner says go.
+5. **The games stage, open since 23 December, 21:33 Cairo.** Every lesson opens its game at its own questions. The games are repaired and show why an answer is right. Missions, a clubhouse and a block garden reward him.
 
 ## Finished
 | What | Where |
@@ -37,7 +37,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 23.
 4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
 5. The child tries the lessons, on his own devices, and again on another day.
-6. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing. Propose a smaller version first: the five games that follow the two lessons (Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather). Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
+6. The games stage, below.
 
 ## Exact next step
 The owner may hand the work to another Claude (Duet) when the usage runs out. Everything is pushed after each step, so start from the newest commit of `cli/project-thread-dj7p8n` (pull request 2). `git log` says which of these steps are done.
@@ -46,7 +46,11 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 23: 339 recordings, about 20 minutes). Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
 3. **The owner tries the game on the real devices.** The full game is one page of 110 MB. In Chromium on a computer slowed down six times it opened in 14 seconds, and the page with the lessons alone (30 MB) in 5. Nobody has tried it on the Lenovo tablet. If it is slow there, use the lessons page, or make the recordings smaller.
 4. **The child's trial.** What it shows is corrected in all lessons.
-5. **The games.** The owner's direction (23 December, evening): tie each lesson to its matching game, then make the game more interesting and rewarding, like an RPG where he earns things and moves up. **Planned first. No game changes before the owner says go.** Two are tied already: the pair opens Kit Room, the weather opens Match Weather.
+5. **The games stage.** The base is the commit “Base for the games stage”. How a framed game works: `midterm/games/README.md`. Left, in this order:
+   - Take over the three branches below, one folder or file at a time (`git checkout origin/<branch> -- <file>`), run each test, look at the pictures.
+   - Claude's own part: `tryouts.html` (Kit Room, Word Mine, Egypt Craft, Time Glitch), the three games inside the main page (Film Studio, Nile Diner, Rescue Egypt), `midterm/door.js`, the `games:[…]` line in each lesson (the matches are in `handoff/games-plan/lesson-to-game.md` on `antigravity/games-plan`), a save code for everything (`NC2-`; the old `NC1-` still opens), the clubhouse in the real page.
+   - `ss03` still opens Match Weather in its own older way. Change it to `games:[…]` when that game has `club.pick`.
+   - Full build, all tests, Checkpoint 24, and one listening page with all recordings (339 waiting, and every new one).
 
 ## Who holds which branch
 | Branch | Who | What |
@@ -55,11 +59,14 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 | `chatgpt/lesson-check` | ChatGPT, in its chat | Finished: findings on 25 lessons in `handoff/checks/`, two rounds, all answered |
 | `gemini/text-check` | Gemini | Finished: findings on the 12 texts in `handoff/checks-texts/`, all answered |
 | `antigravity/games-plan` | Antigravity | The plan for the games is written: `handoff/games-plan/`. The owner reads it and decides |
+| `antigravity/clubhouse` | Antigravity | **Open:** clubhouse, garden, then four games. Brief: `split/brief-antigravity-clubhouse.md` |
+| `chatgpt/games` | ChatGPT | **Open:** three games. Brief: `split/brief-chatgpt-games.md` |
+| `gemini/missions` | Gemini | **Open:** missions, and a list of questions that give the answer away. Brief: `split/brief-gemini-missions.md` |
 | `antigravity/social-studies` (pull request 4) | Antigravity | Finished. All ten lessons are already in pull request 2, corrected. Do not merge it: its versions are older |
 | `chatgpt/arabic-texts` (pull request 5) | ChatGPT | Finished. The drafts of the 12 texts, used for `tx01` to `tx12` |
 
 ## The owner's rules
-- **The game stays unchanged** until the owner says go. Without a go, write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.
+- **The owner's go for the games** came on 23 December, 21:33 Cairo, and at 21:38: “you can take any decision you want, since it's gonna be on a branch”. The Arabic question bank and Exam Mode stay as they are.
 - **Stop before each new stage** (not between the lessons: the owner lifted that on 23 December), and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
 - **Three tools, never the same file** (23 December): `handoff/split/the-split.md`. Claude itself works as one agent in one thread. For more, say how many, which effort level and why, and wait for a yes.
 - **Nobody but the owner merges into `main`.** Claude takes the finished folders of the other tools into its own branch, after checking them.
@@ -68,11 +75,11 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 - **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-24.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
 - **The explanations:** pure explanation before the games, never a 16th game. The core idea in 3 screens or fewer and about 2 minutes. Animated, and every movement teaches. The Arabic grows step by step. They lead to him writing the school answer. The school question and the next-day check come after the game. Cut what does not teach the one idea.
 - **He must never get stuck.** Two fresh tasks at most. Then the answer with its reason, the door opens, and it is saved as “with help”. Tapping without thinking never counts as “alone”.
-- **No coins, shop, characters or rooms yet.**
+- **Only the games pay.** No coins in lessons or Exam Mode. Nothing he has can be lost, no chance boxes, no deadlines.
 - **Sources, in order:** the revision sheet and its key, then the Ministry book, then the answer guide as support only. Never add the guide's questions to Exam Mode. If they disagree, list it and ask. Never choose silently.
 - **Weather and climate:** weather is a short time (a day, a week or a month). Climate is a long time (a season or a year). Teach “short time” and “long time” in the sheet's wording. Never mark “a season or a year” as wrong. Keep the wall. Never say climate must be “many years”. Say the longer we record, the clearer the pattern. Match Weather's definition stays.
 - **His devices:** Nothing Phone 2, Lenovo Tab M10 HD (2nd Gen), one more 10-inch tablet (model to come) and a MacBook Air 6,2 that runs Linux. Android and Linux only, in Chrome. No macOS, Safari, iPhone or iPad.
-- **The door opens the matching part of the game.** From the menu, the game itself stays as it is.
+- **The door opens the matching part of the game.** From the menu he plays the whole game.
 - **«المديرين» is read as two.** The question bank stays exactly as it is.
 - **The pair lesson comes before page 17** and teaches only the pair. The masculine plural is a later question for the owner.
 - **No guessing.** Every claim needs a file, a page, a test or an official or community source. Mark what cannot be confirmed. Never invent Arabic or a school answer.

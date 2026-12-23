@@ -48,12 +48,20 @@ sub('function home(){','function originalCity(){')
 sub('onclick="openStory(\'penalty-shootout\')">${icon(\'next\',20)} Try a penalty kick','onclick="home()">${icon(\'back\',20)} Midterm')
 sub('const tracks={','const tracks='+dump(audio)[:-1]+',')
 sub('Nile City Club · Grade 5</title>','Nile City Midterm · Grade 5</title>')
-from pilot_build import kit_room,match_weather,lesson_css,pilot_sources
+from pilot_build import bundles,lesson_css,pilot_sources
 sub('</style></head>',files('revision.css labAR.css labSS.css pilot.css pair.css')+lesson_css()+'</style></head>')
 sub("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor")
 sub('function notebook(){','function notebook(){if(document.querySelector(".revision")){if(["learn","pilot"].includes(rView))pilotNotes();else midReport();return}')
 sub('onclick="home()">${icon(\'back\')} Nile City','onclick="originalCity()">${icon(\'back\')} Nile City')
-kit_room();match_weather()
+# The framed games come from midterm/games now, not from the frozen file.
+mark='},bundles={';at=base.index(mark)+len(mark)-1;assert base.count(mark)==1
+old,end=json.JSONDecoder().raw_decode(base[at:]);new=bundles();assert old.keys()==new.keys()
+base=base[:at]+dump(new)+base[at+end:]
+def swap(name,source):
+ # Puts a new function in the place of an old one.
+ global base
+ head='\nfunction '+name+'(';assert base.count(head)==1,name
+ a=base.index(head);b=re.compile(r'\n(?=function |const |let |window\.|//|\n)').search(base,a+len(head));base=base[:a]+'\n'+source+base[b.start():]
 data='const revCards='+dump(cards)+',revBank='+dump(bank)+',revSheets='+dump(papers)+',revRadio='+dump(stories)+';\n'
 sub('\nhome()\n</script>','\n'+data+files('labAR.js labSS.js revision.js')+'\n'+pilot_sources(audio)+'\nhome()\n</script>')
 out=r/'build'/'index.html'

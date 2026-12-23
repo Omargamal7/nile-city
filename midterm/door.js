@@ -1,0 +1,46 @@
+// The way into the games. Every framed game is opened here: from the menu as a whole, or from a lesson at the questions that belong to it.
+// A game cannot reach the page or its storage. It sends messages, and each message is checked here.
+const clubFrames=new WeakMap()
+// o={start,part,saved,on}: which game of the pack, the questions of a lesson, its saved text, and what to do with each message.
+function clubOpen(frame,name,{start=name,part=null,saved=null,on}){
+ const js=x=>JSON.stringify(x).replace(/</g,'\\u003c')
+ clubFrames.set(frame,{on,game:start})
+ frame.srcdoc=bundles[name].replace('<head>',()=>`<head><script>
+ const clubStart=${js(start)},clubPart=${js(part)},clubSound=${shelf().sound!==false},clubExit=()=>parent.postMessage({event:'return'},'*');
+ let clubValue=${js(saved)};
+ const clubStore={getItem:()=>clubValue,setItem:(_,value)=>{clubValue=value;parent.postMessage({event:'progress',value},'*')}};
+ <\/script>`)
+}
+window.addEventListener('message',e=>{
+ const frame=[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source),door=frame&&clubFrames.get(frame),m=e.data
+ if(!door||!m||typeof m!=='object')return
+ if(m.event==='sound'){shelf().sound=m.on===true;saveClub();return}
+ if(m.event==='progress'){
+  if(typeof m.value!=='string'||m.value.length>600000)return
+  try{const v=JSON.parse(m.value);if(v&&typeof v==='object'&&!Array.isArray(v))door.on.progress?.(m.value,v)}catch{}
+  return
+ }
+ if(m.event==='answer'&&typeof m.id==='string'&&/^[\w-]{1,40}$/.test(m.id)&&typeof m.right==='boolean')clubBank.answer({game:door.game,id:m.id,right:m.right,help:m.help===true,ms:Number(m.ms)||0})
+ if(m.event==='done')clubBank.done({game:door.game})
+ if(['return','school','done'].includes(m.event))door.on[m.event]?.(m)
+})
+
+// ---------- From a lesson. games:[{game:'penalty-shootout',items:['g1-t1-01',…],label:'المفعول به'}] in the lesson's own file.
+const clubNames={'penalty-shootout':'Penalty Shootout','plural-crafting':'Plural Crafting','spot-the-foul':'Spot the Foul','egypt-treasure-map':'Treasure Map','era-draft-league':'Era Draft League','match-weather-report':'Match Weather','build-a-baller':'Build-a-Baller','team-doctor':'Team Doctor',kit:'Kit Room',mine:'Word Mine',egypt:'Egypt Craft',glitch:'Time Glitch',film:'Film Studio',cafe:'Nile Diner',pilot:'Rescue Egypt'}
+const clubPack=k=>Object.hasOwn(bundles,k)?k:'tryouts'
+const lessonGames=o=>(o.games||[]).filter(g=>!['film','pilot'].includes(g.game)||!pilotSmall)
+function lessonDoor(o){
+ const L=o.L,list=lessonGames(o)
+ L.keep(d=>{d.at='door'});lessonPath.length=0;pairBeat=null
+ pairScreen(3,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<div class="pkLines"><div class="pkBigText">Now use it in ${list.length>1?'a game':clubNames[list[0].game]}.</div></div><p class="pkSay" role="status"></p><div class="pkDo"></div>`,'pkDoor')
+ pairOne('.pkDo').innerHTML=`<div class="pkMenu">${list.map((g,i)=>revBtn(clubNames[g.game]+(L.data.played?.[i]?' ✓':'')+' '+icon('next',19),`lessonGame('${o.id}',${i})`,i?'pill':'pill primary')).join('')}${revBtn('School question',`lessonStart('${o.id}','q1')`,'link tiny')}</div>`
+}
+function lessonGame(id,i){
+ const o=lessons[id],L=o.L,g=lessonGames(o)[i],keep=change=>L.keep(change)
+ keep(d=>{d.door??=today();d.at='door'})
+ const over=()=>{keep(d=>{(d.played??={})[i]??=today()});L.to(o.school?.length?'q1':'menu')}
+ if(g.game==='film'||g.game==='pilot'){clubCore(g,over);return}
+ revMain('pilot',`<section class="pair pkRoom"><iframe title="${clubNames[g.game]}" sandbox="allow-scripts"></iframe></section>`,o.subject)
+ clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:g.items,label:g.label||clubNames[g.game]},saved:L.data.games?.[i]||null,on:{
+  progress:value=>keep(d=>{(d.games??={})[i]=value}),return:()=>L.to('door'),school:over}})
+}

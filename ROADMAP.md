@@ -1,5 +1,7 @@
 # Nile City · Grade 5 teaching roadmap
 
+**Current stage, 23 December 2026, evening: the games** (phases 3 and 5, by the owner's go at 21:33 Cairo). Who builds what: `handoff/split/the-split.md`.
+
 **Current checkpoint 23.** All 37 lessons of both revision sheets are built, starting from the two pilots. The work is on the explanations: phases 1, 2 and 4. The revised method and both final storyboards are written (23 December 2026, `handoff/review/final-storyboards.md`). **Changed by the owner on 23 December:** after the weather lesson the other lessons of both sheets followed at once, without waiting for the child's trial. The list and the order are in `handoff/lessons-list.md`. The trial (phase 3) is still to come, and its findings go back into every lesson. Antigravity is writing the plan for the 15 games (`handoff/games-plan/` on its branch `antigravity/games-plan`). It is a plan only. No game changes until the owner says go.
 
 **What counts as success?** The learner can tell someone why the idea matters, use it in a new situation and start a school answer in Arabic without seeing the model first. Record help separately. A correct tap by itself tells us very little.

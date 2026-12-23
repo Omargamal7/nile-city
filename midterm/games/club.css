@@ -1,0 +1,27 @@
+/* Shared by the eight games that have their own frame design: one slim bar in place of their headers, so that the picture, the question and the answers fit on one screen. */
+#clubBar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;height:46px;padding:0 max(8px,env(safe-area-inset-left));background:#0c1622;color:#fff;border-bottom:2px solid #ffffff2b;direction:ltr;font:700 14px/1.1 system-ui,Roboto,"Segoe UI",sans-serif}
+#clubBar button{appearance:none;border:0;border-radius:18px;background:#ffffff1f;color:#fff;font:inherit;min-height:36px;min-width:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap}
+#clubBar button:hover{background:#ffffff38}#clubBar button:focus-visible{outline:3px solid #ffd966;outline-offset:2px}
+#clubBar .cbDots{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px}
+#clubBar .cbDots i{flex:0 1 14px;min-width:4px;height:9px;border-radius:5px;background:#ffffff30}
+#clubBar .cbDots i.now{background:#ffd966;height:13px}#clubBar .cbDots i.yes{background:#4ade80}#clubBar .cbDots i.no{background:#fb923c}
+#clubBar .cbScore{min-width:34px;text-align:center;font-variant-numeric:tabular-nums;color:#ffd966;font-size:16px}
+#clubBar .cbLabel{overflow:hidden;text-overflow:ellipsis}
+dialog.cbPanel{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px);background:#122131;color:#fff;box-shadow:0 20px 60px #000a}
+dialog.cbPanel::backdrop{background:#050b14b8}
+.cbPanel>header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#122131;padding:12px 16px;font:800 18px/1.2 system-ui,Roboto,sans-serif;z-index:2;direction:ltr}
+.cbPanel>header button{appearance:none;border:0;border-radius:50%;width:42px;height:42px;background:#ffffff24;color:#fff;font:800 20px/1 system-ui;cursor:pointer}
+.cbPanel>div{padding:0 16px 18px;display:grid;gap:12px}
+.cbPanel :is(.tier-bar,.tier-nav,.tier-row){display:grid!important;grid-template-columns:1fr!important;gap:10px}
+.cbPanel :is(.toolbar,.toggle-row,.controls-nav,.controls){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.cbGone{display:none!important}
+/* The bars of the outer page and of the game together take about 100 pixels, so nothing else may stand above the picture. */
+body.club{min-height:100dvh}
+body.club{padding-bottom:78px}
+body.club .cbNext{position:fixed;z-index:50;bottom:max(10px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(420px,calc(100vw - 24px));min-height:54px;margin:0;box-shadow:0 6px 26px #000b}
+.cbSchool{appearance:none;border:0;border-radius:26px;background:#ffd966;color:#172e4d;font:800 18px/1.2 system-ui,Roboto,sans-serif;min-height:52px;padding:10px 24px;cursor:pointer;width:100%;margin:10px 0}
+.cbFly{position:fixed;z-index:70;left:0;top:0;pointer-events:none;font-size:30px;line-height:1;will-change:transform}
+.cbLand{animation:cbLand .5s ease-out}@keyframes cbLand{0%{transform:none}35%{transform:scale(1.14) translateY(3px)}100%{transform:none}}
+.cbEnd{color:#ffd966;font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.32em}
+@media(max-width:600px){#clubBar{gap:6px;font-size:13px}#clubBar button{padding:0 9px}#clubBar .cbWide{display:none}}
+@media(prefers-reduced-motion:reduce){.cbLand{animation:none}}

@@ -1,0 +1,4 @@
+[
+{"id": "any-row-2", "game": "*", "kind": "row", "n": 2, "title": "Two in a row", "tell": "Get 2 right answers in a row in any game.", "give": {"coins": 10}, "daily": true},
+{"id": "pen-row-3", "game": "penalty-shootout", "kind": "row", "n": 3, "title": "Hat-trick", "tell": "Score 3 in a row in Penalty Shootout.", "give": {"coins": 15, "thing": "match-ball"}}
+]

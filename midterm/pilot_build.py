@@ -9,27 +9,22 @@ def get(path):
   assert re.fullmatch('[A-Za-z0-9]+',k) and k not in table,(str(path),k)
   table[k]=v
  return table
-def kit_room():
- # Kit Room as it is in the frozen game. pair.js opens it at the pair, and needs these two places exactly once.
- game=bundle('tryouts')
- for place in ('if (clubStart) { startGame(clubStart); return; }',"'Referee time'"):assert game.count(place)==1,place
- return game
-def match_weather():
- # The weather lesson opens Match Weather at its five weather questions, and needs these places as they are.
- game=bundle('match-weather-report')
- assert game.count('  renderSeasonsChips(null);\n  startTier(1);\n})();')==1
- assert re.findall(r'id: "(mwr-t1-0[1-5])"',game)==['mwr-t1-0'+str(i) for i in range(1,6)]
- return game
-def bundle(name):
- base=(r.parent/'Nile-City-Club-Grade-5.html').read_text()
- mark='},bundles={'
- assert base.count(mark)==1
- return json.JSONDecoder().raw_decode(base[base.index(mark)+len(mark)-1:])[0][name]
+def bundles():
+ # The framed games. Their source is midterm/games/<name>.html; club.js and club.css are shared and go into the head of each.
+ out={}
+ for p in sorted((r/'games').glob('*.html')):
+  game=p.read_text()
+  assert game.count('<head>')==1 and game.count('</head>')==1,p.name
+  assert not re.search(r'https?://(?!www\.w3\.org)|\bfetch\(|\beval\(|<script src',game),(p.name,'no network, no eval')
+  out[p.stem]=game.replace('</head>','<style>'+(r/'games'/'club.css').read_text()+'</style>\n<script>'+(r/'games'/'club.js').read_text()+'</script></head>')
+ # pair.js opens Kit Room at the pair, and needs these two places exactly once.
+ for place in ('if (clubStart) { startGame(clubStart); return; }',"'Referee time'"):assert out['tryouts'].count(place)==1,place
+ return out
 def lesson_folders():
  # Every folder in midterm/lessons is one lesson. A folder whose name starts with _ is left out, except with LESSON_EXAMPLE=1.
  return [p for p in sorted((r/'lessons').iterdir()) if p.is_dir() and (p/'lesson.js').exists() and (p.name[0]!='_' or os.getenv('LESSON_EXAMPLE'))]
 def lesson_css():
- out=(r/'rule.css').read_text()
+ out=(r/'rule.css').read_text()+((r/'clubhouse'/'house.css').read_text() if (r/'clubhouse'/'house.css').exists() else '')
  for p in lesson_folders():
   if (p/'lesson.css').exists():
    css=(p/'lesson.css').read_text();mine='.L-'+lesson_id(p)
@@ -43,7 +38,10 @@ def pilot_sources(audio,small=False):
  en,ar=get(r/'pilot'/'lines.txt'),get(r/'pilot'/'arabic.txt')
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','lesson.js','ruleKit.js','textKit.js')]
+ js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','lesson.js','door.js','ruleKit.js','textKit.js')]
+ # The clubhouse: things and missions are data, the rest is drawn by houseArt.js, garden.js and house.js.
+ js.insert(0,'const clubThings='+json.dumps(json.loads((r/'clubhouse'/'things.json').read_text()),ensure_ascii=False)+',clubMissions='+json.dumps(json.loads((r/'clubhouse'/'missions.json').read_text()),ensure_ascii=False)+';')
+ js+=[(r/'clubhouse'/f).read_text() for f in ('houseArt.js','garden.js','house.js') if (r/'clubhouse'/f).exists()]
  silent=[]
  for p in lesson_folders():
   i=lesson_id(p);code=''.join((p/f).read_text()+'\n' for f in ('art.js','lesson.js') if (p/f).exists())

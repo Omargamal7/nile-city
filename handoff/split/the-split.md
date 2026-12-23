@@ -20,3 +20,13 @@ The owner wants the lessons faster, shared between three tools, without mixing a
 4. The owner merges Claude's pull request into `main`. No tool merges, and no tool pushes to `main`.
 
 If a tool needs a change in a shared file, it writes the request in its pull request. Claude makes the change. The tool then runs `git fetch origin && git merge origin/cli/project-thread-dj7p8n`.
+
+## The games stage (23 December, 21:40 Cairo)
+| Tool | Owns | Branch | Files it may write |
+|---|---|---|---|
+| **Antigravity** | The clubhouse and the garden, then Match Weather, Treasure Map, Build-a-Baller, Team Doctor | `antigravity/clubhouse` | `midterm/clubhouse/{houseArt.js,garden.js,house.js,house.css}`, `midterm/qa/housetest.py`, those four files in `midterm/games/`, `handoff/built/antigravity.md` |
+| **ChatGPT** | Plural Crafting, Spot the Foul, Era Draft League | `chatgpt/games` | those three files in `midterm/games/`, `handoff/built/chatgpt.md` |
+| **Gemini** | About 80 missions, and a list of questions that give the answer away | `gemini/missions` | `midterm/clubhouse/missions.json`, and in `handoff/built/`: `check_missions.py`, `giveaways.md`, `gemini.md` |
+| **Claude** | Everything shared, Penalty Shootout, the four games in `tryouts.html`, the three games in the main page, the joining, all recordings, all final tests | `cli/project-thread-dj7p8n` | everything else |
+
+The briefs: `brief-antigravity-clubhouse.md`, `brief-chatgpt-games.md`, `brief-gemini-missions.md`. Each tool pushes to its own branch and stops. Claude takes the files over.
