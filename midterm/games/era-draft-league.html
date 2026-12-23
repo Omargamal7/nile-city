@@ -1252,6 +1252,54 @@
         display: none !important;
       }
     }
+
+    [hidden]{display:none!important}
+    #clubBar button,.cbPanel button,body.club button{min-height:44px}
+    body.club .app-shell{max-width:780px;padding:4px 6px 8px}
+    body.club .draft-stage{gap:5px}
+    body.club .player-card{padding:6px;border-width:2px}
+    body.club .player-card::after,body.club .card-top{display:none}
+    body.club .card-hero{flex-direction:row;gap:7px;padding:4px 6px;margin:0 0 4px;text-align:left}
+    body.club .card-emblem{width:38px;height:38px;border-radius:7px}
+    body.club .card-emblem svg{width:30px;height:30px}
+    body.club .card-title-ar{font-size:clamp(15px,3vw,20px);line-height:1.4;text-align:right}
+    body.club .card-title-en{font-size:12px;line-height:1.2;text-align:left}
+    body.club .prompt-box{padding:2px 3px}
+    body.club .prompt-ar{font-size:clamp(16px,3vw,21px);line-height:1.4}
+    body.club .prompt-en{font-size:12px;line-height:1.25;margin:3px 0 0}
+    body.club .cite{font-size:10px;line-height:1.2;margin:2px 0 0;padding:2px 4px}
+    body.club .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+    body.club .option-btn{min-height:48px;padding:4px;gap:2px;justify-content:center;border-width:2px;box-shadow:none}
+    body.club .option-btn::before,body.club .opt-num,body.club .opt-mark{display:none}
+    body.club .opt-text{align-items:center;text-align:center}
+    body.club .opt-ar{font-size:clamp(15px,2.8vw,19px);line-height:1.35;text-align:center}
+    body.club .opt-en{font-size:11px;line-height:1.2;text-align:center}
+    body.club .feedback-panel{padding:6px;line-height:1.3}
+    body.club .feedback-head{gap:3px;margin:0}
+    body.club .feedback-title,body.club .feedback-title-ar{font-size:13px}
+    body.club .feedback-era-ar,body.club .feedback-ar-tip,body.club .feedback-hint{font-size:13px;line-height:1.35;margin:3px 0;padding:2px 4px}
+    body.club .feedback-actions{margin:0}
+    body.club .answered .prompt-box,body.club .answered .options-grid,body.club .answered #eraRevealSlot{display:none}
+    body.club .answered .card-hero{margin:0}
+    body.club .rematch-banner{font-size:11px;margin:2px 0;padding:3px}
+    body.club .roster-strip{display:flex;flex-direction:column;gap:3px;margin:0 0 5px}
+    .eraTimeline,.factorShelves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;direction:ltr}
+    .factorShelves{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .eraShelf{min-width:0;background:#101c30;border:1px solid #52617b;border-top:3px solid var(--shelf-color);border-radius:5px;padding:2px;min-height:48px}
+    .shelfName{display:block;text-align:center;font-size:10px;font-weight:800;color:#f4e4c8;line-height:1.05;min-height:21px}
+    .shelfCards{display:flex;flex-wrap:wrap;gap:1px;justify-content:center;align-content:flex-start;min-height:20px}
+    .eraMiniCard{display:inline-flex;position:relative;align-items:center;justify-content:center;width:19px;height:23px;border:1px solid #e5c06e;border-radius:3px;background:#233753;color:#fff}
+    .eraMiniCard svg{width:15px;height:15px}
+    .eraMiniCard>span{position:absolute;right:0;bottom:0;font-size:7px;line-height:1;background:#101827}
+    .cbFly .eraMiniCard{width:34px;height:42px}
+    .cbFly .eraMiniCard svg{width:27px;height:27px}
+    .shelfLanded{outline:2px solid #4ade80;outline-offset:-2px}
+    .shelfReviewed,.choiceReviewed{outline:2px dashed #fbbf24;outline-offset:-2px}
+    .choiceShelf{padding:3px 6px;text-align:center;font-size:12px;border:1px solid #fbbf24;border-radius:5px;background:#1b2b42;color:#fff}
+    .shelfShake{animation:shelfShake .24s ease}
+    @keyframes shelfShake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+    @media(prefers-reduced-motion:reduce){body.club *{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -2551,63 +2599,12 @@
         ];
       }
 
-      /* Web Audio API synth SFX (OFF by default) */
-      let audioCtx = null;
-      function ensureAudio() {
-        if (!soundOn) return null;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return null;
-            audioCtx = new Ctx();
-          }
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          return audioCtx;
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function playTone(freq, dur, type, vol, delay) {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        try {
-          const t0 = ctx.currentTime + (delay || 0);
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type || "triangle";
-          osc.frequency.setValueAtTime(freq, t0);
-          gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.exponentialRampToValueAtTime(vol || 0.14, t0 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t0);
-          osc.stop(t0 + dur + 0.02);
-        } catch (err) {}
-      }
-
-      function sfxSwish() {
-        playTone(523.25, 0.11, "triangle", 0.12, 0);
-        playTone(659.25, 0.14, "triangle", 0.14, 0.08);
-        playTone(783.99, 0.22, "sine", 0.15, 0.17);
-      }
-
-      function sfxMiss() {
-        playTone(196, 0.16, "sawtooth", 0.07, 0);
-        playTone(146.8, 0.22, "sawtooth", 0.06, 0.12);
-      }
-
-      function sfxFlip() {
-        playTone(360, 0.06, "sine", 0.06, 0);
-      }
-
-      function sfxFanfare() {
-        playTone(523.25, 0.12, "triangle", 0.12, 0);
-        playTone(659.25, 0.12, "triangle", 0.12, 0.1);
-        playTone(783.99, 0.14, "triangle", 0.13, 0.2);
-        playTone(1046.5, 0.32, "sine", 0.15, 0.32);
-      }
+      function ensureAudio(){return club.audio(soundOn)}
+      function playSfx(name){ensureAudio();if(soundOn)club.sfx(name)}
+      function sfxSwish(){playSfx('right')}
+      function sfxMiss(){playSfx('wrong')}
+      function sfxFlip(){playSfx('tap')}
+      function sfxFanfare(){playSfx('win')}
 
       /* Confetti burst */
       function burstSparks() {
@@ -2633,7 +2630,7 @@
 
       /* App state */
       let stats = loadStats();
-      let soundOn = false;
+      let soundOn = club.sound;
       let chillMode = true;
       let showTrans = true;
 
@@ -2652,6 +2649,7 @@
       let initialMissedCount = 0;
       let pipStates = []; // "pending" | "correct" | "missed" | "repaired"
       let rosterCounts = {};
+      let roundVersion=0,moving=false;
 
       let shotTimerId = null;
       let shotSeconds = 20;
@@ -2754,6 +2752,7 @@
       }
 
       function updateScoreboard() {
+        club.status({level:activeTier,n:index,total:roundItems.length,score,marks:pipStates.map(v=>v==="correct"||v==="repaired"?"yes":v==="missed"?"no":null)});
         scoreVal.textContent = String(score);
         streakVal.textContent = String(streak);
         const total = roundItems.length || 1;
@@ -2789,23 +2788,87 @@
         });
       }
 
-      function renderRoster() {
-        const defs = getRosterDefs(activeTier);
-        rosterStrip.innerHTML = "";
-        defs.forEach(d => {
-          const pill = document.createElement("div");
-          pill.className = "roster-pill";
-          pill.style.setProperty("--pill-color", d.color);
-          const nameDiv = document.createElement("div");
-          nameDiv.className = "roster-pill-name";
-          nameDiv.innerHTML = `<span class="ar" lang="ar" dir="rtl">${d.ar}</span><span class="trans">${d.en}</span>`;
-          const count = document.createElement("span");
-          count.className = "roster-count";
-          count.textContent = String(rosterCounts[d.key] || 0);
-          pill.appendChild(nameDiv);
-          pill.appendChild(count);
-          rosterStrip.appendChild(pill);
-        });
+      // Chronology uses the order and exact option labels of the era-classification questions.
+      // The fifth period is named in the conquest card, not an era-choice option.
+      const eraChoices=ITEMS.find(it=>it.id==='era-t3-01').options;
+      const eraKeys=['prehistoric','historic','ptolemaic','roman','islamic'];
+      const eraNames=['Before history','Ancient Egypt','Ptolemies','Romans','Islamic Egypt'];
+      const conquest=ITEMS.find(it=>it.id==='era-t3-13');
+      const eraColors=['#9e5618','#9c7212','#2461ad','#b3323b','#147a78'];
+      function timelineKey(item){
+        if(item.id===conquest.id)return 'islamic';
+        return getPostAnswerBucket(item).key;
+      }
+      function addShelf(parent,key,label,sourceLabel,color){
+        const shelf=document.createElement('div');shelf.className='eraShelf';shelf.dataset.shelf=key;
+        shelf.style.setProperty('--shelf-color',color);
+        shelf.setAttribute('aria-label',label+' — '+sourceLabel);shelf.title=sourceLabel;
+        const name=document.createElement('span');name.className='shelfName';name.textContent=label;
+        const cards=document.createElement('div');cards.className='shelfCards';
+        shelf.append(name,cards);parent.append(shelf);return shelf;
+      }
+      function renderRoster(){
+        playArea.insertBefore(rosterStrip,document.querySelector(".draft-stage"));
+        rosterStrip.replaceChildren();
+        const timeline=document.createElement('div');timeline.className='eraTimeline';timeline.setAttribute('aria-label','Timeline, earliest to latest');
+        eraKeys.forEach((key,i)=>addShelf(timeline,key,eraNames[i],eraChoices[i]||conquest.cardTitle,eraColors[i]));
+        rosterStrip.append(timeline);
+        if(roundItems.some(it=>it.tier===1)){
+          const factors=document.createElement('div');factors.className='factorShelves';factors.setAttribute('aria-label','Civilization factors, not dates');
+          getRosterDefs(1).forEach(d=>addShelf(factors,d.key,d.en,d.ar,d.color));rosterStrip.append(factors);
+        }
+      }
+      function shelfFor(key){return rosterStrip.querySelector('[data-shelf="'+key+'"]')}
+      function chosenShelf(item,chosenIdx){
+        const option=item.options[chosenIdx];
+        let i=eraChoices.indexOf(option);
+        if(i>=0)return shelfFor(eraKeys[i]);
+        if(option===ITEMS.find(it=>it.id==='era-t2-01').options[1])return shelfFor('historic');
+        const factors=getRosterDefs(1);
+        const factor=factors.find(d=>d.ar===option);
+        if(factor)return shelfFor(factor.key);
+        return null;
+      }
+      function cardTile(item){
+        const tile=document.createElement('span');tile.className='eraMiniCard';tile.dataset.card=item.id;
+        tile.setAttribute('role','img');tile.setAttribute('aria-label',item.cardTitleEn+' — '+item.cardTitle);
+        tile.title=item.cardTitleEn;
+        tile.innerHTML=categorySvg(item.cardCategory,22);
+        const number=document.createElement('span');number.textContent=String(index+1);tile.append(number);
+        return tile;
+      }
+      async function moveCard(item,chosenIdx,correct,version){
+        const target=shelfFor(timelineKey(item));
+        if(!target)return;
+        const tile=cardTile(item);
+        let from=cardEmblem,temporary=null;
+        if(!correct){
+          let wrong=chosenShelf(item,chosenIdx);
+          // Non-era answers (names, places, true/false) do not imply a historical era.
+          // Show their exact choice on a temporary shelf instead of inventing an era.
+          if(!wrong||wrong===target){
+            temporary=document.createElement('div');temporary.className='choiceShelf';
+            const choice=document.createElement('span');choice.textContent='Your pick: ';
+            const word=document.createElement('span');word.className='ar';word.dir='rtl';word.lang='ar';word.textContent=item.options[chosenIdx];
+            temporary.append(choice,word);rosterStrip.append(temporary);wrong=temporary;
+          }
+          if(!club.still()){
+            await club.fly(from,wrong,tile.outerHTML,330);
+            if(version!==roundVersion)return;
+            wrong.classList.add('shelfShake');
+            await club.wait(260);
+            if(version!==roundVersion)return;
+            wrong.classList.remove('shelfShake');
+          }
+          wrong.classList.add('shelfReviewed');
+          from=wrong;
+        }
+        if(!club.still())await club.fly(from,target,tile.outerHTML,400);
+        if(version!==roundVersion)return;
+        target.querySelector('.shelfCards').append(tile);
+        target.classList.add('shelfLanded');
+        // The still picture shows both choices, even when the first answer was wrong.
+        if(temporary){temporary.classList.add('choiceReviewed');temporary.textContent='Your pick: '+item.options[chosenIdx]+' · Card shelf: '+target.querySelector('.shelfName').textContent;}
       }
 
       function startTier(tier) {
@@ -2814,7 +2877,8 @@
         if (sparkEl) sparkEl.innerHTML = "";
         activeTier = tier;
         isRematch = false;
-        roundItems = ITEMS.filter(it => it.tier === tier);
+        roundItems = club.pick(ITEMS,ITEMS.filter(it => it.tier === tier));
+        roundVersion++;moving=false;
         mainTotal = roundItems.length;
         index = 0;
         answered = false;
@@ -2843,7 +2907,8 @@
         const sparkEl = document.getElementById("sparkLayer");
         if (sparkEl) sparkEl.innerHTML = "";
         isRematch = true;
-        roundItems = ITEMS.filter(it => missedIds.includes(it.id));
+        roundItems = missedIds.map(id=>ITEMS.find(it=>it.id===id)).filter(Boolean);
+        roundVersion++;moving=false;
         index = 0;
         answered = false;
         pipStates = roundItems.map(() => "pending");
@@ -2855,6 +2920,7 @@
         boardTitle.textContent = `Rematch Repair — ${TIER_META[activeTier].name}`;
 
         sfxFlip();
+        renderRoster();
         renderCard();
       }
 
@@ -2864,7 +2930,10 @@
           finishRound();
           return;
         }
-        answered = false;
+        answered = false;moving=false;
+        document.querySelector(".draft-stage").classList.remove("answered");
+        rosterStrip.querySelectorAll(".choiceShelf").forEach(n=>n.remove());
+        rosterStrip.querySelectorAll(".shelfReviewed,.shelfLanded").forEach(n=>n.classList.remove("shelfReviewed","shelfLanded"));
         playerCard.classList.remove("shake");
         eraRevealSlot.innerHTML = ""; // NO SPOILERS: strictly empty before answering!
         feedbackPanel.className = "feedback-panel";
@@ -2890,7 +2959,7 @@
           btn.className = "option-btn";
           btn.dataset.idx = String(optIdx);
 
-          const jerseyColor = OPTION_COLORS[optText] || NEUTRAL_JERSEY_COLORS[optIdx % NEUTRAL_JERSEY_COLORS.length];
+          const jerseyColor = "#64748b"; // Same neutral color before every answer.
           btn.style.setProperty("--jersey-color", jerseyColor);
 
           const num = document.createElement("span");
@@ -2930,9 +2999,11 @@
         updateScoreboard();
         renderPips();
         startShotClock();
+        const all=[...optionsGrid.children];
+        club.ask(item.id,{right:all.filter((b,i)=>i===item.answer),wrong:all.filter((b,i)=>i!==item.answer),see:[cardEmblem,promptAr,...(showTrans?[promptEn]:[])]});
       }
 
-      function handleAnswer(chosenIdx) {
+      async function handleAnswer(chosenIdx) {
         if (answered) return;
         answered = true;
         stopShotClock();
@@ -2940,6 +3011,7 @@
 
         const item = roundItems[index];
         const isCorrect = chosenIdx === item.answer;
+        const version=roundVersion;moving=true;club.answer(isCorrect);
         const bucket = getPostAnswerBucket(item);
 
         // Lock options & highlight truth
@@ -2994,7 +3066,6 @@
             score += gainedPts;
             pipStates[index] = "correct";
             rosterCounts[bucket.key] = (rosterCounts[bucket.key] || 0) + 1;
-            renderRoster();
             bonusNote = bonus > 0 ? `Hot streak bonus! (+${gainedPts} pts)` : `+${gainedPts} pts`;
           }
           hoopSvg.classList.remove("swish");
@@ -3072,10 +3143,15 @@
         actions.appendChild(nextBtn);
         feedbackPanel.appendChild(actions);
 
-        nextBtn.focus({ preventScroll: true });
+        nextBtn.disabled=true;
+        await moveCard(item,chosenIdx,isCorrect,version);
+        if(version!==roundVersion)return;
+        moving=false;document.querySelector(".draft-stage").classList.add("answered");
+        nextBtn.disabled=false;nextBtn.focus({preventScroll:true});club.ready(nextBtn,feedbackPanel);
       }
 
       function nextCard() {
+        if(!answered||moving)return;
         sfxFlip();
         index += 1;
         if (index >= roundItems.length) {
@@ -3123,6 +3199,8 @@
         playArea.classList.add("hidden");
         rematchBanner.classList.remove("visible");
         summaryCard.classList.add("visible");
+        rosterStrip.querySelectorAll(".choiceShelf").forEach(n=>n.remove());
+        summaryCard.prepend(rosterStrip);
         summaryTrophy.innerHTML = trophySvg();
 
         if (missedIds.length === 0) {
@@ -3160,7 +3238,8 @@
           rematchBtn.classList.add("hidden");
         }
 
-        if (activeTier < 3) {
+        club.end(summaryCard,{right:pipStates.filter(v=>v==="correct"||v==="repaired").length,total:roundItems.length});
+        if (activeTier < 3 && !club.part) {
           nextTierBtn.classList.remove("hidden");
           nextTierBtn.textContent = `Play Tier ${activeTier + 1}: ${TIER_META[activeTier + 1].name} →`;
         } else {
@@ -3170,7 +3249,7 @@
 
       /* Bind controls */
       soundToggle.addEventListener("click", () => {
-        soundOn = !soundOn;
+        soundOn = !soundOn;club.sound=soundOn;
         soundToggle.setAttribute("aria-pressed", String(soundOn));
         soundState.textContent = soundOn ? "ON" : "OFF";
         if (soundOn) sfxFlip();
@@ -3233,6 +3312,9 @@
       });
 
       /* Boot game */
+      club.bar({levels:".tier-bar",tools:".controls-nav",gone:[".arena-header",".scoreboard",".draft-board",".arena-footer",".kb-hint"]});
+      soundToggle.setAttribute("aria-pressed",String(soundOn));soundState.textContent=soundOn?"ON":"OFF";
+      playArea.insertBefore(rosterStrip,document.querySelector(".draft-stage"));
       updateClockDisplay();
       startTier(1);
     })();
