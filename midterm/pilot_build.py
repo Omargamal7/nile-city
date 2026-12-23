@@ -17,8 +17,6 @@ def bundles():
   assert game.count('<head>')==1 and game.count('</head>')==1,p.name
   assert not re.search(r'https?://(?!www\.w3\.org)|\bfetch\(|\beval\(|<script src',game),(p.name,'no network, no eval')
   out[p.stem]=game.replace('</head>','<style>'+(r/'games'/'club.css').read_text()+'</style>\n<script>'+(r/'games'/'club.js').read_text()+'</script></head>')
- # pair.js opens Kit Room at the pair, and needs these two places exactly once.
- for place in ('if (clubStart) { startGame(clubStart); return; }',"'Referee time'"):assert out['tryouts'].count(place)==1,place
  return out
 def lesson_folders():
  # Every folder in midterm/lessons is one lesson. A folder whose name starts with _ is left out, except with LESSON_EXAMPLE=1.

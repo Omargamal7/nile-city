@@ -493,52 +493,14 @@ pairScreens.door=()=>{
  pairBeat=null
 }
 
-// Kit Room, opened at the pair. It runs from its own copy of the record, so the game in the menu keeps its own place.
-// build_game.py and pilot_small.py check that both marked places are in the game exactly once.
-const pairMarks=['if (clubStart) { startGame(clubStart); return; }',"'Referee time'"]
-let pairGame=null
-function pairOnly(){
- // This runs inside Kit Room. Players 1 and 2, and only the pair row of its guide.
- $('#g-back').textContent='← Lesson'
- ENGINES.kit.steps.splice(3);KIT.cards.splice(2);KIT.ref.splice(0)
- KIT.guide.splice(0,KIT.guide.length,KIT.guide.find(g=>g.t==='مثنى'))
- MS.kit=MS.kit.slice(0,3)
- const play=ENGINES.kit.render
- ENGINES.kit.render=(step,host,run)=>{
-  run.x.sport ||= 'foot'
-  if(step.k!=='intro'){play(step,host,run);return}
-  host.innerHTML='<div class="panel"><h3>Players 1 and 2 are your pair</h3><p>Every word in a sentence is a player. You’re the coach.</p><div class="shirts">'+
-   [['home','ا','Home kit','مرفوع','الألف'],['away','ي','Away kit','منصوب','الياء']].map(([kind,letter,name,state,sign])=>'<div class="shirtb">'+shirt(kind,'foot',letter)+name+'<span class="ar" lang="ar">'+state+' · '+sign+'</span></div>').join('')+
-   '</div><p><b>1. Scout</b> the player. <b>2.</b> Pick the <b>kit</b>. <b>3.</b> Pick its <b>sign</b>.</p></div>'
-  addNext($('.panel',host),null,'Start scouting')
- }
- renderEnd=host=>{
-  const run=S.runs.kit;run.fin=true;save()
-  host.innerHTML='<div class="panel end"><h3>Both players signed!</h3><div class="shirts">'+shirt('home','foot','ا')+shirt('away','foot','ي')+'</div></div>'
-  addNext($('.panel',host),()=>parent.postMessage({event:'school'},'*'),'Now the school question')
- }
-}
+// Kit Room, opened at the pair: players 1 and 2. It runs from its own copy of the record, so the game in the menu keeps its own place.
 function pairRoom(){
  pairKeep(d=>{d.door??=today();d.at='q1'})
- const saved=JSON.stringify(JSON.stringify(pairData().kit||null)).replace(/</g,'\\u003c')
+ const kept=pairData().kit
  revMain('pilot',`<section class="pair pkRoom"><iframe title="Kit Room" sandbox="allow-scripts"></iframe></section>`,'ar')
- pairGame=pairOne('iframe')
- const hooks=`<script>
- const clubStart='kit',clubExit=()=>parent.postMessage({event:'return'},'*');
- let clubValue=${saved};
- const clubStore={getItem:()=>clubValue,setItem:(_,value)=>{clubValue=value;parent.postMessage({event:'progress',value},'*')}};
- <\/script>`
- pairGame.srcdoc=bundles.tryouts.replace('<head>',()=>'<head>'+hooks)
-  .replace(pairMarks[0],()=>'if (clubStart) { ('+pairOnly+')(); startGame(clubStart); return; }').replace(pairMarks[1],"'Finish'")
+ clubOpen(pairOne('iframe'),'tryouts',{start:'kit',part:{items:['sc-0','kt-0','sg-0','sc-1','kt-1','sg-1'],label:'المثنّى'},saved:kept?JSON.stringify(kept):null,on:{
+  progress:(_,o)=>pairKeep(d=>{d.kit=o}),return:()=>pairTo('door'),school:()=>{pairKeep(d=>{d.played??=today()});pairTo('q1')}}})
 }
-window.addEventListener('message',e=>{
- if(!pairGame?.isConnected||e.source!==pairGame.contentWindow)return
- const m=e.data
- if(m?.event==='return'){pairTo('door');return}
- if(m?.event==='school'){pairKeep(d=>{d.played??=today()});pairTo('q1');return}
- if(m?.event!=='progress'||typeof m.value!=='string'||m.value.length>600000)return
- try{const o=JSON.parse(m.value);if(o&&typeof o==='object'&&!Array.isArray(o))pairKeep(d=>{d.kit=o})}catch{}
-})
 
 // ---------- After the game: the school question, on paper
 const pairAnswers={

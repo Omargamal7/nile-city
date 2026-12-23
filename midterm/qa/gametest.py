@@ -1,5 +1,6 @@
 # Plays one framed game in Chrome, without building the big page. Nothing else is needed than midterm/games, door.js and clubhouse/bank.js.
 #   python midterm/qa/gametest.py <game> [pictures-folder]      for example: python midterm/qa/gametest.py plural-crafting /tmp/pics
+# kit, mine, egypt and glitch are the four games inside tryouts.html.
 # The game tells the test what is on the screen through club.ask, club.step, club.ready and club.end (see midterm/games/README.md).
 # Checked at five screen sizes: every question of every level can be answered; the answers and the question are on the screen together with
 # most of the picture; the button for the next question can be seen; the answer is reported to the page; words in drawings do not touch;
@@ -9,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 r=Path(__file__).resolve().parent.parent;sys.path.insert(0,str(r))
 from pilot_build import bundles
-game=sys.argv[1];pics=Path(sys.argv[2]) if len(sys.argv)>2 else None
+game=sys.argv[1];pack='tryouts' if game in ('kit','mine','egypt','glitch') else game;pics=Path(sys.argv[2]) if len(sys.argv)>2 else None
 if pics:pics.mkdir(parents=True,exist_ok=True)
 SIZES=[(360,640),(390,664),(800,1280),(1024,768),(1366,768)]
 if 'SIZE' not in os.environ:                              # all sizes at the same time, about half a minute
@@ -17,10 +18,10 @@ if 'SIZE' not in os.environ:                              # all sizes at the sam
  sys.exit(max([j.wait() for j in jobs]))
 SIZES=[SIZES[int(os.environ['SIZE'])]]
 page_html='''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}#top{height:52px;background:#fffdf7}iframe{border:0;width:100%;height:calc(100dvh - 52px);display:block}</style></head><body><div id="top"></div><iframe sandbox="allow-scripts"></iframe><script>
-const bundles='''+json.dumps({game:bundles()[game]},ensure_ascii=False).replace('<','\\u003c')+''';
+const bundles='''+json.dumps({pack:bundles()[pack]},ensure_ascii=False).replace('<','\\u003c')+''';
 const store={},shelf=()=>store,saveClub=()=>{},today=()=>'2026-01-01',lessons={},pilotSmall=true,log=[];
 '''+(r/'clubhouse'/'bank.js').read_text()+(r/'door.js').read_text()+'''
-function go(part){log.length=0;clubOpen(document.querySelector('iframe'),'''+json.dumps(game)+''',{part,on:{school:()=>log.push(['school']),return:()=>log.push(['return']),done:()=>log.push(['done'])}})}
+function go(part){log.length=0;clubOpen(document.querySelector('iframe'),clubPack('''+json.dumps(game)+'''),{start:'''+json.dumps(game)+''',part,on:{school:()=>log.push(['school']),return:()=>log.push(['return']),done:()=>log.push(['done'])}})}
 addEventListener('message',e=>{if(e.data?.event==='answer')log.push(['answer',e.data.id,e.data.right])})
 </script></body></html>'''
 LOOK='''()=>{const p=club.probe,h=innerHeight,w=innerWidth,bar=document.querySelector('#clubBar')?.getBoundingClientRect().bottom||0
@@ -32,10 +33,15 @@ LOOK='''()=>{const p=club.probe,h=innerHeight,w=innerWidth,bar=document.querySel
 bad={}
 def note(size,where,*x):bad.setdefault((size,' '.join(map(str,x))),[]).append(str(where))
 def play(frame,page,size,label,limit=60):
- n=0;ids=[];name='%dx%d'%size
+ n=0;ids=[];name='%dx%d'%size;skips=0
  while n<limit:
   page.wait_for_timeout(30);a=frame.evaluate(LOOK)
   if a['over']:return ids
+  if a['next'] is not None and (a['said'] or not a['id']) and skips<60:      # a screen without a question
+   skips+=1
+   if a['next']<.95:note(name,label+' after '+(ids[-1] if ids else 'the start'),'the button that leads on is not on the screen')
+   if pics and skips<12:page.screenshot(path=str(pics/f'{game}-{name}-{label}-way{skips}.png'))
+   frame.evaluate('()=>club.probe.next.click()');continue
   if not a['id'] or a['said']:note(name,label+' after '+(ids[-1] if ids else 'the start'),'no question reported');return ids
   ids.append(a['id']);n+=1
   if a['answers'] and min(a['answers'])<.95:note(name,a['id'],'an answer is off the screen')
@@ -50,7 +56,7 @@ def play(frame,page,size,label,limit=60):
   while True:
    frame.evaluate("([w])=>{const p=club.probe,b=(w?p.wrong:p.right)[0];p.right=w?p.right:p.right.slice(1);b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}",[wrong])
    page.wait_for_timeout(20);b=frame.evaluate(LOOK);tries+=1
-   if b['said'] or b['id']!=a['id'] or tries>9:break
+   if b['said'] or b['id']!=a['id'] or tries>16:break
    if not b['right']:
     page.wait_for_timeout(900);b=frame.evaluate(LOOK)
     if b['said'] or b['id']!=a['id'] or b['over']:break
@@ -85,7 +91,7 @@ with sync_playwright() as pw:
    ids=play(frame,page,size,'level%d'%(l+1));every+=ids
    if pics and l==0:page.screenshot(path=str(pics/f'{game}-{name}-end.png'))
    if ['done'] not in page.evaluate('log'):note(name,'level %d'%(l+1),'club.end was not called')
-  want=every[1:4]
+  want=every[:3] if game=='kit' else every[1:4]
   page.evaluate('items=>go({items,label:"درس"})',want);page.wait_for_timeout(500);frame=page.frames[1]
   ids=play(frame,page,size,'lesson')
   if ids!=want:note(name,'lesson','the round asked',ids,'and not',want)

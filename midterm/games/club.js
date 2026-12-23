@@ -5,7 +5,7 @@ const club=(()=>{
  const part=typeof clubPart==='undefined'?null:clubPart
  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
  const wait=ms=>new Promise(ok=>setTimeout(ok,ms))
- let now=null,helped=false,since=0,ctx=null,dots=null
+ let now=null,helped=false,since=0,ctx=null,dots=null,title=''
  const me={
   part,still,wait,send,probe:{},
   sound:typeof clubSound==='undefined'?true:clubSound,
@@ -67,14 +67,15 @@ const club=(()=>{
   // level, n and total are numbers; marks is one of 'yes', 'no' or null for every question.
   status({level,n,total,score,marks=[]}){
    if(!dots)return
-   $('#clubBar .cbLabel').textContent=part?part.label||'Practice':'Level '+level
+   $('#clubBar .cbLabel').textContent=part?part.label||'Practice':title||'Level '+level
    dots.innerHTML=Array.from({length:total},(_,i)=>`<i class="${marks[i]||''} ${i===n?'now':''}"></i>`).join('');dots.setAttribute('aria-label',`Question ${Math.min(n+1,total)} of ${total}`)
    $('#clubBar .cbScore').textContent=score
   },
-  // o.gone: what the bar replaces. o.levels: the game's own level buttons. o.tools: its own switches. o.rules: its own rule cards.
+  // o.name: the title, for a game without levels. o.gone: what the bar replaces. o.levels: the game's own level buttons. o.tools: its own switches. o.rules: its own rule cards.
   bar(o){
-   const bar=document.createElement('div');bar.id='clubBar'
-   bar.innerHTML=(part?'<button type="button" data-cb="back" aria-label="Back to the lesson">←<span class="cbWide"> Lesson</span></button><span class="cbLabel"></span>':'<button type="button" data-cb="levels"><span class="cbLabel">Level 1</span> <span aria-hidden="true">▾</span></button>')+
+   const bar=document.createElement('div');bar.id='clubBar';title=o.name||''
+   if(!$('#soundToggle'))document.body.insertAdjacentHTML('beforeend',`<button type="button" id="soundToggle" class="cbSound" aria-pressed="${me.sound}"></button>`)
+   bar.innerHTML=(part?'<button type="button" data-cb="back" aria-label="Back to the lesson">←<span class="cbWide"> Lesson</span></button><span class="cbLabel"></span>':!o.levels?'<span class="cbLabel"></span>':'<button type="button" data-cb="levels"><span class="cbLabel">Level 1</span> <span aria-hidden="true">▾</span></button>')+
     '<div class="cbDots" role="img"></div><span class="cbScore" aria-label="Score">0</span>'+(o.rules?'<button type="button" data-cb="rules" aria-label="Rules">📖</button>':'')+'<button type="button" data-cb="tools" aria-label="Settings">⚙</button>'
    document.body.prepend(bar);document.body.classList.add('club');dots=bar.querySelector('.cbDots')
    const panel=(k,title,list)=>{
@@ -84,12 +85,14 @@ const club=(()=>{
     document.body.append(d);return d
    }
    const all=s=>s?[].concat(s).flatMap(x=>[...document.querySelectorAll(x)]):[]
-   const panels={levels:!part&&panel('levels','Choose a level',all(o.levels)),tools:panel('tools','Settings',all(o.tools)),rules:o.rules&&panel('rules',o.rulesTitle||'Rules',all(o.rules))}
+   const panels={levels:!part&&o.levels&&panel('levels','Choose a level',all(o.levels)),tools:panel('tools','Settings',[...all(o.tools),$('.cbSound')]),rules:o.rules&&panel('rules',o.rulesTitle||'Rules',all(o.rules))}
    if(part)all(o.levels).forEach(x=>x.classList.add('cbGone'))
    all(o.rules).forEach(x=>{if('open' in x)x.open=true})
    all(o.gone).forEach(x=>x.classList.add('cbGone'))
    bar.onclick=e=>{const k=e.target.closest('[data-cb]')?.dataset.cb;if(k==='back')send('return');else if(k){if(k==='rules')me.help();panels[k].showModal()}}
-   const s=$('#soundToggle');s?.addEventListener('click',()=>queueMicrotask(()=>{me.sound=s.getAttribute('aria-pressed')==='true';send('sound',{on:me.sound})}))
+   const s=$('#soundToggle'),face=()=>{if(s?.matches('.cbSound'))s.textContent=me.sound?'🔊 Sound on':'🔇 Sound off'};face()
+   if(s?.matches('.cbSound'))s.onclick=()=>{s.setAttribute('aria-pressed',String(!me.sound));queueMicrotask(face)}
+   s?.addEventListener('click',()=>queueMicrotask(()=>{me.sound=s.getAttribute('aria-pressed')==='true';send('sound',{on:me.sound})}))
    document.addEventListener('click',e=>{if(e.target.closest('[data-return]')){e.preventDefault();part?send('return'):clubExit()}},true)
   }
  }

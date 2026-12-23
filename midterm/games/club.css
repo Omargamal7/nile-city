@@ -14,13 +14,14 @@ dialog.cbPanel::backdrop{background:#050b14b8}
 .cbPanel>div{padding:0 16px 18px;display:grid;gap:12px}
 .cbPanel :is(.tier-bar,.tier-nav,.tier-row){display:grid!important;grid-template-columns:1fr!important;gap:10px}
 .cbPanel :is(.toolbar,.toggle-row,.controls-nav,.controls){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.cbSound{appearance:none;border:0;border-radius:26px;min-height:48px;padding:0 20px;background:#ffd966;color:#172e4d;font:800 16px/1 system-ui,Roboto,sans-serif;cursor:pointer}
 .cbGone{display:none!important}
 /* The bars of the outer page and of the game together take about 100 pixels, so nothing else may stand above the picture. */
 body.club{min-height:100dvh}
 body.club{padding-bottom:78px}
 body.club .cbNext{position:fixed;z-index:50;bottom:max(10px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(420px,calc(100vw - 24px));min-height:54px;margin:0;box-shadow:0 6px 26px #000b}
 .cbSchool{appearance:none;border:0;border-radius:26px;background:#ffd966;color:#172e4d;font:800 18px/1.2 system-ui,Roboto,sans-serif;min-height:52px;padding:10px 24px;cursor:pointer;width:100%;margin:10px 0}
-.cbFly{position:fixed;z-index:70;left:0;top:0;pointer-events:none;font-size:30px;line-height:1;will-change:transform}
+.cbFly b{color:#c2410c;font-size:44px}.cbFly{position:fixed;z-index:70;left:0;top:0;pointer-events:none;font-size:30px;line-height:1;will-change:transform}
 .cbLand{animation:cbLand .5s ease-out}@keyframes cbLand{0%{transform:none}35%{transform:scale(1.14) translateY(3px)}100%{transform:none}}
 .cbEnd{color:#ffd966;font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.32em}
 @media(max-width:600px){#clubBar{gap:6px;font-size:13px}#clubBar button{padding:0 9px}#clubBar .cbWide{display:none}}

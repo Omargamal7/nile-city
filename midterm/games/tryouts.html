@@ -23,44 +23,6 @@ h1,h2,h3{margin:0;line-height:1.05}
 </head>
 <body>
 <div id="app">
-<!-- ===== Home ===== -->
-<style>
-#home{background:var(--nile);color:#fff;padding:clamp(20px,4vw,40px) max(16px,4vw) 56px}
-.wrap{max-width:1100px;margin:0 auto}
-.htop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.htop h1{font-size:clamp(34px,6vw,52px);font-weight:800}
-.lead{margin:10px 0 22px;font-size:18px;color:#dbe6f5;max-width:62ch}
-.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-@media(min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1200px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.card h2{font-size:30px}}
-.card{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:var(--c-bg);color:var(--c-ink);box-shadow:0 6px 0 rgba(0,0,0,.28)}
-.card .art{height:156px;position:relative;overflow:hidden;background:var(--c-art)}
-.card .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font-size:32px;font-weight:800}
-.card p{margin:0}
-.tagrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}
-.tag{padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.1)}
-.tag.tried{background:#1f8a4c;color:#fff}
-.play{margin-top:auto;align-self:flex-start;background:var(--coral);color:#fff;font-weight:800;font-size:19px;padding:10px 24px;border-radius:14px;min-height:50px;box-shadow:0 4px 0 #b8432f}
-.play:active,.next:active,.big:active{transform:translateY(2px);box-shadow:none}
-.pickbar{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--nile2);border-radius:20px;padding:16px 18px}
-.pickbar p{margin:0;font-size:17px;color:#dbe6f5}
-.big{background:#fff;color:var(--nile);font-weight:800;font-size:19px;padding:10px 22px;border-radius:14px;min-height:50px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.plink{color:#cfe0f7;text-decoration:underline;font-weight:700;min-height:44px;padding:8px 4px}
-</style>
-<section id="home" class="scr on" aria-labelledby="home-h">
-  <div class="wrap">
-    <div class="htop"><h1 id="home-h">Game tryouts</h1></div>
-    <p class="lead">Try all four games. Each one takes about five minutes and uses lessons from your own books. Then pick one game for Social Studies and one for Arabic.</p>
-    <div class="cards" id="cards"></div>
-    <div class="pickbar">
-      <p id="pickmsg">Played them all? Choose your favourites.</p>
-      <button class="big" id="go-picks" type="button">Pick my games</button>
-    </div>
-    <p><button class="plink" id="go-parent" type="button">For parents: results and sources</button></p>
-  </div>
-</section>
-
 <!-- ===== Game shell ===== -->
 <style>
 #game{background:var(--g-bg);color:var(--g-ink)}
@@ -110,72 +72,12 @@ h1,h2,h3{margin:0;line-height:1.05}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
 <section id="game" class="scr" aria-labelledby="g-title">
-  <header class="gbar">
-    <button class="back" id="g-back" type="button">← Games</button>
-    <h2 id="g-title">Game</h2>
-    <span class="prog" id="g-prog"></span>
-  </header>
+  <header class="gbar"><h2 id="g-title">Game</h2></header>
   <div class="msrow" id="g-ms" aria-label="Milestones"></div>
   <main class="stage" id="stage"></main>
+  <div id="g-rules"></div>
 </section>
 
-<!-- ===== Picks ===== -->
-<style>
-#picks{background:var(--nile);color:#fff;padding:clamp(20px,4vw,40px) max(16px,4vw) 56px}
-#picks h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-bottom:8px}
-.pgrp{margin-top:22px}
-.pgrp h2{font-size:24px;font-weight:800;margin-bottom:10px}
-.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.pbtn{background:#fff;color:#1c1a17;border-radius:18px;padding:14px 16px;text-align:start;min-height:84px;border:4px solid transparent;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.pbtn b{display:block;font-size:24px;font-weight:800}
-.pbtn span{font-size:15px;color:#5b554a}
-.pbtn[aria-pressed=true]{border-color:var(--coral);background:#fff3ef}
-#pick-note{margin-top:22px;font-size:18px;min-height:1.5em}
-</style>
-<section id="picks" class="scr" aria-labelledby="picks-h">
-  <div class="wrap">
-    <button class="back" id="p-back" type="button">← Games</button>
-    <h1 id="picks-h" style="margin-top:14px">Pick your games</h1>
-    <p class="lead" style="margin:0">Choose the one you’d most like to keep playing in each subject.</p>
-    <div class="pgrp"><h2>Social Studies</h2><div class="prow" id="pick-social"></div></div>
-    <div class="pgrp"><h2>Arabic</h2><div class="prow" id="pick-arabic"></div></div>
-    <p id="pick-note" role="status"></p>
-  </div>
-</section>
-
-<!-- ===== Parents ===== -->
-<style>
-#parent{background:var(--paper);color:var(--ink);padding:clamp(20px,4vw,40px) max(16px,4vw) 56px}
-#parent h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:14px 0 8px}
-#parent h2{font-size:24px;font-weight:800;margin:24px 0 8px}
-#parent .back{background:#ece6d8}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.rcard{background:#f6f2e9;border-radius:16px;padding:14px 16px}
-.rcard h3{font-size:22px;font-weight:800}
-.rcard ul{margin:6px 0 0;padding-inline-start:20px}
-.rcard p{margin:4px 0}
-.copybox{width:100%;min-height:180px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;border-radius:12px;border:2px solid #d9d2c3;padding:10px;margin-top:10px}
-.srcs{padding-inline-start:20px}
-.srcs li{margin:4px 0}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.solid{background:var(--nile);color:#fff;font-weight:800;padding:10px 20px;border-radius:14px;min-height:48px}
-</style>
-<section id="parent" class="scr" aria-labelledby="parent-h">
-  <div class="wrap">
-    <button class="back" id="r-back" type="button">← Games</button>
-    <h1 id="parent-h">Results and sources</h1>
-    <p id="r-save"></p>
-    <div class="btnrow"><button class="solid" id="r-copy" type="button">Copy results</button><span id="r-copied" role="status"></span></div>
-    <textarea class="copybox" id="r-text" readonly hidden aria-label="Results text"></textarea>
-    <h2>Each game</h2>
-    <div class="rgrid" id="r-games"></div>
-    <h2>Picks</h2>
-    <p id="r-picks"></p>
-    <h2>Where the content comes from</h2>
-    <ul class="srcs" id="r-srcs"></ul>
-    <p>These are short tryouts. Use the picks to choose what to revisit together on another day.</p>
-  </div>
-</section>
 </div>
 <!-- ===== Game themes ===== -->
 <style>
@@ -327,22 +229,39 @@ h1,h2,h3{margin:0;line-height:1.05}
 .gemc span{font:700 20px/1.65 var(--arf)}.gemc small{font-size:16px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;font-weight:700;margin-top:8px;color:#d7d9de}
 .legend i{display:inline-block;width:12px;height:12px;transform:rotate(45deg);margin-inline-end:6px;border-radius:2px}
-</style>
-<style>
-.cd-egypt{--c-bg:#f3e3bf;--c-ink:#2b1d12;--c-art:#2d78c4}
-.cd-glitch{--c-bg:#efe6d3;--c-ink:#1c1a17;--c-art:#2251a3}
-.cd-kit{--c-bg:#ffffff;--c-ink:#10261a;--c-art:#2f8a4e}
-.cd-mine{--c-bg:#3b3f46;--c-ink:#f4f1ea;--c-art:#2e3137}
-.cd-mine .tag{background:rgba(255,255,255,.14)}
-.card .art>svg{position:absolute;inset:0;width:100%;height:100%}
-.mini{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg);display:grid;grid-template-columns:repeat(24,7px);grid-auto-rows:7px;box-shadow:0 0 0 5px #5b3a1e,0 10px 18px rgba(0,0,0,.35)}
-.mini i{display:block}
-.pick-ic{position:absolute;right:14px;bottom:8px;width:64px;height:64px}
-.kits{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px}
-.kits svg{width:96px;height:96px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
-.miniwall{position:absolute;inset:14px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center}
-.miniwall i{font:700 18px/1.5 var(--arf);font-style:normal;color:#fff;background:#6d727c;border-radius:5px;padding:2px 10px;box-shadow:inset 3px 3px 0 #8a909a,inset -3px -3px 0 #4b4f57}
-.miniwall i.g{background:#c7354b}.miniwall i.g2{background:#2f6fd6}
+/* One screen: the bar of club.js replaces the old header */
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.solid{background:var(--nile);color:#fff;font-weight:800;padding:10px 20px;border-radius:14px;min-height:48px}
+.stage{padding-top:10px}.panel,.ask,.console{margin-top:0}.panel+.panel{margin-top:12px}
+.cbPanel #g-rules{display:grid;gap:8px}.cbPanel #g-rules p{margin:0}.cbPanel .msrow{background:none;padding:0}.cbPanel .guide td{color:#1c1a17}.cbPanel .guide th{color:#fff}
+.portal small span{white-space:normal!important;overflow-wrap:break-word}
+.shirts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.signed{width:96px;flex:none;animation:drop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes drop{0%{transform:translateY(-60px) rotate(-14deg);opacity:0}}
+.stn{position:absolute;right:8px;bottom:0;height:86px}.sky{height:104px}.sky:has(.stn) .houses{right:124px}
+.spin{animation:spin 5s linear infinite;transform-box:fill-box;transform-origin:50% 50%}.stn g.spin{transform-origin:50% 63%}@keyframes spin{to{transform:rotate(360deg)}}
+.fall{animation:fall 1s linear infinite}@keyframes fall{to{stroke-dashoffset:-14}}
+.burn{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.06);animation:burn 2.4s ease-in}@keyframes burn{0%{transform:none}}
+.puff{animation:puff 1.6s ease-out infinite}@keyframes puff{0%{transform:translateY(10px);opacity:.9}100%{transform:translateY(-8px);opacity:0}}
+.blk.verb{outline:3px dashed #ffd34d;outline-offset:1px}.blk.mined{animation:cbLand .5s .3s ease-out}
+.arch b{font-size:24px}
+.tile .cbEnd{color:#c2410c}.end .lineup .pl{background:#1d6337}
+@media(max-width:600px){
+ .told{display:none}
+ .job:has(.fb:not(:empty))+.wall .blk{font-size:16px;min-height:37px;padding:2px 6px}
+ .console{padding:8px 10px}.console h3{font-size:20px!important}.console .mean{min-height:36px}
+ .stage{padding:6px 8px 12px}.panel,.ask,.console{padding:10px 12px}.panel p{margin:4px 0}.q{font-size:17px;line-height:1.35;margin-bottom:6px}
+ .howto{font-size:14px;margin:0}.sheet{gap:6px;margin:4px 0}.tile{font-size:22px;min-height:48px;padding:2px 11px}
+ .shirts{gap:6px;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr))}.shirtb{min-height:100px;padding:5px 2px}.shirtb svg{width:54px;height:54px}.shirtb .ar{font-size:18px}
+ .fb{margin-top:8px;padding:8px 10px;font-size:16px;line-height:1.4}
+ .portals{padding:2px 0 6px;gap:6px}.portal{flex-basis:92px}.arch{height:56px;border-width:4px}.portal small{font-size:12px;margin-top:2px}.portal small span{font-size:13px;line-height:1.35}
+ .stmt{font-size:21px;line-height:1.75}.jb{min-height:52px;font-size:19px}
+ .opt{min-height:48px;padding:7px 10px}.opt .ar,.opt[lang=ar]{font-size:20px;line-height:1.6}.refline{font-size:20px;line-height:1.7;margin:4px 0}.lineup{padding:2px 2px 4px;margin-top:4px}.lineup .pl svg{width:40px;height:40px}.lineup .pl{flex-basis:78px;padding:3px 2px}.lineup .pl span{font-size:14px}.opts{gap:7px}
+ .job{padding:9px 12px;top:46px}.wall{padding:8px 6px;gap:4px;margin-top:8px}.blk{font-size:18px;min-height:41px;padding:3px 7px}
+ .ecards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ecard{padding:6px 3px;min-height:74px}.ecard b{font-size:17px}.ecard small{font-size:12px}.ecard .at{font-size:12px}.bin{min-height:104px}
+ .slots6{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}.tslot{min-height:56px;padding:4px}.tslot b,.ev b{font-size:15px;line-height:1.4}.tslot small,.ev small{font-size:12px;line-height:1.25;display:block}
+ .evs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ev{min-height:52px;padding:4px 6px}
+ .lbl span,.lbl span[lang=ar]{font-size:12px;padding:0 5px}.maphelp{font-size:13px;margin:4px 4px 0}.board{padding:7px}.eg{gap:8px}.mblock{width:150px}
+}
 </style>
 <script>
 {
@@ -543,22 +462,23 @@ const KIT = {
     { t: 'جمع مؤنث سالم', en: 'Plural ending ـات', home: 'الضمة', away: 'الكسرة', odd: true }
   ],
   cards: [
-    { s: ['كَتَبَ', 'الطَّالِبَانِ', 'رِسَالَتَيْنِ.'], t: 1, role: 'فاعل', kase: 'رفع', sign: 'الألف', type: 'مثنى',
+    /* go: from the doer to the one it happens to, or from the why-word to the verb. */
+    { s: ['كَتَبَ', 'الطَّالِبَانِ', 'رِسَالَتَيْنِ.'], go: [1, 2], t: 1, role: 'فاعل', kase: 'رفع', sign: 'الألف', type: 'مثنى',
       en: 'The two students wrote two letters.', src: 'Arabic first-term revision, week 7',
       traps: { 0: 'كتب is the verb: the action itself.', 2: 'رسالتين is what they wrote. Who wrote?' } },
-    { s: ['كَتَبَ', 'الطَّالِبَانِ', 'رِسَالَتَيْنِ.'], t: 2, role: 'مفعول به', kase: 'نصب', sign: 'الياء', type: 'مثنى',
+    { s: ['كَتَبَ', 'الطَّالِبَانِ', 'رِسَالَتَيْنِ.'], go: [1, 2], t: 2, role: 'مفعول به', kase: 'نصب', sign: 'الياء', type: 'مثنى',
       en: 'The two students wrote two letters.', src: 'Arabic first-term revision, week 7',
       traps: { 0: 'كتب is the verb: the action itself.', 1: 'الطالبان did the writing: that’s the فاعل. What did they write?' } },
-    { s: ['قَرَأَ', 'المُعَلِّمُونَ', 'مُحْتَوَاهُمَا', 'بِعِنَايَةٍ.'], t: 1, role: 'فاعل', kase: 'رفع', sign: 'الواو', type: 'جمع مذكر سالم',
+    { s: ['قَرَأَ', 'المُعَلِّمُونَ', 'مُحْتَوَاهُمَا', 'بِعِنَايَةٍ.'], go: [1, 2], t: 1, role: 'فاعل', kase: 'رفع', sign: 'الواو', type: 'جمع مذكر سالم',
       en: 'The teachers read what was in them carefully.', src: 'Arabic first-term revision, week 7',
       traps: { 0: 'قرأ is the verb.', 2: 'محتواهما is what they read. Who read?', 3: 'بعناية tells how: carefully.' } },
-    { s: ['كَرَّمَ', 'المُدِيرُ', 'المُعَلِّمِينَ', 'عَلَى', 'جُهُودِهِمْ.'], t: 2, role: 'مفعول به', kase: 'نصب', sign: 'الياء', type: 'جمع مذكر سالم',
+    { s: ['كَرَّمَ', 'المُدِيرُ', 'المُعَلِّمِينَ', 'عَلَى', 'جُهُودِهِمْ.'], go: [1, 2], t: 2, role: 'مفعول به', kase: 'نصب', sign: 'الياء', type: 'جمع مذكر سالم',
       en: 'The principal honoured the teachers for their efforts.', src: 'Arabic first-term revision, week 7',
       traps: { 0: 'كرّم is the verb.', 1: 'المدير did the honouring: that’s the فاعل. Who was honoured?', 3: 'على is a small joining word (حرف جر).', 4: 'جهودهم comes after على.' } },
-    { s: ['حَصَدَ', 'الفَلَّاحُ', 'الثَّمَرَاتِ.'], t: 2, role: 'مفعول به', kase: 'نصب', sign: 'الكسرة', type: 'جمع مؤنث سالم',
+    { s: ['حَصَدَ', 'الفَلَّاحُ', 'الثَّمَرَاتِ.'], go: [1, 2], t: 2, role: 'مفعول به', kase: 'نصب', sign: 'الكسرة', type: 'جمع مؤنث سالم',
       en: 'The farmer harvested the fruits.', src: 'Feminine plural worksheet (29 Oct)',
       traps: { 0: 'حصد is the verb.', 1: 'الفلاح did the harvesting: that’s the فاعل. What did he harvest?' } },
-    { s: ['نَزُورُ', 'المَكْتَبَةَ', 'حُبًّا', 'فِي', 'القِرَاءَةِ.'], t: 2, role: 'مفعول لأجله', kase: 'نصب', sign: 'الفتحة', type: 'مفرد',
+    { s: ['نَزُورُ', 'المَكْتَبَةَ', 'حُبًّا', 'فِي', 'القِرَاءَةِ.'], go: [2, 0], t: 2, role: 'مفعول لأجله', kase: 'نصب', sign: 'الفتحة', type: 'مفرد',
       en: 'We visit the library out of love for reading.', src: 'Arabic book, purpose-object lesson',
       traps: { 0: 'نزور is the verb.', 1: 'المكتبة is what we visit (مفعول به). Ask: why do we visit?', 3: 'في is a small joining word (حرف جر).', 4: 'القراءة comes after في.' } }
   ],
@@ -641,10 +561,6 @@ const num = n => (Number.isFinite(+n) ? String(+n) : '0');
 const AR = (t, tag = 'span', cls = '') => `<${tag} class="ar ${cls}" lang="ar" dir="rtl">${esc(t)}</${tag}>`;
 const GBY = Object.fromEntries(GAMES.map(g => [g.id, g]));
 const ENGINES = {};
-const RATE = { yes: 'Yes, again!', maybe: 'Maybe', no: 'No' };
-const HELP = { hints: 'The hints', pics: 'The pictures', knew: 'I just knew it', guess: 'I guessed' };
-const FLAG = { easy: 'Too easy', hard: 'Too hard', long: 'Too long', look: 'Boring look', confusing: 'Confusing' };
-
 function seeded(key) {
   let h = 2166136261;
   for (const ch of key) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
@@ -690,43 +606,15 @@ function shirt(kind, sport, mark) {
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" fill="${body}" stroke="${trim}" stroke-width="4" stroke-linejoin="round"/>` +
     (mark ? `<text x="50" y="72" text-anchor="middle" font-size="36" font-weight="700" font-family="Noto Naskh Arabic, Geeza Pro, serif" fill="${ink}">${esc(mark)}</text>` : '') + '</svg>';
 }
-const ART = {
-  egypt: () => `<div class="mini">${EG.map.map(row => [...row].map(ch => `<i class="c-${ch}"></i>`).join('')).join('')}</div>
-    <svg class="pick-ic" viewBox="0 0 64 64"><path d="M14 52 L40 26" stroke="#6b4423" stroke-width="7" stroke-linecap="round"/><path d="M22 14 Q42 8 56 24 Q46 20 36 24 Q30 18 22 14Z" fill="#9aa3ad" stroke="#2b2b2b" stroke-width="3"/></svg>`,
-  glitch: () => `<svg viewBox="0 0 320 156" preserveAspectRatio="xMidYMid slice"><rect width="320" height="156" fill="#2251a3"/>
-    <g stroke="#d9a92e" stroke-width="6">
-    <path d="M40 150 V84 Q40 46 78 46 Q116 46 116 84 V150" fill="#3c6dc4"/>
-    <path d="M204 150 V84 Q204 46 242 46 Q280 46 280 84 V150" fill="#3c6dc4"/>
-    <path d="M122 150 V70 Q122 28 160 28 Q198 28 198 70 V150" fill="#efe6d3"/></g>
-    <rect x="125" y="62" width="70" height="9" fill="#c2412d"/><rect x="131" y="88" width="64" height="9" fill="#2251a3"/><rect x="125" y="112" width="58" height="9" fill="#c2412d"/><rect x="140" y="132" width="52" height="7" fill="#2251a3"/>
-    <text x="78" y="118" text-anchor="middle" font-size="26" fill="#fff" font-family="Baloo 2, sans-serif" font-weight="800">BC</text>
-    <text x="242" y="118" text-anchor="middle" font-size="26" fill="#fff" font-family="Baloo 2, sans-serif" font-weight="800">?</text></svg>`,
-  kit: () => `<svg viewBox="0 0 320 156" preserveAspectRatio="xMidYMid slice"><rect width="320" height="156" fill="#2f8a4e"/>
-    <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"><line x1="160" y1="0" x2="160" y2="156"/><circle cx="160" cy="78" r="34"/><rect x="-2" y="38" width="40" height="80"/><rect x="282" y="38" width="40" height="80"/></g></svg>
-    <div class="kits">${shirt('home', 'foot', 'ا')}${shirt('away', 'foot', 'ي')}</div>`,
-  mine: () => `<div class="miniwall" lang="ar" dir="rtl"><i>كتب</i><i class="g">الطالبان</i><i>رسالتين</i><i>قرأ</i><i class="g2">المعلمون</i><i>بعناية</i></div>`
-};
-
-/* ---------- Home ---------- */
-function renderHome() {
-  $('#cards').innerHTML = GAMES.map(g => {
-    const r = S.games[g.id], run = S.runs[g.id];
-    const tried = r && r.done;
-    const going = run && !run.fin && Object.keys(run.items || {}).length > 0;
-    const label = going ? 'Keep playing' : tried ? 'Play again' : 'Play';
-    const rate = tried && r.rating ? ` · ${esc(RATE[r.rating] || '')}` : '';
-    return `<article class="card cd-${g.id}"><div class="art" aria-hidden="true">${ART[g.id]()}</div>
-      <div class="body"><div class="tagrow"><span class="tag">${g.subject}</span><span class="tag">About ${g.mins} min</span>${tried ? `<span class="tag tried">Tried${rate}</span>` : ''}</div>
-      <h2>${g.title}</h2><p>${g.blurb}</p>
-      <button class="play" type="button" data-g="${g.id}">${label}</button></div></article>`;
-  }).join('');
-  $$('#cards .play').forEach(b => { b.onclick = () => startGame(b.dataset.g); });
-  const n = GAMES.filter(g => S.games[g.id] && S.games[g.id].done).length;
-  const pk = [S.picks.social, S.picks.arabic].filter(Boolean).map(id => GBY[id].title);
-  $('#pickmsg').textContent = pk.length === 2 ? `Your picks: ${pk.join(' and ')}.` : n === 4 ? 'You tried all four. Time to choose!' : `Tried ${n} of 4. Try them all, then choose your favourites.`;
-}
-
 /* ---------- Game shell ---------- */
+/* From a lesson only its own questions are played. An id of a step without a question, such as 'power', may be in the list too. */
+const STEPS = {};
+function stepsOf(id) {
+  const want = club.part && club.part.items;
+  if (!want) return ENGINES[id].steps;
+  const has = x => want.includes(x);
+  return STEPS[id] || (STEPS[id] = ENGINES[id].steps.filter(st => (st.items || []).some(it => has(it.id)) || has(st.k) || id === 'kit' && st.k === 'intro' || st.k === 'mine' && has('map-' + st.m.id)));
+}
 function startGame(id) {
   let run = S.runs[id];
   if (!run || run.fin) run = S.runs[id] = { i: 0, x: {}, items: {}, fin: false };
@@ -742,7 +630,7 @@ function setTheme() {
 }
 function itemsOf(id) {
   const out = [];
-  for (const st of ENGINES[id].steps) for (const it of (st.items || [])) out.push(it);
+  for (const st of stepsOf(id)) for (const it of (st.items || [])) out.push(it);
   return out;
 }
 function msStats(id) {
@@ -757,13 +645,13 @@ function msStats(id) {
 }
 function updateBar() {
   const id = S.cur, all = itemsOf(id), run = S.runs[id];
-  const a = all.filter(it => run.items[it.id]).length;
-  $('#g-prog').textContent = `${a} / ${all.length}`;
+  const marks = all.map(it => run.items[it.id] ? run.items[it.id].first ? 'yes' : 'no' : null), n = marks.indexOf(null);
+  club.status({ level: 1, n: n < 0 ? all.length : n, total: all.length, score: marks.filter(m => m === 'yes').length, marks });
   const word = { new: 'not started', doing: 'in progress', got: 'got it', prac: 'practising' };
   $('#g-ms').innerHTML = msStats(id).map(m => `<span class="msc ${m.state}" title="${esc(strip(m.t))}"><i></i>${m.s}<span class="sr" style="position:absolute;left:-9999px">: ${word[m.state]}</span></span>`).join('');
 }
 function renderStep() {
-  const id = S.cur, run = S.runs[id], st = ENGINES[id].steps;
+  const id = S.cur, run = S.runs[id], st = stepsOf(id);
   updateBar();
   const host = $('#stage');
   host.innerHTML = '';
@@ -785,7 +673,10 @@ function mark(itemId, ms, first, label) {
   run.items[itemId] = { ms, first: !!first, label: label || '' };
   save();
   updateBar();
+  club.answer(!!first);
 }
+/* A wrong tap: it shakes, sounds low and cannot be tapped again. */
+function miss(b) { b.classList.add('no', 'shake'); b.disabled = true; club.sfx('wrong'); }
 const PRAISE = ['First try!', 'Spot on, first try!', 'Got it first time!', 'Nailed it first try!'];
 let praiseN = 0;
 const praise = () => PRAISE[praiseN++ % PRAISE.length];
@@ -811,7 +702,7 @@ function addNext(box, fn, text) {
   b.textContent = text || 'Next';
   b.onclick = () => (fn ? fn() : nextStep());
   box.appendChild(b);
-  try { b.focus({ preventScroll: true }); } catch (e) { }
+  club.ready(b, [...box.querySelectorAll('.fb')].find(f => f.textContent));
 }
 
 /* A multiple-choice question: hint after the first miss, the answer and the reason after the second. */
@@ -840,146 +731,39 @@ function ask(host, o) {
   if (prev) { finish(prev.first, false); return box; }
   $$('.opt', box).forEach(b => {
     b.onclick = () => {
-      if (o.opts[+b.dataset.k].ok) { finish(wrong === 0, true); return; }
+      if (o.opts[+b.dataset.k].ok) { club.sfx('right'); finish(wrong === 0, true); return; }
       wrong++; run.x.wrong=wrong; save();
-      b.classList.add('no', 'shake');
-      b.disabled = true;
+      miss(b);
       if (wrong === 1) { fb.className = 'fb hint'; fb.innerHTML = '<b>Hint:</b> ' + o.hint; }
       else finish(false, false);
     };
   });
+  const bs = $$('.opt', box), good = b => o.opts[+b.dataset.k].ok;
+  club.ask(o.item, { right: bs.filter(good), wrong: bs.filter(b => !good(b)), see: [$('.q', box)] });
   return box;
 }
 
 /* ---------- End of a game ---------- */
-function storeRecord() { save(); }
 function renderEnd(host) {
-  const id = S.cur, run = S.runs[id];
-  const all = itemsOf(id), stats = msStats(id);
-  const vals = all.map(it => run.items[it.id]).filter(Boolean);
-  const first = vals.filter(v => v.first).length;
-  const miss = vals.filter(v => !v.first).map(v => v.label).filter(Boolean);
+  const id = S.cur, run = S.runs[id], all = itemsOf(id), stats = msStats(id).filter(s => s.n);
+  const vals = all.map(it => run.items[it.id]).filter(Boolean), first = vals.filter(v => v.first).length;
+  const missed = vals.filter(v => !v.first).map(v => v.label).filter(Boolean);
   if (!run.fin) {
     run.fin = true;
     const old = S.games[id] || {};
     S.games[id] = { game: id, done: true, first, total: all.length, ms: Object.fromEntries(stats.map(s => [s.id, s.state === 'got' ? 'got' : 'prac'])),
-      miss, flags: [], rating: '', helped: '', at: Date.now(), plays: (old.plays || 0) + 1 };
-    storeRecord(id);
+      miss: missed, at: Date.now(), plays: (old.plays || 0) + 1 };
+    save();
   }
-  const rec = S.games[id];
-  const revisit = miss.length ? esc(miss[0]) : 'Nothing: every answer was right first time.';
-  host.innerHTML = `<div class="panel end">
-      <h3>Game complete!</h3>
-      <p class="score">${first} / ${all.length}</p><p>right first time</p>
-      <h3 style="margin-top:14px">Your milestones</h3>
+  host.innerHTML = `<div class="panel end"><h3>${club.part ? 'Well played!' : 'Game complete!'}</h3><p class="score">${first} / ${all.length}</p><p>right first time</p>${ENGINES[id].trophy ? ENGINES[id].trophy(run) : ''}
       <ul class="mslist">${stats.map(s => `<li><span>${s.t}</span><span class="badge ${s.state === 'got' ? 'got' : 'prac'}">${s.state === 'got' ? 'Got it' : 'Practising'}</span></li>`).join('')}</ul>
-      <p><b>One thing to revisit:</b> ${revisit}</p>
-    </div>
-    <div class="panel">
-      <h3>Quick questions</h3>
-      <p><b>What helped you work things out?</b></p>
-      <div class="chips" data-k="helped">${Object.entries(HELP).map(([k, t]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="${rec.helped === k}">${t}</button>`).join('')}</div>
-      <p><b>Would you play this game again?</b></p>
-      <div class="chips" data-k="rating">${Object.entries(RATE).map(([k, t]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="${rec.rating === k}">${t}</button>`).join('')}</div>
-      <p><b>Anything you’d change?</b> Pick any.</p>
-      <div class="chips" data-k="flags" data-multi="1">${Object.entries(FLAG).map(([k, t]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="${(rec.flags || []).includes(k)}">${t}</button>`).join('')}</div>
-      <button class="next" type="button" id="end-done">Back to the games</button>
-    </div>`;
-  $$('.chips', host).forEach(grp => {
-    const k = grp.dataset.k, multi = !!grp.dataset.multi;
-    $$('.chip', grp).forEach(b => {
-      b.onclick = () => {
-        const v = b.dataset.v;
-        if (multi) {
-          const set = new Set(rec.flags || []);
-          set.has(v) ? set.delete(v) : set.add(v);
-          rec.flags = [...set];
-          b.setAttribute('aria-pressed', String(set.has(v)));
-        } else {
-          rec[k] = rec[k] === v ? '' : v;
-          $$('.chip', grp).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === rec[k])));
-        }
-        storeRecord(id);
-      };
-    });
-  });
-  $('#end-done').onclick = () => { storeRecord(id); openHome(); };
+      ${missed.length ? `<p><b>One thing to revisit:</b> ${T(missed[0])}</p>` : ''}
+      ${club.part ? '' : '<div class="btnrow"><button class="solid" type="button" id="end-again">Play again</button><button class="solid" type="button" id="end-done">Back to the games</button></div>'}</div>`;
+  club.sfx('win');
+  if (!club.part) { $('#end-again').onclick = () => startGame(id); $('#end-done').onclick = openHome; }
+  club.end(host, { right: first, total: all.length });
 }
-
-/* ---------- Picks ---------- */
-function renderPicks() {
-  for (const sub of ['social', 'arabic']) {
-    $('#pick-' + sub).innerHTML = GAMES.filter(g => g.sub === sub).map(g => {
-      const r = S.games[g.id];
-      const info = r && r.done ? `Tried · ${num(r.first)}/${num(r.total)} first try${r.rating ? ' · ' + RATE[r.rating] : ''}` : 'Not tried yet';
-      return `<button class="pbtn" type="button" data-sub="${sub}" data-g="${g.id}" aria-pressed="${S.picks[sub] === g.id}"><b>${g.title}</b><span>${esc(info)}</span></button>`;
-    }).join('');
-  }
-  $$('.pbtn').forEach(b => {
-    b.onclick = () => {
-      S.picks[b.dataset.sub] = b.dataset.g;
-      S.picks.at = Date.now();
-      save();
-
-      renderPicks();
-    };
-  });
-  const s = S.picks.social, a = S.picks.arabic;
-  const untried = GAMES.filter(g => !(S.games[g.id] && S.games[g.id].done)).length;
-  $('#pick-note').textContent = s && a ? `Saved! Social Studies: ${GBY[s].title}. Arabic: ${GBY[a].title}.`
-    : s ? 'Now pick one for Arabic.' : a ? 'Now pick one for Social Studies.'
-    : untried ? `You haven’t tried ${untried === 1 ? 'one game' : untried + ' games'} yet. You can still pick, or try them first.` : '';
-}
-
-/* ---------- Parents ---------- */
-function resultsText() {
-  const lines = ['Grade 5 game tryouts: results', ''];
-  for (const g of GAMES) {
-    const r = S.games[g.id];
-    if (!r || !r.done) { lines.push(`${g.title} (${g.subject}): not played yet`, ''); continue; }
-    lines.push(`${g.title} (${g.subject}): ${num(r.first)}/${num(r.total)} right first time, played ${num(r.plays)} time(s)${r.at ? ', last on ' + dstr(r.at) : ''}`);
-    lines.push(`  Play again: ${RATE[r.rating] || 'no answer'} · What helped: ${HELP[r.helped] || 'no answer'} · Would change: ${(r.flags || []).map(f => FLAG[f]).filter(Boolean).join(', ') || 'nothing picked'}`);
-    lines.push('  Milestones: ' + MS[g.id].map(m => `${strip(m.t)} (${r.ms && r.ms[m.id] === 'got' ? 'got it' : 'practising'})`).join('; '));
-    if (r.miss && r.miss.length) lines.push('  Missed first time: ' + r.miss.join(' | '));
-    lines.push('');
-  }
-  const s = S.picks.social, a = S.picks.arabic;
-  lines.push(`Picks: Social Studies → ${s ? GBY[s].title : 'not picked'}; Arabic → ${a ? GBY[a].title : 'not picked'}`);
-  return lines.join('\n');
-}
-const SOURCES = [
-  ['Egypt Craft', 'Social Studies book p.15–16 (the four land regions and the map key colours), p.70 (where each mineral is mined and what it’s used for), p.72–73 (energy sources). The school’s Social Studies revision answers (why renewable energy matters). The map is simplified into blocks.'],
-  ['Time Glitch', 'Social Studies book p.47–61 (Stone Ages to the Romans) and the book’s own true/false term review on p.93, where most of the glitches come from.'],
-  ['Kit Room', 'Arabic first-term revision (week 7 paragraph), the feminine plural worksheet (29 Oct), the dual subject and object worksheet, the purpose-object answer sheet, and the Arabic book’s purpose-object lesson.'],
-  ['Word Mine', 'Two paragraphs from the school’s Arabic first-term revision (week 7 and the term review) and the questions the revision asks about them.']
-];
-function renderParent() {
-  $('#r-save').textContent = saved ? 'Results are saved in this browser only.' : 'Browser storage is unavailable. Results last until you close or reload.';
-  $('#r-games').innerHTML = GAMES.map(g => {
-    const r = S.games[g.id];
-    if (!r || !r.done) return `<div class="rcard"><h3>${g.title}</h3><p>${g.subject} · not played yet.</p></div>`;
-    return `<div class="rcard"><h3>${g.title}</h3>
-      <p>${g.subject} · <b>${num(r.first)}/${num(r.total)}</b> right first time · played ${num(r.plays)}×${r.at ? ' · ' + esc(dstr(r.at)) : ''}</p>
-      <p>Play again? <b>${esc(RATE[r.rating] || 'no answer')}</b> · What helped: <b>${esc(HELP[r.helped] || 'no answer')}</b></p>
-      ${(r.flags || []).length ? `<p>Would change: <b>${esc(r.flags.map(f => FLAG[f] || '').filter(Boolean).join(', '))}</b></p>` : ''}
-      <ul>${MS[g.id].map(m => `<li>${m.t}: <b>${r.ms && r.ms[m.id] === 'got' ? 'got it' : 'practising'}</b></li>`).join('')}</ul>
-      ${(r.miss || []).length ? `<p style="margin-top:8px">Missed first time:</p><ul>${r.miss.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
-  }).join('');
-  const s = S.picks.social, a = S.picks.arabic;
-  $('#r-picks').textContent = `Social Studies: ${s ? GBY[s].title : 'not picked yet'}. Arabic: ${a ? GBY[a].title : 'not picked yet'}.`;
-  $('#r-srcs').innerHTML = SOURCES.map(([t, d]) => `<li><b>${t}:</b> ${esc(d)}</li>`).join('');
-  $('#r-text').value = resultsText();
-}
-async function copyResults() {
-  const t = resultsText(), box = $('#r-text');
-  box.value = t;
-  try { await navigator.clipboard.writeText(t); $('#r-copied').textContent = 'Copied.'; box.hidden = true; }
-  catch (e) { box.hidden = false; box.focus(); box.select(); $('#r-copied').textContent = 'Select the text below and copy it.'; }
-}
-
 function openHome() { clubExit(); }
-function openPicks() { show('picks'); renderPicks(); }
-function openParent() { show('parent'); renderParent(); }
 /* ---------- Egypt Craft ---------- */
 ENGINES.egypt = (() => {
   const short = ['Map', 'Where mined', 'Uses', 'Energy'];
@@ -1080,12 +864,14 @@ ENGINES.egypt = (() => {
         if (!c || !$('#emap').classList.contains('pick')) return;
         const ch = c.dataset.ch;
         if (!'NWES'.includes(ch)) { fb.className = 'fb hint'; fb.textContent = 'That’s water or another country. Tap on Egypt’s land.'; return; }
-        if (ch === m.reg) { done(wrong === 0, true); return; }
-        wrong++; run.x.wrong=wrong; save();
+        if (ch === m.reg) { club.sfx('right'); done(wrong === 0, true); return; }
+        wrong++; run.x.wrong=wrong; save(); club.sfx('wrong');
         light(ch);
         if (wrong === 1) { fb.className = 'fb hint'; fb.innerHTML = `<b>Not that one.</b> Hint: ${T(m.hint)}`; }
         else { fb.className = 'fb why'; fb.innerHTML = T(m.miss) + ' Tap it on the map.'; light(m.reg); wrong = 99; }
       };
+      const land = r => $$('#emap .cell').find(c => c.dataset.ch === r);
+      club.ask('map-' + m.id, { right: [land(m.reg)], wrong: Object.keys(EG.regions).filter(r => r !== m.reg).map(land), see: [$('.mapbox', host), $('.q', side)] });
       return;
     }
     if (st.k === 'mine') {
@@ -1098,18 +884,19 @@ ENGINES.egypt = (() => {
         <div class="fb" role="status" aria-live="polite"></div></div>`;
       const b = $('.mblock', side), panel = $('.panel', side), fb = $('.fb', side);
       const got = () => {
-        b.remove();
+        b.remove(); club.sfx('craft');
         fb.className = 'fb good';
         fb.innerHTML = `You mined ${mtag(m)} (${m.en})!`;
         addNext(panel, null, 'Craft with it');
       };
       if (hits >= 3) { got(); return; }
+      club.probe = { said: true, next: b };
       b.onclick = () => {
         run.x.hits = (run.x.hits || 0) + 1;
         b.dataset.h = run.x.hits;
         b.setAttribute('aria-label', `Mine the block, ${Math.max(0, 3 - run.x.hits)} hits left`);
         b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
-        save();
+        club.sfx('dig'); save();
         if (run.x.hits >= 3) { run.x.hits = 0; run.x.mined = [...new Set([...(run.x.mined || []), m.id])]; save(); got(); }
       };
       return;
@@ -1121,7 +908,7 @@ ENGINES.egypt = (() => {
         ...m.craft.no.map(([e, a]) => ({ h: `${esc(e)}<small lang="ar">${esc(a)}</small>`, ok: false }))], 'craft-' + m.id);
       ask(side, { q: `What will the city make with ${mtag(m)} (${m.en})?`, opts, hint: T(CRAFT_HINT[m.id]), why: T(m.why),
         item: 'craft-' + m.id, ms: 'm3', label: `Uses: what ${m.en.toLowerCase()} is used for`,
-        onRight: () => { run.x.made = [...new Set([...(run.x.made || []), m.id])]; save(); const c = $('#ecity'); if (c) c.innerHTML = city(run); },
+        onRight: () => { run.x.made = [...new Set([...(run.x.made || []), m.id])]; save(); const c = $('#ecity'); if (c) { c.innerHTML = city(run); const s = $$('.slot', c)[EG.missions.indexOf(m)]; s.classList.add('cbLand'); club.sfx('craft'); } },
         nextText: st.n < 3 ? `Start mission ${st.n + 2}` : 'Power the city' });
       return;
     }
@@ -1145,6 +932,14 @@ ENGINES.egypt = (() => {
   }
 
   /* Five nights: the old plants burn fuel that runs out; the new ones keep going. */
+  /* What the station does tonight: a heap of fuel burns away, or the wind, the sun and the water go on. */
+  function station(e) {
+    if (e.ren) return `<svg class="stn" viewBox="0 0 120 90" aria-hidden="true">${{ sun: '<circle class="spin" cx="60" cy="24" r="15" fill="#ffd34d" stroke="#ffb300" stroke-width="5" stroke-dasharray="5 4"/><path d="M28 78 L44 50 H92 L76 78 Z" fill="#2f6fd6" stroke="#dbe6f5" stroke-width="3"/><path d="M60 50 L52 78 M76 50 L64 78 M37 64 H84" stroke="#dbe6f5" stroke-width="2"/>',
+      wind: '<path d="M60 88 V36" stroke="#fff" stroke-width="6"/><g class="spin"><path d="M60 36 L56 4 H64 Z M60 36 L90 48 L86 55 Z M60 36 L30 48 L34 55 Z" fill="#fff"/></g>',
+      water: '<path d="M8 20 H46 V88 H8 Z" fill="#58a9e8"/><path d="M46 14 H62 L74 88 H46 Z" fill="#b9b3a6"/><path class="fall" d="M58 30 Q86 44 88 88" fill="none" stroke="#8fd0ff" stroke-width="10" stroke-dasharray="9 5"/>' }[kindOf(e)]}</svg>`;
+    return `<svg class="stn" viewBox="0 0 120 90" aria-hidden="true"><path d="M70 88 V40 H112 V88 Z M78 40 V16 H90 V40 Z" fill="#7c8290"/><g class="puff" fill="#aab0ba"><circle cx="86" cy="10" r="7"/><circle cx="96" cy="4" r="5"/></g>${['none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4', (e.id === 'gas' ? '#7fb8d8' : '#24272b') + '" class="burn'].map(f => `<path d="${e.id === 'coal' ? 'M4 88 Q30 34 60 88 Z' : 'M10 88 V44 H54 V88 Z'}" fill="${f}"/>`).join('')}</svg>`;
+  }
+  const kindOf = e => e.id === 'sun' || e.id === 'wind' ? e.id : 'water';
   function power(host, run) {
     const x = run.x;
     if (!x.night) { x.night = 1; x.used = []; x.lit = false; }
@@ -1165,15 +960,16 @@ ENGINES.egypt = (() => {
       if (x.night === 3) msg += '<br><b>Out of fuel!</b> Coal, oil and gas don’t come back: they’re <b>non-renewable</b> (<span lang="ar">غير متجددة</span>). Your city is now connected to the other stations too.';
     }
     host.innerHTML = `<div class="panel"><h3>Night ${x.night} of 5</h3>
-      <p>${ready ? 'Choose a station for tonight. Our model city can store daytime solar power in batteries and use it after dark.' : 'For the first three nights, your city is only connected to fuel power plants. Choose one to power the city tonight.'}</p>
-      <div class="sky${x.lit ? ' on' : ''}" aria-hidden="true"><div class="houses">${'<div class="house">' + '<i></i>'.repeat(6) + '</div>'}${('<div class="house">' + '<i></i>'.repeat(4) + '</div>').repeat(5)}</div></div>
+      <p${x.lit ? ' class="told"' : ''}>${ready ? 'Choose a station for tonight. Our model city can store daytime solar power in batteries and use it after dark.' : 'For the first three nights, your city is only connected to fuel power plants. Choose one to power the city tonight.'}</p>
+      <div class="sky${x.lit ? ' on' : ''}" aria-hidden="true"><div class="houses">${'<div class="house">' + '<i></i>'.repeat(6) + '</div>'}${('<div class="house">' + '<i></i>'.repeat(4) + '</div>').repeat(5)}</div>${x.lit ? station(EG.energy.find(q => q.id === x.lastId)) : ''}</div>
       <div class="ecards">${cards}</div>
       <div class="fb ${x.lit ? 'good' : ''}" role="status" aria-live="polite">${msg}</div></div>
       <p style="font-size:15px">From pages 72–73 of your book: coal at <span lang="ar">جبل المغارة</span>, oil at <span lang="ar">خليج السويس</span>, gas at <span lang="ar">حقل ظُهر</span>, solar at <span lang="ar">بنبان</span>, wind at <span lang="ar">جبل الزيت</span>, falling water at <span lang="ar">السد العالي</span>.</p>`;
     const panel = $('.panel', host);
     $$('.ecard', host).forEach(b => {
-      b.onclick = () => { x.lastId = b.dataset.id; if (!EG.energy.find(e => e.id === x.lastId).ren) x.used.push(x.lastId); x.lit = true; save(); power(host, run); };
+      b.onclick = () => { x.lastId = b.dataset.id; if (!EG.energy.find(e => e.id === x.lastId).ren) x.used.push(x.lastId); x.lit = true; save(); club.sfx('power'); power(host, run); };
     });
+    if (!x.lit) club.probe = { said: true, next: $$('.ecard', host).find(b => !b.disabled) };
     if (x.lit) {
       if (x.night < 5) addNext(panel, () => { x.night++; x.lit = false; save(); power(host, run); window.scrollTo(0, 0); }, 'Next night');
       else addNext(panel, null, 'Sort the energy');
@@ -1201,13 +997,16 @@ ENGINES.egypt = (() => {
       addNext(panel);
     };
     if (!left.length) { finish(); return; }
-    $$('.ecard', host).forEach(b => { b.onclick = () => { x.sel = b.dataset.id; save(); sort(host, run); }; });
+    $$('.ecard', host).forEach(b => { b.onclick = () => { x.sel = b.dataset.id; club.sfx('tap'); save(); sort(host, run); }; });
+    const bin = id => $(`.bin[data-b="${EG.energy.find(e => e.id === id).ren ? 1 : 0}"]`, host);
+    if (club.probe.id !== 'sort') club.ask('sort', { see: [$('.bins', host), $('.q', host)] });
+    club.step(x.sel ? { right: [bin(x.sel)], wrong: $$('.bin', host).filter(b => b !== bin(x.sel)) } : { right: [$('.ecard', host)], wrong: [] });
     $$('.bin', host).forEach(b => {
       b.onclick = () => {
         if (!x.sel) { fb.className = 'fb hint'; fb.textContent = 'First tap an energy card.'; return; }
         const e = EG.energy.find(q => q.id === x.sel), want = e.ren ? 1 : 0;
-        if (+b.dataset.b === want) { x.put[x.sel] = want; x.sel = ''; save(); sort(host, run); return; }
-        x.w++; save();
+        if (+b.dataset.b === want) { x.put[x.sel] = want; x.sel = ''; club.sfx('right'); save(); sort(host, run); return; }
+        x.w++; save(); club.sfx('wrong');
         b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         fb.className = 'fb hint';
         fb.innerHTML = x.w === 1 ? '<b>Hint:</b> Remember the five nights. Which ones were “used up”?'
@@ -1216,7 +1015,8 @@ ENGINES.egypt = (() => {
     });
   }
 
-  return { steps, short, render };
+  const rules = '<p>Find the mine on the map, dig it out and craft with it. Then power the city for five nights.</p><p>Region colours match the map key on page 15 of your book. The green strip is the Nile Valley and Delta.</p>';
+  return { steps, short, render, rules, trophy: run => (run.x.made || []).length ? city(run) : '' };
 })();
 /* ---------- Time Glitch ---------- */
 ENGINES.glitch = (() => {
@@ -1235,13 +1035,22 @@ ENGINES.glitch = (() => {
   TG.facts.forEach((f, i) => steps.push({ k: 'fact', f, i, items: [{ id: 'fact-' + i, ms: f.ms }] }));
   steps.push({ k: 'line', items: [{ id: 'timeline', ms: 'm4' }] });
 
+  const SIGHT = ['🏔️', '🌾', '👑', '🔺', '⛵', '🐎', '🏛️'];
+  const doneEra = (run, k) => itemsOf('glitch').every(it => { const f = TG.facts[+it.id.split('-')[1]]; return !f || f.era !== k || run.items[it.id]; });
+  const inRound = k => itemsOf('glitch').some(it => { const f = TG.facts[+it.id.split('-')[1]]; return f && f.era === k; });
+  /* The era is repaired in front of his eyes: the stripes go, and its picture comes. */
+  function repair(host, run, k) {
+    const p = $(`.portal[data-e="${k}"]`, host);
+    if (!p || !doneEra(run, k)) return;
+    p.classList.replace('glitchy', 'stable'); $('b', p).textContent = SIGHT[k]; $('.arch', p).classList.add('cbLand'); club.sfx('power');
+  }
   function portals(host, run, cur) {
-    const doneEra = TG.eras.map((e, k) => TG.facts.every((f, i) => f.era !== k || run.items['fact-' + i]));
     host.insertAdjacentHTML('beforeend', `<div class="portals" aria-label="Eras">${TG.eras.map((e, k) => {
-      const cls = doneEra[k] ? 'stable' : 'glitchy';
-      return `<div class="portal ${cls}${k === cur ? ' cur' : ''}"><div class="arch"><b>${doneEra[k] ? '✓' : '?'}</b></div><small>${e.en}<span lang="ar">${esc(e.ar)}</span></small></div>`;
+      if (!inRound(k) && cur >= 0) return '';
+      const ok = doneEra(run, k);
+      return `<div class="portal ${ok ? 'stable' : 'glitchy'}${k === cur ? ' cur' : ''}" data-e="${k}"><div class="arch"><b>${ok ? SIGHT[k] : '?'}</b></div><small>${e.en}<span lang="ar">${esc(e.ar)}</span></small></div>`;
     }).join('')}</div>`);
-    const c = $$('.portal', host)[cur];
+    const c = $('.portal.cur', host);
     if (c) { try { c.scrollIntoView({ block: 'nearest', inline: 'center' }); window.scrollTo(0, 0); } catch (e) { } }
   }
 
@@ -1252,7 +1061,7 @@ ENGINES.glitch = (() => {
     const box = document.createElement('div');
     box.className = 'console';
     host.appendChild(box);
-    const finish = () => { sub.ph = 'done'; mark(id, f.ms, sub.w === 0, LABEL[st.i]); save(); draw(); };
+    const finish = () => { sub.ph = 'done'; mark(id, f.ms, sub.w === 0, LABEL[st.i]); save(); draw(); repair(host, run, f.era); };
     function draw(note) {
       let text = esc(f.ar);
       if (f.bad && sub.ph === 'fix') text = text.replace(esc(f.bad), `<mark>${esc(f.bad)}</mark>`);
@@ -1265,16 +1074,19 @@ ENGINES.glitch = (() => {
       if (sub.ph === 'judge') {
         act.innerHTML = `<p class="q" style="margin:10px 0 0">Is this report right, or is it a glitch?</p>
           <div class="judge"><button class="jb c" type="button" data-v="c">Correct</button><button class="jb g" type="button" data-v="g">Glitch</button></div>`;
-        $$('.jb', act).forEach(b => {
+        const jb = $$('.jb', act), sure = b => (b.dataset.v === 'g') === !!f.bad;
+        club.ask(id, { right: jb.filter(sure), wrong: jb.filter(b => !sure(b)), see: [$('.stmt', box), $('.q', act)] });
+        jb.forEach(b => {
           b.onclick = () => {
             const isGlitch = !!f.bad;
             if ((b.dataset.v === 'g') === isGlitch) {
+              club.sfx(isGlitch ? 'glitch' : 'right');
               if (isGlitch) { sub.ph = 'fix'; save(); draw(['good', 'Glitch found! The scrambled words are highlighted. Now fix them.']); }
               else finish();
               return;
             }
             sub.w++; sub.wj++; save();
-            b.disabled = true; b.classList.add('shake');
+            miss(b);
             if (sub.wj === 1) { fb.className = 'fb hint'; fb.innerHTML = '<b>Hint:</b> ' + T(f.jh); }
             else if (isGlitch) { sub.ph = 'fix'; save(); draw(['why', 'It’s a glitch: the highlighted words are wrong. Now fix them.']); }
             else finish();
@@ -1284,11 +1096,13 @@ ENGINES.glitch = (() => {
         const opts = mix([f.fix, ...f.alt], 'fix-' + st.i);
         act.innerHTML = `<p class="q" style="margin:10px 0 6px">Which words should go where the highlight is?</p>
           <div class="opts">${opts.map(t => `<button class="opt" type="button" lang="ar" dir="rtl" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
-        $$('.opt', act).forEach(b => {
+        const bs = $$('.opt', act), fits = b => b.dataset.t === f.fix, o = { right: bs.filter(fits), wrong: bs.filter(b => !fits(b)), see: [$('.stmt', box), $('.q', act)] };
+        if (club.probe.id === id) club.step(o); else club.ask(id, o);
+        bs.forEach(b => {
           b.onclick = () => {
-            if (b.dataset.t === f.fix) { finish(); return; }
+            if (b.dataset.t === f.fix) { club.sfx('right'); finish(); return; }
             sub.w++; sub.wf++; save();
-            b.classList.add('no', 'shake'); b.disabled = true;
+            miss(b);
             if (sub.wf === 1) { fb.className = 'fb hint'; fb.innerHTML = '<b>Hint:</b> ' + T(f.fh); }
             else finish();
           };
@@ -1297,7 +1111,7 @@ ENGINES.glitch = (() => {
         const first = run.items[id] && run.items[id].first;
         fb.className = 'fb ' + (first ? 'good' : 'why');
         fb.innerHTML = (first ? '<b>Era fixed, first try!</b> ' : (f.bad ? '<b>Fixed.</b> ' : '')) + T(f.why) + ` <small>(${esc(f.src)})</small>`;
-        addNext(box, null, st.i < TG.facts.length - 1 ? 'Next era' : 'Repair the timeline');
+        addNext(box, null, club.part ? 'Next' : st.i < TG.facts.length - 1 ? 'Next era' : 'Repair the timeline');
       }
     }
     draw();
@@ -1306,9 +1120,9 @@ ENGINES.glitch = (() => {
   function line(host, run) {
     const id = 'timeline';
     const sub = run.x.sub || (run.x.sub = { placed: run.items[id] ? TG.timeline.map((e, i) => i) : [], w: 0 });
-    portals(host, run, -1);
     const order = mix(TG.timeline.map((e, i) => i), 'tl');
     const all = sub.placed.length === TG.timeline.length;
+    if (all && !club.part) portals(host, run, -1);
     host.insertAdjacentHTML('beforeend', `<div class="console"><p class="lab">Last job</p><h3 style="font-size:24px;margin:2px 0 4px">Repair the timeline</h3>
       <p class="q">Tap the events in the order they happened, oldest first.</p>
       <div class="slots6">${TG.timeline.map((e, i) => {
@@ -1327,11 +1141,13 @@ ENGINES.glitch = (() => {
       addNext(box, null, 'Finish');
       return;
     }
-    $$('.ev', box).forEach(b => {
+    const evs = $$('.ev', box), due = b => +b.dataset.i === sub.placed.length, o = { right: evs.filter(due), wrong: evs.filter(b => !due(b)), see: [$('.slots6', box), $('.q', box)] };
+    if (club.probe.id === id && !club.probe.said) club.step(o); else club.ask(id, o);
+    evs.forEach(b => {
       b.onclick = () => {
         const i = +b.dataset.i;
-        if (i === sub.placed.length) { sub.placed.push(i); save(); host.innerHTML = ''; line(host, run); return; }
-        sub.w++; save();
+        if (i === sub.placed.length) { sub.placed.push(i); club.sfx('right'); save(); host.innerHTML = ''; line(host, run); return; }
+        sub.w++; save(); club.sfx('wrong');
         b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         fb.className = 'fb hint';
         fb.innerHTML = sub.w === 1 ? '<b>Hint:</b> Uniting Egypt came first of all, and the Romans came last.'
@@ -1353,7 +1169,8 @@ ENGINES.glitch = (() => {
     if (st.k === 'fact') { fact(st, host, run); return; }
     if (st.k === 'line') { line(host, run); }
   }
-  return { steps, short, render };
+  const rules = '<p>Read the report. Is it right, or is it a glitch? If it is a glitch, put the right words in.</p><p>Each report you check repairs its era. Then put the big events in order.</p>';
+  return { steps, short, render, rules };
 })();
 /* ---------- Kit Room ---------- */
 ENGINES.kit = (() => {
@@ -1378,6 +1195,7 @@ ENGINES.kit = (() => {
   KIT.ref.forEach((r, i) => steps.push({ k: 'ref', r, i, items: [{ id: 'ref-' + i, ms: 'm4' }] }));
 
   const sport = run => run.x.sport || 'foot';
+  const cards = () => stepsOf('kit').filter(s => s.k === 'card');
   const word = c => c.s[c.t].replace(/[.،؛:]$/, '');
   function irab(c) {
     const st = c.kase === 'رفع' ? 'مرفوع' : 'منصوب', w = c.kase === 'رفع' ? 'رفعه' : 'نصبه';
@@ -1386,7 +1204,11 @@ ENGINES.kit = (() => {
     if (why && !(c.type === 'جمع مؤنث سالم' && c.kase === 'رفع')) line += `؛ ${why}`;
     return line + '.';
   }
-  const guideTable = () => `<table class="guide"><thead><tr><th>Player type</th><th>Home kit <span lang="ar">مرفوع</span></th><th>Away kit <span lang="ar">منصوب</span></th></tr></thead><tbody>${KIT.guide.map(g => `<tr${g.odd ? ' class="odd"' : ''}><td><span class="ar" lang="ar">${esc(g.t)}</span><br><small>${esc(g.en)}</small></td><td><span class="sg">${esc(KIT.signs[g.home])}</span> <span lang="ar">${esc(g.home)}</span></td><td><span class="sg">${esc(KIT.signs[g.away])}</span> <span lang="ar">${esc(g.away)}</span>${g.odd ? '<br><small>the odd one!</small>' : ''}</td></tr>`).join('')}</tbody></table>`;
+  /* From a lesson, the guide shows only the rows that its players need. */
+  const rows = () => { const cs = club.part ? stepsOf('kit').filter(s => s.k === 'card').map(s => s.c.type) : [], all = !cs.length || stepsOf('kit').some(s => s.k === 'ref'); return KIT.guide.filter(g => all || cs.some(t => g.t.startsWith(t))); };
+  /* The part of the word that changes: the last two letters of a pair or a plural, or the last letter with its mark. */
+  const ending = c => { const w = c.s[c.t], n = c.type === 'مفرد' && !/ًّ?ا[.]?$/.test(w) ? 1 : 2, at = w.match(new RegExp(`(?:[\\u0621-\\u064a][^\\u0621-\\u064a]*){${n}}$`)).index; return esc(w.slice(0, at)) + `<span class="cbEnd">${esc(w.slice(at))}</span>`; };
+  const guideTable = () => `<table class="guide"><thead><tr><th>Player type</th><th>Home kit <span lang="ar">مرفوع</span></th><th>Away kit <span lang="ar">منصوب</span></th></tr></thead><tbody>${rows().map(g => `<tr${g.odd ? ' class="odd"' : ''}><td><span class="ar" lang="ar">${esc(g.t)}</span><br><small>${esc(g.en)}</small></td><td><span class="sg">${esc(KIT.signs[g.home])}</span> <span lang="ar">${esc(g.home)}</span></td><td><span class="sg">${esc(KIT.signs[g.away])}</span> <span lang="ar">${esc(g.away)}</span>${g.odd ? '<br><small>the odd one!</small>' : ''}</td></tr>`).join('')}</tbody></table>`;
   const lineup = run => {
     const L = run.x.lineup || [];
     if (!L.length) return '';
@@ -1394,6 +1216,12 @@ ENGINES.kit = (() => {
   };
 
   function intro(host, run) {
+    if (club.part) {
+      run.x.sport = run.x.sport || 'foot';
+      host.innerHTML = `<div class="panel"><h3>Every word is a player</h3><p><b>1. Scout</b> the player. <b>2.</b> Pick the <b>kit</b>: the doer plays at home (<span lang="ar">مرفوع</span>), the others here play away (<span lang="ar">منصوب</span>). <b>3.</b> Pick its <b>sign</b>.</p>${guideTable()}</div>`;
+      addNext($('.panel', host), null, 'Start scouting');
+      return;
+    }
     const sp = run.x.sport;
     host.innerHTML = `<div class="panel"><h3>Pick your sport</h3><p>Every word in a sentence is a player. You’re the coach.</p>
       <div class="sports">
@@ -1405,10 +1233,11 @@ ENGINES.kit = (() => {
       <p><b>2. Kit:</b> the doer plays at home (<span lang="ar">مرفوع</span>). The others in this game play away (<span lang="ar">منصوب</span>).</p>
       <p><b>3. Sign:</b> each type of player has its own kit design. This is your kit guide:</p>${guideTable()}</div>`;
     $$('.sport', host).forEach(b => {
-      b.onclick = () => { run.x.sport = b.dataset.s; save(); setTheme(); intro(host, run); };
+      b.onclick = () => { run.x.sport = b.dataset.s; club.sfx('tap'); save(); setTheme(); intro(host, run); };
     });
     if (run.x.sport) addNext($$('.panel', host)[1], null, 'Start scouting');
-    else $$('.panel', host)[0].insertAdjacentHTML('beforeend', '<p style="margin-top:10px"><b>Tap one to start.</b></p>');
+    else club.probe = { said: true, next: $('.sport', host) };
+    if (!run.x.sport) $$('.panel', host)[0].insertAdjacentHTML('beforeend', '<p style="margin-top:10px"><b>Tap one to start.</b></p>');
   }
 
   function card(st, host, run) {
@@ -1416,28 +1245,30 @@ ENGINES.kit = (() => {
     const sub = run.x.sub || (run.x.sub = {
       ph: run.items['sg-' + i] ? 'done' : run.items['kt-' + i] ? 'sign' : run.items['sc-' + i] ? 'kit' : 'scout', ws: 0, wk: 0, wg: 0 });
     const scouted = sub.ph !== 'scout';
-    host.innerHTML = `<div class="panel"><p class="howto">Player ${i + 1} of ${KIT.cards.length}</p>
-        <p class="q">Scout the <b lang="ar" style="font-size:22px">${esc(c.role)}</b>: ${ROLE_Q[c.role]}.</p>
-        <div class="sheet" lang="ar">${c.s.map((t, k) => `<button class="tile${scouted && k === c.t ? ' target' : ''}" type="button" data-k="${k}" ${scouted ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>
-        ${meanBtn(c.en)}
+    host.innerHTML = `<div class="panel"><p class="howto">Player ${cards().indexOf(st) + 1} of ${cards().length}</p>
+        <p class="q job1">Scout the <b lang="ar" style="font-size:22px">${esc(c.role)}</b>: ${ROLE_Q[c.role]}.</p>
+        <div class="sheet" lang="ar">${c.s.map((t, k) => `<button class="tile${scouted && k === c.t ? ' target' : ''}" type="button" data-k="${k}" ${scouted ? 'disabled' : ''}>${sub.ph === 'done' && k === c.t ? ending(c) : esc(t)}</button>`).join('')}</div>
+        ${sub.ph === 'scout' || sub.ph === 'done' ? meanBtn(c.en) : ''}
         <div class="act"></div>
         <div class="fb" role="status" aria-live="polite"></div>
-        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;min-height:44px">Kit guide</summary>${guideTable()}</details>
       </div>${lineup(run)}`;
     wireMean(host);
     const panel = $('.panel', host), act = $('.act', host), fb = $('.fb', host);
     const say = (cls, html) => { fb.className = 'fb ' + cls; fb.innerHTML = html; };
     const go = (ph, note) => { sub.ph = ph; save(); card(st, host, run); if (note) { const f = $('.fb', host); f.className = 'fb ' + note[0]; f.innerHTML = note[1]; } };
 
+    const ready = (item, hit, sel) => { const bs = $$(sel, host); club.ask(item + i, { right: bs.filter(hit), wrong: bs.filter(b => !hit(b)), see: [$('.sheet', host), $(sub.ph === 'scout' ? '.q' : '.act .q', host)] }); };
+    const pass = () => { const t = $$('.tile', host); club.fly(t[c.go[0]], t[c.go[1]], c.role === 'مفعول لأجله' ? '💛' : sport(run) === 'bask' ? '🏀' : '⚽'); };
     if (sub.ph === 'scout') {
+      ready('sc-', b => +b.dataset.k === c.t, '.tile');
       $$('.tile', host).forEach(b => {
         b.onclick = () => {
           const k = +b.dataset.k;
-          if (k === c.t) { mark('sc-' + i, 'm1', sub.ws === 0, `Scout the ${c.role} in «${c.s.join(' ')}»`); go('kit', ['good', `${sub.ws === 0 ? '<b>Scouted!</b> ' : ''}«<span lang="ar">${esc(w)}</span>» ${ROLE_EN[c.role]}.`]); return; }
+          if (k === c.t) { club.sfx('right'); mark('sc-' + i, 'm1', sub.ws === 0, `Scout the ${c.role} in «${c.s.join(' ')}»`); go('kit', ['good', `${sub.ws === 0 ? '<b>Scouted!</b> ' : ''}«<span lang="ar">${esc(w)}</span>» ${ROLE_EN[c.role]}.`]); pass(); return; }
           sub.ws++; save();
-          b.classList.add('no', 'shake'); b.disabled = true;
+          miss(b);
           if (sub.ws === 1) say('hint', '<b>Hint:</b> ' + T((c.traps && c.traps[k]) || ROLE_HINT[c.role]));
-          else { mark('sc-' + i, 'm1', false, `Scout the ${c.role} in «${c.s.join(' ')}»`); go('kit', ['why', `The <span lang="ar">${esc(c.role)}</span> here is «<span lang="ar">${esc(w)}</span>»: it ${ROLE_EN[c.role]}.`]); }
+          else { mark('sc-' + i, 'm1', false, `Scout the ${c.role} in «${c.s.join(' ')}»`); go('kit', ['why', `The <span lang="ar">${esc(c.role)}</span> here is «<span lang="ar">${esc(w)}</span>»: it ${ROLE_EN[c.role]}.`]); pass(); }
         };
       });
       return;
@@ -1446,12 +1277,13 @@ ENGINES.kit = (() => {
       act.innerHTML = `<p class="q" style="margin:12px 0 4px">Home or away? Which kit does «<span lang="ar">${esc(w)}</span>» wear?</p>
         <div class="shirts"><button class="shirtb" type="button" data-v="رفع">${shirt('home', sport(run))}Home kit<span class="ar" lang="ar">مرفوع</span></button>
         <button class="shirtb" type="button" data-v="نصب">${shirt('away', sport(run))}Away kit<span class="ar" lang="ar">منصوب</span></button></div>`;
+      ready('kt-', b => b.dataset.v === c.kase, '.shirtb');
       $$('.shirtb', act).forEach(b => {
         b.onclick = () => {
           const kitWord = c.kase === 'رفع' ? 'home (مرفوع)' : 'away (منصوب)';
-          if (b.dataset.v === c.kase) { mark('kt-' + i, 'm2', sub.wk === 0, `Home or away for «${w}»`); go('sign', ['good', `${sub.wk === 0 ? '<b>Right kit!</b> ' : ''}«<span lang="ar">${esc(w)}</span>» plays ${kitWord}.`]); return; }
+          if (b.dataset.v === c.kase) { club.sfx('right'); mark('kt-' + i, 'm2', sub.wk === 0, `Home or away for «${w}»`); go('sign', ['good', `${sub.wk === 0 ? '<b>Right kit!</b> ' : ''}«<span lang="ar">${esc(w)}</span>» plays ${kitWord}.`]); return; }
           sub.wk++; save();
-          b.classList.add('no', 'shake'); b.disabled = true;
+          miss(b);
           mark('kt-' + i, 'm2', false, `Home or away for «${w}»`);
           go('sign', ['why', c.role === 'فاعل' ? 'The doer always plays at home: <span lang="ar">مرفوع</span>.' : `This player isn’t the doer, so it plays away: <span lang="ar">منصوب</span>.`]);
         };
@@ -1462,12 +1294,13 @@ ENGINES.kit = (() => {
       const kind = c.kase === 'رفع' ? 'home' : 'away';
       const opts = mix(SIGNS[c.kase], 'sg-' + i);
       act.innerHTML = `<p class="q" style="margin:12px 0 4px">What’s printed on the kit? «<span lang="ar">${esc(w)}</span>» is ${T(TYPE_EN[c.type])}.</p>
-        <div class="shirts">${opts.map(s => `<button class="shirtb" type="button" data-v="${esc(s)}">${shirt(kind, sport(run), KIT.signs[s])}<span class="ar" lang="ar">${esc(s)}</span></button>`).join('')}</div>`;
+        <div class="shirts four">${opts.map(s => `<button class="shirtb" type="button" data-v="${esc(s)}">${shirt(kind, sport(run), KIT.signs[s])}<span class="ar" lang="ar">${esc(s)}</span></button>`).join('')}</div>`;
+      ready('sg-', b => b.dataset.v === c.sign, '.shirtb');
       $$('.shirtb', act).forEach(b => {
         b.onclick = () => {
-          if (b.dataset.v === c.sign) { mark('sg-' + i, 'm3', sub.wg === 0, `Sign for «${w}» (${TYPE_EN[c.type]})`); go('done'); return; }
+          if (b.dataset.v === c.sign) { club.sfx('craft'); mark('sg-' + i, 'm3', sub.wg === 0, `Sign for «${w}» (${TYPE_EN[c.type]})`); go('done'); return; }
           sub.wg++; save();
-          b.classList.add('no', 'shake'); b.disabled = true;
+          miss(b);
           if (sub.wg === 1) say('hint', '<b>Hint:</b> ' + T(TYPE_HINT[c.type]));
           else { mark('sg-' + i, 'm3', false, `Sign for «${w}» (${TYPE_EN[c.type]})`); go('done'); }
         };
@@ -1479,26 +1312,29 @@ ENGINES.kit = (() => {
     if (!L.some(p => p.i === i)) { L.push({ i, w, kit: c.kase === 'رفع' ? 'home' : 'away', sign: c.sign }); save(); }
     const allFirst = ['sc-', 'kt-', 'sg-'].every(p => run.items[p + i] && run.items[p + i].first);
     act.innerHTML = `<div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
-        <div style="width:96px;flex:none">${shirt(c.kase === 'رفع' ? 'home' : 'away', sport(run), KIT.signs[c.sign])}</div>
+        <div class="signed">${shirt(c.kase === 'رفع' ? 'home' : 'away', sport(run), KIT.signs[c.sign])}</div>
         <div style="flex:1;min-width:220px"><p class="irab" lang="ar" dir="rtl" style="margin:0">${esc(w)}: ${esc(irab(c))}</p>
         <p style="margin:4px 0 0">«<span lang="ar">${esc(w)}</span>» ${ROLE_EN[c.role]}, so it plays ${c.kase === 'رفع' ? 'at home (<span lang="ar">مرفوع</span>)' : 'away (<span lang="ar">منصوب</span>)'}. It’s ${T(TYPE_EN[c.type])}, so its sign is <span lang="ar">${esc(c.sign)}</span>.</p></div></div>`;
     say(allFirst ? 'good' : 'why', (allFirst ? '<b>Player signed, perfect card!</b>' : '<b>Player signed!</b>') + ' The Arabic line above is the <span lang="ar">إعراب</span>, written the way the exam asks for it.');
-    addNext(panel, null, i < KIT.cards.length - 1 ? 'Next player' : 'Referee time');
+    addNext(panel, null, club.part ? 'Next' : i < KIT.cards.length - 1 ? 'Next player' : 'Referee time');
+    club.fly($('.signed', act), $('.tile.target', host), `<b lang="ar">${KIT.signs[c.sign]}</b>`, 800);
   }
 
   function render(st, host, run) {
+    if (club.part && !run.x.sport) run.x.sport = 'foot';
     if (st.k === 'intro') { intro(host, run); return; }
     if (st.k === 'card') { card(st, host, run); return; }
     if (st.k === 'ref') {
       const r = st.r;
-      host.innerHTML = `<p class="howto">Referee check ${st.i + 1} of ${KIT.ref.length}</p>${lineup(run)}`;
+      host.innerHTML = `<p class="howto">Referee check ${st.i + 1} of ${KIT.ref.length}</p>`;
       const opts = mix([{ h: esc(r.ok), ok: true, ar: true }, ...r.no.map(t => ({ h: esc(t), ok: false, ar: true }))], 'ref-' + st.i);
       ask(host, { q: 'Whistle! This line has a wrong kit. Which line is right?', pre: `<p class="refline" lang="ar" dir="rtl">${esc(r.bad)}</p>`, en: r.en,
         opts, hint: T(r.hint), why: T(r.why) + ` <small>(${esc(r.src)})</small>`,
         item: 'ref-' + st.i, ms: 'm4', label: `Referee: «${r.bad}» → «${r.ok}»`, nextText: st.i < KIT.ref.length - 1 ? 'Next check' : 'Finish' });
+      if (!run.items['ref-' + st.i]) club.sfx('whistle');
     }
   }
-  return { steps, short, render };
+  return { steps, short, render, get rules() { return guideTable(); }, trophy: run => lineup(run) };
 })();
 /* ---------- Word Mine ---------- */
 ENGINES.mine = (() => {
@@ -1508,9 +1344,11 @@ ENGINES.mine = (() => {
   const gemOf = irab => (irab.startsWith('فاعل') ? 'gem-f' : irab.startsWith('مفعول لأجله') ? 'gem-w' : 'gem-m');
   const ROLE = { 'gem-f': 'فاعل', 'gem-m': 'مفعول به', 'gem-w': 'مفعول لأجله' };
   const legend = `<div class="legend"><span><i style="background:#c7354b"></i>Ruby: <span lang="ar">فاعل</span></span><span><i style="background:#2f6fd6"></i>Sapphire: <span lang="ar">مفعول به</span></span><span><i style="background:#c98a12"></i>Topaz: <span lang="ar">مفعول لأجله</span></span></div>`;
+  /* The verb that belongs to each gem. */
+  const VERB = { '0:1': 0, '0:10': 9, '0:15': 14, '0:19': 18, '0:25': 22, '0:34': 32, '1:10': 8, '1:24': 23, '1:19': 16, '1:34': 33 };
   const clean = t => t.replace(/[.،؛:]$/, '');
 
-  function job(st, host, run) {
+  function job(st, host, run, cheer) {
     const L = MINE.levels[st.li], j = L.jobs[st.ji], id = `job-${st.li}-${st.ji}`;
     const mined = run.x.mined || (run.x.mined = {});
     const sub = run.x.sub || (run.x.sub = { w: 0, hit: run.items[id] ? -1 : null });
@@ -1520,7 +1358,7 @@ ENGINES.mine = (() => {
         const g = mined[`${st.li}:${k}`];
         return `<button class="blk${g ? ' gem ' + g : ''}${glow && j.ok.includes(k) ? ' glow' : ''}" type="button" data-k="${k}" ${g ? 'aria-disabled="true"' : ''}>${esc(t)}</button>`;
       }).join('')}</div>
-      ${meanBtn(L.en)}${legend}
+      ${meanBtn(L.en)}
       <div class="panel"><h3 style="font-size:20px">Your gems</h3><div class="gems">${Object.entries(mined).map(([key, g]) => {
         const [li, k] = key.split(':').map(Number);
         return `<span class="gemc"><i class="${g}"></i><span>${esc(clean(MINE.levels[li].words[k]))}</span>${ROLE[g] ? `<small lang="ar">${ROLE[g]}</small>` : ''}</span>`;
@@ -1531,14 +1369,19 @@ ENGINES.mine = (() => {
     const won = (k, cheer) => {
       const first = run.items[id] ? run.items[id].first : sub.w === 0;
       say(first ? 'good' : 'why', `${first && cheer ? `<b>${praise()}</b> ` : '<b>Mined!</b> '}<span class="ar" lang="ar" dir="rtl">${esc(clean(L.words[k]))}: ${esc(j.irab)}</span>`);
-      addNext(panel, null, st.ji < L.jobs.length - 1 ? 'Next job' : st.li < MINE.levels.length - 1 ? 'Next level' : 'Finish');
+      addNext(panel, null, club.part ? 'Next' : st.ji < L.jobs.length - 1 ? 'Next job' : st.li < MINE.levels.length - 1 ? 'Next level' : 'Finish');
     };
+    const bs = $$('.blk', host), good = b => j.ok.includes(+b.dataset.k);
+    if (!run.items[id]) {
+      const o = { right: bs.filter(b => good(b) && !b.classList.contains('gem')), wrong: bs.filter(b => !good(b) && !b.classList.contains('gem')), see: [$('.wall', host), $('.q', host)] };
+      if (club.probe.id === id) club.step(o); else club.ask(id, o);
+    }
     if (run.items[id]) {
       const k = j.ok.find(x => mined[`${st.li}:${x}`] !== undefined);
-      won(k === undefined ? j.ok[0] : k, false);
+      won(k === undefined ? j.ok[0] : k, cheer);
       return;
     }
-    $$('.blk', host).forEach(b => {
+    bs.forEach(b => {
       b.onclick = () => {
         const k = +b.dataset.k;
         if (mined[`${st.li}:${k}`]) { say('hint', 'That block is already mined. Pick another.'); return; }
@@ -1546,11 +1389,13 @@ ENGINES.mine = (() => {
           mined[`${st.li}:${k}`] = gemOf(j.irab);
           mark(id, j.ms, sub.w === 0, `${L.name}: ${strip(j.q)}`);
           save();
-          job(st, host, run);
-          won(k, run.items[id].first);
+          job(st, host, run, true);
+          const all = $$('.blk', host), verb = all[VERB[`${st.li}:${k}`]];
+          club.sfx('dig'); setTimeout(() => club.sfx('craft'), 260); all[k].classList.add('mined'); verb.classList.add('verb');
+          club.fly(verb, all[k], '⛏️', 500);
           return;
         }
-        sub.w++; save();
+        sub.w++; save(); club.sfx('wrong');
         b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake', 'no');
         const trap = j.traps && j.traps[k];
         if (sub.w === 1) say('hint', `<b>Not this block.</b> ${T(trap || j.hint)}`);
@@ -1570,25 +1415,17 @@ ENGINES.mine = (() => {
     }
     job(st, host, run);
   }
-  return { steps, short, render };
+  const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
+  return { steps, short, render, rules };
 })();
 /* ---------- Start ---------- */
 function start(data) {
   const d = data && data.v === 1 ? data : loadLocal();
   if (d) S = Object.assign(fresh(), d);
   for (const k of Object.keys(S.runs)) if (!ENGINES[k]) delete S.runs[k];
-  $('#g-back').onclick = openHome;
-  $('#p-back').onclick = openHome;
-  $('#r-back').onclick = openHome;
-  $('#go-picks').onclick = openPicks;
-  $('#go-parent').onclick = openParent;
-  $('#r-copy').onclick = copyResults;
-  if (clubStart) { startGame(clubStart); return; }
-  if (S.view === 'game' && S.cur && ENGINES[S.cur] && S.runs[S.cur]) { const r=S.runs[S.cur]; if(r.fin) { show('game'); setTheme(); $('#g-title').textContent=GBY[S.cur].title; renderStep(); } else startGame(S.cur); }
-  else if (S.view === 'picks') openPicks();
-  else if (S.view === 'parent') openParent();
-  else openHome();
-
+  $('#g-rules').innerHTML = ENGINES[clubStart].rules;
+  club.bar({ name: GBY[clubStart].title, gone: ['.gbar'], tools: ['#g-ms'], rules: ['#g-rules'], rulesTitle: 'How it works' });
+  startGame(clubStart);
 }
 
 start({});
