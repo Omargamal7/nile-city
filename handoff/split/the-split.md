@@ -8,6 +8,7 @@ The owner wants the lessons faster, shared between three tools, without mixing a
 | **Antigravity** | Ten Social Studies lessons, listed in its brief | `antigravity/social-studies` | only the folders `midterm/lessons/ss01-…`, `ss02-…`, `ss04-…` to `ss11-…` |
 | **ChatGPT** | The written explanation for the 12 Arabic texts. Words only, no code | `chatgpt/arabic-texts` | only `handoff/drafts/arabic-texts/` |
 | **ChatGPT**, second job (17:47 Cairo, after its 12 drafts were in) | Checks finished lessons that it did not write and writes down what it finds. Fixes nothing. Brief: `brief-codex-check.md` | `chatgpt/lesson-check` | only `handoff/checks/` |
+| **Gemini** (Neon, offered by the owner at 17:58 Cairo) | Checks the twelve Arabic text lessons and writes down what it finds. Fixes nothing. Brief: `brief-gemini-texts.md` | `gemini/text-check`, or its chat | only `handoff/checks-texts/` |
 
 **Shared files that only Claude changes:** `midterm/*.js`, `*.css`, `*.py` · `midterm/bank/`, `audio/`, `pilot/`, `qa/` · `midterm/lessons/README.md` · `build.py` · `CLAUDE.md`, `ROADMAP.md`, `README.md` · all of `handoff/` except the drafts and checks folders · both built HTML files, `MANIFEST.csv` and the ZIPs.
 

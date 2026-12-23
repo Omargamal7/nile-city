@@ -1,0 +1,19 @@
+// Fresh vs salty water SVG art for ss10. Stage is 560 by 300.
+const ink='#152b50'
+const skyBg=`<rect width="560" height="300" fill="#a8edfa" stroke="none"/><circle cx="280" cy="48" r="24" fill="#ffd23f" stroke="#f0940f" stroke-width="4"/>`
+const splitLine=`<path d="M280 86V278" stroke="${ink}" stroke-width="3" stroke-dasharray="8 6" opacity=".45"/>`
+const freshSide=`<rect x="0" y="204" width="280" height="96" fill="#45cf95" stroke="${ink}" stroke-width="3"/>
+<rect x="0" y="236" width="280" height="64" fill="#4db7ec" stroke="${ink}" stroke-width="3"/>
+<g transform="translate(88 188)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"><path d="M-20-26h40l-6 54h-28Z" fill="#fffdf4"/><path d="M-16-4h32l-4 30h-24Z" fill="#7fd8f5" stroke="none"/></g>
+${textKit.wheat(176,206,.8)}${textKit.wheat(206,206,.8)}${textKit.wheat(236,206,.8)}`
+const saltySide=`<rect x="280" y="204" width="280" height="96" fill="#2b7cb3" stroke="${ink}" stroke-width="3"/>
+<path d="M300 226q22-12 44 0t44 0 44 0 44 0 44 0" fill="none" stroke="#c7f2ff" stroke-width="4" stroke-linecap="round"/>
+<path d="M352 206q14-34 68-34t68 34Z" fill="#f7cf86" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><g transform="translate(420 132)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"><path d="M-26-14H26L32 46H-32Z" fill="#fffdf4"/><path d="M-26-14Q-26-44 0-44 26-44 26-14Z" fill="#9fb2c7"/><path d="M-10-30v2M0-34v2M10-30v2" stroke-width="5" stroke-linecap="round"/><text x="0" y="24" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="22" fill="${ink}" stroke="none">salt</text></g>`
+const freshTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="44" y="248" width="192" height="34" rx="12" fill="#1f9d63"/><text x="140" y="271" text-anchor="middle" fill="#fff" font-size="19">Fresh · Drink &amp; farm</text></g>`
+const saltyTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="330" y="248" width="180" height="34" rx="12" fill="#152b50"/><text x="420" y="271" text-anchor="middle" fill="#c7f2ff" font-size="19">Salty · Sea water</text></g>`
+const keepClean=`<g transform="translate(150 92) scale(1.05)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-22-14H22L17 34H-17Z" fill="#2a9d6f"/><rect x="-28" y="-24" width="56" height="11" rx="4" fill="#1c6e4e"/><path d="M-8-4V22M8-4V22" stroke="#fff"/><path d="M-8-62h16v8l6 8v14h-28v-14l6-8Z" fill="#c7f2ff"/></g>`
+const plantScene=`<rect y="196" width="560" height="104" fill="#2b7cb3" stroke="${ink}" stroke-width="3"/><path d="M200 176H560V300H200Z" fill="#f7cf86" stroke="${ink}" stroke-width="3"/>
+<g fill="none" stroke-linecap="round"><path d="M96 244V150H236M400 150H470V168" stroke="${ink}" stroke-width="20"/><path d="M96 244V150H236M400 150H470V168" stroke="#7fd8f5" stroke-width="12"/></g>
+<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"><rect x="230" y="96" width="172" height="104" rx="10" fill="#fffdf4"/><path d="M222 98 316 62 410 98Z" fill="#c9512f"/><path d="M446 196h48l-7 64h-34Z" fill="#fffdf4"/><path d="M450 216h40l-5 40h-30Z" fill="#7fd8f5" stroke="none"/></g>
+<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" text-anchor="middle" stroke="none"><text x="316" y="140" font-size="22" fill="${ink}">takes out</text><text x="316" y="168" font-size="22" fill="${ink}">the salt</text><text x="96" y="284" font-size="20" fill="#fff">sea</text><text x="470" y="284" font-size="20" fill="${ink}">drinking water</text></g>`
+const nileScene=`<rect y="182" width="560" height="118" fill="#45cf95" stroke="${ink}" stroke-width="3"/><path d="M210 182q26 48-20 118h180q46-70 20-118Z" fill="#4db7ec" stroke="${ink}" stroke-width="3.5"/><g transform="translate(280 132)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"><path d="M0-36q28 42 28 60a28 28 0 0 1-56 0q0-18 28-60Z" fill="#7fd8f5"/></g>`
