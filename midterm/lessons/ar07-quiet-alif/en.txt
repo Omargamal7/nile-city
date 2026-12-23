@@ -1,0 +1,16 @@
+ar07Guess|This word means listen. Put a small waw in front of it. Will you still hear its first sound?
+ar07Quiet|The first alif went quiet. You still write it. You just don't say it.
+ar07Stay|This alif has a hamza on it. You hear it at the start, and you still hear it after waw.
+ar07Tap|One word here goes quiet after waw. Tap it.
+ar07Hamza|Look for a small hamza on the alif. If it has one, you always hear it.
+ar07Al|Yes. The alif in al is always a quiet one.
+ar07Spell|You say: then I used it. The first sound is gone. How do we write it?
+ar07SpellNo|A sound that goes quiet gets no hamza.
+ar07Done|It goes quiet, so it has no hamza.
+ar07Fresh|This one is about saving water. Which of the two keeps its sound after waw?
+ar07FreshNo|That one starts with al. Its alif goes quiet.
+ar07FreshYes|Yes. It has a hamza, so you always hear it.
+ar07Means|Find the alif that goes quiet. Draw a line under it, and add its small mark.
+ar07Means2|My glasses fell on the ground and broke. This time there are two words.
+ar07Strips|Say the word on its own. It starts with an i sound, so its small mark goes below.
+ar07Later|I am twenty two years old. Find the alif that goes quiet, underline it, and add its small mark.

@@ -1,0 +1,16 @@
+ar09Guess|You want the headteacher to say yes to a school trip. Which start is better?
+ar09Start|The start. Who it is for, a polite hello, and what you want.
+ar09Mid|The middle. Why it matters, and your idea.
+ar09Last|The end. Please say yes, thank you, and your name and class.
+ar09First|Your letter goes to the headteacher. What do you write first?
+ar09FirstNo|The headteacher doesn't know who this letter is for yet.
+ar09FirstYes|Yes. First, say who it is for.
+ar09Where|You want to explain why the trip matters. Where does that go?
+ar09WhereNo|The start asks. The end says thank you. The reason goes between them.
+ar09Done|Who, why, please and thank you. Now it can get a yes.
+ar09Fresh|The headteacher likes this letter, but can't answer it. What is missing?
+ar09FreshNo|The hello is there. Look at the last line.
+ar09FreshYes|Yes. Without a name, nobody knows who wrote it.
+ar09Means|Write a formal letter to the headteacher. Ask for a school trip to the High Dam.
+ar09Strips|Use the polite words. Then add your own reason in the middle.
+ar09Later|Write to the student supervisor about a problem in the school yard. Give your idea to solve it.

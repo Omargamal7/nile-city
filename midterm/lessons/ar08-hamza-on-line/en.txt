@@ -1,0 +1,15 @@
+ar08Guess|This word ends with a hamza. Where does it sit?
+ar08Pick|Tap each word. Watch the letter just before the hamza.
+ar08Rest|This letter has a small circle. That means no vowel. So the hamza stays down on the line.
+ar08Long|This is a long letter. It has no vowel mark either. So the hamza stays down.
+ar08Up|This letter has a short a. So an alif comes up, and the hamza sits on it.
+ar08Start|We waited for the start of the match. How do we write start?
+ar08Look|Look at the letter before the hamza. It has a small circle, so there is no vowel.
+ar08Yes1|Yes. No vowel before it, so it stays on the line.
+ar08Clever2|His idea shows he is clever. How do we write the last word?
+ar08LongNo|There is a long letter before the hamza. The hamza stays down.
+ar08Done|A resting letter or a long letter comes before it. So the hamza stays on the line.
+ar08Fresh|The cup is full of water. How do we write full?
+ar08Means|Take out a word that ends with a hamza on the line, and say why it sits there.
+ar08Strips|Two small parts: the word, and why.
+ar08Later|The light of the lamp was weak. Say why the hamza sits on the line.
