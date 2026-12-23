@@ -1253,6 +1253,69 @@
       transition-duration: 0.01ms !important;
     }
   }
+  /* Club compact layout: map above question on phones, beside on tablets, zero crowding */
+  body.club .app-shell { padding: 6px 8px 16px; max-width: 1180px; }
+  body.club .studio-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 8px; align-items: start; }
+  body.club .studio-footer, body.club .lower-third-bar, body.club .cite-row, body.club .kbd-hint, body.club .map-legend, body.club .map-caption, body.club .dial-toggle-btn, body.club #dialBody { display: none !important; }
+  body.club .panel-card { padding: 6px; border-radius: 14px; }
+  body.club .panel-head { padding: 2px 4px 4px; margin: 0; }
+  body.club .panel-head h2 { font-size: .92rem; }
+  body.club .egypt-map-svg { width: 100%; height: auto; max-height: 410px; display: block; margin: 0 auto; }
+  body.club .desk-body { padding: 10px 10px 12px; }
+  body.club .prompt-ar { font-size: 1.05rem; line-height: 1.55; margin: 0; }
+  body.club .prompt-en { font-size: .82rem; line-height: 1.3; margin: 2px 0 0; }
+  body.club .options-grid { gap: 7px; margin-top: 8px; }
+  body.club .option-btn { min-height: 46px; padding: 7px 10px; }
+  body.club .topic-icon-box { width: 38px; height: 38px; flex: 0 0 38px; }
+  body.club .feedback { margin-top: 8px; padding: 8px 10px; }
+  body.club .map-tap-callout { padding: 5px 8px; font-size: .8rem; margin-top: 6px; }
+  body.club .radar-col .panel-card + .panel-card { display: none; }
+  @media (max-width: 760px) {
+    body.club .studio-grid { grid-template-columns: 1fr; gap: 5px; }
+    body.club .radar-col { order: -1; }
+    body.club .panel-card { padding: 4px; }
+    body.club .egypt-map-svg { max-height: 152px; width: auto; max-width: 100%; }
+    body.club .panel-head { display: none; }
+    body.club .desk-body { padding: 7px 8px; }
+    body.club .topic-icon-box { display: none; }
+    body.club .prompt-ar { font-size: .94rem; line-height: 1.42; }
+    body.club .prompt-en { font-size: .75rem; line-height: 1.22; }
+    body.club .options-grid { grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
+    body.club .option-btn { min-height: 44px; padding: 4px 7px; font-size: .84rem; line-height: 1.28; }
+    body.club .opt-key { display: none; }
+    body.club .map-tap-callout { display: none !important; }
+    /* After the answer the map shows why: it stays in view, and only the right and the chosen button stay. */
+    body.club.said .prompt-en, body.club.said .option-btn.is-dim { display: none; }
+    body.club.said .prompt-ar { font-size: .86rem; }
+    body.club .feedback .ar { font-size: .92rem; line-height: 1.45; }
+    body.club .feedback .en { font-size: .82rem; line-height: 1.35; }
+    body.club .feedback > * { margin: 0 0 3px; }
+  }
+  @keyframes mwrRain { 0% { transform: translateY(-4px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+  @keyframes mwrHeat { 0% { transform: translateY(6px); opacity: .2; } 50% { opacity: 1; } 100% { transform: translateY(-10px); opacity: .15; } }
+  @keyframes mwrSunPop { 0% { transform: scale(.7); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes mwrWind { 0% { transform: translateX(-14px); opacity: .15; } 50% { opacity: 1; } 100% { transform: translateX(18px); opacity: .2; } }
+  .egypt-map-svg.whyBig > :not(#whyAnimLayer) { display: none; }
+  @keyframes mwrIn { 0% { opacity: 0; transform: scale(.6); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes mwrBlink { 50% { opacity: .15; } }
+  @keyframes mwrDown { 0% { transform: translateY(-7px); opacity: .2; } 60%, 100% { transform: translateY(5px); opacity: 1; } }
+  @keyframes mwrRay { 0% { transform: translateX(46px); opacity: 0; } 60%, 100% { transform: none; opacity: 1; } }
+  @keyframes mwrGrow { 0% { transform: scaleY(.1); } 100% { transform: none; } }
+  @keyframes mwrOrbit { 0% { transform: translate(0, 0); } 12.5% { transform: translate(48px, 79px); } 25% { transform: translate(164px, 112px); } 37.5% { transform: translate(280px, 79px); } 50% { transform: translate(328px, 0); } 62.5% { transform: translate(280px, -79px); } 75% { transform: translate(164px, -112px); } 87.5% { transform: translate(48px, -79px); } 100% { transform: translate(0, 0); } }
+  .mwr-zone { animation: mwrBlink .9s ease-in-out 3; }
+  .mwr-zone.late { animation-delay: 1.8s; }
+  .mwr-day { transform-box: fill-box; transform-origin: center; animation: mwrIn .3s ease-out both; }
+  .mwr-breeze { animation: mwrDown 1.3s ease-in-out infinite; }
+  .mwr-ray { animation: mwrRay 1.3s ease-out infinite; }
+  .mwr-fill { transform-box: fill-box; transform-origin: bottom; animation: mwrGrow 1s ease-out both; }
+  .mwr-orbit { animation: mwrOrbit 5s linear infinite; }
+  .mwr-rain-drop { animation: mwrRain 1.1s linear infinite; }
+  .mwr-heat-wave { animation: mwrHeat 1.5s ease-in-out infinite; }
+  .mwr-sun-glow { transform-box: fill-box; transform-origin: center; animation: mwrSunPop .45s ease-out both; }
+  .mwr-wind-arrow { animation: mwrWind 1.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    [class^="mwr-"] { animation: none !important; opacity: 1 !important; }
+  }
 </style>
 </head>
 <body>
@@ -1432,7 +1495,7 @@
 
               <!-- Tropic of Cancer dashed line -->
               <line id="tropicLine" x1="52" y1="298" x2="341" y2="298" stroke="#2f3f4e" stroke-width="1.4" stroke-dasharray="6,4"/>
-              <text id="tropicLabel" x="195" y="293" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2c3b" font-family="DejaVu Sans, Arial, sans-serif">مدار السرطان</text>
+              <text id="tropicLabel" x="128" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2c3b" font-family="DejaVu Sans, Arial, sans-serif">مدار السرطان</text>
 
               <!-- Sea & Neighbor Labels -->
               <text x="150" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d4466" font-family="DejaVu Sans, Arial, sans-serif">البحر المتوسط</text>
@@ -1529,6 +1592,7 @@
                 <circle cx="122" cy="215" r="15" fill="#e8553d" stroke="#fff" stroke-width="2.5"/>
                 <text x="122" y="220" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="DejaVu Sans, Arial, sans-serif">٦</text>
               </g>
+              <g id="whyAnimLayer" pointer-events="none"></g>
             </svg>
           </div>
           <div class="map-legend" id="mapLegend">
@@ -1900,7 +1964,7 @@
       pdf: 24, printed: 23, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 24 · p. 23", verifiedBy: "image"
     },
     {
-      id: "mwr-t2-02", tier: 2, type: "mcq", presenterTag: "Factor 2: Sea Breeze", icon: "rain",
+      id: "mwr-t2-02", tier: 2, type: "mcq", presenterTag: "Climate Factor 2", icon: "rain",
       prompt: "لماذا تتميز المدن الساحلية القريبة من البحر باعتدال درجة حرارتها عن المناطق الداخلية؟",
       promptEn: "Why do coastal cities near the sea have more moderate temperatures than inland areas?",
       options: [
@@ -1959,7 +2023,7 @@
       pdf: 25, printed: 24, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24", verifiedBy: "image"
     },
     {
-      id: "mwr-t2-06", tier: 2, type: "mcq", presenterTag: "Summer Start", icon: "sun", seasonReveal: "summer",
+      id: "mwr-t2-06", tier: 2, type: "mcq", presenterTag: "June 21 Check", icon: "sun", seasonReveal: "summer",
       prompt: "تتعامد أشعة الشمس على مدار السرطان يوم ٢١ يونيو، فيبدأ في مصر فصل:",
       promptEn: "The Sun is perpendicular over the Tropic of Cancer on June 21, starting which season in Egypt?",
       options: ["الصيف", "الشتاء", "الربيع", "الخريف"],
@@ -2040,10 +2104,10 @@
       pdf: 25, printed: 24, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 25 · p. 24", verifiedBy: "image"
     },
     {
-      id: "mwr-t3-01", tier: 3, type: "tap-target", presenterTag: "Map Match: Coastal", icon: "pitch",
+      id: "mwr-t3-01", tier: 3, type: "tap-target", presenterTag: "Map Match 1", icon: "pitch",
       mapRef: "B01-p28", targetCityAr: "مرسى مطروح", targetZone: "mediterranean",
       prompt: "المباراة في «مرسى مطروح» على الساحل الشمالي (المنطقة الخضراء في خريطة المناخ ص ٢٧). إلى أي إقليم مناخي تنتمي؟",
-      promptEn: "Match day in Marsa Matruh on the northern coast (green strip on the p. 27 climate map). Which climatic region is it in?",
+      promptEn: "Match day in Marsa Matruh on the northern coast. Which climatic region is it in?",
       options: ["إقليم البحر المتوسط (المعتدل)", "الإقليم الصحراوي الحار"],
       answer: 0,
       hintAr: "مرسى مطروح داخل الشريط الأخضر الشمالي ← إقليم البحر المتوسط (المعتدل).",
@@ -2052,10 +2116,10 @@
       pdf: 28, printed: 27, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 28 · p. 27 (Climate Map)", verifiedBy: "image"
     },
     {
-      id: "mwr-t3-02", tier: 3, type: "tap-target", presenterTag: "Map Trap: Capital", icon: "pitch",
+      id: "mwr-t3-02", tier: 3, type: "tap-target", presenterTag: "Map Match: Capital", icon: "pitch",
       mapRef: "B01-p28", targetCityAr: "القاهرة", targetZone: "desert",
       prompt: "انتبه على الخريطة! المباراة في «القاهرة» جنوب رأس الدلتا. إلى أي إقليم مناخي تنتمي القاهرة على خريطة الكتاب؟",
-      promptEn: "Map trap! Match day in Cairo, just south of the Nile Delta. Which climatic region contains Cairo on the textbook map?",
+      promptEn: "Match day in Cairo, just south of the Nile Delta. Which climatic region contains Cairo on the textbook map?",
       options: ["الإقليم الصحراوي الحار", "إقليم البحر المتوسط (المعتدل)"],
       answer: 0,
       hintAr: "فخ الخريطة! الشريط الأخضر على الساحل الشمالي فقط — والقاهرة تقع داخل الإقليم الصحراوي الحار.",
@@ -2122,7 +2186,7 @@
       pdf: 29, printed: 28, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 29 · p. 28 (Exercise Map)", verifiedBy: "image"
     },
     {
-      id: "mwr-t3-07", tier: 3, type: "tf", presenterTag: "Boss Trap: Snow!", icon: "snow", seasonReveal: "winter",
+      id: "mwr-t3-07", tier: 3, type: "tf", presenterTag: "Mountain Check", icon: "snow", seasonReveal: "winter",
       prompt: "تتكون الثلوج على قمة جبل سانت كاترين صيفًا.",
       promptEn: "True or False: Snow forms on the peak of Mount St. Catherine in summer.",
       options: ["صواب", "خطأ"],
@@ -2133,7 +2197,7 @@
       pdf: 3, printed: null, citeLabel: "Term 1 Revision Model Answers · PDF 3 (Q3-7) & B01 p. 22", verifiedBy: "image"
     },
     {
-      id: "mwr-t3-08", tier: 3, type: "tf", presenterTag: "Boss Trap: Orbit", icon: "calendar", seasonReveal: "all",
+      id: "mwr-t3-08", tier: 3, type: "tf", presenterTag: "Orbit Check", icon: "calendar", seasonReveal: "all",
       prompt: "تستغرق الأرض ٢٤ ساعة لتكمل دورة كاملة حول الشمس.",
       promptEn: "True or False: Earth takes 24 hours to complete one full revolution around the Sun.",
       options: ["صواب", "خطأ"],
@@ -2144,7 +2208,7 @@
       pdf: 30, printed: 29, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-2)", verifiedBy: "image"
     },
     {
-      id: "mwr-t3-09", tier: 3, type: "tf", presenterTag: "Boss Trap: Equinox", icon: "sun", seasonReveal: "spring",
+      id: "mwr-t3-09", tier: 3, type: "tf", presenterTag: "Spring Check", icon: "sun", seasonReveal: "spring",
       prompt: "يبدأ فصل الربيع في مصر عند تعامد الشمس على مدار السرطان.",
       promptEn: "True or False: Spring begins in Egypt when the Sun is perpendicular over the Tropic of Cancer.",
       options: ["صواب", "خطأ"],
@@ -2155,7 +2219,7 @@
       pdf: 30, printed: 29, citeLabel: "Ministry Social Studies Book (G5 T1) · PDF 30 · p. 29 (Q4أ-4)", verifiedBy: "image"
     },
     {
-      id: "mwr-t3-10", tier: 3, type: "tf", presenterTag: "Boss Trap: Autumn", icon: "compass", seasonReveal: "autumn",
+      id: "mwr-t3-10", tier: 3, type: "tf", presenterTag: "Autumn Check", icon: "compass", seasonReveal: "autumn",
       prompt: "تتعامد الشمس على مدار الجدي خلال فصل الخريف في مصر.",
       promptEn: "True or False: The Sun is perpendicular over the Tropic of Capricorn during Autumn in Egypt.",
       options: ["صواب", "خطأ"],
@@ -2278,76 +2342,13 @@
     }
   }
 
-  // Web Audio API synth SFX (no external audio files; OFF by default)
-  let audioCtx = null;
+  // Web Audio API synth SFX via shared club helper (ON by default)
+  let soundOn = club.sound;
+  function ensureAudio() { return club.audio(soundOn); }
   function playSfx(kind) {
-    if (!state.soundOn) return;
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const now = audioCtx.currentTime;
-
-      if (kind === "correct") {
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + i * 0.08);
-          gain.gain.setValueAtTime(0.001, now + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.08 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.08);
-          osc.stop(now + i * 0.08 + 0.26);
-        });
-      } else if (kind === "wrong") {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(210, now);
-        osc.frequency.linearRampToValueAtTime(155, now + 0.22);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.1, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.27);
-      } else if (kind === "whistle") {
-        // Short stadium full-time whistle chirp
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(2480, now);
-        osc.frequency.linearRampToValueAtTime(2650, now + 0.08);
-        osc.frequency.linearRampToValueAtTime(2460, now + 0.16);
-        osc.frequency.linearRampToValueAtTime(2680, now + 0.28);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.09, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.36);
-      } else if (kind === "click") {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(640, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.07);
-      }
-    } catch {
-      // Audio playback errors must never break gameplay
-    }
+    if (!soundOn) return;
+    const map = { correct: 'right', wrong: 'wrong', whistle: 'win', click: 'tap' };
+    club.sfx(map[kind] || 'tap');
   }
 
   function shuffleArray(arr) {
@@ -2374,11 +2375,12 @@
   const state = {
     progress: loadProgress(),
     tier: 1,
-    soundOn: false,
+    soundOn,
     chillOn: true,
     transOn: true,
     inRematch: false,
     queue: [],
+    marks: [],
     qIndex: 0,
     score: 0,
     streak: 0,
@@ -2547,9 +2549,62 @@
     });
   }
 
+  // Why the answer is right, drawn after it. One picture for each question, by name, so that no picture can say something the question does not.
+  // The Equator and the Tropic of Capricorn are far south of Egypt, so the sun is shown on a globe and never on this map.
+  const whyLayer = document.getElementById("whyAnimLayer");
+  const WHY = {
+    "t1-01": ["days", 7, "قصيرة"], "t1-02": ["days", 52, "طويلة"], "t1-03": ["days", 1, "اليوم"], "t1-04": ["days", 52, "عام كامل"], "t1-05": ["parts"],
+    "t1-06": ["zones"], "t1-07": ["med", "rain"], "t1-08": ["desert", "heat"], "t1-09": ["desert", "flood"], "t1-10": ["med", "rain"], "t1-11": ["desert", "heat"],
+    "t2-01": ["desert", "heat"], "t2-02": ["breeze"], "t2-03": ["hill"], "t2-04": ["orbit"], "t2-05": ["globe", "winter"], "t2-06": ["globe", "summer"],
+    "t2-07": ["globe", "equinox"], "t2-08": ["wind"], "t2-09": ["east"], "t2-10": ["heat", "breeze"], "t2-11": ["three"],
+    "t3-01": ["med", "rain"], "t3-02": ["desert", "heat"], "t3-03": ["desert", "heat"], "t3-04": ["tropic"], "t3-05": ["desert"], "t3-06": ["med"],
+    "t3-07": ["snow"], "t3-08": ["orbit"], "t3-09": ["globe", "equinox"], "t3-10": ["globe", "equinox"], "t3-11": ["wind"], "t3-12": ["globe", "summer"]
+  };
+  const wText = (x, y, t, size = 17, fill = "#10202f") => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="800" fill="${fill}" font-family="DejaVu Sans, Arial, sans-serif">${t}</text>`;
+  const wSun = (x, y, r) => `<g class="mwr-sun-glow"><circle cx="${x}" cy="${y}" r="${r}" fill="#ffdb58" stroke="#c96b00" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r * .5}" fill="#fff7bf"/></g>`;
+  const wRain = (x, y) => `<g class="mwr-cloud"><ellipse cx="${x}" cy="${y}" rx="22" ry="10" fill="#fffdf7" stroke="#1f5f87" stroke-width="2"/><ellipse cx="${x + 13}" cy="${y - 5}" rx="13" ry="8" fill="#fffdf7" stroke="#1f5f87" stroke-width="2"/></g><g class="mwr-rain-drop" stroke="#1b7fc2" stroke-width="2.8" stroke-linecap="round"><path d="M${x - 11} ${y + 12}l-4 11M${x + 2} ${y + 13}l-4 11M${x + 15} ${y + 12}l-4 11"/></g>`;
+  const wZone = d => `<path class="mwr-zone" d="${d}" fill="none" stroke="#e8553d" stroke-width="5" stroke-linejoin="round"/>`;
+  // The desert without the green strip: its own outline, with the strip's southern edge as its top.
+  const wDesert = els.zoneDesert.getAttribute("d").replace(/^.*?L310,44 /, "M52,66 L74,71 L106,75 L141,79 L172,77 L192,66 L212,62 L229,63 L245,67 L262,72 L286,70 L312,68 ");
+  const wDraw = {
+    med: () => wZone(els.zoneMed.getAttribute("d")),
+    desert: () => wZone(wDesert),
+    zones: () => wZone(wDesert) + wZone(els.zoneMed.getAttribute("d")).replace("mwr-zone", "mwr-zone late"),
+    rain: () => wRain(140, 40) + wRain(236, 38),
+    flood: () => wRain(150, 160) + `<path class="mwr-flow" d="M112 200q18-12 34 0t34 0t34 0" fill="none" stroke="#1b7fc2" stroke-width="6" stroke-linecap="round"/>`,
+    east: () => wRain(316, 196) + wRain(290, 92),
+    heat: () => `<g class="mwr-heat-wave" fill="none" stroke="#e86a1f" stroke-width="3.5" stroke-linecap="round"><path d="M96 200q-6-10 0-20t0-20"/><path d="M140 226q-6-10 0-20t0-20"/><path d="M184 206q-6-10 0-20t0-20"/></g>`,
+    wind: () => `<g transform="rotate(-48 150 230) translate(20 0)"><g class="mwr-wind-arrow" fill="none" stroke="#c97b1e" stroke-width="4" stroke-linecap="round"><path d="M70 216q42-16 84 0t60 0"/><path d="M204 208l12 8-12 8"/><path d="M84 250q40-14 76 0t56 0"/><path d="M206 242l12 8-12 8"/><g fill="#c97b1e" stroke="none"><circle cx="112" cy="232" r="3"/><circle cx="160" cy="234" r="3"/><circle cx="188" cy="230" r="3"/></g></g></g>`,
+    breeze: () => `<g class="mwr-breeze" fill="none" stroke="#1b7fc2" stroke-width="4" stroke-linecap="round"><path d="M92 8v26m-7-8l7 8 7-8"/><path d="M220 4v24m-7-8l7 8 7-8"/><path d="M282 8v28m-7-8l7 8 7-8"/></g>`,
+    tropic: () => `<path class="mwr-zone" d="M52 298H341" stroke="#e8553d" stroke-width="6" fill="none"/>`,
+    snow: () => `<path d="M276 158l26-44 24 44z" fill="#8b7a63" stroke="#10202f" stroke-width="2"/><path class="mwr-sun-glow" d="M291 133l11-19 10 19-6-3-4 4-5-4z" fill="#fff" stroke="#10202f" stroke-width="1.5"/><g class="mwr-rain-drop" fill="#fff" stroke="#1f5f87"><circle cx="286" cy="98" r="3.5"/><circle cx="301" cy="92" r="3.5"/><circle cx="317" cy="99" r="3.5"/></g>`,
+    // From here on the picture takes the place of the map.
+    globe: when => {
+      const y = { summer: 136, equinox: 192, winter: 248 }[when], line = (yy, half, t, on) => `<path d="M${132 - half} ${yy}H${132 + half}" stroke="${on ? "#e8553d" : "#31566b"}" stroke-width="${on ? 6 : 2.5}" ${on ? "" : 'stroke-dasharray="7 5"'}/>` + wText(132, yy - 8, t, 14, on ? "#a3240e" : "#10202f");
+      return `<rect width="420" height="385" fill="#dff3fb"/><circle cx="132" cy="192" r="122" fill="#a9ddf3" stroke="#10202f" stroke-width="3"/>` + line(136, 108, "مدار السرطان", when === "summer") + line(192, 122, "دائرة الاستواء", when === "equinox") + line(248, 108, "مدار الجدي", when === "winter") +
+        `<g class="mwr-ray" stroke="#ff9b1f" stroke-width="5" stroke-linecap="round" fill="none"><path d="M334 ${y}H${when === "equinox" ? 264 : 250}m12-9l-12 9 12 9"/></g>` + wSun(368, y, 32);
+    },
+    orbit: () => `<rect width="420" height="385" fill="#12263f"/><ellipse cx="210" cy="180" rx="164" ry="112" fill="none" stroke="#8fb6d8" stroke-width="2.5" stroke-dasharray="7 7"/>` + wSun(210, 180, 40) + `<g class="mwr-orbit"><circle cx="46" cy="180" r="17" fill="#46aee6" stroke="#fff" stroke-width="3"/><path d="M37 174q8-8 15 0t6 11" fill="none" stroke="#5fc46d" stroke-width="5"/></g>` + wText(210, 350, "٣٦٥ يومًا وربع", 24, "#ffdb58"),
+    hill: () => `<rect width="420" height="385" fill="#cdeefa"/><path d="M0 330L110 326L236 92L330 270L420 300V385H0z" fill="#b99b6b" stroke="#10202f" stroke-width="3"/><path d="M206 148L236 92L264 146L248 138L236 150L222 138z" fill="#fff" stroke="#10202f" stroke-width="2"/>` +
+      [[62, 200, "#e8553d", 86], [330, 60, "#1b7fc2", 24]].map(([x, y, c, h]) => `<rect x="${x - 11}" y="${y}" width="22" height="104" rx="11" fill="#fff" stroke="#10202f" stroke-width="3"/><rect class="mwr-fill" x="${x - 5}" y="${y + 98 - h}" width="10" height="${h}" rx="5" fill="${c}"/><circle cx="${x}" cy="${y + 108}" r="15" fill="${c}" stroke="#10202f" stroke-width="3"/>`).join(""),
+    days: (n, t) => {
+      const cols = n > 7 ? 13 : n, w = n > 7 ? 27 : 46, x0 = 210 - cols * w / 2, y0 = n > 7 ? 90 : 130;
+      return `<rect width="420" height="385" fill="#fff8e2"/>` + Array.from({ length: n }, (_, i) => `<rect class="mwr-day" style="animation-delay:${n > 7 ? i * 22 : i * 110}ms" x="${x0 + (i % cols) * w + 2}" y="${y0 + Math.floor(i / cols) * w}" width="${w - 4}" height="${w - 4}" rx="6" fill="${n > 7 ? "#8fd3a5" : "#ffdb58"}" stroke="#10202f" stroke-width="2"/>`).join("") + wText(210, 290, t, 30);
+    },
+    parts: () => `<rect width="420" height="385" fill="#e8f7fc"/><rect x="66" y="88" width="24" height="112" rx="12" fill="#fff" stroke="#10202f" stroke-width="3"/><rect class="mwr-fill" x="73" y="120" width="10" height="80" rx="5" fill="#e8553d"/><circle cx="78" cy="204" r="18" fill="#e8553d" stroke="#10202f" stroke-width="3"/><g class="mwr-wind-arrow" fill="none" stroke="#31566b" stroke-width="6" stroke-linecap="round"><path d="M158 130h74q18 0 18-16t-16-16"/><path d="M158 158h96"/><path d="M158 186h70q16 0 16 15t-15 15"/></g><g transform="translate(-160 -40) scale(1.5)">${wRain(332, 104)}</g>` + wText(78, 276, "الحرارة", 22) + wText(208, 276, "الرياح", 22) + wText(342, 276, "الأمطار", 22),
+    three: () => `<rect width="420" height="385" fill="#fff8e2"/>` + [["الحصاد", "#ffdb58"], ["الزراعة", "#8fd3a5"], ["الفيضان", "#7cc9f2"]].map(([t, c], i) => `<g class="mwr-day" style="animation-delay:${(2 - i) * 350}ms"><rect x="${22 + i * 128}" y="120" width="120" height="120" rx="14" fill="${c}" stroke="#10202f" stroke-width="3"/>${wText(82 + i * 128, 188, t, 23)}</g>`).join("")
+  };
+  function renderWhyAnim(item, revealed) {
+    if (!whyLayer) return;
+    const [name, ...rest] = revealed && WHY[item.id.slice(4)] || [], big = ["globe", "orbit", "hill", "days", "parts", "three"].includes(name);
+    whyLayer.parentNode.classList.toggle("whyBig", big);
+    whyLayer.innerHTML = !name ? "" : big ? wDraw[name](...rest) : [name, ...rest].map(k => wDraw[k]()).join("");
+  }
+
   function updateRadarMap(item, revealed) {
     clearMapInteractivity();
     els.mapPulseLayer.innerHTML = "";
+    renderWhyAnim(item, revealed);
     els.revMapPinLayer.style.display = "none";
     els.p28CitiesLayer.style.display = "inline";
     els.p29CitiesLayer.style.display = "none";
@@ -2698,6 +2753,13 @@
     updateScoreboard();
     updateRadarMap(item, false);
     updateSunDialForQuestion(item, false);
+    const optBtns = Array.from(els.optionsGrid.querySelectorAll(".option-btn"));
+    club.status({ level: state.tier, n: state.qIndex, total: state.queue.length, score: state.score, marks: state.marks });
+    club.ask(item.id, {
+      right: optBtns.filter((_, i) => i === q.correctIndex),
+      wrong: optBtns.filter((_, i) => i !== q.correctIndex),
+      see: [document.getElementById("egyptMapSvg"), els.promptAr]
+    });
     startClock();
   }
 
@@ -2709,6 +2771,8 @@
     const q = state.queue[state.qIndex];
     const item = q.item;
     const isCorrect = chosenIdx === q.correctIndex;
+    state.marks[state.qIndex] = isCorrect ? "yes" : "no";
+    club.answer(isCorrect);
 
     const btns = Array.from(els.optionsGrid.querySelectorAll(".option-btn"));
     btns.forEach((b, i) => {
@@ -2749,8 +2813,10 @@
     els.nextBtnAr.textContent = isLast ? "صافرة النهاية والنتيجة" : "السؤال التالي";
     els.nextBtnEn.textContent = isLast ? "Full-Time Summary →" : "Next →";
     els.nextBtn.hidden = false;
+    club.ready(els.nextBtn, els.feedback);
 
     updateScoreboard();
+    club.status({ level: state.tier, n: state.qIndex, total: state.queue.length, score: state.score, marks: state.marks });
     updateRadarMap(item, true);
     updateSunDialForQuestion(item, true);
   }
@@ -2843,19 +2909,32 @@
       els.rematchBtn.hidden = true;
     }
 
-    if (state.tier < 3) {
+    if (state.tier < 3 && !club.part) {
       els.nextTierBtn.hidden = false;
       els.nextTierLabel.textContent = `الجولة ${state.tier + 1}: ${TIER_NAMES[state.tier + 1].ar}`;
     } else {
       els.nextTierBtn.hidden = true;
     }
+    club.end(els.summaryView, { right: state.inRematch ? total - missedCount : state.firstTryCorrect, total });
   }
 
   function startTier(tierNum) {
     state.tier = tierNum;
     state.inRematch = false;
     const tierItems = ITEMS.filter(it => it.tier === tierNum);
-    state.queue = shuffleArray(tierItems).map(buildPreparedQuestion);
+    // Keep mwr-t1-01 to mwr-t1-05 intact and in order at the start of Tier 1.
+    let usual = tierItems;
+    if (tierNum === 1) {
+      const leadIds = ["mwr-t1-01", "mwr-t1-02", "mwr-t1-03", "mwr-t1-04", "mwr-t1-05"];
+      const lead = leadIds.map(id => tierItems.find(it => it.id === id)).filter(Boolean);
+      const rest = shuffleArray(tierItems.filter(it => !leadIds.includes(it.id)));
+      usual = lead.concat(rest);
+    } else {
+      usual = shuffleArray(tierItems);
+    }
+    const picked = club.pick(ITEMS, usual);
+    state.queue = picked.map(buildPreparedQuestion);
+    state.marks = Array(state.queue.length).fill(null);
     state.qIndex = 0;
     state.score = 0;
     state.streak = 0;
@@ -2872,6 +2951,7 @@
     const missedCopy = state.roundMissed.slice();
     state.inRematch = true;
     state.queue = shuffleArray(missedCopy).map(buildPreparedQuestion);
+    state.marks = Array(state.queue.length).fill(null);
     state.qIndex = 0;
     state.streak = 0;
     state.roundMissed = [];
@@ -2879,11 +2959,14 @@
   }
 
   // Event bindings
+  els.soundToggle.setAttribute("aria-pressed", String(soundOn));
+  els.soundState.textContent = soundOn ? "ON" : "OFF";
   els.soundToggle.addEventListener("click", () => {
-    state.soundOn = !state.soundOn;
-    els.soundToggle.setAttribute("aria-pressed", String(state.soundOn));
-    els.soundState.textContent = state.soundOn ? "ON" : "OFF";
-    if (state.soundOn) playSfx("click");
+    soundOn = !soundOn;
+    state.soundOn = soundOn;
+    els.soundToggle.setAttribute("aria-pressed", String(soundOn));
+    els.soundState.textContent = soundOn ? "ON" : "OFF";
+    if (soundOn) playSfx("click");
   });
 
   els.chillToggle.addEventListener("click", () => {
@@ -2962,6 +3045,7 @@
   });
 
   // Init
+  club.bar({ levels: ".tier-nav", tools: ".controls-bar", gone: [".topbar", ".scoreboard"] });
   renderSeasonsChips(null);
   startTier(1);
 })();

@@ -36,7 +36,7 @@ def play(name,wrong,at='',again=False):
   if where=='menu':break
   wait(60);healthy(name+' '+where);n+=1
   if save:page.screenshot(path=str(pics/f'{ID}-{name}-{n:02d}-{where}.png'),full_page=True)
-  if ev("!!document.querySelector('.pkRoom iframe')"):          # a game opened by the lesson's door has its own test
+  if where=='door' and ev("!!document.querySelector('.pkMenu button,.pkRoom iframe')"):   # the games behind the door: doortest.py
    ev(f"lessonStart('{ID}','q1')");continue
   if ev('lessonPath.length'):
    assert ev('!!lessonPath[0].right?.isConnected'),'The right button is not on the screen at '+where

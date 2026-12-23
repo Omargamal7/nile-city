@@ -15,12 +15,12 @@ const club=(()=>{
   ...clubSounds(()=>me.sound),
   // A new question is on the screen. o={right:[…],wrong:[…],see:[…]}: the buttons to press for the right answer (in order, if there are more steps),
   // the buttons that are wrong, and what he must see at the same time as the answers (the picture and the question). The test plays the game with it.
-  ask(id,o={}){now=id;if(scrollY)scrollTo(0,0);helped=false;since=performance.now();me.probe={id:String(id),...o}},
+  ask(id,o={}){now=id;document.body.classList.remove('said');if(scrollY)scrollTo(0,0);helped=false;since=performance.now();me.probe={id:String(id),...o}},
   // A second or third step of the same question.
   step(o){me.probe={...me.probe,...o}},
   help(){helped=true},
   // The first answer to it. The page around the game keeps count for quests and rewards.
-  answer(right,o={}){if(now===null)return;me.probe={id:now,said:true};send('answer',{id:String(now),right:!!right,help:helped,ms:Math.round(performance.now()-since),...o});now=null},
+  answer(right,o={}){if(now===null)return;document.body.classList.add('said');me.probe={id:now,said:true};send('answer',{id:String(now),right:!!right,help:helped,ms:Math.round(performance.now()-since),...o});now=null},
   // The button that leads to the next question. It stays at the bottom of the screen, and why (the explanation) moves into view.
   ready(button,why){
    button.classList.add('cbNext');me.probe={...me.probe,next:button,why}

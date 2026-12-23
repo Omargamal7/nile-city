@@ -60,11 +60,14 @@ def door():
 if 'paths' in sys.argv:
  fresh();screen12();sentence();sentence();go();door();assert d("d.first.result")=='alone' and not d("d.run.fresh");print('alone ok',d("d.first.part"))
  cl('.pair .pkGo');wait(900)
- kit=[f for f in page.frames if f!=page.main_frame][0]
- kit.click('.next')
- for tile,case,sign in [(1,'رفع','الألف'),(2,'نصب','الياء')]:
-  kit.click(f'.tile[data-k="{tile}"]');kit.click(f'.shirtb[data-v="{case}"]');kit.click(f'.shirtb[data-v="{sign}"]');kit.click('.next')
- kit.click('.next');wait(300);assert d("d.at")=='q1' and d("!!d.played")
+ kit=[f for f in page.frames if f!=page.main_frame][0];asked=set()
+ for _ in range(200):
+  x=kit.evaluate("()=>{const p=club.probe,r={id:p.id,over:!!p.over};if(r.over){document.querySelector('.cbSchool').click();return r}if(p.next&&(p.said||!p.id)){p.next.click();return r}if(!p.said&&p.right?.length){const x=p.right[0];p.right=p.right.slice(1);x.dispatchEvent(new MouseEvent('click',{bubbles:true}))}return r}")
+  if x['id']:asked.add(x['id'])
+  if x['over']:break
+  wait(30)
+ wait(300);assert len(asked)==6,asked
+ assert d("d.at")=='q1' and d("!!d.played")
  assert ev("!shelf().tryouts"),'the game in the menu keeps its own record'
  print('Kit Room at the pair ok');healthy('q1')
  go(3)

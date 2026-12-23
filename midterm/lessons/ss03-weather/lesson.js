@@ -185,16 +185,6 @@ const screens={
   })
  },
 
- // ---------- The door
- door(L){
-  L.record()
-  L.screen(3,'',`<div class="skyWords">${[['weather',WEATHER,'weather','pTime','a short time'],['climate',CLIMATE,'climate','pLong','a long time']].map(([k,ar,en,t,short])=>`<button data-say="${k}" data-then="${t}"><b>${ar}</b><span>${en}</span><b lang="ar" dir="rtl">${pilotAr[t].replace('.','')}</b><span>${short}</span></button>`).join('')}</div>`)
-  L.say('Tap a word to hear it.')
-  L.all('.skyWords button').forEach(b=>b.onclick=()=>L.run(async()=>{await L.play('ar-'+b.dataset.say,{tail:150,say:''});await L.play('ar-'+b.dataset.then,{say:''})}))
-  L.next('Open Match Weather '+icon('next',19),()=>L.to('game'),L.data.door&&'School question',()=>L.to('q1'))
- },
- game(L){L.keep(d=>{d.door??=today()});room(L)},
-
  // ---------- Another day. No choices on the screen
  day(L){
   const winter=days([]).map((_,i)=>[24,25,52].includes(i)||i===90?'snow':'clear'),paper=()=>lessonPaper(lessons.ss03,'day',lessons.ss03.later)
@@ -265,39 +255,6 @@ function fresh(L,where,voice,n,next){
  path();L.run(()=>L.play(voice))
 }
 
-// ---------- Match Weather, opened at its five weather questions. It runs from its own copy of the record.
-// pilot_build.py checks that the marked place is in the game exactly once.
-const mark='  renderSeasonsChips(null);\n  startTier(1);\n})();'
-function onlyWeather(){
- // This runs inside Match Weather. Its first five questions, in their order, then the way back.
- ITEMS.splice(5)
- const send=event=>parent.postMessage({event},'*')
- document.querySelector('.back-link').textContent='← Lesson'
- document.addEventListener('click',e=>{if(e.target.closest('[data-return]')){e.preventDefault();e.stopImmediatePropagation();send('return')}},true)
- document.querySelector('.tier-nav').style.display='none'
- const score=updateScoreboard,end=finishRound
- updateScoreboard=()=>{score();els.roundLabel.textContent='الطقس والمناخ'}
- startTier=()=>{Object.assign(state,{tier:1,inRematch:false,queue:ITEMS.map(buildPreparedQuestion),qIndex:0,score:0,streak:0,bestRunStreak:0,firstTryCorrect:0,roundMissed:[]});renderQuestion()}
- const go=document.createElement('button');go.type='button';go.id='schoolBtn';go.className='primary-btn';go.textContent='Now the school question';go.onclick=()=>send('school')
- finishRound=()=>{end();els.nextTierBtn.hidden=true;els.nextTierBtn.after(go)}
-}
-let frame=null,mine=null
-function room(L){
- mine=L;L.keep(d=>{d.at='q1'})
- const saved=JSON.stringify(L.data.game||null).replace(/</g,'\\u003c')
- revMain('pilot','<section class="pair pkRoom"><iframe title="Match Weather" sandbox="allow-scripts"></iframe></section>','ss')
- frame=L.one('iframe')
- const hooks=`<script>let clubValue=${saved};const clubStore={getItem:()=>clubValue,setItem:(_,value)=>{clubValue=value;parent.postMessage({event:'progress',value},'*')}};<\/script>`
- frame.srcdoc=bundles['match-weather-report'].replace('<head>',()=>'<head>'+hooks).replace(mark,()=>'  ('+onlyWeather+')();\n'+mark)
-}
-window.addEventListener('message',e=>{
- if(!frame?.isConnected||e.source!==frame.contentWindow)return
- const m=e.data
- if(m?.event==='return')mine.to('door')
- else if(m?.event==='school'){mine.keep(d=>{d.played??=today()});mine.to('q1')}
- else if(m?.event==='progress'&&typeof m.value==='string'&&m.value.length<200000)mine.keep(d=>{d.game=m.value})
-})
-
 // ---------- The school question. The strips are parts of one recording; the three pictures light up as he hears them.
 const light=(on)=>()=>pairAll('.skyPart').forEach(x=>x.classList.toggle('on',on.includes(+x.dataset.part)))
 const parts=()=>`<div class="pkPiece pkBack">${box(`<rect width="560" height="300" fill="#dff3ff" stroke="none"/><g transform="translate(14 65) scale(1.9)">${skyKit.three()}</g>`)}</div>`
@@ -309,6 +266,7 @@ const answer=(clip,cuts,last,en,shift)=>({clip,cuts,order:[2,0,1],names:['What',
 
 lesson({id:'ss03',order:203,subject:'ss',title:'Pack for kick-off',label:'الطَّقْس وَالْمُنَاخ',page:'ss6',menu:'It is the same air. How long do you look?',
  cover:()=>weatherPitch('start'),screens,
+ games:[{game:'match-weather-report',items:['mwr-t1-01','mwr-t1-02','mwr-t1-03','mwr-t1-04','mwr-t1-05'],label:'الطقس والمناخ'}],
  asks:{jackets:'His pick for today',where:'Where weather turns into climate',trust:'The picture he trusted',tool:'What he built first',labels:'The two time labels'},
  names:{leave:'left the jackets',day:'1 day',week:'1 week',month:'1 month',1:'today only',7:'the week',sprinkler:'the sprinkler',wrong:'mixed up'},
  listen:'“The forecast was one day. He meant the whole summer.” Then: “I looked at the whole season, because it has to last.”',
