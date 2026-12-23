@@ -1,0 +1,15 @@
+ss11Guess|Why does Egypt build giant national projects?
+ss11Fish|On the north coast in Kafr El-Sheikh, Birket Ghalioun raises fish in giant ponds to feed Egypt and sell abroad.
+ss11Canal|At the Suez Canal, a new lane opened in 2015 so ships can sail both ways at once and spend less time crossing.
+ss11CanalQ|Which global waterway connects the Mediterranean Sea and the Red Sea?
+ss11CanalNo|That is a river inside Egypt. Pick the shipping waterway beside Sinai that joins the two seas.
+ss11CanalYes|Yes. The Suez Canal connects both seas for world ships.
+ss11FishQ|Which project is a huge fish farm in Kafr El-Sheikh?
+ss11FishNo|Benban makes solar power in Aswan. Pick the fish-farming ponds on the north Delta coast.
+ss11Done|Yes. Birket Ghalioun raises fish in Kafr El-Sheikh.
+ss11Fresh|Meeting today’s needs without harming future generations is called what?
+ss11FreshNo|That is traffic crowding. Pick the name for protecting tomorrow’s resources.
+ss11FreshYes|Right. Sustainable development meets needs for today and tomorrow.
+ss11Means|This asks: a fish-farming project in Kafr El-Sheikh.
+ss11Strips|Say the name of the project from the sheet key.
+ss11Later|On the map, number one points to a world shipping waterway. What is its name?
