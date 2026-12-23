@@ -1,0 +1,15 @@
+ss09bGuess|Every home and stadium needs electricity. Which power never runs out?
+ss09bDirty|Coal, oil, and natural gas are non-renewable fuels. Burning them pollutes the air, and one day they will run out.
+ss09bClean|Sun, wind, and falling water are renewable energy. They stay clean, do not pollute, and never run out.
+ss09bCleanQ|Which one is clean and renewable energy?
+ss09bCleanNo|Coal burns with smoke and runs out. Pick the sun side.
+ss09bCleanYes|Yes, solar energy is clean and never runs out.
+ss09bBenQ|Benban village in Aswan was picked to make electricity from what?
+ss09bBenNo|Natural gas is a fuel that runs out. Look at the giant solar panels at Benban.
+ss09bDone|Right, sunny Benban turns sunlight into clean power.
+ss09bFresh|Are oil and natural gas renewable or non-renewable?
+ss09bFreshNo|Oil and gas formed underground and take millions of years. They can run out.
+ss09bFreshYes|Yes, oil and natural gas are non-renewable sources.
+ss09bMeans|The school asks why renewable energy like sun and wind matters.
+ss09bStrips|Write the answer in three short strips.
+ss09bLater|The sheet asks for one renewable energy example and one non-renewable example. Write both.
