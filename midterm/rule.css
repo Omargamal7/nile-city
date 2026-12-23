@@ -19,3 +19,5 @@ button.ruW{border:3px solid #ffffff73;border-radius:13px;min-height:48px;cursor:
 @media(min-width:900px){.ruBig b{font-size:clamp(38px,3.4vw,52px)}.ruRow b{font-size:20px}.ruRow{min-height:33px}}
 .ruText{white-space:normal!important;text-wrap:balance;font-size:clamp(23px,6.4vw,30px)!important;line-height:1.75!important}
 .lsPicks.one button{flex:1 1 100%;display:flex;direction:rtl;justify-content:space-between;align-items:center;min-height:48px;padding:3px 14px}.pkPicks.lsPicks.one button [lang=ar]{font-size:clamp(20px,5.4vw,25px);line-height:1.6}
+#txLine .ruW b{font-size:clamp(23px,6.3vw,31px);line-height:1.75}#txLine .ruW small{max-width:none}
+.pkPicks.lsPicks.one button:not(:has([lang=ar])){justify-content:center;direction:ltr}

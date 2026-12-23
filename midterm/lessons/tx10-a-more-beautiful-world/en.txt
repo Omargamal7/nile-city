@@ -1,0 +1,16 @@
+tx10Guess|Here are a woven cloth, a silk kimono, and a copper jug. They come from different places. Can they make one picture?
+tx10Try|Look. Together they make a beautiful picture, and you can still see each one.
+tx10S1|Tariq goes to a big festival with Dad. There he sees that every culture has its own customs.
+tx10S2|It has its own clothes, its own language, and the things that its people make.
+tx10S3|His dad says: when we respect our differences, the world becomes more beautiful.
+tx10Idea|Nobody has to become the same. Each one brings something, and together it is better.
+tx10Use|One class can weave. The other class can make pots. Which plan uses both skills?
+tx10UseNo|Now nobody weaves, and one skill is lost. Which plan needs both classes?
+tx10UseYes|Yes. The basket holds the pot, and both classes made it.
+tx10Fresh|A new cook wants to learn how to bake bread. How can the baker and the artist help?
+tx10FreshNo|That works, but the artist has a skill too. How could it help?
+tx10FreshYes|Right. Two different skills, one good lesson.
+tx10Means1|The school asks how people are different from each other in this text.
+tx10Strips|Two short parts, with two things in each.
+tx10Means2|How can our different ideas and skills help Egypt? This one asks what you think.
+tx10Later|What makes one people different from another? Try to remember four things.

@@ -1,0 +1,16 @@
+tx07Guess|Long ago, a pigeon carried this little letter over the mountains. Where did the letter ride?
+tx07Try|With the pigeon, people waited for months. With the computer, they wait only seconds.
+tx07S1|At the start, the letter is tied to the foot of a pigeon. It flies over mountains and deserts.
+tx07S2|Then the letter jumps through time. Now it rides in the bag of a brave postman, who knocks on the doors.
+tx07S3|It jumps again, onto a computer screen. Now it is faster than lightning, the writer says.
+tx07Idea|The way we send news changed step by step, and the wait got shorter.
+tx07Use|The match moved to another pitch. It starts in ten minutes, and your teammate is at home. How do you tell him?
+tx07UseNo|The postman is still on his way when the match starts. What gets there in seconds?
+tx07UseYes|Yes. The email is there in seconds, and he comes in time.
+tx07Fresh|A museum shows this computer. Which word fits the wait in our text?
+tx07FreshNo|That was the time of the pigeon. How long did the computer need?
+tx07FreshYes|Right. Only seconds.
+tx07Means1|The school asks for two ways that people sent messages in this text.
+tx07Strips|Two short parts. Think of the wings, then of the bag.
+tx07Means2|When did the letter become faster than lightning?
+tx07Later|Letters did not change in one moment. Is that right or wrong? Say the steps in order.

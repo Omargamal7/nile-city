@@ -1,0 +1,16 @@
+tx11Guess|You like the rose. Your friend likes the daisy. Is one of you wrong?
+tx11Try|Both flowers stand in one vase. Each one keeps its own colour and shape, and they look good together.
+tx11S1|You stand in front of the flower shop and cannot choose. Every person has a different taste.
+tx11S2|All the flowers are beautiful. They do not fight to show who is the best.
+tx11S3|The writer says that we have a flower inside us too. Our job is to water it. That means: grow your own talent.
+tx11Idea|Grow your own talent, and respect the talent of others.
+tx11Use|You love shooting. Your friend loves saving goals. How do you both grow your talent?
+tx11UseNo|Now your friend cannot practise what he loves. Which plan waters both flowers?
+tx11UseYes|Yes. Every shot helps both of you.
+tx11Fresh|You love drawing, and your friend loves writing. How do you make one comic together?
+tx11FreshNo|Then one talent gets no water. What can your friend do well?
+tx11FreshYes|Right. Two talents, one great comic.
+tx11Means1|The school asks what we can learn from the flowers.
+tx11Strips|Three short parts. Think of the vase.
+tx11Means2|What is the main idea of the paragraph about the flowers?
+tx11Later|What is the most important lesson that the writer wants us to learn from the flowers?
