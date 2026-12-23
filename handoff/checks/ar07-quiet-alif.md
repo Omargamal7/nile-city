@@ -1,18 +1,23 @@
 # ar07-quiet-alif
-Checked: school questions yes (target items) · answers partial (grammar checked; Ministry not checked) · choices yes · facts partial · Arabic yes (source text) · meaning yes · missing partial
-Pages opened: Arabic.pdf 4, 5, 6, 31 (rendered images). B01 Arabic printed 17, 32: not checked. Read lesson.js, en.txt, ar.txt, notes.md; art labels inspected. No official key or actual audio checked.
+
+Reviewed against the read-only nile-latest snapshot, round 2 (2026-12-23). Existing sheet/key PDFs are byte-identical to the first-round copies. Checked: school questions and choices (target items) · answers (key or grammar rule) · facts (cited Ministry pages) · Arabic and meaning (source text) · missing (target/related items, not exhaustive). Actual recorded audio not checked.
+
+Pages opened visually: Arabic.pdf 4, 5, 6, 31 (first-round sheet images; unchanged); B01 ministry Arabic printed 17, 32 (PDF page = printed + 1, verified from page footers). No official Arabic sheet key.
+
+## Ministry verification
+P. 17 gives the waw test, the distinction between the two hamzas, and the exact examples used in teaching; p. 32 includes the computer/use-it exercise. The marked spelling and selected alifs agree. The book does not give a comprehensive rule for adding the initial short vowel in every school example.
 
 ## Wrong
-Nothing found in the selected spelling choices or underlined alifs in the three target prompts.
+Nothing found.
 
 ## Doubtful
 | Where | It says | Why I doubt it | Source |
-|---|---|---|---|
-| lesson.js school[1] and en.txt ar07Strips | The alif in الأرض starts with a, the alif in انكسرت starts with i. | These are appropriate sounds when starting the words in isolation, but in the printed sentence both follow a preceding word/letter, where hamzat al-wasl is not pronounced. The exercise's requirement to add the mark needs clarification from the book; the notes say the book does not explain these marks. | Arabic.pdf p6 Q2(B)(1), notes.md Doubts |
+| --- | --- | --- | --- |
+| lesson.js school[1], en.txt ar07Strips | Initial a/i vowels on الأرض and انكسرت. | Correct when beginning the words in isolation; the sheet puts them after a preceding word/letter, so the initial sound drops in connected speech. The school asks for marks, but the book pp. 17, 32 does not explicitly resolve this marking convention. | Arabic.pdf p. 6 Q2(B)(1); Ministry pp. 17, 32 |
 
 ## Not explained yet
 | Sheet page · task | What the child would still need |
-|---|---|
-| 5 · Q2(B)(2) | Identify and mark every hamzat al-wasl in a sentence including an imperative, the definite article and a word for son (افتح، النافذة، ابن). The lesson introduces the test and the article but does not practise this multi-word combination. |
+| --- | --- |
+| 5 · Q2(B)(2) | Identify and mark all relevant alifs in the imperative/article/son combination (افتح، النافذة، ابن). |
 
-Other pages, the textbook and the actual spoken recordings: not checked.
+No lesson implementation changes. Counts reflect active findings only; previously corrected wording is not counted.
