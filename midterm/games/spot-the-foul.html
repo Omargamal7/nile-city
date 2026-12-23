@@ -1496,6 +1496,41 @@
         width: 100%;
       }
     }
+
+    [hidden]{display:none!important}
+    body.club .app-shell{max-width:760px;padding:4px 6px 10px;gap:4px}
+    #clubBar button,.cbPanel button,.cbPanel summary,body.club summary{min-height:44px}
+    body.club .court-svg{height:clamp(64px,15vh,135px);width:100%;max-height:none}
+    body.club .game-card{margin-top:4px!important;padding:6px;gap:5px}
+    body.club .q-meta,body.club .game-card>.progress-track,body.club .kbd-hint{display:none}
+    body.club .q-prompt-box{padding:4px 6px;gap:3px}
+    body.club .q-prompt{font-size:clamp(16px,2.8vw,21px);line-height:1.45}
+    body.club .q-prompt-en{font-size:12px;line-height:1.25;padding:3px 5px}
+    body.club .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+    body.club .opt-btn{min-height:46px;padding:3px;gap:2px;justify-content:center}
+    body.club .opt-text{font-size:clamp(15px,2.8vw,20px);line-height:1.38;overflow-wrap:anywhere;text-align:center}
+    body.club .single-col .opt-text{font-size:clamp(14px,2.6vw,18px);line-height:1.32}
+    body.club .opt-key,body.club .opt-status{display:none}
+    body.club .q-footer{padding:0;border:0;gap:2px}
+    body.club .cite{font-size:10px;line-height:1.2}
+    body.club .feedback-panel{padding:5px;gap:4px}
+    body.club .fb-title{font-size:13px}
+    body.club .fb-pts{font-size:11px;padding:1px 4px}
+    body.club .fb-rule,body.club .fb-answer-reveal{padding:3px 5px;font-size:13px;line-height:1.35}
+    body.club .fb-answer-val{font-size:15px;line-height:1.35}
+    body.club .fb-hint{font-size:13px;line-height:1.3}
+    body.club .answered .q-prompt-box,body.club .answered .options-grid{display:none}
+    .refWordBoard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:#0f172be8;padding:3px}
+    .refMini{width:40px;flex-shrink:0}
+    .refMini svg{width:100%;height:50px}
+    .refCard{display:flex;flex-direction:column;align-items:center;background:#23344c;border:2px solid #e2e8f0;border-radius:7px;padding:2px 12px;max-width:calc(100% - 52px)}
+    .refWord{position:relative;display:inline-block;font-size:23px;line-height:1.35;color:white}
+    .hamzaMark{position:absolute;pointer-events:none;border-bottom:3px solid #fbbf24;border-radius:3px;box-shadow:inset 0 0 0 1px #fbbf2488}
+    .hamzaJump{position:absolute;left:50%;translate:-50% 0;top:0;color:#fbbf24;font-size:15px;line-height:1;pointer-events:none}
+    .waTest{font-size:15px;line-height:1.25;color:#e2e8f0}
+    .testPrefix{display:inline-block;color:#fbbf24;text-decoration:underline}
+    @media(prefers-reduced-motion:reduce){body.club *{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -1675,8 +1710,8 @@
             </g>
 
             <!-- Subtle court label -->
-            <text x="16" y="206" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" opacity="0.65" letter-spacing="1.4">FREE-THROW HAMZA LINE</text>
           </svg>
+          <div id="refWordBoard" class="refWordBoard" hidden></div>
         </div>
       </section>
 
@@ -1807,7 +1842,7 @@
       /* =====================================================================
          1. VERIFIED ITEM BANK (Embedded verbatim from explorer_m2_g3_hamza/items.json)
          ===================================================================== */
-      const GAME_DATA = {"titleAr":"صَفِّرِ الخَطَأ! الهمزات وتصحيح الأخطاء","titleEn":"Spot the Foul: Hamza Free Throws","rulesReference":[{"id":"rule-wasl-qat","titleAr":"همزةُ القَطْعِ وأَلِفُ الوَصْلِ","titleEn":"Hamzat al-Qat' vs. Alif al-Wasl","ruleAr":"همزةُ القَطْعِ: تُكتَبُ أَلِفًا فوقَها أو تحتَها همزةٌ، وتُنطَقُ في بِدايةِ الكلام وفي وَسَطِه. أَلِفُ الوَصْلِ: تُكتَبُ أَلِفًا بدونِ هَمزَةٍ، وتُنطَقُ في بِدايةِ الكلام، ولا تُنطَقُ في وَسَطِه.","tipAr":"لتستطيعَ التمييزَ بينَ هَمزَةِ القَطْعِ وأَلِفِ الوَصْلِ؛ ضَعْ واوًا قبلَ الكلمة، إذا نَطَقْتَ الهمزةَ فهي هَمزَةُ القَطْعِ، وإذا لم تنطِقْها فهي أَلِفُ الوَصْلِ.","tipEn":"Put 'wa-' (و) before the word and say it! If you still pronounce the hamza sound, it's Qat' (أ/إ). If it blends away, it's Wasl (ا).","examples":{"qat":["أُسْهِمُ","إِغلاقُ","أُلَوِّثْ","أحمد","إيمان","أَب","إِجابة","أَلَّفَ"],"wasl":["استيقَظْتُ","الكِتابُ","المِصْريُّ","استَمِعْ","اسْتِعْداد","انْطَلَقَ","اسْتَمَرَّ","انْدِفاع"]},"sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18, 33 · pr. 17, 32","pdf":18,"printed":17,"verifiedBy":"image"},{"id":"rule-mutatarrifa-satr","titleAr":"الهمزةُ المُتطرِّفةُ على السطرِ","titleEn":"End-of-Word Hamza on the Line (ء)","ruleAr":"تُكتَبُ الهمزةُ المُتطرِّفةُ على السطرِ إذا سبَقَها حَرْفٌ ساكِنٌ، سواءٌ كانَ (صحيحًا أو مَدًّا). حروفُ المدِّ هي الألفُ والواوُ والياءُ، وهي حروفٌ ساكنةٌ.","tipEn":"Look at the letter RIGHT BEFORE the final hamza! Sukun (ْ) or long vowel (ا / و / ي) -> write ء alone on the line.","examples":{"sukun":["دِفْء","عِبْء","جُزْء","بُطْء","بَدْء","شَيْء","كُفْء"],"madd":["سَمَاء","وُضُوء","جَرِيء","مَقْرُوء","هواء","يُضِيء","يُسِيء"]},"tanweenNoteAr":"عند تنوين الفتح: بعد ألف مد لا نزيد ألفًا (سماءً، ماءً، هواءً). بعد غير الألف نزيد ألفًا (جُزْءًا، ضَوْءًا). بعد ساكن يُوصل بما بعده تُكتب على نبرة (شَيْئًا، عِبْئًا، دِفْئًا).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63; Term 1 Booklet (B02) · p. 38","pdf":64,"printed":63,"verifiedBy":"image"},{"id":"rule-mutatarrifa-alif","titleAr":"الهَمزةُ المُتطرِّفةُ على الألِفِ","titleEn":"End-of-Word Hamza on Alif (أ)","ruleAr":"تُكتَبُ الهَمزةُ المتطرِّفةُ على الألِفِ إذا سُبِقَت بحرفٍ مفتوحٍ.","tipEn":"Look at the vowel on the letter right before the end! Fatha (َ) -> sit the hamza on Alif (أ). (Also from booklet p. 38-39: Kasra (ِ) -> ياء/ئ like قارِئ، شاطِئ; Damma (ُ) -> واو/ؤ like لُؤلُؤ، تباطُؤ.)","examples":{"fatha":["أَخْطَأَ","بَدَأَ","كَافَأَ","قرأَ","مَلْجأ","ابْتدأ","تَهيَّأ","المُبْتَدأ","أنشَأ"],"otherSeats":{"kasra_ya":["قارِئ","شاطِئ","ممتلِئ"],"damma_waw":["لُؤلُؤ","تباطُؤ"]}},"tanweenNoteAr":"في حالة تنوين الهمزة المتطرفة على الألف بالفتح، يوضع التنوين على الهمزة دون زيادة ألف التنوين: مَلْجَأً – مَنْشَأً – مُبْتَدَأً.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 110 · pr. 109; Term 1 Booklet (B02) · p. 39","pdf":110,"printed":109,"verifiedBy":"image"}],"errorSpottingSentences":[{"id":"err-p14","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 1 Review · p. 14","pdf":14,"printed":14,"verifiedBy":"image","instructionAr":"اكتشف الخطأ الإملائي في الجملة التالية، وأعِدْ كتابتها بشكل صحيح:","originalRaw":"ذهب ألطبيب الى ألمستشفى لعلاج ألمرضى ووصف لهم الادوية ألمناسبة وفقًا لحالتهم ألصحية.","corrected":"ذهب الطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية المناسبة وفقًا لحالتهم الصحية.","foulCount":7,"fouls":[{"wrong":"ألطبيب","right":"الطبيب","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"الى","right":"إلى","rule":"حرف الجر «إلى» همزته همزة قطع تحت الألف"},{"wrong":"ألمستشفى","right":"المستشفى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألمرضى","right":"المرضى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"الادوية","right":"الأدوية","rule":"كلمة «أدوية» تبدأ بهمزة قطع فوق الألف بعد (ال)"},{"wrong":"ألمناسبة","right":"المناسبة","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألصحية","right":"الصحية","rule":"ال التعريف تبدأ بألف وصل بدون همزة"}],"note":"No comma before «ووصف» in the printed P14 sentence; «وفقًا لحالتهم ألصحية.» appears only on P14, not P22."},{"id":"err-p22","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 2 Review · p. 22","pdf":22,"printed":22,"verifiedBy":"image","instructionAr":"اكتشِف الخطأ في الجملة التالية، وأعِدْ كتابتها بشكل صحيح:","originalRaw":"ذهَب ألطبيب الى ألمستشفى لعلاج ألمرضى، ووصَف لهم الأدوية ألمناسبة.","corrected":"ذهَب الطبيب إلى المستشفى لعلاج المرضى، ووصَف لهم الأدوية المناسبة.","foulCount":5,"fouls":[{"wrong":"ألطبيب","right":"الطبيب","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"الى","right":"إلى","rule":"حرف الجر «إلى» همزته همزة قطع تحت الألف"},{"wrong":"ألمستشفى","right":"المستشفى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألمرضى","right":"المرضى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألمناسبة","right":"المناسبة","rule":"ال التعريف تبدأ بألف وصل بدون همزة"}],"note":"Differs from P14! P22 has fatha on «ذهَب» and «ووصَف», includes comma «،», already spells «الأدوية» correctly, and ends at «ألمناسبة.»."},{"id":"err-p33","sourceLabel":"Term 1 Revision Sheet (2027) · General Term 1 Review · p. 33","pdf":33,"printed":33,"verifiedBy":"image","instructionAr":"صوِّب الخطأ في العبارة التالية، ثم أَعِدْ كتابتها صحيحة:","originalRaw":"أستيقظ ابي صباحًا : وأشترى ألجريدة ألصباحية ! فوجد اخبارًا سارة ؟","corrected":"استيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة.","foulCount":9,"fouls":[{"wrong":"أستيقظ","right":"استيقظ","rule":"فعل ماضٍ سداسي — ألف وصل"},{"wrong":"ابي","right":"أبي","rule":"اسم يبدأ بهمزة قطع فوق الألف"},{"wrong":":","right":"،","rule":"نضع فاصلة بين الجمل المترابطة لا نقطتين رأسيتين"},{"wrong":"وأشترى","right":"واشترى","rule":"فعل ماضٍ خماسي — ألف وصل (ولا تُنطق بعد الواو)"},{"wrong":"ألجريدة","right":"الجريدة","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألصباحية","right":"الصباحية","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"!","right":"،","rule":"لا يوجد تعجب هنا؛ نضع فاصلة قبل النتيجة"},{"wrong":"اخبارًا","right":"أخبارًا","rule":"جمع تكسير يبدأ بهمزة قطع فوق الألف"},{"wrong":"؟","right":".","rule":"جملة خبرية تنتهي بنقطة لا علامة استفهام"}],"note":"Combines 6 hamza fouls (وصل/قطع) and 3 punctuation fouls (:, !, ؟)."}],"items":[{"id":"g3-t1-01","tier":1,"type":"tf","subtype":"wasl-qat","prompt":"قاعدة: همزةُ القَطْعِ تُكتَبُ أَلِفًا فوقَها أو تحتَها همزةٌ، وتُنطَقُ في بِدايةِ الكلام وفي وَسَطِه.","promptEn":"Rule check: Hamzat al-Qat' is written as an alif WITH a hamza above or below it, and is pronounced at the start AND in the middle of speech.","options":["صح","خطأ"],"answer":0,"foulRule":"همزة القطع: أ / إ تُكتب وتُنطق دائمًا","hint":"The textbook states: همزة القطع تُكتَب ألفًا فوقها أو تحتها همزة، وتُنطَق في بداية الكلام (أحمد) وفي وسطه (حضرَ أحمدُ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18 · pr. 17","pdf":18,"printed":17,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-02","tier":1,"type":"tf","subtype":"wasl-qat","prompt":"قاعدة: أَلِفُ الوَصْلِ تُكتَبُ عليها همزةٌ وتُنطَقُ دائمًا في وَسَطِ الكلام.","promptEn":"Rule check: Alif al-Wasl is written WITH a hamza on it and is always pronounced in the middle of speech.","options":["صح","خطأ"],"answer":1,"foulRule":"ألف الوصل: بدون همزة ولا تُنطق في وسط الكلام","hint":"Foul! Alif al-Wasl has NO hamza written on it (ا). It is pronounced at the start (استَمِعْ), but NOT in the middle (تحدَّثْ واستَمِعْ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18 · pr. 17","pdf":18,"printed":17,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-03","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"لِلتَّمييزِ بينَ همزةِ القَطْعِ وأَلِفِ الوَصْلِ، نضَعُ حرفًا قبلَ الكلمةِ ثُمَّ نَنطِقُها. ما هو؟","promptEn":"According to the book's tip, which letter do we place before a word to test Qat' vs. Wasl?","options":["الباء (ب)","الواو (و)","الميم (م)"],"answer":1,"foulRule":"اختبار الواو (و): انطق الهمزة = قطع، لا تنطقها = وصل","hint":"Use the 'wa-' (و) whistle test! If you hear the hamza (وأحمد), it's Qat'. If it disappears (واستَمِعْ), it's Wasl.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18 · pr. 17","pdf":18,"printed":17,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-04","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «اشْتَرَيْتُ حاسوبًا، ثم .......... في الدِّراسةِ».","promptEn":"Pick the clean spelling: \"I bought a computer, then I used it for studying.\"","options":["استخدَمْتُه","إستخدَمْتُه"],"answer":0,"foulRule":"ألف وصل بدون همزة في الفعل السداسي (استخدَمْتُه)","hint":"Test with 'wa-': واستخدَمْتُه! The initial alif drops in speech, so it's Alif al-Wasl with NO hamza below.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-05","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «.......... في العَمَلِ يُؤدِّي إلى الفَشَلِ».","promptEn":"Pick the clean spelling: \"Neglect in work leads to failure.\"","options":["الاهْمال","الإهْمال"],"answer":1,"foulRule":"همزة قطع مكسورة تحت الألف (الإهْمال)","hint":"Ignore (ال) and test 'إهمال' with 'wa-': وإِهمال! You clearly pronounce the 'i' hamza, so it MUST be written below the alif: الإهْمال. (Also confirmed on Unit 1 Revision p. 10.)","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-06","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «يجِبُ على .......... أنْ يهتَمَّ بِنَظافةِ المِياهِ».","promptEn":"Pick the clean spelling: \"People (the human) must care about keeping water clean.\"","options":["الإنسان","الانسان"],"answer":0,"foulRule":"همزة قطع مكسورة تحت الألف (الإنسان)","hint":"Test 'إنسان' without (ال): وإِنسان! You clearly say the hamza sound, so write it under the alif: الإنسان.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-07","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «تعلَّمْ كيفيةَ .......... على البيئةِ».","promptEn":"Pick the clean spelling: \"Learn how to protect (preserve) the environment.\"","options":["ألحِفاظ","الحِفاظ"],"answer":1,"foulRule":"ال التعريف تبدأ دائمًا بألف وصل بدون همزة","hint":"Easy referee call: (ال) at the start of a word is ALWAYS Alif al-Wasl — NEVER put a hamza on it! So it's الحِفاظ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-08","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الإجابة الصحيحة مما بين القوسين: «شاهدت .......... في السماء».","promptEn":"Pick the clean spelling: \"I saw the stars in the sky.\"","options":["النجوم","ألنجوم"],"answer":0,"foulRule":"ال التعريف ألف وصل بدون همزة (النجوم)","hint":"Never write a hamza on (ال)! The model answer sheet marks النجوم as correct.","sourceLabel":"Unit 1 Revision Sheet (R06) · PDF 9–10 · printed key","pdf":9,"printed":9,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t1-09","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الإجابة الصحيحة مما بين القوسين: «.......... تستحقون التقدير».","promptEn":"Pick the clean spelling: \"You (plural) deserve appreciation.\"","options":["أنتم","انتم"],"answer":0,"foulRule":"الضمائر المبدوءة بهمزة تكون همزة قطع (أنتم)","hint":"Test with 'wa-': وأنتم! You clearly pronounce the hamza 'a', so write it on top: أنتم.","sourceLabel":"Unit 1 Revision Sheet (R06) · PDF 9–10 · printed key","pdf":9,"printed":9,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t1-10","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الإجابة الصحيحة مما بين القوسين: «.......... طالبة مثالية».","promptEn":"Pick the clean spelling: \"Iqbal is an ideal student.\"","options":["إقبال","اقبال"],"answer":0,"foulRule":"همزة قطع مكسورة تحت الألف (إقبال)","hint":"Test with 'wa-': وإِقبال! The 'i' hamza is pronounced clearly, so it's Hamzat al-Qat': إقبال.","sourceLabel":"Unit 1 Revision Sheet (R06) · PDF 9–10 · printed key","pdf":9,"printed":9,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t2-01","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «انتظرنا كثيرًا قبلَ ........... المباراةِ».","promptEn":"Pick the right ending hamza: \"We waited a long time before the start of the match.\"","options":["بَدْؤُ","بَدْءِ","بَدْأ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف ساكن صحيح (دْ)","hint":"Look right before the hamza in بَدْءِ: the دْ has a sukun! So the hamza sits alone on the line (ء).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63","pdf":64,"printed":63,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-02","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «الكوبُ ........... بالماءِ».","promptEn":"Pick the right ending hamza: \"The cup is full of water.\"","options":["مَمْلُوئ","مَمْلُوءٌ","مَمْلُوؤٌ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف مدّ (و)","hint":"Right before the hamza is a long vowel 'oo' (واو مدّ), which counts as silent (ساكن). So write ء alone on the line: مَمْلُوءٌ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63","pdf":64,"printed":63,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-03","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «ما هذا ........... الذي تحملُه بين يديك؟».","promptEn":"Pick the right ending hamza: \"What is this thing you are holding in your hands?\"","options":["الشَّيْؤ","الشَّيْءُ","الشَّيْئُ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف ساكن (يْ)","hint":"Careful trap! In الشَّيْءُ the letter before hamza is يْ with a sukun — NOT a kasra! So it goes on the line: الشَّيْءُ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63","pdf":64,"printed":63,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-04","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «........... القمرُ السماءَ ليلًا».","promptEn":"Pick the right ending hamza: \"The moon lights up the sky at night.\"","options":["يُضِيءُ","يُضِيؤُ"],"answer":0,"foulRule":"همزة متطرفة على السطر بعد حرف مدّ (ياء المدّ)","hint":"The long vowel 'ee' (ياء المدّ) before the hamza is silent (ساكن). So the hamza sits on the line: يُضِيءُ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 79 · pr. 78","pdf":79,"printed":78,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-05","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · لماذا كُتِبَتِ الهمزةُ على السطرِ في كلمة «كُفْء»؟","promptEn":"Why is the hamza written on the line in the word \"كُفْء\" (qualified/capable)?","options":["لأنها سبقت بحرف مدّ","لأنها سبقت بحرف ساكن صحيح","لأنها في وسط الكلمة"],"answer":1,"foulRule":"سبب كتابة الهمزة على السطر: سبقها حرف ساكن صحيح (فْ)","hint":"Check the letter right before the hamza: فْ. Is فْ a long vowel (ا/و/ي)? No! It's a regular consonant with a sukun (حرف ساكن صحيح).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 79 · pr. 78","pdf":79,"printed":78,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-06","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · اختر الكلمة الصحيحة: الجملة الاسمية تتكون من ...... والخبر.","promptEn":"Pick the right ending hamza: \"A nominal sentence consists of the subject (mubtada') and predicate.\"","options":["المبتدأ","المبتدء"],"answer":0,"foulRule":"همزة متطرفة على الألف لأن ما قبلها مفتوح (دَ)","hint":"Say المبتَدَـأ slowly: the د has a FATHA (َ)! Fatha before a final hamza always puts it on Alif (أ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 110 · pr. 109","pdf":110,"printed":109,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-07","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · اختر الكلمة الصحيحة: ...... المصريون حضارة عريقة.","promptEn":"Pick the right ending hamza: \"The Egyptians built an ancient civilization.\"","options":["أنشئ","أنشأ"],"answer":1,"foulRule":"همزة متطرفة على الألف لأن ما قبلها مفتوح (شَ)","hint":"Past tense أَنشَـأَ has a FATHA on ش (شَ), so the hamza sits on Alif: أنشأ. (Compare present يُنشِـئُ with kasra!)","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 110 · pr. 109","pdf":110,"printed":109,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-08","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · اختر الكلمة الصحيحة: ...... جنودُنا العدوَّ في حربِ ١٩٧٣.","promptEn":"Pick the right ending hamza: \"Our soldiers surprised the enemy in the 1973 war.\"","options":["فاجئ","فاجء","فاجأ"],"answer":2,"foulRule":"همزة متطرفة على الألف لأن ما قبلها مفتوح (جَ)","hint":"Listen to the ج in فاجَـأَ — it has a FATHA (َ)! So the hamza sits on Alif: فاجأ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 125 · pr. 124","pdf":125,"printed":124,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-09","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"اختر الإملاء الصحيح للهمزة المتطرفة: تمشي السلحفاة ........","promptEn":"Pick the right ending hamza: \"The turtle walks slowly.\"","options":["ببطئ","ببطء","ببطؤ","ببطأ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف ساكن صحيح (طْ)","hint":"In بِبُطْء the letter طْ has a sukun (ْ). A final hamza after a sukun sits alone on the line: ببطء.","sourceLabel":"November Revision Sheet (R07) · PDF 6 · pr. 6","pdf":6,"printed":6,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-10","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"اختر الإملاء الصحيح للهمزة المتطرفة: الكوب ........ بالماء.","promptEn":"Watch out for the trap! Pick the right ending hamza: \"The cup is full of water.\"","options":["ممتلء","ممتلئ","ممتلؤ"],"answer":1,"foulRule":"همزة متطرفة على الياء لأن ما قبلها مكسور (لِ)","hint":"Goalkeeper trap! Unlike مملوء (before it is و مدّ), مُمْتَلِـئ has a KASRA (ِ) on ل! Kasra puts the final hamza on ya (ئ): ممتلئ.","sourceLabel":"November Revision Sheet (R07) · PDF 6 · pr. 6","pdf":6,"printed":6,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t3-01","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"مراجعة الفيديو! الجملة المطبوعة: «ذهب ألطبيب الى ألمستشفى لعلاج ألمرضى ووصف لهم الادوية ألمناسبة وفقًا لحالتهم ألصحية.» اختر الجملة المصحَّحة إملائيًّا بالكامل:","promptEn":"Video Review! There are 7 hamza fouls in this revision sentence. Choose the FULLY corrected version:","options":["ذهب الطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية المناسبة وفقًا لحالتهم الصحية.","ذهب الطبيب الى المستشفى لعلاج المرضى ووصف لهم الادوية المناسبة وفقًا لحالتهم الصحية.","ذهب الطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية ألمناسبة وفقًا لحالتهم الصحية.","ذهب ألطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية المناسبة وفقًا لحالتهم ألصحية."],"answer":0,"foulRule":"تصحيح همزات الوصل (ال) والقطع (إلى / الأدوية)","hint":"Every single (ال) drops its hamza (الطبيب، المستشفى، المرضى، المناسبة، الصحية), while «إلى» (preposition) and «الأدوية» (أدوية) MUST keep their Qat' hamza!","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 1 Review · p. 14","pdf":14,"printed":14,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-02","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"في الجملة: «ذهب ألطبيب الى ألمستشفى لعلاج ألمرضى ووصف لهم الادوية ألمناسبة وفقًا لحالتهم ألصحية.» ما التصويب الصحيح لكلمة «الادوية»؟","promptEn":"Spot the tricky Qat' foul inside (ال)! How should \"الادوية\" be corrected?","options":["ألدوية","الأدوية (همزة قطع بعد ال)","الإدوية","الادوية (صحيحة كما هي)"],"answer":1,"foulRule":"همزة قطع مفتوحة فوق الألف في «أَدوية» بعد «ال»","hint":"Drop (ال) and test 'أَدوية' with 'wa-': وأَدوية! It starts with a fatha hamza (أَ), so after (ال) write it as: الأدوية.","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 1 Review · p. 14","pdf":14,"printed":14,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-03","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"مراجعة الفيديو (٢): الجملة المطبوعة: «ذهَب ألطبيب الى ألمستشفى لعلاج ألمرضى، ووصَف لهم الأدوية ألمناسبة.» كم خطأً إملائيًّا في همزة الوصل والقطع يوجد في هذه الجملة؟","promptEn":"Video Review 2! Watch closely — this version differs from p. 14! Count the exact hamza fouls:","options":["٣ أخطاء","٤ أخطاء","٥ أخطاء","٦ أخطاء"],"answer":2,"foulRule":"عدّ أخطاء الوصل والقطع: ٥ أخطاء (الأدوية صحيحة هنا!)","hint":"Count them carefully! 1) ألطبيب→الطبيب, 2) الى→إلى, 3) ألمستشفى→المستشفى, 4) ألمرضى→المرضى, 5) ألمناسبة→المناسبة. Notice «الأدوية» is ALREADY spelled right on page 22!","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 2 Review · p. 22","pdf":22,"printed":22,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-04","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"مراجعة الفصل الدراسي الأول! الجملة المطبوعة: «أستيقظ ابي صباحًا : وأشترى ألجريدة ألصباحية ! فوجد اخبارًا سارة ؟» اختر التصويب الصحيح للهمزات وعلامات الترقيم:","promptEn":"Boss Video Review! Fix ALL hamza fouls AND punctuation fouls in this Term 1 review sentence:","options":["أستيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة.","استيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة.","استيقظ ابي صباحًا، وأشترى الجريدة الصباحية، فوجد اخبارًا سارة.","استيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة؟"],"answer":1,"foulRule":"وصل (استيقظ، واشترى، الجريدة، الصباحية) + قطع (أبي، أخبارًا) + ترقيم (، و.)","hint":"Check every word! Wasl (no hamza): استيقظ، واشترى، الجريدة، الصباحية. Qat' (with hamza): أبي، أخبارًا. And it's a normal statement, so end with a period (.), NOT (؟)!","sourceLabel":"Term 1 Revision Sheet (2027) · General Review · p. 33","pdf":33,"printed":33,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-05","tier":3,"type":"mcq","subtype":"dictation-mcq","prompt":"من نص الإملاء المقرَّر (تقييم الوحدة الأولى): «فيضاني مصدر للسرور، .......... اليوم حزين بسبب التلوث». اختر الإملاء الصحيح:","promptEn":"From the official Unit 1 dictation passage! Choose the correctly spelled missing word (\"but I am\"):","options":["لاكنني","لكنني","لاكني"],"answer":1,"foulRule":"حرف يُنطق فيه ألف ولا يُكتب (لكنني)","hint":"Classic dictation trap! Even though you hear a long 'aa' after the lam in «لكنني», you do NOT write an alif there!","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 150 · pr. 149","pdf":150,"printed":149,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t3-06","tier":3,"type":"mcq","subtype":"dictation-mcq","prompt":"من نص الإملاء المقرَّر (تقييم الوحدة الأولى): «أنا نهر النيل، .......... مصر منذ آلاف السنين». اختر الكلمتين الصحيحتين إملائيًّا:","promptEn":"From the official Unit 1 dictation passage! Pick the pair with correct Qat' hamzas (\"I irrigate the land of\"):","options":["اروي ارض","أروي ارض","أروي أرض","اروي أرض"],"answer":2,"foulRule":"همزتا قطع فوق الألف في «أروي» و«أرض»","hint":"Both words start with a clear 'a' hamza (وأروي، وأرض) — so both need Hamzat al-Qat': أروي أرض.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 150 · pr. 149","pdf":150,"printed":149,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t3-07","tier":3,"type":"mcq","subtype":"mutatarrifa","prompt":"من فقرة التقييم الأسبوعي السادس: «وهي جزء من أجزاء مظاهر التواصل البشري». لماذا كُتِبَتِ الهمزةُ على السطر في كلمة «جزء»؟","promptEn":"From the Week 6 revision passage! Why is the final hamza written on the line in \"جزء\"?","options":["لأن ما قبلها حرف مدّ","لأن ما قبلها حرف ساكن صحيح (الزاي)","لأن ما قبلها حرف مفتوح"],"answer":1,"foulRule":"همزة متطرفة على السطر لأن ما قبلها ساكن صحيح (زْ)","hint":"Careful! In «أجزاء» it's preceded by alif madd (حرف مدّ), while in «جزء» it's preceded by زْ — a regular consonant with sukun (حرف ساكن صحيح)!","sourceLabel":"Term 1 Revision Sheet (2027) · Week 6 (pp. 15–17) · p. 16","pdf":16,"printed":16,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-08","tier":3,"type":"mcq","subtype":"wasl-qat","prompt":"تحدّي التصنيف: أيُّ كلمةٍ من الكلمات التالية تحتوي على أَلِف وَصْل (ليست همزة قطع)؟","promptEn":"Mixed Challenge! Which of these 4 textbook words starts with Alif al-Wasl (NOT Qat')?","options":["إِجابة","إيمان","أَلَّفَ","اسْتِعْداد"],"answer":3,"foulRule":"تطبيقات التصنيف: اسْتِعْداد (ألف وصل — بدون همزة)","hint":"Apply the 'wa-' test! وإجابة، وإيمان، وألَّف all keep their hamza. Only «واسْتِعْداد» blends smoothly with no hamza!","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-09","tier":3,"type":"tf","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · الجملة «تبدءُ السنةُ الدراسيةُ في شهرِ سبتمبر» مكتوبة كتابة صحيحة.","promptEn":"Referee check! Is \"تبدءُ\" spelled correctly in \"The school year starts in September\"?","options":["صح","خطأ"],"answer":1,"foulRule":"التصويب: تبدأُ (ما قبل الهمزة دَ مفتوحة)","hint":"Whistle! Foul! Listen to the د in تَبْدَـأُ — it has a FATHA (َ)! So the final hamza must sit on Alif: تبدأُ (NOT تبدءُ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 125 · pr. 124","pdf":125,"printed":124,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t3-10","tier":3,"type":"tf","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · الجملة «الطيورُ تلجؤُ إلى الهجرةِ؛ لتهربَ من البرودةِ» مكتوبة كتابة صحيحة.","promptEn":"Referee check! Is \"تلجؤُ\" spelled correctly in \"Birds resort to migration to escape the cold\"?","options":["صح","خطأ"],"answer":1,"foulRule":"التصويب: تلجأُ (ما قبل الهمزة جَ مفتوحة)","hint":"Whistle! Foul! The letter before the hamza is جَ (FATHA!), NOT a damma! So it sits on Alif: تلجأُ (NOT تلجؤُ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 125 · pr. 124","pdf":125,"printed":124,"verifiedBy":"image","answerBasis":"reused-image-verified"}]};
+      const GAME_DATA = {"titleAr":"صَفِّرِ الخَطَأ! الهمزات وتصحيح الأخطاء","titleEn":"Spot the Foul: Hamza Free Throws","rulesReference":[{"id":"rule-wasl-qat","titleAr":"همزةُ القَطْعِ وأَلِفُ الوَصْلِ","titleEn":"Hamzat al-Qat' vs. Alif al-Wasl","ruleAr":"همزةُ القَطْعِ: تُكتَبُ أَلِفًا فوقَها أو تحتَها همزةٌ، وتُنطَقُ في بِدايةِ الكلام وفي وَسَطِه. أَلِفُ الوَصْلِ: تُكتَبُ أَلِفًا بدونِ هَمزَةٍ، وتُنطَقُ في بِدايةِ الكلام، ولا تُنطَقُ في وَسَطِه.","tipAr":"لتستطيعَ التمييزَ بينَ هَمزَةِ القَطْعِ وأَلِفِ الوَصْلِ؛ ضَعْ واوًا قبلَ الكلمة، إذا نَطَقْتَ الهمزةَ فهي هَمزَةُ القَطْعِ، وإذا لم تنطِقْها فهي أَلِفُ الوَصْلِ.","tipEn":"Put 'wa-' (و) before the word and say it! If you still pronounce the hamza sound, it's Qat' (أ/إ). If it blends away, it's Wasl (ا).","examples":{"qat":["أُسْهِمُ","إِغلاقُ","أُلَوِّثْ","أحمد","إيمان","أَب","إِجابة","أَلَّفَ"],"wasl":["استيقَظْتُ","الكِتابُ","المِصْريُّ","استَمِعْ","اسْتِعْداد","انْطَلَقَ","اسْتَمَرَّ","انْدِفاع"]},"sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18, 33 · pr. 17, 32","pdf":18,"printed":17,"verifiedBy":"image"},{"id":"rule-mutatarrifa-satr","titleAr":"الهمزةُ المُتطرِّفةُ على السطرِ","titleEn":"End-of-Word Hamza on the Line (ء)","ruleAr":"تُكتَبُ الهمزةُ المُتطرِّفةُ على السطرِ إذا سبَقَها حَرْفٌ ساكِنٌ، سواءٌ كانَ (صحيحًا أو مَدًّا). حروفُ المدِّ هي الألفُ والواوُ والياءُ، وهي حروفٌ ساكنةٌ.","tipEn":"Look at the letter RIGHT BEFORE the final hamza! Sukun (ْ) or long vowel (ا / و / ي) -> write ء alone on the line.","examples":{"sukun":["دِفْء","عِبْء","جُزْء","بُطْء","بَدْء","شَيْء","كُفْء"],"madd":["سَمَاء","وُضُوء","جَرِيء","مَقْرُوء","هواء","يُضِيء","يُسِيء"]},"tanweenNoteAr":"عند تنوين الفتح: بعد ألف مد لا نزيد ألفًا (سماءً، ماءً، هواءً). بعد غير الألف نزيد ألفًا (جُزْءًا، ضَوْءًا). بعد ساكن يُوصل بما بعده تُكتب على نبرة (شَيْئًا، عِبْئًا، دِفْئًا).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63; Term 1 Booklet (B02) · p. 38","pdf":64,"printed":63,"verifiedBy":"image"},{"id":"rule-mutatarrifa-alif","titleAr":"الهَمزةُ المُتطرِّفةُ على الألِفِ","titleEn":"End-of-Word Hamza on Alif (أ)","ruleAr":"تُكتَبُ الهَمزةُ المتطرِّفةُ على الألِفِ إذا سُبِقَت بحرفٍ مفتوحٍ.","tipEn":"Look at the vowel on the letter right before the end! Fatha (َ) -> sit the hamza on Alif (أ). (Also from booklet p. 38-39: Kasra (ِ) -> ياء/ئ like قارِئ، شاطِئ; Damma (ُ) -> واو/ؤ like لُؤلُؤ، تباطُؤ.)","examples":{"fatha":["أَخْطَأَ","بَدَأَ","كَافَأَ","قرأَ","مَلْجأ","ابْتدأ","تَهيَّأ","المُبْتَدأ","أنشَأ"],"otherSeats":{"kasra_ya":["قارِئ","شاطِئ","ممتلِئ"],"damma_waw":["لُؤلُؤ","تباطُؤ"]}},"tanweenNoteAr":"في حالة تنوين الهمزة المتطرفة على الألف بالفتح، يوضع التنوين على الهمزة دون زيادة ألف التنوين: مَلْجَأً – مَنْشَأً – مُبْتَدَأً.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 110 · pr. 109; Term 1 Booklet (B02) · p. 39","pdf":110,"printed":109,"verifiedBy":"image"}],"errorSpottingSentences":[{"id":"err-p14","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 1 Review · p. 14","pdf":14,"printed":14,"verifiedBy":"image","instructionAr":"اكتشف الخطأ الإملائي في الجملة التالية، وأعِدْ كتابتها بشكل صحيح:","originalRaw":"ذهب ألطبيب الى ألمستشفى لعلاج ألمرضى ووصف لهم الادوية ألمناسبة وفقًا لحالتهم ألصحية.","corrected":"ذهب الطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية المناسبة وفقًا لحالتهم الصحية.","foulCount":7,"fouls":[{"wrong":"ألطبيب","right":"الطبيب","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"الى","right":"إلى","rule":"حرف الجر «إلى» همزته همزة قطع تحت الألف"},{"wrong":"ألمستشفى","right":"المستشفى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألمرضى","right":"المرضى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"الادوية","right":"الأدوية","rule":"كلمة «أدوية» تبدأ بهمزة قطع فوق الألف بعد (ال)"},{"wrong":"ألمناسبة","right":"المناسبة","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألصحية","right":"الصحية","rule":"ال التعريف تبدأ بألف وصل بدون همزة"}],"note":"No comma before «ووصف» in the printed P14 sentence; «وفقًا لحالتهم ألصحية.» appears only on P14, not P22."},{"id":"err-p22","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 2 Review · p. 22","pdf":22,"printed":22,"verifiedBy":"image","instructionAr":"اكتشِف الخطأ في الجملة التالية، وأعِدْ كتابتها بشكل صحيح:","originalRaw":"ذهَب ألطبيب الى ألمستشفى لعلاج ألمرضى، ووصَف لهم الأدوية ألمناسبة.","corrected":"ذهَب الطبيب إلى المستشفى لعلاج المرضى، ووصَف لهم الأدوية المناسبة.","foulCount":5,"fouls":[{"wrong":"ألطبيب","right":"الطبيب","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"الى","right":"إلى","rule":"حرف الجر «إلى» همزته همزة قطع تحت الألف"},{"wrong":"ألمستشفى","right":"المستشفى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألمرضى","right":"المرضى","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألمناسبة","right":"المناسبة","rule":"ال التعريف تبدأ بألف وصل بدون همزة"}],"note":"Differs from P14! P22 has fatha on «ذهَب» and «ووصَف», includes comma «،», already spells «الأدوية» correctly, and ends at «ألمناسبة.»."},{"id":"err-p33","sourceLabel":"Term 1 Revision Sheet (2027) · General Term 1 Review · p. 33","pdf":33,"printed":33,"verifiedBy":"image","instructionAr":"صوِّب الخطأ في العبارة التالية، ثم أَعِدْ كتابتها صحيحة:","originalRaw":"أستيقظ ابي صباحًا : وأشترى ألجريدة ألصباحية ! فوجد اخبارًا سارة ؟","corrected":"استيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة.","foulCount":9,"fouls":[{"wrong":"أستيقظ","right":"استيقظ","rule":"فعل ماضٍ سداسي — ألف وصل"},{"wrong":"ابي","right":"أبي","rule":"اسم يبدأ بهمزة قطع فوق الألف"},{"wrong":":","right":"،","rule":"نضع فاصلة بين الجمل المترابطة لا نقطتين رأسيتين"},{"wrong":"وأشترى","right":"واشترى","rule":"فعل ماضٍ خماسي — ألف وصل (ولا تُنطق بعد الواو)"},{"wrong":"ألجريدة","right":"الجريدة","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"ألصباحية","right":"الصباحية","rule":"ال التعريف تبدأ بألف وصل بدون همزة"},{"wrong":"!","right":"،","rule":"لا يوجد تعجب هنا؛ نضع فاصلة قبل النتيجة"},{"wrong":"اخبارًا","right":"أخبارًا","rule":"جمع تكسير يبدأ بهمزة قطع فوق الألف"},{"wrong":"؟","right":".","rule":"جملة خبرية تنتهي بنقطة لا علامة استفهام"}],"note":"Combines 6 hamza fouls (وصل/قطع) and 3 punctuation fouls (:, !, ؟)."}],"items":[{"id":"g3-t1-01","tier":1,"type":"tf","subtype":"wasl-qat","prompt":"قاعدة: همزةُ القَطْعِ تُكتَبُ أَلِفًا فوقَها أو تحتَها همزةٌ، وتُنطَقُ في بِدايةِ الكلام وفي وَسَطِه.","promptEn":"Rule check: Hamzat al-Qat' is written as an alif WITH a hamza above or below it, and is pronounced at the start AND in the middle of speech.","options":["صح","خطأ"],"answer":0,"foulRule":"همزة القطع: أ / إ تُكتب وتُنطق دائمًا","hint":"The textbook states: همزة القطع تُكتَب ألفًا فوقها أو تحتها همزة، وتُنطَق في بداية الكلام (أحمد) وفي وسطه (حضرَ أحمدُ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18 · pr. 17","pdf":18,"printed":17,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-02","tier":1,"type":"tf","subtype":"wasl-qat","prompt":"قاعدة: أَلِفُ الوَصْلِ تُكتَبُ عليها همزةٌ وتُنطَقُ دائمًا في وَسَطِ الكلام.","promptEn":"Rule check: Alif al-Wasl is written WITH a hamza on it and is always pronounced in the middle of speech.","options":["صح","خطأ"],"answer":1,"foulRule":"ألف الوصل: بدون همزة ولا تُنطق في وسط الكلام","hint":"Foul! Alif al-Wasl has NO hamza written on it (ا). It is pronounced at the start (استَمِعْ), but NOT in the middle (تحدَّثْ واستَمِعْ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18 · pr. 17","pdf":18,"printed":17,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-03","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"لِلتَّمييزِ بينَ همزةِ القَطْعِ وأَلِفِ الوَصْلِ، نضَعُ حرفًا قبلَ الكلمةِ ثُمَّ نَنطِقُها. ما هو؟","promptEn":"According to the book's tip, which letter do we place before a word to test Qat' vs. Wasl?","options":["الباء (ب)","الواو (و)","الميم (م)"],"answer":1,"foulRule":"اختبار الواو (و): انطق الهمزة = قطع، لا تنطقها = وصل","hint":"Use the 'wa-' (و) whistle test! If you hear the hamza (وأحمد), it's Qat'. If it disappears (واستَمِعْ), it's Wasl.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 18 · pr. 17","pdf":18,"printed":17,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-04","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «اشْتَرَيْتُ حاسوبًا، ثم .......... في الدِّراسةِ».","promptEn":"Pick the clean spelling: \"I bought a computer, then I used it for studying.\"","options":["استخدَمْتُه","إستخدَمْتُه"],"answer":0,"foulRule":"ألف وصل بدون همزة في الفعل السداسي (استخدَمْتُه)","hint":"Test with 'wa-': واستخدَمْتُه! The initial alif drops in speech, so it's Alif al-Wasl with NO hamza below.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-05","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «.......... في العَمَلِ يُؤدِّي إلى الفَشَلِ».","promptEn":"Pick the clean spelling: \"Neglect in work leads to failure.\"","options":["الاهْمال","الإهْمال"],"answer":1,"foulRule":"همزة قطع مكسورة تحت الألف (الإهْمال)","hint":"Ignore (ال) and test 'إهمال' with 'wa-': وإِهمال! You clearly pronounce the 'i' hamza, so it MUST be written below the alif: الإهْمال. (Also confirmed on Unit 1 Revision p. 10.)","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-06","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «يجِبُ على .......... أنْ يهتَمَّ بِنَظافةِ المِياهِ».","promptEn":"Pick the clean spelling: \"People (the human) must care about keeping water clean.\"","options":["الإنسان","الانسان"],"answer":0,"foulRule":"همزة قطع مكسورة تحت الألف (الإنسان)","hint":"Test 'إنسان' without (ال): وإِنسان! You clearly say the hamza sound, so write it under the alif: الإنسان.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-07","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الكَلمةَ الصَّحيحةَ إملائيًّا: «تعلَّمْ كيفيةَ .......... على البيئةِ».","promptEn":"Pick the clean spelling: \"Learn how to protect (preserve) the environment.\"","options":["ألحِفاظ","الحِفاظ"],"answer":1,"foulRule":"ال التعريف تبدأ دائمًا بألف وصل بدون همزة","hint":"Easy referee call: (ال) at the start of a word is ALWAYS Alif al-Wasl — NEVER put a hamza on it! So it's الحِفاظ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t1-08","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الإجابة الصحيحة مما بين القوسين: «شاهدت .......... في السماء».","promptEn":"Pick the clean spelling: \"I saw the stars in the sky.\"","options":["النجوم","ألنجوم"],"answer":0,"foulRule":"ال التعريف ألف وصل بدون همزة (النجوم)","hint":"Never write a hamza on (ال)! The model answer sheet marks النجوم as correct.","sourceLabel":"Unit 1 Revision Sheet (R06) · PDF 9–10 · printed key","pdf":9,"printed":9,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t1-09","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الإجابة الصحيحة مما بين القوسين: «.......... تستحقون التقدير».","promptEn":"Pick the clean spelling: \"You (plural) deserve appreciation.\"","options":["أنتم","انتم"],"answer":0,"foulRule":"الضمائر المبدوءة بهمزة تكون همزة قطع (أنتم)","hint":"Test with 'wa-': وأنتم! You clearly pronounce the hamza 'a', so write it on top: أنتم.","sourceLabel":"Unit 1 Revision Sheet (R06) · PDF 9–10 · printed key","pdf":9,"printed":9,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t1-10","tier":1,"type":"mcq","subtype":"wasl-qat","prompt":"اختر الإجابة الصحيحة مما بين القوسين: «.......... طالبة مثالية».","promptEn":"Pick the clean spelling: \"Iqbal is an ideal student.\"","options":["إقبال","اقبال"],"answer":0,"foulRule":"همزة قطع مكسورة تحت الألف (إقبال)","hint":"Test with 'wa-': وإِقبال! The 'i' hamza is pronounced clearly, so it's Hamzat al-Qat': إقبال.","sourceLabel":"Unit 1 Revision Sheet (R06) · PDF 9–10 · printed key","pdf":9,"printed":9,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t2-01","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «انتظرنا كثيرًا قبلَ ........... المباراةِ».","promptEn":"Pick the right ending hamza: \"We waited a long time before the start of the match.\"","options":["بَدْؤُ","بَدْءِ","بَدْأ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف ساكن صحيح (دْ)","hint":"Look right before the hamza in بَدْءِ: the دْ has a sukun! So the hamza sits alone on the line (ء).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63","pdf":64,"printed":63,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-02","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «الكوبُ ........... بالماءِ».","promptEn":"Pick the right ending hamza: \"The cup is full of water.\"","options":["مَمْلُوئ","مَمْلُوءٌ","مَمْلُوؤٌ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف مدّ (و)","hint":"Right before the hamza is a long vowel 'oo' (واو مدّ), which counts as silent (ساكن). So write ء alone on the line: مَمْلُوءٌ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63","pdf":64,"printed":63,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-03","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «ما هذا ........... الذي تحملُه بين يديك؟».","promptEn":"Pick the right ending hamza: \"What is this thing you are holding in your hands?\"","options":["الشَّيْؤ","الشَّيْءُ","الشَّيْئُ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف ساكن (يْ)","hint":"Careful trap! In الشَّيْءُ the letter before hamza is يْ with a sukun — NOT a kasra! So it goes on the line: الشَّيْءُ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 64 · pr. 63","pdf":64,"printed":63,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-04","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · اختر الكلمة الصحيحة إملائيًّا: «........... القمرُ السماءَ ليلًا».","promptEn":"Pick the right ending hamza: \"The moon lights up the sky at night.\"","options":["يُضِيءُ","يُضِيؤُ"],"answer":0,"foulRule":"همزة متطرفة على السطر بعد حرف مدّ (ياء المدّ)","hint":"The long vowel 'ee' (ياء المدّ) before the hamza is silent (ساكن). So the hamza sits on the line: يُضِيءُ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 79 · pr. 78","pdf":79,"printed":78,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-05","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الإملاء · لماذا كُتِبَتِ الهمزةُ على السطرِ في كلمة «كُفْء»؟","promptEn":"Why is the hamza written on the line in the word \"كُفْء\" (qualified/capable)?","options":["لأنها سبقت بحرف مدّ","لأنها سبقت بحرف ساكن صحيح","لأنها في وسط الكلمة"],"answer":1,"foulRule":"سبب كتابة الهمزة على السطر: سبقها حرف ساكن صحيح (فْ)","hint":"Check the letter right before the hamza: فْ. Is فْ a long vowel (ا/و/ي)? No! It's a regular consonant with a sukun (حرف ساكن صحيح).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 79 · pr. 78","pdf":79,"printed":78,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-06","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · اختر الكلمة الصحيحة: الجملة الاسمية تتكون من ...... والخبر.","promptEn":"Pick the right ending hamza: \"A nominal sentence consists of the subject (mubtada') and predicate.\"","options":["المبتدأ","المبتدء"],"answer":0,"foulRule":"همزة متطرفة على الألف لأن ما قبلها مفتوح (دَ)","hint":"Say المبتَدَـأ slowly: the د has a FATHA (َ)! Fatha before a final hamza always puts it on Alif (أ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 110 · pr. 109","pdf":110,"printed":109,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-07","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · اختر الكلمة الصحيحة: ...... المصريون حضارة عريقة.","promptEn":"Pick the right ending hamza: \"The Egyptians built an ancient civilization.\"","options":["أنشئ","أنشأ"],"answer":1,"foulRule":"همزة متطرفة على الألف لأن ما قبلها مفتوح (شَ)","hint":"Past tense أَنشَـأَ has a FATHA on ش (شَ), so the hamza sits on Alif: أنشأ. (Compare present يُنشِـئُ with kasra!)","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 110 · pr. 109","pdf":110,"printed":109,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-08","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · اختر الكلمة الصحيحة: ...... جنودُنا العدوَّ في حربِ ١٩٧٣.","promptEn":"Pick the right ending hamza: \"Our soldiers surprised the enemy in the 1973 war.\"","options":["فاجئ","فاجء","فاجأ"],"answer":2,"foulRule":"همزة متطرفة على الألف لأن ما قبلها مفتوح (جَ)","hint":"Listen to the ج in فاجَـأَ — it has a FATHA (َ)! So the hamza sits on Alif: فاجأ.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 125 · pr. 124","pdf":125,"printed":124,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-09","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"اختر الإملاء الصحيح للهمزة المتطرفة: تمشي السلحفاة ........","promptEn":"Pick the right ending hamza: \"The turtle walks slowly.\"","options":["ببطئ","ببطء","ببطؤ","ببطأ"],"answer":1,"foulRule":"همزة متطرفة على السطر بعد حرف ساكن صحيح (طْ)","hint":"In بِبُطْء the letter طْ has a sukun (ْ). A final hamza after a sukun sits alone on the line: ببطء.","sourceLabel":"November Revision Sheet (R07) · PDF 6 · pr. 6","pdf":6,"printed":6,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t2-10","tier":2,"type":"mcq","subtype":"mutatarrifa","prompt":"اختر الإملاء الصحيح للهمزة المتطرفة: الكوب ........ بالماء.","promptEn":"Watch out for the trap! Pick the right ending hamza: \"The cup is full of water.\"","options":["ممتلء","ممتلئ","ممتلؤ"],"answer":1,"foulRule":"همزة متطرفة على الياء لأن ما قبلها مكسور (لِ)","hint":"Goalkeeper trap! Unlike مملوء (before it is و مدّ), مُمْتَلِـئ has a KASRA (ِ) on ل! Kasra puts the final hamza on ya (ئ): ممتلئ.","sourceLabel":"November Revision Sheet (R07) · PDF 6 · pr. 6","pdf":6,"printed":6,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t3-01","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"مراجعة الفيديو! الجملة المطبوعة: «ذهب ألطبيب الى ألمستشفى لعلاج ألمرضى ووصف لهم الادوية ألمناسبة وفقًا لحالتهم ألصحية.» اختر الجملة المصحَّحة إملائيًّا بالكامل:","promptEn":"Video Review! There are 7 hamza fouls in this revision sentence. Choose the FULLY corrected version:","options":["ذهب الطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية المناسبة وفقًا لحالتهم الصحية.","ذهب الطبيب الى المستشفى لعلاج المرضى ووصف لهم الادوية المناسبة وفقًا لحالتهم الصحية.","ذهب الطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية ألمناسبة وفقًا لحالتهم الصحية.","ذهب ألطبيب إلى المستشفى لعلاج المرضى ووصف لهم الأدوية المناسبة وفقًا لحالتهم ألصحية."],"answer":0,"foulRule":"تصحيح همزات الوصل (ال) والقطع (إلى / الأدوية)","hint":"Every single (ال) drops its hamza (الطبيب، المستشفى، المرضى، المناسبة، الصحية), while «إلى» (preposition) and «الأدوية» (أدوية) MUST keep their Qat' hamza!","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 1 Review · p. 14","pdf":14,"printed":14,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-02","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"في الجملة: «ذهب ألطبيب الى ألمستشفى لعلاج ألمرضى ووصف لهم الادوية ألمناسبة وفقًا لحالتهم ألصحية.» ما التصويب الصحيح لكلمة «الادوية»؟","promptEn":"How should \"الادوية\" be spelled in this sentence?","options":["ألدوية","الأدوية (همزة قطع بعد ال)","الإدوية","الادوية (صحيحة كما هي)"],"answer":1,"foulRule":"همزة قطع مفتوحة فوق الألف في «أَدوية» بعد «ال»","hint":"Drop (ال) and test 'أَدوية' with 'wa-': وأَدوية! It starts with a fatha hamza (أَ), so after (ال) write it as: الأدوية.","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 1 Review · p. 14","pdf":14,"printed":14,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-03","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"مراجعة الفيديو (٢): الجملة المطبوعة: «ذهَب ألطبيب الى ألمستشفى لعلاج ألمرضى، ووصَف لهم الأدوية ألمناسبة.» كم خطأً إملائيًّا في همزة الوصل والقطع يوجد في هذه الجملة؟","promptEn":"Video Review 2! Watch closely — this version differs from p. 14! Count the exact hamza fouls:","options":["٣ أخطاء","٤ أخطاء","٥ أخطاء","٦ أخطاء"],"answer":2,"foulRule":"عدّ أخطاء الوصل والقطع: ٥ أخطاء (الأدوية صحيحة هنا!)","hint":"Count them carefully! 1) ألطبيب→الطبيب, 2) الى→إلى, 3) ألمستشفى→المستشفى, 4) ألمرضى→المرضى, 5) ألمناسبة→المناسبة. Notice «الأدوية» is ALREADY spelled right on page 22!","sourceLabel":"Term 1 Revision Sheet (2027) · Unit 2 Review · p. 22","pdf":22,"printed":22,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-04","tier":3,"type":"mcq","subtype":"spot-foul","prompt":"مراجعة الفصل الدراسي الأول! الجملة المطبوعة: «أستيقظ ابي صباحًا : وأشترى ألجريدة ألصباحية ! فوجد اخبارًا سارة ؟» اختر التصويب الصحيح للهمزات وعلامات الترقيم:","promptEn":"Boss Video Review! Fix ALL hamza fouls AND punctuation fouls in this Term 1 review sentence:","options":["أستيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة.","استيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة.","استيقظ ابي صباحًا، وأشترى الجريدة الصباحية، فوجد اخبارًا سارة.","استيقظ أبي صباحًا، واشترى الجريدة الصباحية، فوجد أخبارًا سارة؟"],"answer":1,"foulRule":"وصل (استيقظ، واشترى، الجريدة، الصباحية) + قطع (أبي، أخبارًا) + ترقيم (، و.)","hint":"Check every word! Wasl (no hamza): استيقظ، واشترى، الجريدة، الصباحية. Qat' (with hamza): أبي، أخبارًا. And it's a normal statement, so end with a period (.), NOT (؟)!","sourceLabel":"Term 1 Revision Sheet (2027) · General Review · p. 33","pdf":33,"printed":33,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-05","tier":3,"type":"mcq","subtype":"dictation-mcq","prompt":"من نص الإملاء المقرَّر (تقييم الوحدة الأولى): «فيضاني مصدر للسرور، .......... اليوم حزين بسبب التلوث». اختر الإملاء الصحيح:","promptEn":"From the official Unit 1 dictation passage! Choose the correctly spelled missing word (\"but I am\"):","options":["لاكنني","لكنني","لاكني"],"answer":1,"foulRule":"حرف يُنطق فيه ألف ولا يُكتب (لكنني)","hint":"Classic dictation trap! Even though you hear a long 'aa' after the lam in «لكنني», you do NOT write an alif there!","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 150 · pr. 149","pdf":150,"printed":149,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t3-06","tier":3,"type":"mcq","subtype":"dictation-mcq","prompt":"من نص الإملاء المقرَّر (تقييم الوحدة الأولى): «أنا نهر النيل، .......... مصر منذ آلاف السنين». اختر الكلمتين الصحيحتين إملائيًّا:","promptEn":"From the Unit 1 dictation passage: pick the correctly spelled pair (\"I irrigate the land of\"):","options":["اروي ارض","أروي ارض","أروي أرض","اروي أرض"],"answer":2,"foulRule":"همزتا قطع فوق الألف في «أروي» و«أرض»","hint":"Both words start with a clear 'a' hamza (وأروي، وأرض) — so both need Hamzat al-Qat': أروي أرض.","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 150 · pr. 149","pdf":150,"printed":149,"verifiedBy":"image","answerBasis":"printed-key"},{"id":"g3-t3-07","tier":3,"type":"mcq","subtype":"mutatarrifa","prompt":"من فقرة التقييم الأسبوعي السادس: «وهي جزء من أجزاء مظاهر التواصل البشري». لماذا كُتِبَتِ الهمزةُ على السطر في كلمة «جزء»؟","promptEn":"From the Week 6 revision passage! Why is the final hamza written on the line in \"جزء\"?","options":["لأن ما قبلها حرف مدّ","لأن ما قبلها حرف ساكن صحيح (الزاي)","لأن ما قبلها حرف مفتوح"],"answer":1,"foulRule":"همزة متطرفة على السطر لأن ما قبلها ساكن صحيح (زْ)","hint":"Careful! In «أجزاء» it's preceded by alif madd (حرف مدّ), while in «جزء» it's preceded by زْ — a regular consonant with sukun (حرف ساكن صحيح)!","sourceLabel":"Term 1 Revision Sheet (2027) · Week 6 (pp. 15–17) · p. 16","pdf":16,"printed":16,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-08","tier":3,"type":"mcq","subtype":"wasl-qat","prompt":"تحدّي التصنيف: أيُّ كلمةٍ من الكلمات التالية تحتوي على أَلِف وَصْل (ليست همزة قطع)؟","promptEn":"Mixed Challenge! Which of these 4 textbook words starts with Alif al-Wasl (NOT Qat')?","options":["إِجابة","إيمان","أَلَّفَ","اسْتِعْداد"],"answer":3,"foulRule":"تطبيقات التصنيف: اسْتِعْداد (ألف وصل — بدون همزة)","hint":"Apply the 'wa-' test! وإجابة، وإيمان، وألَّف all keep their hamza. Only «واسْتِعْداد» blends smoothly with no hamza!","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 33 · pr. 32","pdf":33,"printed":32,"verifiedBy":"image","answerBasis":"grammar-rule"},{"id":"g3-t3-09","tier":3,"type":"tf","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · الجملة «تبدءُ السنةُ الدراسيةُ في شهرِ سبتمبر» مكتوبة كتابة صحيحة.","promptEn":"Referee check! Is \"تبدءُ\" spelled correctly in \"The school year starts in September\"?","options":["صح","خطأ"],"answer":1,"foulRule":"التصويب: تبدأُ (ما قبل الهمزة دَ مفتوحة)","hint":"Whistle! Foul! Listen to the د in تَبْدَـأُ — it has a FATHA (َ)! So the final hamza must sit on Alif: تبدأُ (NOT تبدءُ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 125 · pr. 124","pdf":125,"printed":124,"verifiedBy":"image","answerBasis":"reused-image-verified"},{"id":"g3-t3-10","tier":3,"type":"tf","subtype":"mutatarrifa","prompt":"الهمزة المتطرفة على الألف · الجملة «الطيورُ تلجؤُ إلى الهجرةِ؛ لتهربَ من البرودةِ» مكتوبة كتابة صحيحة.","promptEn":"Referee check! Is \"تلجؤُ\" spelled correctly in \"Birds resort to migration to escape the cold\"?","options":["صح","خطأ"],"answer":1,"foulRule":"التصويب: تلجأُ (ما قبل الهمزة جَ مفتوحة)","hint":"Whistle! Foul! The letter before the hamza is جَ (FATHA!), NOT a damma! So it sits on Alif: تلجأُ (NOT تلجؤُ).","sourceLabel":"Ministry Arabic Textbook (B01) · PDF 125 · pr. 124","pdf":125,"printed":124,"verifiedBy":"image","answerBasis":"reused-image-verified"}]};
 
       const VIDEO_REVIEW_MAP = {
         "g3-t3-01": "err-p14",
@@ -1889,128 +1924,11 @@
       /* =====================================================================
          3. WEB AUDIO API SYNTH (Zero external audio files; OFF by default)
          ===================================================================== */
-      let audioCtx = null;
-      let soundEnabled = false;
-
-      function ensureAudio() {
-        if (!soundEnabled) return null;
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return null;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume().catch(function () {});
-          }
-          return audioCtx;
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function playSwishSfx() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        // Filtered noise burst for net swish
-        const dur = 0.24;
-        const bufSize = Math.floor(ctx.sampleRate * dur);
-        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) {
-          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.42));
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buf;
-        const filt = ctx.createBiquadFilter();
-        filt.type = "bandpass";
-        filt.frequency.setValueAtTime(1800, now);
-        filt.frequency.exponentialRampToValueAtTime(4200, now + dur);
-        filt.Q.value = 1.8;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        noise.connect(filt).connect(gain).connect(ctx.destination);
-        noise.start(now);
-
-        // Positive chime
-        const osc = ctx.createOscillator();
-        const g2 = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(523.25, now + 0.04);
-        osc.frequency.setValueAtTime(659.25, now + 0.14);
-        g2.gain.setValueAtTime(0.09, now + 0.04);
-        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-        osc.connect(g2).connect(ctx.destination);
-        osc.start(now + 0.04);
-        osc.stop(now + 0.35);
-      }
-
-      function playWhistleFoulSfx() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        // Referee pea-whistle chirp (two detuned sines + gentle AM modulation)
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        const master = ctx.createGain();
-
-        osc1.type = "sine";
-        osc2.type = "sine";
-        osc1.frequency.setValueAtTime(2480, now);
-        osc2.frequency.setValueAtTime(2565, now);
-        lfo.frequency.setValueAtTime(34, now);
-        lfoGain.gain.setValueAtTime(40, now);
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc1.frequency);
-
-        master.gain.setValueAtTime(0.001, now);
-        master.gain.linearRampToValueAtTime(0.09, now + 0.025);
-        master.gain.setValueAtTime(0.085, now + 0.22);
-        master.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-
-        osc1.connect(master);
-        osc2.connect(master);
-        master.connect(ctx.destination);
-        osc1.start(now);
-        osc2.start(now);
-        lfo.start(now);
-        osc1.stop(now + 0.36);
-        osc2.stop(now + 0.36);
-        lfo.stop(now + 0.36);
-
-        // Soft rim thud
-        const thud = ctx.createOscillator();
-        const tg = ctx.createGain();
-        thud.type = "sine";
-        thud.frequency.setValueAtTime(140, now + 0.12);
-        thud.frequency.exponentialRampToValueAtTime(52, now + 0.28);
-        tg.gain.setValueAtTime(0.14, now + 0.12);
-        tg.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-        thud.connect(tg).connect(ctx.destination);
-        thud.start(now + 0.12);
-        thud.stop(now + 0.31);
-      }
-
-      function playFanfareSfx() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        const now = ctx.currentTime;
-        notes.forEach(function (freq, idx) {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          const t = now + idx * 0.09;
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, t);
-          g.gain.setValueAtTime(0.08, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-          osc.connect(g).connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.38);
-        });
-      }
+      let soundOn = club.sound;
+      function ensureAudio(){return club.audio(soundOn)}
+      function playSwishSfx(){ensureAudio();if(soundOn)club.sfx('right')}
+      function playWhistleFoulSfx(){ensureAudio();if(soundOn)club.sfx('whistle')}
+      function playFanfareSfx(){ensureAudio();if(soundOn)club.sfx('win')}
 
       /* =====================================================================
          4. DOM REFERENCES & HELPERS
@@ -2450,6 +2368,7 @@
          9. HUD & TIER UI SYNC
          ===================================================================== */
       function updateScoreboard() {
+        club.status({level:state.currentTier,n:state.index,total:state.queue.length,score:state.roundScore,marks:state.marks});
         el.scoreVal.textContent = String(state.roundScore);
         el.streakVal.textContent = String(state.streak);
         const total = state.queue.length || 1;
@@ -2480,8 +2399,9 @@
         state.isRematch = Array.isArray(rematchItems) && rematchItems.length > 0;
         state.queue = state.isRematch
           ? rematchItems.slice()
-          : GAME_DATA.items.filter(it => it.tier === tier);
+          : club.pick(GAME_DATA.items,GAME_DATA.items.filter(it => it.tier === tier));
         state.index = 0;
+        state.marks=state.queue.map(()=>null);
         state.answered = false;
         state.roundScore = 0;
         state.roundCorrect = 0;
@@ -2505,7 +2425,9 @@
         }
 
         state.answered = false;
+        el.questionCard.classList.remove("answered");
         resetCourtAnimations();
+        document.getElementById("refWordBoard").hidden=true;
 
         // Update meta pills
         el.subtypePill.textContent = subtypeLabel(item.subtype);
@@ -2521,7 +2443,8 @@
         el.progressFill.style.width = `${Math.round((state.index / total) * 100)}%`;
 
         // Prompt
-        el.qPrompt.textContent = item.prompt;
+        // The rule's name in front of some questions gives the answer away.
+        el.qPrompt.textContent = item.prompt.replace(/^الهمزة المتطرفة على [^·]*· /,'');
         el.qPromptEn.textContent = item.promptEn;
 
         // Build option list: keep True/False fixed ["صح", "خطأ"], shuffle MCQ at runtime!
@@ -2552,7 +2475,7 @@
           txt.className = "opt-text ar";
           txt.lang = "ar";
           txt.dir = "rtl";
-          txt.textContent = opt.text;
+          txt.textContent = opt.text.replace(/ \((همزة قطع بعد ال|صحيحة كما هي|الزاي)\)$/,''); // the note in brackets points at the answer
 
           const status = document.createElement("span");
           status.className = "opt-status";
@@ -2589,6 +2512,8 @@
 
         updateScoreboard();
         startShotClock();
+        const all=[...el.optionsGrid.children];
+        club.ask(item.id,{right:all.filter((b,i)=>state.renderedOptions[i].origIdx===item.answer),wrong:all.filter((b,i)=>state.renderedOptions[i].origIdx!==item.answer),see:[document.querySelector(".court-viewport"),el.qPrompt,...(state.showTrans?[el.qPromptEn]:[])]});
       }
 
       function unlockBadge(badgeId) {
@@ -2598,8 +2523,70 @@
         }
       }
 
+
+      // A referee's board uses exact words from this item's existing content.
+      // A range marks a glyph without breaking Arabic joining or changing spelling.
+      function showHamza(item){
+        const board=document.getElementById('refWordBoard');
+        board.replaceChildren();board.hidden=false;
+        const tail=item.id.slice(-5);
+        const data={
+          't1-01':['أحمد','أ'], 't1-02':['استَمِعْ','ا'],
+          't1-03':['أحمد','أ','وأحمد'], 't1-04':[item.options[item.answer],'ا','واستخدَمْتُه'],
+          't1-05':[item.options[item.answer],'إ','وإِهمال'], 't1-06':[item.options[item.answer],'إ','وإِنسان'],
+          't1-07':[item.options[item.answer],'ا'], 't1-08':[item.options[item.answer],'ا'],
+          't1-09':[item.options[item.answer],'أ','وأنتم'], 't1-10':[item.options[item.answer],'إ','وإِقبال'],
+          't2-01':[item.options[item.answer],'ء'], 't2-02':[item.options[item.answer],'ء'],
+          't2-03':[item.options[item.answer],'ء'], 't2-04':[item.options[item.answer],'ء'],
+          't2-05':['كُفْء','ء'], 't2-06':[item.options[item.answer],'أ'],
+          't2-07':[item.options[item.answer],'أ'], 't2-08':[item.options[item.answer],'أ'],
+          't2-09':[item.options[item.answer],'ء'], 't2-10':[item.options[item.answer],'ئ'],
+          't3-01':['إلى','إ'], 't3-02':['الأدوية','أ','وأَدوية'],
+          't3-03':['إلى','إ'], 't3-04':['استيقظ','ا'],
+          't3-05':[item.options[item.answer],null], 't3-06':['أروي','أ','وأروي'],
+          't3-07':['جزء','ء'], 't3-08':[item.options[item.answer],'ا','واسْتِعْداد'],
+          't3-09':['تبدأُ','أ'], 't3-10':['تلجأُ','أ']
+        };
+        const entry=data[tail];
+        if(!entry){board.hidden=true;return}
+        const [word,glyph,testWord]=entry;
+        const evidence=[item.prompt,...item.options,item.foulRule,item.hint].join(' ');
+        if(!evidence.includes(word)){board.hidden=true;return}
+        const ref=document.createElement('span');ref.className='refMini';ref.setAttribute('aria-hidden','true');
+        ref.innerHTML='<svg viewBox="0 0 44 54" aria-hidden="true"><circle cx="22" cy="9" r="7" fill="#f5bd8e"/><path d="M9 18h26l5 23H4Z" fill="#e2e8f0"/><path d="M13 18v23M22 18v23M31 18v23" stroke="#172033" stroke-width="5"/><path d="M9 20L1 9M35 20l8-11" stroke="#f5bd8e" stroke-width="5" stroke-linecap="round"/></svg>';
+        const card=document.createElement('span');card.className='refCard';
+        const line=document.createElement('span');line.className='refWord ar';line.lang='ar';line.dir='rtl';line.textContent=word;
+        card.append(line);board.append(ref,card);
+        if(glyph&&word.includes(glyph)){
+          const i=item.subtype==='mutatarrifa'?word.lastIndexOf(glyph):word.indexOf(glyph);
+          const r=document.createRange();r.setStart(line.firstChild,i);r.setEnd(line.firstChild,i+glyph.length);
+          const paint=()=>{
+            if(!line.isConnected||board.hidden)return;
+            const a=r.getBoundingClientRect(),b=line.getBoundingClientRect();
+            const mark=document.createElement('span');mark.className='hamzaMark';mark.setAttribute('aria-hidden','true');
+            mark.style.cssText='left:'+(a.left-b.left)+'px;top:'+(a.top-b.top)+'px;width:'+Math.max(a.width,8)+'px;height:'+a.height+'px';
+            line.append(mark);
+            // Move only the hamza-shaped token; the word itself keeps its original spelling.
+            const moving=document.createElement('span');moving.className='hamzaJump ar';moving.textContent='ء';moving.setAttribute('aria-hidden','true');mark.append(moving);
+            const remove=glyph==='ا';
+            moving.style.top=glyph==='إ'?'65%':glyph==='ء'?'38%':'-8%';
+            if(!club.still()){
+              moving.animate(remove?[{transform:'translateY(0)',opacity:1},{transform:'translateY(-28px)',opacity:0}]:[{transform:'translateY(-24px)',opacity:0},{transform:'translateY(0)',opacity:1,offset:.8},{transform:'translateY(0)',opacity:0}],{duration:520,easing:'ease-out',fill:'both'});
+            }else moving.hidden=true;
+          };
+          requestAnimationFrame(paint);
+        }
+        if(testWord&&evidence.includes(testWord)){
+          const test=document.createElement('span');test.className='waTest ar';test.dir='rtl';test.lang='ar';
+          const prefix=document.createElement('span');prefix.className='testPrefix';prefix.textContent=testWord[0];test.append(prefix,document.createTextNode(testWord.slice(1)));card.append(test);
+          if(!club.still())prefix.animate([{transform:'translateX(20px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:350,easing:'ease-out'});
+        }
+      }
+
       function revealAnswerFeedback(item, chosenBtnIdx, timedOut) {
         const isCorrect = !timedOut && chosenBtnIdx !== null && state.renderedOptions[chosenBtnIdx].origIdx === item.answer;
+        state.marks[state.index]=isCorrect?"yes":"no";club.answer(isCorrect);
+        el.questionCard.classList.add("answered");
         const isVideoItem = Object.prototype.hasOwnProperty.call(VIDEO_REVIEW_MAP, item.id);
         let ptsEarned = 0;
 
@@ -2672,11 +2659,14 @@
         if (isVideoItem) {
           const errObj = ERROR_SENTENCE_BY_ID[VIDEO_REVIEW_MAP[item.id]];
           renderVideoReplayCard(errObj);
+          const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="See all corrections";details.append(summary,...el.replayContainer.children);el.replayContainer.append(details);
         }
 
         el.feedbackPanel.classList.remove("is-hidden");
         el.nextBtn.textContent = state.index + 1 >= state.queue.length ? "View Box Score →" : "Next Shot →";
         el.nextBtn.classList.remove("is-hidden");
+        showHamza(item);
+        club.ready(el.nextBtn,el.feedbackPanel);
         el.progressFill.style.width = `${Math.round(((state.index + 1) / state.queue.length) * 100)}%`;
 
         updateScoreboard();
@@ -2785,7 +2775,8 @@
         }
 
         // Next tier button
-        if (!state.isRematch && state.currentTier < 3) {
+        club.end(el.summaryCard,{right:state.roundCorrect,total});
+        if (!state.isRematch && state.currentTier < 3 && !club.part) {
           el.nextTierBtn.classList.remove("is-hidden");
           el.nextTierBtn.textContent = `Start Tier ${state.currentTier + 1} →`;
         } else {
@@ -2799,9 +2790,9 @@
          11. EVENT LISTENERS & CONTROLS
          ===================================================================== */
       el.soundToggle.addEventListener("click", function () {
-        soundEnabled = !soundEnabled;
-        el.soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-        if (soundEnabled) {
+        soundOn = !soundOn;club.sound=soundOn;
+        el.soundToggle.setAttribute("aria-pressed", String(soundOn));
+        if (soundOn) {
           playSwishSfx();
         }
       });
@@ -2869,6 +2860,8 @@
       });
 
       // Initialize app
+      club.bar({levels:".tier-bar",tools:".toggle-row",rules:".handbook-details",gone:[".topbar",".scoreboard",".zebra-accent",".page-footer"]});
+      el.soundToggle.setAttribute("aria-pressed",String(soundOn));
       renderHandbook();
       updateTierButtons();
       startRound(1, null);
