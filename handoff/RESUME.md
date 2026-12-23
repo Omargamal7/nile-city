@@ -7,7 +7,7 @@ Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for
 
 ## Goal
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
-1. Build the Arabic pair lesson, المثنى. **Built. Waiting for the owner to listen to the Arabic.**
+1. Build the Arabic pair lesson, المثنى. **Built. The owner approved the Arabic on 23 December.**
 2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Not started. Needs its own go.**
 3. The child tries both lessons.
 4. Only then a plan for the 15 games, in one shared style.
@@ -30,13 +30,13 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 | Check-in ZIPs, sent | `CHECKPOINTS.md` |
 
 ## Left
-1. **The owner, or another adult, listens to the Arabic** and says what is wrong. The child hears nothing before that. If a recording is wrong, record that line again (`tools/README.md`, “voice”), run `python3 midterm/pairvoice.py --times`, then build and test.
+1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
 2. **The weather and climate lesson,** from `review/final-storyboards.md`, together with the six wording corrections (O29 in the decisions log). The old weather lesson is still in the game. It says “many years”, so do not show it to the child.
 3. The child tries both lessons, on his own devices, and again on another day.
 4. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing. Propose a smaller version first: the five games that follow the two lessons (Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather). Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
 
 ## Exact next step
-**Stop and wait for the owner.** He listens to the Arabic, tries the lesson on his devices, and says go for the weather lesson when he wants it. `midterm/pair.js` already has what the weather lesson can reuse: one clock that follows the voice, “Carry on” after an interruption, a run without sound, the door into a game, and the check on another day.
+**Stop and wait for the owner.** He tries the lesson on his devices, and says go for the weather lesson when he wants it. Approving the Arabic was not that go. `midterm/pair.js` already has what the weather lesson can reuse: one clock that follows the voice, “Carry on” after an interruption, a run without sound, the door into a game, and the check on another day.
 
 ## The owner's rules
 - **The game stays unchanged** until the owner says go. Without a go, write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.

@@ -184,3 +184,4 @@ The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it 
 - **The noisy announcement** uses the game's own voices, backwards and mixed, as the crowd. No outside sound was added.
 - **The pictures follow the voice,** and stop with it. If the device plays no sound at all, the lesson runs on the measured lengths.
 - **On the smallest phone sizes (360×640 and 390×664) some screens need a small scroll.** The Nothing Phone 2 size (412×915) needs none in the test. The real devices still have to be tried.
+- **O32. The Arabic of the pair lesson is approved.** After the listening list (20 recordings and 2 written words: شُكْرًا! and الْكَأْس) the owner wrote “everything is correct”, 23 December. This closes the listening check in O28 for this lesson only. It is not a go for the weather lesson.
