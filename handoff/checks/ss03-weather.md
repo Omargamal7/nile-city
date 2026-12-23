@@ -1,14 +1,19 @@
 # ss03-weather
-Checked: school questions yes (target items) · answers yes (printed key) · choices yes (lesson source) · facts partial · Arabic yes (without vowel-mark review) · meaning yes · missing partial
-Pages opened: Social-Studies.pdf 6, 7; Social-Studies-Key.pdf 6, 7 (rendered images). B01 Social Studies printed 22: not checked (local Begoodboy has no valid HEAD/books). Read lesson.js, art.js, notes.md and Weather entries in handoff/review/final-voice-lines.json; no separate en.txt/ar.txt.
+
+Reviewed against the read-only nile-latest snapshot, round 2 (2026-12-23). Existing sheet/key PDFs are byte-identical to the first-round copies. Checked: school questions and choices (target items) · answers (key or grammar rule) · facts (cited Ministry pages) · Arabic and meaning (source text) · missing (target/related items, not exhaustive). Actual recorded audio not checked.
+
+Pages opened visually: Social-Studies.pdf and matching Social-Studies-Key.pdf 6, 7 (first-round sheet images; unchanged); B01 ministry Social Studies printed 22, 23 (PDF page = printed + 1, verified from page footers). No official Arabic sheet key.
+
+## Ministry verification
+The Ministry definition on p. 22 explicitly uses a day, week or month for weather and a season or year for climate. P. 23 asks the learner to compare them. Both school answer strips and the season-based exercise follow the curriculum; no active objection to its time convention. The latest changes concern feedback replay, not the definition. The four practice counts checked previously still agree with the arrays.
 
 ## Wrong
-Nothing found. The definition strips match the printed key, including short versus long duration. The comparison answer matches the key. The 4/7, 4/30, 5/91 and 12/13 practice counts agree with the coded arrays.
+Nothing found.
 
 ## Doubtful
-| Where | It says | Why I doubt it | Source |
-|---|---|---|---|
-| lesson.js screens.step/right, screens.build; final-voice-lines.json "Where did weather turn into climate?" | One season is used to decide that a place is usually dry or wet | The intended short/long distinction agrees with the key; the handoff explicitly requires the book's season/year convention. One practice season alone does not establish that the same pattern is usual across years; notes.md already acknowledges this. This is an inference caveat, not a claim that the curricular definition is wrong. | Social-Studies-Key.pdf 6 Q7(4–5), 7 Q8(1); lesson notes.md, Doubts |
+Nothing found.
 
 ## Not explained yet
-Nothing found among the three claimed items: 6 · Q7(4), Q7(5); 7 · Q8(1). Other sheet pages and Match Weather's internal questions were not checked here. Ministry book and actual recorded audio not checked.
+Nothing found.
+
+No lesson implementation changes. Counts reflect active findings only; previously corrected wording is not counted.
