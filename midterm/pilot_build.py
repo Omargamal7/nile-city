@@ -10,13 +10,13 @@ def get(path):
   table[k]=v
  return table
 def bundles():
- # The framed games. Their source is midterm/games/<name>.html; club.js and club.css are shared and go into the head of each.
+ # The framed games. Their source is midterm/games/<name>.html; sound.js, club.js and club.css are shared and go into the head of each.
  out={}
  for p in sorted((r/'games').glob('*.html')):
   game=p.read_text()
   assert game.count('<head>')==1 and game.count('</head>')==1,p.name
   assert not re.search(r'https?://(?!www\.w3\.org)|\bfetch\(|\beval\(|<script src',game),(p.name,'no network, no eval')
-  out[p.stem]=game.replace('</head>','<style>'+(r/'games'/'club.css').read_text()+'</style>\n<script>'+(r/'games'/'club.js').read_text()+'</script></head>')
+  out[p.stem]=game.replace('</head>','<style>'+(r/'games'/'club.css').read_text()+'</style>\n<script>'+(r/'games'/'sound.js').read_text()+(r/'games'/'club.js').read_text()+'</script></head>')
  return out
 def lesson_folders():
  # Every folder in midterm/lessons is one lesson. A folder whose name starts with _ is left out, except with LESSON_EXAMPLE=1.
@@ -36,7 +36,7 @@ def pilot_sources(audio,small=False):
  en,ar=get(r/'pilot'/'lines.txt'),get(r/'pilot'/'arabic.txt')
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','lesson.js','door.js','ruleKit.js','textKit.js')]
+ js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','door.js','ruleKit.js','textKit.js')]
  # The clubhouse: things and missions are data, the rest is drawn by houseArt.js, garden.js and house.js.
  js.insert(0,'const clubThings='+json.dumps(json.loads((r/'clubhouse'/'things.json').read_text()),ensure_ascii=False)+',clubMissions='+json.dumps(json.loads((r/'clubhouse'/'missions.json').read_text()),ensure_ascii=False)+';')
  js+=[(r/'clubhouse'/f).read_text() for f in ('houseArt.js','garden.js','house.js') if (r/'clubhouse'/f).exists()]

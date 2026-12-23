@@ -5,32 +5,15 @@ const club=(()=>{
  const part=typeof clubPart==='undefined'?null:clubPart
  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
  const wait=ms=>new Promise(ok=>setTimeout(ok,ms))
- let now=null,helped=false,since=0,ctx=null,dots=null,title=''
+ let now=null,helped=false,since=0,dots=null,title=''
  const me={
   part,still,wait,send,probe:{},
   sound:typeof clubSound==='undefined'?true:clubSound,
   // The questions of this round: those of the lesson, or the ones the game would take.
   pick:(all,usual)=>part?.items?part.items.map(id=>{const x=all.find(x=>x.id===id);if(!x)throw Error('No question '+id);return x}):usual,
-  // One audio context for the whole game. Before the first touch the browser keeps it silent, so nothing is queued up for later.
-  audio(on=me.sound){
-   if(!on||navigator.userActivation?.hasBeenActive===false)return null
-   try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}catch{return null}
-  },
-  tone(freq,at=0,len=.12,type='triangle',vol=.07,to){
-   const c=me.audio();if(!c)return
-   const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain()
-   o.type=type;o.frequency.setValueAtTime(freq,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len)
-   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len)
-   o.connect(g).connect(c.destination);o.start(t);o.stop(t+len+.03)
-  },
-  sfx(name){
-   const n=me.tone
-   ;({right(){n(523,0);n(659,.09);n(784,.18,.22)},wrong(){n(210,0,.16,'triangle',.07,130)},tap(){n(420,0,.05,'square',.025)},
-    kick(){n(170,0,.13,'triangle',.13,50)},dig(){n(130,0,.09,'square',.06,70);n(95,.1,.1,'square',.06,55)},craft(){n(330,0,.06,'square',.04);n(440,.07,.06,'square',.04);n(880,.15,.2)},
-    whistle(){n(2150,0,.14,'sine',.035,2450);n(2450,.16,.2,'sine',.035,2100)},glitch(){n(700,0,.05,'sawtooth',.03,200);n(300,.06,.07,'sawtooth',.03,900)},
-    power(){n(180,0,.35,'sine',.07,520)},win(){[523,659,784,1047].forEach((f,i)=>n(f,i*.12,i===3?.4:.16))}}[name]||(()=>{}))()
-  },
-   // A new question is on the screen. o={right:[…],wrong:[…],see:[…]}: the buttons to press for the right answer (in order, if there are more steps),
+  // audio(), tone() and sfx() come from sound.js.
+  ...clubSounds(()=>me.sound),
+  // A new question is on the screen. o={right:[…],wrong:[…],see:[…]}: the buttons to press for the right answer (in order, if there are more steps),
   // the buttons that are wrong, and what he must see at the same time as the answers (the picture and the question). The test plays the game with it.
   ask(id,o={}){now=id;if(scrollY)scrollTo(0,0);helped=false;since=performance.now();me.probe={id:String(id),...o}},
   // A second or third step of the same question.

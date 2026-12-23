@@ -25,6 +25,9 @@ window.addEventListener('message',e=>{
  if(['return','school','done'].includes(m.event))door.on[m.event]?.(m)
 })
 
+// The clubhouse shows what each answer earned. (A hoisted function, so house.js may come later.)
+clubBank.on(what=>{if(typeof houseToast==='function')houseToast(what)})
+
 // ---------- From a lesson. games:[{game:'penalty-shootout',items:['g1-t1-01',…],label:'المفعول به'}] in the lesson's own file.
 const clubNames={'penalty-shootout':'Penalty Shootout','plural-crafting':'Plural Crafting','spot-the-foul':'Spot the Foul','egypt-treasure-map':'Treasure Map','era-draft-league':'Era Draft League','match-weather-report':'Match Weather','build-a-baller':'Build-a-Baller','team-doctor':'Team Doctor',kit:'Kit Room',mine:'Word Mine',egypt:'Egypt Craft',glitch:'Time Glitch',film:'Film Studio',cafe:'Nile Diner',pilot:'Rescue Egypt'}
 const clubPack=k=>Object.hasOwn(bundles,k)?k:'tryouts'
@@ -39,7 +42,7 @@ function lessonGame(id,i){
  const o=lessons[id],L=o.L,g=lessonGames(o)[i],keep=change=>L.keep(change)
  keep(d=>{d.door??=today();d.at='door'})
  const over=()=>{keep(d=>{(d.played??={})[i]??=today()});L.to(o.school?.length?'q1':'menu')}
- if(g.game==='film'||g.game==='pilot'){clubCore(g,over);return}
+ if(g.game==='film'||g.game==='pilot'){clubCore({...g,back:()=>L.to('door')},over);return}
  revMain('pilot',`<section class="pair pkRoom"><iframe title="${clubNames[g.game]}" sandbox="allow-scripts"></iframe></section>`,o.subject)
  clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:g.items,label:g.label||clubNames[g.game]},saved:L.data.games?.[i]||null,on:{
   progress:value=>keep(d=>{(d.games??={})[i]=value}),return:()=>L.to('door'),school:over}})

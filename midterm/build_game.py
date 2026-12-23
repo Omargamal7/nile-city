@@ -49,7 +49,7 @@ sub('onclick="openStory(\'penalty-shootout\')">${icon(\'next\',20)} Try a penalt
 sub('const tracks={','const tracks='+dump(audio)[:-1]+',')
 sub('Nile City Club · Grade 5</title>','Nile City Midterm · Grade 5</title>')
 from pilot_build import bundles,lesson_css,pilot_sources
-sub('</style></head>',files('revision.css labAR.css labSS.css pilot.css pair.css')+lesson_css()+'</style></head>')
+sub('</style></head>',files('revision.css labAR.css labSS.css pilot.css pair.css coreGames.css')+lesson_css()+'</style></head>')
 sub("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor")
 sub('function notebook(){','function notebook(){if(document.querySelector(".revision")){if(["learn","pilot"].includes(rView))pilotNotes();else midReport();return}')
 sub('onclick="home()">${icon(\'back\')} Nile City','onclick="originalCity()">${icon(\'back\')} Nile City')
@@ -62,8 +62,37 @@ def swap(name,source):
  global base
  head='\nfunction '+name+'(';assert base.count(head)==1,name
  a=base.index(head);b=re.compile(r'\n(?=function |const |let |window\.|//|\n)').search(base,a+len(head));base=base[:a]+'\n'+source+base[b.start():]
+swap('playClub','''function playClub(){
+ stopVoice()
+ tutor.hidden=true;main.hidden=true;room.hidden=false;document.querySelector('nav').hidden=true
+ window.scrollTo(0,0)
+ if(roundFrame)return
+ const k=clubId,name=pack(k),strip=typeof houseStrip==='function'?houseStrip(k):''
+ room.innerHTML=`<div class="matchbar spread"><button class="link" onclick="showClub(district)">${icon('back',18)} ${districts[district].name}</button>
+ <b>${titles[k]}</b>${strip}<button class="pill tiny" onclick="openStory(clubId,true)">${icon('book',18)} Lesson</button></div><iframe title="${titles[k]}" sandbox="allow-scripts"></iframe>`
+ // Only this player's game record passes to the frame. The frame cannot access local storage.
+ const frame=roundFrame=room.querySelector('iframe'),kept=shelf()[name]
+ clubOpen(frame,name,{start:k,saved:kept?JSON.stringify(kept):null,on:{return:()=>showClub(district),progress:(_,o)=>{shelf()[name]=o;saveClub()},done:freshStrip}})
+}
+// After a round the bar shows the next mission.
+function freshStrip(){const old=room.querySelector('.houseStrip');if(old&&typeof houseStrip==='function')old.outerHTML=houseStrip(clubId)}
+// From the clubhouse straight into a game.
+function houseGo(k){
+ const i=districts.findIndex(d=>d.list.includes(k));if(i<0)return
+ resetScene(i);if(coreIds.includes(k)){start(coreIds.indexOf(k));return}
+ clubId=k;clubStep=0;playClub()
+}''')
+a=base.index("window.addEventListener('message',event=>{\n if(!roundFrame");b=base.index('\n})\n',a)+4;base=base[:a]+base[b:]
+# Film Studio and Rescue Egypt show why a pick was wrong; both lines on the map have their own colour.
+sub("record(2,v===1?3:v===2?s[6]:1)","record(2,v===1?3:v===2?s[6]:1);filmMiss(s,v)")
+sub('''`<path d="M46 ${y}H617M${x} 10V510" stroke="#b93a48" stroke-width="3.5" fill="none"/>${circ(x,y,14''','''`<path d="M46 ${y}H617" stroke="#b93a48" stroke-width="3.5" fill="none"/><path d="M${x} 10V510" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>${circ(x,y,14''')
+sub("const ns=dn>0?'north'","pilotArrow(dn,de);const ns=dn>0?'north'")
+sub("$('#fly').hidden=true;$('#advice')","pilotDrop();$('#fly').hidden=true;$('#advice')")
+# One backup for everything (saveCode.js).
+sub("Copy 3 core games</button>","Back up everything</button>");sub("Restore core games</button>","Restore a backup</button>")
+sub("Copy and restore below apply only to the three original games. All other results stay in this browser.","The backup below has all of it.")
 data='const revCards='+dump(cards)+',revBank='+dump(bank)+',revSheets='+dump(papers)+',revRadio='+dump(stories)+';\n'
-sub('\nhome()\n</script>','\n'+data+files('labAR.js labSS.js revision.js')+'\n'+pilot_sources(audio)+'\nhome()\n</script>')
+sub('\nhome()\n</script>','\n'+data+files('labAR.js labSS.js revision.js saveCode.js')+'\n'+pilot_sources(audio)+files('coreGames.js')+'\nhome()\n</script>')
 out=r/'build'/'index.html'
 out.write_text(base)
 print('built',out,out.stat().st_size)
