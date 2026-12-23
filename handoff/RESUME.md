@@ -35,26 +35,26 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
 2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
 3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 23.
-4. **The findings of the two checkers.** ChatGPT writes to `handoff/checks/` (branch `chatgpt/lesson-check`), Gemini to `handoff/checks-texts/` (branch `gemini/text-check`). Claude checks each finding against the source and decides. Decisions so far: `handoff/review/check-decisions.md`.
+4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
 5. The child tries the lessons, on his own devices, and again on another day.
 6. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing. Propose a smaller version first: the five games that follow the two lessons (Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather). Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
 
 ## Exact next step
 The owner may hand the work to another Claude (Duet) when the usage runs out. Everything is pushed after each step, so start from the newest commit of `cli/project-thread-dj7p8n` (pull request 2). `git log` says which of these steps are done.
 
-1. **Tests.** Each lesson passed `python3 midterm/qa/lessontest.py <id>`. After small changes at 18:15 Cairo these run once more: `ss01`, `ss02`, `ss03c`, `ss03d`, `ss07`.
-2. **Full check of the game.** `LC_ALL=C.UTF-8 python3 build.py`, then `midterm/qa/check11.py` (543 tasks), `handoff/tools/checks/open-games.js` (15 games), `exam-tasks.js`, `recordings.py`.
-3. **Checkpoint 23.** A ZIP in five parts, the two playable pages and the listening page (`handoff/tools/voice/listening_list.py`, all lessons except `ss03` and `ss03b`), with their SHA-256 in `CHECKPOINTS.md`. Scripts: `handoff/tools/session/`.
-4. **The findings of the checkers.** Compare each with its source, fix what is proved, write the decision into `handoff/review/check-decisions.md`, record changed lines again, test those lessons. All 21 reports of ChatGPT's first round are answered there.
+1. **Done on 23 December:** the tests of all lessons, the full check of the game (543 tasks, 15 games, every recording), Checkpoint 23, and both rounds of findings (`handoff/review/check-decisions.md`).
+2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 23: 339 recordings, about 20 minutes). Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
+3. **The owner tries the game on the real devices.** The full game is one page of 110 MB. In Chromium on a computer slowed down six times it opened in 14 seconds, and the page with the lessons alone (30 MB) in 5. Nobody has tried it on the Lenovo tablet. If it is slow there, use the lessons page, or make the recordings smaller.
+4. **The child's trial.** What it shows is corrected in all lessons.
 5. **The games.** The owner's direction (23 December, evening): tie each lesson to its matching game, then make the game more interesting and rewarding, like an RPG where he earns things and moves up. **Planned first. No game changes before the owner says go.** Two are tied already: the pair opens Kit Room, the weather opens Match Weather.
 
 ## Who holds which branch
 | Branch | Who | What |
 |---|---|---|
 | `cli/project-thread-dj7p8n` (pull request 2) | Claude | Everything that is finished. The owner merges it |
-| `chatgpt/lesson-check` | ChatGPT, in its chat | Findings in `handoff/checks/`. Second round: the pages of the Ministry book, and `ss08` to `ss11` |
-| `gemini/text-check` | Gemini | Findings on the 12 texts in `handoff/checks-texts/`. The owner said at 18:15 Cairo that Gemini has a problem, so it may not have come |
-| `antigravity/games-plan` | Antigravity | The plan for the games in `handoff/games-plan/` |
+| `chatgpt/lesson-check` | ChatGPT, in its chat | Finished: findings on 25 lessons in `handoff/checks/`, two rounds, all answered |
+| `gemini/text-check` | Gemini | Finished: findings on the 12 texts in `handoff/checks-texts/`, all answered |
+| `antigravity/games-plan` | Antigravity | The plan for the games is written: `handoff/games-plan/`. The owner reads it and decides |
 | `antigravity/social-studies` (pull request 4) | Antigravity | Finished. All ten lessons are already in pull request 2, corrected. Do not merge it: its versions are older |
 | `chatgpt/arabic-texts` (pull request 5) | ChatGPT | Finished. The drafts of the 12 texts, used for `tx01` to `tx12` |
 

@@ -1,6 +1,6 @@
-# Nile City · editable Checkpoint 22
+# Nile City · editable Checkpoint 23
 
-**To play the lessons**, extract this ZIP and open `Nile-City-Two-Lessons.html` in a browser. Narration is built in. The Arabic pair lesson and the weather lesson are new, and there is a small one about day and night. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
+**To play the lessons**, open `Nile-City-Lessons.html` or `Nile-City-Full-Game.html` in a browser. They are sent beside the ZIP parts. In this folder `python3 build.py` makes the same two pages: `Nile-City-Two-Lessons.html` and `midterm/build/index.html`. They are not kept in Git because of their size. Narration is built in. All 37 lessons of both revision sheets are there. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
 
 **To continue development**, use this whole extracted folder. Start with [CLAUDE.md](CLAUDE.md) and the roadmap. No previous ZIP, account, online service or speech engine is needed to build or play. The adult should keep a separate copy of the original ZIP before editing.
 
@@ -32,7 +32,7 @@ To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and ope
 | `midterm/bank/`, `routes/`, `coach.txt`, `cues.txt`, `arabic_cues.py`, `help.py` | 39 revision pages, 543 activities, help links and teaching examples |
 | `midterm/revision.*`, `labAR.*`, `labSS.*` | Revision screens and practice activities |
 | `midterm/*.pdf`, `paper/`, `sources.json`, `build/Coverage.csv` | Distributed worksheets, key, sheet images, provenance and task counts |
-| `midterm/audio/`, `listen1.json` to `listen3.json` | 1,433 revision and pilot clips, including 88 pilot clips, plus three bilingual listening texts |
+| `midterm/audio/`, `listen1.json` to `listen3.json` | 2,325 clips, of which 977 belong to the lessons, plus three bilingual listening texts |
 | `nile/`, `comparison/club.js` | Small game's shell, fonts, licences, shared code and profile helpers |
 | `Nile-City-Club-Grade-5.html` | Frozen base for full assembly with the 15 older games and their media |
 | `MANIFEST.csv` | Relative paths, bytes and SHA-256 of each supplied file except the manifest itself. `python3 handoff/make_manifest.py` writes it again |
