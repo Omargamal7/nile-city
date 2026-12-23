@@ -14,3 +14,4 @@ None confirmed within the checked sources. This is not a complete sign-off: the 
 | ar05-reason | 0 | 1 | 0 | Partial; see individual report |
 | ar06-when-where | 1 | 0 | 0 | Partial; see individual report |
 | ar07-quiet-alif | 0 | 1 | 1 | Partial; see individual report |
+| ar08-hamza-on-line | 0 | 0 | 0 | Partial; see individual report |
