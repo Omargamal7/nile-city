@@ -5,7 +5,7 @@
 
 | Screen | What he does | What he sees |
 |---|---|---|
-| 1 | Guesses why Egyptians welcomed Alexander the Great | An arriving ship facing Persian injustice vs. cheering Egyptians; nothing is marked |
+| 1 | Guesses why Egyptians welcomed Alexander the Great | Alexander and two Egyptians under Persian rule; nothing is marked |
 | 2 | Steps through the timeline: Alexander → Ptolemies → Actium (`٣١ ق.م.`) → Romans & `٦٤١ م` | Four crisp timeline cards light up in order showing each change of rule |
 | 3 | Picks what happened after Actium (`٣١ ق.م.`), then who ruled after Alexander died (`بطليموس الأول`) | Labels hidden before answering |
 | Fresh | Only after a wrong tap: picks what Egyptians did when Romans treated them badly | |
@@ -24,7 +24,8 @@
 **Left to revision pages:** `4 · 11` (Alexander's birthplace: `مقدونيا`).
 
 ## Doubts
-- Printed key p. 6 Q6 #8 prints `قيام المصريون بثورات ضدهم .` (`المصريون` rather than genitive `المصريين`). Copied verbatim from the printed key for the adult to check.
+- The printed key, p. 6, Q6 no. 8, prints `قيام المصريون بثورات ضدهم .` The Ministry book, printed p. 61, has the same words with the right ending: «قيام المصريين بثورات ضدهم». The strip follows the book. The older revision page still has its own wording.
 - Printed key p. 6 Q6 #10 prints `خلص المصريون من ظلم الروم .` (whereas `bank/ss6.json` prints `تخلّص`).
-- Vowel marks were left out where sources printed none; add them before recording and have an adult listen.
-- Not tested on a real phone, Safari, or with the child.
+- Vowel marks are only in the text for the recordings. An adult listens before the child hears them.
+- Not tested on a real phone or with the child.
+- Built by Antigravity. Checked by Claude against the sheet, the key (pages 5 and 6) and the book (printed pp. 58 to 61); new pictures and simpler wording.
