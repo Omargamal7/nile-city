@@ -24,10 +24,10 @@ If a tool needs a change in a shared file, it writes the request in its pull req
 ## The games stage (23 December, 21:40 Cairo)
 | Tool | Owns | Branch | Files it may write |
 |---|---|---|---|
-| **Antigravity** | The clubhouse and the garden, then Match Weather, Treasure Map, Build-a-Baller (Team Doctor moved to ChatGPT) | `antigravity/clubhouse` | `midterm/clubhouse/{houseArt.js,garden.js,house.js,house.css}`, `midterm/qa/housetest.py`, those four files in `midterm/games/`, `handoff/built/antigravity.md` |
+| **Antigravity** | The clubhouse and the garden, then Match Weather, Treasure Map, Build-a-Baller, Team Doctor. **All finished and joined** | `antigravity/clubhouse` | `midterm/clubhouse/{houseArt.js,garden.js,house.js,house.css}`, `midterm/qa/housetest.py`, those four files in `midterm/games/`, `handoff/built/antigravity.md` |
 | **ChatGPT** | Plural Crafting, Spot the Foul, Era Draft League | `chatgpt/games` | those three files in `midterm/games/`, `handoff/built/chatgpt.md` |
 | **Gemini** | About 80 missions, and a list of questions that give the answer away | `gemini/missions` | `midterm/clubhouse/missions.json`, and in `handoff/built/`: `check_missions.py`, `giveaways.md`, `gemini.md` |
-| **ChatGPT**, second game job (22:15 Cairo, its three games are in) | Team Doctor, taken over from Antigravity. Brief: `brief-chatgpt-team-doctor.md` | `chatgpt/team-doctor` | `midterm/games/team-doctor.html`, `handoff/built/chatgpt-2.md` |
+| **ChatGPT**, second game job (22:15 Cairo, its three games are in) | Not sent: Antigravity finished Team Doctor itself. The brief `brief-chatgpt-team-doctor.md` is not needed any more | none | `midterm/games/team-doctor.html`, `handoff/built/chatgpt-2.md` |
 | **Gemini**, second game job (22:15 Cairo, missions and giveaways are in) | Checks the explanations in seven games against the books. Fixes nothing. Brief: `brief-gemini-facts.md` | `gemini/facts` | `handoff/built/facts.md`, `handoff/built/gemini-2.md` |
 | **Claude** | Everything shared, Penalty Shootout, the four games in `tryouts.html`, the three games in the main page, the joining, all recordings, all final tests | `cli/project-thread-dj7p8n` | everything else |
 

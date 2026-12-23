@@ -1,6 +1,6 @@
-# Nile City · editable Checkpoint 23
+# Nile City · editable Checkpoint 24
 
-**To play the lessons**, open `Nile-City-Lessons.html` or `Nile-City-Full-Game.html` in a browser. They are sent beside the ZIP parts. In this folder `python3 build.py` makes the same two pages: `Nile-City-Two-Lessons.html` and `midterm/build/index.html`. They are not kept in Git because of their size. Narration is built in. All 37 lessons of both revision sheets are there. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
+**To play the lessons**, open `Nile-City-Lessons.html` or `Nile-City-Full-Game.html` in a browser. They are sent beside the ZIP parts. In this folder `python3 build.py` makes the same two pages: `Nile-City-Two-Lessons.html` and `midterm/build/index.html`. They are not kept in Git because of their size. Narration is built in. All 37 lessons of both revision sheets are there, the 15 games, and the clubhouse with its garden, shop and 88 missions. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
 
 **To continue development**, use this whole extracted folder. Start with [CLAUDE.md](CLAUDE.md) and the roadmap. No previous ZIP, account, online service or speech engine is needed to build or play. The adult should keep a separate copy of the original ZIP before editing.
 
@@ -12,9 +12,9 @@ From this directory on Linux or macOS with Python 3.10+ and a UTF-8 locale, run
 python3 build.py
 ```
 
-This rebuilds both games. The flag `--verify-17` compares the release files with Checkpoint 17. It only fits that old version (commit `1e6aeac`). Open `midterm/build/index.html` for the full game. The smaller standalone file is regenerated at the root and copied to the same build folder. The full game includes Exam Mode, 15 original games, three listening passages and all the lessons. The small game has separate local progress. It also holds Kit Room, so that the pair lesson's door opens there too.
+This rebuilds both games. The flag `--verify-17` compares the release files with Checkpoint 17. It only fits that old version (commit `1e6aeac`). Open `midterm/build/index.html` for the full game. The smaller standalone file is regenerated at the root and copied to the same build folder. The full game includes Exam Mode, the 15 games, the clubhouse, three listening passages and all the lessons. The small game has separate local progress. It also holds the games that the lessons open, except Film Studio and Rescue Egypt, which need the full game.
 
-To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py 24` using an unused number (`handoff/CHECKPOINTS.md` lists the used ones). This creates a player ZIP. Keep the editable source separately.
+To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py 25` using an unused number (`handoff/CHECKPOINTS.md` lists the used ones). This creates a player ZIP. Keep the editable source separately.
 
 ## File guide
 
@@ -27,6 +27,11 @@ To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and ope
 | `midterm/lesson.js` | What every lesson folder gets: its record, choices, the school question, another day, the adult's notes |
 | `midterm/pilot.js`, `pilot.css` | The home tiles in their groups, notes and layout |
 | `midterm/pairArt.js`, `weatherArt.js` | Illustrated scenes for the two pilots |
+| `midterm/games/` | The games as readable files, each played in its own frame. `club.js` is their shared base (bar, sound, coins, saving). How one is made: `midterm/games/README.md` |
+| `midterm/coreGames.*` | The games that live in the page itself (Film Studio, Rescue Egypt): sound, coins and pictures added to them |
+| `midterm/clubhouse/` | The clubhouse, garden and shop, `missions.json` (88 missions) and `bank.js` (the coins and their rules) |
+| `midterm/door.js` | Opens a lesson's own questions in its games, and leads back to the school question |
+| `midterm/saveCode.js` | One backup code for lessons, games, coins and clubhouse |
 | `midterm/pilot/lines.txt`, `arabic.txt` | English and Arabic spoken scripts, keyed by line ID |
 | `midterm/pilot_build.py`, `pilot_small.py`, `build_game.py` | Shared lesson assembly, small game and full game |
 | `midterm/bank/`, `routes/`, `coach.txt`, `cues.txt`, `arabic_cues.py`, `help.py` | 39 revision pages, 543 activities, help links and teaching examples |
@@ -54,10 +59,13 @@ python3 midterm/qa/pairtest.py lite paths
 python3 midterm/qa/pairtest.py paths            # also: phones, tablets, laptops, sound
 python3 midterm/qa/lessontest.py ss03            # any lesson folder, by its id
 python3 midterm/qa/doortest.py                   # every lesson's door into its games and back
+python3 midterm/qa/gametest.py team-doctor        # any game in midterm/games, every question, five sizes
+python3 midterm/qa/coretest.py                   # the games inside the page, a lesson round, coins and the backup
+python3 midterm/qa/housetest.py                  # clubhouse, garden, shop and missions
 python3 midterm/qa/check11.py
 ```
 
-For another port, set NILE_URL to the local server root including its port. `pairtest.py` plays the pair lesson: every path through it, wrong answers, the door, the school question, another day, interruptions and no sound. Its parts can run at the same time. With `MOTION=no-preference` it runs with the moving pictures. `lessontest.py` plays one lesson folder on five screen sizes, all right and wrong first, and on another day. `weatherdoor.py` plays the five questions that the weather lesson opens in Match Weather. The last checks the full audio inventory and every revision task at three widths. Look for zero bad clips, zero overflow and empty error lists. The tests write screenshots under `midterm/qa/`. They verify behaviour. Understanding still needs to be observed with the child.
+For another port, set NILE_URL to the local server root including its port. `pairtest.py` plays the pair lesson: every path through it, wrong answers, the door, the school question, another day, interruptions and no sound. Its parts can run at the same time. With `MOTION=no-preference` it runs with the moving pictures. `lessontest.py` plays one lesson folder on five screen sizes, all right and wrong first, and on another day. The last checks the full audio inventory and every revision task at three widths. Look for zero bad clips, zero overflow and empty error lists. The tests write screenshots under `midterm/qa/`. They verify behaviour. Understanding still needs to be observed with the child.
 
 ## Changing narration
 

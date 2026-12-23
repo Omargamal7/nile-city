@@ -1,6 +1,6 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 23 December 2026, 22:40 Cairo: all 37 lessons are built (Checkpoint 23), and the games stage is almost done.
+For an agent who has never seen the conversation. Updated on 23 December 2026, 22:55 Cairo: all 37 lessons and all 15 games are done, with the clubhouse (Checkpoint 24).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` once the owner has merged its pull request. **If there is no `midterm/pair.js`, you are on a version from before it.**
@@ -34,22 +34,20 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 ## Left
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
 2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
-3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 23.
+3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 24.
 4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
 5. The child tries the lessons, on his own devices, and again on another day.
-6. The games stage, below.
 
 ## Exact next step
 The owner may hand the work to another Claude (Duet) when the usage runs out. Everything is pushed after each step, so start from the newest commit of `cli/project-thread-dj7p8n` (pull request 2). `git log` says which of these steps are done.
 
 1. **Done on 23 December:** the tests of all lessons, the full check of the game (543 tasks, 15 games, every recording), Checkpoint 23, and both rounds of findings (`handoff/review/check-decisions.md`).
-2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 23: 339 recordings, about 20 minutes). Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
+2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 24: 339 recordings, about 20 minutes). Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
 3. **The owner tries the game on the real devices.** The full game is one page of 110 MB. In Chromium on a computer slowed down six times it opened in 14 seconds, and the page with the lessons alone (30 MB) in 5. Nobody has tried it on the Lenovo tablet. If it is slow there, use the lessons page, or make the recordings smaller.
 4. **The child's trial.** What it shows is corrected in all lessons.
-5. **The games stage.** Done and joined: the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), the door from every lesson that has a matching game (`midterm/door.js`), and all games except Team Doctor. `git log` shows each step. Left, in this order:
-   - **Team Doctor**: Antigravity has it (`antigravity/clubhouse`). When it is pushed: `git checkout origin/antigravity/clubhouse -- midterm/games/team-doctor.html`, put in the safer wording from `handoff/built/giveaways.md`, run `gametest.py team-doctor`, look at the pictures. If nobody has started it, the brief for ChatGPT is `split/brief-chatgpt-team-doctor.md`.
-   - **The check of every explanation** against the books (`split/brief-gemini-facts.md`), if Gemini got to do it: `gemini/facts`. Correct what it finds, after looking at the page yourself.
-   - Checkpoint 24, then one listening page with all recordings that nobody has heard yet (339). The games stage needed no new recording so far.
+5. **The games stage is built.** All 15 games (`midterm/games/`, `midterm/coreGames.*`), the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), and a door from every lesson that has a matching game (`midterm/door.js`). Every game has a picture that shows why an answer is right. In Match Weather, Era Draft, Build-a-Baller and Team Doctor it is chosen by the question's id, so a new question needs its own row there. Left:
+   - **The check of every explanation** against the books (`split/brief-gemini-facts.md`): branch `gemini/facts`. Correct what it finds, after looking at the page yourself, and write the answers in `review/check-decisions.md`.
+   - **One listening page** with all recordings that nobody has heard yet, in the folder of Checkpoint 24. The games stage needed no new recording.
 
 ## Who holds which branch
 | Branch | Who | What |
@@ -57,8 +55,9 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 | `cli/project-thread-dj7p8n` (pull request 2) | Claude | Everything that is finished. The owner merges it |
 | `chatgpt/lesson-check` | ChatGPT, in its chat | Finished: findings on 25 lessons in `handoff/checks/`, two rounds, all answered |
 | `gemini/text-check` | Gemini | Finished: findings on the 12 texts in `handoff/checks-texts/`, all answered |
-| `antigravity/games-plan` | Antigravity | The plan for the games is written: `handoff/games-plan/`. The owner reads it and decides |
-| `antigravity/clubhouse` | Antigravity | Clubhouse, garden and three games are joined. **Open:** Team Doctor. Brief: `split/brief-antigravity-clubhouse.md` |
+| `antigravity/games-plan` | Antigravity | Finished: the plan for the games. The owner chose “Clubhouse with quests” |
+| `gemini/facts` | Gemini | **Open:** checks every explanation in the games against the books. Brief: `split/brief-gemini-facts.md` |
+| `antigravity/clubhouse` | Antigravity | Finished and joined: clubhouse, garden and four games. Brief: `split/brief-antigravity-clubhouse.md` |
 | `chatgpt/games` | ChatGPT | Finished and joined: three games. Brief: `split/brief-chatgpt-games.md` |
 | `gemini/missions` | Gemini | Finished and joined: 88 missions, and a list of questions that give the answer away. Brief: `split/brief-gemini-missions.md` |
 | `antigravity/social-studies` (pull request 4) | Antigravity | Finished. All ten lessons are already in pull request 2, corrected. Do not merge it: its versions are older |
@@ -71,7 +70,7 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 - **Nobody but the owner merges into `main`.** Claude takes the finished folders of the other tools into its own branch, after checking them.
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
-- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-24.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
+- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-25.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
 - **The explanations:** pure explanation before the games, never a 16th game. The core idea in 3 screens or fewer and about 2 minutes. Animated, and every movement teaches. The Arabic grows step by step. They lead to him writing the school answer. The school question and the next-day check come after the game. Cut what does not teach the one idea.
 - **He must never get stuck.** Two fresh tasks at most. Then the answer with its reason, the door opens, and it is saved as “with help”. Tapping without thinking never counts as “alone”.
 - **Only the games pay.** No coins in lessons or Exam Mode. Nothing he has can be lost, no chance boxes, no deadlines.

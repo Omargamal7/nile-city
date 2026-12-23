@@ -1,5 +1,7 @@
 # Brief for ChatGPT: Team Doctor
 
+**Not needed any more (23 December, 22:55 Cairo): Antigravity finished Team Doctor. Do not send this.**
+
 One more game, the same work as your first three. It was on Antigravity's list and moves to you, because you are free.
 
 **Yours:** `midterm/games/team-doctor.html`, and the report `handoff/built/chatgpt-2.md`. Nothing else.

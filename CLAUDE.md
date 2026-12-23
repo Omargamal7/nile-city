@@ -18,7 +18,7 @@ If anything below or in another file disagrees with this block, this block wins.
 
 Then read ROADMAP.md. The family wants the child to understand and explain two ideas, then write the school answer in Arabic. English is his strongest language. Practical sports and building examples help.
 
-This is **Checkpoint 23**: Checkpoint 17 with the new lessons for both revision sheets (`midterm/pair.js` and one folder each in `midterm/lessons/`). All 37 are built. Checkpoint 21 still holds the old weather lesson with “many years”, so do not show that file to the child. The scope is the explanations for both revision sheets (phases 1, 2 and 4), subject to the owner's directions. Preserve the rest of the game, all revision questions, local progress and offline audio. Work in the source files described in README.md. Check the printed sheet and key before changing the wording of a school question. Keep new teaching examples separate from exam material.
+This is **Checkpoint 24**: Checkpoint 17 with the new lessons for both revision sheets (`midterm/pair.js` and one folder each in `midterm/lessons/`, all 37 built), the 15 games repaired (`midterm/games/`, `midterm/coreGames.*`) and the clubhouse with garden and missions (`midterm/clubhouse/`). Checkpoint 21 still holds the old weather lesson with “many years”, so do not show that file to the child. The scope is the explanations for both revision sheets (phases 1, 2 and 4), subject to the owner's directions. Preserve the rest of the game, all revision questions, local progress and offline audio. Work in the source files described in README.md. Check the printed sheet and key before changing the wording of a school question. Keep new teaching examples separate from exam material.
 
 `python3 build.py --verify-17` only matches the untouched Checkpoint 17 (commit `1e6aeac` on `main`). Since the pair lesson, the build differs on purpose. After edits run `python3 build.py`, update the tests as appropriate and test both versions. Report what still requires a child's trial. The owner lifted the stop for that trial on 23 December, for the lessons only. The rewards belong to the games: lessons and Exam Mode stay free of coins. Keep the project private.
 
@@ -30,7 +30,7 @@ Read handoff/HANDOFF.md after ROADMAP.md for background. RESUME.md says what to 
 - His devices run Android and Linux only (Nothing Phone 2, Lenovo Tab M10 HD 2nd Gen, one more 10-inch tablet, a MacBook Air with Linux). Test in Chrome. No macOS, Safari, iPhone or iPad work.
 - The finished game must work offline on phone, tablet and laptop, by touch and by mouse, with prefers-reduced-motion. Bundle any library. No CDN or network calls.
 - Never invent a school answer or an Arabic reading. Check the PDFs in midterm/ and flag doubt.
-- Coins, missions, clubhouse and garden (phase 5) are being built since 23 December, by the owner's choice. Only the games pay. The rules are in `midterm/clubhouse/bank.js`.
+- Coins, missions, clubhouse and garden (phase 5) are built since 23 December, by the owner's choice. Only the games pay. The rules are in `midterm/clubhouse/bank.js`.
 - **One sound review, at the very end** (owner, 23 December, 21:33): keep every new recording for one listening page. The child hears nothing new before it.
 - Save a downloadable ZIP at every checkpoint.
 - Built HTML files are mostly base64. Never read them whole.
