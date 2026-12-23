@@ -6,7 +6,7 @@ Reviewed the current read-only `/home/omar/nile-check/nile-latest/midterm/lesson
 
 ## Ministry verification
 
-Fresh/salt water examples, freshwater uses, conservation suggestions, Nile as the primary freshwater source and the two desalination projects agree with the textbook/key. The alternatives in the written-answer strips are supported.
+Fresh/salt water examples, freshwater uses, conservation suggestions, Nile as the primary freshwater source and the distinction between Bahr El-Baqar drainage-water treatment and Ain Sokhna seawater desalination agree with the textbook/key. The alternatives in the written-answer strips are supported.
 
 ## Wrong
 
