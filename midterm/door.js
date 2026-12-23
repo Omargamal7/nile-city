@@ -25,9 +25,6 @@ window.addEventListener('message',e=>{
  if(['return','school','done'].includes(m.event))door.on[m.event]?.(m)
 })
 
-// The clubhouse shows what each answer earned. (A hoisted function, so house.js may come later.)
-clubBank.on(what=>{if(typeof houseToast==='function')houseToast(what)})
-
 // ---------- From a lesson. games:[{game:'penalty-shootout',items:['g1-t1-01',…],label:'المفعول به'}] in the lesson's own file.
 const clubNames={'penalty-shootout':'Penalty Shootout','plural-crafting':'Plural Crafting','spot-the-foul':'Spot the Foul','egypt-treasure-map':'Treasure Map','era-draft-league':'Era Draft League','match-weather-report':'Match Weather','build-a-baller':'Build-a-Baller','team-doctor':'Team Doctor',kit:'Kit Room',mine:'Word Mine',egypt:'Egypt Craft',glitch:'Time Glitch',film:'Film Studio',cafe:'Nile Diner',pilot:'Rescue Egypt'}
 const clubPack=k=>Object.hasOwn(bundles,k)?k:'tryouts'

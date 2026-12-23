@@ -6,7 +6,8 @@ const clubBank=(()=>{
  const listeners=new Set()
  const bank=()=>{
   const s=shelf(),b=s.house??={}
-  b.coins??=0;b.own??={};b.put??={};b.wear??={};b.q??={};b.m??={};b.day??={}
+  // A new garden starts with a chicken, a sunflower and some grass, so there is something to do from the first minute.
+  b.coins??=0;b.own??={chicken:1,sunflower:1,grass:4};b.put??={};b.wear??={};b.q??={};b.m??={};b.day??={}
   if(b.day.date!==today())b.day={date:today(),coins:0,q:{},games:{},run:0}
   return b
  }

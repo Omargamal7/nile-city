@@ -36,6 +36,12 @@ with sync_playwright() as pw:
  ev("houseGo('kit')");p.wait_for_timeout(700);f=[x for x in p.frames if x!=p.main_frame][-1];f.click('.sport');f.click('.next');f.wait_for_timeout(1300);f.click('.tile[data-k="1"]');p.wait_for_timeout(300);shot('kit')
  assert coins()==15 and ev("Object.keys(shelf().tryouts.runs.kit.items).length")==1,coins()
  p.click('.matchbar .link');assert p.locator('.clubGrid').count()==1
+ # The clubhouse: from the home page, a chicken into the garden, a mission's Play button into its game, the strip and the toast there
+ ev('home()');p.click('.pHouse');shot('house');assert ev("clubBank.left('chicken')")==1 and ev("clubBank.set('garden:4,4','chicken')")
+ p.click('.hNav .hTab:nth-child(3)');p.wait_for_timeout(400);shot('garden');p.click('.hNav .hTab:nth-child(2)');shot('missions');n=p.locator('.hMCard').count();assert 3<n<20,n
+ ev("houseSetMFilter('kit')");p.locator('.hMCard button',has_text='Play').first.click();p.wait_for_timeout(700);assert p.locator('.matchbar .houseStrip').count()==1;shot('strip')
+ assert ev("(()=>{const r=document.querySelector('.matchbar').getBoundingClientRect(),s=document.querySelector('.houseStrip').getBoundingClientRect();return r.height<=64&&s.right<=innerWidth&&s.left>=0})()"),'strip'
+ ev('home()')
  # One backup for everything
  ev('notebook()');ev('transfer(false)');text=p.input_value('#backup');shot('backup');assert text.splitlines()[-1].startswith('NC2-0 ')
  with p.expect_download() as d:p.click('#commit')

@@ -1370,6 +1370,43 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* Compact framed workbench. All information is available without audio. */
+    [hidden]{display:none!important}
+    body.club .container{width:min(100% - 12px,760px);margin:6px auto}
+    #clubBar button,.cbPanel button{min-height:44px}
+    body.club .stage-card{padding:8px;gap:6px;border-width:2px}
+    body.club .stage-head{min-height:0;justify-content:center}
+    body.club .stage-tag{font-size:11px;padding:2px 6px}
+    body.club .prompt-box{padding:4px 7px}
+    body.club .prompt-ar{font-size:clamp(17px,3vw,23px);line-height:1.45}
+    body.club .prompt-en{font-size:13px;line-height:1.25;margin:3px 0}
+    body.club .workbench-panel{padding:5px;gap:4px}
+    body.club .workbench-header{display:none}
+    body.club .craft-grid{display:flex;flex-direction:row;flex-wrap:nowrap;gap:3px}
+    body.club .voxel-slot{width:auto;min-width:0;max-width:none;flex:1;padding:3px 2px;min-height:62px}
+    body.club .voxel-slot-label{font-size:9px;line-height:1.1}
+    body.club .voxel-slot-word{font-size:clamp(14px,4vw,23px);line-height:1.45;overflow-wrap:anywhere}
+    body.club .craft-op{font-size:15px}
+    .wordWorkshop{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;min-height:65px;background:#0d1726;border:2px solid #475569;border-radius:8px}
+    .wordBlock{font-size:clamp(16px,4vw,23px);text-align:center;padding:7px;background:#334155;border:2px solid #94a3b8;border-radius:5px;max-width:100%;overflow-wrap:anywhere}
+    .workPiece{font-size:30px;color:#94a3b8}
+    .resultBlock{border-color:#4ade80;background:#164735}
+    .letterPieces{display:inline-flex;gap:1px}.wrongEnding{font-size:12px;color:#fbbf24;text-decoration:line-through}
+    body.club .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    body.club .opt-btn{padding:4px;min-height:48px;gap:3px}
+    body.club .opt-key,body.club .opt-ending-chip{display:none}
+    body.club .opt-ar{font-size:clamp(16px,3.7vw,21px);line-height:1.4}
+    body.club .stage-footer{padding:0;border:0}
+    body.club .cite{font-size:10px;line-height:1.15}
+    body.club .feedback-box{padding:6px;gap:3px;min-height:0}
+    body.club .feedback-hint{font-size:13px;line-height:1.3;display:block}
+    body.club .feedback-title,body.club .feedback-ar-fix{font-size:14px;line-height:1.3}
+    body.club .answered .options-grid{display:none}
+    body.club .answered .prompt-box{display:none}
+    body.club .answered .stage-head{display:flex}
+    @media(prefers-reduced-motion:reduce){body.club *{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -1540,7 +1577,7 @@
       "use strict";
 
       // === VERIFIED ITEM BANK (30 Items — verbatim from verified image inspection) ===
-      const ITEMS = [{"id": "g2-t1-01", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["الفلاحون", "الفلاحين", "الفلاحان", "الفلاحات"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "أكمل بجمع مذكر سالم (فاعل مرفوع): جمعَ .......... محصولَهم.", "promptEn": "Craft the sound masculine plural subject (nominative): 'The farmers harvested their crop.'", "hint": "الفلاحون is the subject (فاعل) doing the action, so a sound masculine plural takes ـون (مرفوع بالواو), not ـين.", "sourceFile": "R06-2026-10-arabic-unit1-revision-grade-5.pdf", "sourceLabel": "Unit 1 Revision Sheet · Q2-ج-1 (ans p.20)", "pdf": 18, "printed": null, "verifiedBy": "image", "answerBasis": "printed-key", "baseWord": "الفلاح", "endingOptions": ["ـون", "ـين", "ـان", "ـات"], "answerPdf": 20}, {"id": "g2-t1-02", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["المخلفات", "المخلفون", "المخلفين", "المخلفان"], "answer": 0, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "اختر النهاية الصحيحة لجمع كلمة «المخلف»:", "promptEn": "Combine the base word 'المخلف' (waste/litter item) with the correct plural ending block.", "hint": "المخلف takes the sound feminine plural ending ـات to form المخلفات (waste/litter).", "sourceFile": "R06-2026-10-arabic-unit1-revision-grade-5.pdf", "sourceLabel": "Unit 1 Revision Sheet · Q-أ-2 (ans p.4)", "pdf": 2, "printed": null, "verifiedBy": "image", "answerBasis": "printed-key", "baseWord": "المخلف", "endingOptions": ["ـات", "ـون", "ـين", "ـان"], "answerPdf": 4}, {"id": "g2-t1-03", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["العاملاتُ", "العاملاتِ"], "answer": 0, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "اختر الضبط الصحيح: «تُنظِّفُ ........... الطاولاتِ».", "promptEn": "Pick the correct ending mark for the sound feminine plural: 'The workers clean the tables.'", "hint": "العاملاتُ is the subject (فاعل مرفوع) doing the cleaning, so it takes damma (ـاتُ), while الطاولاتِ is the object (ـاتِ).", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 62 (pr.61)", "pdf": 62, "printed": 61, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "العاملة", "endingOptions": ["ـاتُ", "ـاتِ"]}, {"id": "g2-t1-04", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["إشاراتُ", "إشاراتِ"], "answer": 1, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "اختر الضبط الصحيح: «احترمَ السائقُ ........... المرورِ».", "promptEn": "Pick the correct ending mark for the object: 'The driver respected the traffic signals.'", "hint": "إشاراتِ is a direct object (مفعول به) and a sound feminine plural — it is منصوب بالكسرة (kasra ـاتِ), never fatha!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 62 (pr.61)", "pdf": 62, "printed": 61, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "إشارة", "endingOptions": ["ـاتُ", "ـاتِ"]}, {"id": "g2-t1-05", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["التلميذاتُ", "التلميذاتِ", "التلميذتان", "التلميذة"], "answer": 1, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "أكمل بجمع مؤنث سالم مضبوط: «تهذب المعلماتُ ................»", "promptEn": "Complete with the sound feminine plural object: 'The teachers guide the female students.'", "hint": "التلميذاتِ is the direct object (مفعول به) — sound feminine plural objects take kasra (ـاتِ)!", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 10 (pr.10)", "pdf": 10, "printed": 10, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "التلميذة", "endingOptions": ["ـاتُ", "ـاتِ", "ـتان", "ـة"]}, {"id": "g2-t1-06", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["الرسالتَيْنِ", "الرسالتَانِ", "الرسالاتِ", "الرسالةُ"], "answer": 0, "pluralType": "مثنى", "oreBonus": false, "prompt": "أكمل بالمثنى المناسب: «سَلَّمَ ساعي البريدِ ...........»", "promptEn": "Craft the dual (two) object: 'The mail carrier delivered the two letters.'", "hint": "Dual (مثنى) direct objects end in ـَيْنِ (with sukoon on ya and kasra on nun: الرسالتَيْنِ) because they are منصوب بالياء.", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الرسالة", "endingOptions": ["ـتَيْنِ", "ـتَانِ", "ـاتِ", "ـةُ"]}, {"id": "g2-t1-07", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["العامِلينَ", "العامِلونَ", "العامِلاتِ", "العامِلانِ"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "أكمل بجمع مذكر سالم: «كافأَ المديرُ ...........»", "promptEn": "Craft the sound masculine plural object: 'The principal rewarded the workers.'", "hint": "Sound masculine plural direct objects end in ـينَ (kasra before ya, fatha on nun: العامِلينَ) because they are منصوب بالياء.", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "العامل", "endingOptions": ["ـينَ", "ـونَ", "ـاتِ", "ـانِ"]}, {"id": "g2-t1-08", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["اللاعبينَ", "اللاعبونَ", "اللاعبانِ", "اللاعباتِ"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "أكمل بجمع مذكر سالم: «نَصَحَ المدرِّبُ ........... قَبلَ المُباراةِ.»", "promptEn": "Craft the sound masculine plural object: 'The coach advised the players before the match.'", "hint": "The players receive the advice (مفعول به منصوب بالياء), so add ـينَ → اللاعبينَ!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "اللاعب", "endingOptions": ["ـينَ", "ـونَ", "ـانِ", "ـاتِ"]}, {"id": "g2-t1-09", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["المُنعِمون", "المُنعِمات", "المُنعِمان", "المَناعِم"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "اختر جمع المذكر السالم (مرفوعًا) لكلمة «المُنعِم»:", "promptEn": "Craft the nominative sound masculine plural of 'المُنعِم' (the giver of blessings/bounties).", "hint": "المُنعِم is a singular masculine active participle; in nominative sound masculine plural (مرفوع بالواو) it adds ـون → المُنعِمون.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 12 (pr.12)", "pdf": 12, "printed": 12, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "المُنعِم", "endingOptions": ["ـون", "ـات", "ـان", "ـة"]}, {"id": "g2-t1-10", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["زهرتَيْنِ", "زهرتَانِ", "زهراتِ", "زهرةُ"], "answer": 0, "pluralType": "مثنى", "oreBonus": false, "prompt": "أكمل بالمثنى المناسب: «رَوَى الأبُ ........... في الحديقةِ.»", "promptEn": "Craft the dual (two) object: 'The father watered two flowers in the garden.'", "hint": "Look at the book's worked example on p.76: تاء مربوطة opens to ت and adds ـَيْنِ for the dual object → زهرتَيْنِ!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "زهرة", "endingOptions": ["ـتَيْنِ", "ـتَانِ", "ـاتِ", "ـةُ"]}, {"id": "g2-t2-01", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["المناظر", "المناظير", "المنظرون", "النَّظّارات"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «المنظر»؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'المنظر' (the view / scenery)?", "hint": "المنظر breaks its pattern to المناظر! Careful: المناظير is the plural of منظار (binoculars), not منظر.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 10 & 12 (pr.10, 12)", "pdf": 10, "printed": 10, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "المنظر"}, {"id": "g2-t2-02", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الرسائل", "الرُّسُل", "المراسيل", "الأرسلة"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الرسالة» كما ورد في الفقرة؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'الرسالة' (the letter / message) used in the passage?", "hint": "In the passage «وأصبحت الرسائل تُرسَل...», الرسالة becomes the broken plural الرسائل (with hamza on a ya-seat/nabira). الرُّسُل is the plural of رسول (messenger).", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 14 & 16 (pr.14, 16)", "pdf": 14, "printed": 14, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الرسالة"}, {"id": "g2-t2-03", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["أجهزة", "جهازات", "جهزون", "جوائز"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «جهاز» كما ورد في الفقرة؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'جهاز' (device) used in the passage?", "hint": "From the passage «عبر أجهزة اللاسلكي» — جهاز breaks to أجهزة! (جوائز means prizes!)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 15 (pr.15)", "pdf": 15, "printed": 15, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "جهاز"}, {"id": "g2-t2-04", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الجنات", "الأجنّة", "الجَنين", "الجُنون"], "answer": 0, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "ما جمع كلمة «الجنة»؟", "promptEn": "What is the plural of 'الجنة' (the garden / paradise)?", "hint": "الجنة becomes الجنات (also seen in «أخي الإنسان» as جنات!). Note: جنان is another valid Arabic plural of الجنة, while الأجنّة means embryos.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 10 (pr.10)", "pdf": 10, "printed": 10, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الجنة"}, {"id": "g2-t2-05", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["أشهر", "شهران", "شاهرون", "أشهار"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «شهر» كما ورد في الفقرة؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'شهر' (month) used in the passage?", "hint": "The passage says «وتستغرق أشهرًا»! Careful: شهران is dual (two months), not plural. (شهور is also a valid Arabic plural of شهر.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 17 (pr.17)", "pdf": 17, "printed": 17, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "شهر"}, {"id": "g2-t2-06", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الطرق", "المطارق", "الطوارئ", "الطريقون"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الطريق» كما ورد في الفقرة؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'الطريق' (the road / path) used in the passage?", "hint": "From the passage «لا يخشى الطرق الصعبة» — الطريق becomes الطرق! (المطارق means hammers, and طرقات is another valid Arabic plural of طريق.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 18 & 19 (pr.18, 19)", "pdf": 18, "printed": 18, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الطريق"}, {"id": "g2-t2-07", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["إخوان", "أخوات", "أخون", "أخاوين"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «أخ» كما ورد في أبيات «أخي الإنسان»؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'أخ' (brother) used in the poem?", "hint": "The poem says «معًا لنعيش إخوانا» — أخ becomes إخوان! (أخوات means sisters; إخوة is another valid plural of أخ in Arabic.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 21 (pr.21)", "pdf": 21, "printed": 21, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "أخ"}, {"id": "g2-t2-08", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الزهور", "الزاهرات", "المزاهر", "الزهرون"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الزهرة» كما ورد في الفقرة؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'الزهرة' (the flower) used in the passage?", "hint": "The passage repeats «الزهور الجميلة» — الزهرة breaks to الزهور! (الأزهار is also a valid Arabic plural of الزهرة.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 26 & 27 (pr.26, 27)", "pdf": 26, "printed": 26, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الزهرة"}, {"id": "g2-t2-09", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الطبائع", "المطابع", "الأطبع", "الطابعون"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الطبيعة»؟", "promptEn": "Diamond-Style Ore! What is the standard broken plural of 'الطبيعة' (nature)?", "hint": "الطبيعة breaks to الطبائع (with hamza on a ya-seat/nabira)! Careful: المطابع means printing presses.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 28 (pr.28)", "pdf": 28, "printed": 28, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الطبيعة"}, {"id": "g2-t2-10", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الوحوش", "الوحشون", "الوحشات", "الوحيش"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الوحش»؟", "promptEn": "Diamond-Style Ore! What is the broken plural of 'الوحش' (the monster / wild beast)?", "hint": "الوحش breaks to الوحوش on the فُعول pattern — you can't just add ـون or ـات!", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 32 (pr.32)", "pdf": 32, "printed": 32, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الوحش"}, {"id": "g2-t2-11", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["العوالم", "العلماء", "المعالم", "العلوم"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "جمع كلمة «العالم» في فقرة البريد الإلكتروني:", "promptEn": "Diamond-Style Ore! What is the broken plural of 'العالم' (the world) in the email passage?", "hint": "In the email passage, العالَم means 'the world', whose plural is العوالم (not العلماء, which is plural of عالِم = scientist!).", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 9 (pr.9)", "pdf": 9, "printed": 9, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "العالم"}, {"id": "g2-t2-12", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الأقوياء", "القوى", "القويات", "القرى"], "answer": 1, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "جمع كلمة «القوة»:", "promptEn": "Diamond-Style Ore! What is the broken plural of 'القوة' (power / strength)?", "hint": "القوة breaks to القوى (ends in alif maqsura ى)! الأقوياء means 'the strong ones' (plural of قويّ) and القرى means villages.", "sourceFile": "R06-2026-10-arabic-unit1-revision-grade-5.pdf", "sourceLabel": "Unit 1 Revision Sheet · Q1-أ-2 (ans p.15)", "pdf": 13, "printed": null, "verifiedBy": "image", "answerBasis": "printed-key", "baseWord": "القوة", "answerPdf": 15}, {"id": "g2-t3-01", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["اشترى التلاميذُ أقلامًا.", "اشتروا التلاميذُ أقلامًا.", "اشترى التلميذون أقلامًا.", "اشترى التلاميذُ قلمون."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «اشترى التلميذُ قلمًا.»", "promptEn": "Power the Energy Circuit! Convert the whole sentence from singular to plural: 'The student bought a pen.'", "hint": "Rule 1: A verb at the start of a verbal sentence stays singular (اشترى, NOT اشتروا)! Rule 2: Both التلميذ and قلم take broken plurals → التلاميذُ أقلامًا.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 7 (pr.7)", "pdf": 7, "printed": 7, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-02", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["حمَلَ الأولادُ كتبًا.", "حمَلوا الأولادُ كتبًا.", "حمَلَ الولدان كتابَينِ.", "حمَلَ الأولادُ كتابون."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «حمَلَ الولدُ كتابًا.»", "promptEn": "Power the Energy Circuit! Convert from singular to plural: 'The boy carried a book.'", "hint": "Keep the opening verb singular (حمَلَ), then turn الولد into الأولادُ and كتابًا into كتبًا (both broken plurals!). الولدان كتابَينِ is dual (two), not plural.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-03", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["رأينا البحارَ.", "رأيتُ البحارَ.", "رأينا البحرَ.", "رأينا البحرون."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «رأيتُ البحرَ.»", "promptEn": "Power the Energy Circuit! Convert BOTH the pronoun and noun to plural: 'I saw the sea.'", "hint": "Don't leave one block unpowered! 'I saw' (رأيتُ) changes to 'We saw' (رأينا), and 'the sea' (البحرَ) changes to broken plural 'the seas' (البحارَ). (البحور and الأبحر are also valid plurals of البحر.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-04", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["لوّنَ الفنَّانون اللوحاتِ.", "لوّنَ الفنَّانين اللوحاتِ.", "لوّنَ الفنَّانون اللوحاتَ.", "لوّنوا الفنَّانون اللوحاتِ."], "answer": 0, "pluralType": "مختلط", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «لوّنَ الفنَّانُ اللوحةَ.»", "promptEn": "Boss Energy Circuit! Convert subject AND object with correct endings: 'The artist colored the painting.'", "hint": "All 3 blocks must match: (1) verb stays singular (لوّنَ), (2) subject sound masc. plural takes ـون (الفنَّانون), (3) object sound fem. plural takes kasra (اللوحاتِ — never fatha!).", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-05", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["حضرَ التلاميذُ إلى المدرسةِ.", "حضروا التلاميذُ إلى المدرسةِ.", "حضرَ التلميذون إلى المدرسةِ.", "حضرَ التلاميذَ إلى المدرسةِ."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع (مع بقاء «المدرسة» مفردة): «حضرَ التلميذُ إلى المدرسةِ.»", "promptEn": "Power the Energy Circuit! Pluralize the student (keeping 'school' singular): 'The student came to school.'", "hint": "Keep حضرَ singular at the start, use the broken plural التلاميذُ (NOT التلميذون), and mark it with damma (ـُ) because it is the subject (فاعل مرفوع بالضمة).", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-06", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["الفتاة المهذبات", "الفتيات المهذبة", "الفتيات المهذبات", "الفتاتان المهذبتان"], "answer": 2, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "عند تحويل «الفتاة المهذبة» إلى جمع المؤنث السالم تصبح:", "promptEn": "Convert BOTH noun and adjective to sound feminine plural: 'the polite girl'.", "hint": "Both words must switch together to ـات → الفتيات المهذبات! (الفتاتان المهذبتان is dual.)", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 5 (pr.5)", "pdf": 5, "printed": 5, "verifiedBy": "image", "answerBasis": "reused-image-verified"}, {"id": "g2-t3-07", "tier": 3, "type": "tf", "subtype": "rule-tf", "options": ["صح", "خطأ"], "answer": 1, "pluralType": "قاعدة نحوية", "oreBonus": false, "prompt": "العبارة الآتية صحيحة نحويًّا: «تحترم الشعوب المعلماتَ» (بفتح التاء).", "promptEn": "True or False: Is 'المعلماتَ' with a fatha correct as the direct object?", "hint": "False (خطأ)! المعلمات is a sound feminine plural (جمع مؤنث سالم) direct object, so it must take kasra (المعلماتِ), NEVER fatha!", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 5 (pr.5)", "pdf": 5, "printed": 5, "verifiedBy": "image", "answerBasis": "reused-image-verified"}, {"id": "g2-t3-08", "tier": 3, "type": "mcq", "subtype": "rule-tf", "options": ["الألف", "الفتحة", "الياء", "الكسرة"], "answer": 2, "pluralType": "قاعدة نحوية", "oreBonus": false, "prompt": "ما علامة نصب المفعول به المثنى وجمع المذكر السالم؟", "promptEn": "What is the accusative (نصب) sign for a dual OR sound masculine plural direct object?", "hint": "Both المثنى (ـَيْنِ) and جمع المذكر السالم (ـينَ) use الياء when they are direct objects (مفعول به منصوب بالياء)!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "reused-image-verified"}];
+      const ITEMS = [{"id": "g2-t1-01", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["الفلاحون", "الفلاحين", "الفلاحان", "الفلاحات"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "أكمل بجمع مذكر سالم (فاعل مرفوع): جمعَ .......... محصولَهم.", "promptEn": "Craft the sound masculine plural subject (nominative): 'The farmers harvested their crop.'", "hint": "الفلاحون is the subject (فاعل) doing the action, so a sound masculine plural takes ـون (مرفوع بالواو), not ـين.", "sourceFile": "R06-2026-10-arabic-unit1-revision-grade-5.pdf", "sourceLabel": "Unit 1 Revision Sheet · Q2-ج-1 (ans p.20)", "pdf": 18, "printed": null, "verifiedBy": "image", "answerBasis": "printed-key", "baseWord": "الفلاح", "endingOptions": ["ـون", "ـين", "ـان", "ـات"], "answerPdf": 20}, {"id": "g2-t1-02", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["المخلفات", "المخلفون", "المخلفين", "المخلفان"], "answer": 0, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "اختر النهاية الصحيحة لجمع كلمة «المخلف»:", "promptEn": "Combine the base word 'المخلف' (waste/litter item) with the correct plural ending block.", "hint": "المخلف takes the sound feminine plural ending ـات to form المخلفات (waste/litter).", "sourceFile": "R06-2026-10-arabic-unit1-revision-grade-5.pdf", "sourceLabel": "Unit 1 Revision Sheet · Q-أ-2 (ans p.4)", "pdf": 2, "printed": null, "verifiedBy": "image", "answerBasis": "printed-key", "baseWord": "المخلف", "endingOptions": ["ـات", "ـون", "ـين", "ـان"], "answerPdf": 4}, {"id": "g2-t1-03", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["العاملاتُ", "العاملاتِ"], "answer": 0, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "اختر الضبط الصحيح: «تُنظِّفُ ........... الطاولاتِ».", "promptEn": "Pick the correct ending mark for the sound feminine plural: 'The workers clean the tables.'", "hint": "العاملاتُ is the subject (فاعل مرفوع) doing the cleaning, so it takes damma (ـاتُ), while الطاولاتِ is the object (ـاتِ).", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 62 (pr.61)", "pdf": 62, "printed": 61, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "العاملة", "endingOptions": ["ـاتُ", "ـاتِ"]}, {"id": "g2-t1-04", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["إشاراتُ", "إشاراتِ"], "answer": 1, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "اختر الضبط الصحيح: «احترمَ السائقُ ........... المرورِ».", "promptEn": "Pick the correct ending mark: 'The driver respected the traffic signals.'", "hint": "إشاراتِ is a direct object (مفعول به) and a sound feminine plural — it is منصوب بالكسرة (kasra ـاتِ), never fatha!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 62 (pr.61)", "pdf": 62, "printed": 61, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "إشارة", "endingOptions": ["ـاتُ", "ـاتِ"]}, {"id": "g2-t1-05", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["التلميذاتُ", "التلميذاتِ", "التلميذتان", "التلميذة"], "answer": 1, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "أكمل بجمع مؤنث سالم مضبوط: «تهذب المعلماتُ ................»", "promptEn": "Complete with the right sound feminine plural: 'The teachers guide the female students.'", "hint": "التلميذاتِ is the direct object (مفعول به) — sound feminine plural objects take kasra (ـاتِ)!", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 10 (pr.10)", "pdf": 10, "printed": 10, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "التلميذة", "endingOptions": ["ـاتُ", "ـاتِ", "ـتان", "ـة"]}, {"id": "g2-t1-06", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["الرسالتَيْنِ", "الرسالتَانِ", "الرسالاتِ", "الرسالةُ"], "answer": 0, "pluralType": "مثنى", "oreBonus": false, "prompt": "أكمل بالمثنى المناسب: «سَلَّمَ ساعي البريدِ ...........»", "promptEn": "Craft the right dual (two) word: 'The mail carrier delivered the two letters.'", "hint": "Dual (مثنى) direct objects end in ـَيْنِ (with sukoon on ya and kasra on nun: الرسالتَيْنِ) because they are منصوب بالياء.", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الرسالة", "endingOptions": ["ـتَيْنِ", "ـتَانِ", "ـاتِ", "ـةُ"]}, {"id": "g2-t1-07", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["العامِلينَ", "العامِلونَ", "العامِلاتِ", "العامِلانِ"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "أكمل بجمع مذكر سالم: «كافأَ المديرُ ...........»", "promptEn": "Craft the right sound masculine plural: 'The principal rewarded the workers.'", "hint": "Sound masculine plural direct objects end in ـينَ (kasra before ya, fatha on nun: العامِلينَ) because they are منصوب بالياء.", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "العامل", "endingOptions": ["ـينَ", "ـونَ", "ـاتِ", "ـانِ"]}, {"id": "g2-t1-08", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["اللاعبينَ", "اللاعبونَ", "اللاعبانِ", "اللاعباتِ"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "أكمل بجمع مذكر سالم: «نَصَحَ المدرِّبُ ........... قَبلَ المُباراةِ.»", "promptEn": "Craft the right sound masculine plural: 'The coach advised the players before the match.'", "hint": "The players receive the advice (مفعول به منصوب بالياء), so add ـينَ → اللاعبينَ!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "اللاعب", "endingOptions": ["ـينَ", "ـونَ", "ـانِ", "ـاتِ"]}, {"id": "g2-t1-09", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["المُنعِمون", "المُنعِمات", "المُنعِمان", "المَناعِم"], "answer": 0, "pluralType": "جمع مذكر سالم", "oreBonus": false, "prompt": "اختر جمع المذكر السالم (مرفوعًا) لكلمة «المُنعِم»:", "promptEn": "Craft the nominative sound masculine plural of 'المُنعِم' (the giver of blessings/bounties).", "hint": "المُنعِم is a singular masculine active participle; in nominative sound masculine plural (مرفوع بالواو) it adds ـون → المُنعِمون.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 12 (pr.12)", "pdf": 12, "printed": 12, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "المُنعِم", "endingOptions": ["ـون", "ـات", "ـان", "ـة"]}, {"id": "g2-t1-10", "tier": 1, "type": "mcq", "subtype": "craft-ending", "options": ["زهرتَيْنِ", "زهرتَانِ", "زهراتِ", "زهرةُ"], "answer": 0, "pluralType": "مثنى", "oreBonus": false, "prompt": "أكمل بالمثنى المناسب: «رَوَى الأبُ ........... في الحديقةِ.»", "promptEn": "Craft the right dual (two) word: 'The father watered two flowers in the garden.'", "hint": "Look at the book's worked example on p.76: تاء مربوطة opens to ت and adds ـَيْنِ for the dual object → زهرتَيْنِ!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "زهرة", "endingOptions": ["ـتَيْنِ", "ـتَانِ", "ـاتِ", "ـةُ"]}, {"id": "g2-t2-01", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["المناظر", "المناظير", "المنظرون", "النَّظّارات"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «المنظر»؟", "promptEn": "What is the plural of 'المنظر' (the view / scenery)?", "hint": "المنظر breaks its pattern to المناظر! Careful: المناظير is the plural of منظار (binoculars), not منظر.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 10 & 12 (pr.10, 12)", "pdf": 10, "printed": 10, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "المنظر"}, {"id": "g2-t2-02", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الرسائل", "الرُّسُل", "المراسيل", "الأرسلة"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الرسالة» كما ورد في الفقرة؟", "promptEn": "What is the plural of 'الرسالة' (the letter / message) used in the passage?", "hint": "In the passage «وأصبحت الرسائل تُرسَل...», الرسالة becomes the broken plural الرسائل (with hamza on a ya-seat/nabira). الرُّسُل is the plural of رسول (messenger).", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 14 & 16 (pr.14, 16)", "pdf": 14, "printed": 14, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الرسالة"}, {"id": "g2-t2-03", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["أجهزة", "جهازات", "جهزون", "جوائز"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «جهاز» كما ورد في الفقرة؟", "promptEn": "What is the plural of 'جهاز' (device) used in the passage?", "hint": "From the passage «عبر أجهزة اللاسلكي» — جهاز breaks to أجهزة! (جوائز means prizes!)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 15 (pr.15)", "pdf": 15, "printed": 15, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "جهاز"}, {"id": "g2-t2-04", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الجنات", "الأجنّة", "الجَنين", "الجُنون"], "answer": 0, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "ما جمع كلمة «الجنة»؟", "promptEn": "What is the plural of 'الجنة' (the garden / paradise)?", "hint": "الجنة becomes الجنات (also seen in «أخي الإنسان» as جنات!). Note: جنان is another valid Arabic plural of الجنة, while الأجنّة means embryos.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 10 (pr.10)", "pdf": 10, "printed": 10, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الجنة"}, {"id": "g2-t2-05", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["أشهر", "شهران", "شاهرون", "أشهار"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «شهر» كما ورد في الفقرة؟", "promptEn": "What is the plural of 'شهر' (month) used in the passage?", "hint": "The passage says «وتستغرق أشهرًا»! Careful: شهران is dual (two months), not plural. (شهور is also a valid Arabic plural of شهر.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 17 (pr.17)", "pdf": 17, "printed": 17, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "شهر"}, {"id": "g2-t2-06", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الطرق", "المطارق", "الطوارئ", "الطريقون"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الطريق» كما ورد في الفقرة؟", "promptEn": "What is the plural of 'الطريق' (the road / path) used in the passage?", "hint": "From the passage «لا يخشى الطرق الصعبة» — الطريق becomes الطرق! (المطارق means hammers, and طرقات is another valid Arabic plural of طريق.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 18 & 19 (pr.18, 19)", "pdf": 18, "printed": 18, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الطريق"}, {"id": "g2-t2-07", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["إخوان", "أخوات", "أخون", "أخاوين"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «أخ» كما ورد في أبيات «أخي الإنسان»؟", "promptEn": "What is the plural of 'أخ' (brother) used in the poem?", "hint": "The poem says «معًا لنعيش إخوانا» — أخ becomes إخوان! (أخوات means sisters; إخوة is another valid plural of أخ in Arabic.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 21 (pr.21)", "pdf": 21, "printed": 21, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "أخ"}, {"id": "g2-t2-08", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الزهور", "الزاهرات", "المزاهر", "الزهرون"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الزهرة» كما ورد في الفقرة؟", "promptEn": "What is the plural of 'الزهرة' (the flower) used in the passage?", "hint": "The passage repeats «الزهور الجميلة» — الزهرة breaks to الزهور! (الأزهار is also a valid Arabic plural of الزهرة.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 26 & 27 (pr.26, 27)", "pdf": 26, "printed": 26, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الزهرة"}, {"id": "g2-t2-09", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الطبائع", "المطابع", "الأطبع", "الطابعون"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الطبيعة»؟", "promptEn": "What is the plural of 'الطبيعة' (nature)?", "hint": "الطبيعة breaks to الطبائع (with hamza on a ya-seat/nabira)! Careful: المطابع means printing presses.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 28 (pr.28)", "pdf": 28, "printed": 28, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الطبيعة"}, {"id": "g2-t2-10", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الوحوش", "الوحشون", "الوحشات", "الوحيش"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "ما جمع كلمة «الوحش»؟", "promptEn": "What is the plural of 'الوحش' (the monster / wild beast)?", "hint": "الوحش breaks to الوحوش on the فُعول pattern — you can't just add ـون or ـات!", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 32 (pr.32)", "pdf": 32, "printed": 32, "verifiedBy": "image", "answerBasis": "grammar-rule", "baseWord": "الوحش"}, {"id": "g2-t2-11", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["العوالم", "العلماء", "المعالم", "العلوم"], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "جمع كلمة «العالم» في فقرة البريد الإلكتروني:", "promptEn": "What is the plural of 'العالم' (the world) in the email passage?", "hint": "In the email passage, العالَم means 'the world', whose plural is العوالم (not العلماء, which is plural of عالِم = scientist!).", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 9 (pr.9)", "pdf": 9, "printed": 9, "verifiedBy": "image", "answerBasis": "reused-image-verified", "baseWord": "العالم"}, {"id": "g2-t2-12", "tier": 2, "type": "mcq", "subtype": "diamond-ore", "options": ["الأقوياء", "القوى", "القويات", "القرى"], "answer": 1, "pluralType": "جمع تكسير", "oreBonus": true, "prompt": "جمع كلمة «القوة»:", "promptEn": "What is the plural of 'القوة' (power / strength)?", "hint": "القوة breaks to القوى (ends in alif maqsura ى)! الأقوياء means 'the strong ones' (plural of قويّ) and القرى means villages.", "sourceFile": "R06-2026-10-arabic-unit1-revision-grade-5.pdf", "sourceLabel": "Unit 1 Revision Sheet · Q1-أ-2 (ans p.15)", "pdf": 13, "printed": null, "verifiedBy": "image", "answerBasis": "printed-key", "baseWord": "القوة", "answerPdf": 15}, {"id": "g2-t3-01", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["اشترى التلاميذُ أقلامًا.", "اشتروا التلاميذُ أقلامًا.", "اشترى التلميذون أقلامًا.", "اشترى التلاميذُ قلمون."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «اشترى التلميذُ قلمًا.»", "promptEn": "Power the Energy Circuit! Convert the whole sentence from singular to plural: 'The student bought a pen.'", "hint": "Rule 1: A verb at the start of a verbal sentence stays singular (اشترى, NOT اشتروا)! Rule 2: Both التلميذ and قلم take broken plurals → التلاميذُ أقلامًا.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 7 (pr.7)", "pdf": 7, "printed": 7, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-02", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["حمَلَ الأولادُ كتبًا.", "حمَلوا الأولادُ كتبًا.", "حمَلَ الولدان كتابَينِ.", "حمَلَ الأولادُ كتابون."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «حمَلَ الولدُ كتابًا.»", "promptEn": "Power the Energy Circuit! Convert from singular to plural: 'The boy carried a book.'", "hint": "Keep the opening verb singular (حمَلَ), then turn الولد into الأولادُ and كتابًا into كتبًا (both broken plurals!). الولدان كتابَينِ is dual (two), not plural.", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-03", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["رأينا البحارَ.", "رأيتُ البحارَ.", "رأينا البحرَ.", "رأينا البحرون."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «رأيتُ البحرَ.»", "promptEn": "Power the Energy Circuit! Convert BOTH the pronoun and noun to plural: 'I saw the sea.'", "hint": "Don't leave one block unpowered! 'I saw' (رأيتُ) changes to 'We saw' (رأينا), and 'the sea' (البحرَ) changes to broken plural 'the seas' (البحارَ). (البحور and الأبحر are also valid plurals of البحر.)", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-04", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["لوّنَ الفنَّانون اللوحاتِ.", "لوّنَ الفنَّانين اللوحاتِ.", "لوّنَ الفنَّانون اللوحاتَ.", "لوّنوا الفنَّانون اللوحاتِ."], "answer": 0, "pluralType": "مختلط", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع، وغيّر ما يلزم: «لوّنَ الفنَّانُ اللوحةَ.»", "promptEn": "Boss Energy Circuit! Convert subject AND object with correct endings: 'The artist colored the painting.'", "hint": "All 3 blocks must match: (1) verb stays singular (لوّنَ), (2) subject sound masc. plural takes ـون (الفنَّانون), (3) object sound fem. plural takes kasra (اللوحاتِ — never fatha!).", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-05", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["حضرَ التلاميذُ إلى المدرسةِ.", "حضروا التلاميذُ إلى المدرسةِ.", "حضرَ التلميذون إلى المدرسةِ.", "حضرَ التلاميذَ إلى المدرسةِ."], "answer": 0, "pluralType": "جمع تكسير", "oreBonus": false, "prompt": "حوّل الجملة التالية من المفرد إلى الجمع (مع بقاء «المدرسة» مفردة): «حضرَ التلميذُ إلى المدرسةِ.»", "promptEn": "Power the Energy Circuit! Pluralize the student (keeping 'school' singular): 'The student came to school.'", "hint": "Keep حضرَ singular at the start, use the broken plural التلاميذُ (NOT التلميذون), and mark it with damma (ـُ) because it is the subject (فاعل مرفوع بالضمة).", "sourceFile": "أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf", "sourceLabel": "Term 1 Weekly Assessments Revision · PDF 8 (pr.8)", "pdf": 8, "printed": 8, "verifiedBy": "image", "answerBasis": "grammar-rule"}, {"id": "g2-t3-06", "tier": 3, "type": "mcq", "subtype": "energy-circuit", "options": ["الفتاة المهذبات", "الفتيات المهذبة", "الفتيات المهذبات", "الفتاتان المهذبتان"], "answer": 2, "pluralType": "جمع مؤنث سالم", "oreBonus": false, "prompt": "عند تحويل «الفتاة المهذبة» إلى جمع المؤنث السالم تصبح:", "promptEn": "Convert BOTH noun and adjective to sound feminine plural: 'the polite girl'.", "hint": "Both words must switch together to ـات → الفتيات المهذبات! (الفتاتان المهذبتان is dual.)", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 5 (pr.5)", "pdf": 5, "printed": 5, "verifiedBy": "image", "answerBasis": "reused-image-verified"}, {"id": "g2-t3-07", "tier": 3, "type": "tf", "subtype": "rule-tf", "options": ["صح", "خطأ"], "answer": 1, "pluralType": "قاعدة نحوية", "oreBonus": false, "prompt": "العبارة الآتية صحيحة نحويًّا: «تحترم الشعوب المعلماتَ» (بفتح التاء).", "promptEn": "True or False: Is 'المعلماتَ' with a fatha correct as the direct object?", "hint": "False (خطأ)! المعلمات is a sound feminine plural (جمع مؤنث سالم) direct object, so it must take kasra (المعلماتِ), NEVER fatha!", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "sourceLabel": "November Revision Sheet · PDF 5 (pr.5)", "pdf": 5, "printed": 5, "verifiedBy": "image", "answerBasis": "reused-image-verified"}, {"id": "g2-t3-08", "tier": 3, "type": "mcq", "subtype": "rule-tf", "options": ["الألف", "الفتحة", "الياء", "الكسرة"], "answer": 2, "pluralType": "قاعدة نحوية", "oreBonus": false, "prompt": "ما علامة نصب المفعول به المثنى وجمع المذكر السالم؟", "promptEn": "What is the accusative (نصب) sign for a dual OR sound masculine plural direct object?", "hint": "Both المثنى (ـَيْنِ) and جمع المذكر السالم (ـينَ) use الياء when they are direct objects (مفعول به منصوب بالياء)!", "sourceFile": "B01-ministry-arabic-language-grade-5-t1.pdf", "sourceLabel": "Ministry Arabic Textbook · PDF 77 (pr.76)", "pdf": 77, "printed": 76, "verifiedBy": "image", "answerBasis": "reused-image-verified"}];
       const SINGULARS = [{"plural": "المشكلات", "singular": "المشكلة", "sourceFile": "Copy_688377.pdf", "pdf": 7, "printed": 7, "verifiedBy": "image"}, {"plural": "مُشكِلات", "singular": "مُشكِلة", "sourceFile": "Copy_688377.pdf", "pdf": 8, "printed": 8, "verifiedBy": "image"}, {"plural": "الشفرات", "singular": "الشَّفْرة", "sourceFile": "Copy_688377.pdf", "pdf": 14, "printed": 14, "verifiedBy": "image"}, {"plural": "الأفكار", "singular": "الفكرة", "sourceFile": "Copy_688377.pdf", "pdf": 15, "printed": 15, "verifiedBy": "image"}, {"plural": "العواصف", "singular": "العاصفة", "sourceFile": "Copy_688377.pdf", "pdf": 17, "printed": 17, "verifiedBy": "image"}, {"plural": "الرسائل", "singular": "الرسالة", "sourceFile": "Copy_688377.pdf", "pdf": 18, "printed": 18, "verifiedBy": "image"}, {"plural": "أزمان", "singular": "زمن", "sourceFile": "Copy_688377.pdf", "pdf": 19, "printed": 19, "verifiedBy": "image"}, {"plural": "جنات", "singular": "جنة", "sourceFile": "Copy_688377.pdf", "pdf": 21, "printed": 21, "verifiedBy": "image"}, {"plural": "محلّات", "singular": "محلّ", "sourceFile": "Copy_688377.pdf", "pdf": 28, "printed": 28, "verifiedBy": "image"}, {"plural": "وسائل", "singular": "وسيلة", "sourceFile": "R07-2026-11-arabic-november-revision-grade-5.pdf", "pdf": 8, "printed": 8, "verifiedBy": "image"}];
 
       const STORAGE_KEY = "kids_games_v1_plural-crafting";
@@ -1637,73 +1674,8 @@
       let save = loadSave();
 
       // === WEB AUDIO API SYNTH (OFF by default) ===
-      let audioCtx = null;
-      function getCtx() {
-        if (!state.soundOn) return null;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return null;
-            audioCtx = new Ctx();
-          }
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume().catch(function () {});
-          }
-          return audioCtx;
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function playTone(freq, dur, type, vol, slideTo) {
-        const ctx = getCtx();
-        if (!ctx) return;
-        try {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type || "square";
-          const now = ctx.currentTime;
-          osc.frequency.setValueAtTime(freq, now);
-          if (slideTo) {
-            osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
-          }
-          gain.gain.setValueAtTime(vol || 0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
-        } catch (e) {}
-      }
-
-      const sfx = {
-        clack: function () {
-          playTone(220, 0.06, "triangle", 0.08, 120);
-        },
-        craftOk: function () {
-          playTone(392, 0.09, "square", 0.06);
-          setTimeout(function () { playTone(523.25, 0.1, "square", 0.06); }, 70);
-          setTimeout(function () { playTone(659.25, 0.14, "triangle", 0.09); }, 140);
-        },
-        oreMine: function () {
-          playTone(587.33, 0.08, "triangle", 0.08);
-          setTimeout(function () { playTone(880, 0.09, "sine", 0.09); }, 65);
-          setTimeout(function () { playTone(1174.66, 0.18, "sine", 0.08); }, 135);
-        },
-        circuitPower: function () {
-          playTone(261.63, 0.18, "sawtooth", 0.05, 523.25);
-          setTimeout(function () { playTone(783.99, 0.2, "triangle", 0.09); }, 160);
-        },
-        miss: function () {
-          playTone(170, 0.16, "triangle", 0.1, 105);
-        },
-        fanfare: function () {
-          playTone(523.25, 0.1, "triangle", 0.08);
-          setTimeout(function () { playTone(659.25, 0.1, "triangle", 0.08); }, 95);
-          setTimeout(function () { playTone(783.99, 0.12, "triangle", 0.08); }, 190);
-          setTimeout(function () { playTone(1046.5, 0.25, "square", 0.06); }, 290);
-        }
-      };
+      function ensureAudio() { return club.audio(state.soundOn); }
+      const sfx = Object.fromEntries(Object.entries({clack:'tap',craftOk:'craft',oreMine:'dig',circuitPower:'power',miss:'wrong',fanfare:'win'}).map(([k,v])=>[k,()=>{ensureAudio();if(state.soundOn)club.sfx(v)}]));
 
       // === GAME STATE ===
       const state = {
@@ -1719,7 +1691,7 @@
         isRematch: false,
         locked: false,
         advancing: false,
-        soundOn: false,
+        soundOn: club.sound,
         chillOn: true,
         transOn: true,
         timerId: null,
@@ -1828,6 +1800,7 @@
       }
 
       function updateHUD() {
+        club.status({level:state.tier,n:state.index,total:state.deck.length,score:state.score,marks:state.marks});
         el.scoreVal.textContent = String(state.score);
         el.streakVal.textContent = String(state.streak);
         el.oreVal.textContent = String(state.oreMined);
@@ -2167,24 +2140,23 @@
           el.stageTag.textContent = item.type === "tf" ? "⚡ Circuit Rule Check" : "⚡ Boss Energy Circuit";
         }
 
-        // Hide pluralType badge on Tier 2 before answer? Showing it helps ESL learners understand what they craft on Tier 1/3; on Tier 2 keep hidden until answered so it doesn't give away the ore/non-ore rule!
-        if (item.tier === 2) {
-          el.typeBadge.textContent = "اختر الجمع الصحيح";
-        } else {
-          el.typeBadge.textContent = item.pluralType;
-        }
-
+        el.typeBadge.hidden = true;
+        el.typeBadge.textContent = item.pluralType;
+        el.stageTag.textContent = 'Build a word';
+        el.stageTag.className = 'stage-tag';
+        el.stageCard.classList.remove('answered');
         el.promptAr.textContent = item.prompt;
         renderBidiText(el.promptEn, item.promptEn);
 
-        // Visual mechanic
-        el.visualSlot.innerHTML = "";
+        // Neutral picture: no labels or completed words from the answer.
+        el.visualSlot.replaceChildren();
         if (item.tier === 1) {
           el.visualSlot.appendChild(buildCraftingVisual(item));
-        } else if (item.tier === 2) {
-          el.visualSlot.appendChild(buildOreVisual(item));
         } else {
-          el.visualSlot.appendChild(buildCircuitVisual(item));
+          const panel=document.createElement('div');panel.className='wordWorkshop';
+          panel.innerHTML='<span class="workPiece" aria-hidden="true">▦</span><span class="wordBlock ar" dir="rtl" lang="ar"></span><span class="workPiece" aria-hidden="true">▦</span>';
+          panel.querySelector('.wordBlock').textContent=item.baseWord || [...item.prompt.matchAll(/«([^»]+)»/g)].at(-1)?.[1] || 'Word workshop';
+          el.visualSlot.append(panel);
         }
 
         // Build choices (never shuffle T/F canonical order; shuffle MCQ so answer isn't always slot 0)
@@ -2267,6 +2239,8 @@
 
         updateHUD();
         startTimer();
+        const all=[...el.optionsGrid.children];
+        club.ask(item.id,{right:all.filter(b=>+b.dataset.origIdx===item.answer),wrong:all.filter(b=>+b.dataset.origIdx!==item.answer),see:[el.visualSlot,el.promptAr, ...(state.transOn?[el.promptEn]:[])]});
       }
 
       function revealAnswerUI(item, chosenOrigIdx, timedOut) {
@@ -2282,31 +2256,45 @@
           }
         });
 
-        // Reveal Tier-specific visual animations
-        if (item.tier === 1) {
-          const endSlot = document.getElementById("craftEndSlot");
-          const endText = document.getElementById("craftEndText");
-          const outSlot = document.getElementById("craftOutSlot");
-          const outText = document.getElementById("craftOutText");
-          if (endSlot && endText) {
-            const shownEnd = (!timedOut && item.endingOptions)
-              ? item.endingOptions[chosenOrigIdx]
-              : (item.endingOptions ? item.endingOptions[item.answer] : "—");
-            endText.textContent = shownEnd;
-            endSlot.classList.add(isCorrect ? "filled-ok" : "filled-bad");
-          }
-          if (outSlot && outText) {
-            outText.textContent = item.options[item.answer];
-            outSlot.classList.add("crafted");
-          }
-        } else if (item.tier === 2) {
-          el.typeBadge.textContent = item.pluralType;
-          const wrap = document.getElementById("oreSvgWrap");
-          if (wrap) {
-            wrap.classList.add(isCorrect ? "mined" : "missed");
+        el.stageCard.classList.add('answered');
+        el.typeBadge.hidden=false;
+        el.stageTag.textContent='Word built';
+        const right=item.options[item.answer];
+        if(item.tier===1){
+          const base=el.visualSlot.querySelector('.base-slot');
+          const end=document.getElementById('craftEndSlot');
+          const out=document.getElementById('craftOutSlot');
+          const endText=document.getElementById('craftEndText');
+          const outText=document.getElementById('craftOutText');
+          endText.textContent=item.endingOptions[chosenOrigIdx] || item.endingOptions[item.answer];
+          outText.textContent=right;out.classList.add('crafted');
+          if(!isCorrect){end.classList.add('filled-bad');const note=document.createElement('span');note.className='wrongEnding';note.textContent=item.endingOptions[chosenOrigIdx] || '';note.setAttribute('aria-label','Your ending');end.append(note);}
+          const land=()=>{endText.textContent=item.endingOptions[item.answer];end.classList.remove('filled-bad');end.classList.add('filled-ok');};
+          if(club.still())land();
+          else {
+            const bounce=isCorrect?Promise.resolve():end.animate([{transform:'translateX(0)'},{transform:'translateX(-18px)'},{transform:'translateX(0)'}],{duration:220}).finished;
+            bounce.then(()=>{if(!end.isConnected)return;land();const r=out.getBoundingClientRect();for(const block of [base,end]){const a=block.getBoundingClientRect();block.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+(r.left-a.left)+'px,'+(r.top-a.top)+'px)',opacity:.25}],{duration:400,easing:'ease-in-out'});}out.animate([{opacity:.2,transform:'scale(.88)'},{opacity:1,transform:'scale(1)'}],{duration:420});});
           }
         } else {
-          updateCircuitState(item, isCorrect);
+          const panel=el.visualSlot.firstElementChild;
+          const before=panel.querySelector('.wordBlock');
+          const result=document.createElement('span');result.className='wordBlock resultBlock ar';result.dir='rtl';result.lang='ar';result.textContent=right;
+          const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');panel.replaceChildren(before,arrow,result);
+          if(!club.still()){
+            if(item.oreBonus&&item.baseWord){
+              const pieces=document.createElement('span');pieces.className='letterPieces';pieces.dir='rtl';
+              for(const ch of Array.from(item.baseWord)){const n=document.createElement('span');n.textContent=ch;pieces.append(n);}
+              before.replaceChildren(pieces);[...pieces.children].forEach((n,i)=>n.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+((i%2?1:-1)*16)+'px,'+((i%3-1)*18)+'px)',opacity:0}],{duration:340,fill:'none'}));
+              setTimeout(()=>{if(before.isConnected)before.textContent=item.baseWord;},350);
+            }
+            if(item.oreBonus&&item.baseWord){
+              const fresh=document.createElement('span');fresh.className='letterPieces';fresh.dir='rtl';
+              for(const ch of Array.from(right)){const n=document.createElement('span');n.textContent=ch;fresh.append(n);}
+              result.replaceChildren(fresh);
+              [...fresh.children].forEach((n,i)=>n.animate([{transform:'translate('+((i%2?1:-1)*14)+'px,'+((i%3-1)*14)+'px)',opacity:0},{transform:'translate(0,0)',opacity:1}],{duration:320,delay:250,fill:'both'}));
+              setTimeout(()=>{if(result.isConnected)result.textContent=right;},590);
+            }else result.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:450});
+          }
         }
 
         // Feedback live region
@@ -2331,6 +2319,7 @@
         renderBidiText(el.feedbackHint, item.hint);
         el.nextBtn.hidden = false;
         el.nextBtn.focus({ preventScroll: true });
+        club.ready(el.nextBtn,el.feedbackBox);
       }
 
       function handleAnswer(chosenOrigIdx, btnEl) {
@@ -2340,6 +2329,7 @@
 
         const item = state.deck[state.index];
         const isCorrect = chosenOrigIdx === item.answer;
+        state.marks[state.index]=isCorrect?"yes":"no";club.answer(isCorrect);
 
         if (isCorrect) {
           state.correctCount += 1;
@@ -2380,6 +2370,7 @@
           state.missedIds.push(item.id);
         }
         sfx.miss();
+        state.marks[state.index]="no";club.answer(false);
         revealAnswerUI(item, -1, true);
         updateHUD();
       }
@@ -2477,7 +2468,8 @@
         }
 
         // Next Tier button
-        if (state.tier < 3) {
+        club.end(el.summaryCard,{right:state.correctCount,total});
+        if (state.tier < 3 && !club.part) {
           el.nextTierBtn.hidden = false;
           el.nextTierBtn.textContent = "Next: Tier " + (state.tier + 1) + " →";
         } else {
@@ -2492,9 +2484,10 @@
         if (state.isRematch) {
           state.deck = rematchList.slice();
         } else {
-          state.deck = ITEMS.filter(function (x) { return x.tier === tierNum; });
+          state.deck = club.pick(ITEMS,ITEMS.filter(function (x) { return x.tier === tierNum; }));
         }
         state.index = 0;
+        state.marks=state.deck.map(()=>null);
         state.score = 0;
         state.streak = 0;
         state.bestRoundStreak = 0;
@@ -2525,7 +2518,7 @@
 
       // === EVENT BINDINGS ===
       el.soundToggle.addEventListener("click", function () {
-        state.soundOn = !state.soundOn;
+        state.soundOn = !state.soundOn;club.sound=state.soundOn;
         el.soundToggle.setAttribute("aria-pressed", state.soundOn ? "true" : "false");
         el.soundState.textContent = state.soundOn ? "ON" : "OFF";
         if (state.soundOn) sfx.clack();
@@ -2600,6 +2593,8 @@
       });
 
       // === INIT ===
+      club.bar({levels:".tier-bar",tools:".toolbar",rules:".manual-drawer",gone:[".topbar",".hud-strip","body > footer"]});
+      el.soundToggle.setAttribute("aria-pressed",String(state.soundOn));el.soundState.textContent=state.soundOn?"ON":"OFF";
       renderTierChecks();
       renderManual();
       startTier(1, null);

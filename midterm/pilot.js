@@ -15,6 +15,7 @@ function home(){
  }
  revMain('learn',`<div class="city pHome"><div class="sun"></div>${sky()}<div class="headline"><h1>Nile City</h1></div>
  <div class="pModes"><span>Learn Mode</span>${pilotSmall?'':revBtn('Exam Mode','examHome()','link')}</div>
+ ${pilotHouse()}
  <div class="pJump">${['ar','ss'].map(s=>`<button onclick="document.getElementById('pS-${s}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${names[s]}</button>`).join('')}</div>
  ${['ar','ss'].map(s=>{
   const mine=Object.keys(all).filter(k=>all[k].subject===s).sort((x,y)=>all[x].order-all[y].order)
@@ -22,6 +23,12 @@ function home(){
   const rows=[...new Set(mine.map(k=>pilotGroup(all[k].order)))].map(g=>[g,mine.filter(k=>pilotGroup(all[k].order)===g)])
   return `<h2 class="pSubject" id="pS-${s}">${names[s]}</h2>`+rows.map(([g,ks])=>`<h3 class="pGroup">${g}</h3><div class="pTiles pMany">${ks.map(tile).join('')}</div>`).join('')}).join('')}
  <div class="row launchrow center">${revBtn(icon('book',18)+' Learning notes','pilotNotes()')}${pilotSmall?'':revBtn(speaker()+' Listening stories','radioMenu()')+revBtn(icon('die')+' 15 games','originalCity()')}</div></div>`,'home')
+}
+// The way to the clubhouse: missions, coins, garden and shop.
+function pilotHouse(){
+ if(typeof houseOpen!=='function')return ''
+ const ready=clubBank.missions().filter(m=>m.ready).length
+ return `<button class="pHouse" onclick="houseOpen('home')">${houseAvatar(clubBank.wear,48)}<span>Clubhouse<small>${ready?ready+' mission'+(ready>1?'s':'')+' ready':'Missions, garden and shop'}</small></span><b>${houseCoinIcon(24)} ${clubBank.coins}</b></button>`
 }
 function pilotNotes(){
  popup('Player '+(player+1)+' · Learn Mode',`<p>Ask for the idea in his own words first. Then ask for one short Arabic phrase. These are separate skills.</p>

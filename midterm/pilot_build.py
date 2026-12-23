@@ -52,6 +52,6 @@ def pilot_sources(audio,small=False):
     table[k]=v
     if 'mid-'+lang+'-pilot-'+k not in audio:silent.append(lang+'-'+k)
   for lang,k in re.findall(r"'(en|ar)-([A-Za-z0-9]+)'",code):assert k in (en if lang=='en' else ar),(p.name,'no such line',lang+'-'+k)
-  js.append("(()=>{'use strict'\n"+code+'})();')
+  js.append(";(()=>{'use strict'\n"+code+'})();')
  if silent:print(len(silent),'lines have no recording yet:',', '.join(silent[:6]),'…')
  return 'const pilotSmall='+json.dumps(small)+',pilotEn='+json.dumps(en,ensure_ascii=False)+',pilotAr='+json.dumps(ar,ensure_ascii=False)+',pairTimes='+(r/'pilot'/'pair_times.json').read_text().replace('\n','')+';\n'+'\n'.join(js)
