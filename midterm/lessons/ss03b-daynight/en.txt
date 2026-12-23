@@ -1,0 +1,14 @@
+ss03bWhy|You kick off at noon. Tonight the pitch will be dark. Why?
+ss03bTurn|The sun stays where it is. Your side of the Earth turns away from it. Now it's night.
+ss03bBack|The Earth keeps turning. Your side comes back to the light, and it's day again.
+ss03bFriend|It's noon on your pitch, the red flag. The yellow flag is a friend on the other side of the Earth. What is it there?
+ss03bLook|Look where the sunlight lands. It only reaches the side that faces the sun.
+ss03bYes|Night there, day here. The two sides swap when the Earth turns.
+ss03bLong|How long does one full turn take?
+ss03bYear|In one year the Earth goes all the way round the sun. Turning on its own takes much less.
+ss03bDone|Twenty four hours. That's one day and one night.
+ss03bFresh|The Earth has turned. Look at the red flag. Is the pitch bright or dark now?
+ss03bShade|It faces away from the sun, so it's dark there.
+ss03bMeans|The school asks what happens because the Earth turns in front of the sun every twenty four hours.
+ss03bStrips|The answer is short. Take it one piece at a time.
+ss03bLater|The sheet says the Earth turns around itself once every year. Right or wrong? Write it, and say why.

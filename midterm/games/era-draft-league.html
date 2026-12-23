@@ -1,0 +1,3333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Era Draft League — Unit 2 | Grade 5 Social Studies</title>
+  <style>
+    :root {
+      --arena-navy: #0f192b;
+      --arena-navy-2: #172540;
+      --arena-panel: #152238;
+      --arena-panel-2: #1e304e;
+      --hardwood-gold: #f4b95a;
+      --hardwood-amber: #d98a2b;
+      --court-orange: #f26a1b;
+      --court-orange-dark: #c44b09;
+      --card-cream: #fff9ee;
+      --card-edge: #e9d7b5;
+      --ink-dark: #182235;
+      --ink-muted: #4b5565;
+      --ink-light: #f6f2ea;
+      --ink-soft: #cbd5e4;
+      --team-natural: #147a78;
+      --team-human: #c95212;
+      --team-prehistoric: #9e5618;
+      --team-historic: #9c7212;
+      --team-ptolemaic: #2461ad;
+      --team-roman: #b3323b;
+      --team-true: #1c8054;
+      --team-false: #b3323b;
+      --ok-bg: #e7f8ef;
+      --ok-border: #1d8a59;
+      --ok-text: #115335;
+      --err-bg: #fdecec;
+      --err-border: #c23842;
+      --err-text: #7a1c22;
+      --focus-ring: #ffd166;
+      --font-en: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-ar: "DejaVu Sans", "Segoe UI", "Tahoma", system-ui, Arial, sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 38px rgba(4, 10, 22, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-en);
+      color: var(--ink-light);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(244, 185, 90, 0.22), transparent 52%),
+        radial-gradient(circle at 10% 90%, rgba(242, 106, 27, 0.14), transparent 44%),
+        radial-gradient(circle at 92% 80%, rgba(45, 116, 196, 0.18), transparent 46%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(244, 185, 90, 0.03) 0px,
+          rgba(244, 185, 90, 0.03) 44px,
+          transparent 44px,
+          transparent 88px
+        ),
+        linear-gradient(180deg, var(--arena-navy) 0%, var(--arena-navy-2) 55%, #0c1424 100%);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Decorative hardwood court arc along top edge */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -210px;
+      left: 50%;
+      width: min(860px, 140vw);
+      height: 360px;
+      transform: translateX(-50%);
+      border: 3px solid rgba(244, 185, 90, 0.14);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.9;
+    }
+
+    body.hide-trans .trans {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Header & Scoreboard */
+    .arena-header {
+      background: linear-gradient(180deg, #1b2c49 0%, #121f35 100%);
+      border: 2px solid rgba(244, 185, 90, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(244, 185, 90, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(244, 185, 90, 0.18);
+    }
+
+    .back-link:active {
+      transform: scale(0.98);
+    }
+
+    .back-link .ar {
+      line-height: 1.4;
+      color: var(--hardwood-gold);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      color: var(--hardwood-gold);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub .ar {
+      line-height: 1.4;
+      color: #ffe3b0;
+      font-size: 0.88rem;
+    }
+
+    /* Controls Bar */
+    .controls-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--ink-light);
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background: linear-gradient(180deg, rgba(244, 185, 90, 0.26), rgba(217, 138, 43, 0.22));
+      border-color: var(--hardwood-gold);
+      color: #fff3d6;
+    }
+
+    .ctrl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn[aria-pressed="true"] .ctrl-dot {
+      background: #3be08c;
+      box-shadow: 0 0 8px rgba(59, 224, 140, 0.7);
+    }
+
+    /* Scoreboard Strip */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .score-cell {
+      background: linear-gradient(180deg, #0b1322 0%, #121f36 100%);
+      border: 1.5px solid rgba(244, 185, 90, 0.34);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      text-align: center;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .score-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .score-value {
+      display: block;
+      font-size: clamp(1.25rem, 3.6vw, 1.65rem);
+      font-weight: 900;
+      color: var(--hardwood-gold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .score-cell.streak .score-value {
+      color: #ff9c54;
+    }
+
+    .score-cell.clock .score-value {
+      color: #7ee7b8;
+    }
+
+    .score-cell.clock.warn .score-value {
+      color: #ffcf6e;
+    }
+
+    .score-cell.clock.chill .score-value {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #93e8c0;
+    }
+
+    /* Tier Selector */
+    .tier-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tier-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 58px;
+      padding: 8px 8px;
+      border-radius: var(--radius-md);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: var(--arena-panel);
+      color: var(--ink-light);
+      font-family: var(--font-en);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tier-btn:hover {
+      border-color: rgba(244, 185, 90, 0.65);
+      background: var(--arena-panel-2);
+    }
+
+    .tier-btn[aria-pressed="true"] {
+      border-color: var(--hardwood-gold);
+      background: linear-gradient(180deg, #b85112 0%, #8e3b0b 100%);
+      box-shadow: 0 6px 18px rgba(242, 106, 27, 0.34);
+    }
+
+    .tier-title {
+      font-weight: 900;
+      font-size: 0.94rem;
+      line-height: 1.2;
+    }
+
+    .tier-meta {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .tier-btn[aria-pressed="true"] .tier-meta {
+      color: #ffe8c8;
+    }
+
+    .tier-check {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #22a06b;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tier-btn.completed .tier-check {
+      display: inline-flex;
+    }
+
+    /* Rematch Mode Banner */
+    .rematch-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #7c2d12, #b45309);
+      border: 2px solid #ffd166;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      color: #fff8e7;
+    }
+
+    .rematch-banner.visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .rematch-banner .ar {
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    /* Draft Progress Pips */
+    .draft-board {
+      background: rgba(11, 19, 34, 0.78);
+      border: 1px solid rgba(244, 185, 90, 0.28);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .draft-board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--hardwood-gold);
+    }
+
+    .pip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pip {
+      width: 22px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .pip.current {
+      background: var(--court-orange);
+      border-color: #ffd166;
+      transform: scaleY(1.3);
+      box-shadow: 0 0 8px rgba(242, 106, 27, 0.8);
+    }
+
+    .pip.correct {
+      background: #27b376;
+      border-color: #6ee7b7;
+    }
+
+    .pip.missed {
+      background: #d94a53;
+      border-color: #fda4af;
+    }
+
+    .pip.repaired {
+      background: #f4b95a;
+      border-color: #fff0b8;
+    }
+
+    /* Player Draft Card */
+    .draft-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .player-card {
+      position: relative;
+      background: linear-gradient(165deg, #fffdf8 0%, var(--card-cream) 55%, #f6e7cb 100%);
+      color: var(--ink-dark);
+      border: 3px solid var(--hardwood-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .player-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1.5px solid rgba(217, 138, 43, 0.35);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pick-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--arena-navy);
+      color: var(--hardwood-gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .category-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #f3e2c1;
+      border: 1.5px solid #d9a44b;
+      color: #4a2e08;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .category-chip svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .card-hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #162642 0%, #20365c 100%);
+      color: #fff8eb;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 2px solid rgba(244, 185, 90, 0.55);
+    }
+
+    .card-emblem {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(244, 185, 90, 0.24), rgba(242, 106, 27, 0.22));
+      border: 2px solid rgba(244, 185, 90, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-emblem svg {
+      width: 46px;
+      height: 46px;
+    }
+
+    .card-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title-ar {
+      margin: 0;
+      font-size: clamp(1.22rem, 3.8vw, 1.65rem);
+      font-weight: 900;
+      color: #ffdfa0;
+      line-height: 1.75;
+      text-align: right;
+    }
+
+    .card-title-en {
+      margin: 2px 0 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #d6e2f3;
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Post-answer Era Reveal Stamp (ABSENT from DOM until answered) */
+    .era-reveal {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+      animation: stampIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .era-reveal-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    .era-reveal-tag {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    @keyframes stampIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(-6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .player-card.shake {
+      animation: cardShake 0.32s ease;
+    }
+
+    .prompt-box {
+      position: relative;
+      z-index: 1;
+      padding: 2px 2px 8px;
+    }
+
+    .prompt-ar {
+      margin: 0;
+      font-size: clamp(1.12rem, 3.3vw, 1.38rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.95;
+      text-align: right;
+    }
+
+    .prompt-en {
+      margin: 6px 0 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: left;
+    }
+
+    .cite {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(21, 34, 56, 0.08);
+      color: #364152;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* Options — Team Draft Jersey Buttons */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 62px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--jersey-color, #2b4570);
+      background: linear-gradient(180deg, #1b2d4d 0%, #14223a 100%);
+      color: #fff9ee;
+      font-family: var(--font-en);
+      cursor: pointer;
+      text-align: right;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.1s ease;
+    }
+
+    .option-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 9px;
+      border-radius: 11px 0 0 11px;
+      background: var(--jersey-color, var(--hardwood-gold));
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #253d68 0%, #1a2d4e 100%);
+      border-color: var(--hardwood-gold);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .opt-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      margin-left: 6px;
+      border-radius: 8px;
+      background: var(--jersey-color, #36507d);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 0;
+    }
+
+    .opt-ar {
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      font-weight: 800;
+      line-height: 1.75;
+      color: #ffffff;
+    }
+
+    .opt-en {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #d6e2f3;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .option-btn.selected-correct,
+    .option-btn.reveal-correct {
+      opacity: 1 !important;
+      background: linear-gradient(180deg, #1b7e54 0%, #145c3e 100%);
+      border-color: #6ee7b7 !important;
+      box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.35), 0 5px 0 rgba(9, 43, 29, 0.6);
+    }
+
+    .option-btn.selected-wrong {
+      opacity: 1 !important;
+      background: linear-gradient(180deg, #9c2b34 0%, #731e25 100%);
+      border-color: #fda4af !important;
+    }
+
+    .opt-mark {
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    /* Feedback Live Region */
+    .feedback-panel {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 2px solid transparent;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .feedback-panel.visible {
+      display: block;
+      animation: stampIn 0.22s ease;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    .feedback-title-ar {
+      font-size: 1.02rem;
+      font-weight: 900;
+      line-height: 1.6;
+    }
+
+    .feedback-era-ar {
+      display: inline-block;
+      margin: 4px 0 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(15, 25, 43, 0.08);
+      font-weight: 800;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #182235;
+    }
+
+    .feedback-hint {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .feedback-ar-tip {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.8;
+    }
+
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 10px 20px;
+      border: 2px solid #ffd166;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, var(--court-orange) 0%, var(--court-orange-dark) 100%);
+      color: #fff;
+      font-family: var(--font-en);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7c2d06;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.07);
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #7c2d06;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 10px 18px;
+      border: 2px solid rgba(244, 185, 90, 0.55);
+      border-radius: var(--radius-md);
+      background: var(--arena-panel-2);
+      color: #fff6e6;
+      font-family: var(--font-en);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #274069;
+    }
+
+    /* Shot clock nudge toast */
+    .clock-nudge {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: #fff3cd;
+      border: 1.5px solid #d98a2b;
+      color: #5c3a00;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .clock-nudge.visible {
+      display: block;
+    }
+
+    /* Team Roster Tally Strip */
+    .roster-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .roster-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(11, 19, 34, 0.82);
+      border: 1.5px solid var(--pill-color, rgba(255, 255, 255, 0.2));
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .roster-pill-name {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .roster-pill-name .ar {
+      line-height: 1.45;
+      color: #fff3d6;
+      font-size: 0.84rem;
+    }
+
+    .roster-pill-name .trans {
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+    }
+
+    .roster-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--pill-color, #334155);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Hoop Swish Mini-Animation Banner */
+    .hoop-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .hoop-svg {
+      width: 44px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .hoop-svg.swish .net {
+      animation: netSwish 0.45s ease;
+      transform-origin: 22px 14px;
+    }
+
+    @keyframes netSwish {
+      0% { transform: scaleX(1) skewX(0deg); }
+      30% { transform: scaleX(0.84) skewX(12deg); }
+      65% { transform: scaleX(1.08) skewX(-8deg); }
+      100% { transform: scaleX(1) skewX(0deg); }
+    }
+
+    /* Summary View */
+    .summary-card {
+      display: none;
+      background: linear-gradient(170deg, #1b2d4d 0%, #111c30 100%);
+      border: 3px solid var(--hardwood-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .summary-card.visible {
+      display: block;
+      animation: stampIn 0.28s ease;
+    }
+
+    .summary-card h2 {
+      margin: 8px 0 4px;
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      color: var(--hardwood-gold);
+    }
+
+    .summary-sub {
+      margin: 0 0 16px;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .summary-sub .ar {
+      line-height: 1.7;
+      color: #ffe8b8;
+      font-weight: 700;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sum-stat {
+      background: rgba(9, 15, 28, 0.72);
+      border: 1.5px solid rgba(244, 185, 90, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+    }
+
+    .sum-stat-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+
+    .sum-stat-val {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--hardwood-gold);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badges-shelf {
+      background: rgba(9, 15, 28, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      margin-bottom: 18px;
+    }
+
+    .badges-shelf h3 {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--hardwood-gold);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 8px;
+    }
+
+    .badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      opacity: 0.48;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(244, 185, 90, 0.2), rgba(217, 138, 43, 0.12));
+      border-color: var(--hardwood-gold);
+      color: #fff5dd;
+    }
+
+    .badge-item svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .kb-hint {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #9cb0cc;
+    }
+
+    .arena-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #95a9c7;
+      padding: 6px 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Confetti dots */
+    .spark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: sparkDrop 0.85s ease-out forwards;
+    }
+
+    @keyframes sparkDrop {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(260deg) scale(0.4); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 700px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .scoreboard,
+      .summary-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .card-title-ar,
+      .card-title-en {
+        text-align: center;
+      }
+      .tier-title {
+        font-size: 0.82rem;
+      }
+      .tier-meta {
+        font-size: 0.68rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .app-shell {
+        padding: 10px 10px 28px;
+      }
+      .player-card {
+        padding: 14px 12px 12px;
+      }
+      .controls-nav .ctrl-btn {
+        flex: 1 1 auto;
+        font-size: 0.78rem;
+        padding: 8px 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .spark {
+        display: none !important;
+      }
+    }
+
+    [hidden]{display:none!important}
+    #clubBar button,.cbPanel button,body.club button{min-height:44px}
+    body.club .app-shell{max-width:780px;padding:4px 6px 8px}
+    body.club .draft-stage{gap:5px}
+    body.club .player-card{padding:6px;border-width:2px}
+    body.club .player-card::after,body.club .card-top{display:none}
+    body.club .card-hero{flex-direction:row;gap:7px;padding:4px 6px;margin:0 0 4px;text-align:left}
+    body.club .card-emblem{width:38px;height:38px;border-radius:7px}
+    body.club .card-emblem svg{width:30px;height:30px}
+    body.club .card-title-ar{font-size:clamp(15px,3vw,20px);line-height:1.4;text-align:right}
+    body.club .card-title-en{font-size:12px;line-height:1.2;text-align:left}
+    body.club .prompt-box{padding:2px 3px}
+    body.club .prompt-ar{font-size:clamp(16px,3vw,21px);line-height:1.4}
+    body.club .prompt-en{font-size:12px;line-height:1.25;margin:3px 0 0}
+    body.club .cite{font-size:10px;line-height:1.2;margin:2px 0 0;padding:2px 4px}
+    body.club .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+    body.club .option-btn{min-height:48px;padding:4px;gap:2px;justify-content:center;border-width:2px;box-shadow:none}
+    body.club .option-btn::before,body.club .opt-num,body.club .opt-mark{display:none}
+    body.club .opt-text{align-items:center;text-align:center}
+    body.club .opt-ar{font-size:clamp(15px,2.8vw,19px);line-height:1.35;text-align:center}
+    body.club .opt-en{font-size:11px;line-height:1.2;text-align:center}
+    body.club .feedback-panel{padding:6px;line-height:1.3}
+    body.club .feedback-head{gap:3px;margin:0}
+    body.club .feedback-title,body.club .feedback-title-ar{font-size:13px}
+    body.club .feedback-era-ar,body.club .feedback-ar-tip,body.club .feedback-hint{font-size:13px;line-height:1.35;margin:3px 0;padding:2px 4px}
+    body.club .feedback-actions{margin:0}
+    body.club .answered .prompt-box,body.club .answered .options-grid,body.club .answered #eraRevealSlot{display:none}
+    body.club .answered .card-hero{margin:0}
+    body.club .rematch-banner{font-size:11px;margin:2px 0;padding:3px}
+    body.club .roster-strip{display:flex;flex-direction:column;gap:3px;margin:0 0 5px}
+    .eraTimeline,.factorShelves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;direction:ltr}
+    .factorShelves{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .eraShelf{min-width:0;background:#101c30;border:1px solid #52617b;border-top:3px solid var(--shelf-color);border-radius:5px;padding:2px;min-height:48px}
+    .shelfName{display:block;text-align:center;font-size:10px;font-weight:800;color:#f4e4c8;line-height:1.05;min-height:21px}
+    .shelfCards{display:flex;flex-wrap:wrap;gap:1px;justify-content:center;align-content:flex-start;min-height:20px}
+    .eraMiniCard{display:inline-flex;position:relative;align-items:center;justify-content:center;width:19px;height:23px;border:1px solid #e5c06e;border-radius:3px;background:#233753;color:#fff}
+    .eraMiniCard svg{width:15px;height:15px}
+    .eraMiniCard>span{position:absolute;right:0;bottom:0;font-size:7px;line-height:1;background:#101827}
+    .cbFly .eraMiniCard{width:34px;height:42px}
+    .cbFly .eraMiniCard svg{width:27px;height:27px}
+    .shelfLanded{outline:2px solid #4ade80;outline-offset:-2px}
+    .shelfReviewed,.choiceReviewed{outline:2px dashed #fbbf24;outline-offset:-2px}
+    .choiceShelf{padding:3px 6px;text-align:center;font-size:12px;border:1px solid #fbbf24;border-radius:5px;background:#1b2b42;color:#fff}
+    .shelfShake{animation:shelfShake .24s ease}
+    @keyframes shelfShake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+    @media(prefers-reduced-motion:reduce){body.club *{animation:none!important;transition:none!important}}
+
+  </style>
+</head>
+<body>
+  <div id="sparkLayer" class="spark-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="arena-header">
+      <div class="header-top">
+        <a href="#club" data-return class="back-link" id="backLink">
+          <span aria-hidden="true">←</span>
+          <span>Menu</span>
+          <span class="trans">/</span>
+          <span class="ar" lang="ar" dir="rtl">القائمة</span>
+        </a>
+
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 48 48" style="direction: ltr;" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="#f26a1b" stroke="#f4b95a" stroke-width="2.8" />
+            <path d="M5 24h38M24 3v42" stroke="#182235" stroke-width="2.4" fill="none" />
+            <path d="M9.5 10.5C16.5 16 16.5 32 9.5 37.5M38.5 10.5C31.5 16 31.5 32 38.5 37.5" stroke="#182235" stroke-width="2.2" fill="none" />
+            <polygon points="24,6 25.8,10.5 30.6,10.8 26.9,13.9 28,18.6 24,16 20,18.6 21.1,13.9 17.4,10.8 22.2,10.5" fill="#fff4d6" stroke="#182235" stroke-width="1" />
+          </svg>
+          <div>
+            <h1>Era Draft League</h1>
+            <p class="brand-sub">
+              <span class="ar" lang="ar" dir="rtl">دوري اختيار العصور — الوحدة الثانية</span>
+              <span class="trans">· Ancient Egyptian Civilization</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="controls-nav" aria-label="Game settings">
+        <button type="button" class="ctrl-btn" id="soundToggle" aria-pressed="false">
+          <span class="ctrl-dot" aria-hidden="true"></span>
+          <span>SFX: <span id="soundState">OFF</span></span>
+        </button>
+        <button type="button" class="ctrl-btn" id="chillToggle" aria-pressed="true">
+          <span class="ctrl-dot" aria-hidden="true"></span>
+          <span>Chill Mode: <span id="chillState">ON</span></span>
+        </button>
+        <button type="button" class="ctrl-btn" id="transToggle" aria-pressed="true">
+          <span class="ctrl-dot" aria-hidden="true"></span>
+          <span>English Hints: <span id="transState">ON</span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-label="Scoreboard" class="scoreboard">
+        <div class="score-cell" role="status" aria-live="polite">
+          <span class="score-label">Score</span>
+          <span class="score-value" data-testid="score" id="scoreVal">0</span>
+        </div>
+        <div class="score-cell streak" role="status" aria-live="polite">
+          <span class="score-label">Streak</span>
+          <span class="score-value" data-testid="streak" id="streakVal">0</span>
+        </div>
+        <div class="score-cell">
+          <span class="score-label">Pick</span>
+          <span class="score-value" id="progressVal">1/10</span>
+        </div>
+        <div class="score-cell clock chill" id="clockCell">
+          <span class="score-label">Shot Clock</span>
+          <span class="score-value" id="clockVal">CHILL</span>
+        </div>
+      </section>
+
+      <div class="tier-bar" role="group" aria-label="Select difficulty tier">
+        <button type="button" class="tier-btn" data-tier="1" aria-pressed="true">
+          <span class="tier-check" aria-hidden="true">✓</span>
+          <span class="tier-title">Warm-Up · T1</span>
+          <span class="tier-meta">10 Cards <span class="trans">· Factors</span></span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="2" aria-pressed="false">
+          <span class="tier-check" aria-hidden="true">✓</span>
+          <span class="tier-title">Core · T2</span>
+          <span class="tier-meta">12 Cards <span class="trans">· Era Split</span></span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="3" aria-pressed="false">
+          <span class="tier-check" aria-hidden="true">✓</span>
+          <span class="tier-title">Boss · T3</span>
+          <span class="tier-meta">14 Cards <span class="trans">· Full Draft</span></span>
+        </button>
+      </div>
+
+      <div class="rematch-banner" id="rematchBanner" role="status" aria-live="polite">
+        <div>
+          <span>🔁 REMATCH ROUND: Repair missed picks!</span>
+          <span class="ar" lang="ar" dir="rtl"> — إعادة المحاولة في الأسئلة الفائتة</span>
+        </div>
+        <span id="rematchRemaining">0 left</span>
+      </div>
+
+      <div id="playArea">
+        <div class="draft-board">
+          <div class="draft-board-head">
+            <span id="boardTitle">Draft Night Board — Warm-Up</span>
+            <span id="boardBest">Best: 0 pts</span>
+          </div>
+          <div class="pip-row" id="pipRow" aria-label="Round progress"></div>
+          <div class="hoop-bar">
+            <span class="trans">Draft every player card to its exact Unit 2 team!</span>
+            <span class="ar" lang="ar" dir="rtl">اختر الفريق الصحيح لكل بطاقة</span>
+            <svg class="hoop-svg" id="hoopSvg" viewBox="0 0 48 40" style="direction: ltr;" aria-hidden="true">
+              <rect x="6" y="2" width="36" height="16" rx="2" fill="#fff8eb" stroke="#182235" stroke-width="2" />
+              <rect x="16" y="7" width="16" height="9" fill="none" stroke="#f26a1b" stroke-width="2" />
+              <g class="net">
+                <path d="M14 16L18 35H30L34 16" fill="none" stroke="#f6f2ea" stroke-width="1.8" />
+                <path d="M16 22H32M17 28H31M20 16L22 35M28 16L26 35" stroke="#cbd5e4" stroke-width="1.2" />
+              </g>
+              <line x1="12" y1="16" x2="36" y2="16" stroke="#f26a1b" stroke-width="3.6" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <section class="draft-stage" aria-label="Current draft card">
+          <article class="player-card" id="playerCard">
+            <div class="card-top">
+              <span class="pick-badge" id="pickBadge">PICK #1</span>
+              <span class="category-chip" id="categoryChip"></span>
+            </div>
+
+            <div class="card-hero">
+              <div class="card-emblem" id="cardEmblem" aria-hidden="true"></div>
+              <div class="card-titles">
+                <h2 class="card-title-ar ar" lang="ar" dir="rtl" id="cardTitleAr"></h2>
+                <p class="card-title-en trans" id="cardTitleEn"></p>
+              </div>
+            </div>
+
+            <!-- Era reveal stamp is dynamically injected ONLY AFTER the player answers -->
+            <div id="eraRevealSlot"></div>
+
+            <div class="prompt-box">
+              <p class="prompt-ar ar" lang="ar" dir="rtl" id="promptAr"></p>
+              <p class="prompt-en trans" id="promptEn"></p>
+            </div>
+
+            <small class="cite" id="citeBadge"></small>
+            <div class="clock-nudge" id="clockNudge" role="status">
+              Take your time! The shot clock buzzer is calm — pick your best team whenever ready.
+            </div>
+          </article>
+
+          <div class="options-grid" id="optionsGrid" role="group" aria-label="Team draft options"></div>
+
+          <div class="feedback-panel" id="feedbackPanel" aria-live="polite"></div>
+
+          <div class="roster-strip" id="rosterStrip" aria-label="Drafted cards by team"></div>
+        </section>
+
+        <p class="kb-hint trans">Keyboard: keys 1–4 draft a team · Enter / Space loads next card</p>
+      </div>
+
+      <section class="summary-card" id="summaryCard" aria-label="Round summary">
+        <div id="summaryTrophy" aria-hidden="true"></div>
+        <h2 id="summaryTitle">Draft Complete!</h2>
+        <p class="summary-sub" id="summarySub"></p>
+
+        <div class="summary-stats">
+          <div class="sum-stat">
+            <span class="sum-stat-label">Final Score</span>
+            <span class="sum-stat-val" id="sumScore">0</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-stat-label">1st-Try Accuracy</span>
+            <span class="sum-stat-val" id="sumAccuracy">0%</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-stat-label">Best Streak</span>
+            <span class="sum-stat-val" id="sumStreak">0</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-stat-label">Missed to Fix</span>
+            <span class="sum-stat-val" id="sumMissed">0</span>
+          </div>
+        </div>
+
+        <div class="badges-shelf">
+          <h3>League Badges · <span class="ar" lang="ar" dir="rtl">الأوسمة</span></h3>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="primary-btn hidden" id="rematchBtn">
+            <span>🔁 Rematch Missed</span>
+            <span class="ar" lang="ar" dir="rtl">إعادة المحاولة في الأسئلة الفائتة</span>
+          </button>
+          <button type="button" class="primary-btn" id="playAgainBtn">
+            <span>Play Again</span>
+            <span class="ar" lang="ar" dir="rtl">العب مرة أخرى</span>
+          </button>
+          <button type="button" class="secondary-btn hidden" id="nextTierBtn">
+            <span>Next Tier →</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="arena-footer">
+      Offline Grade 5 Social Studies Study Game · Unit 2 Verified Facts Only
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "kids_games_v1_era-draft-league";
+
+      const SOURCE_MAP = {
+  "B01": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+  "REV": "grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf",
+  "ANS": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+  "CAR": "tools/source/revision/grade-5-social-studies-2026-12-03-car-ride.json"
+};
+      const SOURCE_DISPLAY_LABELS = {
+  "B01": "Ministry Textbook (Term 1)",
+  "REV": "End-of-Term Revision Sheet",
+  "ANS": "End-of-Term Revision Answer Key"
+};
+      const ITEMS = [
+  {
+    "id": "era-t1-01",
+    "tier": 1,
+    "cardTitle": "نهر النيل",
+    "cardTitleEn": "The Nile River",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — عامل طبيعي",
+    "type": "mcq",
+    "prompt": "صنّف هذه البطاقة في الفريق الصحيح: «نهر النيل»",
+    "promptEn": "Draft this card to the right team: \"The Nile River\" — natural or human factor?",
+    "options": [
+      "عامل طبيعي",
+      "عامل بشري"
+    ],
+    "answer": 0,
+    "hint": "The Nile is a gift of nature—humans didn't build it. It helped Egyptians farm, settle, and unite!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 42,
+    "printed": 41,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-02",
+    "tier": 1,
+    "cardTitle": "الجيش المصري",
+    "cardTitleEn": "The Egyptian Army",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — عامل بشري",
+    "type": "mcq",
+    "prompt": "صنّف هذه البطاقة في الفريق الصحيح: «الجيش المصري»",
+    "promptEn": "Draft this card to the right team: \"The Egyptian Army\" — natural or human factor?",
+    "options": [
+      "عامل طبيعي",
+      "عامل بشري"
+    ],
+    "answer": 1,
+    "hint": "An army is organized and formed by people to protect the country and its unity—so it is a human factor (عامل بشري).",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 43,
+    "printed": 42,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-03",
+    "tier": 1,
+    "cardTitle": "المناخ المعتدل",
+    "cardTitleEn": "The Moderate Climate",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — عامل طبيعي",
+    "type": "mcq",
+    "prompt": "صنّف هذه البطاقة في الفريق الصحيح: «المناخ المعتدل»",
+    "promptEn": "Draft this card to the right team: \"The Moderate Climate\" — natural or human factor?",
+    "options": [
+      "عامل طبيعي",
+      "عامل بشري"
+    ],
+    "answer": 0,
+    "hint": "Climate is part of nature, not made by humans—so it belongs to the Natural Factors team (عامل طبيعي).",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 42,
+    "printed": 41,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-04",
+    "tier": 1,
+    "cardTitle": "الحكومة المركزية",
+    "cardTitleEn": "The Central Government",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — عامل بشري",
+    "type": "mcq",
+    "prompt": "صنّف هذه البطاقة في الفريق الصحيح: «الحكومة المركزية»",
+    "promptEn": "Draft this card to the right team: \"The Central Government\" — natural or human factor?",
+    "options": [
+      "عامل طبيعي",
+      "عامل بشري"
+    ],
+    "answer": 1,
+    "hint": "A central government is built by people to run the country, care for citizens, and follow up projects.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 43,
+    "printed": 42,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-05",
+    "tier": 1,
+    "cardTitle": "البحران المتوسط والأحمر والصحاري الشاسعة",
+    "cardTitleEn": "Mediterranean & Red Seas and Vast Deserts",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — عامل طبيعي (حدود طبيعية)",
+    "type": "mcq",
+    "prompt": "صنّف هذه البطاقة في الفريق الصحيح: «البحران المتوسط والأحمر والصحاري الشاسعة»",
+    "promptEn": "Draft this card to the right team: \"Seas and vast deserts protecting Egypt from invaders.\"",
+    "options": [
+      "عامل طبيعي",
+      "عامل بشري"
+    ],
+    "answer": 0,
+    "hint": "Seas and deserts are natural borders (الحدود الطبيعية) created by nature—they protected Egypt and brought security!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 42,
+    "printed": 41,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-06",
+    "tier": 1,
+    "cardTitle": "كفاح وإبداع المصريين القدماء",
+    "cardTitleEn": "Struggle & Creativity of Ancient Egyptians",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — عامل بشري",
+    "type": "mcq",
+    "prompt": "صنّف هذه البطاقة في الفريق الصحيح: «كفاح وإبداع المصريين القدماء»",
+    "promptEn": "Draft this card to the right team: \"The struggle and creativity of the ancient Egyptians.\"",
+    "options": [
+      "عامل طبيعي",
+      "عامل بشري"
+    ],
+    "answer": 1,
+    "hint": "Hard work, effort, and creativity come directly from people—so this is a human factor (عامل بشري)!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 43,
+    "printed": 42,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-07",
+    "tier": 1,
+    "cardTitle": "الموقع الجغرافي لمصر",
+    "cardTitleEn": "Egypt's Geographic Location",
+    "cardCategory": "place",
+    "cardEraTag": "عوامل قيام الحضارة — عامل طبيعي",
+    "type": "mcq",
+    "prompt": "تُعد مصر البوابة المشتركة لقارتي...",
+    "promptEn": "Egypt is the common gateway connecting which two continents?",
+    "options": [
+      "أستراليا وأوروبا",
+      "آسيا وأستراليا",
+      "إفريقيا وأوروبا",
+      "إفريقيا وآسيا"
+    ],
+    "answer": 3,
+    "hint": "Egypt sits at the meeting point of Africa (إفريقيا) and Asia (آسيا)—a key natural factor for trade and contact.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 42,
+    "printed": 41,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-08",
+    "tier": 1,
+    "cardTitle": "الاستقرار والزراعة",
+    "cardTitleEn": "Settling & Farming on the Nile",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — دور نهر النيل",
+    "type": "tf",
+    "prompt": "ساعد نهر النيل المصريين القدماء على الاستقرار وقيام حرفة الزراعة.",
+    "promptEn": "True or False: The Nile helped ancient Egyptians settle and start farming.",
+    "options": [
+      "صواب",
+      "خطأ"
+    ],
+    "answer": 0,
+    "hint": "True! The Nile gave water and fertile banks, helping Egyptians farm, settle, and cooperate on bridges and dams.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 42,
+    "printed": 41,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-09",
+    "tier": 1,
+    "cardTitle": "الكتابة الهيروغليفية",
+    "cardTitleEn": "Hieroglyphic Writing",
+    "cardCategory": "writing",
+    "cardEraTag": "الحضارة المصرية القديمة — الكتابة",
+    "type": "tf",
+    "prompt": "عرف المصريون القدماء الكتابة الهيروغليفية قديمًا.",
+    "promptEn": "True or False: Ancient Egyptians knew hieroglyphic writing long ago.",
+    "options": [
+      "صواب",
+      "خطأ"
+    ],
+    "answer": 0,
+    "hint": "True! Ancient Egyptians used hieroglyphic writing (الكتابة الهيروغليفية) to record their civilization.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 44,
+    "printed": 43,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t1-10",
+    "tier": 1,
+    "cardTitle": "رعاية مصالح المواطنين",
+    "cardTitleEn": "Caring for Citizens' Interests",
+    "cardCategory": "factor",
+    "cardEraTag": "عوامل قيام الحضارة — الحكومة المركزية",
+    "type": "mcq",
+    "prompt": "من العوامل البشرية لقيام الحضارة المصرية القديمة ومهمتها رعاية مصالح المواطنين...",
+    "promptEn": "Which human factor manages affairs and cares for citizens' interests?",
+    "options": [
+      "الجيش",
+      "الحكومة المركزية",
+      "المناخ المعتدل",
+      "كفاح المصري القديم"
+    ],
+    "answer": 1,
+    "hint": "The army defends the land, while the central government (الحكومة المركزية) manages affairs, cares for citizens, and follows up projects.",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-01",
+    "tier": 2,
+    "cardTitle": "سكن الكهوف وصيد الحيوانات",
+    "cardTitleEn": "Living in Caves & Hunting",
+    "cardCategory": "event",
+    "cardEraTag": "عصور ما قبل التاريخ — العصر الحجري القديم",
+    "type": "mcq",
+    "prompt": "إلى أي فريق تنتمي هذه البطاقة؟ «سكن الكهوف وصيد الحيوانات فوق الهضاب»",
+    "promptEn": "Draft this card: \"Living in caves and hunting animals on the plateaus.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية"
+    ],
+    "answer": 0,
+    "hint": "Before people knew writing, during the Old Stone Age (العصر الحجري القديم), Egyptians lived in caves on plateaus and hunted.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 48,
+    "printed": 47,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-02",
+    "tier": 2,
+    "cardTitle": "اكتشاف النار",
+    "cardTitleEn": "Discovery of Fire",
+    "cardCategory": "event",
+    "cardEraTag": "عصور ما قبل التاريخ — العصر الحجري القديم",
+    "type": "mcq",
+    "prompt": "إلى أي فريق تنتمي هذه البطاقة؟ «اكتشاف النار لطهي الطعام والتدفئة»",
+    "promptEn": "Draft this card: \"Discovering fire for cooking, warmth, and keeping predators away.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية"
+    ],
+    "answer": 0,
+    "hint": "Fire was discovered in the Old Stone Age (العصر الحجري القديم)—long before writing began!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 48,
+    "printed": 47,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-03",
+    "tier": 2,
+    "cardTitle": "أدوات الحديد والنحاس",
+    "cardTitleEn": "Iron & Copper Tools",
+    "cardCategory": "tool",
+    "cardEraTag": "عصور ما قبل التاريخ — عصر المعادن",
+    "type": "mcq",
+    "prompt": "إلى أي فريق تنتمي هذه البطاقة؟ «صناعة الأدوات من الحديد والنحاس»",
+    "promptEn": "Draft this card: \"Making tools from iron and copper.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية"
+    ],
+    "answer": 0,
+    "hint": "The Age of Metals (عصر المعادن) is still one of the prehistoric eras (before writing was known).",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 49,
+    "printed": 48,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-04",
+    "tier": 2,
+    "cardTitle": "تقسيم مانيتون للتاريخ إلى ٣٠ أسرة",
+    "cardTitleEn": "Manetho's 30 Dynasties",
+    "cardCategory": "writing",
+    "cardEraTag": "العصور التاريخية — بداية التسجيل التاريخي",
+    "type": "mcq",
+    "prompt": "إلى أي فريق تنتمي هذه البطاقة؟ «تسجيل الأحداث وتقسيم مانيتون للتاريخ إلى ٣٠ أسرة»",
+    "promptEn": "Draft this card: \"Recording events and Manetho dividing Egyptian history into 30 dynasties.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية"
+    ],
+    "answer": 1,
+    "hint": "Historic eras (العصور التاريخية) started once people knew writing; Manetho grouped Egypt's recorded rulers into 30 dynasties.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 53,
+    "printed": 52,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-05",
+    "tier": 2,
+    "cardTitle": "حرفة العصر الحجري الحديث",
+    "cardTitleEn": "New Stone Age Skill",
+    "cardCategory": "event",
+    "cardEraTag": "عصور ما قبل التاريخ — العصر الحجري الحديث",
+    "type": "mcq",
+    "prompt": "استقر المصري القديم في العصر الحجري الحديث على ضفاف نهر النيل وعرف...",
+    "promptEn": "When ancient Egyptians settled beside the Nile in the New Stone Age, they learned...",
+    "options": [
+      "الصناعة",
+      "الزراعة",
+      "التعدين",
+      "التجارة"
+    ],
+    "answer": 1,
+    "hint": "When the plateaus dried up, Egyptians moved to the Nile banks and learned farming (الزراعة) and raising animals.",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 2,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-06",
+    "tier": 2,
+    "cardTitle": "حاكم وسور وجيش",
+    "cardTitleEn": "Ruler, Wall & Army",
+    "cardCategory": "place",
+    "cardEraTag": "عصور ما قبل التاريخ — نشأة المدينة",
+    "type": "mcq",
+    "prompt": "نشأت من تجمع القرى وكان لكل منها حاكم وسور وجيش، يُقصد بذلك...",
+    "promptEn": "Formed from villages gathering, each having a ruler, a wall, and an army. What is it?",
+    "options": [
+      "القرى",
+      "المدينة",
+      "الإقليم",
+      "المملكة"
+    ],
+    "answer": 1,
+    "hint": "Chain check: houses → village (القرية) → city with ruler, wall & army (المدينة) → region with deity & symbol (الإقليم).",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 50,
+    "printed": 49,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-07",
+    "tier": 2,
+    "cardTitle": "عاصمة مملكة الجنوب",
+    "cardTitleEn": "Capital of the South Kingdom",
+    "cardCategory": "place",
+    "cardEraTag": "عصور ما قبل التاريخ — مملكة الجنوب",
+    "type": "mcq",
+    "prompt": "ما عاصمة مملكة الجنوب قديماً؟",
+    "promptEn": "What was the capital of the ancient South Kingdom?",
+    "options": [
+      "بوتو",
+      "نخب",
+      "أون هليوبوليس",
+      "من نفر"
+    ],
+    "answer": 1,
+    "hint": "North Kingdom = Buto (بوتو), red crown. South Kingdom = Nekheb (نخب), white crown, lotus!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 50,
+    "printed": 49,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-08",
+    "tier": 2,
+    "cardTitle": "الوحدة الأولى (٤٢٤٢ ق.م)",
+    "cardTitleEn": "First Unity (4242 BC)",
+    "cardCategory": "place",
+    "cardEraTag": "عصور ما قبل التاريخ — الوحدة الأولى",
+    "type": "mcq",
+    "prompt": "ما عاصمة الوحدة الأولى عام ٤٢٤٢ ق.م؟",
+    "promptEn": "What was the capital of the first unity in 4242 BC?",
+    "options": [
+      "طيبة",
+      "نخب",
+      "بوتو",
+      "أون هليوبوليس"
+    ],
+    "answer": 3,
+    "hint": "In 4242 BC the North united Egypt and picked On / Heliopolis (أون هليوبوليس), though that unity soon failed.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 50,
+    "printed": 49,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-09",
+    "tier": 2,
+    "cardTitle": "موحّد مصر ومؤسس الأسرة الأولى",
+    "cardTitleEn": "Unifier of Egypt (3200 BC)",
+    "cardCategory": "ruler",
+    "cardEraTag": "عصور ما قبل التاريخ / بداية الأسرات — ٣٢٠٠ ق.م",
+    "type": "mcq",
+    "prompt": "مؤسس الأسرة الأولى في مصر وموحّدها عام ٣٢٠٠ ق.م وبنى مدينة «من نفر» هو الملك...",
+    "promptEn": "Who founded Egypt's first dynasty, united Egypt in 3200 BC, and built Men-nefer?",
+    "options": [
+      "تحتمس الثالث",
+      "أحمس",
+      "مينا (نعرمر)",
+      "خوفو"
+    ],
+    "answer": 2,
+    "hint": "King Narmer / Mena (مينا / نعرمر), ruler of Thebes, united North and South in 3200 BC and built Men-nefer!",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-10",
+    "tier": 2,
+    "cardTitle": "بناة الأهرامات",
+    "cardTitleEn": "The Pyramid Builders",
+    "cardCategory": "monument",
+    "cardEraTag": "العصور التاريخية — الدولة القديمة",
+    "type": "mcq",
+    "prompt": "بُنيت الأهرامات في عصر الدولة...",
+    "promptEn": "In which kingdom era were the pyramids built?",
+    "options": [
+      "العتيقة",
+      "القديمة",
+      "الوسطى",
+      "الحديثة"
+    ],
+    "answer": 1,
+    "hint": "Old Kingdom (القديمة) = pyramid builders; Middle = economic prosperity; New = military glory.",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-11",
+    "tier": 2,
+    "cardTitle": "بداية تسجيل التاريخ",
+    "cardTitleEn": "Start of Recorded History",
+    "cardCategory": "writing",
+    "cardEraTag": "العصور التاريخية — معرفة الكتابة",
+    "type": "tf",
+    "prompt": "بدأت العصور التاريخية بمعرفة المصري القديم للكتابة.",
+    "promptEn": "True or False: The historic eras began when ancient Egyptians learned writing.",
+    "options": [
+      "صواب",
+      "خطأ"
+    ],
+    "answer": 0,
+    "hint": "True! Writing is the exact dividing line between Prehistoric (before writing) and Historic (after writing).",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t2-12",
+    "tier": 2,
+    "cardTitle": "مدينة طيبة (الأقصر)",
+    "cardTitleEn": "Thebes (Modern Luxor)",
+    "cardCategory": "place",
+    "cardEraTag": "مملكة الجنوب — صواب/خطأ",
+    "type": "tf",
+    "prompt": "تقع مدينة طيبة (الأقصر حالياً) في مملكة الشمال قديماً.",
+    "promptEn": "True or False: Ancient Thebes (modern Luxor) was located in the North Kingdom.",
+    "options": [
+      "صواب",
+      "خطأ"
+    ],
+    "answer": 1,
+    "hint": "False! Luxor (Thebes / طيبة) is in Upper Egypt—so it belonged to the South Kingdom (مملكة الجنوب).",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-01",
+    "tier": 3,
+    "cardTitle": "منارة الإسكندرية",
+    "cardTitleEn": "Lighthouse of Alexandria",
+    "cardCategory": "monument",
+    "cardEraTag": "العصر البطلمي — لإرشاد السفن ليلًا",
+    "type": "mcq",
+    "prompt": "اسحب هذه البطاقة إلى عصرها الصحيح: «منارة الإسكندرية»",
+    "promptEn": "Draft this card to its exact era: \"Lighthouse of Alexandria\" (guided ships at night).",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية (مصر القديمة)",
+      "العصر البطلمي",
+      "العصر الروماني"
+    ],
+    "answer": 2,
+    "hint": "The Ptolemies (البطالمة) built the Lighthouse of Alexandria to guide ships at night, helping trade flourish!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 61,
+    "printed": 60,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-02",
+    "tier": 3,
+    "cardTitle": "معبد رأس السوداء بالإسكندرية",
+    "cardTitleEn": "Ras El-Soda Temple",
+    "cardCategory": "monument",
+    "cardEraTag": "العصر الروماني — عمران الإسكندرية",
+    "type": "mcq",
+    "prompt": "اسحب هذه البطاقة إلى عصرها الصحيح: «معبد رأس السوداء بالإسكندرية»",
+    "promptEn": "Draft this card to its exact era: \"Ras El-Soda Temple in Alexandria.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية (مصر القديمة)",
+      "العصر البطلمي",
+      "العصر الروماني"
+    ],
+    "answer": 3,
+    "hint": "During Roman rule (العصر الروماني), the Romans built the Roman Theatre and Ras El-Soda Temple in Alexandria.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 62,
+    "printed": 61,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-03",
+    "tier": 3,
+    "cardTitle": "معابد إدفو ودندرة وفيله",
+    "cardTitleEn": "Temples of Edfu, Dendera & Philae",
+    "cardCategory": "monument",
+    "cardEraTag": "العصر البطلمي — العمارة الدينية",
+    "type": "mcq",
+    "prompt": "اسحب هذه البطاقة إلى عصرها الصحيح: «معبد إدفو ومعبد دندرة ومعابد فيله بأسوان»",
+    "promptEn": "Draft this card to its exact era: \"Temples of Edfu, Dendera, and Philae in Aswan.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية (مصر القديمة)",
+      "العصر البطلمي",
+      "العصر الروماني"
+    ],
+    "answer": 2,
+    "hint": "The Ptolemies (البطالمة) respected Egyptian religion and built Edfu, Dendera, and Philae temples!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 61,
+    "printed": 60,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-04",
+    "tier": 3,
+    "cardTitle": "مكتبة الإسكندرية القديمة",
+    "cardTitleEn": "Ancient Library of Alexandria",
+    "cardCategory": "monument",
+    "cardEraTag": "العصر البطلمي — الثقافة والعلم",
+    "type": "mcq",
+    "prompt": "اسحب هذه البطاقة إلى عصرها الصحيح: «تأسيس مكتبة الإسكندرية وجامعتها»",
+    "promptEn": "Draft this card to its exact era: \"Founding the Library and University of Alexandria.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية (مصر القديمة)",
+      "العصر البطلمي",
+      "العصر الروماني"
+    ],
+    "answer": 2,
+    "hint": "The Ptolemies (البطالمة) loved science and culture, founding both the Library and the University of Alexandria.",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 61,
+    "printed": 60,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-05",
+    "tier": 3,
+    "cardTitle": "الهرم الأكبر بالجيزة (الملك خوفو)",
+    "cardTitleEn": "Great Pyramid at Giza (King Khufu)",
+    "cardCategory": "monument",
+    "cardEraTag": "العصور التاريخية — الدولة القديمة",
+    "type": "mcq",
+    "prompt": "اسحب هذه البطاقة إلى عصرها الصحيح: «الهرم الأكبر بالجيزة (الملك خوفو)»",
+    "promptEn": "Draft this card to its exact era: \"Great Pyramid at Giza built by King Khufu.\"",
+    "options": [
+      "عصور ما قبل التاريخ",
+      "العصور التاريخية (مصر القديمة)",
+      "العصر البطلمي",
+      "العصر الروماني"
+    ],
+    "answer": 1,
+    "hint": "King Khufu built the Great Pyramid during the Old Kingdom—part of ancient Egypt's Historic Eras (العصور التاريخية)!",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 7,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-06",
+    "tier": 3,
+    "cardTitle": "القمح لتزويد روما",
+    "cardTitleEn": "Wheat to Supply Rome",
+    "cardCategory": "event",
+    "cardEraTag": "العصر الروماني — استغلال موارد مصر",
+    "type": "mcq",
+    "prompt": "اسحب هذه البطاقة إلى عصرها الصحيح: «استغلال مصر وخاصة القمح لتزويد روما به»",
+    "promptEn": "Draft this card to its exact era: \"Using Egypt's wheat to supply the empire's capital.\"",
+    "options": [
+      "العصور التاريخية (مصر القديمة)",
+      "العصر البطلمي",
+      "العصر الروماني"
+    ],
+    "answer": 2,
+    "hint": "Egypt was a source of food and wealth for Rome during Roman rule (العصر الروماني), supplying Rome with wheat!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 62,
+    "printed": 61,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-07",
+    "tier": 3,
+    "cardTitle": "خليفة الإسكندر في مصر",
+    "cardTitleEn": "First Ruler After Alexander",
+    "cardCategory": "ruler",
+    "cardEraTag": "العصر البطلمي — مؤسس دولة البطالمة",
+    "type": "mcq",
+    "prompt": "تولى حكم مصر بعد وفاة الإسكندر الأكبر...",
+    "promptEn": "Who took rule of Egypt after Alexander the Great died?",
+    "options": [
+      "أكتافيوس",
+      "بطلميوس الأول",
+      "كليوباترا",
+      "دقلديانوس"
+    ],
+    "answer": 1,
+    "hint": "After Alexander died, his empire was split among his generals. Ptolemy I (بطلميوس الأول) founded the Ptolemaic dynasty in Egypt and finished building Alexandria.",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-08",
+    "tier": 3,
+    "cardTitle": "موطن الإسكندر الأكبر",
+    "cardTitleEn": "Homeland of Alexander the Great",
+    "cardCategory": "place",
+    "cardEraTag": "عهد الإسكندر — إقليم مقدونيا",
+    "type": "mcq",
+    "prompt": "نشأ ووُلد الإسكندر الأكبر في إقليم...",
+    "promptEn": "In which region was Alexander the Great born and raised?",
+    "options": [
+      "روما",
+      "مقدونيا",
+      "فارس",
+      "كريت"
+    ],
+    "answer": 1,
+    "hint": "He is called Alexander the Great the Macedonian—born in Macedonia (إقليم مقدونيا) in 356 BC!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 60,
+    "printed": 59,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-09",
+    "tier": 3,
+    "cardTitle": "موقعة أكتيوم البحرية (٣١ ق.م)",
+    "cardTitleEn": "Battle of Actium (31 BC)",
+    "cardCategory": "event",
+    "cardEraTag": "نهاية البطالمة وبداية الحكم الروماني",
+    "type": "mcq",
+    "prompt": "ما النتيجة المترتبة على هزيمة كليوباترا السابعة في موقعة أكتيوم البحرية عام ٣١ ق.م؟",
+    "promptEn": "What happened after Cleopatra VII lost the Battle of Actium in 31 BC?",
+    "options": [
+      "أصبحت مصر ولاية رومانية",
+      "تأسست دولة البطالمة",
+      "طُرد الهكسوس من مصر",
+      "وُحِّدت مصر عام ٣٢٠٠ ق.م"
+    ],
+    "answer": 0,
+    "hint": "Actium 31 BC ended the Ptolemaic dynasty and turned Egypt into a Roman province (ولاية رومانية).",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 62,
+    "printed": 61,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-10",
+    "tier": 3,
+    "cardTitle": "أحمس وإياح حتب",
+    "cardTitleEn": "King Ahmose & Queen Ahhotep",
+    "cardCategory": "ruler",
+    "cardEraTag": "العصور التاريخية — طرد الهكسوس",
+    "type": "mcq",
+    "prompt": "نجح الملك أحمس بتشجيع من الملكة إياح حتب في تحرير مصر من...",
+    "promptEn": "Encouraged by Queen Ahhotep, King Ahmose freed Egypt from the...",
+    "options": [
+      "الهكسوس",
+      "الروم",
+      "البطالمة",
+      "الفرس"
+    ],
+    "answer": 0,
+    "hint": "The Hyksos (الهكسوس) invaded at the end of the Middle Kingdom—King Ahmose drove them out!",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-11",
+    "tier": 3,
+    "cardTitle": "إنجاز سنوسرت الثالث",
+    "cardTitleEn": "Senusret III's Achievement",
+    "cardCategory": "event",
+    "cardEraTag": "العصور التاريخية — الدولة الوسطى",
+    "type": "mcq",
+    "prompt": "حفر الملك سنوسرت الثالث في عصر الدولة الوسطى...",
+    "promptEn": "What did King Senusret III have dug during the Middle Kingdom?",
+    "options": [
+      "قناة سيزوستريس",
+      "سد اللاهون",
+      "منارة الإسكندرية",
+      "معبد دندرة"
+    ],
+    "answer": 0,
+    "hint": "Don't mix them up! Senusret III dug the Sesostris canal (قناة سيزوستريس). Amenemhat III built El-Lahun dam!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 55,
+    "printed": 54,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-12",
+    "tier": 3,
+    "cardTitle": "انتصار تحتمس الثالث",
+    "cardTitleEn": "Thutmose III's Victory",
+    "cardCategory": "event",
+    "cardEraTag": "العصور التاريخية — الدولة الحديثة (معركة مجدو)",
+    "type": "mcq",
+    "prompt": "انتصر الملك تحتمس الثالث على أمراء آسيا في فلسطين في معركة...",
+    "promptEn": "In which battle did King Thutmose III defeat the princes of Asia in Palestine?",
+    "options": [
+      "قادش",
+      "أكتيوم البحرية",
+      "مجدو",
+      "بابل"
+    ],
+    "answer": 2,
+    "hint": "Remember the pair: Thutmose III → Megiddo (مجدو). Ramesses II → Kadesh (قادش)!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 56,
+    "printed": 55,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-13",
+    "tier": 3,
+    "cardTitle": "الفتح الإسلامي لمصر (٦٤١ م)",
+    "cardTitleEn": "Islamic Conquest of Egypt (641 AD)",
+    "cardCategory": "event",
+    "cardEraTag": "نهاية الحكم الروماني — ٦٤١ م",
+    "type": "mcq",
+    "prompt": "تم الفتح الإسلامي لمصر عام ٦٤١ م على يد القائد...",
+    "promptEn": "Who led the Islamic conquest of Egypt in 641 AD, ending Roman rule?",
+    "options": [
+      "بطلميوس الأول",
+      "الإسكندر الأكبر",
+      "عمرو بن العاص",
+      "رمسيس الثاني"
+    ],
+    "answer": 2,
+    "hint": "Egyptians welcomed Amr ibn al-As (عمرو بن العاص) in 641 AD because it freed them from Roman injustice!",
+    "source": "grade-5/social-studies/B01-ministry-social-studies-grade-5-term-1.pdf",
+    "pdf": 62,
+    "printed": 61,
+    "verifiedBy": "image"
+  },
+  {
+    "id": "era-t3-14",
+    "tier": 3,
+    "cardTitle": "رمسيس الثاني",
+    "cardTitleEn": "King Ramesses II",
+    "cardCategory": "ruler",
+    "cardEraTag": "العصور التاريخية — الدولة الحديثة (معركة قادش والسلام)",
+    "type": "tf",
+    "prompt": "لُقب الملك رمسيس الثاني ببطل الحرب والسلام.",
+    "promptEn": "True or False: King Ramesses II was titled \"Hero of War and Peace.\"",
+    "options": [
+      "صواب",
+      "خطأ"
+    ],
+    "answer": 0,
+    "hint": "True! After fighting the Hittites at Kadesh, Ramesses II signed the first documented peace treaty in history.",
+    "source": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+    "pdf": 3,
+    "printed": null,
+    "verifiedBy": "image"
+  }
+];
+
+      const TIER_META = {
+        1: { name: "Warm-Up", ar: "التسخين", count: 10 },
+        2: { name: "Core", ar: "الأساسي", count: 12 },
+        3: { name: "Boss", ar: "التحدي النهائي", count: 14 }
+      };
+
+      const OPTION_COLORS = {
+        "عامل طبيعي": "#147a78",
+        "عامل بشري": "#c95212",
+        "عصور ما قبل التاريخ": "#9e5618",
+        "العصور التاريخية": "#9c7212",
+        "العصور التاريخية (مصر القديمة)": "#9c7212",
+        "العصر البطلمي": "#2461ad",
+        "العصر الروماني": "#b3323b",
+        "صواب": "#1c8054",
+        "خطأ": "#b3323b"
+      };
+
+      const NEUTRAL_JERSEY_COLORS = ["#2b558c", "#9c5c19", "#5c3f8a", "#1e6f67"];
+
+      const OPTION_GLOSS_EN = {
+        "عامل طبيعي": "Natural Factor",
+        "عامل بشري": "Human Factor",
+        "عصور ما قبل التاريخ": "Prehistoric Eras",
+        "العصور التاريخية": "Historic Eras",
+        "العصور التاريخية (مصر القديمة)": "Historic (Ancient Egypt)",
+        "العصر البطلمي": "Ptolemaic Era",
+        "العصر الروماني": "Roman Era",
+        "صواب": "True",
+        "خطأ": "False",
+        "إفريقيا وآسيا": "Africa & Asia",
+        "إفريقيا وأوروبا": "Africa & Europe",
+        "آسيا وأستراليا": "Asia & Australia",
+        "أستراليا وأوروبا": "Australia & Europe",
+        "الجيش": "The Army",
+        "الحكومة المركزية": "Central Government",
+        "المناخ المعتدل": "Moderate Climate",
+        "كفاح المصري القديم": "Ancient Egyptian Struggle",
+        "الصناعة": "Industry",
+        "الزراعة": "Farming",
+        "التعدين": "Mining",
+        "التجارة": "Trade",
+        "القرى": "Villages",
+        "المدينة": "City",
+        "الإقليم": "Region",
+        "المملكة": "Kingdom",
+        "العتيقة": "Archaic",
+        "القديمة": "Old Kingdom",
+        "الوسطى": "Middle Kingdom",
+        "الحديثة": "New Kingdom",
+        "الهكسوس": "Hyksos",
+        "الروم": "Romans",
+        "البطالمة": "Ptolemies",
+        "الفرس": "Persians",
+        "مقدونيا": "Macedonia",
+        "روما": "Rome",
+        "فارس": "Persia",
+        "كريت": "Crete",
+        "قناة سيزوستريس": "Sesostris Canal",
+        "سد اللاهون": "El-Lahun Dam",
+        "منارة الإسكندرية": "Lighthouse of Alexandria",
+        "معبد دندرة": "Dendera Temple",
+        "قادش": "Kadesh",
+        "أكتيوم البحرية": "Actium (Naval)",
+        "مجدو": "Megiddo",
+        "بابل": "Babylon",
+        "بوتو": "Buto",
+        "نخب": "Nekheb",
+        "أون هليوبوليس": "On / Heliopolis",
+        "من نفر": "Men-nefer",
+        "طيبة": "Thebes",
+        "بطلميوس الأول": "Ptolemy I",
+        "الإسكندر الأكبر": "Alexander the Great",
+        "عمرو بن العاص": "Amr ibn al-As",
+        "رمسيس الثاني": "Ramesses II",
+        "تحتمس الثالث": "Thutmose III",
+        "أحمس": "Ahmose",
+        "مينا (نعرمر)": "Mena (Narmer)",
+        "خوفو": "Khufu",
+        "أكتافيوس": "Octavian",
+        "كليوباترا": "Cleopatra",
+        "دقلديانوس": "Diocletian",
+        "أصبحت مصر ولاية رومانية": "Egypt became a Roman province",
+        "تأسست دولة البطالمة": "Ptolemaic state was founded",
+        "طُرد الهكسوس من مصر": "Hyksos were driven out",
+        "وُحِّدت مصر عام ٣٢٠٠ ق.م": "Egypt united in 3200 BC"
+      };
+
+      const CATEGORY_LABELS = {
+        factor: { en: "Factor", ar: "عامل" },
+        ruler: { en: "Ruler", ar: "حاكم" },
+        monument: { en: "Monument", ar: "أثر" },
+        tool: { en: "Tool", ar: "أداة" },
+        event: { en: "Event", ar: "حدث" },
+        place: { en: "Place", ar: "مكان" },
+        writing: { en: "Writing", ar: "كتابة" }
+      };
+
+      const BADGE_DEFS = [
+        { id: "first_win", name: "First Draft", ar: "أول فوز", color: "#f4b95a" },
+        { id: "draft_rookie", name: "Draft Rookie", ar: "بطل التسخين", color: "#27b376" },
+        { id: "all_star", name: "All-Star", ar: "نجم الدوري", color: "#3b82f6" },
+        { id: "dynasty_boss", name: "Dynasty Boss", ar: "زعيم العصور", color: "#f26a1b" },
+        { id: "perfect_run", name: "Perfect Run", ar: "جولة مثالية", color: "#eab308" }
+      ];
+
+      // A picture that fits the card itself, where the picture of its kind would say something else (a pyramid for a lighthouse).
+      const CARD_PICS = {"1-02":"🛡️","1-03":"⛅","1-04":"🏛️","1-05":"🌊","1-06":"💪","1-07":"🌍","1-08":"🌾","1-10":"🤝","2-01":"🏹","2-02":"🔥","2-03":"⚒️","2-04":"📜","2-06":"🧱","2-08":"🤝","2-09":"👑",
+        "3-01":`<rect x="19" y="14" width="10" height="26" fill="#f4e3c0"/><path d="M14 40h20l-3-12H17zM19 28h10l-2-12h-6z" fill="#f4b95a"/><path d="M20 16V9l4-4 4 4v7z" fill="#fff4d6"/><circle cx="24" cy="11" r="2.6" fill="#f26a1b"/><path d="M30 9l13-4v10zM18 9L5 5v10z" fill="#ffdb58" stroke="none" opacity=".85"/><path d="M10 40h28" stroke-width="3"/>`,
+        "3-02":"🏛️","3-03":"🏛️","3-04":"📚","3-06":"🌾","3-07":"👑","3-09":"⛵","3-10":"⚔️","3-12":"⚔️","3-14":"👑"};
+      function cardPic(item, size) {
+        const pic = CARD_PICS[item.id.slice(5)];
+        if (!pic) return categorySvg(item.cardCategory, size);
+        return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" style="direction: ltr;" aria-hidden="true">${pic[0] === "<" ? `<g stroke="#182235" stroke-width="2" stroke-linejoin="round">${pic}</g>` : `<text x="24" y="37" text-anchor="middle" font-size="36">${pic}</text>`}</svg>`;
+      }
+
+      function categorySvg(cat, size) {
+        const s = size || 24;
+        const icons = {
+          factor: `<svg viewBox="0 0 48 48" width="${s}" height="${s}" style="direction: ltr;" aria-hidden="true">
+            <path d="M6 31c4-4 8-4 12 0s8 4 12 0 8-4 12 0" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+            <path d="M6 39c4-4 8-4 12 0s8 4 12 0 8-4 12 0" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="15" r="7" fill="#f4b95a" stroke="#182235" stroke-width="2"/>
+            <path d="M24 3v4M24 23v4M12 15h4M32 15h4" stroke="#f4b95a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+          ruler: `<svg viewBox="0 0 48 48" width="${s}" height="${s}" style="direction: ltr;" aria-hidden="true">
+            <path d="M10 34L8 16l8 8 8-14 8 14 8-8-2 18z" fill="#f4b95a" stroke="#182235" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="9" y="34" width="30" height="7" rx="3" fill="#d98a2b" stroke="#182235" stroke-width="2.2"/>
+            <circle cx="24" cy="24" r="3" fill="#c8424b"/>
+          </svg>`,
+          monument: `<svg viewBox="0 0 48 48" width="${s}" height="${s}" style="direction: ltr;" aria-hidden="true">
+            <polygon points="24,6 44,40 4,40" fill="#f4b95a" stroke="#182235" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="24,6 32,40 44,40" fill="#d98a2b" opacity="0.65"/>
+            <line x1="15" y1="22" x2="33" y2="22" stroke="#182235" stroke-width="1.6"/>
+            <line x1="10" y1="31" x2="38" y2="31" stroke="#182235" stroke-width="1.6"/>
+          </svg>`,
+          tool: `<svg viewBox="0 0 48 48" width="${s}" height="${s}" style="direction: ltr;" aria-hidden="true">
+            <rect x="21" y="12" width="6" height="31" rx="2.5" transform="rotate(-35 24 28)" fill="#a16207" stroke="#182235" stroke-width="2"/>
+            <path d="M11 16c6-6 15-6 21 0l-5 10c-5 3-11 2-15-2z" fill="#94a3b8" stroke="#182235" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 14l9 4" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+          event: `<svg viewBox="0 0 48 48" width="${s}" height="${s}" style="direction: ltr;" aria-hidden="true">
+            <path d="M24 5l15 6v13c0 10-6.5 16.5-15 19-8.5-2.5-15-9-15-19V11z" fill="#f26a1b" stroke="#182235" stroke-width="2.4"/>
+            <polygon points="24,14 26.8,20.2 33.5,20.8 28.4,25.2 29.9,31.8 24,28.3 18.1,31.8 19.6,25.2 14.5,20.8 21.2,20.2" fill="#fff4d6"/>
+          </svg>`,
+          place: `<svg viewBox="0 0 48 48" width="${s}" height="${s}" style="direction: ltr;" aria-hidden="true">
+            <path d="M24 5c-8.3 0-15 6.5-15 14.5C9 30 24 43 24 43s15-13 15-23.5C39 11.5 32.3 5 24 5z" fill="#2461ad" stroke="#182235" stroke-width="2.4"/>
+            <circle cx="24" cy="19" r="6" fill="#fff4d6" stroke="#182235" stroke-width="2"/>
+          </svg>`,
+          writing: `<svg viewBox="0 0 48 48" width="${s}" height="${s}" style="direction: ltr;" aria-hidden="true">
+            <rect x="10" y="7" width="28" height="34" rx="4" fill="#fde68a" stroke="#182235" stroke-width="2.4"/>
+            <path d="M16 16h16M16 23h16M16 30h10" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M28 34l10-10 3 3-10 10-4 1z" fill="#f26a1b" stroke="#182235" stroke-width="1.6"/>
+          </svg>`
+        };
+        return icons[cat] || icons.event;
+      }
+
+      function badgeSvg(id, color) {
+        if (id === "perfect_run") {
+          return `<svg viewBox="0 0 40 40" style="direction: ltr;" aria-hidden="true">
+            <polygon points="20,3 25,13 36,14.5 28,22.2 29.8,33.2 20,28 10.2,33.2 12,22.2 4,14.5 15,13" fill="${color}" stroke="#182235" stroke-width="2"/>
+            <circle cx="20" cy="20" r="5" fill="#fff8eb"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 40 40" style="direction: ltr;" aria-hidden="true">
+          <path d="M20 4l13 5v11c0 8.5-5.6 13.8-13 16-7.4-2.2-13-7.5-13-16V9z" fill="${color}" stroke="#182235" stroke-width="2"/>
+          <circle cx="20" cy="18" r="6" fill="#fff8eb" opacity="0.9"/>
+          <path d="M17.5 18l2 2 4-4.5" fill="none" stroke="#182235" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      function trophySvg() {
+        return `<svg viewBox="0 0 64 64" width="64" height="64" style="direction: ltr;" aria-hidden="true">
+          <path d="M18 12h28v14c0 8.5-6.2 15-14 15s-14-6.5-14-15z" fill="#f4b95a" stroke="#182235" stroke-width="2.8"/>
+          <path d="M18 16h-6c0 9 3 14 7 15M46 16h6c0 9-3 14-7 15" fill="none" stroke="#f4b95a" stroke-width="4" stroke-linecap="round"/>
+          <rect x="28" y="40" width="8" height="10" fill="#d98a2b" stroke="#182235" stroke-width="2.2"/>
+          <rect x="19" y="50" width="26" height="8" rx="3" fill="#f26a1b" stroke="#182235" stroke-width="2.4"/>
+          <polygon points="32,17 34.4,22 39.8,22.5 35.7,26 37,31.4 32,28.5 27,31.4 28.3,26 24.2,22.5 29.6,22" fill="#fff8eb"/>
+        </svg>`;
+      }
+
+      /* Safe localStorage helpers matching PROJECT.md schema */
+      function defaultStats() {
+        return {
+          bestScore: 0,
+          bestAccuracy: 0,
+          tiersCompleted: [false, false, false],
+          badges: [],
+          streakBest: 0,
+          totalPlayed: 0,
+          lastPlayed: ""
+        };
+      }
+
+      function loadStats() {
+        try {
+          const raw = clubStore.getItem(STORAGE_KEY);
+          if (!raw) return defaultStats();
+          const parsed = JSON.parse(raw);
+          const base = defaultStats();
+          return {
+            bestScore: Number.isFinite(parsed.bestScore) ? parsed.bestScore : 0,
+            bestAccuracy: Number.isFinite(parsed.bestAccuracy) ? parsed.bestAccuracy : 0,
+            tiersCompleted: Array.isArray(parsed.tiersCompleted) && parsed.tiersCompleted.length === 3
+              ? parsed.tiersCompleted.map(Boolean)
+              : [false, false, false],
+            badges: Array.isArray(parsed.badges) ? parsed.badges.filter(b => typeof b === "string") : [],
+            streakBest: Number.isFinite(parsed.streakBest) ? parsed.streakBest : 0,
+            totalPlayed: Number.isFinite(parsed.totalPlayed) ? parsed.totalPlayed : 0,
+            lastPlayed: typeof parsed.lastPlayed === "string" ? parsed.lastPlayed : ""
+          };
+        } catch (err) {
+          return defaultStats();
+        }
+      }
+
+      function saveStats(st) {
+        try {
+          clubStore.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (err) {
+          // Ignore storage errors under restricted offline contexts
+        }
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      /* Clean citation label — NEVER prints folder name containing source-folder tokens */
+      function formatCite(item) {
+        let key = "B01";
+        if (item.source === SOURCE_MAP.ANS) key = "ANS";
+        else if (item.source === SOURCE_MAP.REV) key = "REV";
+        const label = SOURCE_DISPLAY_LABELS[key] || "Verified Study Source";
+        const printedPart = item.printed !== null && item.printed !== undefined
+          ? ` · printed ${item.printed}`
+          : "";
+        return `${label} · PDF ${item.pdf}${printedPart}`;
+      }
+
+      /* Classify card era bucket strictly for post-answer roster tally & reveal banner color */
+      function getPostAnswerBucket(item) {
+        const tag = item.cardEraTag || "";
+        if (item.tier === 1) {
+          if (tag.includes("عامل طبيعي")) return { key: "natural", labelAr: "عامل طبيعي", labelEn: "Natural Factor", color: "#147a78" };
+          if (tag.includes("عامل بشري") || tag.includes("الحكومة المركزية")) return { key: "human", labelAr: "عامل بشري", labelEn: "Human Factor", color: "#c95212" };
+          return { key: "basics", labelAr: "أساسيات الوحدة", labelEn: "Unit 2 Basics", color: "#2461ad" };
+        }
+        if (tag.includes("البطلمي") || tag.includes("مقدونيا")) {
+          return { key: "ptolemaic", labelAr: "العصر البطلمي", labelEn: "Ptolemaic", color: "#2461ad" };
+        }
+        if (tag.includes("الروماني") || tag.includes("نهاية البطالمة")) {
+          return { key: "roman", labelAr: "العصر الروماني", labelEn: "Roman", color: "#b3323b" };
+        }
+        if (tag.includes("عصور ما قبل التاريخ") || tag.includes("مملكة الجنوب")) {
+          return { key: "prehistoric", labelAr: "ما قبل التاريخ", labelEn: "Prehistoric", color: "#9e5618" };
+        }
+        return { key: "historic", labelAr: "العصور التاريخية", labelEn: "Historic", color: "#9c7212" };
+      }
+
+      function getRosterDefs(tier) {
+        if (tier === 1) {
+          return [
+            { key: "natural", ar: "عامل طبيعي", en: "Natural", color: "#147a78" },
+            { key: "human", ar: "عامل بشري", en: "Human", color: "#c95212" },
+            { key: "basics", ar: "أساسيات الوحدة", en: "Unit 2 Basics", color: "#2461ad" }
+          ];
+        }
+        if (tier === 2) {
+          return [
+            { key: "prehistoric", ar: "ما قبل التاريخ", en: "Prehistoric", color: "#9e5618" },
+            { key: "historic", ar: "العصور التاريخية", en: "Historic", color: "#9c7212" }
+          ];
+        }
+        return [
+          { key: "prehistoric", ar: "ما قبل التاريخ", en: "Prehistoric", color: "#9e5618" },
+          { key: "historic", ar: "مصر القديمة", en: "Historic", color: "#9c7212" },
+          { key: "ptolemaic", ar: "العصر البطلمي", en: "Ptolemaic", color: "#2461ad" },
+          { key: "roman", ar: "العصر الروماني", en: "Roman", color: "#b3323b" }
+        ];
+      }
+
+      function ensureAudio(){return club.audio(soundOn)}
+      function playSfx(name){ensureAudio();if(soundOn)club.sfx(name)}
+      function sfxSwish(){playSfx('right')}
+      function sfxMiss(){playSfx('wrong')}
+      function sfxFlip(){playSfx('tap')}
+      function sfxFanfare(){playSfx('win')}
+
+      /* Confetti burst */
+      function burstSparks() {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const layer = document.getElementById("sparkLayer");
+        const colors = ["#f4b95a", "#f26a1b", "#38bdf8", "#3be08c", "#fff4d6"];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("span");
+          el.className = "spark";
+          const x = 25 + Math.random() * 50;
+          const y = 30 + Math.random() * 20;
+          const dx = (Math.random() - 0.5) * 260;
+          const dy = -80 - Math.random() * 110 + Math.random() * 220;
+          el.style.left = x + "%";
+          el.style.top = y + "%";
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty("--dx", dx + "px");
+          el.style.setProperty("--dy", dy + "px");
+          layer.appendChild(el);
+          setTimeout(() => el.remove(), 900);
+        }
+      }
+
+      /* App state */
+      let stats = loadStats();
+      let soundOn = club.sound;
+      let chillMode = true;
+      let showTrans = true;
+
+      let activeTier = 1;
+      let roundItems = [];
+      let isRematch = false;
+      let index = 0;
+      let answered = false;
+
+      let score = 0;
+      let streak = 0;
+      let roundBestStreak = 0;
+      let firstTryCorrect = 0;
+      let mainTotal = 0;
+      let missedIds = []; // string IDs still needing repair
+      let initialMissedCount = 0;
+      let pipStates = []; // "pending" | "correct" | "missed" | "repaired"
+      let rosterCounts = {};
+      let roundVersion=0,moving=false;
+
+      let shotTimerId = null;
+      let shotSeconds = 20;
+
+      /* DOM references */
+      const scoreVal = document.getElementById("scoreVal");
+      const streakVal = document.getElementById("streakVal");
+      const progressVal = document.getElementById("progressVal");
+      const clockCell = document.getElementById("clockCell");
+      const clockVal = document.getElementById("clockVal");
+      const clockNudge = document.getElementById("clockNudge");
+
+      const soundToggle = document.getElementById("soundToggle");
+      const soundState = document.getElementById("soundState");
+      const chillToggle = document.getElementById("chillToggle");
+      const chillState = document.getElementById("chillState");
+      const transToggle = document.getElementById("transToggle");
+      const transState = document.getElementById("transState");
+
+      const tierBtns = Array.from(document.querySelectorAll(".tier-btn"));
+      const rematchBanner = document.getElementById("rematchBanner");
+      const rematchRemaining = document.getElementById("rematchRemaining");
+      const playArea = document.getElementById("playArea");
+      const boardTitle = document.getElementById("boardTitle");
+      const boardBest = document.getElementById("boardBest");
+      const pipRow = document.getElementById("pipRow");
+      const hoopSvg = document.getElementById("hoopSvg");
+
+      const playerCard = document.getElementById("playerCard");
+      const pickBadge = document.getElementById("pickBadge");
+      const categoryChip = document.getElementById("categoryChip");
+      const cardEmblem = document.getElementById("cardEmblem");
+      const cardTitleAr = document.getElementById("cardTitleAr");
+      const cardTitleEn = document.getElementById("cardTitleEn");
+      const eraRevealSlot = document.getElementById("eraRevealSlot");
+      const promptAr = document.getElementById("promptAr");
+      const promptEn = document.getElementById("promptEn");
+      const citeBadge = document.getElementById("citeBadge");
+      const optionsGrid = document.getElementById("optionsGrid");
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      const rosterStrip = document.getElementById("rosterStrip");
+
+      const summaryCard = document.getElementById("summaryCard");
+      const summaryTrophy = document.getElementById("summaryTrophy");
+      const summaryTitle = document.getElementById("summaryTitle");
+      const summarySub = document.getElementById("summarySub");
+      const sumScore = document.getElementById("sumScore");
+      const sumAccuracy = document.getElementById("sumAccuracy");
+      const sumStreak = document.getElementById("sumStreak");
+      const sumMissed = document.getElementById("sumMissed");
+      const badgesGrid = document.getElementById("badgesGrid");
+      const rematchBtn = document.getElementById("rematchBtn");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      const nextTierBtn = document.getElementById("nextTierBtn");
+
+      /* Helpers */
+      function stopShotClock() {
+        if (shotTimerId !== null) {
+          clearInterval(shotTimerId);
+          shotTimerId = null;
+        }
+      }
+
+      function updateClockDisplay() {
+        clockCell.classList.remove("warn", "chill");
+        if (chillMode) {
+          stopShotClock();
+          clockCell.classList.add("chill");
+          clockVal.textContent = "CHILL";
+          clockNudge.classList.remove("visible");
+          return;
+        }
+        clockVal.textContent = shotSeconds + "s";
+        if (shotSeconds <= 5) clockCell.classList.add("warn");
+      }
+
+      function startShotClock() {
+        stopShotClock();
+        clockNudge.classList.remove("visible");
+        if (chillMode || answered) {
+          updateClockDisplay();
+          return;
+        }
+        shotSeconds = 20;
+        updateClockDisplay();
+        shotTimerId = setInterval(() => {
+          if (answered || chillMode) {
+            stopShotClock();
+            return;
+          }
+          if (shotSeconds > 0) {
+            shotSeconds -= 1;
+            updateClockDisplay();
+          }
+          if (shotSeconds === 0) {
+            stopShotClock();
+            clockNudge.classList.add("visible");
+          }
+        }, 1000);
+      }
+
+      function updateScoreboard() {
+        club.status({level:activeTier,n:index,total:roundItems.length,score,marks:pipStates.map(v=>v==="correct"||v==="repaired"?"yes":v==="missed"?"no":null)});
+        scoreVal.textContent = String(score);
+        streakVal.textContent = String(streak);
+        const total = roundItems.length || 1;
+        const shown = Math.min(index + 1, total);
+        progressVal.textContent = `${shown}/${total}`;
+        boardBest.textContent = `Best: ${stats.bestScore} pts`;
+      }
+
+      function updateTierButtons() {
+        tierBtns.forEach(btn => {
+          const t = Number(btn.dataset.tier);
+          btn.setAttribute("aria-pressed", String(t === activeTier));
+          btn.classList.toggle("completed", Boolean(stats.tiersCompleted[t - 1]));
+        });
+      }
+
+      function renderPips() {
+        pipRow.innerHTML = "";
+        roundItems.forEach((it, idx) => {
+          const pip = document.createElement("span");
+          pip.className = "pip";
+          if (idx === index && !summaryCard.classList.contains("visible")) {
+            pip.classList.add("current");
+          } else if (pipStates[idx] === "correct") {
+            pip.classList.add("correct");
+          } else if (pipStates[idx] === "missed") {
+            pip.classList.add("missed");
+          } else if (pipStates[idx] === "repaired") {
+            pip.classList.add("repaired");
+          }
+          pip.setAttribute("aria-hidden", "true");
+          pipRow.appendChild(pip);
+        });
+      }
+
+      // Chronology uses the order and exact option labels of the era-classification questions.
+      // The fifth period is named in the conquest card, not an era-choice option.
+      const eraChoices=ITEMS.find(it=>it.id==='era-t3-01').options;
+      const eraKeys=['prehistoric','historic','ptolemaic','roman','islamic'];
+      const eraNames=['Before history','Ancient Egypt','Ptolemies','Romans','Islamic Egypt'];
+      const conquest=ITEMS.find(it=>it.id==='era-t3-13');
+      const eraColors=['#9e5618','#9c7212','#2461ad','#b3323b','#147a78'];
+      function timelineKey(item){
+        if(item.id===conquest.id)return 'islamic';
+        return getPostAnswerBucket(item).key;
+      }
+      function addShelf(parent,key,label,sourceLabel,color){
+        const shelf=document.createElement('div');shelf.className='eraShelf';shelf.dataset.shelf=key;
+        shelf.style.setProperty('--shelf-color',color);
+        shelf.setAttribute('aria-label',label+' — '+sourceLabel);shelf.title=sourceLabel;
+        const name=document.createElement('span');name.className='shelfName';name.textContent=label;
+        const cards=document.createElement('div');cards.className='shelfCards';
+        shelf.append(name,cards);parent.append(shelf);return shelf;
+      }
+      function renderRoster(){
+        playArea.insertBefore(rosterStrip,document.querySelector(".draft-stage"));
+        rosterStrip.replaceChildren();
+        const timeline=document.createElement('div');timeline.className='eraTimeline';timeline.setAttribute('aria-label','Timeline, earliest to latest');
+        eraKeys.forEach((key,i)=>addShelf(timeline,key,eraNames[i],eraChoices[i]||conquest.cardTitle,eraColors[i]));
+        rosterStrip.append(timeline);
+        if(roundItems.some(it=>it.tier===1)){
+          const factors=document.createElement('div');factors.className='factorShelves';factors.setAttribute('aria-label','Civilization factors, not dates');
+          getRosterDefs(1).forEach(d=>addShelf(factors,d.key,d.en,d.ar,d.color));rosterStrip.append(factors);
+        }
+      }
+      function shelfFor(key){return rosterStrip.querySelector('[data-shelf="'+key+'"]')}
+      function chosenShelf(item,chosenIdx){
+        const option=item.options[chosenIdx];
+        let i=eraChoices.indexOf(option);
+        if(i>=0)return shelfFor(eraKeys[i]);
+        if(option===ITEMS.find(it=>it.id==='era-t2-01').options[1])return shelfFor('historic');
+        const factors=getRosterDefs(1);
+        const factor=factors.find(d=>d.ar===option);
+        if(factor)return shelfFor(factor.key);
+        return null;
+      }
+      function cardTile(item){
+        const tile=document.createElement('span');tile.className='eraMiniCard';tile.dataset.card=item.id;
+        tile.setAttribute('role','img');tile.setAttribute('aria-label',item.cardTitleEn+' — '+item.cardTitle);
+        tile.title=item.cardTitleEn;
+        tile.innerHTML=cardPic(item,22);
+        const number=document.createElement('span');number.textContent=String(index+1);tile.append(number);
+        return tile;
+      }
+      async function moveCard(item,chosenIdx,correct,version){
+        const target=shelfFor(timelineKey(item));
+        if(!target)return;
+        const tile=cardTile(item);
+        let from=cardEmblem,temporary=null;
+        if(!correct){
+          let wrong=chosenShelf(item,chosenIdx);
+          // Non-era answers (names, places, true/false) do not imply a historical era.
+          // Show their exact choice on a temporary shelf instead of inventing an era.
+          if(!wrong||wrong===target){
+            temporary=document.createElement('div');temporary.className='choiceShelf';
+            const choice=document.createElement('span');choice.textContent='Your pick: ';
+            const word=document.createElement('span');word.className='ar';word.dir='rtl';word.lang='ar';word.textContent=item.options[chosenIdx];
+            temporary.append(choice,word);rosterStrip.append(temporary);wrong=temporary;
+          }
+          if(!club.still()){
+            await club.fly(from,wrong,tile.outerHTML,330);
+            if(version!==roundVersion)return;
+            wrong.classList.add('shelfShake');
+            await club.wait(260);
+            if(version!==roundVersion)return;
+            wrong.classList.remove('shelfShake');
+          }
+          wrong.classList.add('shelfReviewed');
+          from=wrong;
+        }
+        if(!club.still())await club.fly(from,target,tile.outerHTML,400);
+        if(version!==roundVersion)return;
+        target.querySelector('.shelfCards').append(tile);
+        target.classList.add('shelfLanded');
+        // The still picture shows both choices, even when the first answer was wrong.
+        if(temporary){temporary.classList.add('choiceReviewed');temporary.textContent='Your pick: '+item.options[chosenIdx]+' · Card shelf: '+target.querySelector('.shelfName').textContent;}
+      }
+
+      function startTier(tier) {
+        stopShotClock();
+        const sparkEl = document.getElementById("sparkLayer");
+        if (sparkEl) sparkEl.innerHTML = "";
+        activeTier = tier;
+        isRematch = false;
+        roundItems = club.pick(ITEMS,ITEMS.filter(it => it.tier === tier));
+        roundVersion++;moving=false;
+        mainTotal = roundItems.length;
+        index = 0;
+        answered = false;
+        score = 0;
+        streak = 0;
+        roundBestStreak = 0;
+        firstTryCorrect = 0;
+        missedIds = [];
+        initialMissedCount = 0;
+        pipStates = roundItems.map(() => "pending");
+        rosterCounts = {};
+
+        updateTierButtons();
+        rematchBanner.classList.remove("visible");
+        summaryCard.classList.remove("visible");
+        playArea.classList.remove("hidden");
+        boardTitle.textContent = `Draft Night Board — ${TIER_META[tier].name}`;
+
+        renderRoster();
+        renderCard();
+      }
+
+      function startRematch() {
+        if (missedIds.length === 0) return;
+        stopShotClock();
+        const sparkEl = document.getElementById("sparkLayer");
+        if (sparkEl) sparkEl.innerHTML = "";
+        isRematch = true;
+        roundItems = missedIds.map(id=>ITEMS.find(it=>it.id===id)).filter(Boolean);
+        roundVersion++;moving=false;
+        index = 0;
+        answered = false;
+        pipStates = roundItems.map(() => "pending");
+
+        rematchBanner.classList.add("visible");
+        rematchRemaining.textContent = `${roundItems.length} left`;
+        summaryCard.classList.remove("visible");
+        playArea.classList.remove("hidden");
+        boardTitle.textContent = `Rematch Repair — ${TIER_META[activeTier].name}`;
+
+        sfxFlip();
+        renderRoster();
+        renderCard();
+      }
+
+      function renderCard() {
+        const item = roundItems[index];
+        if (!item) {
+          finishRound();
+          return;
+        }
+        answered = false;moving=false;
+        document.querySelector(".draft-stage").classList.remove("answered");
+        rosterStrip.querySelectorAll(".choiceShelf").forEach(n=>n.remove());
+        rosterStrip.querySelectorAll(".shelfReviewed,.shelfLanded").forEach(n=>n.classList.remove("shelfReviewed","shelfLanded"));
+        playerCard.classList.remove("shake");
+        eraRevealSlot.innerHTML = ""; // NO SPOILERS: strictly empty before answering!
+        feedbackPanel.className = "feedback-panel";
+        feedbackPanel.innerHTML = "";
+
+        const catInfo = CATEGORY_LABELS[item.cardCategory] || { en: item.cardCategory, ar: "" };
+        pickBadge.textContent = isRematch
+          ? `REMATCH #${index + 1}`
+          : `PICK #${index + 1}`;
+        categoryChip.innerHTML = `${categorySvg(item.cardCategory, 20)}<span>${catInfo.en}</span><span class="ar" lang="ar" dir="rtl">${catInfo.ar}</span>`;
+        cardEmblem.innerHTML = cardPic(item, 46);
+        cardTitleAr.textContent = item.cardTitle;
+        cardTitleEn.textContent = item.cardTitleEn;
+        promptAr.textContent = item.prompt;
+        promptEn.textContent = item.promptEn;
+        citeBadge.textContent = formatCite(item);
+
+        // Render option buttons (neutral colors for generic MCQ, team jersey colors for era/factor/TF labels)
+        optionsGrid.innerHTML = "";
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.idx = String(optIdx);
+
+          const jerseyColor = "#64748b"; // Same neutral color before every answer.
+          btn.style.setProperty("--jersey-color", jerseyColor);
+
+          const num = document.createElement("span");
+          num.className = "opt-num";
+          num.textContent = String(optIdx + 1);
+          num.setAttribute("aria-hidden", "true");
+
+          const textWrap = document.createElement("span");
+          textWrap.className = "opt-text";
+          const arSpan = document.createElement("span");
+          arSpan.className = "opt-ar ar";
+          arSpan.setAttribute("lang", "ar");
+          arSpan.setAttribute("dir", "rtl");
+          arSpan.textContent = optText;
+          textWrap.appendChild(arSpan);
+
+          const gloss = OPTION_GLOSS_EN[optText];
+          if (gloss) {
+            const enSpan = document.createElement("span");
+            enSpan.className = "opt-en trans";
+            enSpan.textContent = gloss;
+            textWrap.appendChild(enSpan);
+          }
+
+          const mark = document.createElement("span");
+          mark.className = "opt-mark";
+          mark.setAttribute("aria-hidden", "true");
+
+          btn.appendChild(mark);
+          btn.appendChild(textWrap);
+          btn.appendChild(num);
+
+          btn.addEventListener("click", () => handleAnswer(optIdx));
+          optionsGrid.appendChild(btn);
+        });
+
+        updateScoreboard();
+        renderPips();
+        startShotClock();
+        const all=[...optionsGrid.children];
+        club.ask(item.id,{right:all.filter((b,i)=>i===item.answer),wrong:all.filter((b,i)=>i!==item.answer),see:[cardEmblem,promptAr,...(showTrans?[promptEn]:[])]});
+      }
+
+      async function handleAnswer(chosenIdx) {
+        if (answered) return;
+        answered = true;
+        stopShotClock();
+        clockNudge.classList.remove("visible");
+
+        const item = roundItems[index];
+        const isCorrect = chosenIdx === item.answer;
+        const version=roundVersion;moving=true;club.answer(isCorrect);
+        const bucket = getPostAnswerBucket(item);
+
+        // Lock options & highlight truth
+        const btns = Array.from(optionsGrid.querySelectorAll(".option-btn"));
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          const mark = b.querySelector(".opt-mark");
+          if (i === item.answer) {
+            b.classList.add(isCorrect ? "selected-correct" : "reveal-correct");
+            mark.textContent = "✓";
+          } else if (i === chosenIdx && !isCorrect) {
+            b.classList.add("selected-wrong");
+            mark.textContent = "✕";
+          }
+        });
+
+        // Reveal era stamp ONLY AFTER answer
+        eraRevealSlot.innerHTML = "";
+        const stamp = document.createElement("div");
+        stamp.className = "era-reveal";
+        stamp.setAttribute("data-testid", "era-reveal");
+        stamp.style.background = `linear-gradient(90deg, ${bucket.color}, #182235)`;
+        const label = document.createElement("span");
+        label.className = "era-reveal-label";
+        label.textContent = isCorrect ? "DRAFTED TO" : "CORRECT TEAM";
+        const tag = document.createElement("span");
+        tag.className = "era-reveal-tag ar";
+        tag.setAttribute("lang", "ar");
+        tag.setAttribute("dir", "rtl");
+        tag.textContent = item.cardEraTag;
+        stamp.appendChild(label);
+        stamp.appendChild(tag);
+        eraRevealSlot.appendChild(stamp);
+
+        let gainedPts = 0;
+        let bonusNote = "";
+
+        if (isCorrect) {
+          streak += 1;
+          if (streak > roundBestStreak) roundBestStreak = streak;
+          if (isRematch) {
+            gainedPts = 5;
+            score += gainedPts;
+            pipStates[index] = "repaired";
+            missedIds = missedIds.filter(id => id !== item.id);
+            rematchRemaining.textContent = `${missedIds.length} left`;
+            bonusNote = "Card repaired! (+5 pts)";
+          } else {
+            firstTryCorrect += 1;
+            const bonus = streak >= 3 ? 5 : 0;
+            gainedPts = 10 + bonus;
+            score += gainedPts;
+            pipStates[index] = "correct";
+            rosterCounts[bucket.key] = (rosterCounts[bucket.key] || 0) + 1;
+            bonusNote = bonus > 0 ? `Hot streak bonus! (+${gainedPts} pts)` : `+${gainedPts} pts`;
+          }
+          hoopSvg.classList.remove("swish");
+          void hoopSvg.offsetWidth;
+          hoopSvg.classList.add("swish");
+          burstSparks();
+          sfxSwish();
+        } else {
+          streak = 0;
+          if (!isRematch) {
+            pipStates[index] = "missed";
+            if (!missedIds.includes(item.id)) missedIds.push(item.id);
+          } else {
+            pipStates[index] = "missed";
+          }
+          playerCard.classList.remove("shake");
+          void playerCard.offsetWidth;
+          playerCard.classList.add("shake");
+          sfxMiss();
+        }
+
+        updateScoreboard();
+        renderPips();
+
+        // Populate aria-live="polite" feedback region
+        feedbackPanel.className = "feedback-panel visible " + (isCorrect ? "is-correct" : "is-wrong");
+        feedbackPanel.innerHTML = "";
+
+        const head = document.createElement("div");
+        head.className = "feedback-head";
+        const title = document.createElement("p");
+        title.className = "feedback-title";
+        title.textContent = isCorrect ? `SWISH! ${bonusNote}` : "OFF THE RIM — Keep Going!";
+        const titleAr = document.createElement("span");
+        titleAr.className = "feedback-title-ar ar";
+        titleAr.setAttribute("lang", "ar");
+        titleAr.setAttribute("dir", "rtl");
+        titleAr.textContent = isCorrect ? "أحسنت! اختيار صحيح" : "لا بأس! سنراجعها معاً";
+        head.appendChild(title);
+        head.appendChild(titleAr);
+        feedbackPanel.appendChild(head);
+
+        const eraTagLine = document.createElement("div");
+        eraTagLine.className = "feedback-era-ar ar";
+        eraTagLine.setAttribute("lang", "ar");
+        eraTagLine.setAttribute("dir", "rtl");
+        eraTagLine.textContent = `التصنيف الصحيح: ${item.cardEraTag}`;
+        feedbackPanel.appendChild(eraTagLine);
+
+        if (!isCorrect) {
+          const arTip = document.createElement("p");
+          arTip.className = "feedback-ar-tip ar";
+          arTip.setAttribute("lang", "ar");
+          arTip.setAttribute("dir", "rtl");
+          arTip.textContent = `الإجابة الصحيحة: «${item.options[item.answer]}» — ستعود هذه البطاقة في جولة الإعادة.`;
+          feedbackPanel.appendChild(arTip);
+        }
+
+        const hintP = document.createElement("p");
+        hintP.className = "feedback-hint trans";
+        hintP.textContent = item.hint;
+        feedbackPanel.appendChild(hintP);
+
+        const actions = document.createElement("div");
+        actions.className = "feedback-actions";
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "primary-btn";
+        nextBtn.id = "nextCardBtn";
+        const isLast = index >= roundItems.length - 1;
+        nextBtn.innerHTML = isLast
+          ? `<span>See Draft Summary</span> <span class="ar" lang="ar" dir="rtl">ملخص الجولة</span>`
+          : `<span>Next Card →</span> <span class="ar" lang="ar" dir="rtl">البطاقة التالية</span>`;
+        nextBtn.addEventListener("click", nextCard);
+        actions.appendChild(nextBtn);
+        feedbackPanel.appendChild(actions);
+
+        nextBtn.disabled=true;
+        await moveCard(item,chosenIdx,isCorrect,version);
+        if(version!==roundVersion)return;
+        moving=false;document.querySelector(".draft-stage").classList.add("answered");
+        nextBtn.disabled=false;nextBtn.focus({preventScroll:true});club.ready(nextBtn,feedbackPanel);
+      }
+
+      function nextCard() {
+        if(!answered||moving)return;
+        sfxFlip();
+        index += 1;
+        if (index >= roundItems.length) {
+          finishRound();
+        } else {
+          renderCard();
+        }
+      }
+
+      function unlockBadge(list, id) {
+        if (!list.includes(id)) list.push(id);
+      }
+
+      function finishRound() {
+        stopShotClock();
+        const accuracy = mainTotal > 0 ? Math.round((firstTryCorrect / mainTotal) * 100) : 0;
+
+        if (!isRematch) {
+          initialMissedCount = missedIds.length;
+        }
+
+        // Persist stats genuinely to localStorage
+        if (!isRematch) stats.totalPlayed += 1;
+        stats.lastPlayed = todayISO();
+        if (score > stats.bestScore) stats.bestScore = score;
+        if (accuracy > stats.bestAccuracy) stats.bestAccuracy = accuracy;
+        if (roundBestStreak > stats.streakBest) stats.streakBest = roundBestStreak;
+
+        const tierCleared = missedIds.length === 0 || accuracy >= 60;
+        if (tierCleared) {
+          stats.tiersCompleted[activeTier - 1] = true;
+          unlockBadge(stats.badges, "first_win");
+          if (activeTier === 1) unlockBadge(stats.badges, "draft_rookie");
+          if (activeTier === 2) unlockBadge(stats.badges, "all_star");
+          if (activeTier === 3) unlockBadge(stats.badges, "dynasty_boss");
+        }
+        if (accuracy === 100 && firstTryCorrect === mainTotal) {
+          unlockBadge(stats.badges, "perfect_run");
+        }
+
+        saveStats(stats);
+        updateTierButtons();
+
+        // Render summary
+        playArea.classList.add("hidden");
+        rematchBanner.classList.remove("visible");
+        summaryCard.classList.add("visible");
+        rosterStrip.querySelectorAll(".choiceShelf").forEach(n=>n.remove());
+        summaryCard.prepend(rosterStrip);
+        summaryTrophy.innerHTML = trophySvg();
+
+        if (missedIds.length === 0) {
+          summaryTitle.textContent = accuracy === 100
+            ? "PERFECT DRAFT! Champion Run!"
+            : "All Cards Drafted & Repaired!";
+          summarySub.innerHTML = `<span class="ar" lang="ar" dir="rtl">رائع! أتممت جميع بطاقات هذا المستوى بنجاح</span><span class="trans">Tier ${activeTier} (${TIER_META[activeTier].name}) cleared!</span>`;
+          sfxFanfare();
+          burstSparks();
+        } else {
+          summaryTitle.textContent = `Halftime Report — ${missedIds.length} Missed`;
+          summarySub.innerHTML = `<span class="ar" lang="ar" dir="rtl">يمكنك إصلاح البطاقات الفائتة في جولة الإعادة!</span><span class="trans">Hit Rematch Missed to repair every card.</span>`;
+        }
+
+        sumScore.textContent = String(score);
+        sumAccuracy.textContent = accuracy + "%";
+        sumStreak.textContent = String(roundBestStreak);
+        sumMissed.textContent = String(missedIds.length);
+
+        badgesGrid.innerHTML = "";
+        BADGE_DEFS.forEach(def => {
+          const unlocked = stats.badges.includes(def.id);
+          const card = document.createElement("div");
+          card.className = "badge-item" + (unlocked ? " unlocked" : "");
+          card.innerHTML = `${badgeSvg(def.id, unlocked ? def.color : "#475569")}
+            <span>${def.name}</span>
+            <span class="ar" lang="ar" dir="rtl" style="line-height:1.4;font-size:0.74rem;">${def.ar}</span>`;
+          badgesGrid.appendChild(card);
+        });
+
+        if (missedIds.length > 0) {
+          rematchBtn.classList.remove("hidden");
+          rematchBtn.innerHTML = `<span>🔁 Rematch Missed (${missedIds.length})</span> <span class="ar" lang="ar" dir="rtl">إعادة المحاولة في الأسئلة الفائتة</span>`;
+        } else {
+          rematchBtn.classList.add("hidden");
+        }
+
+        club.end(summaryCard,{right:pipStates.filter(v=>v==="correct"||v==="repaired").length,total:roundItems.length});
+        if (activeTier < 3 && !club.part) {
+          nextTierBtn.classList.remove("hidden");
+          nextTierBtn.textContent = `Play Tier ${activeTier + 1}: ${TIER_META[activeTier + 1].name} →`;
+        } else {
+          nextTierBtn.classList.add("hidden");
+        }
+      }
+
+      /* Bind controls */
+      soundToggle.addEventListener("click", () => {
+        soundOn = !soundOn;club.sound=soundOn;
+        soundToggle.setAttribute("aria-pressed", String(soundOn));
+        soundState.textContent = soundOn ? "ON" : "OFF";
+        if (soundOn) sfxFlip();
+      });
+
+      chillToggle.addEventListener("click", () => {
+        chillMode = !chillMode;
+        chillToggle.setAttribute("aria-pressed", String(chillMode));
+        chillState.textContent = chillMode ? "ON" : "OFF";
+        if (chillMode) {
+          updateClockDisplay();
+        } else if (!answered && !summaryCard.classList.contains("visible")) {
+          startShotClock();
+        } else {
+          updateClockDisplay();
+        }
+      });
+
+      transToggle.addEventListener("click", () => {
+        showTrans = !showTrans;
+        transToggle.setAttribute("aria-pressed", String(showTrans));
+        transState.textContent = showTrans ? "ON" : "OFF";
+        document.body.classList.toggle("hide-trans", !showTrans);
+      });
+
+      tierBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = Number(btn.dataset.tier);
+          sfxFlip();
+          startTier(t);
+        });
+      });
+
+      rematchBtn.addEventListener("click", startRematch);
+      playAgainBtn.addEventListener("click", () => startTier(activeTier));
+      nextTierBtn.addEventListener("click", () => {
+        if (activeTier < 3) startTier(activeTier + 1);
+      });
+
+      /* Keyboard shortcuts */
+      document.addEventListener("keydown", (e) => {
+        if (summaryCard.classList.contains("visible")) return;
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+
+        if (!answered && ["1", "2", "3", "4"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const item = roundItems[index];
+          if (item && idx < item.options.length) {
+            e.preventDefault();
+            handleAnswer(idx);
+          }
+        } else if (answered && (e.key === "Enter" || e.key === " ")) {
+          const activeEl = document.activeElement;
+          if (activeEl && (activeEl.id === "nextCardBtn" || activeEl.tagName === "BUTTON" || activeEl.tagName === "A")) {
+            return; // Let native button click handle Enter/Space
+          }
+          e.preventDefault();
+          nextCard();
+        }
+      });
+
+      /* Boot game */
+      club.bar({levels:".tier-bar",tools:".controls-nav",gone:[".arena-header",".scoreboard",".draft-board",".arena-footer",".kb-hint"]});
+      soundToggle.setAttribute("aria-pressed",String(soundOn));soundState.textContent=soundOn?"ON":"OFF";
+      playArea.insertBefore(rosterStrip,document.querySelector(".draft-stage"));
+      updateClockDisplay();
+      startTier(1);
+    })();
+  </script>
+</body>
+</html>

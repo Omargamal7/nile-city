@@ -397,7 +397,7 @@ These are sums from the rules above, checked with 200,000 pretend runs for each 
 
 1. **Arabic screen 3.** Two rounds, two pictures for wrong builds, two fresh tasks and a shown answer. It is the most code.
 2. **Weather screen 3.** Two walls, one pitch in three states, and a season that runs.
-3. **Words in two colours on an iPhone or iPad.** The animator found that the letters can come apart before Safari 26.2, and that a word may vanish in newer ones. Two repairs worked on a computer. Neither was tried on an iPhone: an invisible joining letter (U+200D) on both sides of the split with no box that clips, or the few key words drawn as outlines.
+3. *(Dropped by the owner on 23 December: his devices run Android and Linux only, so no Safari repair and no Safari tests.)* **Words in two colours on an iPhone or iPad.** The animator found that the letters can come apart before Safari 26.2, and that a word may vanish in newer ones. Two repairs worked on a computer. Neither was tried on an iPhone: an invisible joining letter (U+200D) on both sides of the split with no box that clips, or the few key words drawn as outlines.
 4. **Sound.** 52 new recordings, about 234 seconds, about 1.2 MB. 47 are English and 5 are Arabic. The Arabic ones need a person.
 5. **Testing on the family's own phone and tablet.**
 
@@ -432,7 +432,7 @@ Only the `ROADMAP.md` lines are done (23 December 2026, at the owner's request).
 ### Before the trial
 
 - The small two-lesson file has no games in it, so its door has nothing to open. Use the full game, or put Kit Room and Match Weather into the small file. Without sound they are about 0.1 MB each.
-- `test-scene-2.html` still teaches the first draft. Rebuild it from this page before he sees it.
+- `test-scene-2.html` still teaches the first draft. Do not show it to him and do not rebuild it. The real lessons replace it.
 
 ---
 
@@ -448,6 +448,8 @@ Only the `ROADMAP.md` lines are done (23 December 2026, at the owner's request).
 ---
 
 ## Questions for the owner
+
+> **Answered on 23 December 2026.** 1: yes, the matching part. 2: yes, all six places, with the weather lesson. 3: the owner or another adult listens. 4: Nothing Phone 2, Lenovo Tab M10 HD (2nd Gen), one more 10-inch tablet (model to come) and a MacBook Air that runs Linux. No Safari, iPhone or iPad. 8: yes, both links. 5 is asked in the trial. 6 and 7 come later.
 
 Both lessons work with the 15 games exactly as they are today.
 

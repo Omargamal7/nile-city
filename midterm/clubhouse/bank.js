@@ -1,0 +1,80 @@
+// The club's bank: what he earned, what he owns, where it stands, and how far each mission is. Nothing here draws anything.
+// Only the games pay. Lessons and Exam Mode stay free of coins. He is never paid for guessing fast, for help, or for the same question twice on one day,
+// and nothing he has can be lost.
+const clubBank=(()=>{
+ const pay={first:5,fixed:3,recall:10},cap=150,quick=1200          // coins; the most for one day from single answers; an answer faster than this pays nothing
+ const listeners=new Set()
+ const bank=()=>{
+  const s=shelf(),b=s.house??={}
+  // A new garden starts with a chicken, a sunflower and some grass, so there is something to do from the first minute.
+  b.coins??=0;b.own??={chicken:1,sunflower:1,grass:4};b.put??={};b.wear??={};b.q??={};b.m??={};b.day??={}
+  if(b.day.date!==today())b.day={date:today(),coins:0,q:{},games:{},run:0}
+  return b
+ }
+ const tell=what=>{saveClub();for(const f of listeners)f(what)}
+ const things=()=>typeof clubThings==='undefined'?[]:clubThings
+ const missions=()=>typeof clubMissions==='undefined'?[]:clubMissions
+ const fits=(m,game)=>m.game==='*'||[].concat(m.game).includes(game)
+ // How far a mission is. A daily one starts again every day; the others keep their count.
+ const state=m=>{const b=bank(),s=b.m[m.id]??={n:0};if(m.daily&&s.date!==today())b.m[m.id]={n:0,date:today()};return b.m[m.id]}
+ const count=(m,n)=>{const s=state(m);if(s.got||s.ready)return;s.n=n;if(s.n>=m.n){s.n=m.n;s.ready=true;tell({event:'mission',id:m.id,title:m.title,give:m.give})}}
+ const me={
+  get coins(){return bank().coins},
+  get own(){return {...bank().own}},
+  get put(){return {...bank().put}},
+  get wear(){return {...bank().wear}},
+  on(f){listeners.add(f);return ()=>listeners.delete(f)},
+  // One first answer in a game. right=false is never punished.
+  answer({game,id,right,help=false,ms=0}){
+   const b=bank(),k=game+'/'+id,q=b.q[k]??={},again=b.day.q[k],fair=right&&!help&&ms>=quick
+   b.day.games[game]=(b.day.games[game]||0)+1;b.day.run=right&&!help?b.day.run+1:0
+   let coins=0,why=''
+   if(fair&&!again){
+    if(q.right&&q.right<today()){why='recall';q.right=today()}
+    else if(!q.right){why=q.miss?'fixed':'first';q.right=today()}
+    if(why){coins=Math.min(pay[why],Math.max(0,cap-b.day.coins));b.day.coins+=coins;b.coins+=coins;b.day.q[k]=1}
+   }
+   if(!right)q.miss=today()
+   for(const m of missions()){
+    if(!fits(m,game)||(m.items&&!m.items.includes(id)))continue
+    const s=state(m)
+    if(m.kind==='row')count(m,right&&!help?(s.n||0)+1:0)
+    else if(m.kind==='right'&&why)count(m,s.n+1)
+    else if(m.kind==='fix'&&why==='fixed')count(m,s.n+1)
+    else if(m.kind==='recall'&&why==='recall')count(m,s.n+1)
+    else if(m.kind==='games')count(m,Object.keys(b.day.games).length)
+   }
+   tell({event:'answer',game,id,right,coins,why,row:b.day.run})
+   return coins
+  },
+  // Did he ever get this question right by himself?
+  knows(game,id){return !!bank().q[game+'/'+id]?.right},
+  // A whole round of a game is over.
+  done({game}){
+   for(const m of missions())if(m.kind==='round'&&fits(m,game))count(m,state(m).n+1)
+   tell({event:'done',game})
+  },
+  // The missions as he sees them. Give a game to get only the ones he can do there.
+  missions(game){return missions().filter(m=>!game||fits(m,game)).map(m=>{const s=state(m);return {...m,at:Math.min(s.n,m.n),ready:!!s.ready&&!s.got,got:!!s.got}})},
+  // He takes what a finished mission gives: coins, and perhaps a thing.
+  claim(id){
+   const m=missions().find(m=>m.id===id),s=m&&state(m);if(!m||!s.ready||s.got)return false
+   s.got=today();const b=bank();b.coins+=m.give.coins||0;if(m.give.thing)b.own[m.give.thing]=(b.own[m.give.thing]||0)+(m.give.many||1)
+   tell({event:'claim',id});return true
+  },
+  buy(id){
+   const t=things().find(t=>t.id===id),b=bank();if(!t||!(t.price>=0)||b.coins<t.price||(t.once&&b.own[id]))return false
+   b.coins-=t.price;b.own[id]=(b.own[id]||0)+(t.many||1);tell({event:'buy',id});return true
+  },
+  // How many of a thing are not standing anywhere yet.
+  left(id){const b=bank();return (b.own[id]||0)-Object.values(b.put).filter(v=>v===id).length},
+  // A place is a short name such as 'garden:4,7' or 'pitch:shelf'. Putting a thing down, or null to pick it up again. Nothing gets lost.
+  set(place,id){
+   const b=bank();if(!/^[a-z]+:[\w,-]{1,20}$/.test(place)||(id&&b.put[place]!==id&&me.left(id)<1))return false
+   if(id)b.put[place]=id;else delete b.put[place]
+   tell({event:'put',place,id});return true
+  },
+  dress(slot,id){const b=bank();if(id&&!b.own[id])return false;if(id)b.wear[slot]=id;else delete b.wear[slot];tell({event:'wear',slot,id});return true}
+ }
+ return me
+})()

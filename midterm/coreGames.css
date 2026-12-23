@@ -1,0 +1,6 @@
+#filmframe{position:relative}.asks{position:absolute;inset:auto 10% 8%;background:#fffdf4;border:3px solid #ff8a5c;border-radius:18px;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;animation:popprop .4s both;text-align:center}
+.asks b{font-size:34px;line-height:1.2}.asks span{font-size:21px}.asks strong{font-size:16px}
+#numn{color:#a32f3d}#nume{color:#1f5fa8}
+.crate{animation:crateDown 1.1s ease-in both}@keyframes crateDown{0%{transform:translateY(-120px)}100%{transform:none}}
+.stake{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.asks,.crate{animation:none}}

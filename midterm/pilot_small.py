@@ -1,7 +1,7 @@
 from asset_order import ordered
 from pathlib import Path
 import base64,json
-from pilot_build import pilot_sources,r
+from pilot_build import bundles,lesson_css,pilot_sources,r
 root=r.parent
 n=root/'nile'
 def snippet(s,start,end):
@@ -11,7 +11,7 @@ a=load('app.js')
 rev=(r/'revision.js').read_text()
 club=(root/'comparison/club.js').read_text()
 assets=(n/'shell.html').read_text()
-head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+'</style>')
+head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+lesson_css()+'</style>')
 foot=assets[assets.rindex('</script>'):]
 audio={'mid-'+p.stem:{'audio':base64.b64encode(p.read_bytes()).decode()} for p in ordered((r/'audio').glob('*-pilot-*.mp3'), 'pilot')}
 js='\n'.join([load('art.js'),
@@ -23,6 +23,7 @@ snippet(club,'const getClubData=', 'const pack=').replace('nileClub.extra.','nil
 snippet(rev,'function revMain(','function examHome()'),
 'const tracks='+json.dumps(audio,separators=(',',':'))+';',
 load('listen.js').split('function hear(')[0].replace("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor"),
+'const bundles='+json.dumps(bundles(),ensure_ascii=False).replace('<','\\u003c')+';',
 pilot_sources(audio,True),'home()'])
 out=root/'Nile-City-Two-Lessons.html'
 out.write_text(head+js+'\n'+foot)

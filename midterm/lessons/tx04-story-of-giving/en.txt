@@ -1,0 +1,16 @@
+tx04Guess|This shirt is made of cloth. How can the river help to make it?
+tx04Try|Cotton grows here. The river gives it water, the loom weaves the thread, and we get a shirt.
+tx04S1|The poet Ahmed Shawqi says that the Nile is fresh, and that its green bank is like Paradise.
+tx04S2|It gives water to the people and to everything they planted.
+tx04S3|Then he calls the river a loom. A loom is the machine that weaves cloth.
+tx04Idea|The river does not really weave. The poet paints a picture with words.
+tx04Use|Look at the brown banks. The poet says that the Nile coloured them. What was the paint?
+tx04UseNo|Nobody brought any paint. What does the river itself carry?
+tx04UseYes|Yes. The river left its dark mud there, and the poet makes it a painter.
+tx04Fresh|Someone writes: the garden is a rainbow. What does that mean?
+tx04FreshNo|The garden is still on the ground. What do a rainbow and these flowers share?
+tx04FreshYes|Right. It is a picture made of words, just like the loom.
+tx04Means1|The school asks you to explain the first two lines on this page in your own words.
+tx04Strips|Three parts: the water, the cotton, and the picture.
+tx04Means2|Now find words in the poem that paint a picture.
+tx04Later|Who wrote this poem, and what do you know about him?

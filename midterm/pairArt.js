@@ -1,12 +1,5 @@
-// Two teammates keep their identities as their roles in the sentence change.
-function pairPitch(mode='wait') {
-  const labels={
-    wait:'Two football players in purple shirts wait together at the tunnel.',
-    enter:'The same two players run out onto the pitch.',
-    thank:'The coach applauds and thanks both players.',
-    books:'Two closed books lie side by side on a wooden desk.',
-    cups:'Two gold trophies stand side by side at the stadium.'
-  }
+// Drawings for the pair lesson. The same two teammates stay who they are while their job in the sentence changes.
+const pairKit=(()=>{
   const navy='#152b50', butter='#ffe378', purple='#7552db', white='#fffdf4'
   const p=(d,c='none')=>`<path d="${d}" fill="${c}"/>`
   const r=(x,y,w,h,rad,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rad}" fill="${c}"/>`
@@ -30,20 +23,9 @@ function pairPitch(mode='wait') {
       edge('M0 135H560M0 165Q93 169 103 213M560 165Q467 169 457 213','#c9ffe1',3)+
       repeat(16,i=>g(18+(i*71)%532,150+(i*23)%58,p('M-4-4 0 1 4-6 2 4H-2Z','#139d77'))))
   }
-  function tunnel(x,w){
-    return g(x,0,r(0,-15,w,144,8,navy)+r(10,-12,w-20,139,6,'#546492')+
-      p(`M24 126V26Q24 16 35 16H${w-35}Q${w-24} 16 ${w-24} 26V126Z`,'#162848')+
-      flat(p(`M24 126V23L65 56H${w-65}L${w-24} 23V126Z`,'#334573')+r(65,55,w-130,70,0,'#24355c')+
-      edge(`M24 64L65 86 M${w-24} 64L${w-65} 86`,'#7d8bb0',5)+
-      r(0,86,10,9,0,butter)+r(w-10,86,10,9,0,butter)+r(w/2-37,25,74,5,2,white)+r(w/2-25,41,50,4,2,white)+
-      p(`M24 124H${w-24}L${w+32} 163H-32Z`,'#11786964')))
-  }
-  function ball(x,y){
-    return g(x,y,o(0,0,18,18,white)+flat(p('M0-9 8-3 5 6H-5L-8-3ZM-6-17 0-13 6-17ZM-17-6-12 1-17 6ZM17-6 12 1 17 6ZM-14 11-7 11-6 17ZM14 11 7 11 6 17Z',navy))+edge('M0-13V-9M-14 0-7-3M14 0 7-3M-8 13-4 5M8 13 4 5',navy,1.8))
-  }
   // Local coordinates are anchored at the shirt collar.
-  function person(x,y,id,run=false){
-    const coach=id===2, skin=['#e89b60','#b76a48','#d98552'][id], kit=coach?'#f78047':purple
+  function person(x,y,id,run=false,shirtColour=null,trim=null){
+    const coach=id===2, skin=['#e89b60','#b76a48','#d98552'][id], kit=shirtColour||(coach?'#f78047':purple)
     const arm=d=>edge(d,navy,20)+edge(d,skin,13)
     const leg=(d,X,Y,a)=>edge(d,navy,22)+edge(d,white,15)+g(X,Y,p('M-10-7Q-4-2 6-6L16-1Q22 3 17 8H-10Z',id===1?'#ff9563':butter)+edge('M-10 7H16',navy,2.4),1,a)
     const legs=run?leg('M-9 40L-26 63-51 54',-53,54,68)+leg('M9 41L30 47 37 77',38,78,-13)
@@ -54,7 +36,7 @@ function pairPitch(mode='wait') {
     const shorts=p('M-19 32H19L24 54 4 56 0 47-5 56-24 54Z','#32395f')+
       edge('M-16 39L-18 49M16 39L18 49',white,3)
     const shirt=p('M-11-4L-21 0-30 12-19 21-16 16-20 37Q-1 41 20 37L17 16 21 21 30 12 21 0 10-4Z',kit)+
-      flat(p('M-16 15L-9 26 18 29 19 36Q0 39-18 36Z',coach?'#dc593b':'#5439ae')+
+      flat(p('M-16 15L-9 26 18 29 19 36Q0 39-18 36Z',trim||(coach?'#dc593b':'#5439ae'))+
       edge('M-17 2L-6 17H6L17 2',coach?white:'#c5b7ff',4)+r(-13,26,24,3,1.5,white))+
       g(10,16,badge,.38)+p('M-9-6Q0 15 9-6Z',skin)
     const hair=id===0?p('M-29-9Q-44-29-26-36L-30-44Q-12-42-4-48Q11-55 21-43L29-45Q40-33 27-17L19-27Q3-16-14-20L-21-7Z','#332943'):
@@ -83,24 +65,44 @@ function pairPitch(mode='wait') {
       flat(p('M36-60H18Q22-6-9 3Q35 10 36-60Z','#f39a2a')+edge('M-31-48Q-30-28-24-21','#fff7b5',5))+
       r(-46,-69,92,13,5,butter)+g(0,-30,badge,1.12)+r(-26,28,52,10,4,butter)+r(-37,38,74,31,5,band)+r(-23,45,46,15,3,butter))
   }
-  let art=stadium()
-  if(mode==='books'){
-    art=flat(r(0,0,560,212,0,'#ffcf92')+repeat(5,i=>edge('M0 '+(i*48+9)+'h560','#f2ad6b',3))+
-      repeat(7,i=>r(i*75-10,30+(i*77)%152,48,5,3,'#f3b775'))+
-      o(210,130,71,63,'#cb824e70')+o(368,129,70,64,'#cb824e70'))+
-      book(197,-10,'#8a70ef',badge)+book(355,11,'#28b9ab',p('M-17 9 0-15 17 9Z',butter)+p('M-15 14H15'))+
-      sparkle(83,75)+sparkle(468,142,.8)+sparkle(477,55,.5)
-  }else if(mode==='cups'){
-    art+=shadow(194,174,65)+shadow(366,174,65)+cup(194,purple)+cup(366,'#138d89')+
-      sparkle(103,70)+sparkle(455,87,.75)+sparkle(279,27,.65)+sparkle(285,119)
-  }else if(mode==='enter'){
-    art+=tunnel(-36,195)+shadow(225,181,61)+shadow(385,186,61)+person(221,93,0,true)+person(386,105,1,true)+shadow(482,187,25)+ball(482,167)
-  }else if(mode==='thank'){
-    art+=shadow(135,181,40)+shadow(244,181,40)+shadow(406,186,46)+person(135,103,0)+person(244,103,1)+person(406,94,2)+
-      g(322,40,p('M0-25Q34-25 34-3Q34 8 24 14L26 30 11 19Q-33 25-33-3Q-33-25 0-25Z',white)+
-      p('M0 10Q-24-4-12-13Q-5-17 0-9Q6-17 13-12Q23-4 0 10Z','#ff716c'))
-  }else{
-    art+=tunnel(118,324)+shadow(209,182,44)+shadow(351,182,44)+person(209,103,0)+person(351,103,1)+shadow(280,194,24)+ball(280,176)
+  const pen=(x,y,c,a=-32)=>g(x,y,p('M-9-58Q0-66 9-58V34L0 56-9 34Z',c)+p('M-9 34H9L0 56Z',butter)+flat(p('M-3 48H3L0 56Z',navy)+r(-4,-48,4,66,2,'#ffffff66'))+edge('M-9-34H9',navy,3),1,a)
+  const message=(x,y,c)=>g(x,y,r(-44,-30,88,60,7,white)+edge('M-42-26 0 8 42-26M-42 27-12-1M42 27 12-1',navy,3)+o(0,6,10,10,c))
+  const parts={
+    books:['135 25 282 168',book(197,-10,'#8a70ef',badge)+book(355,11,'#28b9ab',p('M-17 9 0-15 17 9Z',butter)+p('M-15 14H15'))],
+    pens:['0 0 150 130',pen(48,66,'#8a70ef')+pen(104,66,'#28b9ab')],
+    messages:['0 0 210 76',message(52,38,'#fa684e')+message(158,38,'#fa684e')],
+    cups:['124 30 312 150',cup(194,purple)+cup(366,'#138d89')],
+    cup:['124 30 140 150',cup(194,purple)],
+    me:['-50 -62 100 124',r(-46,-58,92,116,14,butter)+o(0,-16,28,28,'#ffc48a')+flat(o(-10,-19,3.5,5,navy)+o(10,-19,3.5,5,navy))+edge('M-11-5Q0 6 11-5',navy,3.5)+p('M-29-20Q-30-46 0-46 30-46 29-20 14-36-8-34-24-32-29-20Z','#4b342c')+word('Me',0,46,27,navy)],
+    school:['0 0 170 200',r(6,34,158,164,6,'#f2b26d')+p('M0 38 85 4 170 38Z','#e2653f')+r(50,82,70,116,6,'#335c9b')+edge('M85 84V198',navy,3)+o(76,142,3.5,3.5,butter)+o(94,142,3.5,3.5,butter)+r(27,46,116,28,5,white)+word('School',85,67,21,navy)],
+    office:['0 0 170 200',r(6,14,158,184,6,'#c9d8ee')+r(46,72,78,126,6,'#8a5a3c')+o(110,138,5,5,butter)+r(40,30,90,30,5,white)+edge('M54 45H116',navy,4)],
+    speaker:['0 0 200 150',p('M20 56H62L132 14V136L62 94H20Z','#ff9563')+r(8,50,24,50,7,navy)+p('M54 94H84L92 132H64Z',butter)+o(133,75,15,61,'#ffd9b0')+edge('M160 48Q174 75 160 102M178 34Q200 75 178 116',white,7)],
+    card:['0 0 140 78',p('M12 4H128Q136 4 136 12V52Q136 60 128 60H80L70 73 60 60H12Q4 60 4 52V12Q4 4 12 4Z',white)+arabic('شُكْرًا!',70,42,29,navy)],
+    players:['0 0 236 172',person(64,68,0)+person(172,68,1)],
+    playersRed:['0 0 236 172',person(64,68,0,false,'#d7263d','#8f1424')+person(172,68,1,false,'#d7263d','#8f1424')],
+    playersBlue:['0 0 236 172',person(64,68,0,false,'#ffffff','#1e5bb8')+person(172,68,1,false,'#ffffff','#1e5bb8')],
+    player:['0 0 128 172',person(64,68,0)],
+    mate:['0 0 128 172',person(64,68,1)],
+    coach:['0 0 180 178',person(98,68,2)],
+    hands:['0 0 320 110',[[84,'#e89b60'],[236,'#e89b60']].map(([x,c])=>g(x,58,p('M-58-22Q-66-38-50-42-42-40-40-24L-34-4Q0 12 34-4L40-24Q42-40 50-42 66-38 58-22L48 16Q40 34 18 36V52H-18V36Q-40 34-48 16Z',c))).join('')],
+    shelf:['0 0 420 40',r(4,4,412,20,5,'#a9683f')+p('M50 24V38M370 24V38')]
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 212" role="img" aria-label="${labels[mode]||labels.wait}" style="display:block;width:100%;height:auto" fill="none" stroke="${navy}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">${art}</svg>`
-}
+  function word(t,x,y,size,c){return `<text x="${x}" y="${y}" text-anchor="middle" stroke="none" fill="${c}" font-family="Fredoka,system-ui,sans-serif" font-weight="600" font-size="${size}">${t}</text>`}
+  function arabic(t,x,y,size,c){return `<text x="${x}" y="${y}" text-anchor="middle" direction="rtl" lang="ar" stroke="none" fill="${c}" font-family="'Noto Arabic',Tahoma,Arial,sans-serif" font-weight="700" font-size="${size}">${t}</text>`}
+  const pen0=`fill="none" stroke="${navy}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"`
+  const box=(view,body,more='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" ${pen0} ${more}>${body}</svg>`
+  const pitch=`<g transform="scale(1 1.42)">${stadium()}</g>`
+  const yard=flat(r(0,0,560,300,0,'#bfeaf7')+o(470,46,24,24,'#ffea94')+p('M40 70Q52 48 74 58 88 36 112 52 134 48 138 70ZM300 58Q312 40 330 48 346 32 364 46 380 44 384 58Z',white)+r(0,196,560,104,0,'#f3dcae')+r(0,190,560,12,0,'#7ccf8f'))
+  // A small picture for the first screen and beside a finished line: an arrow from the one who thanks to the one who is thanked.
+  function small(playersThank){
+    const from=playersThank?256:330,to=playersThank?330:256,d=playersThank?-1:1
+    return box('0 0 560 268',`<g transform="translate(0 -34)">${pitch}</g>`+person(98,130,0)+person(204,130,1)+person(436,126,2)+
+      [[white,17],[navy,8]].map(([c,w])=>edge(`M${from} 74H${to}M${to+d*20} 56 ${to} 74 ${to+d*20} 92`,c,w)).join(''),`role="img" aria-label="${playersThank?'An arrow goes from the two players to the coach.':'An arrow goes from the coach to the two players.'}"`)
+  }
+  const cover=box('0 0 560 212',stadium()+shadow(135,181,40)+shadow(244,181,40)+shadow(406,186,46)+person(135,103,0)+person(244,103,1)+person(406,94,2)+
+      g(322,40,p('M0-25Q34-25 34-3Q34 8 24 14L26 30 11 19Q-33 25-33-3Q-33-25 0-25Z',white)+
+      p('M0 10Q-24-4-12-13Q-5-17 0-9Q6-17 13-12Q23-4 0 10Z','#ff716c')),'role="img" aria-label="The coach applauds and thanks both players." style="display:block;width:100%;height:auto"')
+  const shirt=(home,letter)=>box('0 0 100 100',`<path d="M31 8L43 4Q50 13 57 4L69 8L95 27L84 43L74 37L74 94L26 94L26 37L16 43L5 27Z" fill="${home?'#d7263d':'#ffffff'}" stroke="${home?'#8f1424':'#1e5bb8'}" stroke-width="4"/>`+arabic(letter,50,72,48,home?'#ffffff':'#163a73'),'aria-hidden="true"')
+  return {parts,person,box,pitch,yard,small,cover,shirt}
+})()
+const pairPitch=()=>pairKit.cover

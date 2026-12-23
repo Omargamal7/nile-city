@@ -1,0 +1,16 @@
+ss08Guess|The Persians ruled Egypt, and they were harsh. Then Alexander came. Why did the Egyptians welcome him?
+ss08Pt|Alexander freed Egypt from the Persians. When he died, Ptolemy the First became king, and he finished the city of Alexandria.
+ss08Rom|In 31 BC, the sea battle of Actium ended the rule of the Ptolemies. Now Egypt belonged to Rome. The Romans were harsh too, until the Islamic conquest in 641.
+ss08ActQ|What happened to Egypt after the battle of Actium?
+ss08ActNo|The Persians were gone long before Actium. Who won this sea battle?
+ss08ActYes|Yes. The rule of the Ptolemies ended, and Egypt became a Roman province.
+ss08AfterQ|Alexander died. Who ruled Egypt next?
+ss08AfterNo|Octavius fought at Actium, much later. Who started the state of the Ptolemies?
+ss08Done|Right. First Alexander, then the Ptolemies, then the Romans.
+ss08Fresh|The Romans treated the Egyptians badly. What did the Egyptians do?
+ss08FreshNo|Would you cheer for unfair rule and high taxes? What else could they do?
+ss08FreshYes|Yes. They rose up against the Romans.
+ss08Means1|The school asks what happened because of the battle of Actium.
+ss08Strips1|Two short strips. What ended, and what did Egypt become?
+ss08Means2|Now write why the Egyptians welcomed Alexander the Great.
+ss08Later|The Romans treated the Egyptians badly. What was the result?

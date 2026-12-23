@@ -1,0 +1,16 @@
+ar01Guess|The farmer watered something. Where did the water land?
+ar01Order|First comes the action: watered. Then who did it: the farmer.
+ar01Land|Last, where it landed: the land. That word gets a small line on top.
+ar01Many|Many pencils? Still the same small line on top. It is called fatha.
+ar01Eat|The child eats the apples. Tap the word that gets the line on top.
+ar01Oops|Now the child is the one who gets eaten! Give the line to the thing the child eats.
+ar01Yes|Yes. The eating lands on the apples.
+ar01End|Now the ending. Which one is right here?
+ar01Top|Look for the small line on top of the last letter.
+ar01Done|The action lands on this word, so here it gets the line on top.
+ar01Fresh|The teacher put the book on the table. Tap the word that gets the line on top.
+ar01Which|The teacher did it. What did the teacher put?
+ar01Means|The two grandchildren wait for the summer. Take out the one word the waiting lands on, and explain it.
+ar01Means2|The grandmother tells stories. Take out a plural that the telling lands on, and say which kind of plural it is.
+ar01Strips|Three small parts: the word, its job, and its sign.
+ar01Later|He studies his lessons. Explain the underlined word.

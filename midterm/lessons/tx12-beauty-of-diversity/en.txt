@@ -1,0 +1,16 @@
+tx12Guess|This little house has four walls, but it rains inside. Can the walls alone keep the floor dry?
+tx12Try|The walls hold the roof up, and the roof keeps the rain out. Each one needs the other.
+tx12S1|The poet says that people are like colours. One colour alone is not a painting. Together they complete it.
+tx12S2|So help each other, he says, always hand in hand.
+tx12S3|We need each other like walls and roofs. And everyone is equal, like the letters of the alphabet.
+tx12Idea|People can be different, do different jobs, and still be equally important.
+tx12Use|Two friends paint the Nile. One loves green, the other loves blue. How do they make the best picture?
+tx12UseNo|Now there is no water and no sky in the picture. Which colour is missing?
+tx12UseYes|Yes. The picture needed both colours.
+tx12Fresh|One letter on this banner is covered. Can the other three spell the word goal alone?
+tx12FreshNo|Try to read it without the first letter. Does it still say goal?
+tx12FreshYes|Right. The first letter and the last letter are equally important.
+tx12Means1|The school asks how the poet sees it when people like different things.
+tx12Strips|Two short parts: what it does, and the picture with colours.
+tx12Means2|What does the poet ask us to do in the last two lines?
+tx12Later|Which good values can you find in the poem? Think of the painting, the hands and the house.

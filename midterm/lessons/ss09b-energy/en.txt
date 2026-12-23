@@ -1,0 +1,15 @@
+ss09bGuess|Every home and every stadium needs electricity. Which power never runs out?
+ss09bDirty|Coal, oil and natural gas make the air dirty when we burn them. And one day, they will run out. So they are called non-renewable.
+ss09bClean|Sun, wind and falling water are clean, and there is always more. So they are called renewable.
+ss09bCleanQ|Which one is clean and renewable?
+ss09bCleanNo|Coal makes smoke, and it runs out. What comes back every morning?
+ss09bCleanYes|Yes. Energy from the sun is clean, and it never runs out.
+ss09bBenQ|Benban is a village in Aswan. What makes electricity there?
+ss09bBenNo|Natural gas runs out. Look at the big panels. What shines on them?
+ss09bDone|Right. The panels at Benban turn sunlight into electricity.
+ss09bFresh|Are oil and natural gas renewable or non-renewable?
+ss09bFreshNo|When we burn oil, it is gone. Does new oil come back tomorrow?
+ss09bFreshYes|Yes. Oil and natural gas are non-renewable.
+ss09bMeans|The school asks why energy from the sun and the wind is important.
+ss09bStrips|Three short strips. Think of the smoke, and of what runs out.
+ss09bLater|Write one example of renewable energy, and one example of non-renewable energy.

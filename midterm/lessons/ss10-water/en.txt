@@ -1,0 +1,16 @@
+ss10Guess|A river and a sea are both blue. Can you water your crops from the sea?
+ss10Types|The Nile, Lake Nasser and the rain are fresh water. We need it for drinking, farms, factories and homes. The seas and the lakes in the north are salty.
+ss10Keep|So keep waste out of the Nile. At Bahr El-Baqar, used water from farms is cleaned. And at Ain Sokhna, a station takes the salt out of sea water.
+ss10MedQ|Is the Mediterranean Sea fresh water or salty water?
+ss10MedNo|Think of the taste of the sea. What is in it?
+ss10MedYes|Yes. The Mediterranean Sea is salty.
+ss10DesQ|Which station makes drinking water from the sea?
+ss10DesNo|Bahr El-Baqar cleans used water from farms. Which one stands by the sea?
+ss10Done|Right. Ain Sokhna takes the salt out of the sea water.
+ss10FreshQ|What is the main source of fresh water in Egypt?
+ss10FreshNo|The Red Sea is salty. Which water runs through the middle of Egypt?
+ss10FreshYes|Yes. The Nile gives Egypt most of its fresh water.
+ss10Means1|The school asks why fresh water is important in our lives.
+ss10Strips1|Three short strips. Where do we use fresh water?
+ss10Means2|Now write one idea to keep the water clean. One is enough.
+ss10Later|Write one example of fresh water in Egypt, and one example of salty water.

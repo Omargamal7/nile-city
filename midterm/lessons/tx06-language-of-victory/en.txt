@@ -1,0 +1,16 @@
+tx06Guess|Your team practised a secret play called Moon. Now both teams hear the word. Who knows what to do?
+tx06Try|Your card says that Moon means a short pass. The other team heard the same word, but they do not know what it means.
+tx06S1|In the October war, the soldiers needed secret messages. A soldier called Ahmed Idris had an idea: use the Nubian language.
+tx06S2|President Sadat agreed to the idea. Nubian became the secret code.
+tx06S3|The messages were sent by radio in Nubian. Then they were translated into Arabic. The enemy could not understand them.
+tx06Idea|Hearing a message is one thing. Knowing what it means is another.
+tx06Use|This radio plays a message in Nubian. Who can tell us what it says?
+tx06UseNo|Now it is loud, but the words are still strange. Who knows what they mean?
+tx06UseYes|Yes. You need someone who understands the language.
+tx06Fresh|These building instructions are in a language that you cannot read. What helps you?
+tx06FreshNo|Now the strange words are just bigger. What do you really need?
+tx06FreshYes|Right. A friend who knows the language can tell you what it means.
+tx06Means1|The school asks how the Nubian language changed the result of the October war.
+tx06Strips|Two short parts: what it did, and the result.
+tx06Means2|Now give two reasons for the victory.
+tx06Later|Complete the sentence. Who led Egypt to victory?

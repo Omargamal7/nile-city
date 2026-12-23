@@ -1,6 +1,6 @@
 # Nile City · Grade 5 teaching roadmap
 
-**Current checkpoint 17.** Two playable, illustrated lessons exist. The next work is confined to phases 1 and 2. The revised method and both final storyboards are written (23 December 2026, `handoff/review/final-storyboards.md`). Building them and the child trial are still ahead. The owner also asked for a plan for animating the 15 games. It is a plan only, and it waits for the owner's “continue”.
+**Current checkpoint 24, 23 December 2026, evening.** Built: all 37 lessons of both revision sheets (phases 1, 2 and 4), the 15 games repaired and joined to the lessons, and the clubhouse with its garden and missions (phase 5, by the owner's go at 21:33 Cairo). The owner lifted the wait for the child's trial on 23 December, so the trial (phase 3) is still to come, and its findings go back into every lesson and game. The final storyboards of the two pilots: `handoff/review/final-storyboards.md`. The lessons and their order: `handoff/lessons-list.md`. What is left: `handoff/RESUME.md`.
 
 **What counts as success?** The learner can tell someone why the idea matters, use it in a new situation and start a school answer in Arabic without seeing the model first. Record help separately. A correct tap by itself tells us very little.
 
@@ -17,7 +17,7 @@
 
 The revision sheets define the assessed scope. Use the Social Studies model answers and identify Arabic answers as suggested where no key exists. Textbooks can help explain an idea. Original situations, demonstrations and games belong in Learn Mode. Keep Exam Mode confined to revision-sheet material. Clearly separate an adapted activity from the school's printed prompt and from supplementary activities.
 
-The source filenames identify **Term 1 revision**. The project's file names use “Midterm”. Confirm these are the intended papers before wider rollout. The current bank has 32 Arabic exercise pages with 441 tasks and 7 Social Studies pages with 102 tasks. The seven-page Social Studies key is included. Three textbook listening passages and the original 15 games are supplementary.
+The source filenames identify **Term 1 revision**. The project's file names use “Midterm”. Settled on 23 December: the owner wants everything in both sheets covered, and both sheets cover the whole of term 1. The current bank has 32 Arabic exercise pages with 441 tasks and 7 Social Studies pages with 102 tasks. The seven-page Social Studies key is included. Three textbook listening passages and the original 15 games are supplementary.
 
 ## Eight steps for each pilot
 

@@ -7,7 +7,7 @@ Newest at the bottom. Each line says what was decided and why, so nobody has to 
 - **O1.** The pilots are pure explanation and come before the 15 games. They must stay short, clear and animated, and must not become a 16th game. Each one leads into its matching games.
 - **O2.** Coins, characters and rooms come later.
 - **O3.** Do not change the game in this review. Save everything in `handoff/review/`. Stop and wait for the go.
-- **O4.** Order of work: finish and check my own review, four independent reviewers, a fifth who decides, then a second round on the 15 games.
+- **O4.** Order of work: finish and check my own review, four independent reviewers, a fifth who decides, then a second round on the 15 games. *(Order changed, see O25.)*
 - **O5.** The owner asked for `.claude/settings.json` (it turns workflows on). It is not part of the game. *(Not in the GitHub copy, see O22.)*
 - **O6.** Make a check-in ZIP every time something is finished: the review, the final storyboards, the 15-game plan, and later every working version. Names count up from `Nile-City-Checkpoint-18.zip` and are never reused. During the review a ZIP holds only the new files in `handoff/` and the test scenes. Once building starts it holds the full source and the playable game. Over 20 MB it is split. Every ZIP is tested, and listed in `handoff/CHECKPOINTS.md`.
 - **O7.** If GSAP or any other library is chosen: check its current documentation with Context7, confirm its licence allows this use, and bundle it so the game works offline.
@@ -102,7 +102,7 @@ Nothing in today's game marks "a season or a year" as wrong. Match Weather accep
 ## New working rules from the owner (22 December, during the first workflow)
 
 - **O13. Save each review as soon as it finishes.** They are in `reviewers/`, word for word (`.md` to read, `.json` as raw data). A small saver does it by itself, so nothing is lost if a usage limit stops the work.
-- **O14. After the final storyboards and ZIP 20: stop.** The 15-games workflow does not start until the owner says continue.
+- **O14. After the final storyboards and ZIP 20: stop.** The 15-games workflow does not start until the owner says continue. *(Now it also waits for the child's trial, see O25.)*
 - **O15. Stop before each new stage,** and whenever the next work needs a different level. Say what the next stage is, which effort level it needs, whether Ultracode should be on or off, and why in one sentence. The owner switches it.
 - **O16. One agent where one is enough.** *Change made:* I had planned a second round of four agents for the corrected weather lesson. Dropped. The fifth agent gets page 22 and the corrected lesson, and I check the result against the page myself.
 - **O17. After a usage limit, continue from the saved files.** Finished reviews are never repeated.
@@ -157,11 +157,52 @@ The fifth agent finished. Its files are in `fifth-agent/output/` and stay as it 
 
 ## Moving to GitHub (23 December)
 
-- **O22. The work goes on from the private GitHub repo,** so that a new conversation can continue without this one. It is on the branch `checkpoint-20`. Only the owner merges its pull request. The old folder's own git history is never pushed.
-  - *Left out on purpose:* the original build notes of the eight separate games, because they name the school. And `.claude/settings.json`, because it switches workflows on, and the owner decides that before each stage (O15).
+- **O22. The work goes on from the private GitHub repo,** so that a new conversation can continue without this one. It is on the branch `checkpoint-20`. (That branch was merged into `main` with pull request 1 and deleted on 23 December, at the owner's request.) Only the owner merges its pull request. The old folder's own git history is never pushed.
+  - *Left out on purpose:* the original build notes of the eight separate games, because they name the school. *(The owner had them put back on 23 December, commit `1e6aeac`.)* And `.claude/settings.json`, because it switches workflows on, and the owner decides that before each stage (O15).
   - *Kept from the repo:* its newer `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md` and `handoff/original-games/agy/PROJECT.md`. The first three then got the corrections below.
   - *New:* `handoff/tools/` with everything the next agent would have to make again.
 - **O23. `ROADMAP.md` now says pages 17 and 18 for the pair lesson** (O20). `CLAUDE.md` says that both final storyboards are done and where they are.
 - **O24. No checks for names, passwords or keys.** The owner dropped them on 23 December: that rule came from another project.
 - **D15. All instruction files were read against each other.** Where two disagreed, the newer rule of the owner won, and the older line got a note or was corrected.
 - No agents were started, the games plan was not begun, and the game is unchanged.
+
+## Before the build (23 December, second conversation)
+
+- **O25. New order.** Build the two lessons first: the Arabic pair, then weather and climate. The child tries them. Only then plan the 15 games. One agent, no parallel threads, no workflows. Stop at the end of each stage.
+- **O26. The door opens the matching part of the game** (question 1). Kit Room: the pair row, players 1 and 2, then the school question. Match Weather: its five weather questions, then the same. From the menu both games stay as they are.
+- **O27. His devices** (question 4): Nothing Phone 2, Lenovo Tab M10 HD (2nd Gen), another 10-inch tablet (model to come) and a MacBook Air 6,2 that runs Linux. **Android and Linux only.** No macOS, Safari, iPhone or iPad, so the Safari repair and the Safari tests are dropped. Test in Chrome.
+- **O28. The owner or another adult listens to the Arabic** before the child hears it (question 3).
+- **O29. The six places that say “many years” or miss the key's words are corrected** (question 2), together with the weather lesson.
+- **O30. Pages 13 and 17 get a small link to the pair lesson** (question 8).
+- **O31. Go for the Arabic pair lesson only,** 23 December. The weather lesson and O29 need their own go.
+
+## The pair lesson, built (23 December)
+
+- **It follows `final-storyboards.md`.** Its state, its clock and its screens are in `midterm/pair.js`. The older Arabic lesson is gone from the game, with its 42 recordings. Git keeps them (commit `1e6aeac`).
+- **Kit Room is not changed on disk.** The build takes it from the frozen base and adds two small hooks. They only work when he comes through the lesson's door. From the menu it plays and saves as before (tested).
+- **The small two-lesson file now holds Kit Room too,** so the door opens there as well.
+- **The noisy announcement** uses the game's own voices, backwards and mixed, as the crowd. No outside sound was added.
+- **The pictures follow the voice,** and stop with it. If the device plays no sound at all, the lesson runs on the measured lengths.
+- **On the smallest phone sizes (360×640 and 390×664) some screens need a small scroll.** The Nothing Phone 2 size (412×915) needs none in the test. The real devices still have to be tried.
+- **O32. The Arabic of the pair lesson is approved.** After the listening list (20 recordings and 2 written words: شُكْرًا! and الْكَأْس) the owner wrote “everything is correct”, 23 December. This closes the listening check in O28 for this lesson only. It is not a go for the weather lesson.
+
+## After the pair lesson (23 December, afternoon)
+
+- **O33. Go for the weather lesson, with the six corrections of O29,** and then “the rest of the lessons” (16:07 Cairo).
+- **O34. The rest of the lessons means everything in both revision sheets,** Social Studies and Arabic. The pair and the weather lessons are the pilots for the child to try.
+- **O35. No stop for the child's trial.** Asked whether to stop after the weather lesson or go on, the owner said to go straight on, because this has to be finished today (16:18 Cairo). This replaces the stop in O25 for the lessons. One agent and one lesson at a time still hold, and an adult still listens to new Arabic before the child does (O28).
+- **The exact lessons are found.** They are in the contents pages of the two Ministry books, in the owner's repository `Begoodboy`. The list, with book and sheet pages, is `handoff/lessons-list.md`. Both sheets cover the whole of term 1, which closes the older doubt about “Term 1 revision”.
+- **O36. Three tools share the lessons** (voice call, 16:26 Cairo, “Yes, please”). Claude, Antigravity and ChatGPT, each on its own branch and in its own files, so that nothing gets mixed up. This replaces “one agent” in O25 and O35 for the lessons. Claude itself stays one agent in one thread. The split and the two briefs: `handoff/split/`.
+- **Every new lesson is its own folder** in `midterm/lessons/`, found by the build by itself. That is what makes O36 safe: no two tools need the same file.
+- **The older weather lesson was taken out** while its replacement is built, so nobody meets “many years” in it.
+- **The owner's lesson index** (made with ChatGPT from Checkpoint 17) was compared with the question bank: it counts all 543 tasks, each exactly once, and nothing in it is missing from our list. Its advice to stop for the child's trial is older than O35.
+- **Not said:** where the plan for the 15 games comes now.
+- **O37. The recordings of Checkpoint 22 are good** (owner, 17:45 Cairo, after hearing the seven clips). **Vowel marks matter little in Social Studies:** no time on them there, and no lesson waits for them. Arabic lessons keep them.
+- **O38. Other tools check finished lessons and only write down what they find** (owner, 17:47 to 17:58 Cairo): ChatGPT in its chat, because Codex ran out of credit, and Gemini (Neon). Claude checks every finding against the source and makes the change. Record: `check-decisions.md`.
+- **Learn Mode's home page now has groups** (rules, spelling and writing, reading texts; land and weather, ancient Egypt, what Egypt has) and two buttons that jump to a subject, because it holds almost 40 lessons. The group follows from the lesson's order number, so a new folder falls into place by itself.
+- **O39. The next round** (owner, 18:11 Cairo, “Like this. It's okay”): Claude finishes tests, the full check and Checkpoint 23. ChatGPT goes back to the book pages it skipped and checks `ss08` to `ss11`. Gemini checks the 12 texts. Antigravity writes a plan for the 15 games in `handoff/games-plan/`: which game fits which lesson, a review of the games, ideas for rewards. A plan only: the games stay as they are until the owner says go. This answers “not said” above.
+- **O40. One sound review, at the very end, and finish the whole thing** (owner, 21:33 Cairo). This is the go for the games. It replaces “the games stay as they are until the owner says go” everywhere.
+- **O41. The rewards are a clubhouse with quests** (owner's pick on the decision card, 21:36). Below the clubhouse is a garden for animals, built with blocks, “kind of a Minecraft implementation”. The older “do not build the shop” no longer holds.
+- **O42. Missions inside the games** (owner, 21:38): related to each game, “like for example, solve two consecutive right answers”, to earn things.
+- **O43. Four tools share this stage, and Claude leads** (owner, 21:38): Antigravity, ChatGPT, Gemini and Claude, so that Claude's usage lasts. Claude may take any decision, since the work is on branches.
+- **O44. Merge all finished branches** (owner, 22:38 Cairo: “merge all the branches if they are done”). Everything from the nine tool branches is in Claude's branch, corrected, and that goes into `main` with Checkpoint 24. The adult's listening review, the real devices and the child's trial are still open.

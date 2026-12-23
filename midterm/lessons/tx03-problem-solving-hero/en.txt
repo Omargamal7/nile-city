@@ -1,0 +1,16 @@
+tx03Guess|The bus makes this toy bridge bend. Where does the bridge need help?
+tx03Try|It bends in the middle, so the block goes there. Then we test it. The bus gets across!
+tx03S1|Do not just say, the Nile is dirty. A hero asks why. People throw rubbish in it. That is the cause.
+tx03S2|Now think of many solutions, like a sign that asks for help. Then try one.
+tx03S3|It did not work? That is normal. Go to another solution, and share what you learned.
+tx03Idea|Heroes are not born as heroes. They try, and they learn.
+tx03Use|These plants are dry, and the hose has a hole. Which plan would the hero choose?
+tx03UseNo|More water runs out of the same hole. What is the cause of the problem?
+tx03UseYes|Yes. He fixes the cause, and then he checks if it worked.
+tx03Fresh|The ball rolls through a hole in the net. Which plan would the hero choose?
+tx03FreshNo|The hole is still there. What is the cause of the problem?
+tx03FreshYes|Right. Fix the cause, then test it.
+tx03Means1|The school asks who the real hero is.
+tx03Strips|Two parts: what he sees in a problem, and what he finds.
+tx03Means2|Now write the steps for solving a problem, in your own way.
+tx03Later|Tell about a problem at school or at home, and how you solved it.

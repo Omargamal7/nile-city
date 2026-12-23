@@ -1,0 +1,15 @@
+ss11Guess|Egypt is building some very big projects. What are they for?
+ss11Fish|In Kafr El-Sheikh there are huge ponds full of fish. They are there to feed people in Egypt, and to sell the extra fish to other countries.
+ss11Canal|In 2015 a new lane was dug beside one part of the Suez Canal. Now ships can sail both ways at once, and the trip takes less time.
+ss11CanalQ|Ships from the whole world use it. It joins the Mediterranean Sea and the Red Sea. What is it?
+ss11CanalNo|The Nile is a river. Which one did people dig between two seas?
+ss11CanalYes|Yes. The Suez Canal joins the two seas.
+ss11FishQ|Which project raises fish in Kafr El-Sheikh?
+ss11FishNo|Benban makes electricity from the sun. Which name stood beside the fish?
+ss11Done|Right. Birket Ghalioun is the big fish farm.
+ss11Fresh|Which project lets ships sail both ways at once?
+ss11FreshNo|That one is for fish. Which name belongs to the ships?
+ss11FreshYes|Yes. The new Suez Canal, since 2015.
+ss11Means|The sheet asks for the project that raises fish in Kafr El-Sheikh.
+ss11Strips|One name is enough.
+ss11Later|Number one on the map is a waterway. Ships from the whole world use it. What is its name?

@@ -1,0 +1,16 @@
+tx08Guess|The match is over. One hand helps another. Are these two on the same team?
+tx08Try|They play for different teams, and he helps him up anyway.
+tx08S1|The poet Issa Al-Naouri calls to his brother. But he means every person in the wide world.
+tx08S2|I hold out my hand, he says. Shake it, and you will feel my heart beat with love.
+tx08S3|We came into this world to live together like brothers, and to help each other.
+tx08Idea|When we treat a stranger like family, our world becomes like Paradise.
+tx08Use|A visitor comes to lunch and knows nobody. What would the poet want you to do?
+tx08UseNo|He still stands there alone. What does the poet do with his hand?
+tx08UseYes|Yes. A stranger came in, and now he has friends.
+tx08Fresh|A man you do not know drops his oranges. What would the poet want you to do?
+tx08FreshNo|The poet calls people brother even when he does not know them. What would you do for a brother?
+tx08FreshYes|Right. You helped him like a brother.
+tx08Means1|The school asks why we came into this world, in this poem.
+tx08Strips|Two short parts: how we live, and what we do together.
+tx08Means2|What could happen if we do what the poet asks?
+tx08Later|What is the main idea of the poem? Say it in your own words first.

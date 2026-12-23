@@ -1,0 +1,16 @@
+tx01Guess|The gate to the river is shut. Who needs this water: the wheat, your bottle, or both?
+tx01Try|The water runs to the wheat, and that becomes your bread. It also runs through the water works, and fills your bottle.
+tx01S1|The text says that the Nile gives Egyptians a drink and waters their fields. They called it a gift.
+tx01S2|But today the river is in danger. Some people throw waste into it.
+tx01S3|Imagine that the Nile could talk. It would ask us to be its friends and keep its water clean.
+tx01Idea|When we protect the Nile, we protect our drink and our food.
+tx01Use|The wind blows a wrapper towards the water. What keeps the river clean?
+tx01UseNo|The wind does not listen. The wrapper is in the water now. What could stop it?
+tx01UseYes|Yes. In the bin, it can never reach the water.
+tx01Fresh|The bucket is full and the tap is still running. What does a friend of the Nile do?
+tx01FreshNo|A bigger bucket fills up too. How can we stop wasting water?
+tx01FreshYes|Right. Not one drop is wasted.
+tx01Means1|The school asks why the Nile is important to Egyptians.
+tx01Strips|Two short parts. Think of the bottle, then of the wheat.
+tx01Means2|Now say what puts the Nile in danger, and why.
+tx01Later|The sheet asks for the danger that threatens the Nile. Write it without help first.

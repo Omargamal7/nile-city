@@ -1,0 +1,55 @@
+# The whole page (midterm/build/index.html): Film Studio, Nile Diner and Rescue Egypt report answers and pay coins, a framed game opens and saves
+# through door.js, a round from a lesson leads to its school question, and one backup brings everything back in an empty browser.
+#   python midterm/qa/coretest.py [pictures-folder]     needs the full build and a server on port 3000 for midterm/build
+import os,sys,json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+pics=Path(sys.argv[1]) if len(sys.argv)>1 else None
+if pics:pics.mkdir(parents=True,exist_ok=True)
+URL=os.getenv('NILE_URL','http://127.0.0.1:3000/')+'index.html'
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--disable-features=IsolateSandboxedIframes'])
+ def fresh(w=390,h=664):
+  p=b.new_context(viewport={'width':w,'height':h},has_touch=True).new_page();p.set_default_timeout(8000)
+  p.on('pageerror',lambda e:print('ERROR',e));p.on('console',lambda m:m.type=='error' and print('CONSOLE',m.text[:200]));p.goto(URL,timeout=60000);return p
+ p=fresh();ev=p.evaluate;shot=lambda n:pics and p.screenshot(path=str(pics/(n+'.png')))
+ coins=lambda:ev('clubBank.coins')
+ # Film Studio: a wrong pick, then the right one; the second scene right at once
+ ev('start(0)');p.wait_for_timeout(1300);ev("[...document.querySelectorAll('#takes button')].find(b=>b.getAttribute('onclick').startsWith('take(2')).click()");p.wait_for_timeout(500);shot('film-wrong')
+ assert p.locator('.asks').count()==1
+ ev("[...document.querySelectorAll('#takes button')].find(b=>b.getAttribute('onclick').startsWith('take(0')).click()");p.wait_for_timeout(900);shot('film-right');assert coins()==0,coins()
+ p.click('#next');p.wait_for_timeout(1300);ev("[...document.querySelectorAll('#takes button')].find(b=>b.getAttribute('onclick').startsWith('take(0')).click()");assert coins()==5,coins()
+ # Rescue Egypt: a miss, then the crossing
+ ev('start(2)');p.wait_for_timeout(1300);ev("local.n=local.target[0]===28?27:28;local.e=local.target[1]===30?29:30;updateMap()");p.click('#fly');p.wait_for_timeout(900);shot('pilot-miss')
+ ev("local.n=local.target[0];local.e=local.target[1];updateMap()");p.click('#fly');p.wait_for_timeout(2000);shot('pilot-hit');assert p.locator('.crate').count()==1 and coins()==5
+ # Nile Diner: a whole order without a mistake
+ ev('start(1)');p.wait_for_timeout(1300);meal=ev("Array.from({length:64},(_,j)=>[0,1,2,3,4,5].filter(k=>j&(1<<k))).filter(a=>!orderCheck(id,a))[0]")
+ for k in meal:p.click(f'[data-dish="{k}"]');p.wait_for_timeout(120)
+ shot('cafe-fly');p.wait_for_timeout(500);p.click('#ring');p.click(f"[data-amount=\"{ev('local.bill')}\"]");p.click(f"[data-amount=\"{ev('local.o[1]-local.bill')}\"]");p.wait_for_timeout(500);shot('cafe-served');assert coins()==10,coins()
+ # From a lesson
+ ev("()=>{window.gone=0;clubCore({game:'pilot',back:()=>gone='back'},()=>gone='school')}");shot('pilot-lesson');assert ev('seq.length')==5
+ for _ in range(5):
+  ev("local.n=local.target[0];local.e=local.target[1];updateMap()");p.click('#fly');p.wait_for_selector('#next');p.click('#next')
+ p.click('#coreSchool');assert ev('gone')=='school' and ev('corePart')is None
+ ev("clubCore({game:'film',back:()=>gone='back'},()=>0)");p.click('.scene .intop .link');assert ev('gone')=='back'
+ # A framed game: from its story screen, with its own record
+ ev("houseGo('kit')");p.wait_for_timeout(700);f=[x for x in p.frames if x!=p.main_frame][-1];f.click('.sport');f.click('.next');f.wait_for_timeout(1300);f.click('.tile[data-k="1"]');p.wait_for_timeout(300);shot('kit')
+ assert coins()==15 and ev("Object.keys(shelf().tryouts.runs.kit.items).length")==1,coins()
+ p.click('.matchbar .link');assert p.locator('.clubGrid').count()==1
+ # The clubhouse: from the home page, a chicken into the garden, a mission's Play button into its game, the strip and the toast there
+ ev('home()');p.click('.pHouse');shot('house');assert ev("clubBank.left('chicken')")==1 and ev("clubBank.set('garden:4,4','chicken')")
+ p.click('.hNav .hTab:nth-child(3)');p.wait_for_timeout(400);shot('garden');p.click('.hNav .hTab:nth-child(2)');shot('missions');n=p.locator('.hMCard').count();assert 3<n<20,n
+ ev("houseSetMFilter('kit')");p.locator('.hMCard button',has_text='Play').first.click();p.wait_for_timeout(700);assert p.locator('.matchbar .houseStrip').count()==1;shot('strip')
+ assert ev("(()=>{const r=document.querySelector('.matchbar').getBoundingClientRect(),s=document.querySelector('.houseStrip').getBoundingClientRect();return r.height<=64&&s.right<=innerWidth&&s.left>=0})()"),'strip'
+ ev('home()')
+ # One backup for everything
+ ev('notebook()');ev('transfer(false)');text=p.input_value('#backup');shot('backup');assert text.splitlines()[-1].startswith('NC2-0 ')
+ with p.expect_download() as d:p.click('#commit')
+ assert Path(d.value.path()).read_text()==text
+ old='NC1-0 '+json.dumps(ev('data()'));Path('/tmp/nile-backup.txt').write_text(text)
+ q=fresh(1024,768);q.evaluate('transfer(true)');q.fill('#backup',text[:-9]);q.click('#commit');assert 'Nothing was changed' in q.inner_text('#cpmsg'),q.inner_text('#cpmsg')
+ q.set_input_files('#backupFile','/tmp/nile-backup.txt');q.wait_for_function("document.querySelector('#commit').textContent.startsWith('Yes')");print(q.inner_text('#cpmsg'));q.click('#commit')
+ same="()=>JSON.stringify([data(),shelf()])";assert q.evaluate(same)==ev(same);q.reload();assert q.evaluate(same)==ev(same)
+ q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==15
+ print('core games, framed game, lesson round and backup: ok')
+ b.close()

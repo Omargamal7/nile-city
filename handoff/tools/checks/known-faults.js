@@ -28,15 +28,7 @@ const say = (fault, what, seen) => console.log(`${fault ? 'FAULT' : 'OK   '} | $
   const errors = p.errs.length
   await p.close()
   const q = await openPage({ url: 'Nile-City-Two-Lessons.html' })
-  for (const [k, name] of [['a', 'the pair'], ['w', 'weather and climate']]) {
-    const tries = await q.page.evaluate(k => {
-      const d = pilotData(k); Object.assign(d, { pos: 0, tries: {}, done: {}, support: {} }); delete d.finished; delete d.reviewed
-      for (const i of [0, 3, 4, 6, 7, 8, 9]) { pilotStart(k, i); pilotCheck(1) }
-      return Object.values(pilotData(k).tries).map(t => t.right)
-    }, k)
-    const right = tries.filter(Boolean).length
-    say(right > tries.length / 3, `Always tapping answer 2 in "${name}" should not look like knowing it`, `${right} of ${tries.length} right at the first try`)
-  }
+  // Both old explanations are gone. The lessons have their own tests: midterm/qa/pairtest.py and lessontest.py.
   const start = await q.page.evaluate(() => { home(); return document.getAnimations().filter(a => a.playState === 'running').map(a => a.animationName) })
   console.log('INFO  | movements running on the home screen of the two lessons |', start.length, [...new Set(start)].join(', '))
   console.log('errors', errors + q.errs.length)

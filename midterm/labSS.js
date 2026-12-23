@@ -44,7 +44,7 @@ const ssLabLessons = {
     prompt: 'Your club plays outside. Look at one day, then zoom out.',
     choices: [
       ['Today','اليَوْم','الطَّقْسُ مُمْطِرٌ اليَوْمَ.','It’s raining today. Pack a raincoat for the match. One day tells you about the weather.'],
-      ['Many years','سَنَوَات كَثِيرَة','المُنَاخُ هُنَا جَافٌّ عَادَةً في الصَّيْفِ.','Imagine the club’s records show summers are usually dry. That long pattern describes the climate. It helps you plan summer camp.']
+      ['A whole season','فَصْلٌ أَوْ سَنَةٌ','المُنَاخُ هُنَا جَافٌّ عَادَةً في الصَّيْفِ.','Imagine the club’s records for the whole summer. Almost every day is dry. A long time, like a season or a year, tells you about the climate. It helps you plan summer camp.']
     ]
   },
   7: {

@@ -1,0 +1,16 @@
+ar06Guess|When does the farmer water the field? The last word knows.
+ar06When|This word tells when. Change it, and watch the sky.
+ar06Where|This word tells where. Change it, and watch the boy.
+ar06TapWhen|The tourists travel to Aswan. When? Tap the word that tells you.
+ar06Ask1|Ask when. Which word answers?
+ar06Aswan|Aswan is where they go. Now ask: when do they go?
+ar06Yes1|Yes. In winter.
+ar06TapWhere|Where is the bus stop? Tap the word that puts it there.
+ar06Ask2|That is the thing itself. Which word puts it in its place?
+ar06Square|The square is another thing. Which word says where the bus stop is?
+ar06Done|It tells when or where, so it gets the line on top.
+ar06Fresh|The father comes back from work. When? Tap the word that tells you.
+ar06Means|Take out a word for when, and explain it.
+ar06Means2|Now take out a word for where.
+ar06Strips|Three small parts: the word, its job, and its sign.
+ar06Later|The sun rises on his land. Take out the word that tells when.

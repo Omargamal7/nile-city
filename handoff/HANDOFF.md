@@ -11,7 +11,7 @@ He can close the game, explain the idea in his own words, use it in a new situat
 | README.md, build.py | Codex's build guide. Run `LC_ALL=C.UTF-8 python3 build.py --verify-17` first: it recreates the full game at midterm/build/index.html |
 | ROADMAP.md | The agreed roadmap, the eight steps and the two pilot briefs. It wins if this file disagrees |
 | Nile-City-Two-Lessons.html | The two explanation pilots alone |
-| midterm/ | Editable lessons, question bank, 1,442 audio clips, revision sheets and key |
+| midterm/ | Editable lessons, question bank, 1,433 audio clips, revision sheets and key |
 | Nile-City-Club-Grade-5.html | The 15 games, merged into one file |
 | handoff/original-games/agy/ | Separate originals of 8 games, from before the merge |
 | handoff/original-games/tryouts/ | Source of 4 games (Egypt Craft, Time Glitch, Kit Room, Word Mine), from before the merge |
@@ -61,7 +61,7 @@ Codex proposed this order for every lesson and the owner agreed. The two pilots 
 7. School connection: the real revision-sheet question
 8. Do I remember? A fresh situation on a later day
 
-The method is not settled until the pilots are refined, animated and tried with the child. Do not roll it out to other lessons before that.
+The method is not settled until the pilots are refined, animated and tried with the child. (Changed by the owner on 23 December: the other lessons do not wait for the trial. They follow the weather lesson, see `lessons-list.md`. What the trial shows is then corrected in all of them.)
 
 23 December: the final storyboards keep this order. Steps 1 to 6 are three short screens, step 7 comes after the matching game, step 8 on another day. The gaps below are still in the game. The storyboards answer each one.
 

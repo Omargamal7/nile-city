@@ -1,19 +1,26 @@
 # Resume here
 
-For an agent who has never seen the conversation. Written on 23 December 2026, when both storyboards were finished.
+For an agent who has never seen the conversation. Updated on 23 December 2026, 22:50 Cairo: all 37 lessons and all 15 games are done, with the clubhouse (Checkpoint 24).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
-**Where the work lives:** this private GitHub repo. Everything below is on the branch `checkpoint-20`, and on `main` once the owner has merged its pull request. **If there is no `handoff/tools/` folder, you are on the old `main`: switch to `checkpoint-20` before you do anything.**
+**Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` since the evening of 23 December (Checkpoint 24). **If there is no `midterm/pair.js`, you are on a version from before it.**
 
 ## Goal
-A full review of Nile City, animation first. **The game must not change until the owner says go.** The learner is about ten, thinks in English and is weak in school Arabic. The owner wants, in this order:
-1. Two final storyboards for the explanations: المثنى and الطقس والمناخ. **Done.**
-2. A plan for animating the 15 games, with one shared style. **Not started. The owner must say continue first.**
-3. The first three changes, and what the owner must decide.
+The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
+1. Build the Arabic pair lesson, المثنى. **Built. The owner approved the Arabic on 23 December.**
+2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Built on 23 December, all of it.**
+3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **All 37 built.** No stop for the child's trial, no stop between lessons.**
+4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
+5. **The games stage, open since 23 December, 21:33 Cairo.** A lesson with a matching game opens it at its own questions. The games are repaired and show why an answer is right. Missions, a clubhouse and a block garden reward him.
 
 ## Finished
 | What | Where |
 |---|---|
+| **The Arabic pair lesson**, playable. It has three short screens, a door into Kit Room, the school question, and a check on another day | `midterm/pair.js`, `pair.css`, `pairArt.js`. Its test: `midterm/qa/pairtest.py` |
+| **The weather and climate lesson**, playable, with its door into Match Weather | `midterm/lessons/ss03-weather/`. Its tests: `midterm/qa/lessontest.py ss03`, `midterm/qa/doortest.py ss03` |
+| A small lesson about day and night. The owner listened to its recordings on 23 December: good | `midterm/lessons/ss03b-daynight/` |
+| **All the other lessons**: Arabic rules, spelling and writing (`ar01` to `ar10`), Social Studies (`ss01` to `ss11`) and the 12 texts (`tx01` to `tx12`) | `midterm/lessons/`, one folder each. The list: `handoff/lessons-list.md` |
+| Small links to the pair lesson on Arabic exam pages 13 and 17 | `midterm/revision.js` |
 | **The two final storyboards** | `review/final-storyboards.md` |
 | Every spoken line, and every Arabic phrase with its source | `review/final-voice-lines.json`, `review/final-arabic-list.json` |
 | What the reviewers changed and why, in plain words | `review/what-the-reviewers-changed.md` |
@@ -25,33 +32,55 @@ A full review of Nile City, animation first. **The game must not change until th
 | Check-in ZIPs, sent | `CHECKPOINTS.md` |
 
 ## Left
-1. **The games plan.** For each game: what is fun now, what is boring, what to animate, which lesson it practises. Then one plan with one shared style. A script is ready in `review/next-stage/games-workflow.js`, but **do not run it as it is**: it starts eight agents on Max. Its questions for each game are worth reusing.
-   - **Propose a smaller version first:** the five games that follow the two explanations. These are Kit Room, Word Mine, Plural Crafting, Penalty Shootout and Match Weather.
-   - Before any run with more than one agent, tell the owner how many agents, which effort level and why. Then wait for a yes.
-2. The first three changes, the owner's decisions, and a plain-language summary.
-3. Then stop again. Building needs its own go.
+1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
+2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
+3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 24.
+4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
+5. The child tries the lessons, on his own devices, and again on another day.
 
 ## Exact next step
-**Wait for the owner's “continue”.** Suggested setting for the next stage: effort High, Ultracode off. One agent can play five games and write one plan in one style. Several agents help only if the owner wants all 15 games at once. Post a check-in before and after it.
+The owner may hand the work to another Claude (Duet) when the usage runs out. Everything is pushed after each step, so start from the newest commit of `cli/project-thread-dj7p8n` (pull request 2). `git log` says which of these steps are done.
+
+1. **Done on 23 December:** the tests of all lessons, the full check of the game (543 tasks, 15 games, every recording), Checkpoint 23, and both rounds of findings (`handoff/review/check-decisions.md`).
+2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 24: 339 recordings, about 20 minutes). Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
+3. **The owner tries the game on the real devices.** The full game is one page of 110 MB. In Chromium on a computer slowed down six times it opened in 14 seconds, and the page with the lessons alone (30 MB) in 5. Nobody has tried it on the Lenovo tablet. If it is slow there, use the lessons page, or make the recordings smaller.
+4. **The child's trial.** What it shows is corrected in all lessons.
+5. **The games stage is built.** All 15 games (`midterm/games/`, `midterm/coreGames.*`), the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), and a door from every lesson that has a matching game (`midterm/door.js`). Every game has a picture that shows why an answer is right. In Match Weather, Era Draft, Build-a-Baller and Team Doctor it is chosen by the question's id, so a new question needs its own row there. Left:
+   - Nothing to build. The explanations of the games were checked against the books (`review/check-decisions.md`, third round).
+   - Waiting for the owner: steps 2, 3 and 4 above, and the two questions under “Open” (third tablet, map lesson).
+
+## Who holds which branch
+| Branch | Who | What |
+|---|---|---|
+| `main` | | **Everything.** The owner asked for the merge on 23 December, 22:38 Cairo. Start new work from here |
+| `cli/project-thread-dj7p8n` (pull request 2) | Claude | Merged into `main` |
+| `antigravity/social-studies`, `antigravity/clubhouse`, `antigravity/games-plan` | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
+| `chatgpt/arabic-texts`, `chatgpt/lesson-check`, `chatgpt/games` | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |
+| `gemini/text-check`, `gemini/missions`, `gemini/facts` | Gemini | Finished and joined. Findings: `handoff/checks-texts/` and `handoff/built/facts.md` |
+
+The drafts, findings and plan are history. The lessons and games were corrected after them: what was changed is in `review/check-decisions.md`. Never copy a lesson from a draft.
 
 ## The owner's rules
-- **The game stays unchanged** until the owner says go. Write only in `handoff/`, and in `CLAUDE.md` and `ROADMAP.md` when a rule changes.
-- **Stop before each new stage,** and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
-- **One agent where one is enough.**
+- **The owner's go for the games** came on 23 December, 21:33 Cairo, and at 21:38: “you can take any decision you want, since it's gonna be on a branch”. The Arabic question bank and Exam Mode stay as they are.
+- **Stop before each new stage** (not between the lessons: the owner lifted that on 23 December), and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
+- **Three tools, never the same file** (23 December): `handoff/split/the-split.md`. Claude itself works as one agent in one thread. For more, say how many, which effort level and why, and wait for a yes.
+- **Merging into `main` is the owner's word each time.** The last one: 23 December, 22:38 Cairo, for Checkpoint 24. Claude takes the finished folders of the other tools into its own branch, after checking them.
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
-- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-21.zip`. Never overwrite one. During the review pack only the new files in `handoff/` and the test scenes. Once building starts, pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
+- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-25.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
 - **The explanations:** pure explanation before the games, never a 16th game. The core idea in 3 screens or fewer and about 2 minutes. Animated, and every movement teaches. The Arabic grows step by step. They lead to him writing the school answer. The school question and the next-day check come after the game. Cut what does not teach the one idea.
 - **He must never get stuck.** Two fresh tasks at most. Then the answer with its reason, the door opens, and it is saved as “with help”. Tapping without thinking never counts as “alone”.
-- **No coins, shop, characters or rooms yet.**
+- **Only the games pay.** No coins in lessons or Exam Mode. Nothing he has can be lost, no chance boxes, no deadlines.
 - **Sources, in order:** the revision sheet and its key, then the Ministry book, then the answer guide as support only. Never add the guide's questions to Exam Mode. If they disagree, list it and ask. Never choose silently.
 - **Weather and climate:** weather is a short time (a day, a week or a month). Climate is a long time (a season or a year). Teach “short time” and “long time” in the sheet's wording. Never mark “a season or a year” as wrong. Keep the wall. Never say climate must be “many years”. Say the longer we record, the clearer the pattern. Match Weather's definition stays.
+- **His devices:** Nothing Phone 2, Lenovo Tab M10 HD (2nd Gen), one more 10-inch tablet (model to come) and a MacBook Air 6,2 that runs Linux. Android and Linux only, in Chrome. No macOS, Safari, iPhone or iPad.
+- **The door opens the matching part of the game.** From the menu he plays the whole game.
 - **«المديرين» is read as two.** The question bank stays exactly as it is.
 - **The pair lesson comes before page 17** and teaches only the pair. The masculine plural is a later question for the owner.
 - **No guessing.** Every claim needs a file, a page, a test or an official or community source. Mark what cannot be confirmed. Never invent Arabic or a school answer.
 - **A library,** if one is ever chosen: check its current documentation with Context7, confirm that its licence allows this use, and bundle it so the game works offline.
 - **Private:** nothing about the family sent to outside services. In Film Studio write "the lead character".
-- **GitHub:** save work on a branch and open a pull request. Do not merge it. The owner does that.
+- **GitHub:** save work on a branch and open a pull request. Do not merge it unless the owner asks for it.
 - **Plain, short language** for the owner.
 
 ## Main decisions so far
@@ -61,15 +90,11 @@ A full review of Nile City, animation first. **The game must not change until th
 - **The wall:** one whole season, one square for each day.
 - **Long form for the written answer:** «وعلامة نصبه الياء». The Arabic sheet prints that pattern itself on p. 22.
 
-## For the build, when the owner says go
-“Changes in today's files that this plan needs” in `review/final-storyboards.md` lists them. One of them: `midterm/pilot.js` links the pair lesson to `ar18` today, and it must be `ar17`.
-
-## Open, for the owner or a teacher
-- The eight questions at the end of `review/final-storyboards.md`.
-- The teacher confirms that «المديرين» means two.
-- Five new Arabic recordings need a person to read or approve them.
-- One older doubt from `review/claude-review.md`, section 5: are these “Term 1 revision” files the intended papers?
-- Nothing was tested on a real phone, on Safari or with the child. Page 76 of the Ministry Arabic book was checked by the owner, not by me.
+## Open
+- A map lesson for all the places on pages 1 and 2 of the Social Studies sheet: the owner decides.
+- The owner's answers to the storyboard questions are in the note above them in `review/final-storyboards.md`. Question 5 is asked in the trial. Questions 6 and 7 come later.
+- The model of the third tablet.
+- **Nothing was tested on a real phone or tablet, or with the child.** All tests ran in Chromium on Linux, at the sizes of phones, tablets and laptops. Page 76 of the Ministry Arabic book was checked by the owner, not by me.
 
 ## Do not use
 `review/test-scenes/test-scene-2.html` is out of date. For 1.8 seconds it shows a wrong Arabic sentence, and it still says climate is many years. Do not show it to the child. Do not finish the repair in `review/test-scenes/repair/` either: the real scenes are built from the final storyboards. The repaired letters and sound are in `tools/samples/thanks-scene.html`, tested on a computer only. An adult should open that file on his phone and tablet first. It is not for the child: its words and times are from a draft.
