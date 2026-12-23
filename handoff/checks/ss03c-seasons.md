@@ -1,21 +1,19 @@
 # ss03c-seasons
 
-Checked: school questions, printed answers, choices, Arabic wording (excluding vowel marks), English meaning, static art, coverage. Textbook pp. 24–25 not checked (local checkout has no HEAD).
-Pages opened: Social-Studies.pdf pp. 4–6 and matching key pages. Actual audio not checked.
+Reviewed against the read-only nile-latest snapshot, round 2 (2026-12-23). Existing sheet/key PDFs are byte-identical to the first-round copies. Checked: school questions and choices (target items) · answers (key or grammar rule) · facts (cited Ministry pages) · Arabic and meaning (source text) · missing (target/related items, not exhaustive). Actual recorded audio not checked.
+
+Pages opened visually: Social-Studies.pdf and matching Social-Studies-Key.pdf 4, 5, 6 (first-round sheet images; unchanged); B01 ministry Social Studies printed 24, 25 (PDF page = printed + 1, verified from page footers). No official Arabic sheet key.
+
+## Ministry verification
+Pp. 24–25 confirm all four dates exactly as coded (21 Dec, 21 Mar, 21 Jun, 23 Sep), the perpendicular-light latitudes, annual revolution and khamasin effects. The school dates are correct as curriculum, not an active doubt. The reverse winter fact (sheet p. 6 Q6(5)) is explicitly voiced in ss03cWinter and ss03cPutYes, so it is covered even without an identical recall prompt.
 
 ## Wrong
-
-None confirmed against the sheet/key. The answer strips for Earth's revolution and khamasin winds and the Capricorn answer match pp. 4–6.
+Nothing found.
 
 ## Doubtful
-
-| Where | Concern | Suggested clarification |
-|---|---|---|
-| en.txt ss03cGuess, ss03cDone; lesson.js listen | “The Earth moved” / revolution is presented as the mechanism of the seasons without saying the axis stays tilted. The art depicts the tilt but the spoken explanation omits the causal link. | Explicitly link the 23.5° tilt, revolution and changing angle of sunlight. Keep the exam answer تعاقب الفصول الأربعة unchanged (key p. 5 Q6(1)). |
-| lesson.js year.date | Dates are presented as exact fixed annual start dates. Astronomical solstices/equinoxes can vary slightly; the lesson may intentionally follow the school convention. | Retain school dates if verified in the textbook, but mark them as usual dates if describing astronomy. Book not checked. |
+Nothing found.
 
 ## Not explained yet
+Nothing found.
 
-| Sheet item | Gap |
-|---|---|
-| p. 6 Q6(5) | The learner hears and selects the Tropic of Capricorn for winter, but does not independently produce the reverse written answer يحل فصل الشتاء when given the perpendicular-sunlight condition. The underlying fact is taught; this is a recall-format gap. |
+No lesson implementation changes. Counts reflect active findings only; previously corrected wording is not counted.
