@@ -7,3 +7,4 @@ None confirmed within the checked sources. This is not a complete sign-off: the 
 |---|---:|---:|---:|---|
 | pair | 0 | 2 | 1 | Partial; see individual report |
 | ss03-weather | 0 | 1 | 0 | Partial; see individual report |
+| ss03b-daynight | 0 | 0 | 0 | Partial; see individual report |
