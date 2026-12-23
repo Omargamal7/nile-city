@@ -1,0 +1,65 @@
+// Wild plants & animals. Sheet: page 6 Q7 #1 (النبات الطبيعي), page 5 Q5 #7 (المحميات الطبيعية), page 4 Q4a #3 (البردي). Book: pp. 30–33.
+const box=(view,body)=>pairKit.box(view,body,'aria-hidden="true"')
+const stage=L=>L.full(skyBg)+
+ L.piece('wild',box('0 0 560 300',wildSide),[280,0,560,300],{shown:false})+
+ L.piece('farm',box('0 0 560 300',farmSide+splitLine),[280,0,560,300],{shown:false})+
+ L.piece('grown',box('0 0 560 300',growPlants),[280,0,560,300],{shown:false})+
+ L.piece('wildTag',box('0 0 560 300',wildTag),[280,0,560,300],{shown:false})+
+ L.piece('life',box('0 0 560 300',gazelle+bird+fish),[280,0,560,300],{shown:false})+
+ L.piece('shield',box('0 0 560 300',reserveShield),[280,0,560,300],{shown:false})+
+ L.piece('safeTag',box('0 0 560 300',safeTag),[280,0,560,300],{shown:false})+
+ L.piece('scroll',box('0 0 560 300',paperScroll+papyrus(120,240,1.15)+papyrus(440,240,1.15)),[280,0,560,300],{shown:false})
+
+lesson({id:'ss04',order:206,subject:'ss',title:'Who planted the wild reeds?',label:'النباتات الطبيعية والحيوانات البرية',page:'ss6',
+ cover:()=>box('0 0 560 300',skyBg+growPlants+gazelle+bird+fish+reserveShield),
+ asks:{guess:'Who planted the wild reeds',wild:'What a wild plant is',safe:'Why build nature reserves',paper:'Wild plant used for paper'},
+ names:{farmer:'A farmer planted them',crop:'Farm crops',malls:'To build shops',wheat:'Wheat'},
+ listen:'Wild plants grow on their own without human help; nature reserves protect rare wildlife from dying out.',
+ screens:{
+  async see(L){
+   L.screen(1,stage(L));L.show('wild',1);L.show('farm',1)
+   await L.choose('guess',L.buttons({farmer:'A farmer planted them',alone:'Nobody — grew alone'}),'alone',{ask:'en-ss04Guess',free:true})
+   L.next('See how '+icon('next',19),()=>L.to('grow'))
+  },
+  async grow(L){
+   L.screen(2,stage(L))
+   const sprout=()=>L.play('en-ss04Grow',{before:()=>{L.show('grown',0);L.show('wildTag',0);L.show('life',0);L.show('shield',0);L.show('safeTag',0)},cues:[[300,()=>{L.show('grown',1);L.show('wildTag',1)}]]})
+   const protect=()=>L.play('en-ss04Safe',{before:()=>{L.show('grown',1);L.show('wildTag',0);L.show('life',1);L.show('shield',0);L.show('safeTag',0)},cues:[[400,()=>{L.show('shield',1);L.show('safeTag',1)}]]})
+   L.next('Let them grow',()=>L.run(async()=>{
+    L.next();await sprout()
+    L.lines(L.ar('النبات الطبيعي')+'<p class="pkEn on">Grows on its own, with no farmer.</p>')
+    await L.play('ar-ss04Wild',{lead:200,tail:200})
+    L.next('Protect wildlife',()=>L.run(async()=>{
+     L.next();await protect()
+     L.lines(L.ar('المحميات الطبيعية')+'<p class="pkEn on">Safe places for rare plants and animals.</p>')
+     await L.play('ar-ss04Res',{lead:200,tail:200})
+     L.say('<b>Wild life grows alone — reserves keep it safe!</b>')
+     L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await sprout();await protect()}))
+    }))
+   }))
+   L.say('No farmer here. Let nature grow.')
+  },
+  async use(L){
+   L.screen(3,stage(L));L.show('grown',1);L.show('life',1)
+   await L.choose('wild',L.buttons({wild:'Grows on its own',crop:'Planted by a farmer'}),'wild',{ask:'en-ss04WildQ',wrong:'en-ss04WildNo'})
+   await L.play('en-ss04WildYes');L.show('shield',1)
+   await L.choose('safe',L.buttons({save:'Protect rare wildlife',malls:'Build more shops'}),'save',{ask:'en-ss04SafeQ',wrong:'en-ss04SafeNo'})
+   await L.play('en-ss04Done')
+   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+  },
+  async fresh(L){
+   L.screen(3,stage(L));L.show('scroll',1)
+   await L.choose('paper',L.buttons({pap:'<span lang="ar" dir="rtl">البردي</span>',wheat:'Wheat'}),'pap',{ask:'en-ss04Fresh',wrong:'en-ss04FreshNo'})
+   await L.play('en-ss04FreshYes')
+   L.next('The school question '+icon('next',19),()=>L.finish())
+  }
+ },
+ school:[
+  {page:6,lines:['السؤال السابع : ما المقصود بالمصطلحات التالية :','١- النبات الطبيعي .'],hear:'ar-ss04Ask',mean:'en-ss04Means',intro:'en-ss04Strips',
+   strips:[['هو الذي ينمو تلقائياً','it grows on its own','ar-ss04A'],['دون تدخل الإنسان','without human help','ar-ss04B']],
+   names:['How it grows','Without whom'],source:'The school’s printed key, page 6.'}
+ ],
+ later:{page:5,lines:['٧- أهمية المحميات الطبيعية ؟'],mean:'en-ss04Later',
+  strips:[['لحماية الحيوانات والنباتات','to protect animals and plants','ar-ss04L1'],['والطيور والأسماك المهددة بالإنقراض','birds and fish threatened with extinction','ar-ss04L2']],
+  names:['Protects what','From what'],ticks:['named what it protects','said threatened with extinction'],source:'The school’s printed key, page 5.'}
+})

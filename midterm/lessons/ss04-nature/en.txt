@@ -1,0 +1,15 @@
+ss04Guess|Look beside the Nile bank. Nobody dug a farm row here. Who planted those wild reeds?
+ss04Grow|Wild plants grow all by themselves, with no farmer and no watering can. Some, like papyrus, even made ancient Egyptian paper.
+ss04Safe|Today, over-hunting and drought threaten rare wildlife. Nature reserves put a safe shield around rare plants, animals, birds, and fish.
+ss04WildQ|What makes a plant a wild natural plant?
+ss04WildNo|If a farmer planted and watered it, it is a farm crop. Wild plants grow by themselves.
+ss04WildYes|Yes, wild plants grow on their own without human help.
+ss04SafeQ|Why does Egypt build nature reserves?
+ss04SafeNo|Shops can put wildlife in danger. Reserves keep rare plants and animals safe from disappearing.
+ss04Done|Nice work. You know wild plants and why reserves matter.
+ss04Fresh|Which wild Nile plant did ancient Egyptians use to make paper?
+ss04FreshNo|Wheat is farmed for bread. Look at the tall Nile reeds beside the scroll.
+ss04FreshYes|Yes, papyrus made ancient Egyptian paper.
+ss04Means|The school asks what natural wild plants are.
+ss04Strips|Write the answer in two short strips.
+ss04Later|The sheet asks why nature reserves matter. Write what they protect and why.
