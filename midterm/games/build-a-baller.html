@@ -712,18 +712,243 @@
       animation: gentlePulse 2s ease-in-out infinite;
     }
 
+    /* ========== Post-answer bone / joint / muscle why-animations ========== */
+    @keyframes babNod {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-6deg); }
+      70% { transform: rotate(4deg); }
+    }
+    @keyframes babBreath {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.09, 1.05); }
+    }
+    @keyframes babWaistBend {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+    @keyframes babElbowBend {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(-30deg); }
+    }
+    @keyframes babShoulderSpin {
+      0% { transform: rotate(0deg); }
+      35% { transform: rotate(-18deg); }
+      75% { transform: rotate(16deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes babWristFlex {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-22deg); }
+      75% { transform: rotate(18deg); }
+    }
+    @keyframes babKneeBend {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(22deg); }
+    }
+    @keyframes babAnkleFlex {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-16deg); }
+      75% { transform: rotate(12deg); }
+    }
+    @keyframes babSpineWave {
+      0%, 100% { transform: translateX(0); }
+      35% { transform: translateX(-3.5px) rotate(-2deg); }
+      70% { transform: translateX(3.5px) rotate(2deg); }
+    }
+    @keyframes babWhyPulse {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 0.48; }
+    }
+    @keyframes babPullSlide {
+      0% { transform: translateX(6px); opacity: 0.4; }
+      50% { transform: translateX(-6px); opacity: 1; }
+      100% { transform: translateX(6px); opacity: 0.4; }
+    }
+
+    #partSkull.why-move { transform-origin: 155px 78px; animation: babNod 1.1s ease-in-out 2; }
+    #partRibs.why-move { transform-origin: 155px 148px; animation: babBreath 1.05s ease-in-out 2; }
+    #partWaist.why-move { transform-origin: 155px 226px; animation: babWaistBend 1.15s ease-in-out 2; }
+    #partBalanceForearm.why-move { transform-origin: 76px 178px; animation: babElbowBend 1.0s ease-in-out 2; }
+    #partShootArm.why-move { transform-origin: 202px 122px; animation: babShoulderSpin 1.3s ease-in-out 2; }
+    #partShootHand.why-move { transform-origin: 284px 104px; animation: babWristFlex 0.95s ease-in-out 2; }
+    #partLeftShin.why-move { transform-origin: 120px 326px; animation: babKneeBend 1.0s ease-in-out 2; }
+    #partRightFoot.why-move { transform-origin: 190px 398px; animation: babAnkleFlex 1.0s ease-in-out 2; }
+    #partBackbone.why-move { transform-origin: 337px 252px; animation: babSpineWave 1.1s ease-in-out 2; }
+    .why-glow-ring { animation: babWhyPulse 1.1s ease-in-out infinite; }
+    .why-pull-arrow { animation: babPullSlide 0.95s ease-in-out infinite; }
+    #forearmGroup { transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1); }
+
     @media (prefers-reduced-motion: reduce) {
       .svg-frame.mode-tap .zone-group .zone-ring,
-      .swish-burst.show {
-        animation: none;
+      .swish-burst.show,
+      .why-move,
+      .why-glow-ring,
+      .why-pull-arrow {
+        animation: none !important;
       }
       .swish-burst.show {
         opacity: 1;
         transform: none;
       }
+      #forearmGroup { transition: none !important; }
       * {
         transition-duration: 0.01ms !important;
       }
+    }
+
+    /* ========== Slim Club Bar compact layout (all 5 screen sizes) ========== */
+    body.club {
+      padding: 0;
+    }
+    body.club .app {
+      max-width: 1200px;
+      padding: 4px 8px 8px;
+      gap: 5px;
+    }
+    body.club .arena-grid {
+      gap: 5px;
+    }
+    body.club .visual-stage {
+      padding: 4px 6px;
+      gap: 3px;
+    }
+    body.club .stage-head {
+      padding: 0;
+      gap: 4px;
+    }
+    body.club .stage-title { font-size: 0.8rem; }
+    body.club .stage-tag { font-size: 0.65rem; padding: 2px 7px; }
+    body.club .stage-caption,
+    body.club footer,
+    body.club .footer-note,
+    body.club .app-footer { display: none !important; }
+    body.club .svg-frame {
+      padding: 3px;
+      min-height: 0;
+    }
+    body.club .svg-frame.mode-tap .scene-svg.skeleton-svg {
+      max-height: 310px;
+      width: auto;
+      max-width: 100%;
+    }
+    body.club .svg-frame.mode-passive .scene-svg.skeleton-svg {
+      max-height: 118px;
+      width: auto;
+      max-width: 100%;
+    }
+    body.club .svg-frame .scene-svg.wide-svg {
+      max-height: 108px;
+      width: auto;
+      max-width: 100%;
+    }
+    body.club .svg-frame.mode-tap .scene-svg.wide-svg {
+      max-height: 225px;
+    }
+    body.club .arm-demo-row {
+      gap: 5px;
+      margin-top: 2px;
+    }
+    body.club .mini-btn {
+      min-height: 44px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+    body.club .play-panel {
+      padding: 6px 8px;
+      gap: 4px;
+    }
+    body.club .q-meta { gap: 4px; }
+    body.club .q-type-pill { font-size: 0.66rem; padding: 1px 7px; }
+    body.club .q-id { font-size: 0.66rem; }
+    body.club .q-prompt {
+      font-size: 0.88rem;
+      line-height: 1.24;
+      margin: 0;
+    }
+    body.club .q-tip {
+      font-size: 0.72rem;
+      line-height: 1.2;
+      padding: 2px 6px;
+      margin: 0;
+    }
+    body.club .options-grid {
+      gap: 4px;
+    }
+    body.club .opt-btn {
+      min-height: 44px;
+      padding: 3px 7px;
+      font-size: 0.76rem;
+      line-height: 1.15;
+      gap: 6px;
+    }
+    body.club .opt-key {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      font-size: 0.68rem;
+    }
+    body.club .tap-instruction {
+      padding: 5px 8px;
+      font-size: 0.78rem;
+    }
+    body.club .feedback-box {
+      padding: 6px 8px;
+      gap: 3px;
+    }
+    body.club .feedback-head { font-size: 0.86rem; }
+    body.club .feedback-hint { font-size: 0.78rem; line-height: 1.3; }
+    body.club .cite { font-size: 0.64rem; }
+    body.club .summary-card { padding: 14px; }
+    @media (max-width: 719px) {
+      body.club .stage-head,
+      body.club #questionCite,
+      body.club .visual-stage .arm-demo-row { display: none !important; }
+    }
+    @media (max-width: 899px) {
+      body.club #questionCite { display: none !important; }
+    }
+    @media (min-width: 380px) and (max-width: 899px) {
+      body.club .svg-frame.mode-tap .scene-svg.skeleton-svg { max-height: 345px; }
+      body.club .svg-frame.mode-passive .scene-svg.skeleton-svg { max-height: 136px; }
+      body.club .svg-frame .scene-svg.wide-svg { max-height: 124px; }
+    }
+    @media (max-width: 719px) {
+      /* After the answer the picture shows why, so it stays in view. The buttons he did not need step aside. */
+      body.club.said .q-tip, body.club.said .q-meta, body.club.said .tap-instruction,
+      body.club.said .opt-btn:not(.is-correct):not(.is-wrong) { display: none !important; }
+      body.club.said .svg-frame .scene-svg.skeleton-svg { max-height: min(262px, 100vh - 390px) !important; width: auto; }
+      body.club.said .svg-frame .scene-svg.wide-svg { max-height: min(180px, 100vh - 440px) !important; width: auto; }
+      body.club.said .cite { display: none; }
+    }
+    @media (min-width: 720px) and (max-width: 899px) {
+      body.club .stage-head { display: flex !important; }
+      body.club .svg-frame.mode-tap .scene-svg.skeleton-svg { max-height: 520px; }
+      body.club .svg-frame.mode-passive .scene-svg.skeleton-svg { max-height: 340px; }
+      body.club .svg-frame .scene-svg.wide-svg { max-height: 300px; }
+      body.club .q-prompt { font-size: 1.15rem; }
+      body.club .opt-btn { min-height: 52px; font-size: 0.96rem; padding: 6px 10px; }
+    }
+    @media (min-width: 900px) {
+      body.club .app { padding: 10px 14px; }
+      body.club .arena-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(360px, 1fr);
+        gap: 12px;
+        align-items: start;
+      }
+      body.club .svg-frame.mode-tap .scene-svg.skeleton-svg,
+      body.club .svg-frame.mode-passive .scene-svg.skeleton-svg {
+        max-height: calc(100vh - 140px);
+        width: auto;
+      }
+      body.club .svg-frame .scene-svg.wide-svg {
+        max-height: 340px;
+        width: 100%;
+      }
+      body.club .play-panel { padding: 12px 14px; gap: 10px; }
+      body.club .q-prompt { font-size: 1.16rem; line-height: 1.4; }
+      body.club .q-tip { font-size: 0.86rem; padding: 5px 9px; }
+      body.club .opt-btn { min-height: 50px; padding: 8px 12px; font-size: 0.94rem; }
     }
 
     /* ========== Question Panel ========== */
@@ -1332,7 +1557,7 @@
 
             <!-- Neck & Skull bone artwork -->
             <rect x="148" y="80" width="14" height="22" rx="6" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.2"></rect>
-            <g>
+            <g id="partSkull">
               <ellipse cx="155" cy="50" rx="26" ry="26" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.6"></ellipse>
               <rect x="140" y="64" width="30" height="17" rx="8" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.4"></rect>
               <ellipse cx="145" cy="53" rx="6" ry="7" fill="#0f1d32"></ellipse>
@@ -1343,7 +1568,7 @@
             </g>
 
             <!-- Upper chest & Ribs cage -->
-            <g stroke="#64748b" stroke-width="1.2">
+            <g id="partRibs" stroke="#64748b" stroke-width="1.2">
               <path d="M112 114 Q155 104 198 114" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"></path>
               <rect x="150" y="114" width="10" height="62" rx="4" fill="url(#boneGrad)"></rect>
               <path d="M126 125 Q155 119 184 125" fill="none" stroke="#f1f5f9" stroke-width="6.5" stroke-linecap="round"></path>
@@ -1354,7 +1579,7 @@
             </g>
 
             <!-- Waist midsection & bone structure -->
-            <g>
+            <g id="partWaist">
               <rect x="148" y="182" width="14" height="28" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1"></rect>
               <path d="M116 218 Q155 204 194 218 Q190 248 168 250 L155 236 L142 250 Q120 248 116 218 Z" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.5"></path>
               <ellipse cx="136" cy="233" rx="8" ry="6" fill="#102036" stroke="#64748b" stroke-width="1"></ellipse>
@@ -1368,11 +1593,13 @@
             <g stroke-linecap="round" stroke-linejoin="round">
               <line x1="110" y1="122" x2="76" y2="178" stroke="#64748b" stroke-width="14"></line>
               <line x1="110" y1="122" x2="76" y2="178" stroke="#f1f5f9" stroke-width="10"></line>
-              <line x1="76" y1="178" x2="40" y2="128" stroke="#64748b" stroke-width="11"></line>
-              <line x1="76" y1="178" x2="40" y2="128" stroke="#f1f5f9" stroke-width="7.5"></line>
+              <g id="partBalanceForearm">
+                <line x1="76" y1="178" x2="40" y2="128" stroke="#64748b" stroke-width="11"></line>
+                <line x1="76" y1="178" x2="40" y2="128" stroke="#f1f5f9" stroke-width="7.5"></line>
+                <!-- Hand -->
+                <path d="M36 122 L28 108 M40 120 L36 104 M44 122 L45 107" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"></path>
+              </g>
               <circle cx="76" cy="178" r="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"></circle>
-              <!-- Hand -->
-              <path d="M36 122 L28 108 M40 120 L36 104 M44 122 L45 107" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"></path>
               <!-- One-way curved bend arrow cue -->
               <path d="M54 198 Q78 212 96 192" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.7"></path>
               <path d="M90 191 L97 191 L95 198" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.7"></path>
@@ -1380,18 +1607,21 @@
 
             <!-- Shooting Arm (viewer right): shoulder -> upper arm -> forearm -> wrist -> fingers on ball -->
             <g stroke-linecap="round" stroke-linejoin="round">
-              <line x1="202" y1="122" x2="254" y2="140" stroke="#64748b" stroke-width="14"></line>
-              <line x1="202" y1="122" x2="254" y2="140" stroke="#f1f5f9" stroke-width="10"></line>
-              <line x1="254" y1="140" x2="284" y2="104" stroke="#64748b" stroke-width="11"></line>
-              <line x1="254" y1="140" x2="284" y2="104" stroke="#f1f5f9" stroke-width="7.5"></line>
+              <g id="partShootArm">
+                <line x1="202" y1="122" x2="254" y2="140" stroke="#64748b" stroke-width="14"></line>
+                <line x1="202" y1="122" x2="254" y2="140" stroke="#f1f5f9" stroke-width="10"></line>
+                <line x1="254" y1="140" x2="284" y2="104" stroke="#64748b" stroke-width="11"></line>
+                <line x1="254" y1="140" x2="284" y2="104" stroke="#f1f5f9" stroke-width="7.5"></line>
+                <!-- Wrist joint & splayed gripping fingers around basketball -->
+                <g id="partShootHand">
+                  <circle cx="284" cy="104" r="6.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"></circle>
+                  <line x1="288" y1="98" x2="294" y2="66" stroke="#f1f5f9" stroke-width="4.5"></line>
+                  <line x1="292" y1="96" x2="306" y2="66" stroke="#f1f5f9" stroke-width="4.5"></line>
+                  <line x1="296" y1="96" x2="320" y2="64" stroke="#f1f5f9" stroke-width="4.2"></line>
+                  <line x1="284" y1="96" x2="286" y2="70" stroke="#e2e8f0" stroke-width="4"></line>
+                </g>
+              </g>
               <circle cx="212" cy="124" r="9.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"></circle>
-              <!-- Wrist joint -->
-              <circle cx="284" cy="104" r="6.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"></circle>
-              <!-- Splayed gripping fingers around basketball -->
-              <line x1="288" y1="98" x2="294" y2="66" stroke="#f1f5f9" stroke-width="4.5"></line>
-              <line x1="292" y1="96" x2="306" y2="66" stroke="#f1f5f9" stroke-width="4.5"></line>
-              <line x1="296" y1="96" x2="320" y2="64" stroke="#f1f5f9" stroke-width="4.2"></line>
-              <line x1="284" y1="96" x2="286" y2="70" stroke="#e2e8f0" stroke-width="4"></line>
               <!-- Circular arrow cue near shoulder -->
               <path d="M206 98 A22 22 0 1 1 200 144" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" opacity="0.72"></path>
             </g>
@@ -1401,8 +1631,12 @@
               <!-- Left leg -->
               <line x1="132" y1="246" x2="120" y2="326" stroke="#64748b" stroke-width="16"></line>
               <line x1="132" y1="246" x2="120" y2="326" stroke="#f1f5f9" stroke-width="11.5"></line>
-              <line x1="120" y1="326" x2="112" y2="404" stroke="#64748b" stroke-width="13"></line>
-              <line x1="120" y1="326" x2="112" y2="404" stroke="#f1f5f9" stroke-width="9"></line>
+              <g id="partLeftShin">
+                <line x1="120" y1="326" x2="112" y2="404" stroke="#64748b" stroke-width="13"></line>
+                <line x1="120" y1="326" x2="112" y2="404" stroke="#f1f5f9" stroke-width="9"></line>
+                <path d="M90 412 Q108 400 124 410 L132 426 H86 Z" fill="#f97316" stroke="#431407" stroke-width="1.6"></path>
+                <rect x="86" y="422" width="46" height="5" rx="2" fill="#f8fafc"></rect>
+              </g>
               <circle cx="120" cy="326" r="9.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"></circle>
               <!-- Right leg -->
               <line x1="176" y1="246" x2="188" y2="326" stroke="#64748b" stroke-width="16"></line>
@@ -1410,12 +1644,11 @@
               <line x1="188" y1="326" x2="190" y2="398" stroke="#64748b" stroke-width="13"></line>
               <line x1="188" y1="326" x2="190" y2="398" stroke="#f1f5f9" stroke-width="9"></line>
               <circle cx="188" cy="326" r="9.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"></circle>
+              <g id="partRightFoot">
+                <path d="M174 410 Q192 398 208 410 L216 426 H172 Z" fill="#f97316" stroke="#431407" stroke-width="1.6"></path>
+                <rect x="172" y="422" width="44" height="5" rx="2" fill="#f8fafc"></rect>
+              </g>
               <circle cx="190" cy="398" r="7.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"></circle>
-              <!-- Sneakers -->
-              <path d="M90 412 Q108 400 124 410 L132 426 H86 Z" fill="#f97316" stroke="#431407" stroke-width="1.6"></path>
-              <rect x="86" y="422" width="46" height="5" rx="2" fill="#f8fafc"></rect>
-              <path d="M174 410 Q192 398 208 410 L216 426 H172 Z" fill="#f97316" stroke="#431407" stroke-width="1.6"></path>
-              <rect x="172" y="422" width="44" height="5" rx="2" fill="#f8fafc"></rect>
             </g>
 
             <!-- Dedicated Back View Panel for Backbone (ZERO overlap with front ribs/waist!) -->
@@ -1425,7 +1658,7 @@
               <!-- Faint ghost silhouette of shoulders & lower torso -->
               <path d="M312 198 Q337 190 362 198 L358 308 Q337 316 316 308 Z" fill="rgba(226,232,240,0.08)" stroke="rgba(203,213,225,0.22)" stroke-width="1"></path>
               <!-- Small stacked bones forming vertical pillar -->
-              <g fill="url(#boneGrad)" stroke="#64748b" stroke-width="1">
+              <g id="partBackbone" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1">
                 <rect x="329" y="196" width="16" height="8" rx="3"></rect>
                 <rect x="328" y="207" width="18" height="8" rx="3"></rect>
                 <rect x="327" y="218" width="20" height="8" rx="3"></rect>
@@ -1438,6 +1671,9 @@
                 <rect x="331" y="300" width="12" height="7" rx="3"></rect>
               </g>
             </g>
+
+            <!-- Post-answer motion arcs & protection indicators -->
+            <g id="skelWhyLayer" pointer-events="none"></g>
 
             <!-- ========== 10 Non-Overlapping Interactive Target Zones (>= 54x54 SVG units -> >= 48px at 390px) ========== -->
             <!-- 1. skull: x[125..185] y[24..80] -->
@@ -1576,6 +1812,7 @@
             <!-- Pose banner -->
             <rect x="12" y="10" width="150" height="26" rx="13" fill="rgba(10,20,35,0.88)" stroke="rgba(251,146,60,0.5)" stroke-width="1.5"></rect>
             <text id="armPoseLabel" x="87" y="27" text-anchor="middle" fill="#fed7aa" font-size="11" font-weight="800">POSE: BEND (LOAD)</text>
+            <g id="armWhyLayer" pointer-events="none"></g>
           </svg>
 
           <!-- VIEW C: Animal Limbs Comparison (Dog front leg, Rabbit back leg, Bird wing) -->
@@ -1611,6 +1848,7 @@
             <line x1="332" y1="96" x2="354" y2="90" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"></line>
             <circle cx="300" cy="108" r="6.5" fill="#0f1d32" stroke="#fde047" stroke-width="2.2"></circle>
             <text x="314" y="204" text-anchor="middle" fill="#fef08a" font-size="9" font-weight="700">adapted limbs</text>
+            <g id="animalsWhyLayer" pointer-events="none"></g>
           </svg>
 
           <!-- VIEW D: Desert Runner Camel Biomechanics -->
@@ -1660,6 +1898,7 @@
             <path d="M294 188 L308 158 L316 158 L316 188 M316 158 L324 158 L338 188" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
             <path d="M282 194 Q316 184 350 194" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3 2"></path>
             <text x="278" y="166" fill="#fdba74" font-size="10" font-weight="900">3</text>
+            <g id="camelWhyLayer" pointer-events="none"></g>
           </svg>
         </div>
 
@@ -1801,7 +2040,7 @@
           type: "tap-target",
           targetZone: "skull",
           prompt: "Tap the hard bone structure on the player that wraps and protects the soft brain like a helmet.",
-          promptEn: "Target: Skull (head bone).",
+          promptEn: "Tap the bone on the player that matches this job.",
           options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
           answer: "skull",
           hint: "That's the skull! Touch your head—it feels hard all over to protect your brain like a helmet.",
@@ -1817,7 +2056,7 @@
           type: "tap-target",
           targetZone: "ribs",
           prompt: "Tap the thin bones lined up sideways that protect the heart and lungs in a cage-like shape.",
-          promptEn: "Target: Ribs (chest bones).",
+          promptEn: "Tap the bones on the player that match this job.",
           options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
           answer: "ribs",
           hint: "Those are the ribs! Take a deep breath and feel the thin sideways bones across your chest.",
@@ -1833,7 +2072,7 @@
           type: "tap-target",
           targetZone: "backbone",
           prompt: "Tap the pillar of many small connected bones in the middle of the back that supports the whole body.",
-          promptEn: "Target: Backbone (vertical bumpy bones).",
+          promptEn: "Tap the bone column on the player that matches this job.",
           options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
           answer: "backbone",
           hint: "That's the backbone! It runs vertically down the middle of your back so you can stand tall and bend.",
@@ -1897,7 +2136,7 @@
           type: "tf",
           targetZone: null,
           prompt: "True or False: The skull protects the heart and lungs.",
-          promptEn: "Check which organ sits inside your head!",
+          promptEn: "Think about where the skull sits on the body.",
           options: ["True", "False"],
           answer: 1,
           hint: "False! The skull protects the soft brain like a helmet. The ribs protect the heart and lungs.",
@@ -1961,7 +2200,7 @@
           type: "tap-target",
           targetZone: "shoulder",
           prompt: "Tap the arm joint that can rotate around in a full circle!",
-          promptEn: "Target: Shoulder joint (circular movement).",
+          promptEn: "Tap the arm joint that moves in a full circle.",
           options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
           answer: "shoulder",
           hint: "The shoulder joint can rotate around, unlike the elbow joint which only bends in one direction.",
@@ -1977,7 +2216,7 @@
           type: "tap-target",
           targetZone: "elbow",
           prompt: "Tap the arm joint that can only bend in one direction!",
-          promptEn: "Target: Elbow joint (bends one way).",
+          promptEn: "Tap the arm joint that bends in one direction.",
           options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
           answer: "elbow",
           hint: "The elbow joint can only bend in one direction to load and extend your shooting arm.",
@@ -1993,7 +2232,7 @@
           type: "tap-target",
           targetZone: "inner-muscle",
           prompt: "Tap the inner muscle (biceps)—the muscle that bends the arm when loading a jump shot!",
-          promptEn: "Target: Inner muscle / biceps (top-front of upper arm).",
+          promptEn: "Tap the muscle that pulls the forearm up.",
           options: ["inner-muscle", "outer-muscle"],
           answer: "inner-muscle",
           hint: "The inner muscle (biceps) is on the inside/front of the upper arm. It contracts and gets thick and hard when you bend your arm!",
@@ -2009,7 +2248,7 @@
           type: "tap-target",
           targetZone: "outer-muscle",
           prompt: "Tap the outer muscle—the muscle that contracts to stretch your arm straight on the shot release!",
-          promptEn: "Target: Outer muscle (back/underside of upper arm).",
+          promptEn: "Tap the muscle that pulls the arm straight.",
           options: ["inner-muscle", "outer-muscle"],
           answer: "outer-muscle",
           hint: "The outer muscle is the muscle to stretch the arm. When you straighten your arm, it contracts while the inner muscle relaxes!",
@@ -2110,9 +2349,9 @@
           type: "mcq",
           targetZone: null,
           prompt: "Which of the following is NOT a role of bones?",
-          promptEn: "Spot the one job that belongs to MUSCLES, not bones!",
+          promptEn: "Pick the one statement that is NOT a job of bones.",
           options: [
-            "Can contract and move by itself, just like muscles",
+            "Can contract and move by itself",
             "Supports the body firmly",
             "Protects important organs like the brain and heart",
             "Connects together to form the skeleton"
@@ -2131,7 +2370,7 @@
           type: "tap-target",
           targetZone: "fingers",
           prompt: "Tap the very small joints in the hand used to grip a basketball (or hold a pen)!",
-          promptEn: "Target: Fingers (hand gripping joints).",
+          promptEn: "Tap the small gripping joints on the hand.",
           options: ["skull", "ribs", "backbone", "shoulder", "elbow", "wrist", "fingers", "waist", "knee", "ankle"],
           answer: "fingers",
           hint: "Finger joints are small bending parts in your hand that help you hold a pen or grip the ball!",
@@ -2200,7 +2439,7 @@
           type: "mcq",
           targetZone: null,
           prompt: "What do we call the state in which a muscle becomes short, thick, and hard to pull the bones?",
-          promptEn: "Opposite of relaxation!",
+          promptEn: "Pick the science word for when a muscle pulls tight.",
           options: ["Contraction", "Relaxation", "Cartilage", "Skeleton"],
           answer: 0,
           hint: "During contraction, the muscle becomes short, thick, and hard so it can pull the bones.",
@@ -2290,7 +2529,7 @@
           type: "mcq",
           targetZone: null,
           prompt: "Why are bone lengths and shapes slightly different across animals (such as dogs, rabbits, and birds)?",
-          promptEn: "Think about running fast, jumping, or flying.",
+          promptEn: "Think about why different animals need different body builds.",
           options: [
             "Each is adapted to how the animal lives and moves (running, jumping, flying)",
             "Because animals have different body colors",
@@ -2369,9 +2608,9 @@
           type: "mcq",
           targetZone: null,
           prompt: "Why is a camel's fat gathered in a hump on its back instead of spread all over its body?",
-          promptEn: "Think about staying cool in extreme desert heat!",
+          promptEn: "Think about how a camel's body handles desert life.",
           options: [
-            "So wind reaches the rest of its body and heat can easily escape, helping muscles work",
+            "So wind cools the rest of its body and heat escapes",
             "To make the camel's knees softer when kneeling",
             "To stop the camel's feet from sinking into soft sand",
             "To replace the bones in the camel's backbone"
@@ -2471,90 +2710,30 @@
       }
 
       /* =====================================================================
-         3. OPTIONAL WEB AUDIO API SYNTH SFX (OFF by default)
+         3. WEB AUDIO API SYNTH SFX via shared club helper (ON by default)
          ===================================================================== */
-      let audioCtx = null;
       function ensureAudio() {
-        if (!state.soundOn) return null;
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          return audioCtx;
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function playTone(freq, startOffset, dur, type, vol, endFreq) {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime + startOffset;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type || "triangle";
-          osc.frequency.setValueAtTime(freq, now);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(vol || 0.1, now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
-        } catch (err) {
-          // Ignore audio synth failures.
-        }
+        return club.audio(state.soundOn);
       }
 
       function playSwishSfx() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        try {
-          // Crisp net swish noise burst
-          const dur = 0.18;
-          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < data.length; i++) {
-            data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-          }
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          const filter = ctx.createBiquadFilter();
-          filter.type = "bandpass";
-          filter.frequency.setValueAtTime(2200, ctx.currentTime);
-          filter.Q.setValueAtTime(1.4, ctx.currentTime);
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-          src.start();
-        } catch (err) {
-          // Ignore
-        }
-        playTone(523.25, 0.04, 0.14, "triangle", 0.09);
-        playTone(659.25, 0.11, 0.16, "triangle", 0.09);
-        playTone(783.99, 0.18, 0.24, "triangle", 0.11);
+        if (!state.soundOn) return;
+        club.sfx("right");
       }
 
       function playMissSfx() {
-        playTone(230, 0, 0.14, "sine", 0.08, 175);
-        playTone(170, 0.13, 0.22, "sine", 0.07, 130);
+        if (!state.soundOn) return;
+        club.sfx("wrong");
       }
 
       function playBounceSfx() {
-        playTone(160, 0, 0.09, "triangle", 0.06, 72);
+        if (!state.soundOn) return;
+        club.sfx("kick");
       }
 
       function playVictorySfx() {
-        playTone(523.25, 0, 0.14, "triangle", 0.1);
-        playTone(659.25, 0.12, 0.14, "triangle", 0.1);
-        playTone(783.99, 0.24, 0.16, "triangle", 0.1);
-        playTone(1046.5, 0.36, 0.36, "triangle", 0.12);
+        if (!state.soundOn) return;
+        club.sfx("win");
       }
 
       /* =====================================================================
@@ -2589,6 +2768,10 @@
         svgArm: document.getElementById("svgArm"),
         svgAnimals: document.getElementById("svgAnimals"),
         svgCamel: document.getElementById("svgCamel"),
+        skelWhyLayer: document.getElementById("skelWhyLayer"),
+        armWhyLayer: document.getElementById("armWhyLayer"),
+        animalsWhyLayer: document.getElementById("animalsWhyLayer"),
+        camelWhyLayer: document.getElementById("camelWhyLayer"),
         skelRevealChip: document.getElementById("skelRevealChip"),
         skelRevealText: document.getElementById("skelRevealText"),
         forearmGroup: document.getElementById("forearmGroup"),
@@ -2640,10 +2823,12 @@
         missedQueue: [],
         isRematch: false,
         answered: false,
-        soundOn: false,
+        soundOn: club.sound,
         chillOn: true,
         transOn: true,
         timerId: null,
+        armAnimTimer: null,
+        activeSvg: null,
         timeLeft: 25
       };
 
@@ -2770,7 +2955,128 @@
         }
       }
 
+      function getMarks() {
+        return state.results.map(function (r) {
+          return r === "correct" ? "yes" : (r === "wrong" ? "no" : null);
+        });
+      }
+
+      function clearWhyMotion() {
+        if (state.armAnimTimer !== null) {
+          clearTimeout(state.armAnimTimer);
+          state.armAnimTimer = null;
+        }
+        ["partSkull", "partRibs", "partWaist", "partBalanceForearm", "partShootArm", "partShootHand", "partLeftShin", "partRightFoot", "partBackbone"].forEach(function (id) {
+          const n = document.getElementById(id);
+          if (n) n.classList.remove("why-move");
+        });
+        [el.skelWhyLayer, el.armWhyLayer, el.animalsWhyLayer, el.camelWhyLayer].forEach(function (layer) {
+          if (layer) layer.innerHTML = "";
+        });
+      }
+
+      function triggerWhyMotion(item) {
+        clearWhyMotion();
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const armIds = ["bb-t2-03", "bb-t2-04", "bb-t2-05", "bb-t2-06", "bb-t2-07", "bb-t2-08", "bb-t3-03"];
+        const animalIds = ["bb-t3-05", "bb-t3-06", "bb-t3-07", "bb-t3-08"];
+        const camelIds = ["bb-t3-09", "bb-t3-10", "bb-t3-11", "bb-t3-12"];
+
+        if (armIds.includes(item.id)) {
+          const isStretch = item.id === "bb-t2-04" || item.id === "bb-t2-06";
+          if (reduced) {
+            setArmPose(isStretch ? "stretch" : "bend");
+          } else {
+            // Show opposite pose briefly, then contract the active muscle to pull the forearm!
+            setArmPose(isStretch ? "bend" : "stretch");
+            state.armAnimTimer = setTimeout(function () {
+              setArmPose(isStretch ? "stretch" : "bend");
+              state.armAnimTimer = null;
+            }, 220);
+          }
+          if (el.armWhyLayer) {
+            const yPull = isStretch ? 236 : 84;
+            const col = isStretch ? "#7dd3fc" : "#fda4af";
+            el.armWhyLayer.innerHTML =
+              '<g class="why-pull-arrow">' +
+              '<line x1="176" y1="' + yPull + '" x2="108" y2="' + yPull + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>' +
+              '<polygon points="100,' + yPull + ' 118,' + (yPull - 10) + ' 118,' + (yPull + 10) + '" fill="' + col + '"/>' +
+              '</g>' +
+              '<text x="140" y="' + (isStretch ? 264 : 66) + '" text-anchor="middle" fill="' + col + '" font-size="11" font-weight="900">PULLS</text>';
+          }
+          return;
+        }
+
+        if (animalIds.includes(item.id)) {
+          if (el.animalsWhyLayer) {
+            const boxX = item.id === "bb-t3-06" ? 10 : (item.id === "bb-t3-07" ? 134 : null);
+            if (boxX !== null) {
+              el.animalsWhyLayer.innerHTML = '<rect x="' + boxX + '" y="10" width="112" height="206" rx="14" fill="none" stroke="#4ade80" stroke-width="4" class="why-glow-ring"/>';
+            } else {
+              el.animalsWhyLayer.innerHTML =
+                '<rect x="10" y="10" width="112" height="206" rx="14" fill="none" stroke="#4ade80" stroke-width="3" class="why-glow-ring"/>' +
+                '<rect x="134" y="10" width="112" height="206" rx="14" fill="none" stroke="#4ade80" stroke-width="3" class="why-glow-ring"/>' +
+                '<rect x="258" y="10" width="112" height="206" rx="14" fill="none" stroke="#4ade80" stroke-width="3" class="why-glow-ring"/>';
+            }
+          }
+          return;
+        }
+
+        if (camelIds.includes(item.id)) {
+          if (el.camelWhyLayer) {
+            if (item.id === "bb-t3-09") {
+              el.camelWhyLayer.innerHTML = '<circle cx="199" cy="164" r="20" fill="none" stroke="#4ade80" stroke-width="4" class="why-glow-ring"/>';
+            } else if (item.id === "bb-t3-10") {
+              el.camelWhyLayer.innerHTML = '<rect x="268" y="128" width="96" height="80" rx="12" fill="none" stroke="#4ade80" stroke-width="4" class="why-glow-ring"/>';
+            } else {
+              el.camelWhyLayer.innerHTML = '<circle cx="160" cy="78" r="26" fill="none" stroke="#4ade80" stroke-width="4" class="why-glow-ring"/>';
+            }
+          }
+          return;
+        }
+
+        // Full skeleton: animate the exact bone/joint & draw motion/protection cue
+        const zone = item.targetZone || ({ "bb-t1-09": "skull", "bb-t3-01": "ribs", "bb-t3-02": "backbone", "bb-t2-09": "elbow" }[item.id]);
+        const partMap = {
+          skull: "partSkull",
+          ribs: "partRibs",
+          waist: "partWaist",
+          elbow: "partBalanceForearm",
+          shoulder: "partShootArm",
+          wrist: "partShootHand",
+          fingers: "partShootHand",
+          knee: "partLeftShin",
+          ankle: "partRightFoot",
+          backbone: "partBackbone"
+        };
+        const partId = partMap[zone];
+        if (partId) {
+          const partEl = document.getElementById(partId);
+          if (partEl) {
+            partEl.classList.remove("why-move");
+            void partEl.getBoundingClientRect();
+            partEl.classList.add("why-move");
+          }
+        }
+        if (el.skelWhyLayer) {
+          const overlays = {
+            skull: '<circle cx="155" cy="52" r="34" fill="none" stroke="#4ade80" stroke-width="4" stroke-dasharray="6 4" class="why-glow-ring"/>',
+            ribs: '<rect x="116" y="114" width="78" height="66" rx="16" fill="none" stroke="#4ade80" stroke-width="3.5" class="why-glow-ring"/><circle cx="155" cy="148" r="10" fill="#fb7185" opacity="0.72" class="why-glow-ring"/>',
+            backbone: '<rect x="314" y="192" width="46" height="118" rx="12" fill="none" stroke="#4ade80" stroke-width="3.5" class="why-glow-ring"/>',
+            elbow: '<path d="M52 140 A36 36 0 0 1 102 152" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" class="why-glow-ring"/>',
+            shoulder: '<circle cx="212" cy="124" r="30" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-dasharray="5 3" class="why-glow-ring"/>',
+            wrist: '<path d="M266 90 Q284 74 304 90" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" class="why-glow-ring"/>',
+            fingers: '<circle cx="310" cy="46" r="28" fill="none" stroke="#4ade80" stroke-width="3.5" class="why-glow-ring"/>',
+            waist: '<path d="M106 208 Q90 226 106 244 M204 208 Q220 226 204 244" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" class="why-glow-ring"/>',
+            knee: '<path d="M98 310 Q86 332 104 352" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" class="why-glow-ring"/>',
+            ankle: '<path d="M174 388 Q190 374 208 388" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" class="why-glow-ring"/>'
+          };
+          if (overlays[zone]) el.skelWhyLayer.innerHTML = overlays[zone];
+        }
+      }
+
       function resetSvgZones() {
+        clearWhyMotion();
         document.querySelectorAll(".zone-group").forEach(function (g) {
           g.classList.remove("is-correct", "is-wrong", "is-dim", "is-context");
           g.setAttribute("tabindex", "0");
@@ -2795,6 +3101,7 @@
 
         if (armIds.includes(item.id)) {
           setVisible(el.svgArm, true);
+          state.activeSvg = el.svgArm;
           el.stageTitle.textContent = "Jump-Shot Arm Muscles";
           const isStretch = item.id === "bb-t2-04" || item.id === "bb-t2-06";
           setArmPose(isStretch ? "stretch" : "bend");
@@ -2815,6 +3122,7 @@
 
         if (animalIds.includes(item.id)) {
           setVisible(el.svgAnimals, true);
+          state.activeSvg = el.svgAnimals;
           el.stageTitle.textContent = "Animal Bones & Limbs";
           el.stageTag.textContent = "Compare";
           el.svgFrame.classList.add("mode-passive");
@@ -2824,6 +3132,7 @@
 
         if (camelIds.includes(item.id)) {
           setVisible(el.svgCamel, true);
+          state.activeSvg = el.svgCamel;
           el.stageTitle.textContent = "Desert Runner: The Camel";
           el.stageTag.textContent = "Biomechanics";
           el.svgFrame.classList.add("mode-passive");
@@ -2833,6 +3142,7 @@
 
         // Default: Full Basketball Player Skeleton (all skeleton tap-target & mcq/tf)
         setVisible(el.svgSkeleton, true);
+        state.activeSvg = el.svgSkeleton;
         el.stageTitle.textContent = "Player Skeleton & Joints";
         if (item.type === "tap-target") {
           el.stageTag.textContent = "Tap Target";
@@ -2876,7 +3186,9 @@
 
         el.qId.textContent = item.id;
         el.qPrompt.textContent = item.prompt;
-        el.qTip.textContent = item.promptEn;
+        const hideGiveaway = item.type === "tap-target" || /^Target:/i.test(item.promptEn || "");
+        el.qTip.textContent = item.promptEn || "";
+        el.qTip.hidden = hideGiveaway;
         el.questionCite.textContent = "Source: " + formatCite(item);
         el.questionCite.hidden = false;
 
@@ -2897,9 +3209,15 @@
         el.optionsGrid.innerHTML = "";
         el.optionsGrid.classList.toggle("tf-grid", item.type === "tf");
 
+        let rightEls = [];
+        let wrongEls = [];
+
         if (item.type === "tap-target") {
           el.optionsGrid.hidden = true;
           el.tapInstruction.hidden = false;
+          const allZones = Array.from(state.activeSvg.querySelectorAll(".zone-group"));
+          rightEls = allZones.filter(function (g) { return g.dataset.zone === item.answer; });
+          wrongEls = allZones.filter(function (g) { return g.dataset.zone !== item.answer; });
         } else {
           el.optionsGrid.hidden = false;
           el.tapInstruction.hidden = true;
@@ -2930,8 +3248,17 @@
               handleOptionAnswer(entry.origIdx, btn, item);
             });
             el.optionsGrid.appendChild(btn);
+            if (entry.origIdx === item.answer) rightEls.push(btn);
+            else wrongEls.push(btn);
           });
         }
+
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: getMarks() });
+        club.ask(item.id, {
+          right: rightEls,
+          wrong: wrongEls,
+          see: [state.activeSvg, el.qPrompt]
+        });
 
         startShotClock();
       }
@@ -2968,6 +3295,7 @@
       function finalizeAnswer(item, isCorrect, headMessage) {
         state.answered = true;
         clearShotClock();
+        club.answer(isCorrect);
 
         if (isCorrect) {
           state.streak += 1;
@@ -2991,13 +3319,18 @@
           el.feedbackHead.textContent = headMessage || "Bounce out — let's check the tip!";
         }
 
+        // Reveal any tip that was hidden before answering (so Target label shows only after!)
+        el.qTip.hidden = false;
+        triggerWhyMotion(item);
+
         el.feedbackHint.textContent = item.hint;
         el.feedbackCite.textContent = "Source: " + formatCite(item);
         el.questionCite.hidden = true;
         el.feedbackBox.hidden = false;
         el.nextBtn.hidden = false;
         updateHud();
-        el.nextBtn.focus({ preventScroll: true });
+        club.status({ level: state.tier, n: state.index, total: state.queue.length, score: state.score, marks: getMarks() });
+        club.ready(el.nextBtn, el.feedbackBox);
       }
 
       function handleOptionAnswer(origIdx, clickedBtn, item) {
@@ -3047,10 +3380,12 @@
          ===================================================================== */
       function startTier(tierNum) {
         clearShotClock();
+        clearWhyMotion();
         playBounceSfx();
         state.tier = tierNum;
         state.isRematch = false;
-        state.queue = ITEMS.filter(function (it) { return it.tier === tierNum; });
+        const usual = ITEMS.filter(function (it) { return it.tier === tierNum; });
+        state.queue = club.pick(ITEMS, usual);
         state.index = 0;
         state.score = 0;
         state.streak = 0;
@@ -3068,6 +3403,7 @@
           return;
         }
         clearShotClock();
+        clearWhyMotion();
         playBounceSfx();
         const repairItems = state.missedQueue.slice();
         state.isRematch = true;
@@ -3088,6 +3424,7 @@
 
       function showSummary() {
         clearShotClock();
+        clearWhyMotion();
         const total = state.queue.length || 1;
         const accuracy = Math.round((state.correctCount / total) * 100);
         const missedCount = state.missedQueue.length;
@@ -3153,12 +3490,13 @@
           el.rematchBtn.hidden = true;
         }
 
-        if (state.tier < 3) {
+        if (state.tier < 3 && !club.part) {
           el.nextTierBtn.hidden = false;
           el.nextTierBtn.textContent = "Play " + TIER_NAMES[state.tier + 1] + " →";
         } else {
           el.nextTierBtn.hidden = true;
         }
+        club.end(el.summaryCard, { right: state.correctCount, total: total });
       }
 
       /* =====================================================================
@@ -3243,6 +3581,14 @@
       /* =====================================================================
          10. BOOT
          ===================================================================== */
+      el.soundToggle.setAttribute("aria-pressed", String(state.soundOn));
+      el.soundIcon.textContent = state.soundOn ? "🔊" : "🔇";
+      el.soundLabel.textContent = state.soundOn ? "SFX On" : "SFX Off";
+      club.bar({
+        levels: ".tier-bar",
+        tools: ".controls-row",
+        gone: [".topbar", ".scoreboard-wrap", "#meterStrip"]
+      });
       updateTierChecks();
       startTier(1);
     })();

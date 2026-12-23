@@ -158,7 +158,7 @@ const screens={
     L.all('.pkLit').forEach(x=>x.classList.remove('pkLit'));t.stick(c,held);b[held].disabled=true;b[held].classList.remove('pkMine');left.delete(held);held=''
     if(left.size){path();return}
     lessonPath.length=0;L.all('.skyCard').forEach(x=>{x.disabled=true});L.next()
-    L.run(async()=>{L.show('skyJackets');await L.play('en-skyMatch');L.next((L.data.run.wrong?'One more ':'To the door ')+icon('next',19),()=>L.to(L.data.run.wrong?'own':'door'))})
+    L.run(async()=>{L.show('skyJackets');await L.play('en-skyMatch');L.next((L.data.run.wrong?'One more ':'To the door ')+icon('next',19),()=>L.data.run.wrong?L.to('own'):L.finish())})
    }})
    path()
   }
@@ -181,7 +181,7 @@ const screens={
    await L.play('en-pairWhy');t.open(LONG);L.one('.skyCount').innerHTML=t.count(LONG)
    await L.play('en-skyShow');L.one('.skyLine').innerHTML=L.ar(pilotAr.pLong)+'<p class="pkEn on">a long time</p>'
    await L.play('ar-pLong',{tail:300,say:''});await t.season('drain')
-   L.next('To the door '+icon('next',19),()=>L.to('door'))
+   L.next('To the door '+icon('next',19),()=>L.finish())
   })
  },
 
@@ -246,7 +246,7 @@ function fresh(L,where,voice,n,next){
   lessonPath.length=0;L.next();L.all('.pkLines button').forEach(b=>{b.disabled=true})
   L.run(async()=>{
    await t.season(pick.tool)
-   if(all){L.one('.skyPickers').hidden=true;t.stick(card(LONG),'pLong');if(where==='sea')await L.play('en-skyDrain');else L.say(p.good);L.next('To the door '+icon('next',19),()=>L.to('door'));return}
+   if(all){L.one('.skyPickers').hidden=true;t.stick(card(LONG),'pLong');if(where==='sea')await L.play('en-skyDrain');else L.say(p.good);L.next('To the door '+icon('next',19),()=>L.finish());return}
    if(!good.tool)await L.play(where==='own'?'en-skyDry':'en-skyFlood')
    if(!good.n||!good.label){t.flash(card(pick.n));L.say(`${good.tool?'':'And look: '}${good.tool?'Your':'your'} picture shows ${t.length(pick.n)}. ${good.n?'That is a long time.':'That is too short to build on.'}`)}
    L.next((n===1?'Last one ':'Show me why ')+icon('next',19),()=>L.to(next))

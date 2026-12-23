@@ -1,6 +1,6 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 23 December 2026, when all 37 lessons were built (Checkpoint 23).
+For an agent who has never seen the conversation. Updated on 23 December 2026, 22:40 Cairo: all 37 lessons are built (Checkpoint 23), and the games stage is almost done.
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` once the owner has merged its pull request. **If there is no `midterm/pair.js`, you are on a version from before it.**
@@ -11,13 +11,13 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Built on 23 December, all of it.**
 3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **All 37 built.** No stop for the child's trial, no stop between lessons.**
 4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
-5. **The games stage, open since 23 December, 21:33 Cairo.** Every lesson opens its game at its own questions. The games are repaired and show why an answer is right. Missions, a clubhouse and a block garden reward him.
+5. **The games stage, open since 23 December, 21:33 Cairo.** A lesson with a matching game opens it at its own questions. The games are repaired and show why an answer is right. Missions, a clubhouse and a block garden reward him.
 
 ## Finished
 | What | Where |
 |---|---|
 | **The Arabic pair lesson**, playable. It has three short screens, a door into Kit Room, the school question, and a check on another day | `midterm/pair.js`, `pair.css`, `pairArt.js`. Its test: `midterm/qa/pairtest.py` |
-| **The weather and climate lesson**, playable, with its door into Match Weather | `midterm/lessons/ss03-weather/`. Its tests: `midterm/qa/lessontest.py ss03`, `midterm/qa/weatherdoor.py` |
+| **The weather and climate lesson**, playable, with its door into Match Weather | `midterm/lessons/ss03-weather/`. Its tests: `midterm/qa/lessontest.py ss03`, `midterm/qa/doortest.py ss03` |
 | A small lesson about day and night. The owner listened to its recordings on 23 December: good | `midterm/lessons/ss03b-daynight/` |
 | **All the other lessons**: Arabic rules, spelling and writing (`ar01` to `ar10`), Social Studies (`ss01` to `ss11`) and the 12 texts (`tx01` to `tx12`) | `midterm/lessons/`, one folder each. The list: `handoff/lessons-list.md` |
 | Small links to the pair lesson on Arabic exam pages 13 and 17 | `midterm/revision.js` |
@@ -46,11 +46,10 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 23: 339 recordings, about 20 minutes). Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
 3. **The owner tries the game on the real devices.** The full game is one page of 110 MB. In Chromium on a computer slowed down six times it opened in 14 seconds, and the page with the lessons alone (30 MB) in 5. Nobody has tried it on the Lenovo tablet. If it is slow there, use the lessons page, or make the recordings smaller.
 4. **The child's trial.** What it shows is corrected in all lessons.
-5. **The games stage.** The base is the commit “Base for the games stage”. How a framed game works: `midterm/games/README.md`. Left, in this order:
-   - Take over the three branches below, one folder or file at a time (`git checkout origin/<branch> -- <file>`), run each test, look at the pictures.
-   - Claude's own part: `tryouts.html` (Kit Room, Word Mine, Egypt Craft, Time Glitch), the three games inside the main page (Film Studio, Nile Diner, Rescue Egypt), `midterm/door.js`, the `games:[…]` line in each lesson (the matches are in `handoff/games-plan/lesson-to-game.md` on `antigravity/games-plan`), a save code for everything (`NC2-`; the old `NC1-` still opens), the clubhouse in the real page.
-   - `ss03` still opens Match Weather in its own older way. Change it to `games:[…]` when that game has `club.pick`.
-   - Full build, all tests, Checkpoint 24, and one listening page with all recordings (339 waiting, and every new one).
+5. **The games stage.** Done and joined: the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), the door from every lesson that has a matching game (`midterm/door.js`), and all games except Team Doctor. `git log` shows each step. Left, in this order:
+   - **Team Doctor**: Antigravity has it (`antigravity/clubhouse`). When it is pushed: `git checkout origin/antigravity/clubhouse -- midterm/games/team-doctor.html`, put in the safer wording from `handoff/built/giveaways.md`, run `gametest.py team-doctor`, look at the pictures. If nobody has started it, the brief for ChatGPT is `split/brief-chatgpt-team-doctor.md`.
+   - **The check of every explanation** against the books (`split/brief-gemini-facts.md`), if Gemini got to do it: `gemini/facts`. Correct what it finds, after looking at the page yourself.
+   - Checkpoint 24, then one listening page with all recordings that nobody has heard yet (339). The games stage needed no new recording so far.
 
 ## Who holds which branch
 | Branch | Who | What |
@@ -59,9 +58,9 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 | `chatgpt/lesson-check` | ChatGPT, in its chat | Finished: findings on 25 lessons in `handoff/checks/`, two rounds, all answered |
 | `gemini/text-check` | Gemini | Finished: findings on the 12 texts in `handoff/checks-texts/`, all answered |
 | `antigravity/games-plan` | Antigravity | The plan for the games is written: `handoff/games-plan/`. The owner reads it and decides |
-| `antigravity/clubhouse` | Antigravity | **Open:** clubhouse, garden, then four games. Brief: `split/brief-antigravity-clubhouse.md` |
-| `chatgpt/games` | ChatGPT | **Open:** three games. Brief: `split/brief-chatgpt-games.md` |
-| `gemini/missions` | Gemini | **Open:** missions, and a list of questions that give the answer away. Brief: `split/brief-gemini-missions.md` |
+| `antigravity/clubhouse` | Antigravity | Clubhouse, garden and three games are joined. **Open:** Team Doctor. Brief: `split/brief-antigravity-clubhouse.md` |
+| `chatgpt/games` | ChatGPT | Finished and joined: three games. Brief: `split/brief-chatgpt-games.md` |
+| `gemini/missions` | Gemini | Finished and joined: 88 missions, and a list of questions that give the answer away. Brief: `split/brief-gemini-missions.md` |
 | `antigravity/social-studies` (pull request 4) | Antigravity | Finished. All ten lessons are already in pull request 2, corrected. Do not merge it: its versions are older |
 | `chatgpt/arabic-texts` (pull request 5) | ChatGPT | Finished. The drafts of the 12 texts, used for `tx01` to `tx12` |
 
