@@ -25,5 +25,5 @@
 ## Doubts
 - Unification year `٣٢٠٠ ق.م.` matches both sheet/key p. 6 and Ministry book p. 49.
 - Printed key uses `الإستقرار`, `لإهتمام`, `الإقتصادية`, dotless `فى`, and joined `ماشيده` (for `ما شيّده`). Copied verbatim from the printed key.
-- Vowel marks were left out where sources printed none (except `بُناة` in sheet p. 4); add them before recording and have an adult listen.
-- Not tested on a real phone, Safari, or with the child.
+- Vowel marks were added for the recordings only (the sources print none there). An adult listens before the child hears them.
+- Not tested on a real phone or with the child.

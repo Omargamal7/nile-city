@@ -27,5 +27,5 @@
 ## Doubts
 - Sheet and key both print `٤٢٤٢ ق.م.` for the first unity and `٣٢٠٠ ق.م.` for the second unity; Ministry book p. 49 prints the same numbers. No disagreement found, flagged for completeness.
 - Sheet/key spell several words without dots on final ya (`المصرى`, `التى`, `فى`, `طهى`) and print hamza on `الإستقرار`. Copied verbatim from the printed key.
-- Vowel marks were left out where sources printed none; add them before recording and have an adult listen.
-- Not tested on a real phone, Safari, or with the child.
+- Vowel marks were added for the recordings only (the sources print none there). An adult listens before the child hears them.
+- Not tested on a real phone or with the child.

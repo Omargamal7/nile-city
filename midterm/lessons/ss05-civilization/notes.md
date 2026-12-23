@@ -24,5 +24,5 @@
 
 ## Doubts
 - Sheet p. 3 Q2 #12 prints choice 4 as `كفاح المري القديم` (missing `ص` in `المصري`); it is a wrong distractor, not the answer (`الحكومة المركزية`).
-- Arabic lines copied without vowel marks where sources have none; add vowel marks before recording and have an adult listen.
-- Not tested on a real phone, Safari, or with the child.
+- Vowel marks were added for the recordings only (the sources print none there). An adult listens before the child hears them.
+- Not tested on a real phone or with the child.

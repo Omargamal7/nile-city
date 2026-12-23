@@ -43,7 +43,7 @@ def pilot_sources(audio,small=False):
  en,ar=get(r/'pilot'/'lines.txt'),get(r/'pilot'/'arabic.txt')
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','lesson.js','ruleKit.js')]
+ js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','lesson.js','ruleKit.js','textKit.js')]
  silent=[]
  for p in lesson_folders():
   i=lesson_id(p);code=''.join((p/f).read_text()+'\n' for f in ('art.js','lesson.js') if (p/f).exists())

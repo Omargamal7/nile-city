@@ -5,7 +5,7 @@ ss05GovQ|What is the job of the central government?
 ss05GovNo|Leaders cannot control the rain. They run the country and care for people's needs.
 ss05GovYes|Yes, organizing people and caring for citizens helped Egypt grow strong.
 ss05LocQ|What did Egypt's crossroads location make easy?
-ss05LocNo|Egypt sits between three warm continents, not near the icy poles. Think about ships meeting from Africa, Europe, and Asia.
+ss05LocNo|No, Egypt has mild winters. Look at the arrows. Who can Egypt meet here?
 ss05Done|Right, meeting three continents made trade and contact easy.
 ss05Fresh|Is the Nile River a natural gift or human effort?
 ss05FreshNo|People built farms and governments, but nobody built the Nile River.
@@ -13,4 +13,4 @@ ss05FreshYes|Yes, the Nile is a natural gift from Earth.
 ss05Means1|The school asks why the Nile River mattered to ancient Egyptians.
 ss05Strips1|Write the answer in three short strips.
 ss05Means2|Now write why Egypt's geographic location mattered.
-ss05Later|The sheet asks for the human factor that cares for citizens' interests. Write its name.
+ss05Later|The sheet asks for one of the human reasons: the one whose job is to care for the people. Write its name.

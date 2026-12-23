@@ -1,0 +1,20 @@
+ss03cGuess|It is the same beach in Egypt. In June it is hot. In December it is cold. What changed?
+ss03cWinter|It is winter in Egypt. The straight light lands on the south line, far from Egypt.
+ss03cSpring|Three months later, the light lands on the middle line. Spring. Watch out for dusty khamasin winds. They hurt our breathing, and the crops.
+ss03cSummer|Now the straight light lands on the line that crosses Egypt. Summer.
+ss03cAutumn|Back to the middle line. Autumn.
+ss03cYear|One trip around the Sun takes a year. Then it starts again.
+ss03cPut|Winter begins in Egypt. Which line gets the straight light?
+ss03cCancerNo|That line crosses Egypt. Look, now it is summer.
+ss03cEqNo|That is the middle line. It gives spring or autumn.
+ss03cPutYes|Yes. The light is far from Egypt, so it is winter.
+ss03cAfter|Now it is spring. The Earth travels three more months. What comes next?
+ss03cAfterNo|Follow the trip. Winter, spring, and then?
+ss03cDone|The Earth goes around the Sun, and the seasons take turns.
+ss03cFresh|The straight light lands on the line that crosses Egypt. Which season is it there?
+ss03cFreshNo|In winter the straight light is far away from Egypt, in the south.
+ss03cFreshYes|Yes. Straight light on Egypt means summer.
+ss03cMeans|What happens because the Earth goes around the Sun?
+ss03cMeans2|What happens when the khamasin winds blow in spring?
+ss03cStrips|Two small parts: what happens, and to what.
+ss03cLater|Winter begins when the straight light lands on which line?

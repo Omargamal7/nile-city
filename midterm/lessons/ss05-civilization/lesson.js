@@ -60,5 +60,5 @@ lesson({id:'ss05',order:207,subject:'ss',title:'Why did Egypt build so big?',lab
    names:['Where it sat','What it made easy'],source:'The school’s printed key, page 5.'}
  ],
  later:{page:3,lines:['١٢- من العوامل البشرية لقيام الحضارة المصرية القديمة ومهمتها رعاية مصالح المواطنين ...'],mean:'en-ss05Later',
-  strips:[['الحكومة المركزية','the central government','ar-ss05LaterAns']],names:['Human factor'],ticks:['named it','said why it is human'],source:'The school’s printed key, page 3.'}
+  strips:[['الحكومة المركزية','the central government','ar-ss05LaterAns']],names:['Human factor'],source:'The school’s printed key, page 3.'}
 })
