@@ -1496,6 +1496,41 @@
         width: 100%;
       }
     }
+
+    [hidden]{display:none!important}
+    body.club .app-shell{max-width:760px;padding:4px 6px 10px;gap:4px}
+    #clubBar button,.cbPanel button,.cbPanel summary,body.club summary{min-height:44px}
+    body.club .court-svg{height:clamp(64px,15vh,135px);width:100%;max-height:none}
+    body.club .game-card{margin-top:4px!important;padding:6px;gap:5px}
+    body.club .q-meta,body.club .game-card>.progress-track,body.club .kbd-hint{display:none}
+    body.club .q-prompt-box{padding:4px 6px;gap:3px}
+    body.club .q-prompt{font-size:clamp(16px,2.8vw,21px);line-height:1.45}
+    body.club .q-prompt-en{font-size:12px;line-height:1.25;padding:3px 5px}
+    body.club .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+    body.club .opt-btn{min-height:46px;padding:3px;gap:2px;justify-content:center}
+    body.club .opt-text{font-size:clamp(15px,2.8vw,20px);line-height:1.38;overflow-wrap:anywhere;text-align:center}
+    body.club .single-col .opt-text{font-size:clamp(14px,2.6vw,18px);line-height:1.32}
+    body.club .opt-key,body.club .opt-status{display:none}
+    body.club .q-footer{padding:0;border:0;gap:2px}
+    body.club .cite{font-size:10px;line-height:1.2}
+    body.club .feedback-panel{padding:5px;gap:4px}
+    body.club .fb-title{font-size:13px}
+    body.club .fb-pts{font-size:11px;padding:1px 4px}
+    body.club .fb-rule,body.club .fb-answer-reveal{padding:3px 5px;font-size:13px;line-height:1.35}
+    body.club .fb-answer-val{font-size:15px;line-height:1.35}
+    body.club .fb-hint{font-size:13px;line-height:1.3}
+    body.club .answered .q-prompt-box,body.club .answered .options-grid{display:none}
+    .refWordBoard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:#0f172be8;padding:3px}
+    .refMini{width:40px;flex-shrink:0}
+    .refMini svg{width:100%;height:50px}
+    .refCard{display:flex;flex-direction:column;align-items:center;background:#23344c;border:2px solid #e2e8f0;border-radius:7px;padding:2px 12px;max-width:calc(100% - 52px)}
+    .refWord{position:relative;display:inline-block;font-size:23px;line-height:1.35;color:white}
+    .hamzaMark{position:absolute;pointer-events:none;border-bottom:3px solid #fbbf24;border-radius:3px;box-shadow:inset 0 0 0 1px #fbbf2488}
+    .hamzaJump{position:absolute;left:50%;translate:-50% 0;top:0;color:#fbbf24;font-size:15px;line-height:1;pointer-events:none}
+    .waTest{font-size:15px;line-height:1.25;color:#e2e8f0}
+    .testPrefix{display:inline-block;color:#fbbf24;text-decoration:underline}
+    @media(prefers-reduced-motion:reduce){body.club *{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -1675,8 +1710,8 @@
             </g>
 
             <!-- Subtle court label -->
-            <text x="16" y="206" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" opacity="0.65" letter-spacing="1.4">FREE-THROW HAMZA LINE</text>
           </svg>
+          <div id="refWordBoard" class="refWordBoard" hidden></div>
         </div>
       </section>
 
@@ -1889,128 +1924,11 @@
       /* =====================================================================
          3. WEB AUDIO API SYNTH (Zero external audio files; OFF by default)
          ===================================================================== */
-      let audioCtx = null;
-      let soundEnabled = false;
-
-      function ensureAudio() {
-        if (!soundEnabled) return null;
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return null;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume().catch(function () {});
-          }
-          return audioCtx;
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function playSwishSfx() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        // Filtered noise burst for net swish
-        const dur = 0.24;
-        const bufSize = Math.floor(ctx.sampleRate * dur);
-        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) {
-          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.42));
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buf;
-        const filt = ctx.createBiquadFilter();
-        filt.type = "bandpass";
-        filt.frequency.setValueAtTime(1800, now);
-        filt.frequency.exponentialRampToValueAtTime(4200, now + dur);
-        filt.Q.value = 1.8;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        noise.connect(filt).connect(gain).connect(ctx.destination);
-        noise.start(now);
-
-        // Positive chime
-        const osc = ctx.createOscillator();
-        const g2 = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(523.25, now + 0.04);
-        osc.frequency.setValueAtTime(659.25, now + 0.14);
-        g2.gain.setValueAtTime(0.09, now + 0.04);
-        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-        osc.connect(g2).connect(ctx.destination);
-        osc.start(now + 0.04);
-        osc.stop(now + 0.35);
-      }
-
-      function playWhistleFoulSfx() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        // Referee pea-whistle chirp (two detuned sines + gentle AM modulation)
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        const master = ctx.createGain();
-
-        osc1.type = "sine";
-        osc2.type = "sine";
-        osc1.frequency.setValueAtTime(2480, now);
-        osc2.frequency.setValueAtTime(2565, now);
-        lfo.frequency.setValueAtTime(34, now);
-        lfoGain.gain.setValueAtTime(40, now);
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc1.frequency);
-
-        master.gain.setValueAtTime(0.001, now);
-        master.gain.linearRampToValueAtTime(0.09, now + 0.025);
-        master.gain.setValueAtTime(0.085, now + 0.22);
-        master.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-
-        osc1.connect(master);
-        osc2.connect(master);
-        master.connect(ctx.destination);
-        osc1.start(now);
-        osc2.start(now);
-        lfo.start(now);
-        osc1.stop(now + 0.36);
-        osc2.stop(now + 0.36);
-        lfo.stop(now + 0.36);
-
-        // Soft rim thud
-        const thud = ctx.createOscillator();
-        const tg = ctx.createGain();
-        thud.type = "sine";
-        thud.frequency.setValueAtTime(140, now + 0.12);
-        thud.frequency.exponentialRampToValueAtTime(52, now + 0.28);
-        tg.gain.setValueAtTime(0.14, now + 0.12);
-        tg.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-        thud.connect(tg).connect(ctx.destination);
-        thud.start(now + 0.12);
-        thud.stop(now + 0.31);
-      }
-
-      function playFanfareSfx() {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        const now = ctx.currentTime;
-        notes.forEach(function (freq, idx) {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          const t = now + idx * 0.09;
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, t);
-          g.gain.setValueAtTime(0.08, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-          osc.connect(g).connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.38);
-        });
-      }
+      let soundOn = club.sound;
+      function ensureAudio(){return club.audio(soundOn)}
+      function playSwishSfx(){ensureAudio();if(soundOn)club.sfx('right')}
+      function playWhistleFoulSfx(){ensureAudio();if(soundOn)club.sfx('whistle')}
+      function playFanfareSfx(){ensureAudio();if(soundOn)club.sfx('win')}
 
       /* =====================================================================
          4. DOM REFERENCES & HELPERS
@@ -2450,6 +2368,7 @@
          9. HUD & TIER UI SYNC
          ===================================================================== */
       function updateScoreboard() {
+        club.status({level:state.currentTier,n:state.index,total:state.queue.length,score:state.roundScore,marks:state.marks});
         el.scoreVal.textContent = String(state.roundScore);
         el.streakVal.textContent = String(state.streak);
         const total = state.queue.length || 1;
@@ -2480,8 +2399,9 @@
         state.isRematch = Array.isArray(rematchItems) && rematchItems.length > 0;
         state.queue = state.isRematch
           ? rematchItems.slice()
-          : GAME_DATA.items.filter(it => it.tier === tier);
+          : club.pick(GAME_DATA.items,GAME_DATA.items.filter(it => it.tier === tier));
         state.index = 0;
+        state.marks=state.queue.map(()=>null);
         state.answered = false;
         state.roundScore = 0;
         state.roundCorrect = 0;
@@ -2505,7 +2425,9 @@
         }
 
         state.answered = false;
+        el.questionCard.classList.remove("answered");
         resetCourtAnimations();
+        document.getElementById("refWordBoard").hidden=true;
 
         // Update meta pills
         el.subtypePill.textContent = subtypeLabel(item.subtype);
@@ -2589,6 +2511,8 @@
 
         updateScoreboard();
         startShotClock();
+        const all=[...el.optionsGrid.children];
+        club.ask(item.id,{right:all.filter((b,i)=>state.renderedOptions[i].origIdx===item.answer),wrong:all.filter((b,i)=>state.renderedOptions[i].origIdx!==item.answer),see:[document.querySelector(".court-viewport"),el.qPrompt,...(state.showTrans?[el.qPromptEn]:[])]});
       }
 
       function unlockBadge(badgeId) {
@@ -2598,8 +2522,70 @@
         }
       }
 
+
+      // A referee's board uses exact words from this item's existing content.
+      // A range marks a glyph without breaking Arabic joining or changing spelling.
+      function showHamza(item){
+        const board=document.getElementById('refWordBoard');
+        board.replaceChildren();board.hidden=false;
+        const tail=item.id.slice(-5);
+        const data={
+          't1-01':['أحمد','أ'], 't1-02':['استَمِعْ','ا'],
+          't1-03':['أحمد','أ','وأحمد'], 't1-04':[item.options[item.answer],'ا','واستخدَمْتُه'],
+          't1-05':[item.options[item.answer],'إ','وإِهمال'], 't1-06':[item.options[item.answer],'إ','وإِنسان'],
+          't1-07':[item.options[item.answer],'ا'], 't1-08':[item.options[item.answer],'ا'],
+          't1-09':[item.options[item.answer],'أ','وأنتم'], 't1-10':[item.options[item.answer],'إ','وإِقبال'],
+          't2-01':[item.options[item.answer],'ء'], 't2-02':[item.options[item.answer],'ء'],
+          't2-03':[item.options[item.answer],'ء'], 't2-04':[item.options[item.answer],'ء'],
+          't2-05':['كُفْء','ء'], 't2-06':[item.options[item.answer],'أ'],
+          't2-07':[item.options[item.answer],'أ'], 't2-08':[item.options[item.answer],'أ'],
+          't2-09':[item.options[item.answer],'ء'], 't2-10':[item.options[item.answer],'ئ'],
+          't3-01':['إلى','إ'], 't3-02':['الأدوية','أ','وأَدوية'],
+          't3-03':['إلى','إ'], 't3-04':['استيقظ','ا'],
+          't3-05':[item.options[item.answer],null], 't3-06':['أروي','أ','وأروي'],
+          't3-07':['جزء','ء'], 't3-08':[item.options[item.answer],'ا','واسْتِعْداد'],
+          't3-09':['تبدأُ','أ'], 't3-10':['تلجأُ','أ']
+        };
+        const entry=data[tail];
+        if(!entry){board.hidden=true;return}
+        const [word,glyph,testWord]=entry;
+        const evidence=[item.prompt,...item.options,item.foulRule,item.hint].join(' ');
+        if(!evidence.includes(word)){board.hidden=true;return}
+        const ref=document.createElement('span');ref.className='refMini';ref.setAttribute('aria-hidden','true');
+        ref.innerHTML='<svg viewBox="0 0 44 54" aria-hidden="true"><circle cx="22" cy="9" r="7" fill="#f5bd8e"/><path d="M9 18h26l5 23H4Z" fill="#e2e8f0"/><path d="M13 18v23M22 18v23M31 18v23" stroke="#172033" stroke-width="5"/><path d="M9 20L1 9M35 20l8-11" stroke="#f5bd8e" stroke-width="5" stroke-linecap="round"/></svg>';
+        const card=document.createElement('span');card.className='refCard';
+        const line=document.createElement('span');line.className='refWord ar';line.lang='ar';line.dir='rtl';line.textContent=word;
+        card.append(line);board.append(ref,card);
+        if(glyph&&word.includes(glyph)){
+          const i=item.subtype==='mutatarrifa'?word.lastIndexOf(glyph):word.indexOf(glyph);
+          const r=document.createRange();r.setStart(line.firstChild,i);r.setEnd(line.firstChild,i+glyph.length);
+          const paint=()=>{
+            if(!line.isConnected||board.hidden)return;
+            const a=r.getBoundingClientRect(),b=line.getBoundingClientRect();
+            const mark=document.createElement('span');mark.className='hamzaMark';mark.setAttribute('aria-hidden','true');
+            mark.style.cssText='left:'+(a.left-b.left)+'px;top:'+(a.top-b.top)+'px;width:'+Math.max(a.width,8)+'px;height:'+a.height+'px';
+            line.append(mark);
+            // Move only the hamza-shaped token; the word itself keeps its original spelling.
+            const moving=document.createElement('span');moving.className='hamzaJump ar';moving.textContent='ء';moving.setAttribute('aria-hidden','true');mark.append(moving);
+            const remove=glyph==='ا';
+            moving.style.top=glyph==='إ'?'65%':glyph==='ء'?'38%':'-8%';
+            if(!club.still()){
+              moving.animate(remove?[{transform:'translateY(0)',opacity:1},{transform:'translateY(-28px)',opacity:0}]:[{transform:'translateY(-24px)',opacity:0},{transform:'translateY(0)',opacity:1,offset:.8},{transform:'translateY(0)',opacity:0}],{duration:520,easing:'ease-out',fill:'both'});
+            }else moving.hidden=true;
+          };
+          requestAnimationFrame(paint);
+        }
+        if(testWord&&evidence.includes(testWord)){
+          const test=document.createElement('span');test.className='waTest ar';test.dir='rtl';test.lang='ar';
+          const prefix=document.createElement('span');prefix.className='testPrefix';prefix.textContent=testWord[0];test.append(prefix,document.createTextNode(testWord.slice(1)));card.append(test);
+          if(!club.still())prefix.animate([{transform:'translateX(20px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:350,easing:'ease-out'});
+        }
+      }
+
       function revealAnswerFeedback(item, chosenBtnIdx, timedOut) {
         const isCorrect = !timedOut && chosenBtnIdx !== null && state.renderedOptions[chosenBtnIdx].origIdx === item.answer;
+        state.marks[state.index]=isCorrect?"yes":"no";club.answer(isCorrect);
+        el.questionCard.classList.add("answered");
         const isVideoItem = Object.prototype.hasOwnProperty.call(VIDEO_REVIEW_MAP, item.id);
         let ptsEarned = 0;
 
@@ -2672,11 +2658,14 @@
         if (isVideoItem) {
           const errObj = ERROR_SENTENCE_BY_ID[VIDEO_REVIEW_MAP[item.id]];
           renderVideoReplayCard(errObj);
+          const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="See all corrections";details.append(summary,...el.replayContainer.children);el.replayContainer.append(details);
         }
 
         el.feedbackPanel.classList.remove("is-hidden");
         el.nextBtn.textContent = state.index + 1 >= state.queue.length ? "View Box Score →" : "Next Shot →";
         el.nextBtn.classList.remove("is-hidden");
+        showHamza(item);
+        club.ready(el.nextBtn,el.feedbackPanel);
         el.progressFill.style.width = `${Math.round(((state.index + 1) / state.queue.length) * 100)}%`;
 
         updateScoreboard();
@@ -2785,7 +2774,8 @@
         }
 
         // Next tier button
-        if (!state.isRematch && state.currentTier < 3) {
+        club.end(el.summaryCard,{right:state.roundCorrect,total});
+        if (!state.isRematch && state.currentTier < 3 && !club.part) {
           el.nextTierBtn.classList.remove("is-hidden");
           el.nextTierBtn.textContent = `Start Tier ${state.currentTier + 1} →`;
         } else {
@@ -2799,9 +2789,9 @@
          11. EVENT LISTENERS & CONTROLS
          ===================================================================== */
       el.soundToggle.addEventListener("click", function () {
-        soundEnabled = !soundEnabled;
-        el.soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-        if (soundEnabled) {
+        soundOn = !soundOn;club.sound=soundOn;
+        el.soundToggle.setAttribute("aria-pressed", String(soundOn));
+        if (soundOn) {
           playSwishSfx();
         }
       });
@@ -2869,6 +2859,8 @@
       });
 
       // Initialize app
+      club.bar({levels:".tier-bar",tools:".toggle-row",rules:".handbook-details",gone:[".topbar",".scoreboard",".zebra-accent",".page-footer"]});
+      el.soundToggle.setAttribute("aria-pressed",String(soundOn));
       renderHandbook();
       updateTierButtons();
       startRound(1, null);
