@@ -54,6 +54,8 @@ lesson({id:'ss01',order:201,subject:'ss',title:'Where is Egypt on the ball?',lab
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'pilot',label:'موقع مصر الفلكي'},
+  {game:'egypt-treasure-map',items:['m3-5'],label:'موقع مصر الفلكي'}],
  school:[
   {page:6,lines:['السؤال السابع : ما المقصود بالمصطلحات التالية :','٦-دوائر العرض .'],hear:'ar-ss01Ask',mean:'en-ss01Means',intro:'en-ss01Strips',
    strips:[['دوائر أفقية وهمية','flat imaginary circles','ar-ss01A'],['غير متساوية','not all the same size','ar-ss01B'],['ترسم حول الكرة الأرضية','drawn around the globe','ar-ss01C']],

@@ -47,6 +47,7 @@ lesson({id:'ar07',order:107,subject:'ar',title:'The alif that goes quiet',label:
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'spot-the-foul',items:['g3-t1-01','g3-t1-02','g3-t1-03','g3-t1-04','g3-t1-05','g3-t1-06','g3-t1-07','g3-t1-08','g3-t1-09','g3-t1-10','g3-t3-01','g3-t3-02','g3-t3-03','g3-t3-04','g3-t3-08'],label:'همزة القطع وألف الوصل'}],
  school:[
   {page:4,lines:['حدِّد همزة الوصل بوضع خطٍّ أسفلها، واضبِطها ضبطًا صحيحًا:','٢ اثنان لا يشبعان: طالب علم وطالب مال.'],mean:'en-ar07Means',intro:'en-ar07Strips',
    strips:[['<u>اِ</u>ثنان','two, with the line below its quiet alif','ar-ar07Two']],names:['The word'],ticks:['underlined the right alif','put its small line below'],source:'The rule: your Arabic book, page 17. This sheet has no printed answers.'},

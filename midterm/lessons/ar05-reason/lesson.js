@@ -49,6 +49,9 @@ lesson({id:'ar05',order:105,subject:'ar',title:'Ask the sentence why',label:'ا�
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'film',label:'المفعول لأجله'},
+  {game:'kit',items:['sc-5','kt-5','sg-5','ref-2'],label:'المفعول لأجله'},
+  {game:'mine',items:['job-1-2'],label:'المفعول لأجله'}],
  school:[
   {page:23,lines:['التلميذ الذكيُّ يَذهب للمدرسة <u>حبًّا</u> للعِلْم …','أعرب ما تحته خط. ١ حبًّا:'],mean:'en-ar05Means',intro:'en-ar05Strips',
    strips:[['مفعول لأجله منصوب','the word that says why, with its ending','ar-ar05Sa'],['وعلامة نصبه الفتحة','its sign is the line on top','ar-ar05Sb']],names:['Its job','Its sign'],source:'The rule and its words: your Arabic book, page 107. This sheet has no printed answers.'},

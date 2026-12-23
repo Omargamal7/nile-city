@@ -65,6 +65,7 @@ lesson({id:'ss02',order:202,subject:'ss',title:'How did Egypt get its mountains?
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'egypt-treasure-map',items:['m1-1','m1-2','m1-3','m1-4','m1-5','m1-6','m2-6','m4-1','m2-1','m2-2','m2-4','m3-2','m3-4','m4-2','m4-5','m4-6','m5-1','b01-damietta','b01-shayeb','b01-maaza','b01-st-catherine'],label:'مظاهر سطح مصر'}],
  school:[
   {page:5,lines:['السؤال الخامس : بم تفسر ؟','١٠- نشأة جبال البحر الأحمر ؟'],hear:'ar-ss02Ask',mean:'en-ss02Means',intro:'en-ss02Strips',
    strips:[['بسبب حركات انكسارية','because of cracking movements','ar-ss02A'],['في باطن الأرض','deep inside the Earth','ar-ss02B']],

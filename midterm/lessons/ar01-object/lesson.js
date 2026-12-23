@@ -66,6 +66,7 @@ lesson({id:'ar01',order:101,subject:'ar',title:'Where does it land?',label:'ال
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'penalty-shootout',items:['g1-t1-01','g1-t1-02','g1-t1-03','g1-t1-04','g1-t1-05','g1-t1-06','g1-t1-07','g1-t1-08','g1-t1-09','g1-t1-10','g1-t3-01','g1-t3-02','g1-t3-03','g1-t3-04','g1-t3-05','g1-t3-06','g1-t3-07'],label:'المفعول به'}],
  school:[
   {page:13,lines:['… ينتظر الحفيدان: مالك وعمر الصيف بفارغ الصبر لزيارتها …','استخرج من الفقرة السابقة:','١ مفعولًا به مفردًا، وأعرِبه:'],mean:'en-ar01Means',intro:'en-ar01Strips',
    strips:[['الصيفَ','the summer','ar-ar01Sa'],['مفعول به منصوب','the one it lands on, with its object ending','ar-ar01Sb'],['وعلامة نصبه الفتحة الظاهرة','and its sign is the small line on top','ar-ar01Sc']],

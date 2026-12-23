@@ -66,6 +66,9 @@ lesson({id:'ar02',order:102,subject:'ar',title:'The line that slides down',label
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'plural-crafting',items:['g2-t1-02','g2-t1-03','g2-t1-04','g2-t1-05','g2-t3-06','g2-t3-07'],label:'جمع المؤنث السالم'},
+  {game:'penalty-shootout',items:['g1-t2-01','g1-t2-03','g1-t2-04','g1-t2-10','g1-t3-08','g1-t3-09'],label:'جمع المؤنث السالم'},
+  {game:'kit',items:['sc-4','kt-4','sg-4','ref-1'],label:'جمع المؤنث السالم'}],
  school:[
   {page:16,lines:['يتحدَّث المثقَّف لغات مختلفة …','استخرج من الفقرة:','٣ جمع مُؤنَّث سالمًا يعرب مفعولًا به منصوبًا بالكسرة:'],mean:'en-ar02Means',intro:'en-ar02Strips',
    strips:[['لغاتٍ','languages','ar-ar02Sa'],['مفعول به منصوب','the one it lands on, with its object ending','ar-ar02Sb'],['وعلامة نصبه الكسرة','its sign is the small line below','ar-ar02Sc'],['لأنه جمع مؤنث سالم','because it is a plural with this ending','ar-ar02Sd']],

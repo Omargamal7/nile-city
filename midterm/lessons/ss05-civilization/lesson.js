@@ -51,6 +51,7 @@ lesson({id:'ss05',order:207,subject:'ss',title:'Why did Egypt build so big?',lab
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'era-draft-league',items:['era-t1-01','era-t1-02','era-t1-03','era-t1-04','era-t1-05','era-t1-06','era-t1-07','era-t1-08','era-t1-09','era-t1-10'],label:'عوامل قيام الحضارة المصرية القديمة'}],
  school:[
   {page:4,lines:['السؤال الخامس : بم تفسر ؟','١- أهمية نهر النيل للمصري القديم ؟'],hear:'ar-ss05Ask1',mean:'en-ss05Means1',intro:'en-ss05Strips1',
    strips:[['ساعد على معرفة الزراعة','helped them learn farming','ar-ss05A'],['واستقرار المصري القديم على ضفافه','and settle on its banks','ar-ss05B'],['وقيام الحضارة المصرية القديمة','and build ancient Egyptian civilization','ar-ss05C']],

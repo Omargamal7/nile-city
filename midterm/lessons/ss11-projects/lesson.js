@@ -55,6 +55,7 @@ lesson({id:'ss11',order:213,subject:'ss',title:'Why build giant projects?',label
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'egypt-treasure-map',items:['m3-1','m5-2','b01-sharq-uweinat'],label:'المشروعات القومية'}],
  school:[
   {page:7,lines:['٧- مشروع للإستزراع السمكي في كفر الشيخ .'],hear:'ar-ss11Ask',mean:'en-ss11Means',intro:'en-ss11Strips',
    strips:[['بركة غليون','Birket Ghalioun, the fish farm','ar-ss11Ans']],

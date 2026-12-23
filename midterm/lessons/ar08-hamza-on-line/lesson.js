@@ -51,6 +51,7 @@ lesson({id:'ar08',order:108,subject:'ar',title:'Where does the hamza sit?',label
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'spot-the-foul',items:['g3-t2-01','g3-t2-02','g3-t2-03','g3-t2-04','g3-t2-05','g3-t2-09','g3-t3-07'],label:'الهمزة المتطرفة'}],
  school:[
   {page:16,lines:['… وهي جزء من أجزاء مظاهر التواصل البشري …','٤ كلمة بها همزة متطرِّفة، ووضِّح سبب كتابتها على السطر:'],mean:'en-ar08Means',intro:'en-ar08Strips',
    strips:[['جُزْء','a part','ar-ar08Part'],['لأنها سبقها حرف ساكن','because a letter with no vowel comes before it','ar-ar08Why']],names:['The word','Why'],source:'The rule and its words: your Arabic book, page 63. This sheet has no printed answers. The word أجزاء fits too.'}

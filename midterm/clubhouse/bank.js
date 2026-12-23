@@ -46,6 +46,8 @@ const clubBank=(()=>{
    tell({event:'answer',game,id,right,coins,why,row:b.day.run})
    return coins
   },
+  // Did he ever get this question right by himself?
+  knows(game,id){return !!bank().q[game+'/'+id]?.right},
   // A whole round of a game is over.
   done({game}){
    for(const m of missions())if(m.kind==='round'&&fits(m,game))count(m,state(m).n+1)

@@ -53,6 +53,8 @@ lesson({id:'ss09b',order:211.5,subject:'ss',title:'Which power never runs out?',
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'egypt',items:['power','sort','why'],label:'مصادر الطاقة'},
+  {game:'egypt-treasure-map',items:['m5-6','m2-3','m5-4'],label:'مصادر الطاقة'}],
  school:[
   {page:5,lines:['٦- أهمية مصادر الطاقة المتجددة (مثل الشمس والرياح) ؟'],hear:'ar-ss09bAsk',mean:'en-ss09bMeans',intro:'en-ss09bStrips',
    strips:[['لأنها طاقة نظيفة','because it is clean energy','ar-ss09bA'],['لا تلوث البيئة','does not pollute the environment','ar-ss09bB'],['ولا تنفد','and never runs out','ar-ss09bC']],

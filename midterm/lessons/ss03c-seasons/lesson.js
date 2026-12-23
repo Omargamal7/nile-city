@@ -61,6 +61,7 @@ lesson({id:'ss03c',order:205,subject:'ss',title:'Why does summer come back?',lab
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'match-weather-report',items:['mwr-t2-04','mwr-t2-05','mwr-t2-06','mwr-t2-07','mwr-t2-08','mwr-t2-09','mwr-t2-10','mwr-t2-11','mwr-t3-09','mwr-t3-10','mwr-t3-11','mwr-t3-12'],label:'الفصول المناخية'}],
  school:[
   {page:5,lines:['السؤال السادس : ما النتائج المترتبة على ؟','١- دوران الأرض حول الشمس ؟'],hear:'ar-ss03cAsk',mean:'en-ss03cMeans',intro:'en-ss03cStrips',
    strips:[['تعاقب','taking turns, one after the other','ar-ss03cA'],['الفصول الأربعة','the four seasons','ar-ss03cB']],names:['What happens','To what'],source:'The school’s printed key, page 5.'},

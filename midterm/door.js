@@ -38,12 +38,14 @@ function lessonDoor(o){
  pairScreen(3,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<div class="pkLines"><div class="pkBigText">Now use it in ${list.length>1?'a game':clubNames[list[0].game]}.</div></div><p class="pkSay" role="status"></p><div class="pkDo"></div>`,'pkDoor')
  pairOne('.pkDo').innerHTML=`<div class="pkMenu">${list.map((g,i)=>revBtn(clubNames[g.game]+(L.data.played?.[i]?' ✓':'')+' '+icon('next',19),`lessonGame('${o.id}',${i})`,i?'pill':'pill primary')).join('')}${revBtn('School question',`lessonStart('${o.id}','q1')`,'link tiny')}</div>`
 }
+// A round has at most eight questions. Where a lesson has more, the ones he does not know yet come first, and the next visit brings others.
+const lessonRound=g=>g.items.length<9||clubPack(g.game)==='tryouts'?g.items:g.items.slice().sort((a,b)=>clubBank.knows(g.game,a)-clubBank.knows(g.game,b)).slice(0,8)
 function lessonGame(id,i){
  const o=lessons[id],L=o.L,g=lessonGames(o)[i],keep=change=>L.keep(change)
  keep(d=>{d.door??=today();d.at='door'})
  const over=()=>{keep(d=>{(d.played??={})[i]??=today()});L.to(o.school?.length?'q1':'menu')}
  if(g.game==='film'||g.game==='pilot'){clubCore({...g,back:()=>L.to('door')},over);return}
  revMain('pilot',`<section class="pair pkRoom"><iframe title="${clubNames[g.game]}" sandbox="allow-scripts"></iframe></section>`,o.subject)
- clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:g.items,label:g.label||clubNames[g.game]},saved:L.data.games?.[i]||null,on:{
+ clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:lessonRound(g),label:g.label||clubNames[g.game]},saved:L.data.games?.[i]||null,on:{
   progress:value=>keep(d=>{(d.games??={})[i]=value}),return:()=>L.to('door'),school:over}})
 }

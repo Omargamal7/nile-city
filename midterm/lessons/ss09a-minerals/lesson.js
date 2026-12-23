@@ -54,6 +54,8 @@ lesson({id:'ss09a',order:211,subject:'ss',title:'What hides under Egypt’s sand
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'egypt',items:['map-iron','craft-iron','map-gold','craft-gold','map-phos','craft-phos','map-mang','craft-mang','recall-0','recall-1'],label:'الثروة المعدنية'},
+  {game:'egypt-treasure-map',items:['m2-5','m3-3','m4-3','m4-4','m5-3','m5-5'],label:'الثروة المعدنية'}],
  school:[
   {page:6,lines:['السؤال السابع : ما المقصود بالمصطلحات التالية :','٢- التعدين .'],hear:'ar-ss09aAsk1',mean:'en-ss09aMeans1',intro:'en-ss09aStrips1',
    strips:[['استخراج المعادن ومصادر الطاقة','digging out minerals and energy','ar-ss09aA'],['من باطن الأرض','from deep underground','ar-ss09aB']],

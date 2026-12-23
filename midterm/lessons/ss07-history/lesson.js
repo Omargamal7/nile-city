@@ -58,6 +58,8 @@ lesson({id:'ss07',order:209,subject:'ss',title:'One crown, three big eras',label
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'glitch',items:['fact-2','fact-3','fact-4','fact-5','timeline'],label:'العصور التاريخية'},
+  {game:'era-draft-league',items:['era-t2-04','era-t2-09','era-t2-10','era-t2-11','era-t2-12','era-t3-05','era-t3-10','era-t3-11','era-t3-12','era-t3-14'],label:'العصور التاريخية'}],
  school:[
   {page:6,lines:['السؤال السادس : ما النتائج المترتبة على ؟','٤- توحيد الملك مينا لمصر عام ٣٢٠٠ ق.م.'],hear:'ar-ss07Ask1',mean:'en-ss07Means1',intro:'en-ss07Strips1',
    strips:[['تأسيس أول أسرة حاكمة في مصر','Egypt’s first ruling family','ar-ss07A'],['بناء مدينة «من - نفر»','building the city of Men-Nefer','ar-ss07B'],['تحقيق الإستقرار','bringing stability','ar-ss07C']],

@@ -60,6 +60,10 @@ lesson({id:'ar04',order:104,subject:'ar',title:'One team, two endings',label:'ج
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'kit',items:['sc-2','kt-2','sg-2','sc-3','kt-3','sg-3'],label:'جمع المذكر السالم'},
+  {game:'mine',items:['job-0-1','job-0-3','job-1-0'],label:'جمع المذكر السالم'},
+  {game:'penalty-shootout',items:['g1-t2-02','g1-t2-06','g1-t2-07','g1-t2-08'],label:'جمع المذكر السالم'},
+  {game:'plural-crafting',items:['g2-t1-01','g2-t1-07','g2-t1-08','g2-t1-09'],label:'جمع المذكر السالم'}],
  school:[
   {page:19,lines:['… وكرَّم المدير <u>المعلِّمين</u> على جهودهم مع الطلاب.','أعرب ما تحته خط. ٢ المعلِّمين:'],mean:'en-ar04Means',intro:'en-ar04Strips',
    strips:[['مفعول به منصوب','the one it lands on, with its object ending','ar-ar04Sa'],['وعلامة نصبه الياء','its sign is the yaa','ar-ar04Sb'],['لأنه جمع مذكر سالم','because it is a plural with these endings','ar-ar04Sc']],names:['Its job','Its sign','Why'],source:'The sheet prints this answer itself, on page 22.'},

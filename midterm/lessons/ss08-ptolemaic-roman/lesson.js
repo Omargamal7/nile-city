@@ -54,6 +54,8 @@ lesson({id:'ss08',order:210,subject:'ss',title:'Why did rulers keep changing?',l
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'glitch',items:['fact-6','fact-7'],label:'مصر في عصري البطالمة والرومان'},
+  {game:'era-draft-league',items:['era-t3-01','era-t3-02','era-t3-03','era-t3-04','era-t3-06','era-t3-07','era-t3-08','era-t3-09','era-t3-13'],label:'مصر في عصري البطالمة والرومان'}],
  school:[
   {page:6,lines:['السؤال السادس : ما النتائج المترتبة على ؟','٩- معركة أكتيوم البحرية ٣١ ق . م ؟'],hear:'ar-ss08Ask1',mean:'en-ss08Means1',intro:'en-ss08Strips1',
    strips:[['انتهاء دولة البطالمة','the end of Ptolemaic rule','ar-ss08A'],['وأصبحت مصر ولاية رومانية','and Egypt became a Roman province','ar-ss08B']],

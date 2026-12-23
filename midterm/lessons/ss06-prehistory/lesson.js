@@ -61,6 +61,8 @@ lesson({id:'ss06',order:208,subject:'ss',title:'Why did they leave the caves?',l
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'glitch',items:['fact-0','fact-1'],label:'عصور ما قبل التاريخ'},
+  {game:'era-draft-league',items:['era-t2-01','era-t2-02','era-t2-03','era-t2-05','era-t2-06','era-t2-07','era-t2-08'],label:'عصور ما قبل التاريخ'}],
  school:[
   {page:6,lines:['السؤال السادس : ما النتائج المترتبة على ؟','٧- نزول المصرى القديم للحياة بجوار نهر النيل ؟'],hear:'ar-ss06Ask1',mean:'en-ss06Means1',intro:'en-ss06Strips1',
    strips:[['عرف الزراعة والإستقرار','learned farming and settled down','ar-ss06A'],['واستأنس الحيوانات','and tamed animals','ar-ss06B'],['وبنى المنازل من الطوب اللبن','and built mud-brick houses','ar-ss06C']],

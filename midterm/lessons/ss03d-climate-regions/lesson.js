@@ -54,6 +54,8 @@ lesson({id:'ss03d',order:205.5,subject:'ss',title:'One country, two climates',la
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'match-weather-report',items:['mwr-t1-06','mwr-t1-07','mwr-t1-08','mwr-t1-09','mwr-t1-10','mwr-t2-01','mwr-t2-02','mwr-t2-03','mwr-t3-01','mwr-t3-02','mwr-t3-03','mwr-t3-04','mwr-t3-05','mwr-t3-06'],label:'الأقاليم المناخية'},
+  {game:'egypt-treasure-map',items:['b01-med-climate','m3-6'],label:'الأقاليم المناخية'}],
  school:[
   {page:1,stage:()=>box('0 0 560 300','<rect width="560" height="300" fill="#7fcdf2" stroke="none"/>'+`<svg x="111" width="338" height="300" viewBox="0 0 338 300">${map(false,six)}</svg>`),lines:['السؤال الأول ( أ ) لاحظ خريطة مصر ثم أجب :','٦- اقليم مناخى ............'],mean:'en-ss03dMeans',intro:'en-ss03dStrips',
    strips:[['الصحراوي','the desert one','ar-ss03dA']],names:['The region'],source:'The school’s printed key, page 1. The number stands in the same part of the map there.'}
