@@ -1,0 +1,25 @@
+# The formal letter (الرسالة الرسمية)
+
+**The idea:** start (who, a polite hello, what I want), middle (why, my idea), end (please, thank you, my name).
+**The usual mistake:** starting with the request, or forgetting the name.
+
+| Screen | What he does | What he sees |
+|---|---|---|
+| 1 | Picks the start that gets a yes | Nothing is marked right or wrong |
+| 2 | Adds the start, the middle and the end | The paper fills up in the three colours of the book |
+| 3 | Picks what comes first, and where the reason goes | The headteacher does not understand a wrong one. The right letter arrives |
+| Fresh | Only after a wrong tap: a letter without a name | |
+
+## Sources
+| Words | From |
+|---|---|
+| The three parts and every polite sentence | the model letter in the Arabic book, page 19. Pages 34 and 111 repeat the parts |
+| The school question | Arabic sheet, page 7 |
+| The question of another day and its openings | Arabic sheet, pages 31 and 32 |
+
+**Tasks it covers:** 7 · 6, 31 · 15, 32 · 1 to 32 · 5. The same parts help with 8 and 14 · 2.
+
+## Doubts
+- The Arabic sheet has no printed answers. I added vowel marks where the sheet or the book prints none. An adult must listen to the recordings before the child does.
+- The second strip joins the opening of the book's letter with the request words of the sheet.
+- «Dear Sir» follows «السيد الفاضل». For a woman the form changes. The sheet writes only this one.

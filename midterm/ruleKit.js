@@ -25,5 +25,9 @@ const ruleKit=(()=>{
  const girl=(x,y,s=1)=>g(x,y,p('M-30-30Q-52-6-36 22L-22 8ZM30-30Q52-6 36 22L22 8Z','#392733')+pairKit.person(0,0,1,false,'#fa684e','#c9412a')+g(0,-66,p('M0 0-18-10V10ZM0 0 18-10V10Z','#ffd23f')+`<circle r="5" fill="#ffd23f"/>`),s)
  const boy=(x,y,s=1)=>g(x,y,pairKit.person(0,0,0),s)
  const teacher=(x,y,s=1,i=0)=>g(x,y,pairKit.person(0,0,i%2,false,['#335c9b','#138d89','#7552db'][i%3],['#1f3d6d','#0b6460','#5439ae'][i%3])+p('M-4 0H4L6 24 0 32-6 24Z','#ffd23f',2.5),s)
- return {line,word,light,end,mark,drop,box,p,g,sky,farmer,girl,boy,teacher}
+ // One big word on the dark band, with its English. A sheet of paper that fills up row by row: rows are {name:[Arabic, English, part]}.
+ const big=(html,en)=>`<div class="ruBig"><b lang="ar" dir="rtl">${html}</b><small>${en}</small></div>`
+ const paper=(rows,shown=[])=>`<div class="ruPaper">${Object.entries(rows).map(([k,[ar,en,part]])=>`<div class="ruRow ${part} ${shown.includes(k)?'on':''}" data-row="${k}"><b lang="ar" dir="rtl">${ar}</b><small>${en}</small></div>`).join('')}</div>`
+ const row=(k,on=true)=>pairOne(`[data-row="${k}"]`).classList.toggle('on',on)
+ return {line,word,light,end,mark,drop,box,p,g,sky,farmer,girl,boy,teacher,big,paper,row}
 })();
