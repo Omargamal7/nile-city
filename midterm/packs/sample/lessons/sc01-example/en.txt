@@ -1,0 +1,3 @@
+sc01Start|One goalkeeper and ten others make a team.
+sc01Ask|How many players are on the pitch for one team?
+sc01No|Count the goalkeeper too.

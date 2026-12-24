@@ -1,7 +1,9 @@
-from arabic_cues import cue
-from pathlib import Path
+from importlib import util
 def add_help(bank,r):
+ # Short lessons (coach.txt), which one belongs to which task (routes/) and what to do (cues). A pack can leave all of it out.
  cards={}
+ if not (r/'coach.txt').exists():return cards
+ spec=util.spec_from_file_location('arabic_cues',r/'arabic_cues.py');cues=util.module_from_spec(spec);spec.loader.exec_module(cues);cue=cues.cue
  for line in (r/'coach.txt').read_text().splitlines():
   k,*data=line.split('|')
   assert len(data)==5 and k not in cards

@@ -26,7 +26,7 @@ print(f'1. Reviewers: {len(points) - len(missing)} of {len(points)} points have 
 # 2. Does every line that uses an old recording have the same words as that recording?
 game = {}
 for lang, file in (('en', 'lines.txt'), ('ar', 'arabic.txt')):
-    for row in read(ROOT / 'midterm/pilot' / file).splitlines():
+    for row in read(ROOT / 'midterm/packs/g5t1/pilot' / file).splitlines():
         if '|' in row:
             name, text = row.split('|', 1)
             game[f'{lang}-pilot-{name}'] = text
@@ -41,7 +41,7 @@ for x in lines:
     if name and name[0] in game:
         if same(game[name[0]]) != same(x['text']): look.append((name[0], x['text'], game[name[0]]))
     elif 'new' in x['recording'].lower(): new.append(x)
-    elif (ROOT / 'midterm/audio' / (x['recording'].split()[0] + '.mp3')).exists(): by_ear.append(x['recording'])     # its words are not written down
+    elif (ROOT / 'midterm/packs/g5t1/audio' / (x['recording'].split()[0] + '.mp3')).exists(): by_ear.append(x['recording'])     # its words are not written down
     else: look.append((x['recording'], x['text']))
 print(f'2. Voice: {len(lines)} lines. New ones: {len(new)} lines, {len({x["text"] for x in new})} different recordings, {len({x["text"] for x in new if x["language"] == "ar"})} of them Arabic. Different words: {look}. Compare by ear: {by_ear}')
 

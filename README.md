@@ -21,8 +21,8 @@ To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and ope
 | Path | Purpose |
 |---|---|
 | `midterm/pair.js`, `pair.css` | The whole pair lesson: its clock, screens, door, school question and another day |
-| `midterm/pairvoice.py`, `pilot/pair_times.json` | The two recordings that are cut or mixed, and the length of every recording in the lesson |
-| `midterm/lessons/` | Every other lesson, one folder each. How to write one: `midterm/lessons/README.md`. Its check: `midterm/qa/lessontest.py` |
+| `midterm/pairvoice.py`, `packs/g5t1/pilot/pair_times.json` | The two recordings that are cut or mixed, and the length of every recording in the lesson |
+| `midterm/packs/g5t1/lessons/` | Every other lesson, one folder each. How to write one: `midterm/packs/LESSONS.md`. Its check: `midterm/qa/lessontest.py` |
 | `midterm/ruleKit.js`, `rule.css`, `textKit.js` | Pictures and layout shared by several lesson folders: the Arabic rules, and the 12 texts |
 | `midterm/lesson.js` | What every lesson folder gets: its record, choices, the school question, another day, the adult's notes |
 | `midterm/pilot.js`, `pilot.css` | The home tiles in their groups, notes and layout |
@@ -32,12 +32,14 @@ To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and ope
 | `midterm/clubhouse/` | The clubhouse, garden and shop, `missions.json` (88 missions) and `bank.js` (the coins and their rules) |
 | `midterm/door.js` | Opens a lesson's own questions in its games, and leads back to the school question |
 | `midterm/saveCode.js` | One backup code for lessons, games, coins and clubhouse |
-| `midterm/pilot/lines.txt`, `arabic.txt` | English and Arabic spoken scripts, keyed by line ID |
+| **`midterm/packs/`** | **All lessons, exam pages, questions and recordings, one folder for each term of each grade. How to add one: `midterm/packs/README.md`** |
+| `midterm/packs.py`, `course.js`, `packGames.js` | Read and check a pack, and tell the screens about it |
+| `midterm/packs/g5t1/pilot/lines.txt`, `arabic.txt` | English and Arabic spoken scripts, keyed by line ID |
 | `midterm/pilot_build.py`, `pilot_small.py`, `build_game.py` | Shared lesson assembly, small game and full game |
-| `midterm/bank/`, `routes/`, `coach.txt`, `cues.txt`, `arabic_cues.py`, `help.py` | 39 revision pages, 543 activities, help links and teaching examples |
-| `midterm/revision.*`, `labAR.*`, `labSS.*` | Revision screens and practice activities |
-| `midterm/*.pdf`, `paper/`, `sources.json`, `build/Coverage.csv` | Distributed worksheets, key, sheet images, provenance and task counts |
-| `midterm/audio/`, `listen1.json` to `listen3.json` | 2,325 clips, of which 977 belong to the lessons, plus three bilingual listening texts |
+| `midterm/packs/g5t1/bank/`, `routes/`, `coach.txt`, `cues.txt`, `arabic_cues.py`, `help.py` | 39 revision pages, 543 activities, help links and teaching examples |
+| `midterm/revision.*` | Revision screens. The special exercises of Grade 5, Term 1 are `labAR.*`, `labSS.*` and `exam.js` in its pack |
+| `midterm/packs/g5t1/*.pdf`, `paper/`, `pack.json`, `midterm/build/Coverage.csv` | Distributed worksheets, key, sheet images, provenance and task counts |
+| `midterm/packs/g5t1/audio/`, `listen1.json` to `listen3.json` | 2,325 clips, of which 977 belong to the lessons, plus three bilingual listening texts |
 | `nile/`, `comparison/club.js` | Small game's shell, fonts, licences, shared code and profile helpers |
 | `Nile-City-Club-Grade-5.html` | Frozen base for full assembly with the 15 older games and their media |
 | `MANIFEST.csv` | Relative paths, bytes and SHA-256 of each supplied file except the manifest itself. `python3 handoff/make_manifest.py` writes it again |
@@ -64,6 +66,7 @@ python3 midterm/qa/coretest.py                   # the games inside the page, a 
 python3 midterm/qa/housetest.py                  # clubhouse, garden, shop and missions
 python3 midterm/web_build.py && python3 midterm/qa/webtest.py     # the website: saves itself, works offline, takes a new version
 bash midterm/qa/before_publish.sh                # all of the important ones in one go, with its own server; GitHub runs it before publishing
+python3 midterm/qa/packtest.py                   # a second pack beside the first (build it first: python3 build.py sample)
 python3 midterm/qa/check11.py
 ```
 
@@ -71,6 +74,6 @@ For another port, set NILE_URL to the local server root including its port. `pai
 
 ## Changing narration
 
-Reuse the current clips unless the text changes. The key in each script maps to `midterm/audio/en-pilot-KEY.mp3` or `ar-pilot-KEY.mp3`. Supply a matching replacement for any changed line. A successful build alone cannot tell whether a recording says the right words.
+Reuse the current clips unless the text changes. The key in each script maps to `midterm/packs/g5t1/audio/en-pilot-KEY.mp3` or `ar-pilot-KEY.mp3`. Supply a matching replacement for any changed line. A successful build alone cannot tell whether a recording says the right words.
 
 Optional local regeneration uses the supplied Python helpers, FFmpeg, piper-tts 1.9.2, numpy and onnxruntime. Obtain the appropriate licensed Piper models separately. Place `en_US-lessac-medium.onnx`, `ar_JO-kareem-medium.onnx` and their matching .onnx.json files in `speech/`. Run `python3 midterm/pilotvoice.py en` or `python3 midterm/pilotvoice.py ar` in a working copy, then rebuild. Without cached signatures this will regenerate all the selected language's pilot clips. Check pronunciation against the printed Arabic. The helper scripts reuse parts of `speech/render.py`, which is not a standalone build command for this handoff. Model weights, package libraries and synthesis caches are excluded.

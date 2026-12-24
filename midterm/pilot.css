@@ -1,6 +1,7 @@
 .pHome{gap:18px;padding:30px 12px 28px}
 .pHome .headline h1{font-size:clamp(50px,7vw,86px);margin:0 0 8px}
 .pModes{display:flex;align-items:center;padding:4px;background:var(--paper);border:var(--line);border-radius:40px;box-shadow:0 3px var(--ink);gap:5px;font:600 18px var(--big)}
+.pModes.coursePick{flex-wrap:wrap;justify-content:center;font-size:16px;margin-top:8px}
 .pModes>span{padding:11px 18px;background:var(--ink);color:white;border-radius:35px}
 .pTiles{width:min(98%,840px);display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .pa{--tint:#e9e0ff;--fill:#c7a7ff}.pw{--tint:#d6f7ec;--fill:#74e3cf}

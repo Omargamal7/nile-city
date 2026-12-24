@@ -26,7 +26,7 @@ const clubBank=(()=>{
   on(f){listeners.add(f);return ()=>listeners.delete(f)},
   // One first answer in a game. right=false is never punished.
   answer({game,id,right,help=false,ms=0}){
-   const b=bank(),k=game+'/'+id,q=b.q[k]??={},again=b.day.q[k],alone=right&&!help,fair=alone&&ms>=quick
+   const b=bank(),k=me.key(game,id),q=b.q[k]??={},again=b.day.q[k],alone=right&&!help,fair=alone&&ms>=quick
    b.day.games[game]=(b.day.games[game]||0)+1;b.day.run=alone?b.day.run+(fair?1:0):0         // a guess that is right breaks no row, but does not add to it
    let coins=0,why=''
    if(fair&&!again){
@@ -48,7 +48,9 @@ const clubBank=(()=>{
    return coins
   },
   // Did he ever get this question right by himself?
-  knows(game,id){return !!bank().q[game+'/'+id]?.right},
+  knows(game,id){return !!bank().q[me.key(game,id)]?.right},
+  // The first pack keeps its short keys, so nothing that was saved before is lost.
+  key:(game,id)=>(openPack.first?'':openPack.id+'.')+game+'/'+id,
   // A whole round of a game is over.
   done({game}){
    for(const m of missions())if(m.kind==='round'&&fits(m,game))count(m,state(m).n+1)

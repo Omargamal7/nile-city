@@ -3,7 +3,7 @@
 For an agent who has never seen the conversation. Updated on 24 December 2026: all 37 lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 26).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
-**Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Claude works on the branch `cli/project-thread-dj7p8n`.
+**Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Claude works on the branch `cli/project-thread-l1r68d`.
 
 ## Goal
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
@@ -17,9 +17,9 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 | What | Where |
 |---|---|
 | **The Arabic pair lesson**, playable. It has three short screens, a door into Kit Room, the school question, and a check on another day | `midterm/pair.js`, `pair.css`, `pairArt.js`. Its test: `midterm/qa/pairtest.py` |
-| **The weather and climate lesson**, playable, with its door into Match Weather | `midterm/lessons/ss03-weather/`. Its tests: `midterm/qa/lessontest.py ss03`, `midterm/qa/doortest.py ss03` |
-| A small lesson about day and night. The owner listened to its recordings on 23 December: good | `midterm/lessons/ss03b-daynight/` |
-| **All the other lessons**: Arabic rules, spelling and writing (`ar01` to `ar10`), Social Studies (`ss01` to `ss11`) and the 12 texts (`tx01` to `tx12`) | `midterm/lessons/`, one folder each. The list: `handoff/lessons-list.md` |
+| **The weather and climate lesson**, playable, with its door into Match Weather | `midterm/packs/g5t1/lessons/ss03-weather/`. Its tests: `midterm/qa/lessontest.py ss03`, `midterm/qa/doortest.py ss03` |
+| A small lesson about day and night. The owner listened to its recordings on 23 December: good | `midterm/packs/g5t1/lessons/ss03b-daynight/` |
+| **All the other lessons**: Arabic rules, spelling and writing (`ar01` to `ar10`), Social Studies (`ss01` to `ss11`) and the 12 texts (`tx01` to `tx12`) | `midterm/packs/g5t1/lessons/`, one folder each. The list: `handoff/lessons-list.md` |
 | Small links to the pair lesson on Arabic exam pages 13 and 17 | `midterm/revision.js` |
 | **The two final storyboards** | `review/final-storyboards.md` |
 | Every spoken line, and every Arabic phrase with its source | `review/final-voice-lines.json`, `review/final-arabic-list.json` |
@@ -29,6 +29,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 | The fifth agent's own files, untouched, with a decision on all 170 criticisms | `review/fifth-agent/output/` |
 | Page 22 of the Ministry book, the answer guide and their rules | `reference/` |
 | **Tools:** the games as readable files, checks with their results, the voice script, code samples | `tools/README.md` |
+| **Lessons and games are apart.** One folder for each term of each grade, so that a second term or Grade 6 can be put in | `midterm/packs/`; how: its `README.md`. Its test: `midterm/qa/packtest.py`. Older files name the old places: what stood in `midterm/lessons`, `bank`, `audio`, `pilot`, `paper` and `routes` is now in `midterm/packs/g5t1/` |
 | **The website**: the same page with the recordings beside it, saved on the device | `midterm/web_build.py`, `midterm/web/`. Its test: `midterm/qa/webtest.py` |
 | **The tests before publishing** | `midterm/qa/before_publish.sh`, run by `.github/workflows/pages.yml` |
 | Check-in ZIPs, sent | `CHECKPOINTS.md` |
@@ -55,6 +56,7 @@ The review list of 24 December is finished: `handoff/review/check-decisions.md`,
 | Branch | Who | What |
 |---|---|---|
 | `main` | | **Everything.** The owner asked for the merge on 23 December, 22:38 Cairo. Start new work from here |
+| `cli/project-thread-l1r68d` | Claude | Lessons and games apart. Waits for the owner's word to merge |
 | `cli/project-thread-dj7p8n` (pull requests 2 and 8 to 12) | Claude | Merged into `main` |
 | `antigravity/…` (three, deleted on 24 December at the owner's request) | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
 | `chatgpt/…` (three, deleted on 24 December) | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |

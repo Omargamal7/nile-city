@@ -1,0 +1,13 @@
+{
+ "title": "A sample page",
+ "topic": "Football rules",
+ "hook": "This page only shows how an exam page is written. How many players does a team have?",
+ "teach": "Count one goalkeeper and ten others. That makes eleven.",
+ "arabic": "One goalkeeper and ten others make eleven.",
+ "meaning": "The key sentence of the page stands here, in the language of the subject.",
+ "words": [["goalkeeper", "the player who may use his hands"]],
+ "items": [
+  ["How many players does one team have on the pitch at the start?", "11", "One goalkeeper and ten others.", ["9", "7"]],
+  ["Explain why a team needs a goalkeeper.", "The goalkeeper stops the ball with his hands.", "Say what only he may do."]
+ ]
+}

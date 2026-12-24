@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# History. It checked the 88 missions on 23 December 2026. Since the packs, midterm/packs.py checks the missions at every build.
 """Validate midterm/clubhouse/missions.json against the game data and brief rules."""
 
 import json

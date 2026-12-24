@@ -2,7 +2,13 @@ from asset_order import ordered
 from pathlib import Path
 from collections import Counter
 import json,csv,base64,html,os,sys,re,hashlib
-r=Path(__file__).resolve().parent;root=r.parent
+from packs import ID,P,load,out_dir
+r=Path(__file__).resolve().parent;root=r.parent;course=load()
+# A finished pack must have every recording. One that is still being written may lack some, and the build says how many.
+missing=[]
+def voiced(key):
+ assert key in audio or not course['ready'],key
+ if key not in audio:missing.append(key)
 def dump(x):return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 def files(n):return '\n'.join((r/f).read_text() for f in n.split() if (r/f).exists())
 def enc(p):return base64.b64encode(p.read_bytes()).decode('ascii')
@@ -12,33 +18,36 @@ def sub(old,new):
  assert base.count(old)==1,(old[:65],base.count(old))
  base=base.replace(old,new)
 bank={}
-for name in [f'ar{i}' for i in range(2,34)]+[f'ss{i}' for i in range(1,8)]:
- g=bank[name]=json.loads((r/'bank'/(name+'.json')).read_text())
+pages=[f.stem for f in (P/'bank').glob('*.json')] if (P/'bank').exists() else []
+for name in sorted(pages,key=lambda k:(list(course['subjects']).index(k[:2]),int(k[2:]))):
+ g=bank[name]=json.loads((P/'bank'/(name+'.json')).read_text())
  for x in g['items']:
   assert 3<=len(x)<=4 and all(isinstance(t,str) and t.strip() for t in x[:3])
   if len(x)==4:assert len(set(x[3]+[x[1]]))==len(x[3])+1>1,(name,x)
 from help import add_help
-cards=add_help(bank,r)
-stories=[json.loads((r/f'listen{i}.json').read_text()) for i in range(1,4)]
+cards=add_help(bank,P)
+stories=[json.loads((P/f'listen{i}.json').read_text()) for i in range(1,10) if (P/f'listen{i}.json').exists()]
 lessons=[item for v in bank.values() for item in v['items']]
 print('Pages',len(bank),'Activities',len(lessons),'Interactive',sum(len(x)==4 for x in lessons))
-papers={f.stem:'data:image/'+f.suffix[1:]+';base64,'+enc(f) for f in ordered((r/'paper').iterdir(), 'paper') if f.suffix in ['.webp','.png']}
-assert len(papers)==52,len(papers)
+papers={f.stem:'data:image/'+f.suffix[1:]+';base64,'+enc(f) for f in ordered((P/'paper').iterdir() if (P/'paper').exists() else [], 'paper') if f.suffix in ['.webp','.png']}
+for s,o in course['subjects'].items():
+ for i in range(1,o.get('sheets',0)+1):
+  for k in [s]+(['key'] if o.get('key') else []):assert k+str(i) in papers,('packs/'+ID+'/paper has no picture of page',k+str(i))
 audio={}
-for p in sorted((r/'audio').glob('*.mp3')):
+for p in sorted((P/'audio').glob('*.mp3')) if (P/'audio').exists() else []:
  if p.stat().st_size<1000:continue
  audio['mid-'+p.stem]={'audio':enc(p)}
 print('new recordings',len(audio),Counter(k.split('-')[1]+('-question' if '-q' in k else '-other') for k in audio))
 for key in cards:
- for lang in ("ar","en"):assert "mid-"+lang+"-coach-"+key in audio,key
+ for lang in ("ar","en"):voiced("mid-"+lang+"-coach-"+key)
 for name,lesson in bank.items():
- for j,t in enumerate(lesson["help"]):
-  if t=="dict":assert f"mid-ar-dict-{name}-{j}" in audio,name
+ for j,t in enumerate(lesson.get("help",[])):
+  if t=="dict":voiced(f"mid-ar-dict-{name}-{j}")
 for k,g in bank.items():
- for t in ['en-'+k,'ar-'+k]+['ar-'+k+'-w'+str(i) for i in range(len(g['words']))]:assert 'mid-'+t in audio,t
+ for t in ['en-'+k,'ar-'+k]+['ar-'+k+'-w'+str(i) for i in range(len(g['words']))]:voiced('mid-'+t)
 for u,passage in enumerate(stories,1):
  for j in range(len(passage)):
-  for lang in ('en','ar'):assert f'mid-{lang}-pass{u}-{j}' in audio
+  for lang in ('en','ar'):voiced(f'mid-{lang}-pass{u}-{j}')
 # Retain the 15 original games and their local player profiles. Add the new course as the main screen.
 # The older lesson about latitude: climate is what the air is usually like over a long time, as on page 22 of the Ministry book.
 sub('Latitude helps us understand climate, the usual weather over many years.','Latitude helps us understand climate, what the air is usually like over a long time.')
@@ -47,16 +56,16 @@ sub(old,'"en-2-4-2":'+dump({'text':"The Equator is the widest circle of latitude
 sub('function home(){','function originalCity(){')
 sub('onclick="openStory(\'penalty-shootout\')">${icon(\'next\',20)} Try a penalty kick','onclick="home()">${icon(\'back\',20)} Nile City')
 sub('''<button class="pill" onclick="myShelf()">${icon('book',19)} My games</button></div></div>`''','''<button class="pill" onclick="myShelf()">${icon('book',19)} My games</button></div>${pilotHouse()}</div>`''')
-sub('const tracks={','const tracks='+dump(audio)[:-1]+',')
-sub('Nile City Club · Grade 5</title>','Nile City Midterm · Grade 5</title>')
-from pilot_build import bundles,lesson_css,pilot_sources
-sub('</style></head>',files('revision.css labAR.css labSS.css pilot.css pair.css coreGames.css')+lesson_css()+'</style></head>')
+sub('const tracks={','const tracks='+dump(audio)[:-1]+(',' if audio else ''))
+sub('Nile City Club · Grade 5</title>','Nile City · '+course['name']+'</title>')
+from pilot_build import bundles,course_source,lesson_css,pilot_sources
+sub('</style></head>',files('revision.css')+'\n'+''.join((P/s).with_suffix('.css').read_text()+'\n' for s in course['scripts'] if (P/s).with_suffix('.css').exists())+files('pilot.css pair.css coreGames.css')+lesson_css()+'</style></head>')
 sub("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor")
 sub('function notebook(){','function notebook(){if(document.querySelector(".revision")){if(["learn","pilot"].includes(rView))pilotNotes();else midReport();return}')
 sub('onclick="home()">${icon(\'back\')} Nile City','onclick="originalCity()">${icon(\'back\')} Nile City')
 # The framed games come from midterm/games now, not from the frozen file.
 mark='},bundles={';at=base.index(mark)+len(mark)-1;assert base.count(mark)==1
-old,end=json.JSONDecoder().raw_decode(base[at:]);new=bundles();assert old.keys()==new.keys()
+old,end=json.JSONDecoder().raw_decode(base[at:]);new=bundles();assert new.keys()<=old.keys()
 base=base[:at]+dump(new)+base[at+end:]
 def swap(name,source):
  # Puts a new function in the place of an old one.
@@ -70,10 +79,10 @@ swap('playClub','''function playClub(){
  if(roundFrame)return
  const k=clubId,name=pack(k),strip=typeof houseStrip==='function'?houseStrip(k):''
  room.innerHTML=`<div class="matchbar spread"><button class="link" onclick="showClub(district)">${icon('back',18)} ${districts[district].name}</button>
- <b>${titles[k]}</b>${strip}<button class="pill tiny" onclick="openStory(clubId,true)">${icon('book',18)} Lesson</button></div><iframe title="${titles[k]}" sandbox="allow-scripts"></iframe>`
+ <b>${titles[k]}</b>${strip}${openPack.stories?`<button class="pill tiny" onclick="openStory(clubId,true)">${icon('book',18)} Lesson</button>`:'<span></span>'}</div><iframe title="${titles[k]}" sandbox="allow-scripts"></iframe>`
  // Only this player's game record passes to the frame. The frame cannot access local storage.
- const frame=roundFrame=room.querySelector('iframe'),kept=shelf()[name]
- clubOpen(frame,name,{start:k,saved:kept?JSON.stringify(kept):null,on:{return:()=>showClub(district),progress:(_,o)=>{shelf()[name]=o;saveClub()},done:freshStrip}})
+ const frame=roundFrame=room.querySelector('iframe'),kept=courseShelf()[name]
+ clubOpen(frame,name,{start:k,saved:kept?JSON.stringify(kept):null,on:{return:()=>showClub(district),progress:(_,o)=>{courseShelf()[name]=o;saveClub()},done:freshStrip}})
 }
 // After a round the bar shows the next mission.
 function freshStrip(){const old=room.querySelector('.houseStrip');if(old&&typeof houseStrip==='function')old.outerHTML=houseStrip(clubId)}
@@ -84,26 +93,29 @@ function houseGo(k){
  clubId=k;clubStep=0;playClub()
 }''')
 a=base.index("window.addEventListener('message',event=>{\n if(!roundFrame");b=base.index('\n})\n',a)+4;base=base[:a]+base[b:]
+sub("const record=shelf()[pack(k)]||{}","const record=courseShelf()[pack(k)]||{}")
+sub('''const AR=(s,c='')=>`<div lang="ar" dir="rtl" class=''','''const AR=(s,c='')=>`<div ${tongue(s)} class=''')
 # Film Studio and Rescue Egypt show why a pick was wrong; both lines on the map have their own colour.
 sub("record(2,v===1?3:v===2?s[6]:1)","record(2,v===1?3:v===2?s[6]:1);filmMiss(s,v)")
 sub('''`<path d="M46 ${y}H617M${x} 10V510" stroke="#b93a48" stroke-width="3.5" fill="none"/>${circ(x,y,14''','''`<path d="M46 ${y}H617" stroke="#b93a48" stroke-width="3.5" fill="none"/><path d="M${x} 10V510" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>${circ(x,y,14''')
 sub("const ns=dn>0?'north'","pilotArrow(dn,de);const ns=dn>0?'north'")
 sub("$('#fly').hidden=true;$('#advice')","pilotDrop();$('#fly').hidden=true;$('#advice')")
+sub('<p>Pick a story to explore before you play.</p>',"<p>${openPack.stories?'Pick a story to explore before you play.':'Pick a game.'}</p>")
 # At the end of the three games in the page he goes back to the 15 games, not to Learn Mode.
 sub('interest(2);home()">Switch game','interest(2);originalCity()">Switch game');sub('interest(3);home()">Stop for now','interest(3);originalCity()">Stop for now')
 # One backup for everything (saveCode.js).
 sub("Copy 3 core games</button>","Back up everything</button>");sub("Restore core games</button>","Restore a backup</button>")
 sub("Copy and restore below apply only to the three original games. All other results stay in this browser.","The backup below has all of it.")
 data='const revCards='+dump(cards)+',revBank='+dump(bank)+',revSheets='+dump(papers)+',revRadio='+dump(stories)+';\n'
-sub('\nhome()\n</script>','\n'+data+files('labAR.js labSS.js revision.js saveCode.js')+'\n'+pilot_sources(audio)+files('coreGames.js')+'\nhome()\n</script>')
-out=r/'build'/'index.html'
+sub('\nhome()\n</script>','\n'+data+course_source()+files('revision.js')+'\n'+'\n'.join((P/s).read_text() for s in course['scripts'])+'\n'+files('saveCode.js packGames.js')+'\n'+pilot_sources(audio)+files('coreGames.js')+'\nhome()\n</script>')
+if missing:print(len(missing),'recordings are missing:',', '.join(missing[:6]),'…')
+out=out_dir(ID)/'index.html'
 out.write_text(base)
 print('built',out,out.stat().st_size)
-sources=json.loads((r/'sources.json').read_text())
-with (r/'build'/'Coverage.csv').open('w',encoding='utf-8-sig') as f:
+with (out_dir(ID)/'Coverage.csv').open('w',encoding='utf-8-sig') as f:
  w=csv.writer(f);w.writerow(['Subject','PDF page','Printed page','Lesson','Arabic','Tasks','Marked choices','Unscored practice','Source','Answer reference','Verification'])
  for k,v in bank.items():
-  ar=k[:2]=='ar';n=int(k[2:]);questions=len(v['items']);scored=sum(len(x)==4 for x in v['items'])
-  w.writerow(['Arabic' if ar else 'Social Studies',n,n if ar else 'Unnumbered',v['title'],v['topic'],questions,scored,questions-scored,sources[0 if ar else 1],'Suggested answers' if ar else sources[2]+' • PDF '+str(n),'Image'])
+  s=course['subjects'][k[:2]];n=int(k[2:]);questions=len(v['items']);scored=sum(len(x)==4 for x in v['items'])
+  w.writerow([s['name'],n,n if not s.get('key') else 'Unnumbered',v['title'],v['topic'],questions,scored,questions-scored,s.get('source',''),s.get('answers','Suggested answers')+(' • PDF '+str(n) if s.get('key') else ''),'Image'])
  for i,sec in enumerate(stories):
   w.writerow(['Arabic listening',147+i,146+i,sec[0][1],sec[0][0],0,0,0,'grade-5/arabic/B01-ministry-arabic-language-grade-5-t1.pdf','Bilingual reading','Image'])

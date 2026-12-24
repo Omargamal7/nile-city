@@ -1,0 +1,71 @@
+# How to write a lesson folder
+
+One folder is one lesson. The build finds it by itself, puts its tile on Learn Mode, its link on the exam page and its record in the adult's notes. You never edit a file outside your folder. The paths here are those of Grade 5, Term 1; another term has the same folders under its own name (`midterm/packs/README.md`).
+
+```
+midterm/packs/g5t1/lessons/ss01-location/
+  lesson.js      the lesson: lesson({id:'ss01', …})
+  art.js         its pictures, as SVG strings (optional)
+  lesson.css     only if the shared look is not enough (every rule starts with .L-ss01)
+  en.txt         every spoken English line:  ss01Why|Why is it hot here?
+  ar.txt         every spoken Arabic line, same form
+  notes.md       the plan, the source of every fact and Arabic word, the sheet tasks it covers, and your doubts
+```
+
+The id is the folder name up to the first dash. Every voice key starts with the id. **The model to copy is `ss03b-daynight/`.** It is complete and it passes every check. Read all of it first.
+
+## The method
+1. **Pure explanation,** never a new game. At most three screens, about two minutes, one idea. If a lesson needs two ideas, make two folders (`ss07a-…`, `ss07b-…`).
+2. **Puzzle, change, use.** Screen 1: a small real situation and his own guess, not marked. Screen 2: he does something (turns, steps back, moves, adds) and sees why. Screen 3: a new case, where a wrong idea leads to a visible wrong result.
+3. **One wrong tap on screen 3 means one fresh task,** then the lesson goes on. Never a third task. He must never get stuck.
+4. **Every movement teaches.** The voice says short plain English, two sentences at most. He is about ten, thinks in English and is weak in school Arabic. Football and building examples help.
+5. **The Arabic comes in small steps and leads to him writing the school answer** on paper: the sheet's own question, then the answer in one to three strips.
+6. **Another day:** one new question without choices.
+7. No coins, shop, characters or rooms. No score. Nothing is graded except the taps on screen 3.
+
+## The words
+- A school question is copied from the sheet, letter by letter (`midterm/packs/g5t1/Social-Studies.pdf`, `midterm/packs/g5t1/Arabic.pdf`).
+- A school answer for Social Studies is copied from the printed key, `midterm/packs/g5t1/Social-Studies-Key.pdf`, same page number. `midterm/packs/g5t1/bank/ss*.json` sometimes words it differently: **the key wins**. Look at the page as a picture (`pdftoppm -r 100 -f 5 -l 5 -png …`), because text taken out of these PDFs can be broken.
+- Facts come from the Ministry book. If the book, the sheet and the key disagree, do not choose. Write it in `notes.md` under “Doubts”.
+- **Never invent Arabic.** Every Arabic word on the screen or in `ar.txt` stands in the sheet, the key or the book, and `notes.md` says where (file and page). Leave vowel marks out if the source has none. Claude adds them before recording, and an adult listens. In Social Studies the owner said that vowel marks matter little: never hold a lesson back over them.
+- Weather is a short time (a day, a week, a month). Climate is a long time (a season, a year). Never write “many years”.
+
+## What lesson.js gives you
+`lesson({id, order, subject:'ss'|'ar', title, label, page, cover, asks, names, listen, screens, school, later})`
+
+| Field | What it is |
+|---|---|
+| `title`, `label`, `cover` | English title, Arabic name from the book, and a function that returns one SVG (560 by 300) |
+| `page` | the exam page it belongs to, such as `'ss5'` |
+| `screens` | the screens by name. The first one opens the lesson. Each is `async name(L){…}` |
+| `school` | the school questions, `{page, lines, hear, mean, intro, strips:[[Arabic, English, 'ar-key'],…], names, source}`. The first goes strip by strip. In the next ones he writes first |
+| `later` | one question for another day, same fields |
+| `asks`, `names`, `listen` | plain words for the adult's notes |
+
+Inside a screen, `L` has:
+
+| Call | What it does |
+|---|---|
+| `L.screen(n, stage, work)` | draws screen n (1 to 3): a picture of 560 by 300, and what stands under it |
+| `L.full(svg)`, `L.piece(id, svg, [x,y,w,h], {shown:false})` | the background, and a piece that can move. x is its middle |
+| `L.play('en-key', {before, move, cues, lead, tail})` | plays a line and shows its words. `move` gives `[element, frames, from ms, to ms]`. `cues` gives `[ms, function]`. A move ends where a cue puts it |
+| `L.run(async()=>{…})` | a step that “Again” and “Slower” repeat. Set the start position in `before` |
+| Shared pictures | `ruleKit` (rules, `midterm/ruleKit.js`) and `textKit` (the 12 texts, `midterm/textKit.js`). `textKit.course` builds a whole text lesson from its words: see any `tx` folder |
+| Long sentences | `.pkLine` never breaks. Add the class `ruText` for a long Arabic sentence. The button kinds `'one'` and `'three'` put one or three choices in a row |
+| **Careful** | What stands after `await L.run(…)` is lost when he taps Again. Put it inside the `run`, or use `ask` with several lines. After `await L.choose(…)` a plain `await L.play(…)` is fine |
+| `L.next(label, go, small, goSmall)` | the big button, and a small one. `L.next()` takes them away |
+| `L.buttons({name:html})`, `await L.choose(name, buttons, right, {ask, wrong, free})` | choices in a new order every time. `ask` is one line, or several in a row: `[['ar-key',{say:'Listen.'}],'en-key']`. After two wrong taps the right one lights up. `oops:k=>{…}` changes the picture so that he sees what a wrong answer means. `free:true` is his own guess, unmarked |
+| `L.show(id,on)`, `L.put(id,x)`, `L.slide(id,from,to,a,b)`, `L.lines(html)`, `L.ar(text)`, `L.say(text)`, `L.wait(ms)`, `L.still()` | small helpers. `L.still()` is true when he asked his device for less movement: show the end state without moving |
+| `L.to(name)`, `L.finish()` | the next screen, and the end (the school question opens) |
+
+A line without a recording runs in silence for about as long as it takes to say. So a lesson can be built and checked before Claude records it.
+
+## Build and check
+```sh
+python3 midterm/pilot_small.py && cp Nile-City-Two-Lessons.html midterm/build/
+python3 -m http.server 3000 --bind 127.0.0.1 --directory midterm/build     # in a second terminal
+python3 midterm/qa/lessontest.py ss01 pictures
+```
+Needs Python Playwright and a Chromium (`CHROMIUM=/path/to/chrome`). It plays the lesson right and wrong on five screen sizes, checks the size of every button and text, and saves a picture of every step in `midterm/qa/pictures/`. **Look at the pictures.** The check cannot see an ugly or a wrong drawing.
+
+Never commit `Nile-City-Two-Lessons.html`, `MANIFEST.csv`, `midterm/build/` or recordings. Before each commit: `git checkout -- Nile-City-Two-Lessons.html MANIFEST.csv midterm/build`.

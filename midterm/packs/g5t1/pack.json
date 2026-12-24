@@ -1,0 +1,106 @@
+{
+ "grade": 5,
+ "term": 1,
+ "ready": true,
+ "first": true,
+ "pair": true,
+ "stories": true,
+ "subjects": {
+  "ar": {
+   "name": "Arabic",
+   "sheet": "Arabic sheet",
+   "groups": [
+    [
+     100,
+     "Rules"
+    ],
+    [
+     106.5,
+     "Spelling and writing"
+    ],
+    [
+     110.5,
+     "Reading texts"
+    ]
+   ],
+   "pages": [
+    [
+     2,
+     13,
+     "The Nile & solving problems"
+    ],
+    [
+     14,
+     22,
+     "Language & teamwork"
+    ],
+    [
+     23,
+     30,
+     "Diversity & poetry"
+    ],
+    [
+     31,
+     33,
+     "Term review"
+    ]
+   ],
+   "sheets": 33,
+   "answers": "Suggested answers",
+   "source": "grade-5/arabic/toddle/general/أسئلة مراجعة الصف الخامس الابتدائي التيرم الأول 2027 - Copy_688377.pdf"
+  },
+  "ss": {
+   "name": "Social Studies",
+   "sheet": "Social Studies sheet",
+   "groups": [
+    [
+     200,
+     "Our land and weather"
+    ],
+    [
+     206.5,
+     "Ancient Egypt"
+    ],
+    [
+     210.5,
+     "What Egypt has"
+    ]
+   ],
+   "pages": [
+    [
+     1,
+     2,
+     "Maps & resources"
+    ],
+    [
+     3,
+     4,
+     "History & connections"
+    ],
+    [
+     5,
+     7,
+     "Explain & compare"
+    ]
+   ],
+   "sheets": 7,
+   "key": true,
+   "answers": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
+   "source": "grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf"
+  }
+ },
+ "games": [
+  "film",
+  "cafe",
+  "pilot",
+  "kit",
+  "mine",
+  "egypt",
+  "glitch"
+ ],
+ "scripts": [
+  "labAR.js",
+  "labSS.js",
+  "exam.js"
+ ]
+}

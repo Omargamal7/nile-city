@@ -1,7 +1,8 @@
 from asset_order import ordered
 from pathlib import Path
 import base64,json
-from pilot_build import bundles,lesson_css,pilot_sources,r
+from packs import ID,P,lite_page
+from pilot_build import bundles,course_source,lesson_css,pilot_sources,r
 root=r.parent
 n=root/'nile'
 def snippet(s,start,end):
@@ -13,19 +14,20 @@ club=(root/'comparison/club.js').read_text()
 assets=(n/'shell.html').read_text()
 head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+lesson_css()+'</style>')
 foot=assets[assets.rindex('</script>'):]
-audio={'mid-'+p.stem:{'audio':base64.b64encode(p.read_bytes()).decode()} for p in ordered((r/'audio').glob('*-pilot-*.mp3'), 'pilot')}
+audio={'mid-'+p.stem:{'audio':base64.b64encode(p.read_bytes()).decode()} for p in ordered((P/'audio').glob('*-pilot-*.mp3'), 'pilot')}
 js='\n'.join([load('art.js'),
 snippet(a,'const $=','const blank='),
 "let lost=false,player=0,game=-1,rView='',rs='ar';const tutor=document.createElement('div');",
 snippet(a,'function speaker()', 'function home()'),
 snippet(club,'const getClubData=', 'const pack=').replace('nileClub.extra.','nilePilot.'),
 "function notebook(){pilotNotes()} function resetScene(i){game=-1;nav();document.body.dataset.game=i}",
+course_source(),"const revBank={},revSubjects=Object.keys(openPack.subjects),revRadio=[];",
 snippet(rev,'function revMain(','function examHome()'),
 'const tracks='+json.dumps(audio,separators=(',',':'))+';',
 load('listen.js').split('function hear(')[0].replace("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor"),
 (r/'saveCode.js').read_text(),
 'const bundles='+json.dumps(bundles(),ensure_ascii=False).replace('<','\\u003c')+';',
 pilot_sources(audio,True),'home()'])
-out=root/'Nile-City-Two-Lessons.html'
+out=lite_page(ID)
 out.write_text(head+js+'\n'+foot)
 print(len(audio),out.stat().st_size)
