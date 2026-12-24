@@ -42,7 +42,7 @@ What each picture should explain, and the mistake it should clear up, is in `han
 
 ## Try it
 ```sh
-git clone -b cli/project-thread-sb10uk https://github.com/Omargamal7/nile-city.git && cd nile-city
+git clone https://github.com/Omargamal7/nile-city.git && cd nile-city
 git switch -c antigravity/science-maths
 mkdir -p midterm/build && python3 midterm/pilot_small.py && cp Nile-City-Two-Lessons.html midterm/build/
 python3 -m http.server 3000 --bind 127.0.0.1 --directory midterm/build     # in a second terminal
