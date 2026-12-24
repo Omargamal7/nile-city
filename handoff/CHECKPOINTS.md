@@ -90,3 +90,5 @@ Extract all six parts into the same folder. Tested: extracted into an empty fold
 | `Nile-City-Checkpoint-25-part-6-of-6.zip` | `f845b77ad220631825d26846664a470b18a60aa19445000db5a348dd062d3149` |
 | `Nile-City-Full-Game.html` | `141f5b75f33a4880515903a3c5694448a58c08e2e151dcb385c294f4f0ebe7b3` |
 | `Nile-City-Lessons.html` | `001e700f032d44377130c679cade724fa2e5be3df2f1a0db01231bc1a6521b3e` |
+
+After Checkpoint 25 only the website changed: `midterm/web/offline.js` now asks again when a download is lost (before, one lost recording stopped the saving until the game was opened again), and `midterm/qa/webtest.py` tests that. The one-file games in the checkpoint are the same.

@@ -9,8 +9,14 @@ site = Path(__file__).resolve().parent.parent / 'site'
 pics = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 port = int(os.environ.get('PORT2', 3178))
 
+lost = set()
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def do_GET(self):
+        # A weak Wi-Fi: during the first saving every 200th recording gets no answer the first time.
+        if lossy and '/a/' in self.path and int(self.path[-8:-4], 16) % 200 == 0 and self.path not in lost:
+            lost.add(self.path); self.close_connection = True; return
+        super().do_GET()
 class Server(http.server.ThreadingHTTPServer):
     def handle_error(self, *a): pass
 def serve(folder):
@@ -20,7 +26,7 @@ def serve(folder):
 def stop(s):
     s.shutdown(); s.server_close()
 
-errors = []
+errors = []; lossy = False
 with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     c = p.chromium.launch_persistent_context(tmp + '/user', executable_path=os.environ.get('CHROMIUM') or None,
         viewport={'width': 412, 'height': 915}, has_touch=True, is_mobile=True, args=['--autoplay-policy=no-user-gesture-required'])
@@ -55,12 +61,15 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     keys = g.evaluate("Object.keys(tracks)")
     pilot = [k for k in keys if '-pilot-' in k]
     sound(pilot[0])                       # from the server, before anything is saved
+    lossy = True
     until("document.querySelector('.offlineLine')?.textContent.startsWith('Saving')", timeout=60000)
     if pics: g.locator('.offlineLine').scroll_into_view_if_needed(); g.screenshot(path=pics / 'web-saving.png')
     until("document.querySelector('.offlineLine')?.textContent.startsWith('Saved')", timeout=240000)
     if pics: g.screenshot(path=pics / 'web-saved.png')
     g.evaluate("localStorage.setItem('webtest','kept')")
-    print('ok  saved on the device')
+    lossy = False
+    assert lost, 'no download was lost, so nothing was tested'
+    print(f'ok  saved on the device, although {len(lost)} downloads were lost')
 
     stop(s)
     g.goto(url)

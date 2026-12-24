@@ -1,5 +1,5 @@
 // Only on the website: keeps the game on this device and says how far that is.
-const web={left:null,all:0,problem:'',wait:false,busy:false,touched:false,mb:'@MB@'}
+const web={left:null,all:0,problem:'',wait:false,busy:false,touched:false,misses:0,wake:null,mb:'@MB@'}
 const webVersion=document.querySelector('meta[name=nile-version]').content
 function offlineText(){
  if(!('serviceWorker' in navigator)||web.left===null)return ''
@@ -7,7 +7,7 @@ function offlineText(){
  const done=Math.floor(100*(web.all-web.left)/web.all)
  if(web.problem==='full')return 'This device is too full to keep the whole game. '+done+'% of the recordings are saved.'
  if(web.wait)return `<button class="pill tiny" onclick="web.wait=false;webFill()">Save for offline (${web.mb} MB)</button>`
- if(web.problem)return 'No internet at the moment. '+done+'% of the recordings are saved.'
+ if(web.problem&&(web.misses>3||navigator.onLine===false))return 'No internet at the moment. '+done+'% of the recordings are saved.'
  return 'Saving the game on this device: '+done+'%. Keep it open.'
 }
 function offlineLine(){return `<p class="quiet center offlineLine" role="status">${offlineText()}</p>`}
@@ -20,7 +20,14 @@ function webAsk(n){return new Promise(async ok=>{
 async function webFill(){
  if(web.busy)return
  web.busy=true
- do{Object.assign(web,await webAsk(web.wait?0:40));webShow()}while(web.left&&!web.problem&&!web.wait)
+ do{
+  const before=web.left
+  Object.assign(web,await webAsk(web.wait?0:40))
+  // One lost download is normal on Wi-Fi. It asks again after 1, 2, 4 … 60 seconds, or as soon as the internet is back.
+  web.misses=web.problem!=='net'?0:web.left<before?1:web.misses+1
+  webShow()
+  if(web.misses)await new Promise(ok=>{web.wake=ok;setTimeout(ok,Math.min(60000,500*2**web.misses))})
+ }while(web.left&&web.problem!=='full'&&!web.wait)
  web.busy=false
 }
 // A newer version is already on the device: change to it now, if he has not started anything.
@@ -41,5 +48,6 @@ async function webStart(){
  web.wait=!!(net&&(net.saveData||net.type==='cellular'))
  webFill()
 }
-addEventListener('online',()=>{if(web.left)webFill()})
+addEventListener('online',()=>{web.wake?.();if(web.left)webFill()})
+addEventListener('offline',webShow)
 webStart().catch(()=>{})
