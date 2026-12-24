@@ -567,7 +567,8 @@ function seeded(key) {
   return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 function mix(arr, key) {
-  const r = seeded(key), a = arr.slice();
+  /* The seed belongs to the round: a new order every round, the same order while it lasts. */
+  const run = S.runs[S.cur], r = seeded(key + (run && run.seed || '')), a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
@@ -608,16 +609,32 @@ function shirt(kind, sport, mark) {
 }
 /* ---------- Game shell ---------- */
 /* From a lesson only its own questions are played. An id of a step without a question, such as 'power', may be in the list too. */
+/* The cards of the Kit Room and the jobs on one wall of the Word Mine come in a new order each round. The eras and the building steps keep theirs. */
 const STEPS = {};
 function stepsOf(id) {
+  const key = id + (S.runs[id] && S.runs[id].seed || '');
+  if (STEPS.key !== key) { STEPS.key = key; STEPS.list = shuffled(id, partSteps(id)); }
+  return STEPS.list;
+}
+function shuffled(id, all) {
+  const group = st => id === 'kit' && st.k !== 'intro' ? st.k : id === 'mine' && st.k === 'job' ? 'wall' + st.li : '';
+  const out = [], done = new Set();
+  for (const st of all) {
+    const g = group(st);
+    if (!g) out.push(st);
+    else if (!done.has(g)) { done.add(g); out.push(...mix(all.filter(x => group(x) === g), 'order-' + g)); }
+  }
+  return out;
+}
+function partSteps(id) {
   const want = club.part && club.part.items;
   if (!want) return ENGINES[id].steps;
   const has = x => want.includes(x);
-  return STEPS[id] || (STEPS[id] = ENGINES[id].steps.filter(st => (st.items || []).some(it => has(it.id)) || has(st.k) || id === 'kit' && st.k === 'intro' || st.k === 'mine' && has('map-' + st.m.id)));
+  return ENGINES[id].steps.filter(st => (st.items || []).some(it => has(it.id)) || has(st.k) || id === 'kit' && st.k === 'intro' || st.k === 'mine' && has('map-' + st.m.id));
 }
 function startGame(id) {
   let run = S.runs[id];
-  if (!run || run.fin) run = S.runs[id] = { i: 0, x: {}, items: {}, fin: false };
+  if (!run || run.fin) run = S.runs[id] = { i: 0, x: {}, items: {}, fin: false, seed: Math.random().toString(36).slice(2, 8) };
   S.cur = id;
   show('game');
   setTheme();
@@ -1352,8 +1369,9 @@ ENGINES.mine = (() => {
     const L = MINE.levels[st.li], j = L.jobs[st.ji], id = `job-${st.li}-${st.ji}`;
     const mined = run.x.mined || (run.x.mined = {});
     const sub = run.x.sub || (run.x.sub = { w: 0, hit: run.items[id] ? -1 : null });
+    const jobs = stepsOf('mine').filter(x => x.k === 'job' && x.li === st.li), at = jobs.indexOf(st);
     const glow = sub.w >= 2 && !run.items[id];
-    host.innerHTML = `<div class="job"><p class="lab">Level ${st.li + 1}: ${esc(L.name)} · Job ${st.ji + 1} of ${L.jobs.length}</p><p class="q">${j.q}</p><div class="fb" role="status" aria-live="polite"></div></div>
+    host.innerHTML = `<div class="job"><p class="lab">Level ${st.li + 1}: ${esc(L.name)} · Job ${at + 1} of ${jobs.length}</p><p class="q">${j.q}</p><div class="fb" role="status" aria-live="polite"></div></div>
       <div class="wall" lang="ar">${L.words.map((t, k) => {
         const g = mined[`${st.li}:${k}`];
         return `<button class="blk${g ? ' gem ' + g : ''}${glow && j.ok.includes(k) ? ' glow' : ''}" type="button" data-k="${k}" ${g ? 'aria-disabled="true"' : ''}>${esc(t)}</button>`;
@@ -1369,7 +1387,7 @@ ENGINES.mine = (() => {
     const won = (k, cheer) => {
       const first = run.items[id] ? run.items[id].first : sub.w === 0;
       say(first ? 'good' : 'why', `${first && cheer ? `<b>${praise()}</b> ` : '<b>Mined!</b> '}<span class="ar" lang="ar" dir="rtl">${esc(clean(L.words[k]))}: ${esc(j.irab)}</span>`);
-      addNext(panel, null, club.part ? 'Next' : st.ji < L.jobs.length - 1 ? 'Next job' : st.li < MINE.levels.length - 1 ? 'Next level' : 'Finish');
+      addNext(panel, null, club.part ? 'Next' : at < jobs.length - 1 ? 'Next job' : st.li < MINE.levels.length - 1 ? 'Next level' : 'Finish');
     };
     const bs = $$('.blk', host), good = b => j.ok.includes(+b.dataset.k);
     if (!run.items[id]) {

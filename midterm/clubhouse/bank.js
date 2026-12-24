@@ -26,8 +26,8 @@ const clubBank=(()=>{
   on(f){listeners.add(f);return ()=>listeners.delete(f)},
   // One first answer in a game. right=false is never punished.
   answer({game,id,right,help=false,ms=0}){
-   const b=bank(),k=game+'/'+id,q=b.q[k]??={},again=b.day.q[k],fair=right&&!help&&ms>=quick
-   b.day.games[game]=(b.day.games[game]||0)+1;b.day.run=right&&!help?b.day.run+1:0
+   const b=bank(),k=game+'/'+id,q=b.q[k]??={},again=b.day.q[k],alone=right&&!help,fair=alone&&ms>=quick
+   b.day.games[game]=(b.day.games[game]||0)+1;b.day.run=alone?b.day.run+(fair?1:0):0         // a guess that is right breaks no row, but does not add to it
    let coins=0,why=''
    if(fair&&!again){
     if(q.right&&q.right<today()){why='recall';q.right=today()}
@@ -38,13 +38,13 @@ const clubBank=(()=>{
    for(const m of missions()){
     if(!fits(m,game)||(m.items&&!m.items.includes(id)))continue
     const s=state(m)
-    if(m.kind==='row')count(m,right&&!help?(s.n||0)+1:0)
+    if(m.kind==='row')count(m,alone?(s.n||0)+(fair?1:0):0)
     else if(m.kind==='right'&&why)count(m,s.n+1)
     else if(m.kind==='fix'&&why==='fixed')count(m,s.n+1)
     else if(m.kind==='recall'&&why==='recall')count(m,s.n+1)
     else if(m.kind==='games')count(m,Object.keys(b.day.games).length)
    }
-   tell({event:'answer',game,id,right,coins,why,row:b.day.run})
+   tell({event:'answer',game,id,right,coins,why,row:b.day.run,fast:alone&&!fair})
    return coins
   },
   // Did he ever get this question right by himself?

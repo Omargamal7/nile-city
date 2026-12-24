@@ -23,6 +23,7 @@ snippet(club,'const getClubData=', 'const pack=').replace('nileClub.extra.','nil
 snippet(rev,'function revMain(','function examHome()'),
 'const tracks='+json.dumps(audio,separators=(',',':'))+';',
 load('listen.js').split('function hear(')[0].replace("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor"),
+(r/'saveCode.js').read_text(),
 'const bundles='+json.dumps(bundles(),ensure_ascii=False).replace('<','\\u003c')+';',
 pilot_sources(audio,True),'home()'])
 out=root/'Nile-City-Two-Lessons.html'

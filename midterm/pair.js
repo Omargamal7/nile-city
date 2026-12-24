@@ -679,7 +679,7 @@ pairScreens.day=()=>{
  pairSay('One trophy.');pairNext('Now two '+icon('next',19),first);pairBeat=null
 }
 
-function pairStart(at){pairNow=pairMe;pairTo(at||(pairDue()?'day':pairData().at))}
+function pairStart(at){pairNow=pairMe;pairNoSound=false;pairTo(at||(pairDue()?'day':pairData().at))}
 function pairRestart(){pairKeep(d=>{d.run={}});pairTo('hear')}
 
 // ---------- For the adult

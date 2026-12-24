@@ -1,6 +1,6 @@
 // 10x10 isometric block garden, up to 4 blocks high (z = 0..3). Draws only when dirty so it stays smooth on slow tablets.
 const houseGarden=(()=>{
- const N=10,MAXZ=4,TW=56,TH=28,BH=22,PAD_T=84,PAD_B=44,CW=N*TW+56,CH=N*TH+MAXZ*BH+PAD_T+PAD_B
+ const N=10,MAXZ=4,TW=56,TH=28,BH=22,PAD_T=132,PAD_B=44,CW=N*TW+56,CH=N*TH+MAXZ*BH+PAD_T+PAD_B
  const pond=new Set(['7,7','8,7','7,8','8,8'])
  const steps=new Set(['4,0','5,0'])
  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -25,7 +25,7 @@ const houseGarden=(()=>{
   wheat:{stem:'#c99326',top:'#ffdb58',kind:'wheat'}
  }
  const byId=id=>(typeof clubThings!=='undefined'?clubThings:[]).find(t=>t.id===id)
- let cv=null,cx=null,baseCv=null,onNote=()=>{},tool=null,raf=0,dirty=true,walkTimer=0
+ let sfx=()=>{},cv=null,cx=null,baseCv=null,onNote=()=>{},tool=null,raf=0,dirty=true,walkTimer=0
  const fx=[],wanders=new Map(),reacts=new Map() // key -> {start, kind}
 
  const iso=(x,y,z=0)=>({sx:CW/2+(x-y)*(TW/2),sy:PAD_T+(x+y)*(TH/2)-z*BH})
@@ -57,7 +57,7 @@ const houseGarden=(()=>{
   if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.lineJoin='round';g.stroke()}
  }
  const drawCube=(g,x,y,z,id,dy=0,alpha=1)=>{
-  const c=houseBlockColors[id]||houseBlockColors.grass,{sx,sy}=iso(x,y,z),ty=sy+dy
+  const c=houseBlockColors[id]||houseBlockColors.grass,{sx,sy}=iso(x,y,z+1),ty=sy+dy
   const hw=TW/2,hh=TH/2
   g.save();g.globalAlpha=alpha*(c.alpha||1)
   const top=[[sx,ty-hh],[sx+hw,ty],[sx,ty+hh],[sx-hw,ty]]
@@ -214,17 +214,14 @@ const houseGarden=(()=>{
  const pickCell=ev=>{
   if(!cv)return null
   const r=cv.getBoundingClientRect(),px=(ev.clientX-r.left)*(CW/r.width),py=(ev.clientY-r.top)*(CH/r.height)
+  // From the front to the back: the first thing under the finger is the one he sees. An animal or a plant counts with its whole body, a stack with its top and its sides.
   const cols=read()
-  for(let z=MAXZ;z>=0;z--){
-   for(let s=2*(N-1);s>=0;s--){
-    for(let x=0;x<N;x++){
-     const y=s-x;if(y<0||y>=N)continue
-     const top=topInfo(cols,x,y),hz=z===0?0:top.zTop+1
-     if(z!==hz&&!(z===0&&top.zTop<0))continue
-     const {sx,sy}=iso(x,y,z),dx=Math.abs(px-sx)/(TW/2),dy=Math.abs(py-sy)/(TH/2)
-     if(dx+dy<=1.08)return {x,y}
-    }
-   }
+  for(let s=2*(N-1);s>=0;s--)for(let x=0;x<N;x++){
+   const y=s-x;if(y<0||y>=N)continue
+   const top=topInfo(cols,x,y),surf=surfaceAt(cols,x,y),{sx,sy}=iso(x,y,surf.topZ),side=Math.abs(px-sx)
+   if(top.thing&&top.thing.kind!=='block'&&side<=15&&py<=sy+4&&py>=sy-36)return {x,y}
+   const slope=(1-side/(TW/2))*TH/2
+   if(side<=TW/2&&py>=sy-slope&&py<=sy+slope+surf.topZ*BH)return {x,y}
   }
   // Fallback planar math at z=0
   const ax=px-CW/2,ay=py-PAD_T
@@ -242,10 +239,10 @@ const houseGarden=(()=>{
    if(!still())fx.push({kind:'dust',x,y,z,t:performance.now(),dur:280})
    onNote(`Picked up ${byId(was)?.name||was}.`);schedule();return {ok:true,action:'pickup',id:was,z}
   }
-  // No tool selected: tap an animal to play with it, or pick up a top item on second tap
+  // No tool selected: tap an animal to play with it
   if(!tool){
    if(top.thing?.kind==='animal'){
-    const k=`garden:${x},${y},${top.zTop}`;reacts.set(k,{t:performance.now()});onNote(`${top.thing.name}: ${act[top.id]?.[0]||'Hi!'}`);schedule();return {ok:true,action:'pet',id:top.id}
+    const k=`garden:${x},${y},${top.zTop}`;reacts.set(k,{t:performance.now()});sfx('tap');onNote(`${top.thing.name}: ${act[top.id]?.[0]||'Hi!'}`);schedule();return {ok:true,action:'pet',id:top.id}
    }
    onNote('Pick a block, plant, animal, or Pick up from the tray.');return {ok:false}
   }
@@ -274,11 +271,11 @@ const houseGarden=(()=>{
    }
   }
   const ok=clubBank.set(`garden:${x},${y},${z}`,tool)
-  if(ok){spawnDrop(x,y,z);onNote(`Placed ${t.name}!`);schedule()}
+  if(ok){sfx('dig');spawnDrop(x,y,z);onNote(`Placed ${t.name}!`);schedule()}
   return {ok,action:'place',id:tool,z}
  }
  const stepWanders=()=>{
-  if(!cv||still())return
+  if(!cv||still()||document.hidden)return
   const cols=read();let changed=false
   for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<MAXZ;z++){
    const id=cols[x][y][z];if(!id||byId(id)?.kind!=='animal')continue
@@ -290,8 +287,8 @@ const houseGarden=(()=>{
   if(changed)schedule()
  }
  const me={
-  mount(el,noteCb){
-   me.destroy();onNote=noteCb||(()=>{})
+  mount(el,noteCb,play){
+   me.destroy();onNote=noteCb||(()=>{});sfx=play||(()=>{})
    cv=document.createElement('canvas');cv.width=CW;cv.height=CH;cv.className='hGardenCv';cv.setAttribute('aria-label','10 by 10 block garden')
    cv.addEventListener('pointerdown',e=>{const c=pickCell(e);if(c)tapCell(c.x,c.y)})
    el.innerHTML='';el.append(cv);cx=cv.getContext('2d');baseCv=null;schedule()

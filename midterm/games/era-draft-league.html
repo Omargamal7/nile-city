@@ -2649,6 +2649,7 @@
       let isRematch = false;
       let index = 0;
       let answered = false;
+      let optionOrder = [];
 
       let score = 0;
       let streak = 0;
@@ -2963,7 +2964,11 @@
 
         // Render option buttons (neutral colors for generic MCQ, team jersey colors for era/factor/TF labels)
         optionsGrid.innerHTML = "";
-        item.options.forEach((optText, optIdx) => {
+        // A new order each time, so the place of the button never tells the answer. True/False keeps its order.
+        optionOrder = item.options.map((t,i)=>i);
+        if (item.type !== "tf") for (let i=optionOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[optionOrder[i],optionOrder[j]]=[optionOrder[j],optionOrder[i]];}
+        optionOrder.forEach((optIdx, place) => {
+          const optText = item.options[optIdx];
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "option-btn";
@@ -2974,7 +2979,7 @@
 
           const num = document.createElement("span");
           num.className = "opt-num";
-          num.textContent = String(optIdx + 1);
+          num.textContent = String(place + 1);
           num.setAttribute("aria-hidden", "true");
 
           const textWrap = document.createElement("span");
@@ -3010,7 +3015,7 @@
         renderPips();
         startShotClock();
         const all=[...optionsGrid.children];
-        club.ask(item.id,{right:all.filter((b,i)=>i===item.answer),wrong:all.filter((b,i)=>i!==item.answer),see:[cardEmblem,promptAr,...(showTrans?[promptEn]:[])]});
+        club.ask(item.id,{right:all.filter(b=>+b.dataset.idx===item.answer),wrong:all.filter(b=>+b.dataset.idx!==item.answer),see:[cardEmblem,promptAr,...(showTrans?[promptEn]:[])]});
       }
 
       async function handleAnswer(chosenIdx) {
@@ -3026,7 +3031,8 @@
 
         // Lock options & highlight truth
         const btns = Array.from(optionsGrid.querySelectorAll(".option-btn"));
-        btns.forEach((b, i) => {
+        btns.forEach(b => {
+          const i = +b.dataset.idx;
           b.disabled = true;
           const mark = b.querySelector(".opt-mark");
           if (i === item.answer) {
@@ -3309,7 +3315,7 @@
           const item = roundItems[index];
           if (item && idx < item.options.length) {
             e.preventDefault();
-            handleAnswer(idx);
+            handleAnswer(optionOrder[idx]);
           }
         } else if (answered && (e.key === "Enter" || e.key === " ")) {
           const activeEl = document.activeElement;

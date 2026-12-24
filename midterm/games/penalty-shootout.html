@@ -157,7 +157,7 @@
     }
 
     .bidi-pair {
-      white-space: nowrap;
+      max-width: 100%;
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
@@ -1428,6 +1428,26 @@
       .play-body:has(#bonusPanel:not([hidden])) .word-token { min-height: 42px; padding: 0 10px; font-size: 1.15rem; line-height: 1.7; }
       .arena-card:has(#bonusPanel:not([hidden])) .pitch-svg { height: 92px; }
       #bonusTypeStep.done { display: none; }
+    }
+    /* After the answer on a small phone the goal, the sentence and the reason stay together on the screen. */
+    @media (max-width: 700px) {
+      .said .prompt-en, .said .bonus-panel { display: none; }
+      .said .prompt-ar { font-size: 1.05rem; line-height: 1.5; }
+      .said .word-token { min-height: 40px; padding: 0 9px; font-size: 1.1rem; }
+      .said .option-btn:not(.is-correct):not(.is-wrong) { display: none; }
+      .said .options-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .said .option-btn { min-height: 44px; }
+      .said .feedback-hint { font-size: 0.9rem; line-height: 1.4; }
+      .said .feedback-box .ar-inline { line-height: 1.35; }
+      .said .pitch-svg { height: 84px; }
+      .said .play-body { padding-top: 5px; gap: 6px; }
+      .said .feedback-headline { font-size: 0.95rem; line-height: 1.35; }
+      .said .feedback-box { padding: 6px 10px; }
+      .said .recap-chip { padding: 0 8px; font-size: 0.8rem; line-height: 1.7; }
+      .said #answerRecap { gap: 4px; margin-top: 4px; }
+      .said #answerRecap:not(:has(:nth-child(2))) { display: none; }
+      .said #trapChip { padding: 2px 8px; }
+      .said .sentence-strip { padding: 6px; gap: 6px; }
     }
   </style>
 </head>
@@ -3281,6 +3301,31 @@
       }
 
       // The answer in pictures: the ball starts at the action and lands on the word that it is done to. The end of that word shows its sign.
+      // A question about the rule has no sentence of its own. After the answer it gets one: its own, filled in, or one that he knows from the lessons (ar01, ar02 and ar04).
+      const SHOW = {
+        "g1-t1-01": [["أَكَلَ", "الطِّفْلُ", "التُّفَّاحَ"], 2, "الفتحة"],
+        "g1-t1-02": [["وَضَعَ", "الْمُعَلِّمُ", "الْكِتَابَ"], 2, "الفتحة"],
+        "g1-t1-10": [["زارَ", "السيّاحُ", "المَتاحِفَ", "المِصْريَّةَ"], 2, "الفتحة"],
+        "g1-t2-01": [["رَسَمَتِ", "الْبِنْتُ", "اللَّوْحَاتِ"], 2, "الكسرة"],
+        "g1-t2-02": [["شَكَرَتِ", "التِّلْمِيذَةُ", "الْمُعَلِّمِينَ"], 2, "الياء"],
+        "g1-t2-09": [["اشترت", "أمي", "حقيبتين"], 2, "الياء"],
+        "g1-t2-10": [["تحترم", "الشعوب", "المعلماتِ"], 2, "الكسرة"],
+        "g1-t3-07": [["اكتشف", "الدواءَ", "العالم"], 1, "الفتحة"]
+      };
+      function showInSentence(item) {
+        const show = SHOW[item.id];
+        if (!show) return;
+        const [words, objectIndex, sign] = show;
+        el.sentenceStrip.replaceChildren(...words.map((w, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.disabled = true; b.className = "word-token" + (i === objectIndex ? " is-correct" : "");
+          b.lang = "ar"; b.dir = "rtl"; b.textContent = w;
+          return b;
+        }));
+        el.sentenceStrip.hidden = false;
+        passToObject({objectIndex, objectWord: words[objectIndex], sign});
+      }
+
       async function passToObject(item) {
         const words = Array.from(el.sentenceStrip.querySelectorAll("button"));
         const hit = words[item.objectIndex];
@@ -3530,6 +3575,7 @@
           setFeedback("wrong", `Saved! The correct answer is «${rightAnswerText}».`, item.hint, recap);
         }
 
+        showInSentence(item);
         state.phase = "feedback";
         el.nextRow.hidden = false; club.ready(el.nextBtn, el.feedbackBox);
         el.nextBtn.textContent = state.idx + 1 < state.queue.length ? "Next Shot →" : "See Results →";

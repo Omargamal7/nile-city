@@ -94,7 +94,7 @@ with sync_playwright() as pw:
   want=every[:3] if game=='kit' else every[1:4]
   page.evaluate('items=>go({items,label:"درس"})',want);page.wait_for_timeout(500);frame=page.frames[1]
   ids=play(frame,page,size,'lesson')
-  if ids!=want:note(name,'lesson','the round asked',ids,'and not',want)
+  if (sorted(ids)!=sorted(want) if game in('kit','mine') else ids!=want):note(name,'lesson','the round asked',ids,'and not',want)
   if frame.locator('.cbSchool').count():frame.locator('.cbSchool').click();page.wait_for_timeout(100)
   if ['school'] not in page.evaluate('log'):note(name,'lesson','no way on to the school question')
   print(name,len(every),'questions in',levels,'levels',flush=True);c.close()

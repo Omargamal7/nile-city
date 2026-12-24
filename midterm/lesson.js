@@ -61,7 +61,7 @@ function lesson(o){
   finish(){L.record();L.to(lessonGames(o).length?'door':o.school?.length?'q1':'menu')}
  }
  o.start=at=>{
-  pairNow=me
+  pairNow=me;pairNoSound=false
   if(at==='again'){L.keep(d=>{d.run={}});at=first}
   const d=L.data
   if(!at&&/^q\d/.test(d.at)&&!o.school?.[d.at.slice(1)-1])d.at=first

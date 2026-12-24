@@ -33,7 +33,7 @@ with sync_playwright() as pw:
  p.click('#coreSchool');assert ev('gone')=='school' and ev('corePart')is None
  ev("clubCore({game:'film',back:()=>gone='back'},()=>0)");p.click('.scene .intop .link');assert ev('gone')=='back'
  # A framed game: from its story screen, with its own record
- ev("houseGo('kit')");p.wait_for_timeout(700);f=[x for x in p.frames if x!=p.main_frame][-1];f.click('.sport');f.click('.next');f.wait_for_timeout(1300);f.click('.tile[data-k="1"]');p.wait_for_timeout(300);shot('kit')
+ ev("houseGo('kit')");p.wait_for_timeout(700);f=[x for x in p.frames if x!=p.main_frame][-1];f.click('.sport');f.click('.next');f.wait_for_timeout(1300);f.evaluate("club.probe.right[0].click()");p.wait_for_timeout(300);shot('kit')
  assert coins()==15 and ev("Object.keys(shelf().tryouts.runs.kit.items).length")==1,coins()
  p.click('.matchbar .link');assert p.locator('.clubGrid').count()==1
  # The clubhouse: from the home page, a chicken into the garden, a mission's Play button into its game, the strip and the toast there
@@ -41,15 +41,35 @@ with sync_playwright() as pw:
  p.click('.hNav .hTab:nth-child(3)');p.wait_for_timeout(400);shot('garden');p.click('.hNav .hTab:nth-child(2)');shot('missions');n=p.locator('.hMCard').count();assert 3<n<20,n
  ev("houseSetMFilter('kit')");p.locator('.hMCard button',has_text='Play').first.click();p.wait_for_timeout(700);assert p.locator('.matchbar .houseStrip').count()==1;shot('strip')
  assert ev("(()=>{const r=document.querySelector('.matchbar').getBoundingClientRect(),s=document.querySelector('.houseStrip').getBoundingClientRect();return r.height<=64&&s.right<=innerWidth&&s.left>=0})()"),'strip'
+ # Coins that arrive in a game opened from Missions must not bring the Missions screen back, in a framed game and in one of the page itself.
+ ev("clubBank.answer({game:'kit',id:'zz',right:true,ms:5000})");assert p.locator('.matchbar').is_visible() and p.locator('iframe').count()==1 and not p.locator('.house').is_visible()
+ ev("houseOpen('missions')");ev("houseGo('cafe')");ev("clubBank.answer({game:'cafe',id:'zz',right:true,ms:5000})");assert p.locator('.scene .intop').count()==1 and p.locator('.house').count()==0
+ # The end of a game in the page leads back to the 15 games
+ ev('ending(true)');p.click('text=Switch game');assert p.locator('.clubports').count()==1
+ # A guess in under 1.2 seconds pays nothing and does not count for a row
+ row=ev('clubBank.answer({game:"kit",id:"y1",right:true,ms:5000}),shelf().house.day.run');coins0=coins();assert ev('clubBank.answer({game:"kit",id:"y2",right:true,ms:300}),shelf().house.day.run')==row and coins()==coins0
  ev('home()')
+ # Notes have the backup in Learn Mode and in Exam Mode
+ ev('notebook()');assert p.locator('#modal,dialog[open]').locator('text=Back up everything').count()==1;ev('modal.close()');ev('examHome()');ev('notebook()');assert p.locator('dialog[open]').locator('text=Back up everything').count()==1;ev('modal.close()');ev('home()')
  # One backup for everything
  ev('notebook()');ev('transfer(false)');text=p.input_value('#backup');shot('backup');assert text.splitlines()[-1].startswith('NC2-0 ')
  with p.expect_download() as d:p.click('#commit')
  assert Path(d.value.path()).read_text()==text
  old='NC1-0 '+json.dumps(ev('data()'));Path('/tmp/nile-backup.txt').write_text(text)
  q=fresh(1024,768);q.evaluate('transfer(true)');q.fill('#backup',text[:-9]);q.click('#commit');assert 'Nothing was changed' in q.inner_text('#cpmsg'),q.inner_text('#cpmsg')
- q.set_input_files('#backupFile','/tmp/nile-backup.txt');q.wait_for_function("document.querySelector('#commit').textContent.startsWith('Yes')");print(q.inner_text('#cpmsg'));q.click('#commit')
+ q.set_input_files('#backupFile','/tmp/nile-backup.txt');q.wait_for_function("document.querySelector('#commit').textContent.startsWith('Yes')");print(q.inner_text('#cpmsg'))
+ good=json.loads(text.splitlines()[-1][6:])
+ def broken(path,v):
+  x=json.loads(json.dumps(good));y=x
+  for k in path[:-1]:y=y.setdefault(k,{})
+  y[path[-1]]=v;return 'NC2-0 '+json.dumps(x)
+ before=q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')
+ for path,v in [(['all','house'],'text'),(['all','house','coins'],'9'),(['all','house','own'],[1]),(['all','house','m'],{'a':3}),(['all','mid'],7),(['all','mid','marks'],'x'),(['all','pilots'],{'a':1}),(['all','pilots','pair'],{'at':'nowhere','run':5}),(['core','log'],'x'),(['all','kit'],'x')]:
+  q.evaluate('transfer(true)');q.fill('#backup',broken(path,v));q.click('#commit')
+  if q.inner_text('#commit').startswith('Yes'):q.click('#commit')
+  assert 'Nothing was changed' in q.inner_text('#cpmsg'),(path,q.inner_text('#cpmsg'));assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before,path
+ q.evaluate('transfer(true)');q.set_input_files('#backupFile','/tmp/nile-backup.txt');q.wait_for_function("document.querySelector('#commit').textContent.startsWith('Yes')");q.click('#commit')
  same="()=>JSON.stringify([data(),shelf()])";assert q.evaluate(same)==ev(same);q.reload();assert q.evaluate(same)==ev(same)
- q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==15
+ q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==json.loads(text.splitlines()[-1][6:])['all']['house']['coins']
  print('core games, framed game, lesson round and backup: ok')
  b.close()

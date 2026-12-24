@@ -78,7 +78,7 @@ if 'paths' in sys.argv:
  assert d("d.school[1].ticks.job && d.school[1].ticks.why && !d.school[1].ticks.kit")
  if not ev('pilotSmall'):
   cl('text=Open exam page 17');assert ev("rid")=='ar17';cl('.pairLink button');assert d("d.at")=='menu'
-  ev("midLesson('ar13')");assert ev("!!document.querySelector('.pairLink')");ev("midLesson('ar18')");assert not ev("!!document.querySelector('.pairLink')")
+  ev("midLesson('ar13')");assert ev("!!document.querySelector('.pairLink')");ev("midLesson('ar18')");assert ev("[...document.querySelectorAll('.pairLink button')].map(b=>b.getAttribute('onclick')).join()")=="pilotStart('ar10')"
  ev("home()");assert 'Play again' in page.inner_text('[data-pilot="a"]') and not ev("pairDue()")
  ev("""()=>{const Real=Date;window.Date=class extends Real{constructor(...a){super(...(a.length?a:[Real.now()+86400000]))}};home()}""")
  assert 'New challenge' in page.inner_text('[data-pilot="a"]');cl('[data-pilot="a"]')

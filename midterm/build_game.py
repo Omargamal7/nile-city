@@ -80,7 +80,7 @@ function freshStrip(){const old=room.querySelector('.houseStrip');if(old&&typeof
 // From the clubhouse straight into a game.
 function houseGo(k){
  const i=districts.findIndex(d=>d.list.includes(k));if(i<0)return
- resetScene(i);if(coreIds.includes(k)){start(coreIds.indexOf(k));return}
+ rView='game';resetScene(i);if(coreIds.includes(k)){start(coreIds.indexOf(k));return}
  clubId=k;clubStep=0;playClub()
 }''')
 a=base.index("window.addEventListener('message',event=>{\n if(!roundFrame");b=base.index('\n})\n',a)+4;base=base[:a]+base[b:]
@@ -89,6 +89,8 @@ sub("record(2,v===1?3:v===2?s[6]:1)","record(2,v===1?3:v===2?s[6]:1);filmMiss(s,
 sub('''`<path d="M46 ${y}H617M${x} 10V510" stroke="#b93a48" stroke-width="3.5" fill="none"/>${circ(x,y,14''','''`<path d="M46 ${y}H617" stroke="#b93a48" stroke-width="3.5" fill="none"/><path d="M${x} 10V510" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>${circ(x,y,14''')
 sub("const ns=dn>0?'north'","pilotArrow(dn,de);const ns=dn>0?'north'")
 sub("$('#fly').hidden=true;$('#advice')","pilotDrop();$('#fly').hidden=true;$('#advice')")
+# At the end of the three games in the page he goes back to the 15 games, not to Learn Mode.
+sub('interest(2);home()">Switch game','interest(2);originalCity()">Switch game');sub('interest(3);home()">Stop for now','interest(3);originalCity()">Stop for now')
 # One backup for everything (saveCode.js).
 sub("Copy 3 core games</button>","Back up everything</button>");sub("Restore core games</button>","Restore a backup</button>")
 sub("Copy and restore below apply only to the three original games. All other results stay in this browser.","The backup below has all of it.")
