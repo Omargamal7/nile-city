@@ -2,6 +2,7 @@ ar01Guess|The farmer watered something. Where did the water land?
 ar01Order|First comes the action: watered. Then who did it: the farmer.
 ar01Land|Last, where it landed: the land. That word gets a small line on top.
 ar01Many|Many pencils? Still the same small line on top. It is called fatha.
+ar01Kind|One pencil, many pencils. The Arabic word changed on the inside. School calls that kind of plural:
 ar01Eat|The child eats the apples. Tap the word that gets the line on top.
 ar01Oops|Now the child is the one who gets eaten! Give the line to the thing the child eats.
 ar01Yes|Yes. The eating lands on the apples.

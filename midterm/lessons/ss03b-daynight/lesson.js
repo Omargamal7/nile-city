@@ -2,8 +2,8 @@
 const box=(view,body)=>pairKit.box(view,body,'aria-hidden="true"')
 // The stage: the sun, the Earth with one flag, and a small picture of what he sees at that flag.
 const stage=L=>L.full(space)+
- L.piece('earth',box('0 0 220 220',globe+flag(10,110,-90,'#fa684e')),[330,30,240,240])+
- L.piece('shade',box('0 0 220 220',dark),[330,30,240,240])+
+ L.piece('earth',box('0 0 220 220',globe+flag(10,110,-90,'#fa684e')),[330,40,220,220])+
+ L.piece('shade',box('0 0 220 220',dark),[330,40,220,220])+
  L.piece('seeDay',box('0 0 160 150',pitch(false)),[497,8,116,109])+L.piece('seeNight',box('0 0 160 150',pitch(true)),[497,8,116,109],{shown:false})
 const see=(L,night)=>{L.show('seeDay',!night);L.show('seeNight',night)}
 const turn=(L,deg)=>{L.one('#earth').style.transform=`rotate(${deg}deg)`}
@@ -42,7 +42,7 @@ lesson({id:'ss03b',order:204,subject:'ss',title:'Who switched off the sun?',labe
   // Screen 3. A new case, then the mistake the sheet asks about.
   async use(L){
    L.screen(3,stage(L));see(L,false)
-   L.one('.pkStage').insertAdjacentHTML('beforeend',L.piece('mate',box('0 0 220 220',flag(210,110,90,'#ffd23f')),[330,30,240,240]))
+   L.one('.pkStage').insertAdjacentHTML('beforeend',L.piece('mate',box('0 0 220 220',flag(210,110,90,'#ffd23f')),[330,40,220,220]))
    await L.choose('friend',L.buttons({day:'Daytime',night:'Night'}),'night',{ask:'en-ss03bFriend',wrong:'en-ss03bLook'})
    await L.play('en-ss03bYes')
    await L.choose('long',L.buttons({day:'24 hours',year:'One year'}),'day',{ask:'en-ss03bLong',wrong:'en-ss03bYear'})

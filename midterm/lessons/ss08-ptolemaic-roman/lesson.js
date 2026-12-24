@@ -13,8 +13,8 @@ const stage=L=>L.full(skyBg)+
 lesson({id:'ss08',order:210,subject:'ss',title:'Why did rulers keep changing?',label:'مصر في عصري البطالمة والرومان',page:'ss6',
  cover:()=>box('0 0 560 300',skyBg+t1+t2+timeLine+t3+t4+lab1+timeLabels),
  asks:{guess:'Why Egyptians welcomed Alexander',actium:'Result of the Battle of Actium',after:'Who ruled after Alexander died',roman:'Result of bad Roman rule'},
- names:{gold:'He was an Egyptian',persia:'The Persians came back',oct:'Octavius',cheer:'They cheered'},
- listen:'Injustice made people push rulers out: Alexander ended Persian rule, Actium ended Ptolemaic rule, and 641 AD ended Roman rule.',
+ names:{gold:'He was an Egyptian',persia:'The Persians came back',oct:'Octavius',cheer:'They just accepted it'},
+ listen:'First Alexander, then the Ptolemies until the battle of Actium, then the Romans until 641 AD. Harsh rule made people wish for a change.',
  screens:{
   async see(L){
    L.screen(1,stage(L));L.show('arrive',1)
@@ -49,7 +49,7 @@ lesson({id:'ss08',order:210,subject:'ss',title:'Why did rulers keep changing?',l
   },
   async fresh(L){
    L.screen(3,stage(L));L.show('revolt',1)
-   await L.choose('roman',L.buttons({revolt:'They rose up in revolts',cheer:'They cheered'}),'revolt',{ask:'en-ss08Fresh',wrong:'en-ss08FreshNo'})
+   await L.choose('roman',L.buttons({revolt:'They rose up in revolts',cheer:'They just accepted it'}),'revolt',{ask:'en-ss08Fresh',wrong:'en-ss08FreshNo'})
    await L.play('en-ss08FreshYes')
    L.next('The school question '+icon('next',19),()=>L.finish())
   }

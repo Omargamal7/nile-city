@@ -9,8 +9,8 @@ const stage=L=>L.full(skyBg+banks+nileRiver)+
 
 lesson({id:'ss05',order:207,subject:'ss',title:'Why did Egypt build so big?',label:'عوامل قيام الحضارة المصرية القديمة',page:'ss4',
  cover:()=>box('0 0 560 300',skyBg+banks+nileRiver+pyramids+crops+boat+govShield+crossArrows),
- asks:{guess:'Could the Nile alone build civilization',gov:'Job of the central government',loc:'What Egypt’s location helped',nile:'Natural gift or human effort'},
- names:{nileOnly:'Yes, water was enough',army:'Only guarding borders',cold:'Made winters freeze',human:'Human effort'},
+ asks:{guess:'Could the Nile alone build civilization',gov:'Job of the central government',loc:'What Egypt’s location helped',made:'What people made themselves',nile:'Natural gift or human effort'},
+ names:{nileOnly:'Yes, water was enough',flood:'Bring the flood',hide:'Hiding from others',place:'The place on the map',human:'Human effort'},
  listen:'Both parts were needed: natural gifts like the Nile and location, plus human effort, an army, and a central government.',
  screens:{
   async see(L){
@@ -38,10 +38,12 @@ lesson({id:'ss05',order:207,subject:'ss',title:'Why did Egypt build so big?',lab
   },
   async use(L){
    L.screen(3,stage(L));L.show('hum',1)
-   await L.choose('gov',L.buttons({care:'Care for people’s needs',rain:'Make it rain'}),'care',{ask:'en-ss05GovQ',wrong:'en-ss05GovNo'})
+   await L.choose('gov',L.buttons({care:'Care for people’s needs',flood:'Bring the Nile flood'}),'care',{ask:'en-ss05GovQ',wrong:'en-ss05GovNo'})
    await L.play('en-ss05GovYes');L.show('nat',1);L.show('trade',1)
-   await L.choose('loc',L.buttons({trade:'Easy trade & contact',cold:'Freezing winters'}),'trade',{ask:'en-ss05LocQ',wrong:'en-ss05LocNo'})
+   await L.choose('loc',L.buttons({trade:'Meeting and trading',hide:'Hiding from others'}),'trade',{ask:'en-ss05LocQ',wrong:'en-ss05LocNo'})
    await L.play('en-ss05Done')
+   await L.choose('made',L.buttons({gov:'<span lang="ar" dir="rtl">الحكومة المركزية</span><small>the central government</small>',place:'<span lang="ar" dir="rtl">الموقع الجغرافي</span><small>Egypt’s place on the map</small>'}),'gov',{ask:'en-ss05MadeQ',wrong:'en-ss05MadeNo'})
+   await L.play('en-ss05MadeYes')
    L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){

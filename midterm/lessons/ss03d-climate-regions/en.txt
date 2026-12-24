@@ -11,7 +11,7 @@ ss03dFarmYes|Yes. The north gets rain in winter.
 ss03dSix|This is number six, from your map question. Which climate region is it in?
 ss03dSixNo|The Mediterranean region is only the thin green strip by the sea.
 ss03dDone|The north strip is mild, with rain in winter. The rest is desert, with very hot summers.
-ss03dFresh|This is Aswan, in the south. Very hot in summer, and almost no rain. Which region is it in?
+ss03dFresh|This is Aswan, far in the south. In summer the ball is too hot to touch, and nobody owns an umbrella. Which region is it in?
 ss03dFreshNo|The sea is far away from Aswan.
 ss03dMeans|Look at the map. Number six is a climate region. Which one?
 ss03dStrips|One word is enough here.

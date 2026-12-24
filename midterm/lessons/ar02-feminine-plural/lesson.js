@@ -6,7 +6,7 @@ const read=[['تَقْرَأُ','read','act'],['الْفَتَيَاتُ','the g
 const LOW={dx:-.62}
 const all=()=>[0,1,2].forEach(i=>light(i))
 // The line lands on top, finds no hold on this ending, and slides under the word.
-const slip=m=>[m,[{transform:'translate(0,-3.6em)',opacity:0},{transform:'translate(0,-3em)',opacity:1,offset:.15},{transform:'translate(0,-1.1em)',opacity:1,offset:.4},{transform:'translate(0,-1.1em)',opacity:1,offset:.6},{transform:'translate(-.75em,-.6em)',opacity:1,offset:.8},{transform:'none',opacity:1}],700,3000]
+const slip=m=>[m,[{transform:'translate(0,-2.4em)',opacity:0},{transform:'translate(0,-2.1em)',opacity:1,offset:.15},{transform:'translate(0,-1.1em)',opacity:1,offset:.4},{transform:'translate(0,-1.1em)',opacity:1,offset:.6},{transform:'translate(-.75em,-.6em)',opacity:1,offset:.8},{transform:'none',opacity:1}],700,3000]
 const fall=m=>[m,[{transform:'none',opacity:1},{transform:'none',opacity:1,offset:.3},{transform:'translate(-1.2em,2.6em) rotate(-70deg)',opacity:0}],0,1300]
 const girlStage=L=>L.full(room('#e9f2ff','#d9b98c'))+L.piece('girl',box('0 0 170 200',girl(80,96,1.05)),[96,74,180,212])+L.piece('art',paintings,[370,20,336,194])
 const farm=L=>L.full(field)+L.piece('plants',plants,[390,164,300,110])+L.piece('farmer',box('0 0 170 200',farmer(80,96,1.05)),[96,74,180,212])+L.piece('can',can,[194,122,100,80])

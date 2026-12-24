@@ -5,11 +5,11 @@ tx02S2|I did not stop the flood when its season came. The water could reach ever
 tx02S3|I gave bread to hungry people, and water to thirsty people.
 tx02Idea|First he says what he did not do. Then he says what he gave. That is how we know that he was kind.
 tx02Use|You have two rolls after football. Your teammate has no food. What would this man do?
-tx02UseNo|Now your teammate stays hungry. Remember what the man gave to hungry people.
+tx02UseNo|That is true, but your teammate is still hungry. What did the man give to hungry people?
 tx02UseYes|Yes. He gave bread to hungry people, and so do you.
-tx02Fresh|You have two bottles of water, and your friend forgot his. What would the man from the text do?
-tx02FreshNo|Then your friend stays thirsty. What did the man give to thirsty people?
-tx02FreshYes|Right. Water for the thirsty, just like in the text.
+tx02Fresh|The man from ancient Egypt says: I did not make the river dirty. What does he tell us?
+tx02FreshNo|Listen for the small word: not. Did he do it?
+tx02FreshYes|Right. He tells us what he did not do. The river stayed clean.
 tx02Means1|The school asks what the ancient Egyptian said about himself.
 tx02Strips|Three short parts: the river, the flood, and what he gave.
 tx02Means2|Now say what kind of man he was, and how you know.

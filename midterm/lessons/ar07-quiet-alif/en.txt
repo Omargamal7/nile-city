@@ -1,11 +1,15 @@
 ar07Guess|This word means listen. Put a small waw in front of it. Will you still hear its first sound?
 ar07Quiet|The first alif went quiet. You still write it. You just don't say it.
+ar07Low|Alone, this word starts with an i sound. So its small mark goes below the alif. It gets no hamza.
 ar07Stay|This alif has a hamza on it. You hear it at the start, and you still hear it after waw.
 ar07Tap|One word here goes quiet after waw. Tap it.
 ar07Hamza|Look for a small hamza on the alif. If it has one, you always hear it.
 ar07Al|Yes. The alif in al is always a quiet one.
-ar07Spell|You say: then I used it. The first sound is gone. How do we write it?
-ar07SpellNo|A sound that goes quiet gets no hamza.
+ar07Sign|Now this word stands alone. Listen to its first sound. Where does the small mark go?
+ar07SignNo|An i sound puts the mark below. What do you hear here: i, or a?
+ar07SignYes|Yes. The alif in al starts with an a sound, so its mark goes on top.
+ar07Spell|You say: then I used it. Listen to how the word starts. How do we write it?
+ar07SpellNo|Put it after another word, and its first sound is gone. A sound that goes quiet gets no hamza.
 ar07Done|It goes quiet, so it has no hamza.
 ar07Fresh|This one is about saving water. Which of the two keeps its sound after waw?
 ar07FreshNo|That one starts with al. Its alif goes quiet.

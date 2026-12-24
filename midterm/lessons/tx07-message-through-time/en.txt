@@ -7,7 +7,7 @@ tx07Idea|The way we send news changed step by step, and the wait got shorter.
 tx07Use|The match moved to another pitch. It starts in ten minutes, and your teammate is at home. How do you tell him?
 tx07UseNo|The postman is still on his way when the match starts. What gets there in seconds?
 tx07UseYes|Yes. The email is there in seconds, and he comes in time.
-tx07Fresh|A museum shows this computer. Which word fits the wait in our text?
+tx07Fresh|This computer sends a letter to another country. Which word fits the wait in our text?
 tx07FreshNo|That was the time of the pigeon. How long did the computer need?
 tx07FreshYes|Right. Only seconds.
 tx07Means1|The school asks for two ways that people sent messages in this text.

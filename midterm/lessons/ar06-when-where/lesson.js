@@ -63,7 +63,7 @@ lesson({id:'ar06',order:106,subject:'ar',title:'When? Where?',label:'ظَرْف�
  },
  school:[
   {page:26,lines:['أنتَ حين تقِف حائرًا أمام محَلِّ الزهور …','من خلال الفقرة السابقة استخرج:','١ ظرف زمان، وأعربه:'],mean:'en-ar06Means',intro:'en-ar06Strips',
-   strips:[['حينَ','when, at the time','ar-ar06Sa'],['ظرف زمان منصوب','the word for when, with its ending','ar-ar06Sb'],['وعلامة نصبه الفتحة','its sign is the line on top','ar-ar06Sc']],names:['The word','Its job','Its sign'],source:'The rule and its words: your Arabic book, page 122. This sheet has no printed answers.'},
+   strips:[['حينَ','when, at the time','ar-ar06Sa'],['ظرف زمان منصوب','the word for when, with its ending','ar-ar06Sb'],['وعلامة نصبه الفتحة','its sign is the line on top','ar-ar06Sc']],names:['The word','Its job','Its sign'],source:'The rule: your Arabic book, page 122. The word itself stands in the reading text, page 118. This sheet has no printed answers.'},
   {page:28,lines:['أنتَ حين تقِف حائرًا أمام محَلِّ الزهور …','من خلال الفِقْرة السابقة استخرج:','١ ظرف مكان:'],mean:'en-ar06Means2',
    strips:[['أمامَ','in front of','ar-ar06Ta']],names:['The word'],source:'Your Arabic book, page 122, has the same word.'}
  ],

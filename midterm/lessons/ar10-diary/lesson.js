@@ -2,7 +2,7 @@
 const rows={
  when:['يوم الجمعة الماضي','last Friday','start'],
  where:['في القرية','in the village','start'],
- open:['كان يومًا مختلفًا','it was a different day','start'],
+ open:['كان يومًا مختلفًا','it was a different day','mid'],
  story:['لعبت في الحقول مع أولاد عمي','I played in the fields with my cousins','mid'],
  feel:['كانت زيارة جدتي يومًا لا يُنسى','visiting my grandmother was a day I will never forget','last'],
  name:['آدم','Adam','last']
@@ -37,8 +37,8 @@ lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِ�
    L.say('Now Adam writes it so that he can keep it.');L.next('Add when and where',()=>add(0))
   },
   async use(L){
-   L.screen(3,mailman(L),paper({when:mail.when,where:mail.where,story:mail.story},['when','story']));L.one('[data-row=where]').classList.add('ask')
-   await L.choose('missing',L.buttons({where:'Where?',when:'When?'}),'where',{ask:'en-ar10Miss',wrong:'en-ar10MissNo'})
+   L.screen(3,mailman(L),paper({when:mail.when,where:mail.where,story:mail.story},['when','story']))
+   await L.choose('missing',L.buttons({where:'Where was he?',when:'Which day was it?',story:'What did he do?'},'one'),'where',{ask:'en-ar10Miss',wrong:'en-ar10MissNo'})
    L.one('[data-row=where]').classList.remove('ask');row('where');await L.play('en-ar10MissYes')
    L.lines(paper({story:mail.story,feel:mail.feel},['story']));L.one('[data-row=feel]').classList.add('ask')
    await L.choose('last',L.buttons({feel:`<span lang="ar">${mail.feel[0]}</span><small>${mail.feel[1]}</small>`,where:`<span lang="ar">${mail.where[0]}</span><small>${mail.where[1]}</small>`},'one'),'feel',{ask:'en-ar10End',wrong:'en-ar10EndNo'})

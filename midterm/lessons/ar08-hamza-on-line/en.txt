@@ -6,6 +6,8 @@ ar08Up|This letter has a short a. So an alif comes up, and the hamza sits on it.
 ar08Start|We waited for the start of the match. How do we write start?
 ar08Look|Look at the letter before the hamza. It has a small circle, so there is no vowel.
 ar08Yes1|Yes. No vowel before it, so it stays on the line.
+ar08Began2|It began. Look at the letter before the hamza. Where does the hamza sit now?
+ar08Short|This time the letter before it does not rest. It has a short a on top. What does the hamza need then?
 ar08Clever2|His idea shows he is clever. How do we write the last word?
 ar08LongNo|There is a long letter before the hamza. The hamza stays down.
 ar08Done|A resting letter or a long letter comes before it. So the hamza stays on the line.

@@ -1,11 +1,11 @@
 ss07Guess|Before Egypt was one country, it had two crowns. What happens when two rival teams become one?
 ss07Join|In 3200 BC, King Mena united South and North. He built Men-Nefer, started the first ruling family, and brought stability.
-ss07Three|Next came three big eras. The Old Kingdom built pyramids, the Middle built canals and trade, and the New built a strong army.
+ss07Three|Next came three big eras. The Old Kingdom built pyramids, and King Khufu built the greatest one. The Middle built canals and trade. The New built a strong army.
 ss07MidQ|Which kingdom is called the Age of Economic Prosperity because of its canals and projects?
 ss07MidNo|The Old Kingdom is famous for giant pyramids. Look at the middle card with the boat and canal.
 ss07MidYes|Yes, the Middle Kingdom grew rich with farming, industry, and trade projects.
 ss07KhufuQ|Which Old Kingdom king built the Great Pyramid at Giza, one of the Seven Wonders?
-ss07KhufuNo|Mena joined the two crowns earlier. Khufu built the Great Pyramid.
+ss07KhufuNo|Mena joined the two crowns, long before that. Whose name went with the greatest pyramid?
 ss07Done|Nice work. You know Egypt's three great kingdoms.
 ss07Fresh|Which king joined the red and white crowns of Egypt in 3200 BC?
 ss07FreshNo|Khufu built the Great Pyramid later. Look at the double crown.

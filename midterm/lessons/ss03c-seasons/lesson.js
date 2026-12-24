@@ -7,20 +7,24 @@ const year={
  autumn:{at:[132,220],lean:0,ar:'فصل الخريف',en:'autumn',date:'23 September',key:'en-ss03cAutumn',say:'ar-ss03cAutumn'}
 }
 const order=['winter','spring','summer','autumn']
-const stage=(L,at)=>L.full(space+rays)+L.piece('small',box('0 0 60 60',small),[132,120,60,60])+L.piece('near',box('0 0 240 240',near),[424,24,252,252])+L.piece('night',box('0 0 240 240',night),[424,24,252,252])
+// The line that gets the straight light, by name. Without an axis on the near globe nobody can think that the Earth stands up straight in spring.
+const lines={cap:'South line',eq:'Middle line',cancer:'Line across Egypt'},lineOf={winter:'cap',spring:'eq',summer:'cancer',autumn:'eq'}
+const plate=t=>`<g stroke="none" font-family="Fredoka,system-ui,sans-serif" font-weight="600"><rect x="${100-t.length*5.6-14}" y="2" width="${t.length*11.2+28}" height="32" rx="12" fill="#ffd23f"/><text x="100" y="25" text-anchor="middle" fill="#152b50" font-size="21">${t}</text></g>`
+const stage=(L,at)=>L.full(space+rays)+L.piece('small',box('0 0 60 60',small),[132,120,60,60])+L.piece('near',box('0 0 240 240',near),[424,24,252,252])+L.piece('night',box('0 0 240 240',night),[424,24,252,252])+Object.entries(lines).map(([k,t])=>L.piece('at'+k,box('0 0 200 36',plate(t)),[424,262,200,36],{shown:false})).join('')
 const spot=k=>{const [x,y]=year[k].at;return `translate(${(x-132)/60*100}%,${(y-150)/60*100}%)`}
-const put=(L,k)=>{L.one('#small').style.transform=spot(k);L.one('#near').style.transform=`rotate(${year[k].lean}deg)`}
+const put=(L,k)=>{L.one('#small').style.transform=spot(k);L.one('#near').style.transform=`rotate(${year[k].lean}deg)`;for(const x in lines)L.show('at'+x,+(lineOf[k]===x))}
 // A quarter of the trip, along the orbit.
 const trip=(L,from,to,a,b)=>{
+ for(const x in lines)L.show('at'+x,0)               // on the way there is no line yet
  const turn={winter:0,spring:-90,summer:-180,autumn:-270},s=turn[from],steps=[0,.25,.5,.75,1].map(t=>{const r=(s-90*t)*Math.PI/180;return {transform:`translate(${(96*Math.cos(r))/60*100}%,${(70*Math.sin(r))/60*100}%)`,offset:t}})
  return [[L.one('#small'),steps,a,b],[L.one('#near'),[{transform:`rotate(${year[from].lean}deg)`},{transform:`rotate(${year[to].lean}deg)`}],a,b]]
 }
 const name=k=>`<div class="pkLine" lang="ar" dir="rtl">${year[k].ar}</div><p class="pkEn on">${year[k].en} in Egypt, from ${year[k].date}</p>`
 
 lesson({id:'ss03c',order:205,subject:'ss',title:'Why does summer come back?',label:'الْفُصُول الْمُنَاخِيَّة',page:'ss5',
- cover:()=>box('0 0 560 300',space+rays+`<g transform="translate(102 50)">${small}</g><g transform="translate(298 24) scale(1.05) rotate(-23.5 120 120)">${near}</g>`),
- asks:{guess:'Why the beach is cold in December',winter:'Where the light lands in winter',after:'What follows spring',fresh:'The light on the line across Egypt'},
- names:{sun:'The Sun got weaker',cancer:'Tropic of Cancer',eq:'Equator',autumn:'Autumn',winter:'Winter'},
+ cover:()=>box('0 0 560 300',space+rays+`<g transform="translate(6 120)">${small}</g><g transform="translate(298 24) scale(1.05) rotate(-23.5 120 120)">${near}</g>`),
+ asks:{guess:'Why the beach is cold in December',winter:'Where the light lands in winter',after:'What follows spring',fresh:'The middle line, with winter still to come'},
+ names:{sun:'The Sun got weaker',spring:'Spring',cancer:'Tropic of Cancer',eq:'Equator',autumn:'Autumn',winter:'Winter'},
  listen:'“The Earth goes around the Sun. The straight light lands on another line, so the season changes.”',
  screens:{
   async guess(L){
@@ -51,12 +55,12 @@ lesson({id:'ss03c',order:205,subject:'ss',title:'Why does summer come back?',lab
    await L.play('en-ss03cPutYes',{before:()=>put(L,'winter')})
    put(L,'spring')
    await L.choose('after',L.buttons({summer:'Summer',autumn:'Autumn',winter:'Winter'},'three'),'summer',{ask:'en-ss03cAfter',wrong:'en-ss03cAfterNo'})
-   await L.play('en-ss03cDone',{before:()=>put(L,'summer'),move:()=>L.still()?[]:trip(L,'spring','summer',0,1500)})
+   await L.play('en-ss03cDone',{before:()=>put(L,'summer'),move:()=>L.still()?[]:trip(L,'spring','summer',0,1500),cues:[[1500,()=>put(L,'summer')]]})
    L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){
-   L.screen(3,stage(L));put(L,'summer')
-   await L.choose('fresh',L.buttons({summer:'Summer',winter:'Winter'}),'summer',{ask:'en-ss03cFresh',wrong:'en-ss03cFreshNo'})
+   L.screen(3,stage(L));put(L,'autumn')
+   await L.choose('fresh',L.buttons({autumn:'Autumn',spring:'Spring'}),'autumn',{ask:'en-ss03cFresh',wrong:'en-ss03cFreshNo'})
    await L.play('en-ss03cFreshYes')
    L.next('The school question '+icon('next',19),()=>L.finish())
   }

@@ -25,6 +25,7 @@ pairMine|What arrived? The same two messages. Write this line on your own.
 pairFell|Two trophies fell. Say the word for them. What is its job, and how do you know?
 pairCaught|Then you caught them. What changes now?
 pairGifts|The same two students. Now the gifts go to them. Look at the end of the word.
+pairGiftsWhy|The gifts are for these two students. The word for is stuck to the front of the word. After a small word like that, they take the same ending as the ones who get it.
 skyPack|The forecast says rain today. Your teammate says it's dry here in summer. Do you pack the jackets?
 skyRained|It rained. So was your teammate wrong? Let's step back and see.
 skyShort|Weather describes the air over a short time.

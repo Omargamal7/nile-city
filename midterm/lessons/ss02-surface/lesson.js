@@ -43,6 +43,10 @@ lesson({id:'ss02',order:202,subject:'ss',title:'How did Egypt get its mountains?
      L.next();await carve()
      L.lines(L.ar('الأودية الجافة')+'<p class="pkEn on">Water carves dry valleys. Wind shapes sand dunes.</p>')
      await L.play('ar-ss02Wadi',{lead:200,tail:200})
+     L.show('outside',0);L.show('outLabs',0);L.show('blockRMtn',1);L.show('blockL',1);L.show('sea',1)
+     // The two names of the questions on the next screen.
+     L.lines(`<div class="pkLine" lang="ar" dir="rtl">جبل الشايب</div><p class="pkEn on">Jabal El-Shayeb: a mountain. Jabal means mountain.</p><div class="pkLine" lang="ar" dir="rtl">وادي العريش</div><p class="pkEn on">Wadi El-Arish: a dry valley. Wadi means valley.</p>`)
+     await L.play('en-ss02Names',{tail:300})
      L.say('<b>Inside forces lift. Outside forces carve!</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await crack();await carve()}))
     }))
