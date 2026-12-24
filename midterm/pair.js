@@ -27,8 +27,10 @@ function pairRoll(){
  const t=pairTape
  t.before?.()
  t.moves.forEach(m=>m.cancel())
+ // In a scene (scene.js) a piece may have several movements, one after the other: it waits in the first picture of the first and stays in the last of each.
+ const seen=new Set()
  t.moves=(t.move?.()||[]).map(([el,frames,start,end])=>{
-  const m=el.animate(frames,{delay:start,duration:Math.max(1,end-start),fill:'backwards',easing:'cubic-bezier(.4,0,.3,1)'});m.pause();return m})
+  const m=el.animate(frames,{delay:start,duration:Math.max(1,end-start),fill:t.least?(seen.has(el)?'forwards':'both'):'backwards',easing:'cubic-bezier(.4,0,.3,1)'});seen.add(el);m.pause();return m})
  // A line that has no recording yet runs in silence, for about as long as it takes to say.
  t.mute=!!t.name&&!tracks['mid-'+t.lang+'-pilot-'+t.key]
  t.length=name=>t.to?t.to-t.from:pairTimes[name]||(t.mute?500+65*((t.lang==='en'?pilotEn:pilotAr)[t.key]||'').length:0)
