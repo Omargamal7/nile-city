@@ -38,6 +38,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
 2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
 3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 26.
+   **Known fault, 24 December:** 207 of the 377 Arabic lesson lines lose the vowel of a doubled letter, because of the order of the marks (`tools/README.md`, “voice”). The tool is corrected and ar01Sa is recorded again; it waits for the owner's ear. The other 206 are not recorded again yet: ask the owner.
 4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
 5. The child tries the lessons, on his own devices, and again on another day.
 

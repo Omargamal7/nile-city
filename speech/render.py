@@ -37,6 +37,7 @@ for k,words in scripts.items():
  for piece in pieces:
   if not piece.strip():continue
   if k.endswith('words'): piece=piece.strip().rstrip('؟')+'.'
+  piece=re.sub('([\u064b-\u0650])\u0651','\u0651\\1',piece) # shadda before its vowel, or the voice drops the vowel (see handoff/tools/voice/say.py)
   for ch in v.synthesize(piece,syn_config=conf):
    if sample:print(''.join(ch.phonemes))
    speech.extend((ch.audio_int16_bytes,silence(.46 if k.endswith('words') else (.36 if lang=='en' else .22))))
