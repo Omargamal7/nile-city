@@ -2,13 +2,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -21,12 +23,21 @@ jobs:
       - name: Build
         env:
           LC_ALL: C.UTF-8
-        run: python3 build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+        run: python3 build.py && python3 midterm/web_build.py
+      - name: Test in Chrome, before anything is published
+        timeout-minutes: 30
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          bash midterm/qa/before_publish.sh
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: midterm/build
+          path: midterm/site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

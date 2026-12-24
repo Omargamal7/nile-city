@@ -38,3 +38,7 @@
 .pGroup{font:600 21px var(--big);width:min(98%,1080px);margin:6px 0 -6px;text-align:left}
 .pJump{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pJump button{font:600 17px var(--big);color:var(--ink);background:var(--paper);border:var(--line);border-radius:30px;padding:10px 18px;min-height:46px;box-shadow:0 3px var(--ink)}
 @media(min-width:900px){.pMany .pTile{display:flex;flex-direction:column}.pMany .pTile .pDesc{flex:1;align-content:start}}
+/* Every button a finger can hit: 44 pixels or more. */
+.pill,.pill.tiny,.link,.link.tiny,.navtools .pill,.tools .pill{min-height:44px;min-width:44px}.brand{min-height:44px}.pill.x{min-width:44px}.modal summary,dialog summary{min-height:44px;align-content:center}
+/* All lesson pictures have the same shape, and nothing of them is cut away. */
+.pTiles.pMany .pTile .pArt{height:auto;aspect-ratio:560/300}

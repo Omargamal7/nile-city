@@ -1,0 +1,19 @@
+#!/bin/bash
+# The tests that must pass before the website is published (.github/workflows/pages.yml). Needs python with playwright, and a finished build.
+#   python3 build.py && python3 midterm/web_build.py && bash midterm/qa/before_publish.sh
+# Nobody has to stay with it: it starts its own server, shows the end of every test that fails, and stops the server.
+cd "$(dirname "$0")/../.."
+cp Nile-City-Two-Lessons.html midterm/build/ 2>/dev/null
+port=${PORT:-3177}; export NILE_URL="http://127.0.0.1:$port/"
+python3 -m http.server "$port" --bind 127.0.0.1 --directory midterm/build >/dev/null 2>&1 & server=$!
+trap 'kill $server 2>/dev/null' EXIT
+sleep 1; out=$(mktemp -d); failed=0
+run(){ local name=$1; shift; if "$@" >"$out/$name" 2>&1; then echo "ok  $name"; else echo "NOT OK  $name"; tail -n 15 "$out/$name"; touch "$out/failed"; fi; }
+run whole-page python3 midterm/qa/coretest.py
+run clubhouse python3 midterm/qa/housetest.py
+run pair-lesson python3 midterm/qa/pairtest.py lite paths
+for part in "ar01 ar02 ar04 ar05" "ar06 ar07 ar08 ar09 ar10" "ss01 ss02 ss03 ss03c ss04" "ss05 ss06 ss07 ss08 ss09a ss11"; do run "doors-${part%% *}" python3 midterm/qa/doortest.py $part & done; wait
+for i in midterm/lessons/*/; do basename "$i" | cut -d- -f1; done | xargs -P 3 -I{} bash -c 'if python3 midterm/qa/lessontest.py {} phone >"$0/{}" 2>&1; then echo "ok  lesson {}"; else echo "NOT OK  lesson {}"; tail -n 8 "$0/{}"; touch "$0/failed"; fi' "$out"
+echo kit mine egypt glitch penalty-shootout plural-crafting spot-the-foul egypt-treasure-map match-weather-report era-draft-league build-a-baller team-doctor | xargs -n 1 -P 3 bash -c 'if SIZE=1 python3 midterm/qa/gametest.py "$1" >"$0/game-$1" 2>&1; then echo "ok  game $1"; else echo "NOT OK  game $1"; tail -n 15 "$0/game-$1"; touch "$0/failed"; fi' "$out"
+run website python3 midterm/qa/webtest.py
+[ ! -e "$out/failed" ]

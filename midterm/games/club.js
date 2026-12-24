@@ -16,6 +16,8 @@ const club=(()=>{
   // A new question is on the screen. o={right:[…],wrong:[…],see:[…]}: the buttons to press for the right answer (in order, if there are more steps),
   // the buttons that are wrong, and what he must see at the same time as the answers (the picture and the question). The test plays the game with it.
   ask(id,o={}){now=id;document.body.classList.remove('said');if(scrollY)scrollTo(0,0);helped=false;since=performance.now();me.probe={id:String(id),...o}},
+  // English with Arabic words in it, as HTML: every Arabic part keeps its own order, with its commas and quotation marks.
+  mixed(t){return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]).replace(/«?[\u0600-\u06FF](?:[\u0600-\u06FF\s«»]*[\u0600-\u06FF»])?/g,'<bdi lang="ar" dir="rtl">$&</bdi>')},
   // A second or third step of the same question.
   step(o){me.probe={...me.probe,...o}},
   help(){helped=true},
@@ -75,7 +77,7 @@ const club=(()=>{
    bar.onclick=e=>{const k=e.target.closest('[data-cb]')?.dataset.cb;if(k==='back')send('return');else if(k){if(k==='rules')me.help();panels[k].showModal()}}
    const s=$('#soundToggle'),face=()=>{if(s?.matches('.cbSound'))s.textContent=me.sound?'🔊 Sound on':'🔇 Sound off'};face()
    if(s?.matches('.cbSound'))s.onclick=()=>{s.setAttribute('aria-pressed',String(!me.sound));queueMicrotask(face)}
-   s?.addEventListener('click',()=>queueMicrotask(()=>{me.sound=s.getAttribute('aria-pressed')==='true';send('sound',{on:me.sound})}))
+   s?.addEventListener('click',()=>queueMicrotask(()=>{me.sound=s.getAttribute('aria-pressed')==='true';send('sound',{on:me.sound});if(me.sound)me.sfx('right')}))
    document.addEventListener('click',e=>{if(e.target.closest('[data-return]')){e.preventDefault();part?send('return'):clubExit()}},true)
   }
  }

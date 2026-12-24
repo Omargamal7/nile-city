@@ -665,7 +665,7 @@
 
     .voxel-slot-label {
       font-family: var(--font-en);
-      font-size: 0.66rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -1218,7 +1218,7 @@
     }
 
     .badge-desc {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       line-height: 1.3;
     }
@@ -1393,7 +1393,7 @@
     .wordBlock{font-size:clamp(16px,4vw,23px);text-align:center;padding:7px;background:#334155;border:2px solid #94a3b8;border-radius:5px;max-width:100%;overflow-wrap:anywhere}
     .workPiece{font-size:30px;color:#94a3b8}
     .resultBlock{border-color:#4ade80;background:#164735}
-    .letterPieces{display:inline-flex;gap:1px}.wrongEnding{font-size:12px;color:#fbbf24;text-decoration:line-through}
+    .letterPieces{display:inline-grid}.letterPieces>span{grid-area:1/1}.wrongEnding{font-size:12px;color:#fbbf24;text-decoration:line-through}
     body.club .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
     body.club .opt-btn{padding:4px;min-height:48px;gap:3px}
     body.club .opt-key,body.club .opt-ending-chip{display:none}
@@ -1748,6 +1748,20 @@
       };
 
       // === HELPERS ===
+      // The word in three slices that move on their own. Each slice is a window on the whole word, so its letters stay joined.
+      function slices(text) {
+        const box = document.createElement("span");
+        box.className = "letterPieces"; box.dir = "rtl"; box.lang = "ar";
+        for (let i = 0; i < 3; i++) {
+          const n = document.createElement("span");
+          n.textContent = text;
+          if (i) n.setAttribute("aria-hidden", "true");
+          n.style.clipPath = `inset(-40% ${i * 33.4 - (i ? 0 : 20)}% -40% ${(2 - i) * 33.4 - (i === 2 ? 20 : 0)}%)`;
+          box.append(n);
+        }
+        return box;
+      }
+
       function renderBidiText(container, text) {
         container.textContent = "";
         if (!text) return;
@@ -2302,16 +2316,14 @@
           const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');panel.replaceChildren(before,arrow,result);
           if(!club.still()){
             if(item.oreBonus&&item.baseWord){
-              const pieces=document.createElement('span');pieces.className='letterPieces';pieces.dir='rtl';
-              for(const ch of Array.from(item.baseWord)){const n=document.createElement('span');n.textContent=ch;pieces.append(n);}
-              before.replaceChildren(pieces);[...pieces.children].forEach((n,i)=>n.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+((i%2?1:-1)*16)+'px,'+((i%3-1)*18)+'px)',opacity:0}],{duration:340,fill:'none'}));
+              const pieces=slices(item.baseWord);
+              before.replaceChildren(pieces);[...pieces.children].forEach((n,i)=>n.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+(1-i)*18+'px,'+((i%2)*24-12)+'px)',opacity:0}],{duration:340,fill:'both'}));
               setTimeout(()=>{if(before.isConnected)before.textContent=item.baseWord;},350);
             }
             if(item.oreBonus&&item.baseWord){
-              const fresh=document.createElement('span');fresh.className='letterPieces';fresh.dir='rtl';
-              for(const ch of Array.from(right)){const n=document.createElement('span');n.textContent=ch;fresh.append(n);}
+              const fresh=slices(right);
               result.replaceChildren(fresh);
-              [...fresh.children].forEach((n,i)=>n.animate([{transform:'translate('+((i%2?1:-1)*14)+'px,'+((i%3-1)*14)+'px)',opacity:0},{transform:'translate(0,0)',opacity:1}],{duration:320,delay:250,fill:'both'}));
+              [...fresh.children].forEach((n,i)=>n.animate([{transform:'translate('+(1-i)*16+'px,'+((i%2)*20-10)+'px)',opacity:0},{transform:'translate(0,0)',opacity:1}],{duration:320,delay:250,fill:'both'}));
               setTimeout(()=>{if(result.isConnected)result.textContent=right;},590);
             }else result.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:450});
           }

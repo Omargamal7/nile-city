@@ -22,7 +22,7 @@ function home(){
   if(!mine.length)return ''
   const rows=[...new Set(mine.map(k=>pilotGroup(all[k].order)))].map(g=>[g,mine.filter(k=>pilotGroup(all[k].order)===g)])
   return `<h2 class="pSubject" id="pS-${s}">${names[s]}</h2>`+rows.map(([g,ks])=>`<h3 class="pGroup">${g}</h3><div class="pTiles pMany">${ks.map(tile).join('')}</div>`).join('')}).join('')}
- <div class="row launchrow center">${revBtn(icon('book',18)+' Learning notes','pilotNotes()')}${pilotSmall?'':revBtn(speaker()+' Listening stories','radioMenu()')+revBtn(icon('die')+' 15 games','originalCity()')}</div></div>`,'home')
+ <div class="row launchrow center">${revBtn(icon('book',18)+' Learning notes','pilotNotes()')}${pilotSmall?'':revBtn(speaker()+' Listening stories','radioMenu()')+revBtn(icon('die')+' 15 games','originalCity()')}</div>${typeof offlineLine==='function'?offlineLine():''}</div>`,'home')
 }
 // The way to the clubhouse: missions, coins, garden and shop.
 function pilotHouse(){

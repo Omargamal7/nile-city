@@ -1,6 +1,6 @@
 /* Shared by the eight games that have their own frame design: one slim bar in place of their headers, so that the picture, the question and the answers fit on one screen. */
-#clubBar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;height:46px;padding:0 max(8px,env(safe-area-inset-left));background:#0c1622;color:#fff;border-bottom:2px solid #ffffff2b;direction:ltr;font:700 14px/1.1 system-ui,Roboto,"Segoe UI",sans-serif}
-#clubBar button{appearance:none;border:0;border-radius:18px;background:#ffffff1f;color:#fff;font:inherit;min-height:36px;min-width:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap}
+#clubBar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;height:48px;padding:0 max(8px,env(safe-area-inset-left));background:#0c1622;color:#fff;border-bottom:2px solid #ffffff2b;direction:ltr;font:700 14px/1.1 system-ui,Roboto,"Segoe UI",sans-serif}
+#clubBar button{appearance:none;border:0;border-radius:22px;background:#ffffff1f;color:#fff;font:inherit;min-height:44px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap}
 #clubBar button:hover{background:#ffffff38}#clubBar button:focus-visible{outline:3px solid #ffd966;outline-offset:2px}
 #clubBar .cbDots{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px}
 #clubBar .cbDots i{flex:0 1 14px;min-width:4px;height:9px;border-radius:5px;background:#ffffff30}
