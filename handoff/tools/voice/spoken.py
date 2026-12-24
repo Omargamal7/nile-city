@@ -8,6 +8,13 @@ def spoken(t):
     # 2. A joining alif inside a word is silent. The voice made it a long a: وَاسْتَمِعْ, الِاخْتِلَاف. (Not in سَلَامْ: that alif is said.)
     t = re.sub(f'(?<=[ء-ي])({V})ا(?=[^ل \u0627]\u0652[ء-ي])', '\\1', t)
     t = re.sub('\u0650ا(?=[ء-ي]\u0651)', '\u0650', t)
+    # ... and between two words, after a vowel: يُسَاعِدُ اخْتِلَافُ is said yusaa'idu-khtilaaf, يَا ابْنَ is yabna. The voice added an a.
+    t = re.sub('([\u064e-\u0650])[اىي]? ا(?=[^ل \u0627]\u0652)', '\\1', t)
+    # The same for the alif of al- after bi-: بِالْقَوْلِ is bilqawli, بِالنِّسْبَةِ is binnisbati. The voice said bi-aal.
+    t = re.sub('((?:^|[^ء-ي\u064b-\u0652])(?:[وف]\u064e)?ب\u0650)ا(?:ل(?=[ء-ي]\u0651)|(?=ل))', '\\1', t)
+    # الله is written without its long a, and رَأْيِكَ came out as ra'yiika.
+    t = re.sub('(?<![ء-ي\u064b-\u0652])الله(?=[\u064e-\u0650])', 'اللّ\u064eاه', t)
+    t = re.sub('رَأْيِكَ([،.]?)', lambda m: '[[raʔjˈikˌa' + m.group(1).replace('،', ',') + ']]', t)
     # 3. At the start of a line it is i, or u when the third letter has u. The voice said a: اشْرَحِ, اكْتُبْ.
     def start(m):
         return m.group(1) + ('أُ' if re.match('[ء-ي]\u0652[ء-ي]\u0651?\u064f', m.group(2)) else 'إِ') + m.group(2)

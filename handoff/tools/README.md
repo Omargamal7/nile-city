@@ -75,7 +75,7 @@ printf 'hello|Pack the kit.\n' | venv/bin/python say.py en
 
 - For a new English line, count about 2.6 words a second.
 - The voice comes out a little different each time, by up to about a tenth of a second.
-- **What this voice reads wrong, and `say.py` now corrects by itself:** a shadda typed after its vowel (the vowel is lost: الصَّيْفَ, اللَّيْلِ) and a joining alif (اشْرَحِ, الِاخْتِلَاف). The text files stay as they are. `spoken.py` does it, for `say.py` and for `speech/render.py` (exam pages, coach, word list).
+- **What this voice reads wrong, and `say.py` now corrects by itself:** a shadda typed after its vowel (the vowel is lost: الصَّيْفَ, اللَّيْلِ), a joining alif (اشْرَحِ, الِاخْتِلَاف, and between words: يَا ابْنَ), al- after bi- (بِالْمَاءِ), الله and رَأْيِكَ. The text files stay as they are. `spoken.py` does it, for `say.py` and for `speech/render.py` (exam pages, coach, word list).
 - Write Arabic with all its vowel marks. A computer voice can still say it wrong, so a person must listen before the child does.
 - The settings are at the top of `say.py`. To record all the pilots again, use the project's own way in the main `README.md`, “Changing narration”.
 - The recordings that already exist, with their words and lengths, are listed in `handoff/review/fifth-agent/clip-seconds.md`. Stop at “New lines already measured”: from there on it is an old draft.
