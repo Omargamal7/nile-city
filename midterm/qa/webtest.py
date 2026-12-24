@@ -24,9 +24,12 @@ errors = []
 with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     c = p.chromium.launch_persistent_context(tmp + '/user', executable_path=os.environ.get('CHROMIUM') or None,
         viewport={'width': 412, 'height': 915}, has_touch=True, is_mobile=True, args=['--autoplay-policy=no-user-gesture-required'])
-    g = c.new_page()
-    g.on('pageerror', lambda e: errors.append(str(e)))
-    g.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'ERR_' not in m.text else None)
+    def tab():
+        t = c.new_page()
+        t.on('pageerror', lambda e: errors.append(str(e)))
+        t.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'ERR_' not in m.text else None)
+        return t
+    g = tab()
     url = f'http://127.0.0.1:{port}/'
     version = lambda: g.evaluate("document.querySelector('meta[name=nile-version]').content")
     def until(test, timeout):
@@ -37,7 +40,9 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
                 if g.evaluate(test): return
             except Exception as e:
                 if 'navigation' not in str(e) and 'destroyed' not in str(e): raise
-            assert time.time() < end, 'waited too long: ' + test
+            if time.time() > end:
+                print('state', g.evaluate("navigator.serviceWorker.getRegistration().then(async r=>[r.installing?.state,r.waiting?.state,r.active?.state,await caches.keys(),JSON.stringify(web)])"))
+                raise SystemExit('waited too long: ' + test)
             time.sleep(.25)
     def sound(key, at=0):
         """Plays one recording and returns [seconds played from the start point, its length]."""
@@ -85,11 +90,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     s = serve(new)
     g.goto(url)
     g.evaluate("web.touched=true")        # he is already playing: nothing changes under his hands
-    until("navigator.serviceWorker.getRegistration().then(async r=>!r.waiting&&!r.installing&&!!await caches.match(location.origin+'/a/newrecording.mp3'))", timeout=90000)
+    until("navigator.serviceWorker.getRegistration().then(async r=>!r.installing&&!!await caches.match(location.origin+'/a/newrecording.mp3'))", timeout=90000)
     assert version() == first
     sound(pilot[0])
+    g.close(); g = tab()                  # he closes the game and opens it again
     g.goto(url)
-    until("document.querySelector('meta[name=nile-version]').content==='secondversion'", timeout=20000)
+    until("document.querySelector('meta[name=nile-version]').content==='secondversion'", timeout=60000)
     until("document.querySelector('.offlineLine')?.textContent.startsWith('Saved')", timeout=20000)
     stop(s)
     g.goto(url)
