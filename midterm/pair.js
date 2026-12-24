@@ -504,8 +504,8 @@ function pairRoom(){
 
 // ---------- After the game: the school question, on paper
 const pairAnswers={
- did:{clip:'ar-pairLineDo',cuts:[0,1850,4250],strips:[['فاعل مرفوع','did it, home kit'],['وعلامة رفعه الألف','its sign is <bdi lang="ar">الألف</bdi>'],['لأنه مثنّى','because it is a pair']]},
- got:{clip:'ar-pairLineGet',cuts:[0,2550,5100],strips:[['مفعول به منصوب','done to them, away kit'],['وعلامة نصبه الياء','its sign is <bdi lang="ar">الياء</bdi>'],['لأنه مثنّى','because it is a pair']]}
+ did:{clip:'ar-pairLineDo',cuts:[0,1850,4330],strips:[['فاعل مرفوع','did it, home kit'],['وعلامة رفعه الألف','its sign is <bdi lang="ar">الألف</bdi>'],['لأنه مثنّى','because it is a pair']]},
+ got:{clip:'ar-pairLineGet',cuts:[0,2560,5080],strips:[['مفعول به منصوب','done to them, away kit'],['وعلامة نصبه الياء','its sign is <bdi lang="ar">الياء</bdi>'],['لأنه مثنّى','because it is a pair']]}
 }
 const pairStripNames=['The job and its kit','The sign','Why']
 const pairSource='Suggested answer. Same pattern as the Arabic sheet’s example on page 22.'
