@@ -12,7 +12,7 @@ course({id:'tx01',order:111,title:'What does the river ask us?',label:'سِرُ�
  story:[
   {art:farmer(96,112,.8)+wheat(168,140,.9)+girl(262,108,.8)+bottle(318,128,.7),line:'en-tx01S1',say:'ar-tx01S1',words:[['يَسْقِي الْمِصْرِيِّينَ','gives Egyptians a drink'],['وَيَرْوِي حُقُولَهُمْ','and waters their fields']]},
   {art:wrapper(300,232,.9,12)+wrapper(380,244,.9,-20)+bottle(446,226,.55,false)+p('M172 224 196 216 204 238 178 246Z','#8a94a6'),line:'en-tx01S2',say:'ar-tx01S2',words:[['بِالتَّلَوُّثِ','by pollution'],['مِنَ الْمُخَلَّفَاتِ','from waste']]},
-  {art:bubble(430,132,226,76,text('Please keep',424-424,-6,24)+text('my water clean!',0,22,24)),line:'en-tx01S3',say:'ar-tx01S3',words:[['أَصْدِقَاءَ لِلنِّيلِ','friends of the Nile']]}
+  {art:bubble(446,132,206,72,text('Please keep',424-424,-6,24)+text('my water clean!',0,22,24)),line:'en-tx01S3',say:'ar-tx01S3',words:[['أَصْدِقَاءَ لِلنِّيلِ','friends of the Nile']]}
  ],idea:'en-tx01Idea',
  use:{stage:L=>L.full(canal+rug+ball(170,262,1)+bin(64,186,1.1))+layer(L,'wrap',wrapper(236,214,1.1,-14))+L.piece('kid',box('0 0 170 200',boy(80,96,1)),[140,60,150,176]),set:L=>at(L,'wrap',0,0),
   ask:'en-tx01Use',buttons:{bin:'Put it in the bin',shout:'Leave it, the Nile is big'},right:'bin',wrong:'en-tx01UseNo',yes:'en-tx01UseYes',oops:L=>at(L,'wrap',150,44),
