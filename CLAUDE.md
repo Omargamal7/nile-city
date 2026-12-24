@@ -1,6 +1,6 @@
 # Nile City handoff
 
-## START HERE (updated 23 December 2026)
+## START HERE (updated 24 December 2026)
 If anything below or in another file disagrees with this block, this block wins.
 
 1. **Read `handoff/RESUME.md` first.** It says what is finished and the exact next step.
@@ -18,9 +18,9 @@ If anything below or in another file disagrees with this block, this block wins.
 
 Then read ROADMAP.md. The family wants the child to understand and explain two ideas, then write the school answer in Arabic. English is his strongest language. Practical sports and building examples help.
 
-This is **Checkpoint 24**: Checkpoint 17 with the new lessons for both revision sheets (`midterm/pair.js` and one folder each in `midterm/lessons/`, all 37 built), the 15 games repaired (`midterm/games/`, `midterm/coreGames.*`) and the clubhouse with garden and missions (`midterm/clubhouse/`). Checkpoint 21 still holds the old weather lesson with “many years”, so do not show that file to the child. The scope is the explanations for both revision sheets (phases 1, 2 and 4), subject to the owner's directions. Preserve the rest of the game, all revision questions, local progress and offline audio. Work in the source files described in README.md. Check the printed sheet and key before changing the wording of a school question. Keep new teaching examples separate from exam material.
+This is **Checkpoint 25**: Checkpoint 17 with the new lessons for both revision sheets (`midterm/pair.js` and one folder each in `midterm/lessons/`, all 37 built), the 15 games repaired (`midterm/games/`, `midterm/coreGames.*`) and the clubhouse with garden and missions (`midterm/clubhouse/`). Checkpoint 21 still holds the old weather lesson with “many years”, so do not show that file to the child. The scope is the explanations for both revision sheets (phases 1, 2 and 4), subject to the owner's directions. The merged list of five reviews is worked through (`handoff/review/check-decisions.md`, fourth round): do not start another review. Preserve the rest of the game, all revision questions, local progress and offline audio. Work in the source files described in README.md. Check the printed sheet and key before changing the wording of a school question. Keep new teaching examples separate from exam material.
 
-`python3 build.py --verify-17` only matches the untouched Checkpoint 17 (commit `1e6aeac` on `main`). Since the pair lesson, the build differs on purpose. After edits run `python3 build.py`, update the tests as appropriate and test both versions. Report what still requires a child's trial. The owner lifted the stop for that trial on 23 December, for the lessons only. The rewards belong to the games: lessons and Exam Mode stay free of coins. Keep the project private.
+`python3 build.py --verify-17` only matches the untouched Checkpoint 17 (commit `1e6aeac` on `main`). Since the pair lesson, the build differs on purpose. After edits run `python3 build.py`, update the tests as appropriate and test both versions. Report what still requires a child's trial. The owner lifted the stop for that trial on 23 December, for the lessons only. The rewards belong to the games: lessons and Exam Mode stay free of coins. The owner made the repository public on 23 December 2026, and every merge into `main` publishes the website after its tests. So never write anything about the family, a school name or a password into it.
 
 ## Added at handoff to Claude
 Read handoff/HANDOFF.md after ROADMAP.md for background. RESUME.md says what to do now.

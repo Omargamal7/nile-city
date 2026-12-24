@@ -1217,7 +1217,7 @@
       font-size: 0.82rem;
     }
     .tier-sub {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
     }
     .desk-body {
       padding: 12px 12px 14px;
@@ -1451,7 +1451,7 @@
         <div class="panel-card">
           <div class="panel-head">
             <h2><span class="ar" lang="ar" dir="rtl" id="mapTitleAr">رادار مناخ مصر</span></h2>
-            <span class="map-badge" id="mapBadge">B01 · p. 27</span>
+            <span class="map-badge" id="mapBadge">Your book · p. 27</span>
           </div>
           <div class="map-wrap">
             <svg id="egyptMapSvg" class="egypt-map-svg" viewBox="0 0 420 385" role="img" aria-label="Egypt two main climatic regions map" style="direction: ltr;">
@@ -2612,7 +2612,7 @@
     els.zoneDesert.setAttribute("fill", "#f7e29a");
     els.tropicLabel.style.display = item.hideTropicLabel && !revealed ? "none" : "inline";
     els.mapTitleAr.textContent = "رادار مناخ مصر";
-    els.mapBadge.textContent = "B01 · p. 27";
+    els.mapBadge.textContent = "Your book · p. 27";
     els.mapBadge.classList.remove("ex-map");
     els.mapCaption.textContent = "خريطة (١) الإقليمان المناخيان الرئيسيان في مصر (الكتاب المدرسي ص ٢٧ / PDF 28).";
 
@@ -2794,7 +2794,7 @@
       if (state.streak > state.bestRunStreak) state.bestRunStreak = state.streak;
       if (!state.inRematch) state.firstTryCorrect += 1;
       els.feedback.className = "feedback correct";
-      els.feedbackHead.innerHTML = `<span>⚽</span><span class="ar" lang="ar" dir="rtl">هدف رائع! إجابة صحيحة (+${pts})</span> <span class="en trans">· Great Call!</span>`;
+      els.feedbackHead.innerHTML = `<span>⚽</span><span class="ar" lang="ar" dir="rtl">هدف رائع! إجابة صحيحة (+${pts})</span> <span class="en trans">Great Call!</span>`;
     } else {
       playSfx("wrong");
       state.streak = 0;
@@ -2802,11 +2802,11 @@
         state.roundMissed.push(item);
       }
       els.feedback.className = "feedback wrong";
-      els.feedbackHead.innerHTML = `<span>💡</span><span class="ar" lang="ar" dir="rtl">قريبة! لنراجع المعلومة معًا</span> <span class="en trans">· Close! Added to Rematch</span>`;
+      els.feedbackHead.innerHTML = `<span>💡</span><span class="ar" lang="ar" dir="rtl">قريبة! لنراجع المعلومة معًا</span> <span class="en trans">Close! Added to Rematch</span>`;
     }
 
     els.feedbackAr.textContent = item.hintAr || "";
-    els.feedbackEn.textContent = item.hint || "";
+    els.feedbackEn.innerHTML = club.mixed(item.hint);
     els.feedback.hidden = false;
 
     const isLast = state.qIndex + 1 >= state.queue.length;

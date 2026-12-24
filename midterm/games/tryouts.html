@@ -162,7 +162,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 .jb.c{background:#dff3e6;border:3px solid var(--ok)}
 .jb.g{background:#fbe3e0;border:3px solid var(--no)}
 .jb:disabled{opacity:.45}
-.slots6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:10px 0}
+.slots6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .tslot{border:3px dashed #9aa6c2;border-radius:14px;min-height:84px;padding:8px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:rgba(255,255,255,.5)}
 .tslot.full{border-style:solid;border-color:#2251a3;background:#fff}
 .tslot .n{font-size:13px;font-weight:800;color:#2251a3}
@@ -211,7 +211,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 /* Word Mine */
 .th-mine{--g-bg:#2e3137;--g-ink:#f4f1ea;--g-bar:#1d1f23;--g-barink:#fff;--g-bar2:#25282d}
 .job{background:#f4ead2;color:#2b241a;border-radius:16px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.35);position:sticky;top:62px;z-index:10}
-.job .fb{margin-top:8px}.job .next{margin-top:8px}
+.job .fb{margin-top:8px}.job .fb .ar{display:block;text-align:right}.job .next{margin-top:8px}
 .job .lab{font-size:14px;font-weight:800;color:#7a5b16;margin:0}
 .job .q{margin:2px 0 0}
 .job .q [lang=ar]{font-size:21px}
@@ -245,9 +245,12 @@ h1,h2,h3{margin:0;line-height:1.05}
 .blk.verb{outline:3px dashed #ffd34d;outline-offset:1px}.blk.mined{animation:cbLand .5s .3s ease-out}
 .arch b{font-size:24px}
 .tile .cbEnd{color:#c2410c}.end .lineup .pl{background:#1d6337}
+@media(min-width:601px) and (max-height:620px){.portals{padding:2px}.arch{height:58px}.stage{padding-top:4px}}
+@media(min-width:900px){.slots6{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:600px){
  .told{display:none}
- .job:has(.fb:not(:empty))+.wall .blk{font-size:16px;min-height:37px;padding:2px 6px}
+ .job:has(.hint,.why) .lab{display:none}.job:has(.hint,.why) .fb{margin-top:3px;padding:4px 8px}
+ .job:has(.next)+.wall .blk{font-size:16px;min-height:37px;padding:2px 6px}
  .console{padding:8px 10px}.console h3{font-size:20px!important}.console .mean{min-height:36px}
  .stage{padding:6px 8px 12px}.panel,.ask,.console{padding:10px 12px}.panel p{margin:4px 0}.q{font-size:17px;line-height:1.35;margin-bottom:6px}
  .howto{font-size:14px;margin:0}.sheet{gap:6px;margin:4px 0}.tile{font-size:22px;min-height:48px;padding:2px 11px}
@@ -256,12 +259,14 @@ h1,h2,h3{margin:0;line-height:1.05}
  .portals{padding:2px 0 6px;gap:6px}.portal{flex-basis:92px}.arch{height:56px;border-width:4px}.portal small{font-size:12px;margin-top:2px}.portal small span{font-size:13px;line-height:1.35}
  .stmt{font-size:21px;line-height:1.75}.jb{min-height:52px;font-size:19px}
  .opt{min-height:48px;padding:7px 10px}.opt .ar,.opt[lang=ar]{font-size:20px;line-height:1.6}.refline{font-size:20px;line-height:1.7;margin:4px 0}.lineup{padding:2px 2px 4px;margin-top:4px}.lineup .pl svg{width:40px;height:40px}.lineup .pl{flex-basis:78px;padding:3px 2px}.lineup .pl span{font-size:14px}.opts{gap:7px}
- .job{padding:9px 12px;top:46px}.wall{padding:8px 6px;gap:4px;margin-top:8px}.blk{font-size:18px;min-height:41px;padding:3px 7px}
+ .job{padding:9px 12px;top:48px}.wall{padding:5px 4px;gap:3px;margin-top:5px}.blk{font-size:17px;min-height:44px;min-width:44px;padding:1px 5px}
  .ecards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ecard{padding:6px 3px;min-height:74px}.ecard b{font-size:17px}.ecard small{font-size:12px}.ecard .at{font-size:12px}.bin{min-height:104px}
- .slots6{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}.tslot{min-height:56px;padding:4px}.tslot b,.ev b{font-size:15px;line-height:1.4}.tslot small,.ev small{font-size:12px;line-height:1.25;display:block}
+ .slots6{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}.tslot{min-height:52px;padding:3px}.tslot b,.ev b{font-size:15px;line-height:1.4}.tslot small,.ev small{font-size:12px;line-height:1.25;display:block}
+ .eg .cbNext{position:static!important;translate:none!important;width:100%!important;margin-top:8px!important;box-shadow:none!important}            /* the map stands below, so the button must not cover it */
  .evs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ev{min-height:52px;padding:4px 6px}
  .lbl span,.lbl span[lang=ar]{font-size:12px;padding:0 5px}.maphelp{font-size:13px;margin:4px 4px 0}.board{padding:7px}.eg{gap:8px}.mblock{width:150px}
 }
+@media(max-width:370px){.blk{font-size:16px;padding:1px 3px}.job .q [lang=ar]{font-size:19px}.job{padding:6px 10px}}
 </style>
 <script>
 {
@@ -366,7 +371,7 @@ const EG = {
   energySrc: 'Social Studies book p.72–73',
   why: { q: 'Why does Egypt build solar and wind stations?',
          ok: 'They use energy that nature replaces and produce power without burning fuel',
-         no: ['They’re dug up from under the ground, like minerals', 'They only work at night'],
+         no: ['They cost nothing to build, so every city can have its own station', 'They make power by burning fuel more slowly than the coal stations'],
          hint: 'Think about what happened to your coal, oil and gas.',
          why: 'Sunlight and wind return naturally. Using them to generate power can cut air pollution because no fuel burns at the station.',
          src: 'Social Studies revision answers' },
@@ -575,7 +580,7 @@ function mix(arr, key) {
 function dstr(ts) { try { return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
 const strip = h => String(h).replace(/<[^>]+>/g, '');
 /* Escape text and wrap each run of Arabic in its own span, so mixed English/Arabic lines read in the right order. */
-const T = s => esc(s).replace(/([\u0600-\u06FF](?:[\u0600-\u06FF\s«»]*[\u0600-\u06FF»])?)/g, '<span lang="ar">$1</span>');
+const T = s => esc(s).replace(/(«?[\u0600-\u06FF](?:[\u0600-\u06FF\s«»]*[\u0600-\u06FF»])?)/g, '<span lang="ar">$1</span>');
 
 /* ---------- State ---------- */
 const KEY = 'g5-tryouts-v1';
@@ -1061,6 +1066,7 @@ ENGINES.glitch = (() => {
     if (!p || !doneEra(run, k)) return;
     p.classList.replace('glitchy', 'stable'); $('b', p).textContent = SIGHT[k]; $('.arch', p).classList.add('cbLand'); club.sfx('power');
   }
+  const facts = () => stepsOf('glitch').filter(x => x.k === 'fact');      // from a lesson he may get only a few of them
   function portals(host, run, cur) {
     host.insertAdjacentHTML('beforeend', `<div class="portals" aria-label="Eras">${TG.eras.map((e, k) => {
       if (!inRound(k) && cur >= 0) return '';
@@ -1083,7 +1089,7 @@ ENGINES.glitch = (() => {
       let text = esc(f.ar);
       if (f.bad && sub.ph === 'fix') text = text.replace(esc(f.bad), `<mark>${esc(f.bad)}</mark>`);
       if (f.bad && sub.ph === 'done') text = text.replace(esc(f.bad), `<mark style="background:#d3efdd;color:#145c32">${esc(f.fix)}</mark>`);
-      box.innerHTML = `<p class="lab">${sub.ph==='done'?'Checked report':'Time-machine report'} · ${st.i+1} of ${TG.facts.length}</p>
+      box.innerHTML = `<p class="lab">${sub.ph==='done'?'Checked report':'Time-machine report'} · ${facts().indexOf(st)+1} of ${facts().length}</p>
         <p class="stmt ar" lang="ar" dir="rtl">${text}</p>${meanBtn(sub.ph === 'done' && f.bad ? f.correctedEn : f.en)}<div class="act"></div><div class="fb" role="status" aria-live="polite"></div>`;
       wireMean(box);
       const act = $('.act', box), fb = $('.fb', box);
@@ -1224,7 +1230,7 @@ ENGINES.kit = (() => {
   /* From a lesson, the guide shows only the rows that its players need. */
   const rows = () => { const cs = club.part ? stepsOf('kit').filter(s => s.k === 'card').map(s => s.c.type) : [], all = !cs.length || stepsOf('kit').some(s => s.k === 'ref'); return KIT.guide.filter(g => all || cs.some(t => g.t.startsWith(t))); };
   /* The part of the word that changes: the last two letters of a pair or a plural, or the last letter with its mark. */
-  const ending = c => { const w = c.s[c.t], n = c.type === 'مفرد' && !/ًّ?ا[.]?$/.test(w) ? 1 : 2, at = w.match(new RegExp(`(?:[\\u0621-\\u064a][^\\u0621-\\u064a]*){${n}}$`)).index; return esc(w.slice(0, at)) + `<span class="cbEnd">${esc(w.slice(at))}</span>`; };
+  const ending = c => { const w = c.s[c.t], n = c.type === 'مفرد' && !/ًّ?ا[.]?$/.test(w) ? 1 : 2, at = w.match(new RegExp(`(?:[\\u0621-\\u064a][^\\u0621-\\u064a]*){${n}}$`)).index; return esc(w.slice(0, at)) + `<span class="cbEnd">${esc(w.slice(at).replace(/[.،؛:]$/, ''))}</span>` + (w.match(/[.،؛:]$/) || [''])[0]; };
   const guideTable = () => `<table class="guide"><thead><tr><th>Player type</th><th>Home kit <span lang="ar">مرفوع</span></th><th>Away kit <span lang="ar">منصوب</span></th></tr></thead><tbody>${rows().map(g => `<tr${g.odd ? ' class="odd"' : ''}><td><span class="ar" lang="ar">${esc(g.t)}</span><br><small>${esc(g.en)}</small></td><td><span class="sg">${esc(KIT.signs[g.home])}</span> <span lang="ar">${esc(g.home)}</span></td><td><span class="sg">${esc(KIT.signs[g.away])}</span> <span lang="ar">${esc(g.away)}</span>${g.odd ? '<br><small>the odd one!</small>' : ''}</td></tr>`).join('')}</tbody></table>`;
   const lineup = run => {
     const L = run.x.lineup || [];
@@ -1417,7 +1423,7 @@ ENGINES.mine = (() => {
         b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake', 'no');
         const trap = j.traps && j.traps[k];
         if (sub.w === 1) say('hint', `<b>Not this block.</b> ${T(trap || j.hint)}`);
-        else { job(st, host, run); const f = $('.fb', host); f.className = 'fb why'; f.innerHTML = `${trap ? T(trap) + ' ' : ''}Tap the glowing block to mine it.`; }
+        else { job(st, host, run); const f = $('.fb', host); f.className = 'fb why'; f.innerHTML = `${trap ? T(trap) + ' ' : ''}Tap the glowing block to mine it.`; $('.blk.glow', host)?.scrollIntoView({ block: 'nearest' }); }
       };
     });
   }

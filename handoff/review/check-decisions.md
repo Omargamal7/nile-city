@@ -56,3 +56,24 @@ Gemini checked 234 questions of seven games (`handoff/built/facts.md`). No schoo
 | Era Draft, Rescue Egypt | Three source lines were one page off | Changed: pp. 42, 42 and 69 | The same pages |
 | Penalty Shootout, Plural Crafting, Spot the Foul, Kit Room | 42 Arabic questions not checked | Checked by Claude: every sentence, rule and answer is as in the book. One source line was one page off (`g1-t2-04`, p. 61) | Arabic book pp. 15, 17, 30, 32, 61, 62, 63, 76, 78, 108, 109, 124, 149 |
 | Penalty, Match Weather, Team Doctor | Hints named the file “B01”, which tells a child nothing | Changed: “your Arabic book, p. 61”, “p. 22 of your book” | |
+
+## Fourth round: the merged list of five reviews (24 December)
+Claude (two chats), ChatGPT, Gemini, Dot and Antigravity looked at the whole game. The owner joined their reports in one list: 48 points about the game (G1 to G48) and 25 about the teaching (T1 to T25). Every point was looked up in the code or played first. The commits of pull requests 8 to 10 hold the changes.
+
+| Points | Decision | What |
+|---|---|---|
+| G1 to G4, G6 to G9, G11, G14 to G16, G19, G33, G36, G39, G41, G44 | Changed (pull request 8) | A mission no longer closes its game. Answers are shuffled. A damaged backup changes nothing. The notes have the backup. The voice comes back in the next lesson. Garden and pop-ups |
+| T1 to T3, T5 to T24, G24, G25, G42 | Changed (pull request 9) | No answer on the screen before the question, real wrong choices, every tested name is taught first. 75 English lines and one Arabic line («اَلْكِتَابَ.», ar07) recorded |
+| G12, G13, G17, G18, G21 to G23, G27, G29, G30, G32, G34, G37, G40, G43, most of G20 and G45 | Changed (pull request 10) | Everything fits on the phone. Arabic inside English keeps its direction. Joined letters stay joined |
+| G5 | Changed (pull request 10) | The website opens with 11 MB, saves itself and works without internet. Test: `midterm/qa/webtest.py` |
+| G26 | Changed (pull request 10) | GitHub runs `midterm/qa/before_publish.sh` before it publishes |
+| G10, G35, T4, tx11 in T25 | Written, **waits for the owner's yes** | Arabic wording. One open pull request, and the listening page |
+| G31 | No change | The buttons under the map do the same job at 44 px and more |
+| G28 | Changed (pull request 10) | The skeleton is a little bigger on the phone, so its tap areas grow with it |
+| G38 | Not found any more | The Lessons file lists only the games that are in it |
+| G46 | Not found any more | The star has its place in the animation. The garden's timer does nothing in a hidden tab. The picture in Match Weather works |
+| G47 | Not real | The three clips are used by the weather lesson and its test passes |
+| G48 | Not about the game | |
+| Era Draft: the stamp disappears. Build-a-Baller bb-t3-02: the glow | No change | The stamp is meant to pass. The glow marks the backbone, which the question itself names |
+| T25: «بطليموس», Octavius, «جبل الشايب», Benban, the plateaus, the canal, the president's name | No change | The sheet or its key has the lesson's spelling and names, and the additions are true. The key wins over the book |
+| Doubts of one reviewer about a double message and about “Carry on” | Not real | Looked up in the code and tried |

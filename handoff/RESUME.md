@@ -1,9 +1,9 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 23 December 2026, 22:50 Cairo: all 37 lessons and all 15 games are done, with the clubhouse (Checkpoint 24).
+For an agent who has never seen the conversation. Updated on 24 December 2026: all 37 lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 25).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
-**Where the work lives:** this private GitHub repo. The pair lesson is on the branch `cli/project-thread-dj7p8n`, and on `main` since the evening of 23 December (Checkpoint 24). **If there is no `midterm/pair.js`, you are on a version from before it.**
+**Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Claude works on the branch `cli/project-thread-dj7p8n`.
 
 ## Goal
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
@@ -29,21 +29,23 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 | The fifth agent's own files, untouched, with a decision on all 170 criticisms | `review/fifth-agent/output/` |
 | Page 22 of the Ministry book, the answer guide and their rules | `reference/` |
 | **Tools:** the games as readable files, checks with their results, the voice script, code samples | `tools/README.md` |
+| **The website**: the same page with the recordings beside it, saved on the device | `midterm/web_build.py`, `midterm/web/`. Its test: `midterm/qa/webtest.py` |
+| **The tests before publishing** | `midterm/qa/before_publish.sh`, run by `.github/workflows/pages.yml` |
 | Check-in ZIPs, sent | `CHECKPOINTS.md` |
 
 ## Left
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
 2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
-3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 24.
+3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 25.
 4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
 5. The child tries the lessons, on his own devices, and again on another day.
 
 ## Exact next step
-The owner may hand the work to another Claude (Duet) when the usage runs out. Everything is pushed after each step, so start from the newest commit of `cli/project-thread-dj7p8n` (pull request 2). `git log` says which of these steps are done.
+The review list of 24 December is finished: `handoff/review/check-decisions.md`, fourth round, says what was changed, what was not real and what was left out. **Don't start another review.** `git log` says the rest.
 
 1. **Done on 23 December:** the tests of all lessons, the full check of the game (543 tasks, 15 games, every recording), Checkpoint 23, and both rounds of findings (`handoff/review/check-decisions.md`).
-2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 24: 339 recordings, about 20 minutes). Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
-3. **The owner tries the game on the real devices.** The full game is one page of 110 MB. In Chromium on a computer slowed down six times it opened in 14 seconds, and the page with the lessons alone (30 MB) in 5. Nobody has tried it on the Lenovo tablet. If it is slow there, use the lessons page, or make the recordings smaller.
+2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 25, about 20 minutes). It also shows the Arabic wording that waits for a yes, in the open pull request “Arabic wording for your approval”. Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
+3. **The owner tries the game on the real devices.** The website is the easy way: 11 MB to open, then it saves the recordings (76 MB) by itself and works without internet. The full game as one file is 111 MB. Nobody has tried either on the Lenovo tablet.
 4. **The child's trial.** What it shows is corrected in all lessons.
 5. **The games stage is built.** All 15 games (`midterm/games/`, `midterm/coreGames.*`), the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), and a door from every lesson that has a matching game (`midterm/door.js`). Every game has a picture that shows why an answer is right. In Match Weather, Era Draft, Build-a-Baller and Team Doctor it is chosen by the question's id, so a new question needs its own row there. Left:
    - Nothing to build. The explanations of the games were checked against the books (`review/check-decisions.md`, third round).
@@ -53,7 +55,7 @@ The owner may hand the work to another Claude (Duet) when the usage runs out. Ev
 | Branch | Who | What |
 |---|---|---|
 | `main` | | **Everything.** The owner asked for the merge on 23 December, 22:38 Cairo. Start new work from here |
-| `cli/project-thread-dj7p8n` (pull request 2) | Claude | Merged into `main` |
+| `cli/project-thread-dj7p8n` (pull requests 2 and 8 to 10) | Claude | Merged into `main` |
 | `antigravity/social-studies`, `antigravity/clubhouse`, `antigravity/games-plan` | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
 | `chatgpt/arabic-texts`, `chatgpt/lesson-check`, `chatgpt/games` | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |
 | `gemini/text-check`, `gemini/missions`, `gemini/facts` | Gemini | Finished and joined. Findings: `handoff/checks-texts/` and `handoff/built/facts.md` |
@@ -64,10 +66,10 @@ The drafts, findings and plan are history. The lessons and games were corrected 
 - **The owner's go for the games** came on 23 December, 21:33 Cairo, and at 21:38: “you can take any decision you want, since it's gonna be on a branch”. The Arabic question bank and Exam Mode stay as they are.
 - **Stop before each new stage** (not between the lessons: the owner lifted that on 23 December), and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
 - **Three tools, never the same file** (23 December): `handoff/split/the-split.md`. Claude itself works as one agent in one thread. For more, say how many, which effort level and why, and wait for a yes.
-- **Merging into `main` is the owner's word each time.** The last one: 23 December, 22:38 Cairo, for Checkpoint 24. Claude takes the finished folders of the other tools into its own branch, after checking them.
+- **Merging into `main`:** on 24 December, 02:11 Cairo, the owner said for the review list: “you don't need to stop for me for a review, just merge”. Later work: ask again. A new Arabic wording always waits for his yes.
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
-- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-25.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
+- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-26.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
 - **The explanations:** pure explanation before the games, never a 16th game. The core idea in 3 screens or fewer and about 2 minutes. Animated, and every movement teaches. The Arabic grows step by step. They lead to him writing the school answer. The school question and the next-day check come after the game. Cut what does not teach the one idea.
 - **He must never get stuck.** Two fresh tasks at most. Then the answer with its reason, the door opens, and it is saved as “with help”. Tapping without thinking never counts as “alone”.
 - **Only the games pay.** No coins in lessons or Exam Mode. Nothing he has can be lost, no chance boxes, no deadlines.
@@ -80,7 +82,7 @@ The drafts, findings and plan are history. The lessons and games were corrected 
 - **No guessing.** Every claim needs a file, a page, a test or an official or community source. Mark what cannot be confirmed. Never invent Arabic or a school answer.
 - **A library,** if one is ever chosen: check its current documentation with Context7, confirm that its licence allows this use, and bundle it so the game works offline.
 - **Private:** nothing about the family sent to outside services. In Film Studio write "the lead character".
-- **GitHub:** save work on a branch and open a pull request. Do not merge it unless the owner asks for it.
+- **GitHub:** save work on a branch and open a pull request. GitHub runs `midterm/qa/before_publish.sh` on it. Merge only when it passes and the owner has asked for it.
 - **Plain, short language** for the owner.
 
 ## Main decisions so far

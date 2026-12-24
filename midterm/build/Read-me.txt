@@ -14,4 +14,6 @@ The Arabic answers are suggestions based on the school exercises and textbook. U
 
 Keep the same file location, browser and player slot for local progress. Clearing local data can erase it. The two player slots are for convenience and use no names or passwords. In the Parent notebook, Back up progress covers the lessons, the revision, the games, the coins and the clubhouse in one code.
 
+The website opens the same game without a download: https://omargamal7.github.io/nile-city/. The first visit saves the recordings on the device (76 MB) and the first page says how far it is. After that it works without internet. The website and the file keep separate progress. To move from one to the other, use Back up progress.
+
 For a smaller download use Nile-City-Two-Lessons.html by itself. This separate file contains Learn Mode, all the lessons with their recordings, and the games that the lessons open. It has separate local notes. Stay with the same file for the later check. Neither file requires a microphone. An English meaning is marked separately from a concept clue. Audio playback does not affect the record.

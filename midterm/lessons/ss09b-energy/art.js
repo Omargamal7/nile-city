@@ -20,6 +20,10 @@ const cleanSide=`<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round">
 <circle cx="466" cy="124" r="8" fill="#ffd23f"/>
 <path d="M466 124l-42-16M466 124l26-38M466 124l18 42" stroke="#fffdf4" stroke-width="8" stroke-linecap="round"/>
 <path d="M466 124l-42-16M466 124l26-38M466 124l18 42" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="translate(-11 0)"><path d="M500 150h24l14 70h-38Z" fill="#c9ced6"/>
+<path d="M522 156q18 14 18 62" fill="none" stroke="#fffdf4" stroke-width="15" stroke-linecap="round"/><path d="M522 156q18 14 18 62" fill="none" stroke="#2f9be0" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 9"/>
+<path d="M496 221q8-7 16 0t16 0 16 0 12-2" fill="none" stroke="#2f9be0" stroke-width="5" stroke-linecap="round"/>
+</g>
 </g>`
 const cleanTag=`<g font-family="Fredoka,system-ui,sans-serif" font-weight="600" stroke="none"><rect x="306" y="236" width="218" height="34" rx="12" fill="#1f9d63"/><text x="415" y="259" text-anchor="middle" fill="#fff" font-size="19">Clean · Never ends</text></g>`
 const benban=`<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"><circle cx="280" cy="70" r="34" fill="#ffd23f" stroke="#f0940f" stroke-width="5"/>

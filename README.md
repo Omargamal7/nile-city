@@ -1,4 +1,4 @@
-# Nile City · editable Checkpoint 24
+# Nile City · editable Checkpoint 25
 
 **To play the lessons**, open `Nile-City-Lessons.html` or `Nile-City-Full-Game.html` in a browser. They are sent beside the ZIP parts. In this folder `python3 build.py` makes the same two pages: `Nile-City-Two-Lessons.html` and `midterm/build/index.html`. They are not kept in Git because of their size. Narration is built in. All 37 lessons of both revision sheets are there, the 15 games, and the clubhouse with its garden, shop and 88 missions. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
 
@@ -14,7 +14,7 @@ python3 build.py
 
 This rebuilds both games. The flag `--verify-17` compares the release files with Checkpoint 17. It only fits that old version (commit `1e6aeac`). Open `midterm/build/index.html` for the full game. The smaller standalone file is regenerated at the root and copied to the same build folder. The full game includes Exam Mode, the 15 games, the clubhouse, three listening passages and all the lessons. The small game has separate local progress. It also holds the games that the lessons open, except Film Studio and Rescue Egypt, which need the full game.
 
-To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py 25` using an unused number (`handoff/CHECKPOINTS.md` lists the used ones). This creates a player ZIP. Keep the editable source separately.
+To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py 26` using an unused number (`handoff/CHECKPOINTS.md` lists the used ones). This creates a player ZIP. Keep the editable source separately.
 
 ## File guide
 
@@ -62,6 +62,8 @@ python3 midterm/qa/doortest.py                   # every lesson's door into its 
 python3 midterm/qa/gametest.py team-doctor        # any game in midterm/games, every question, five sizes
 python3 midterm/qa/coretest.py                   # the games inside the page, a lesson round, coins and the backup
 python3 midterm/qa/housetest.py                  # clubhouse, garden, shop and missions
+python3 midterm/web_build.py && python3 midterm/qa/webtest.py     # the website: saves itself, works offline, takes a new version
+bash midterm/qa/before_publish.sh                # all of the important ones in one go, with its own server; GitHub runs it before publishing
 python3 midterm/qa/check11.py
 ```
 

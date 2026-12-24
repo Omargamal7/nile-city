@@ -597,6 +597,14 @@
       width: 100%;
       max-height: calc(100vh - 96px);
     }
+    /* The four pin buttons stand under the map: then the map is a little smaller, so that nothing falls below the edge. */
+    body.club .panel:has(> .pin-quickbar:not(.hidden)) #egyptMap { max-height: calc(100vh - 152px); }
+    /* The way on stands at the right, away from the map and its pins. */
+    body.club.club .cbNext { left: auto; right: max(14px, calc(50vw - 570px)); translate: none; width: min(400px, 38vw); }
+    body.club.said .mode-row, body.club.said .prompt-en { display: none; }
+  }
+  @media (min-width: 920px) and (max-height: 640px) {
+    body.club.said .choice-btn:not(.correct):not(.wrong) { display: none; }
   }
   body.club .mode-row {
     margin-bottom: 4px;
@@ -610,7 +618,7 @@
     white-space: nowrap;
   }
   body.club .cite {
-    font-size: 0.64rem;
+    font-size: 0.72rem;
     padding: 1px 5px;
     white-space: nowrap;
     overflow: hidden;
@@ -2033,7 +2041,9 @@
     let bx = -boxW / 2;
     if (pt.svgX + bx < 8) bx = 8 - pt.svgX;
     if (pt.svgX + bx + boxW > 642) bx = 642 - boxW - pt.svgX;
-    const by = pt.svgY < high + 34 ? 30 : -30 - high;
+    let by = pt.svgY < high + 34 ? 30 : -30 - high;
+    // Never over the compass rose, which stands at 62, 382.
+    if (by < 0 && pt.svgX + bx < 104 && pt.svgY + by < 420 && pt.svgY + by + high > 344 || by < 0 && pt.svgX + bx < 104 && pt.svgY > 420) { by = 30; if (pt.svgY + by + high > 552) by = -30 - high, bx = 108 - pt.svgX; }
     const anchorX = Math.max(bx + 14, Math.min(bx + boxW - 14, 0));
     const anchorY = by > 0 ? by : by + high;
 

@@ -45,7 +45,7 @@ sub('Latitude helps us understand climate, the usual weather over many years.','
 old=re.search(r'"en-2-4-2":\{"text":"[^"]*","audio":"[^"]*"\}',base).group()
 sub(old,'"en-2-4-2":'+dump({'text':"The Equator is the widest circle of latitude. It's at zero degrees. Think about the torch shining straight down. The light is concentrated in a smaller patch. Near the Equator, sunlight is generally more direct too. Latitude helps us understand climate, what the air is usually like over a long time.",'audio':enc(r/'fixed'/'en-2-4-2.mp3')}))
 sub('function home(){','function originalCity(){')
-sub('onclick="openStory(\'penalty-shootout\')">${icon(\'next\',20)} Try a penalty kick','onclick="home()">${icon(\'back\',20)} Midterm')
+sub('onclick="openStory(\'penalty-shootout\')">${icon(\'next\',20)} Try a penalty kick','onclick="home()">${icon(\'back\',20)} Nile City')
 sub('''<button class="pill" onclick="myShelf()">${icon('book',19)} My games</button></div></div>`''','''<button class="pill" onclick="myShelf()">${icon('book',19)} My games</button></div>${pilotHouse()}</div>`''')
 sub('const tracks={','const tracks='+dump(audio)[:-1]+',')
 sub('Nile City Club · Grade 5</title>','Nile City Midterm · Grade 5</title>')

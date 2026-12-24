@@ -3330,7 +3330,7 @@
         const words = Array.from(el.sentenceStrip.querySelectorAll("button"));
         const hit = words[item.objectIndex];
         await club.fly(words[0], hit);
-        const cut = {"الياء": /(ي\p{M}*ن\p{M}*)$/u, "الكسرة": /(ات\p{M}*)$/u}[item.sign];
+        const cut = {"الياء": /(ي\p{M}*ن\p{M}*)$/u, "الكسرة": /(ات\p{M}*)$/u, "الفتحة": /(\p{L}\p{M}*)$/u}[item.sign];
         if (cut && cut.test(item.objectWord)) hit.innerHTML = item.objectWord.replace(cut, '<span class="cbEnd">$1</span>');
       }
 
