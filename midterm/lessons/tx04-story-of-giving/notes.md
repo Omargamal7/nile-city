@@ -7,7 +7,7 @@
 | Screen | What he does | What he sees |
 |---|---|---|
 | 1 | Guesses how a river helps to make a shirt | River, a gap, a loom, a shirt |
-| 2 | Plants cotton in the gap, then goes through the poem in three steps | The water, the thread, the shirt. Then the overflowing river, the water-giver, the loom and the cotton |
+| 2 | Plants cotton in the gap, then goes through the poem in three steps | The water, the thread, the shirt. Then the green bank, the water-giver, the loom |
 | 3 | Says what the “paint” on the banks is | Brown banks along the river |
 | Fresh | “The garden is a rainbow” | |
 
