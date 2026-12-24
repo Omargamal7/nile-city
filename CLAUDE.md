@@ -15,7 +15,7 @@ If anything below or in another file disagrees with this block, this block wins.
 6. **Before each new stage, check the instruction files against each other** (this file, ROADMAP, HANDOFF, RESUME, decisions-log, and any brief or script about to run). When a rule changes, fix every file that states the old one in the same step.
 7. **Vowel marks matter little in Social Studies** (owner, 23 December, 17:45 Cairo). Arabic lessons keep them.
 8. Do not show the child `handoff/review/test-scenes/test-scene-2.html`. It has a wrong Arabic sentence.
-9. **Lessons and games are apart** (owner, 24 December). Everything of one term of one grade is a pack in `midterm/packs/`; Grade 5, Term 1 is `midterm/packs/g5t1/`. A new term or grade is a new folder there: `midterm/packs/README.md`. Older files name the old places: `midterm/lessons`, `bank`, `audio`, `pilot`, `paper`, `routes` and the PDFs are now inside `midterm/packs/g5t1/`.
+9. **Lessons and games are apart** (owner, 24 December). Everything of one term of one grade is a pack in `midterm/packs/`; Grade 5, Term 1 is `midterm/packs/g5t1/`. A new term or grade is a new folder there: `midterm/packs/README.md`. New lessons (Science, Maths and all later ones) also keep their words apart from their animations: `lesson.json` and `midterm/scenes/` (owner, 25 December): `midterm/scenes/README.md`. Older files name the old places: `midterm/lessons`, `bank`, `audio`, `pilot`, `paper`, `routes` and the PDFs are now inside `midterm/packs/g5t1/`.
 
 Then read ROADMAP.md. The family wants the child to understand and explain two ideas, then write the school answer in Arabic. English is his strongest language. Practical sports and building examples help.
 

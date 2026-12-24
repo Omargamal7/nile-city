@@ -33,6 +33,7 @@ function pairRoll(){
  t.mute=!!t.name&&!tracks['mid-'+t.lang+'-pilot-'+t.key]
  t.length=name=>t.to?t.to-t.from:pairTimes[name]||(t.mute?500+65*((t.lang==='en'?pilotEn:pilotAr)[t.key]||'').length:0)
  t.voice=t.name?t.length(t.name):0
+ if(t.least)t.tail=Math.max(t.tail,t.least-t.lead-t.voice)   // The picture may need longer than the words.
  t.at=0;t.next=0;t.speaking=false;t.over=false;t.last=performance.now()
  pairTick=requestAnimationFrame(pairStep)
 }

@@ -1,0 +1,24 @@
+{
+ "order": 391, "subject": "sc", "title": "Where did the puddle go?", "label": "Evaporation",
+ "source": "Text S9-1 in handoff/explanations/science-grade-5-term-1.md. Science book pages M93 and M97, assessment book A54-55",
+ "listen": "The water turned into vapor and went into the air. Heat, sun and wind make it faster.",
+ "asks": {"guess": "His guess", "use": "The towel in the wind", "fresh": "The cup in a cool room"},
+ "names": {"gone": "Gone for ever", "still": "The one in still air"},
+ "scene": "puddle",
+ "steps": [
+  {"name": "guess", "at": "dry", "ask": "After training there was a puddle. Now it is gone. Where is the water?", "choices": {"air": "In the air", "gone": "Gone for ever"}, "free": true, "next": "Let me see"},
+  {"name": "cover", "scene": "beakers", "tap": {"thing": "lid", "ask": "Tap the lid to cover one beaker."}, "do": "cover", "say": "Both beakers have the same water. Now one is covered.", "next": "Let the days run"},
+  {"name": "days", "scene": "beakers", "do": "days", "say": "The open one has less water. The water turned into vapor and went into the air.", "next": "Look closer"},
+  {"name": "dots", "do": "rise", "say": "It leaves from the surface, bit by bit. You can't see water vapor."},
+  {"name": "lid", "scene": "beakers", "do": "trapped", "say": "The lid keeps the vapor in. So there is more water left.", "next": "Make it faster"},
+  {"name": "faster", "set": {"sun": true, "wind": true}, "tap": {"thing": "sun", "ask": "Tap the sun."}, "do": "dry", "say": "Heat, sun and wind make it faster. Now you know why shirts dry fast on a hot, windy day.", "next": "And on a cool day?"},
+  {"name": "cool", "do": "slow", "say": "No sun, and it still dries. It doesn't need to boil. It just takes longer.", "next": "Use it"},
+  {"name": "use", "scene": "towels", "at": "wet", "ask": "Two wet towels hang in the shade. One place is windy, the other is still. Which towel dries first?", "choices": {"wind": "The one in the wind", "still": "The one in still air"}, "right": "wind", "wrong": "Think of the puddle. What made it faster?", "then": {"do": "dry", "say": "The one in the wind. Wind makes evaporation faster."}},
+  {"name": "fresh", "scene": "beakers", "set": {"count": 1, "lid": false}, "at": "lower", "ask": "A cup of water stands in a cool room for a week, with no sun on it. Now there is less water. Where did it go?", "choices": {"air": "Into the air", "gone": "Gone for ever"}, "right": "air", "wrong": "It is not gone. It only changed. What can water turn into?"}
+ ],
+ "later": {
+  "ask": "What is evaporation, and what makes it faster?",
+  "answer": [["Water at the surface turns into water vapor.", "What it is"], ["Heat, sun and wind make it faster.", "What makes it faster"]],
+  "source": "Our own question. Science book, page 93."
+ }
+}
