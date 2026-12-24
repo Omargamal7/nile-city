@@ -1,4 +1,4 @@
-# Nile City · editable Checkpoint 25
+# Nile City · editable Checkpoint 26
 
 **To play the lessons**, open `Nile-City-Lessons.html` or `Nile-City-Full-Game.html` in a browser. They are sent beside the ZIP parts. In this folder `python3 build.py` makes the same two pages: `Nile-City-Two-Lessons.html` and `midterm/build/index.html`. They are not kept in Git because of their size. Narration is built in. All 37 lessons of both revision sheets are there, the 15 games, and the clubhouse with its garden, shop and 88 missions. The next steps are in [handoff/RESUME.md](handoff/RESUME.md) and [ROADMAP.md](ROADMAP.md).
 

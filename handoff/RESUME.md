@@ -1,6 +1,6 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 24 December 2026: all 37 lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 25).
+For an agent who has never seen the conversation. Updated on 24 December 2026: all 37 lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 26).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Claude works on the branch `cli/project-thread-dj7p8n`.
@@ -36,7 +36,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 ## Left
 1. **The Arabic of the pair lesson is approved.** On 23 December the owner answered the listening list (20 recordings, 2 written words): “everything is correct”. If a line is ever recorded again (`tools/README.md`, “voice”, then `python3 midterm/pairvoice.py --times`, build and test), a person must listen to it again. The owner has not yet said how the lesson runs on a real device.
 2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
-3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 25.
+3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 26.
 4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
 5. The child tries the lessons, on his own devices, and again on another day.
 
@@ -44,7 +44,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 The review list of 24 December is finished: `handoff/review/check-decisions.md`, fourth round, says what was changed, what was not real and what was left out. **Don't start another review.** `git log` says the rest.
 
 1. **Done on 23 December:** the tests of all lessons, the full check of the game (543 tasks, 15 games, every recording), Checkpoint 23, and both rounds of findings (`handoff/review/check-decisions.md`).
-2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 25, about 20 minutes). It also shows the Arabic wording that waits for a yes, in the open pull request “Arabic wording for your approval”. Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
+2. **An adult listens** to the new Arabic (`Listening-list.html` in the folder of Checkpoint 26, about 20 minutes). The four Arabic wording changes have the owner's yes (24 December, 04:19 Cairo) and their three recordings are heard. Correct what is reported wrong: `ar.txt` of that lesson, record it again, build, test that lesson.
 3. **The owner tries the game on the real devices.** The website is the easy way: 11 MB to open, then it saves the recordings (76 MB) by itself and works without internet. The full game as one file is 111 MB. Nobody has tried either on the Lenovo tablet.
 4. **The child's trial.** What it shows is corrected in all lessons.
 5. **The games stage is built.** All 15 games (`midterm/games/`, `midterm/coreGames.*`), the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), and a door from every lesson that has a matching game (`midterm/door.js`). Every game has a picture that shows why an answer is right. In Match Weather, Era Draft, Build-a-Baller and Team Doctor it is chosen by the question's id, so a new question needs its own row there. Left:
@@ -55,10 +55,10 @@ The review list of 24 December is finished: `handoff/review/check-decisions.md`,
 | Branch | Who | What |
 |---|---|---|
 | `main` | | **Everything.** The owner asked for the merge on 23 December, 22:38 Cairo. Start new work from here |
-| `cli/project-thread-dj7p8n` (pull requests 2 and 8 to 10) | Claude | Merged into `main` |
-| `antigravity/social-studies`, `antigravity/clubhouse`, `antigravity/games-plan` | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
-| `chatgpt/arabic-texts`, `chatgpt/lesson-check`, `chatgpt/games` | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |
-| `gemini/text-check`, `gemini/missions`, `gemini/facts` | Gemini | Finished and joined. Findings: `handoff/checks-texts/` and `handoff/built/facts.md` |
+| `cli/project-thread-dj7p8n` (pull requests 2 and 8 to 12) | Claude | Merged into `main` |
+| `antigravity/…` (three, deleted on 24 December at the owner's request) | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
+| `chatgpt/…` (three, deleted on 24 December) | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |
+| `gemini/…` (three, deleted on 24 December) | Gemini | Finished and joined. Findings: `handoff/checks-texts/` and `handoff/built/facts.md` |
 
 The drafts, findings and plan are history. The lessons and games were corrected after them: what was changed is in `review/check-decisions.md`. Never copy a lesson from a draft.
 
