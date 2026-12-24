@@ -75,3 +75,20 @@ Extract all six parts into the same folder. Tested: extracted into an empty fold
 | `Nile-City-Checkpoint-24-part-6-of-6.zip` | `3e649dabd8881b4346d55873aab2a9d8d453e86cdeaa59385d2df2e1078806bd` |
 | `Nile-City-Full-Game.html` | `79c423f24c59d4021798e9c1da55d8ebbf66ecc32650e2400ebb4f8673eed043` |
 | `Nile-City-Lessons.html` | `f9ea5622c3f28594cf4bcdc2b5de8059c0d8705aa35d6105d1a80cebb9c07f6e` |
+
+## Checkpoint 25
+
+Extract all six parts into the same folder. Tested: extracted into an empty folder, all files matched MANIFEST.csv, and the build gave the same two pages.
+
+| File | SHA-256 |
+|---|---|
+| `Nile-City-Checkpoint-25-part-1-of-6.zip` | `ac1aa29532916f9ddf7ae84bd3ebbb6dae8312e18f8cbd8f123013537a40d064` |
+| `Nile-City-Checkpoint-25-part-2-of-6.zip` | `af4715e6d5bc89f84996163773287dbee5cec7d527b1fba03d694b9fbf4e27dc` |
+| `Nile-City-Checkpoint-25-part-3-of-6.zip` | `65c354fd4879d7b475b553efc5bca25acd7d39ba349a00b19ef2d80d315dc818` |
+| `Nile-City-Checkpoint-25-part-4-of-6.zip` | `5cc189b5f8c89ff6364d6104753d64db3e2c857a5a67aa4f29d197485b935553` |
+| `Nile-City-Checkpoint-25-part-5-of-6.zip` | `1336c9e4c432b494988d25ae19f91a615eda5d5f7573e412c8b4f6c94e9273c6` |
+| `Nile-City-Checkpoint-25-part-6-of-6.zip` | `f845b77ad220631825d26846664a470b18a60aa19445000db5a348dd062d3149` |
+| `Nile-City-Full-Game.html` | `141f5b75f33a4880515903a3c5694448a58c08e2e151dcb385c294f4f0ebe7b3` |
+| `Nile-City-Lessons.html` | `001e700f032d44377130c679cade724fa2e5be3df2f1a0db01231bc1a6521b3e` |
+
+After Checkpoint 25 only the website changed: `midterm/web/offline.js` now asks again when a download is lost (before, one lost recording stopped the saving until the game was opened again), and `midterm/qa/webtest.py` tests that. The one-file games in the checkpoint are the same.
