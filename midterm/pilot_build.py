@@ -45,7 +45,7 @@ def pilot_sources(audio,small=False):
  c=load();en,ar=[get(P/'pilot'/f) if (P/'pilot'/f).exists() else {} for f in ('lines.txt','arabic.txt')]
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','door.js','ruleKit.js','textKit.js')]
+ js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','door.js','ruleKit.js','textKit.js','scienceKit.js','mathsKit.js')]
  # The clubhouse: things and missions are data, the rest is drawn by houseArt.js, garden.js and house.js.
  js.insert(0,'const clubThings='+json.dumps(json.loads((r/'clubhouse'/'things.json').read_text()),ensure_ascii=False)+',clubMissions='+json.dumps(missions(c),ensure_ascii=False)+';')
  js+=[(r/'clubhouse'/f).read_text() for f in ('houseArt.js','garden.js','house.js') if (r/'clubhouse'/f).exists()]

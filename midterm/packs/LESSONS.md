@@ -84,11 +84,11 @@ A Learn Mode lesson in English, with no exam page, no school question and no Ara
 
 **Rules that stay:** no coins, no score, nothing marked except Try and Fresh, “Again” and “Slower” on every step, and he never gets stuck.
 
-**To switch a subject on:** add it to `subjects` in the pack's `pack.json`, with its `groups`. `pages` may be `[]`.
+**Switched on in `g5t1`** (`sc` from 310, `ma` from 401): a heading shows up with its first lesson. In another pack add the subject to `pack.json` with its `groups`; `pages` may be `[]`. Pictures for more than one lesson stand in `midterm/scienceKit.js` and `mathsKit.js`.
 
 **Cloud numbers (Science S8-1): no marked question** until the teacher has said which numbers count. The books disagree: see the table at the end of `handoff/games-plan/grade-5-science-explanation-plan.md`. The lesson may explain the rule of page 81, with rain and snow before any count.
 
-**Not started:** no Science or Maths lesson is built. The owner says when.
+**Who builds them:** Antigravity (owner, 24 December, 23:50 Cairo), because its pictures are the richest. `handoff/split/brief-antigravity-science-maths.md` has the folder names and the order.
 
 ## Build and check
 ```sh

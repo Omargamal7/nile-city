@@ -5,8 +5,8 @@ Grade 5, Term 1, in English, as the school teaches both subjects in English.
 - [Science](science-grade-5-term-1.md): 28 lessons
 - [Maths](maths-grade-5-term-1.md): 46 lessons in 36 topics
 
-**What they are:** one explanation for each lesson, ready to go into any game. The games are not chosen yet, so no explanation names one. They explain; they are not a question bank. The longer plans, with the evidence for each lesson, are in `../games-plan/`.
-**Status (24 December 2026):** written and checked against the books. Not animated, not recorded, not in the game. The owner has not read them yet.
+**What they are:** one explanation for each lesson, ready to go into any game. The owner has chosen the games since (25 December); no explanation names one, so that each still fits any game. They explain; they are not a question bank. The longer plans, with the evidence for each lesson, are in `../games-plan/`.
+**Status (24 December 2026):** written and checked against the books. The owner read them on 24 December: “It's perfect now. It's a good foundation for the lessons animation.” Antigravity animates them: `../split/brief-antigravity-science-maths.md`. Not recorded yet.
 
 ## The fields
 | Field | What a game does with it |
