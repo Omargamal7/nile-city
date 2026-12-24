@@ -1,6 +1,6 @@
 # The framed games
 
-One HTML file for each game. This is the source now; the frozen `Nile-City-Club-Grade-5.html` is no longer read for them. `tryouts.html` holds four games (Kit Room, Word Mine, Egypt Craft, Time Glitch).
+One HTML file for each game. The questions of eight games are not in it: they are in `midterm/packs/<pack>/games/<game>.json`, and the build puts them in as `clubQuestions`. Which games take which questions: `midterm/packs/README.md`. This is the source now; the frozen `Nile-City-Club-Grade-5.html` is no longer read for them. `tryouts.html` holds four games (Kit Room, Word Mine, Egypt Craft, Time Glitch).
 
 The build puts `club.css` and `club.js` into the head of every game. **`penalty-shootout.html` was the first finished example. Copy how it does things.** `git log -p -- midterm/games/penalty-shootout.html` shows every change.
 

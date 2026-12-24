@@ -9,7 +9,7 @@ import json,os,re,subprocess,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 r=Path(__file__).resolve().parent.parent;sys.path.insert(0,str(r))
-from pilot_build import bundles
+from pilot_build import bundles,course_source
 game=sys.argv[1];pack='tryouts' if game in ('kit','mine','egypt','glitch') else game;pics=Path(sys.argv[2]) if len(sys.argv)>2 else None
 if pics:pics.mkdir(parents=True,exist_ok=True)
 SIZES=[(360,640),(390,664),(800,1280),(1024,768),(1366,768)]
@@ -19,6 +19,7 @@ if 'SIZE' not in os.environ:                              # all sizes at the sam
 SIZES=[SIZES[int(os.environ['SIZE'])]]
 page_html='''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}#top{height:52px;background:#fffdf7}iframe{border:0;width:100%;height:calc(100dvh - 52px);display:block}</style></head><body><div id="top"></div><iframe sandbox="allow-scripts"></iframe><script>
 const bundles='''+json.dumps({pack:bundles()[pack]},ensure_ascii=False).replace('<','\\u003c')+''';
+'''+course_source()+'''
 const store={},shelf=()=>store,saveClub=()=>{},today=()=>'2026-01-01',lessons={},pilotSmall=true,log=[];
 '''+(r/'clubhouse'/'bank.js').read_text()+(r/'door.js').read_text()+'''
 function go(part){log.length=0;clubOpen(document.querySelector('iframe'),clubPack('''+json.dumps(game)+'''),{start:'''+json.dumps(game)+''',part,on:{school:()=>log.push(['school']),return:()=>log.push(['return']),done:()=>log.push(['done'])}})}

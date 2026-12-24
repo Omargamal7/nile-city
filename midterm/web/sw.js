@@ -1,8 +1,8 @@
 // Keeps the website on the device, so the game opens and speaks without internet.
-// web_build.py fills in the two lines below. A changed list makes the browser fetch this file as a new version.
+// web_build.py fills in the names between @ signs below. A changed list makes the browser fetch this file as a new version.
 const version='@VERSION@'
 const sounds='@SOUNDS@'.split(' ')
-const pageStore='nile-page-'+version,soundStore='nile-sounds'
+const pageStore='@OWN@page-'+version,soundStore='@OWN@sounds'
 const root=new URL('./',self.location).href
 const small=['manifest.webmanifest','icon-192.png','icon-512.png']
 const soundUrl=x=>root+'a/'+x+'.mp3'
@@ -27,7 +27,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith('nile-page-')&&k!==pageStore)await caches.delete(k)
+ for(const k of await caches.keys())if(k.startsWith('@OWN@page-')&&k!==pageStore)await caches.delete(k)
  await self.clients.claim()
 })()))
 

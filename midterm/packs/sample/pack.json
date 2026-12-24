@@ -1,0 +1,8 @@
+{
+ "grade": 6,
+ "term": 1,
+ "ready": false,
+ "subjects": {
+  "sc": {"name": "Science", "sheet": "Science sheet", "groups": [[300, "Sample lessons"]], "pages": [[1, 1, "Sample pages"]]}
+ }
+}

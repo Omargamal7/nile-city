@@ -1,11 +1,12 @@
-// The shared part of every lesson that lives in its own folder, midterm/lessons/<id>-<name>/. How to write one: midterm/lessons/README.md.
+// The shared part of every lesson that lives in its own folder, midterm/packs/g5t1/lessons/<id>-<name>/. How to write one: midterm/packs/LESSONS.md.
 // It runs on the clock and the screens of pair.js. Only one tool changes this file; the others change only their own folders.
 const lessons={}
-const lessonData=id=>{const s=shelf();s.pilots??={};return s.pilots[id]??={at:Object.keys(lessons[id].screens)[0],run:{},school:{}}}
+const lessonData=id=>{const s=courseShelf();s.pilots??={};return s.pilots[id]??={at:Object.keys(lessons[id].screens)[0],run:{},school:{}}}
 const lessonDue=id=>{const d=lessonData(id);return !!lessons[id].later&&!!d.finished&&d.finished<today()&&!d.day?.date}
 const lessonLabel=id=>{const d=lessonData(id);return lessonDue(id)?'New challenge':d.at==='menu'?'Play again':/^q\d/.test(d.at)?'School question':d.opened?'Continue':'Start'}
 const lessonPath=[]                                   // The answers of the step on the screen, for the automatic checks only.
 function lesson(o){
+ if(!openPack.subjects[o.subject])throw Error('Lesson '+o.id+': no subject '+o.subject+' in pack.json')
  if(lessons[o.id])throw Error('Two lessons are called '+o.id)
  const first=Object.keys(o.screens)[0]
  const me={k:o.id,title:o.title,subject:o.subject,data:()=>lessonData(o.id),foot:()=>revBtn('Play the lesson again',`lessonStart('${o.id}','again')`,'link tiny')}
@@ -72,10 +73,9 @@ function lesson(o){
 function lessonStart(id,at){lessons[id].start(at)}
 
 // ---------- The school question, on paper. The first one goes strip by strip. In the others he writes first and opens a strip only if he needs it.
-const lessonBook={ar:'Arabic sheet',ss:'Social Studies sheet'}
 function lessonPaper(o,n,q){
  const L=o.L,day=n==='day',names=q.names||q.strips.map((_,i)=>'Part '+(i+1)),a={...q,names,ticks:q.ticks||names,plain:true}
- const sheet=`${q.page?`<div class="pkSheet"><small>${lessonBook[o.subject]} · page ${q.page}</small>${q.lines.map(l=>`<p lang="ar" dir="rtl">«${l.replace(/ ([:.؟])$/,'\u00a0$1')}»</p>`).join('')}</div>`:`<div class="pkLine pkBig ruText" lang="ar" dir="rtl">${(q.lines||[]).join('<br>')}</div>`}`
+ const sheet=`${q.page?`<div class="pkSheet"><small>${openPack.subjects[o.subject].sheet} · page ${q.page}</small>${q.lines.map(l=>`<p ${tongue(l)}>«${l.replace(/ ([:.؟])$/,'\u00a0$1')}»</p>`).join('')}</div>`:`<div class="pkLine pkBig ruText" ${tongue((q.lines||[]).join())}>${(q.lines||[]).join('<br>')}</div>`}`
  const stage=q.stage?`<div class="pkStage pkLow">${q.stage()}</div>`:''
  const paper=(top,work)=>{lessonPath.length=0;pairPaper(top,work)}
  const last=()=>{
@@ -103,7 +103,7 @@ function lessonPaper(o,n,q){
  pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
 }
 function lessonMenu(o){
- const L=o.L,d=L.data,page=/^(ar|ss)\d+$/.test(o.page||'')&&!pilotSmall
+ const L=o.L,d=L.data,page=!pilotSmall&&!!revBank[o.page]
  pairScreen(0,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<h2>${o.menu||o.title}</h2>
  <p>${lessonDue(o.id)?'Your new challenge is ready.':d.day?.date?'You did the challenge. Say it to someone at home.':o.later?'A new challenge comes on another day.':''}</p>
  <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],page&&['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary'],...lessonGames(o).map((g,i)=>[clubNames[g.game],`lessonGame('${o.id}',${i})`,'pill']),o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')

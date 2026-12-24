@@ -1,4 +1,4 @@
-// Shared by the twelve lessons about the Arabic texts (midterm/lessons/tx…): guess, try, the text in three small steps, use.
+// Shared by the twelve lessons about the Arabic texts (midterm/packs/g5t1/lessons/tx…): guess, try, the text in three small steps, use.
 // The words of a step stand in the book's passage. The lesson's notes.md says on which page.
 const textKit=(()=>{
  const {box,p,g,sky,boy,girl,farmer,teacher,line}=ruleKit,navy='#152b50'

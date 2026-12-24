@@ -1,5 +1,5 @@
 """Prints how loud a recording is, every 0.06 seconds, from 00 to 99. It shows when each word starts, so a picture can move with it.
-    voice/venv/bin/python voice/loudness.py ../../midterm/audio/ar-pilot-thank.mp3
+    voice/venv/bin/python voice/loudness.py ../../midterm/packs/g5t1/audio/ar-pilot-thank.mp3
 """
 import subprocess, sys
 import numpy as np

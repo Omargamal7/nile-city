@@ -103,7 +103,7 @@ The exact commands are at the top of each file. It needs Ubuntu 24.04 and root, 
 ## What is not here, and why
 
 - **A shared style page.** There never was one. The rules both lessons share are in `handoff/review/final-storyboards.md`, under “The method on one page” and “For the builder”.
-- **Pictures of the printed pages.** All 47 take under ten seconds: `pdftoppm -r 100 -png midterm/Arabic.pdf FOLDER/arabic`, and the same for `midterm/Social-Studies.pdf` and `midterm/Social-Studies-Key.pdf`. Cut-outs used by the game are in `midterm/paper/`.
+- **Pictures of the printed pages.** All 47 take under ten seconds: `pdftoppm -r 100 -png midterm/packs/g5t1/Arabic.pdf FOLDER/arabic`, and the same for `midterm/packs/g5t1/Social-Studies.pdf` and `midterm/packs/g5t1/Social-Studies-Key.pdf`. Cut-outs used by the game are in `midterm/packs/g5t1/paper/`.
 - **Voices, installed packages and browser engines.** Too big, and the commands above bring them back.
 - **Older scenes and drafts.** They show rules that were replaced.
 - **Old temporary paths.** Some finished reports and scripts in `handoff/review/` still name `/tmp/...` folders: the reviewers' reports, `fifth-agent/` and `test-scenes/repair/`. Those folders are gone. The files are history and nobody needs to run them.

@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys,json,time,os,re
-root=Path(__file__).resolve().parent
-exec((root/'narrate.py').read_text().split('for turn in range')[0])
+from packs import P as root,r
+exec((r/'narrate.py').read_text().split('for turn in range')[0])
 scripts={}
 for line in (root/'coach.txt').read_text().splitlines():
  k,tag,title,en,ar,gloss=line.split('|')

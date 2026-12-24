@@ -1,0 +1,8 @@
+{"subject": "sc", "topic": "Football rules",
+"rules": [{"title": "Sample card", "text": "A football team has 11 players on the pitch.", "source": "Laws of the Game, Law 3"}],
+"items": [
+{"id": "sample-1", "tier": 1, "type": "mcq", "prompt": "How many players of one football team are on the pitch at the start?", "options": ["11", "9", "7", "13"], "answer": 0, "hint": "A team starts with 11 players, and one of them is the goalkeeper.", "sourceLabel": "Laws of the Game, Law 3"},
+{"id": "sample-2", "tier": 1, "type": "tf", "prompt": "A football match has two halves.", "options": ["True", "False"], "answer": 0, "hint": "There are two halves of 45 minutes each.", "sourceLabel": "Laws of the Game, Law 7"},
+{"id": "sample-3", "tier": 2, "type": "mcq", "prompt": "How long is one half of a football match?", "options": ["45 minutes", "90 minutes", "30 minutes"], "answer": 0, "hint": "Two halves of 45 minutes make 90 minutes.", "sourceLabel": "Laws of the Game, Law 7"},
+{"id": "sample-4", "tier": 3, "type": "mcq", "prompt": "How far from the goal line is the penalty mark?", "options": ["11 metres", "5 metres", "20 metres"], "answer": 0, "hint": "The ball stands 11 metres from the goal line.", "sourceLabel": "Laws of the Game, Law 1"}
+]}

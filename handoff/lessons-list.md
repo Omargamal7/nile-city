@@ -4,7 +4,7 @@ Written 23 December 2026. The lesson names were read from the contents pages of 
 
 Both sheets cover the whole of term 1. The Arabic cover says «الفصل الدراسي الأول» and «التقييمات الأسبوعية من كتاب الأداءات والتقييمات». The Social Studies sheet has questions from all 11 lessons.
 
-"Sheet pages" are the pages of `midterm/Arabic.pdf` and `midterm/Social-Studies.pdf`. For Social Studies the sheet does not print lesson names, so matching its questions to lessons is our own reading.
+"Sheet pages" are the pages of `midterm/packs/g5t1/Arabic.pdf` and `midterm/packs/g5t1/Social-Studies.pdf`. For Social Studies the sheet does not print lesson names, so matching its questions to lessons is our own reading.
 
 ## Social Studies: 11 lessons
 | Unit | Lesson | Book pages | Sheet pages | Explanation |
@@ -21,7 +21,7 @@ Both sheets cover the whole of term 1. The Arabic cover says «الفصل الد
 | 3 | موارد المياه | 76–82 | 1, 2, 3, 4, 5, 7 | Built: `ss10` |
 | 3 | المشروعات القومية (رؤية مصر للمستقبل) | 83–90 | 1, 2, 3, 7 | Built: `ss11` |
 
-Answers: the printed key, `midterm/Social-Studies-Key.pdf`.
+Answers: the printed key, `midterm/packs/g5t1/Social-Studies-Key.pdf`.
 
 ## Arabic: 12 texts, with rules, spelling and writing
 | Unit | Texts (book page) | Sheet pages |

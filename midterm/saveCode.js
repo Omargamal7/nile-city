@@ -14,6 +14,7 @@ function saveSound(all){
   &&maybe(mid,m=>box(m)&&['marks','later','notes','pages','peek'].every(k=>maybe(m[k],box)))
   &&maybe(pilots,p=>boxes(p)&&Object.values(p).every(d=>maybe(d.at,text)&&['run','school','first','latest','day','games','played'].every(k=>maybe(d[k],box))))
   &&maybe(likes,box)&&maybe(viewed,box)
+  &&maybe(all.packs,p=>boxes(p)&&Object.values(p).every(v=>!v.packs&&saveSound(v)))
   &&Object.entries(all).every(([k,v])=>k==='sound'?typeof v==='boolean':box(v))
 }
 function readCode(text){
@@ -66,4 +67,4 @@ var transfer=restore=>{
   }catch(e){checked='';btn.textContent='Check backup';msg.textContent=e.message+' Nothing was changed.'}
  }
 }
-const saveLessons=all=>{const n=Object.values(all.pilots||{}).filter(d=>d.finished||d.first).length;return n===1?'1 finished lesson':n+' finished lessons'}
+const saveLessons=all=>{const n=[all,...Object.values(all.packs||{})].flatMap(v=>Object.values(v.pilots||{})).filter(d=>d.finished||d.first).length;return n===1?'1 finished lesson':n+' finished lessons'}

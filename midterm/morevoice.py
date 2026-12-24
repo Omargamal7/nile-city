@@ -1,13 +1,14 @@
 from pathlib import Path
 import sys,json,time,os,re
-root=Path(__file__).resolve().parent
-exec((root/'narrate.py').read_text().split('for turn in range')[0])
+from packs import P as root,r
+exec((r/'narrate.py').read_text().split('for turn in range')[0])
 def clean(s):
  s=re.sub(r'^[أبج] ?[•·] ?','',s)
  s=re.sub(r'س([١٢٣٤٥٦٧٨٩٠]+)','السؤال \\1',s)
  return s.replace('...','، فراغ، ').replace('…','، فراغ، ').replace('•','، ').replace('·','، ').replace('«',' ').replace('»',' ').replace('ـ','').strip()
 scripts={}
-for i in range(1,4):
+for i in range(1,10):
+ if not (root/f'listen{i}.json').exists():break
  lines=json.loads((root/f'listen{i}.json').read_text())
  for j,pair in enumerate(lines):
   scripts['pass%d-%d'%(i,j)]=pair[lang=='en']

@@ -4,7 +4,7 @@ The other new lines were recorded with handoff/tools/voice/say.py. Needs FFmpeg 
 import json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
-root = Path(__file__).resolve().parent
+from packs import P as root, r as engine                # PACK=<id> for another pack
 audio = root / 'audio'
 RATE = 22050
 def read(name):
@@ -16,7 +16,7 @@ def write(name, sound):
 def ramp(n, points):                                   # points are (second, level)
     return np.interp(np.arange(n) / RATE, *zip(*points))
 
-if '--times' not in sys.argv:
+if '--times' not in sys.argv:                          # only the first pack has the pair lesson
     # 1. The first sentence of the page 18 recording: كتب الطالبان رسالتين.
     cut = read('ar-ar18')[:int(3.6 * RATE)]
     write('ar-pilot-pairSentence', cut * ramp(len(cut), [(0, 1), (3.35, 1), (3.55, 0)]))
@@ -38,7 +38,7 @@ if '--times' not in sys.argv:
 
 # How long each recording is, in milliseconds. If a phone plays no sound at all, the lesson runs on these times.
 used = set()
-for code in [root / 'pair.js', *(root / 'lessons').glob('*/lesson.js')]:
+for code in [engine / 'pair.js', *(root / 'lessons').glob('*/lesson.js')]:
     used |= set(re.findall(r"'((?:en|ar)-[A-Za-z0-9]+)'", code.read_text()))
 times = {k: round(len(read(k.replace('-', '-pilot-', 1))) / RATE * 1000) for k in sorted(used) if (audio / (k.replace('-', '-pilot-', 1) + '.mp3')).exists()}
 (root / 'pilot' / 'pair_times.json').write_text(json.dumps(times, indent=0) + '\n')

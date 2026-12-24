@@ -4,7 +4,7 @@
 """
 import base64,html,sys
 from pathlib import Path
-root=Path(__file__).resolve().parents[3];mid=root/'midterm'
+root=Path(__file__).resolve().parents[3];mid=root/'midterm/packs/g5t1'
 def pairs(p):return [l.split('|',1) for l in p.read_text().splitlines() if '|' in l and not l.startswith('#')]
 shared=dict(pairs(mid/'pilot/arabic.txt'));out,*ids=sys.argv[1:];body='';n=0
 for i in ids:

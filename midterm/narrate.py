@@ -1,8 +1,8 @@
 from pathlib import Path
 import sys,json,time,os
-root=Path(__file__).resolve().parent
+from packs import P as root,r
 lang=sys.argv[1];run=sys.argv[2] if len(sys.argv)>2 else 'all'
-base=root.parent/'speech'
+base=r.parent/'speech'
 src=(base/'render.py').read_text()
 exec(src[:src.index('folder=')].replace('Path(__file__).resolve().parent','base'))
 sample=False;folder=root/'audio'
@@ -18,5 +18,5 @@ for turn in range(150):
    scripts[id]=g['arabic']
    for n,w in enumerate(g['words']):scripts[id+'-w'+str(n)]=w[0].strip().rstrip('.؟')+'.'
  exec(code)
- if len(list((root/'bank').glob('*.json')))==39 or run=='once':break
+ if len(list((root/'bank').glob('*.json')))>0 or run=='once':break
  time.sleep(4)

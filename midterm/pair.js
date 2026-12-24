@@ -1,6 +1,6 @@
 // The pair lesson: "Who gets the thanks?" Three screens, a door into Kit Room, the school question, and another day.
 // The plan it follows is handoff/review/final-storyboards.md, Lesson 1.
-const pairData=()=>{const s=shelf();s.pilots??={};return s.pilots.pair??={at:'hear',run:{},school:{}}}
+const pairData=()=>{const s=courseShelf();s.pilots??={};return s.pilots.pair??={at:'hear',run:{},school:{}}}
 const pairDue=()=>{const d=pairData();return !!d.finished&&d.finished<today()&&!d.day?.date}
 const pairLabel=()=>{const d=pairData();return pairDue()?'New challenge':d.at==='menu'?'Play again':/^q/.test(d.at)?'School question':d.at!=='hear'||d.run.pick?'Continue':'Start'}
 const pairKeep=change=>{change(pairData());saveClub()}
@@ -509,7 +509,7 @@ const pairAnswers={
 }
 const pairStripNames=['The job and its kit','The sign','Why']
 const pairSource='Suggested answer. Same pattern as the Arabic sheet’s example on page 22.'
-const pairStrip=(a,i)=>`<b lang="ar" dir="rtl">${a.strips[i][0]}</b><small>${a.strips[i][1]}</small>`
+const pairStrip=(a,i)=>`<b ${tongue(a.strips[i][0])}>${a.strips[i][0]}</b><small>${a.strips[i][1]}</small>`
 // A strip is a part of one long recording (clip and cuts), or it has its own recording as its third entry.
 const pairHearStrip=(a,i)=>a.clip?pairPlay(a.clip,{from:a.cuts[i],to:a.cuts[i+1],...a.with?.(i)}):a.strips[i][2]?pairPlay(a.strips[i][2],{tail:200}):pairWait(200)
 async function pairHearAll(a){
