@@ -1,7 +1,7 @@
 # Nile City — Grade Five Science, Term 1 explanation plan
 **Design handoff, not implementation • Dec 24, 2026 • English • grounded in 28 mapped lessons**
 
-**Checked against the books on 24 December: see “What the check changed” at the end. Nothing is built. Building waits for the owner's go. The short explanations for the child are in `handoff/explanations/`.**
+**Checked against the books on 24 December: see “What the check changed” at the end. Nothing is built. Building waits for the owner's go. The explanations for the child are in `handoff/explanations/`.**
 
 ## What the present game actually teaches
 - Nile City main **21c826652680b37613e7ba2d9904a59dc81f9f8f**: `midterm/packs/g5t1/pack.json` defines only Arabic and Social Studies Learn Mode subjects. `handoff/lessons-list.md` counts 22 Arabic and 15 Social Studies explanations. **0 Science explanation folders are exposed through that pack.** Science-themed games are available, which is a different kind of coverage.

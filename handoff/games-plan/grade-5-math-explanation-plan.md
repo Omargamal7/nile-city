@@ -1,6 +1,6 @@
 # Nile City — Grade Five Mathematics, Term One explanation plan
 
-Design handoff, not implementation • 24 December 2026 • English • **Checked against the books on 24 December: see “What the check changed” at the end. Nothing is built. Building waits for the owner's go. The short explanations for the child are in `handoff/explanations/`.**
+Design handoff, not implementation • 24 December 2026 • English • **Checked against the books on 24 December: see “What the check changed” at the end. Nothing is built. Building waits for the owner's go. The explanations for the child are in `handoff/explanations/`.**
 
 ## Coverage and evidence
 Current main 21c8266 has 37 Learn Mode lessons, all Arabic or Social Studies. No Maths lessons or Maths revision bank is integrated. The Grade 5 Ministry English Maths textbook (Begoodboy: grade-5/mathematics/B02-ministry-mathematics-grade-5-term-1-english.pdf, image-reviewed scratch transcription) contains 46 lessons in six units. P refers to physical PDF page; printed page = P−8. The assessment book A01 has unit opening pages P5,21,32,36,43,62; the A01 column gives the pages of each explanation. Use it as practice, not a school exam scope or key.
