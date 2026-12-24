@@ -16,7 +16,7 @@ with sync_playwright() as pw:
   if pics:os.makedirs(pics,exist_ok=True);p.screenshot(path=f'{pics}/{name}.png')
  p.goto(U+'sample/',timeout=30000)
  check('home names the pack',p.title().endswith('Grade 6 · Term 1'),p.title())
- check('home shows only its own lessons',p.locator('.pTile').count()==2);look('home')
+ check('home shows only its own lessons',p.locator('.pTile').count()==3);look('home')
  for name,code in [('exam','examHome()'),('pages',"midMenu('sc')"),('page',"midLesson('sc1')"),('question','beginPlay(0)')]:ev(code);look(name)
  ev("[...document.querySelectorAll('.ans')].find(b=>b.textContent==='11').click()");check('exam answer is marked',ev("revData().marks['sc1-0']")==1)
  ev('originalCity()');check('one subject in the games menu',p.locator('.port').count()==1);look('games')
@@ -29,10 +29,10 @@ with sync_playwright() as pw:
  check('the lesson opens the game at its own questions',f.evaluate('club.part.items')==['sample-3','sample-1'] or f.evaluate('club.part.items')==['sample-1','sample-3'],f.evaluate('club.part.items'))
  for at in ('q1','day','menu'):ev(f"lessonStart('sc01','{at}')");look('lesson-'+at)
  # The English lesson without a school question: all its steps, one fresh case after a wrong tap, and the question for another day.
- def play(wrong):
-  ev("pairRate=9;lessonStart('sc02','again')");seen=[]
+ def play(wrong,k='sc02'):
+  ev("k=>{pairRate=9;lessonStart(k,'again')}",k);seen=[]
   for _ in range(200):
-   at=ev("lessonData('sc02').at");seen+=[] if at in seen else [at]
+   at=ev("k=>lessonData(k).at",k);seen+=[] if at in seen else [at]
    if at=='menu':return seen
    if ev('lessonPath.length'):ev("w=>{const q=lessonPath[0],x=q.wrong.filter(b=>!b.disabled);(w&&x.length&&!q.right.classList.contains('pkLit')?x[0]:q.right).click()}",wrong)
    elif ev("!!document.querySelector('.pair .pkGo')"):
@@ -43,8 +43,9 @@ with sync_playwright() as pw:
  steps=['guess','part','whole','side','use'];said=play(False);check('the English lesson: five steps, then done',said==steps+['menu'],said)
  check('it is finished without a school question, and nothing is due today',ev("!!lessonData('sc02').finished&&!lessonDue('sc02')"))
  said=play(True);check('a wrong tap brings one fresh case',said==steps+['fresh','menu'],said)
- ev("lessonStart('sc02','part')");p.wait_for_selector('.pair .pkGo');ev("document.querySelector('.pair [aria-label=Again]').click()")
+ ev("lessonStart('sc02','part')");p.click('#ball');p.wait_for_selector('.pair .pkGo');ev("document.querySelector('.pair [aria-label=Again]').click()")
  check('Again brings the button back',bool(p.wait_for_selector('.pair .pkGo')))
+ said=play(True,'sc03');check('another lesson on the same scene, with other words',said==['guess','roll','use','fresh','menu'],said)
  ev("lessonData('sc02').finished='2020-01-01'");check('the question for another day is due',ev("lessonDue('sc02')"))
  ev("lessonStart('sc02')");p.wait_for_timeout(300);look('learn-day')
  for _ in range(12):

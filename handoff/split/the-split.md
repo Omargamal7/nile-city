@@ -38,5 +38,5 @@ The briefs: `brief-antigravity-clubhouse.md`, `brief-chatgpt-games.md`, `brief-g
 ## Science and Maths lessons (25 December 2026)
 | Tool | Owns | Branch | Files it may write |
 |---|---|---|---|
-| **Antigravity** | The moving lessons, from the finished texts in `handoff/explanations/`. First two, then the owner looks at the style. Brief: `brief-antigravity-science-maths.md` | `antigravity/science-maths` | `midterm/packs/g5t1/lessons/sc…` and `ma…`, `midterm/scienceKit.js`, `midterm/mathsKit.js`, `handoff/built/antigravity-science-maths.md` |
-| **Claude** | The texts, the engine, checking the lessons against the books, all recordings, the joining | `cli/project-thread-sb10uk` | everything else |
+| **Antigravity** | The scenes: pictures and movement, without words. First the five scenes of two lessons, then the owner looks at the style. Brief: `brief-antigravity-science-maths.md` | `antigravity/science-maths` | `midterm/scenes/` except `README.md` and `goal-line.js`, `handoff/built/antigravity-science-maths.md` |
+| **Claude** | The words (`lesson.json` of every `sc…` and `ma…` lesson), the engine, checking the lessons against the books, all recordings, the joining | its own branches | everything else |

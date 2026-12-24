@@ -14,7 +14,9 @@ midterm/packs/g5t1/lessons/ss01-location/
 
 The id is the folder name up to the first dash. Every voice key starts with the id. **The model to copy is `ss03b-daynight/`.** It is complete and it passes every check. Read all of it first.
 
-**Science or Maths?** They are taught in English and have no school question or exam page. Read “Science and Maths: English only” first. Where it differs from the rest of this file, it wins for these two subjects.
+**Every new lesson keeps its words apart from its pictures** (owner, 25 December 2026): `lesson.json` holds the words, a scene in `midterm/scenes/` the pictures. Read `midterm/scenes/README.md` first. The rest of this file describes the 37 older lessons, where both stand together in `lesson.js`.
+
+**Science or Maths?** They are taught in English and have no school question or exam page. Read “Science and Maths: English only” below. Where it differs from the rest of this file, it wins for these two subjects.
 
 ## The method (Arabic and Social Studies)
 1. **Pure explanation,** never a new game. At most three screens, about two minutes, one idea. If a lesson needs two ideas, make two folders (`ss07a-…`, `ss07b-…`).
@@ -65,30 +67,30 @@ Inside a screen, `L` has:
 A line without a recording runs in silence for about as long as it takes to say. So a lesson can be built and checked before Claude records it.
 
 ## Science and Maths: English only
-A Learn Mode lesson in English, with no exam page, no school question and no Arabic. **The model to copy is `midterm/packs/sample/lessons/sc02-learn-only/`.** The test plays it. The text of every lesson is in `handoff/explanations/`: take it from there, and check it with the page in **Source**.
+A Learn Mode lesson in English, with no exam page, no school question and no Arabic. **The models to copy are `sc02-goal` and `sc03-out` in `midterm/packs/sample/lessons/`:** two lessons, one scene. The test plays both. The text of every lesson is in `handoff/explanations/`: take it from there, and check it with the page in **Source**.
 
 **What is different**
 | | Arabic and Social Studies | Science and Maths |
 |---|---|---|
 | Length | at most three screens, about two minutes | as long as the idea needs, one change in each step. `steps` says how many |
-| Language | English that leads to a school answer in Arabic | English only. No `ar.txt`, and `label` is English |
+| Language | English that leads to a school answer in Arabic | English only. No `en.txt` or `ar.txt`: the words stand once, in `lesson.json`. `label` is English |
 | `page` and `school` | yes | leave both out, until the school gives a real question and its answer |
-| Ends with | the school question on paper | his own use of the idea. `L.finish()` goes back to the menu |
+| Ends with | the school question on paper | his own use of the idea, then the menu |
 
 **The steps, from the entry in `handoff/explanations/`**
-1. **Guess:** `L.choose(…, {free:true})`. Nothing is marked.
+1. **Guess:** a question with `free: true`. Nothing is marked.
 2. **Show and Say,** then each step of **Go on** as its own screen. He moves or changes one thing in each. Steps marked “Extra” may be left out.
 3. **Try:** a new case, marked. Its answer or its numbers may not stand in any step before.
-4. **Fresh:** only after a wrong tap (`L.data.run.wrong`). One other case, then the lesson goes on. Never a third.
-5. **Another day:** the field `later`, with English in `strips` and `en-` voice keys. The app offers it from the day after he finished, once. He writes his answer without choices, then sees ours.
+4. **Fresh:** the step called `fresh`. It comes only after a wrong tap. One other case, then the lesson goes on. Never a third.
+5. **Another day:** the field `later`. The app offers it from the day after he finished, once. He writes his answer without choices, then sees ours.
 
 **Rules that stay:** no coins, no score, nothing marked except Try and Fresh, “Again” and “Slower” on every step, and he never gets stuck.
 
-**Switched on in `g5t1`** (`sc` from 310, `ma` from 401): a heading shows up with its first lesson. In another pack add the subject to `pack.json` with its `groups`; `pages` may be `[]`. Pictures for more than one lesson stand in `midterm/scienceKit.js` and `mathsKit.js`.
+**Switched on in `g5t1`** (`sc` from 310, `ma` from 401): a heading shows up with its first lesson. In another pack add the subject to `pack.json` with its `groups`; `pages` may be `[]`. Pictures for more than one lesson stand in `midterm/scenes/scienceKit.js` and `mathsKit.js`.
 
 **Cloud numbers (Science S8-1): no marked question** until the teacher has said which numbers count. The books disagree: see the table at the end of `handoff/games-plan/grade-5-science-explanation-plan.md`. The lesson may explain the rule of page 81, with rain and snow before any count.
 
-**Who builds them:** Antigravity (owner, 24 December, 23:50 Cairo), because its pictures are the richest. `handoff/split/brief-antigravity-science-maths.md` has the folder names and the order.
+**Who does what:** Claude writes each `lesson.json` from the approved texts. Antigravity draws the scenes (owner, 24 December, 23:50 Cairo), because its pictures are the richest: `handoff/split/brief-antigravity-science-maths.md`.
 
 ## Build and check
 ```sh

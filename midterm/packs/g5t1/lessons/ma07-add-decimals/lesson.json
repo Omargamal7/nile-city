@@ -1,0 +1,24 @@
+{
+ "order": 407, "subject": "ma", "title": "How do you add decimals?", "label": "Line up the points",
+ "source": "Text MA07 in handoff/explanations/maths-grade-5-term-1.md. Maths book Lesson 1.7, pages P30-37 (Wafaa's sum: 113.39 + 38.1), assessment book A13-14. The numbers of use, fresh and later are ours",
+ "listen": "Line up the points, so tenths meet tenths. Ten small pieces make one bigger piece.",
+ "asks": {"guess": "His guess", "use": "2.58 + 1.67", "fresh": "6.7 + 0.85"},
+ "names": {"last": "Under the last digit"},
+ "scene": "columns",
+ "steps": [
+  {"name": "guess", "set": {"a": "113.39", "b": "38.1"}, "at": "loose", "ask": "113.39 plus 38.1. Where do you put the 1 of 38.1?", "choices": {"tenths": "Under the tenths", "last": "Under the last digit"}, "free": true, "next": "Let me see"},
+  {"name": "line", "set": {"a": "113.39", "b": "38.1"}, "tap": {"thing": "b", "ask": "Tap 38.1 to slide it."}, "do": "line", "say": "Line up the points, so tenths meet tenths.", "next": "Why?"},
+  {"name": "same", "scene": "hundred-squares", "set": {"a": 13, "b": 23}, "do": "color", "say": "Thirteen hundredths and twenty-three hundredths make thirty-six hundredths."},
+  {"name": "full", "scene": "hundred-squares", "set": {"a": 97, "b": 42}, "do": "color", "say": "One square is full. That is one whole, and thirty-nine hundredths are left.", "next": "Back to the sum"},
+  {"name": "zero", "set": {"a": "113.39", "b": "38.1"}, "do": "fill", "say": "Write a zero in the empty place. Then every digit has a partner.", "next": "Add them"},
+  {"name": "add", "set": {"a": "113.39", "b": "38.1"}, "do": "add", "say": "Ten small pieces make one bigger piece. It moves to the next column.", "next": "Use it"},
+  {"name": "use", "set": {"a": "2.58", "b": "1.67"}, "at": "lined", "ask": "2.58 plus 1.67. How much is it?", "choices": {"right": "4.25", "stay": "3.25", "tenth": "4.15"}, "look": "three", "right": "right", "wrong": "Ten small pieces make one bigger piece. Did you move it to the next column?", "then": {"do": "add", "say": "Four and twenty-five hundredths."}},
+  {"name": "fresh", "set": {"a": "6.7", "b": "0.85"}, "at": "loose", "ask": "One more. 6.7 plus 0.85. How much is it?", "choices": {"right": "7.55", "last": "1.52"}, "right": "right", "wrong": "Write 6.70 first. Then line up the points."}
+ ],
+ "later": {
+  "ask": "14.3 + 2.96 = ?",
+  "say": "14.3 plus 2.96. Write it down and add.",
+  "answer": [["17.26", "The sum"], ["The points stand in line, and 14.3 becomes 14.30.", "How you wrote it"]],
+  "source": "Our own numbers."
+ }
+}
