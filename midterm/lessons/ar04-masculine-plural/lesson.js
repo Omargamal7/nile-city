@@ -44,19 +44,19 @@ lesson({id:'ar04',order:104,subject:'ar',title:'One team, two endings',label:'ج
   },
   // With the wrong ending the players become the ones who advise.
   async use(L){
-   L.screen(3,L.full(pitch)+L.piece('coach',coach,[96,80,180,200])+L.piece('team',players,[385,80,330,200])+L.piece('talk',bubble(false),[196,8,150,90])+L.piece('back',bubble(true),[250,8,150,90],{shown:false}),line(advised));lit(0,1,2)
+   L.screen(3,L.full(pitch)+L.piece('coach',coach,[96,80,180,200])+L.piece('team',players,[385,80,330,200])+L.piece('talk',bubble(false),[196,8,150,90])+L.piece('back',bubble(true),[250,8,150,90],{shown:false}),line(advised));lit(0)                 // no colour on the people yet: it would give the ending away
    const turned=on=>{L.show('talk',!on);L.show('back',on)}
    await L.choose('coach',endings(L),'ya',{ask:'en-ar04Coach',wrong:'en-ar04Oops',oops:()=>{turned(true);end(2,WA)}})
-   turned(false);end(2,YA);await L.play('ar-ar04Advise',{say:'',tail:300})
-   L.screen(3,L.full(hall)+L.piece('team',readers,[280,76,330,200]),line(praised));lit(0,1)
+   turned(false);end(2,YA);lit(1,2);await L.play('ar-ar04Advise',{say:'',tail:300})
+   L.screen(3,L.full(hall)+L.piece('team',readers,[280,76,330,200]),line(praised));lit(0)
    await L.choose('officials',endings(L),'wa',{ask:'en-ar04Off',wrong:'en-ar04OffNo',oops:()=>end(1,YA)})
-   end(1,WA);await L.play('ar-ar04Praise',{say:'',tail:300});await L.play('en-ar04Done')
+   end(1,WA);lit(1);await L.play('ar-ar04Praise',{say:'',tail:300});await L.play('en-ar04Done')
    L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){
-   L.screen(3,L.full(hall)+L.piece('pupil',pupil,[96,76,180,212])+L.piece('letter',letters,[186,150,76,58])+L.piece('team',teachers,[385,76,330,200]),line(thanked));lit(0,1,2)
+   L.screen(3,L.full(hall)+L.piece('pupil',pupil,[96,76,180,212])+L.piece('letter',letters,[186,150,76,58])+L.piece('team',teachers,[385,76,330,200]),line(thanked));lit(0)
    await L.choose('fresh',endings(L),'ya',{ask:'en-ar04Fresh',wrong:'en-ar04FreshNo',oops:()=>end(2,WA)})
-   end(2,YA);await L.play('ar-ar04Thank',{say:'',tail:300});await L.play('en-ar04Done')
+   end(2,YA);lit(1,2);await L.play('ar-ar04Thank',{say:'',tail:300});await L.play('en-ar04Done')
    L.next('The school question '+icon('next',19),()=>L.finish())
   }
  },

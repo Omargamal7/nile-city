@@ -1,6 +1,6 @@
 ss03bWhy|You kick off at noon. Tonight the pitch will be dark. Why?
 ss03bTurn|The sun stays where it is. Your side of the Earth turns away from it. Now it's night.
-ss03bBack|The Earth keeps turning. Your side comes back to the light, and it's day again.
+ss03bBack|The Earth keeps turning. Your side comes back to the light, and it's day again. One full turn takes twenty four hours.
 ss03bFriend|It's noon on your pitch, the red flag. The yellow flag is a friend on the other side of the Earth. What is it there?
 ss03bLook|Look where the sunlight lands. It only reaches the side that faces the sun.
 ss03bYes|Night there, day here. The two sides swap when the Earth turns.

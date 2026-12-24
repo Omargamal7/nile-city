@@ -24,15 +24,14 @@ lesson({id:'ss11',order:213,subject:'ss',title:'Why build giant projects?',label
   },
   async build(L){
    L.screen(2,stage(L));L.show('line',1);L.show('pond',1);L.show('canal',1)
-   const grow=()=>L.play('en-ss11Fish',{before:()=>{L.show('fish',0);L.show('fTag',0);L.show('lane2',0);L.show('cTag',0)},cues:[[300,()=>{L.show('fish',1);L.show('fTag',1)}]]})
-   const dig=()=>L.play('en-ss11Canal',{before:()=>{L.show('fish',1);L.show('fTag',1);L.show('lane2',0);L.show('cTag',0)},cues:[[300,()=>{L.show('lane2',1);L.show('cTag',1)}]]})
+   const pondName=L.ar('بركة غليون')+'<p class="pkEn on">Birket Ghalioun: a fish farm in Kafr El-Sheikh.</p>',canalName=L.ar('قناة السويس')+'<p class="pkEn on">The Suez Canal: a new lane since 2015.</p>'
+   const grow=()=>L.play('en-ss11Fish',{before:()=>{L.lines(pondName);L.show('fish',0);L.show('fTag',0);L.show('lane2',0);L.show('cTag',0)},cues:[[300,()=>{L.show('fish',1);L.show('fTag',1)}]]})
+   const dig=()=>L.play('en-ss11Canal',{before:()=>{L.lines(canalName);L.show('fish',1);L.show('fTag',1);L.show('lane2',0);L.show('cTag',0)},cues:[[300,()=>{L.show('lane2',1);L.show('cTag',1)}]]})
    L.next('Fill the fish ponds',()=>L.run(async()=>{
     L.next();await grow()
-    L.lines(L.ar('بركة غليون')+'<p class="pkEn on">Birket Ghalioun: a fish farm in Kafr El-Sheikh.</p>')
     await L.play('ar-ss11Ghalioun',{lead:200,tail:200})
     L.next('Open the second lane',()=>L.run(async()=>{
      L.next();await dig()
-     L.lines(L.ar('قناة السويس')+'<p class="pkEn on">The Suez Canal: a new lane since 2015.</p>')
      await L.play('ar-ss11Suez',{lead:200,tail:200})
      L.say('<b>Big projects give people what they need.</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await grow();await dig()}))
@@ -50,7 +49,7 @@ lesson({id:'ss11',order:213,subject:'ss',title:'Why build giant projects?',label
   },
   async fresh(L){
    L.screen(3,stage(L));L.show('cOnly',1)
-   await L.choose('vision',L.buttons({newS:'<span lang="ar" dir="rtl">قناة السويس الجديدة</span>',ghal:'<span lang="ar" dir="rtl">بركة غليون</span>'}),'newS',{ask:'en-ss11Fresh',wrong:'en-ss11FreshNo'})
+   await L.choose('vision',L.buttons({newS:'<span lang="ar" dir="rtl">قناة السويس الجديدة</span><small>the new Suez Canal</small>',ghal:'<span lang="ar" dir="rtl">بركة غليون</span><small>Birket Ghalioun</small>'}),'newS',{ask:'en-ss11Fresh',wrong:'en-ss11FreshNo'})
    await L.play('en-ss11FreshYes')
    L.next('The school question '+icon('next',19),()=>L.finish())
   }

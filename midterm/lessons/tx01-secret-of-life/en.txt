@@ -5,10 +5,10 @@ tx01S2|But today the river is in danger. Some people throw waste into it.
 tx01S3|Imagine that the Nile could talk. It would ask us to be its friends and keep its water clean.
 tx01Idea|When we protect the Nile, we protect our drink and our food.
 tx01Use|The wind blows a wrapper towards the water. What keeps the river clean?
-tx01UseNo|The wind does not listen. The wrapper is in the water now. What could stop it?
+tx01UseNo|The wind took it, and now it is in the water. What could have stopped it?
 tx01UseYes|Yes. In the bin, it can never reach the water.
 tx01Fresh|The bucket is full and the tap is still running. What does a friend of the Nile do?
-tx01FreshNo|A bigger bucket fills up too. How can we stop wasting water?
+tx01FreshNo|That clean water is gone, and nobody drank it. How can we stop wasting it?
 tx01FreshYes|Right. Not one drop is wasted.
 tx01Means1|The school asks why the Nile is important to Egyptians.
 tx01Strips|Two short parts. Think of the bottle, then of the wheat.

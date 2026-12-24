@@ -11,7 +11,7 @@ const gap=(ar,en)=>`<div class="pkLine ruText" lang="ar" dir="rtl">${ar}</div><p
 
 lesson({id:'ar08',order:108,subject:'ar',title:'Where does the hamza sit?',label:'الْهَمْزَةُ الْمُتَطَرِّفَةُ عَلَى السَّطْرِ',page:'ar16',
  cover:()=>box('0 0 560 300',floor.replace('<svg ','<svg width="560" height="300" ')+g(300,66,tile('زْ','#fff').replace('<svg ','<svg width="166" height="166" '))+g(140,112,hamza.replace('<svg ','<svg width="130" height="121" '))),
- asks:{guess:'Where the hamza sits',start:'How to write “start”',clever:'How to write “cleverness”',fresh:'How to write “full”'},names:{line:'On the line',letter:'On a letter',waw:'on waw',alif:'on alif',ya:'on yaa'},
+ asks:{guess:'Where the hamza sits',start:'How to write “start”',began:'Where the hamza of “it began” sits',clever:'How to write “cleverness”',fresh:'How to write “full”'},names:{line:'On the line',letter:'On a letter',waw:'on waw',alif:'on alif',ya:'on yaa'},
  listen:'“The letter before it has no vowel, so the hamza stays down on the line.”',
  screens:{
   async guess(L){
@@ -39,6 +39,11 @@ lesson({id:'ar08',order:108,subject:'ar',title:'Where does the hamza sit?',label
    L.screen(3,L.full(pitch),gap('انْتَظَرْنَا كَثِيرًا قَبْلَ ............ الْمُبَارَاةِ.','We waited a long time before the start of the match.'))
    await L.choose('start',L.buttons(three({waw:'بَدْؤِ',line:'بَدْءِ',alif:'بَدْأِ'}),'three'),'line',{ask:[['ar-ar08Match',{lead:300,tail:300,say:''}],'en-ar08Start'],wrong:'en-ar08Look'})
    await L.play('en-ar08Yes1')
+   // The same letters, but now the letter before the hamza has a short a. Here “on the line” is the wrong answer.
+   const began=on=>{L.show('tbegan',1);L.show('hamza',+on);L.show('post',+on);L.one('#hamza').style.transform=on?'translateY(-96%)':''}
+   L.screen(3,tiles(L),big('بَدَ<span style="color:var(--butter)">؟</span>','it began'));began(false)
+   await L.choose('began',L.buttons({line:'Down on the line',letter:'Up on an alif'}),'letter',{ask:[['ar-ar08Began',{lead:300,tail:300,say:'Listen.'}],'en-ar08Began2'],wrong:'en-ar08Short'})
+   L.lines(big('بَدَأَ','it began'));began(true);await L.play('en-ar08Up')
    L.screen(3,L.full(idea),gap('فِكْرَةُ الْجُنْدِيِّ أَحْمَدَ إِدْرِيسَ تَدُلُّ عَلَى ............','The soldier’s idea shows how clever he is.'))
    await L.choose('clever',L.buttons(three({ya:'الذَّكَائِ',alif:'الذَّكَاأِ',line:'الذَّكَاءِ'}),'three'),'line',{ask:[['ar-ar08Clever',{lead:300,tail:300,say:''}],'en-ar08Clever2'],wrong:'en-ar08LongNo'})
    await L.play('en-ar08Done')

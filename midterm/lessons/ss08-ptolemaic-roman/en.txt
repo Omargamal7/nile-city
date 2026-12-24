@@ -8,7 +8,7 @@ ss08AfterQ|Alexander died. Who ruled Egypt next?
 ss08AfterNo|Octavius fought at Actium, much later. Who started the state of the Ptolemies?
 ss08Done|Right. First Alexander, then the Ptolemies, then the Romans.
 ss08Fresh|The Romans treated the Egyptians badly. What did the Egyptians do?
-ss08FreshNo|Would you cheer for unfair rule and high taxes? What else could they do?
+ss08FreshNo|The rule was harsh, and the taxes were high. Would you stay quiet for ever?
 ss08FreshYes|Yes. They rose up against the Romans.
 ss08Means1|The school asks what happened because of the battle of Actium.
 ss08Strips1|Two short strips. What ended, and what did Egypt become?

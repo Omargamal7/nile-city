@@ -39,6 +39,8 @@ lesson({id:'ar01',order:101,subject:'ar',title:'Where does it land?',label:'ال
      await L.play('en-ar01Many',{before:()=>{m=mark(2,'top',{shown:false})},move:()=>L.still()?[]:[drop(m,900,1700)],cues:[[L.still()?900:1700,()=>{m.style.opacity=1}]]})
      if(!L.one('.ruName'))L.one('.pkLines').insertAdjacentHTML('beforeend',name)
      await L.play('ar-ar01Name',{lead:200,tail:300,say:''})
+     await L.play('en-ar01Kind');L.one('.pkLines').insertAdjacentHTML('beforeend',"<div class='ruName'><span lang='ar'>جَمْعُ تَكْسِيرٍ</span>a plural that changes inside</div>")
+     await L.play('ar-ar01Tb',{lead:200,tail:300,say:''})
      L.say('<b>Say which word gets the line, and why.</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'))
     })
@@ -52,9 +54,10 @@ lesson({id:'ar01',order:101,subject:'ar',title:'Where does it land?',label:'ال
     L.piece('giant',box('0 0 220 220',apple(110,122,2.05,mean)),[360,52,250,250],{shown:false})+L.piece('tiny',box('0 0 170 200',boy(80,96,1.05)),[110,170,100,118],{shown:false}),line(ate,{tap:true}))
    const turned=on=>{for(const [id,x] of [['kid',!on],['apples',!on],['giant',on],['tiny',on]])L.show(id,x);ruleKit.end(1,on?'ل':'لُ');if(on)mark(1,'top')}
    light(1);await L.choose('eat',{child:word(1),apples:word(2)},'apples',{ask:[['ar-ar01Apples',{lead:300,tail:300,say:''}],'en-ar01Eat'],wrong:'en-ar01Oops',oops:()=>turned(true)})
-   turned(false);mark(2,'top');light(2)
+   turned(false);light(2)
    await L.play('en-ar01Yes')
    await L.choose('end',L.buttons({a:'<span lang="ar">التُّفَّاحَ</span>',u:'<span lang="ar">التُّفَّاحُ</span>',i:'<span lang="ar">التُّفَّاحِ</span>'},'three'),'a',{ask:'en-ar01End',wrong:'en-ar01Top'})
+   mark(2,'top')                                       // only now: before, the word would show him the answer
    await L.play('en-ar01Done')
    L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
@@ -72,7 +75,7 @@ lesson({id:'ar01',order:101,subject:'ar',title:'Where does it land?',label:'ال
    strips:[['الصيفَ','the summer','ar-ar01Sa'],['مفعول به منصوب','the one it lands on, with its object ending','ar-ar01Sb'],['وعلامة نصبه الفتحة الظاهرة','and its sign is the small line on top','ar-ar01Sc']],
    names:['The word','Its job','Its sign'],source:'The rule and its words: your Arabic book, page 30. This sheet has no printed answers.'},
   {page:13,lines:['… وتروي الجدة قِصَصًا مُسلِّية …','٢ مفعولًا به جمعًا، وبيِّن نَوعَه:'],mean:'en-ar01Means2',
-   strips:[['قِصَصًا','stories','ar-ar01Ta'],['جمع تكسير','a plural that changes inside the word','ar-ar01Tb']],names:['The word','Which kind of plural'],source:'The kinds of plural: your Arabic book, page 30.'}
+   strips:[['قِصَصًا','stories','ar-ar01Ta'],['جمع تكسير','a plural that changes inside the word','ar-ar01Tb']],names:['The word','Which kind of plural'],source:'The kinds of plural: your Arabic book, page 30. The word has no «ال» here, so its small line is written twice.'}
  ],
  later:{page:23,lines:['… ويذاكر <u>الدروس</u> …','أعرب ما تحته خط. ٢ الدروس:'],mean:'en-ar01Later',strips:[['مفعول به منصوب','the one it lands on','ar-ar01Sb'],['وعلامة نصبه الفتحة','its sign is the small line on top','ar-ar01Ua'],['لأنه جمع تكسير','because it is a plural that changes inside','ar-ar01Ub']],names:['Its job','Its sign','Why'],source:'Your Arabic book, page 30. The sheet uses the same words on page 26.'}
 })

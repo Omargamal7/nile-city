@@ -1,12 +1,12 @@
 ar02Guess|The girl drew the paintings. The small line wants to land on top of the last word. Will it stay there?
 ar02Slide|Look at the last two letters. The line lands, it slips, and it goes below the word.
-ar02Rule|The plants have the same two letters at the end. So the line goes below again. It is called kasra.
+ar02Rule|Add these two letters, and one plant becomes many plants. When something is done to this kind of plural, the line goes below. It is called kasra.
 ar02Plants|The farmer waters the plants. Where does the line go?
 ar02Look|Look at the last two letters. The line slips off this ending.
-ar02Yes|Yes. These two letters send the line below.
+ar02Yes|Yes. This plural was made by adding the two letters, so the line goes below.
 ar02Land|The farmer watered the land. Where does the line go now?
-ar02Not|This word does not have those two letters. Here the line can stay on top.
-ar02Done|This plural ends in two special letters, so its line goes below. The land is one thing, so its line stays on top.
+ar02Not|This word did not get those two letters. Here the line can stay on top.
+ar02Done|Plants got two extra letters to become many, so the line goes below. The land did not, so its line stays on top.
 ar02Fresh|The girls read the magazines. Where does the line go on the last word?
 ar02Means|The educated person speaks different languages. Take out the plural that has its line below.
 ar02Strips|Four small parts: the word, its job, its sign, and why.

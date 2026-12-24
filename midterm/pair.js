@@ -672,7 +672,11 @@ pairScreens.day=()=>{
  const third=()=>{
   pairPaper('',pairSheet(18,'فأرسل المدير العام الهَدِيَّتَين <u>للطالبَينِ</u>'))
   pairKeep(d=>{(d.day??={}).extra=true})
-  pairNext('Done',()=>pairTo('menu'))
+  // «لِـ» stands before the word, so it is neither who did it nor who got it. The ending is the second one again.
+  pairNext('I wrote it '+icon('next',19),()=>{
+   pairNext('Done',()=>pairTo('menu'))
+   pairDo(()=>pairPlay('en-pairGiftsWhy',{before:()=>pairOne('.pkSheet,.pkLines')?.scrollIntoView({block:'nearest'})}))
+  })
   pairDo(()=>pairPlay('en-pairGifts'))
  }
  pairPaper(`<div class="pkStage pkLow">${pairFull(pairKit.pitch)}${pairPiece('cup',pairPic('cup'),[280,60,170,182])}</div>`,'<div class="pkLine pkBig" lang="ar" dir="rtl">الْكَأْس</div>')

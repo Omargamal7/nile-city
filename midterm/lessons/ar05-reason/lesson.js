@@ -1,6 +1,8 @@
 // Ask why. Book page 107. School questions: sheet pages 23, 26 and 33.
 const eat=[['أَتَنَاوَلُ','I eat','act'],['الطَّعَامَ الصِّحِّيَّ','healthy food','got'],['حِفَاظً|ا','to protect','why'],['عَلَى صِحَّتِي','my health','-']]
-const watch=[['انْتَبِهْ','watch out','act'],['إِلَى إِشَارَاتِ الْمُرُورِ','for the traffic signals','got'],['حِرْصً|ا','to take care','why'],['عَلَى سَلَامَتِكَ','of your safety','-']]
+const watch=[['انْتَبِهْ','watch out','act'],['إِلَى إِشَارَاتِ الْمُرُورِ','for the traffic signals','to'],['حِرْصً|ا','to take care','why'],['عَلَى سَلَامَتِكَ','of your safety','-']]
+// The same sentence while he picks the ending: the end of the word is not written yet.
+const watchGap=watch.map(([a,e,j])=>[a.replace('حِرْصً|ا','حِرْص|؟'),e,j])
 const visit=[['زُرْتُ','I visited','act'],['مَهْرَجَانَ الْفُنُونِ','the arts festival','got'],['حُبًّ|ا','out of love','why'],['فِي الْمُوسِيقَى','for music','-']]
 const table=L=>L.full(kitchen)+L.piece('food',lunch,[280,0,560,300])+L.piece('kid',one(boy),[96,74,180,212])+L.piece('heart',heart,[196,18,90,84],{shown:false})
 
@@ -38,7 +40,9 @@ lesson({id:'ar05',order:105,subject:'ar',title:'Ask the sentence why',label:'ا�
    L.screen(3,L.full(street)+L.piece('car',car,[474,206,150,80])+L.piece('lamp',lamp(true),[232,34,76,190])+L.piece('kid',one(boy),[120,78,180,212]),line(watch,{tap:true}))
    await L.choose('why',{act:word(0),what:word(1),why:word(2)},'why',{ask:[['ar-ar05Watch',{lead:300,tail:300,say:''}],'en-ar05Tap3'],wrong:{act:'en-ar05NoDo',what:'en-ar05NoWhat'}})
    light(2);await L.play('en-ar05Yes')
+   L.lines(line(watchGap));light(2)
    await L.choose('end',L.buttons({a:'<span lang="ar">حِرْصًا</span>',u:'<span lang="ar">حِرْصٌ</span>',i:'<span lang="ar">حِرْصٍ</span>'},'three'),'a',{ask:'en-ar05End',wrong:'en-ar05Top'})
+   L.lines(line(watch));light(2)
    await L.play('en-ar05Done')
    L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },

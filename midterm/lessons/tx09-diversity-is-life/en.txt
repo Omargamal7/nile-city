@@ -3,9 +3,9 @@ tx09Try|Bump! The boat cannot get through. Your friend saw something that you mi
 tx09S1|The text says that every person is different. Each of us has something special inside.
 tx09S2|If everyone thought the same, we could not learn anything new. So we share our ideas.
 tx09S3|When we respect the differences, we can live together in peace, like flowers in one garden.
-tx09Idea|Respect does not mean that you must agree. It means that you really listen.
+tx09Idea|The writer says that our differences are the secret of a beautiful life. So listen to each other. You do not have to agree.
 tx09Use|You drew a pitch for the school yard. Your friend drew trees. What do you do?
-tx09UseNo|Now you will never know why the trees are there. What could you learn from the other plan?
+tx09UseNo|Respect does not mean that you must agree. What could you find out about the other plan?
 tx09UseYes|Yes. The trees give shade to the players. Together you made a better plan.
 tx09Fresh|You wrote that ten and ten make two. Your friend sees that a zero is missing. What is special about her?
 tx09FreshNo|She did not agree with you this time, and that helped. What did she see?

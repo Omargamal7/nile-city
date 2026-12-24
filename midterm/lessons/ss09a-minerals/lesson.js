@@ -33,6 +33,9 @@ lesson({id:'ss09a',order:211,subject:'ss',title:'What hides under Egypt’s sand
      L.next();await link()
      L.lines(L.ar('الفوسفات')+'<p class="pkEn on">Gold: jewellery. Iron: machines. Phosphate: farm fertilizers.</p>')
      await L.play('ar-ss09aPhos',{lead:200,tail:200})
+     // The two places of the questions on the next screen.
+     L.lines(`<div class="pkLine" lang="ar" dir="rtl">منجم السكري</div><p class="pkEn on">Sukari Mine: gold, in the Eastern Desert.</p><div class="pkLine" lang="ar" dir="rtl">الواحات البحرية</div><p class="pkEn on">Bahariya Oasis: iron, in the Western Desert.</p>`)
+     await L.play('en-ss09aWhere',{tail:300})
      L.say('<b>Dig it out, then put it to work!</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await open();await link()}))
     }))

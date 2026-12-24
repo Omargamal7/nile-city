@@ -2,8 +2,8 @@ ar10Guess|Adam wrote only this: it was a different day. A year later, will he re
 ar10When|When was it, and where? Last Friday, in the village.
 ar10Story|A first line, and then the story. What happened that day?
 ar10Feel|How did it feel at the end? And who wrote it?
-ar10Miss|This is a postman's page. It has the day and the story. What does it still need?
-ar10MissNo|The time is there, in the first line. What about the place?
+ar10Miss|This is a postman's page. Read it like someone who was not there. What can you not find out?
+ar10MissNo|That is on the page. Read the lines again. What do they not tell you?
 ar10MissYes|Yes. Now we can see the place.
 ar10End|Which one is a good last line?
 ar10EndNo|That is a place. It goes at the top of the page.

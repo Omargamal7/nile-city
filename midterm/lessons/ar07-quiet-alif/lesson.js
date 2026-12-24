@@ -8,7 +8,7 @@ const sound=(L,on)=>{L.show('loud',+on);L.show('quiet',+!on);L.one('.aFirst')?.c
 
 lesson({id:'ar07',order:107,subject:'ar',title:'The alif that goes quiet',label:'هَمْزَةُ الْقَطْعِ وَأَلِفُ الْوَصْلِ',page:'ar4',
  cover:()=>box('0 0 560 300',room.replace('<svg ','<svg width="560" height="300" ')+teacher(110,170,1.05)+g(230,90,speaker)+p('M272 60 316 120M316 60 272 120','none',9,'#c9412a')),
- asks:{guess:'Will the first sound stay?',tap:'The alif that goes quiet',spell:'How to write it',fresh:'The alif that is always heard'},names:{yes:'Yes, it stays',no:'No, it goes quiet',took:'Took',osama:'Osama',book:'The book',a:'استخدمته',b:'إستخدمته',water:'The water',waste:'I waste'},
+ asks:{guess:'Will the first sound stay?',tap:'The alif that goes quiet',sign:'The small mark of “the book”',spell:'How to write it',fresh:'The alif that is always heard'},names:{line:'Below',top:'On top',yes:'Yes, it stays',no:'No, it goes quiet',took:'Took',osama:'Osama',book:'The book',a:'استخدمته',b:'إستخدمته',water:'The water',waste:'I waste'},
  listen:'“I put waw in front. If the first sound disappears, it is the quiet alif, and it has no hamza.”',
  screens:{
   async guess(L){
@@ -29,12 +29,20 @@ lesson({id:'ar07',order:107,subject:'ar',title:'The alif that goes quiet',label:
      await L.play(why);L.next(...then)
     }))
    }
-   show(listen,'ar-ar07AndListen',false,'en-ar07Quiet',['أَلِفُ الْوَصْلِ','goes quiet'],['Try another word '+icon('next',19),()=>show(ahmad,'ar-ar07AndAhmad',true,'en-ar07Stay',['هَمْزَةُ الْقَطْعِ','always heard'],['Use it '+icon('next',19),()=>L.to('use')])])
+   // Alone, the quiet alif is heard again. Its sound says where the small mark goes.
+   const alone=then=>{
+    L.screen(2,stage(L),big('<span style="color:var(--butter)">اِ</span>سْتَمِعْ','listen!'));sound(L,true)
+    L.run(async()=>{L.next();await L.play('ar-ar07Listen',{lead:300,tail:300,say:'Listen.'});await L.play('en-ar07Low');L.next('Try another word '+icon('next',19),then)})
+   }
+   show(listen,'ar-ar07AndListen',false,'en-ar07Quiet',['أَلِفُ الْوَصْلِ','goes quiet'],['Now say it alone '+icon('next',19),()=>alone(()=>show(ahmad,'ar-ar07AndAhmad',true,'en-ar07Stay',['هَمْزَةُ الْقَطْعِ','always heard'],['Use it '+icon('next',19),()=>L.to('use')]))])
   },
   async use(L){
    L.screen(3,stage(L),line(took,{tap:true}));sound(L,true)
    await L.choose('tap',{took:word(0),osama:word(1),book:word(2)},'book',{ask:[['ar-ar07Took',{lead:300,tail:300,say:''}],'en-ar07Tap'],wrong:'en-ar07Hamza'})
    light(2);sound(L,false);await L.play('ar-ar07AndBook',{say:''});await L.play('en-ar07Al')
+   sound(L,true);L.lines(big('الْكِتَابَ','the book'))
+   await L.choose('sign',L.buttons({top:'<span lang="ar">اَلْكِتَابَ</span><small>on top</small>',line:'<span lang="ar">اِلْكِتَابَ</span><small>below</small>'}),'top',{ask:[['ar-ar07Book',{lead:300,tail:300,say:'Listen.'}],'en-ar07Sign'],wrong:'en-ar07SignNo'})
+   await L.play('en-ar07SignYes')
    sound(L,true);L.lines('<div class="pkLine ruText" lang="ar" dir="rtl">اشْتَرَيْتُ حَاسُوبًا، ثُمَّ ............ فِي الدِّرَاسَةِ.</div>')
    await L.choose('spell',L.buttons({a:'<span lang="ar">اسْتَخْدَمْتُهُ</span>',b:'<span lang="ar">إِسْتَخْدَمْتُهُ</span>'}),'a',{ask:[['ar-ar07Pc',{lead:300,tail:300,say:''}],'en-ar07Spell'],wrong:'en-ar07SpellNo'})
    sound(L,false);await L.play('en-ar07Done')

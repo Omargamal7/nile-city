@@ -7,9 +7,9 @@ tx03Idea|Heroes are not born as heroes. They try, and they learn.
 tx03Use|These plants are dry, and the hose has a hole. Which plan would the hero choose?
 tx03UseNo|More water runs out of the same hole. What is the cause of the problem?
 tx03UseYes|Yes. He fixes the cause, and then he checks if it worked.
-tx03Fresh|The ball rolls through a hole in the net. Which plan would the hero choose?
-tx03FreshNo|The hole is still there. What is the cause of the problem?
-tx03FreshYes|Right. Fix the cause, then test it.
+tx03Fresh|You tied this net, but the knot opened again, and the ball rolls through. What would the hero do now?
+tx03FreshNo|One idea did not work. Is that the end? Think of what the text says.
+tx03FreshYes|Right. It did not work, so you go to another solution. That is normal for a hero.
 tx03Means1|The school asks who the real hero is.
 tx03Strips|Two parts: what he sees in a problem, and what he finds.
 tx03Means2|Now write the steps for solving a problem, in your own way.

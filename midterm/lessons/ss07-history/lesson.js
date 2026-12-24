@@ -35,7 +35,7 @@ lesson({id:'ss07',order:209,subject:'ss',title:'One crown, three big eras',label
     await L.play('ar-ss07Mena',{lead:200,tail:200})
     L.next('See the 3 kingdoms',()=>L.run(async()=>{
      L.next();await showThree()
-     L.lines(L.ar('الرخاء الاقتصادي')+'<p class="pkEn on">Old: pyramids. Middle: trade. New: strong army.</p>')
+     L.lines(L.ar('الرخاء الاقتصادي')+'<p class="pkEn on">That is the name of the middle era: the age of economic prosperity.</p>')
      await L.play('ar-ss07Mid',{lead:200,tail:200})
      L.say('<b>One united team, three big chapters!</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await join();await showThree()}))

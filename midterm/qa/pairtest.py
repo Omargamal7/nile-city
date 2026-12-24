@@ -82,7 +82,7 @@ if 'paths' in sys.argv:
  ev("home()");assert 'Play again' in page.inner_text('[data-pilot="a"]') and not ev("pairDue()")
  ev("""()=>{const Real=Date;window.Date=class extends Real{constructor(...a){super(...(a.length?a:[Real.now()+86400000]))}};home()}""")
  assert 'New challenge' in page.inner_text('[data-pilot="a"]');cl('[data-pilot="a"]')
- go(2);healthy('day');go(2);cl('.pair .pkMore');idle();healthy('gifts');cl('.pair .pkGo');assert d("d.at")=='menu' and d("!!d.day.date") and not ev("pairDue()")
+ go(2);healthy('day');go(2);cl('.pair .pkMore');idle();healthy('gifts');cl('.pair .pkGo');idle();healthy('gifts why');cl('.pair .pkGo');assert d("d.at")=='menu' and d("!!d.day.date") and not ev("pairDue()")
  cl('.navtools button:last-child');assert 'Alone' in page.inner_text('dialog') and 'job, why' in page.inner_text('dialog');cl('.x')
  print('school question, another day and notes ok')
  fresh();screen12();sentence(True);sentence();go();assert d('d.at')=='pens';task(GOODP);cl('.pair .pkGo');door();assert d("d.first.result+d.first.fresh+!!d.first.shown")=='help1false';print('one fresh task ok')
