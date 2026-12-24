@@ -35,5 +35,5 @@ function pilotNotes(){
  ${pairNotes()}${Object.values(lessons).sort((a,b)=>a.order-b.order).map(lessonNotes).join('')}
  <p>First answers stay on record across replays. A later check uses new examples on another local day.</p>
  <p>${lost?'Storage unavailable. Keep this tab open.':'Use this browser, file and player to keep progress.'}</p>
- ${pilotSmall?'':revBtn('Exam notes','midReport()')}`)
+ ${backupRow()}${pilotSmall?'':revBtn('Exam notes','midReport()')}`)
 }

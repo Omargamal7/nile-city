@@ -78,7 +78,7 @@ function midReport(){
  popup('Player '+(player+1)+' · Revision',`<h3>${m.length} tasks reviewed</h3><p>${m.filter(x=>x===1).length} right on the first try · ${m.filter(x=>x===2).length} solved with help · ${m.filter(x=>x===3).length} model answers explored</p>
  ${['ar','ss'].map(s=>revBtn(revNames[s]+' · '+revSeen(s)+' / '+revTotal(s),"modal.close();midMenu('"+s+"')")).join('')}
  <p>Open answers, writing and dictation are for practice. Arabic models are suggestions. The Social Studies answers use the school key. Book audio is computer generated.</p>
- <p>${lost?'Saving is unavailable. Keep this tab open.':'Progress and drafts stay in this browser, separately for each player.'}</p>`)
+ <p>${lost?'Saving is unavailable. Keep this tab open.':'Progress and drafts stay in this browser, separately for each player.'}</p>${backupRow()}`)
 }
 function radioMenu(back=false){
  radioBack=back?'midMenu("ar")':'home()'

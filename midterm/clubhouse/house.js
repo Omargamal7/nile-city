@@ -1,6 +1,10 @@
 // Clubhouse, missions, rooms, player outfits, calm shop, and in-game mission strip/toast.
 // Uses clubBank, clubThings, houseArt, houseGarden, revMain, revBtn.
 ;(()=>{
+ const sound=typeof clubSounds==='function'?clubSounds(()=>shelf().sound!==false):{sfx(){}}
+ // The small Lessons page holds only the games that a lesson opens. Missions of the others stay away there.
+ const here=g=>g==='*'||typeof pilotSmall==='undefined'||!pilotSmall||Object.values(lessons).some(o=>lessonGames(o).some(x=>x.game===g))||g==='kit'
+ const missions=game=>clubBank.missions(game).filter(m=>[].concat(m.game).some(here))
  let curView='home',shopCat='block',gardenCat='block',missionFilter='top',roomSlot=0,toastTimer=0
  const ROOM_INFO={
   pitch:{name:'Pitch & Kit Locker',short:'Pitch',color:'#58ba4a',slots:['Shelf left','Wall board','Corner','Trophy spot','Ball stand','Bench']},
@@ -24,7 +28,7 @@
  const countRoom=r=>[1,2,3,4,5,6].filter(i=>!!clubBank.put[r+':'+i]).length
  const countGarden=()=>Object.keys(clubBank.put).filter(k=>k.startsWith('garden:')).length
  const header=(active)=>{
-  const ready=clubBank.missions().filter(m=>m.ready).length
+  const ready=missions().filter(m=>m.ready).length
   const navBtn=(id,label,badge='')=>`<button type="button" class="hTab ${active===id?'on':''}" onclick="houseOpen('${id}')">${label}${badge?`<span class="hBadge">${badge}</span>`:''}</button>`
   return `<div class="hTop">
    ${typeof home==='function'?`<button type="button" class="hBtn hBack" onclick="home()">${typeof icon==='function'?icon('back',17):''} Learn Mode</button>`:''}
@@ -38,7 +42,7 @@
   </div>`
  }
  const renderHome=()=>{
-  const ms=clubBank.missions(),ready=ms.filter(m=>m.ready)
+  const ms=missions(),ready=ms.filter(m=>m.ready)
   const roomCounts={pitch:countRoom('pitch'),museum:countRoom('museum'),cafe:countRoom('cafe'),clinic:countRoom('clinic')}
   const wear=clubBank.wear
   const nextM=ms.filter(m=>!m.got).sort((a,b)=>(b.ready-a.ready)||((b.at/b.n)-(a.at/a.n)))[0]
@@ -73,7 +77,7 @@
   </section>`
  }
  const renderMissions=()=>{
-  const all=clubBank.missions()
+  const all=missions()
   const games=[...new Set(all.map(m=>Array.isArray(m.game)?m.game[0]:m.game))]
   let list=all.slice()
   if(missionFilter!=='top')list=list.filter(m=>[].concat(m.game).includes(missionFilter))
@@ -154,11 +158,10 @@
    <div class="hGardenBox" id="hGardenMount"></div>
    <div class="hTray">
     <div class="hFilter">
-     <button type="button" class="hChip ${tSel==='pickup'?'on':''}" onclick="houseGardenTool('pickup')">Pick up</button>
-     <button type="button" class="hChip ${!tSel?'on':''}" onclick="houseGardenTool(null)">Pet</button>
-     <button type="button" class="hChip ${gardenCat==='block'?'on':''}" onclick="houseSetGCat('block')">Blocks</button>
-     <button type="button" class="hChip ${gardenCat==='plant'?'on':''}" onclick="houseSetGCat('plant')">Plants</button>
-     <button type="button" class="hChip ${gardenCat==='animal'?'on':''}" onclick="houseSetGCat('animal')">Animals</button>
+     <button type="button" class="hChip ${!tSel?'on':''}" aria-pressed="${!tSel}" onclick="houseGardenTool(null)">Pet</button>
+     <button type="button" class="hChip ${tSel==='pickup'?'on':''}" aria-pressed="${tSel==='pickup'}" onclick="houseGardenTool('pickup')">Pick up</button>
+     <span class="hBar" aria-hidden="true"></span>
+     ${[['block','Blocks'],['plant','Plants'],['animal','Animals']].map(([k,l])=>`<button type="button" class="hChip hCat ${gardenCat===k?'on':''}" aria-pressed="${gardenCat===k}" onclick="houseSetGCat('${k}')">${l}</button>`).join('')}
     </div>
     <div class="hTrayItems">${all.length?all.map(t=>{
      const left=clubBank.left(t.id),on=tSel===t.id
@@ -195,6 +198,8 @@
 
  window.houseOpen=(view='home')=>{
   if(curView==='garden'&&view!=='garden')houseGarden.destroy()
+  // The same screen drawn again stays where he was, down the page and along the rows of buttons.
+  const same=view===curView&&document.querySelector('.house'),top=same?scrollY:0,along=same?[...document.querySelectorAll('.house .hFilter,.house .hTrayItems')].map(e=>e.scrollLeft):[]
   if(view!==curView)roomSlot=0
   curView=view
   const html=view==='missions'?renderMissions()
@@ -204,6 +209,7 @@
    :ROOM_INFO[view]?renderRoom(view)
    :renderHome()
   revMain('house',html)
+  if(same){document.querySelectorAll('.house .hFilter,.house .hTrayItems').forEach((e,i)=>{e.scrollLeft=along[i]||0});if(view!=='garden')scrollTo(0,top)}
   // Bind clickable doors inside clubhouse SVG
   document.querySelectorAll('.house [data-go]').forEach(el=>{
    const go=()=>houseOpen(el.dataset.go)
@@ -212,7 +218,8 @@
   })
   if(view==='garden'){
    const mount=document.getElementById('hGardenMount')
-   if(mount)houseGarden.mount(mount,msg=>{const n=document.getElementById('hGardenNote');if(n)n.textContent=msg;houseRefreshTray()})
+   if(mount)houseGarden.mount(mount,msg=>{const n=document.getElementById('hGardenNote');if(n)n.textContent=msg;houseRefreshTray()},sound.sfx)
+   if(same)scrollTo(0,top)
   }
  }
  window.houseRefreshTray=()=>{
@@ -226,12 +233,12 @@
  window.houseGardenTool=t=>{houseGarden.select(t);document.querySelectorAll('.hTray .hChip,.hTray .hTrayBtn').forEach(b=>b.classList.remove('on'));houseOpen('garden')}
  window.housePickSlot=(r,i)=>{roomSlot=i;houseOpen(r)}
  window.houseCloseSlot=r=>{roomSlot=0;houseOpen(r)}
- window.houseClaim=id=>{clubBank.claim(id);houseOpen('missions')}
- window.houseBuy=id=>{clubBank.buy(id);houseOpen('shop')}
+ window.houseClaim=id=>{if(clubBank.claim(id))sound.sfx('coin');houseOpen('missions')}
+ window.houseBuy=id=>{if(clubBank.buy(id))sound.sfx('craft');houseOpen('shop')}
 
  // Compact strip for the bar above a game: max 40px tall, 170px wide.
  window.houseStrip=game=>{
-  const ms=clubBank.missions(game).filter(m=>!m.got)
+  const ms=missions(game).filter(m=>!m.got)
   if(!ms.length)return ''
   ms.sort((a,b)=>(b.ready-a.ready)||((b.at/(b.n||1))-(a.at/(a.n||1)))||((b.daily?1:0)-(a.daily?1:0)))
   const m=ms[0]
@@ -248,12 +255,16 @@
    const parts=[]
    if(what.coins>0)parts.push(`+${what.coins} coins`)
    if(what.row>=2)parts.push(`${what.row} in a row!`)
-   msg=parts.join(' · ');tone=what.row>=2?'gold':''
+   if(what.fast)parts.push('Right! Read it slowly to earn coins')
+   msg=parts.join(' · ');tone=what.row>=2&&!what.fast?'gold':''
   }else if(what.event==='claim')msg='Got your reward!'
   else return
   if(!msg)return
   let el=document.getElementById('houseToast')
   if(!el){el=document.createElement('div');el.id='houseToast';el.className='houseToast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.append(el)}
+  // Under the bars at the top, so that the way back, the mission and the Lesson button stay free.
+  const bar=[...document.querySelectorAll('.matchbar,.scene .intop,.scene .pre')].filter(x=>x.offsetParent).pop(),frame=document.querySelector('#room:not([hidden]) iframe,.pkRoom iframe')
+  el.style.top=Math.max(8,Math.round((frame?frame.getBoundingClientRect().top+50:bar?bar.getBoundingClientRect().bottom+4:8)))+'px'
   el.textContent=msg;el.className=`houseToast on ${tone}`
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el?.classList.remove('on')},2000)
  }
@@ -262,7 +273,7 @@
  if(typeof clubBank!=='undefined'&&clubBank.on){
   clubBank.on(what=>{
    houseToast(what)
-   if(typeof rView!=='undefined'&&rView==='house'&&what.event!=='put'&&what.event!=='wear'){
+   if(typeof rView!=='undefined'&&rView==='house'&&document.querySelector('.house')?.offsetParent&&what.event!=='put'&&what.event!=='wear'){
     const coin=document.querySelector('.house .hCoins span');if(coin)coin.textContent=clubBank.coins
     if(curView==='missions'||curView==='home')houseOpen(curView)
    }

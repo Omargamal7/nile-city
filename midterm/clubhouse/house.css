@@ -18,7 +18,7 @@
 .house .hDoor,.house .hGardenGo{cursor:pointer}
 .house .hDoor:focus-visible,.house .hGardenGo:focus-visible{outline:3px solid #ffdb58}
 .house .hShine{animation:hPulse 1.8s ease-in-out infinite}
-@keyframes hPulse{50%{transform:translate(500px,54px) scale(1.1)}}
+@keyframes hPulse{50%{transform:translate(500px,58px) scale(1.1)}}
 .house .hRoomRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .house .hRoomBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--rc,#79e2c1);border:2.5px solid #172e4d;border-radius:14px;padding:8px 4px;box-shadow:0 3px 0 #172e4d;font:700 13px/1.1 Fredoka,system-ui,sans-serif}
 .house .hRoomBtn span{font-family:Nunito,system-ui,sans-serif;font-size:12px;font-weight:800}
@@ -31,6 +31,8 @@
 .house .hFilter{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .house .hChip{border:2.5px solid #172e4d;background:#fffdf7;border-radius:18px;padding:6px 12px;font:700 13px/1 Fredoka,system-ui,sans-serif;min-height:44px}
 .house .hChip.on{background:#172e4d;color:#fffdf7}
+.house .hChip.hCat.on{background:#ffdb58;color:#172e4d}
+.house .hBar{align-self:stretch;width:2.5px;background:#172e4d33;margin:4px 3px;flex:0 0 auto}
 .house .hMissions{display:grid;gap:10px}
 .house .hMCard{background:#fffdf7;border:2.5px solid #172e4d;border-radius:16px;padding:12px;box-shadow:0 3px 0 #172e4d;display:grid;gap:6px}
 .house .hMCard.hReady{background:#fff5c2;box-shadow:0 0 0 3px #ffdb58,0 4px 0 #172e4d}
@@ -89,7 +91,7 @@
 /* In-game compact mission strip (<= 40px high, <= 170px wide) */
 .houseStrip{display:inline-flex;align-items:center;gap:6px;max-width:170px;max-height:40px;height:34px;padding:0 10px;border-radius:17px;border:2px solid #172e4d;background:#fffdf7;color:#172e4d;font:700 12px/1 Nunito,system-ui,sans-serif;overflow:hidden;white-space:nowrap}
 .houseStrip.ready{background:#ffdb58}
-.houseStrip .hsTitle{overflow:hidden;text-overflow:ellipsis;max-width:96px}
+.houseStrip .hsTitle{white-space:normal;line-height:1.1;min-width:0;max-width:96px;text-align:left;overflow-wrap:normal}
 .houseStrip .hDots{gap:3px;flex-shrink:0}
 .houseStrip .hDots i{width:8px;height:8px;border-width:1.5px}
 /* Top non-blocking toast (gone after 2s, zero pointer events) */
