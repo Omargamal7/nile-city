@@ -31,10 +31,11 @@ The id is the folder name up to the first dash. Every voice key starts with the 
 - Weather is a short time (a day, a week, a month). Climate is a long time (a season, a year). Never write “many years”.
 
 ## What lesson.js gives you
-`lesson({id, order, subject:'ss'|'ar', title, label, page, cover, asks, names, listen, screens, school, later})`
+`lesson({id, order, subject, title, label, page, cover, asks, names, listen, screens, school, later})`
 
 | Field | What it is |
 |---|---|
+| `subject` | a subject key from the pack's `pack.json`: `'ar'`, `'ss'`, and also `'ma'` or `'sc'` once that subject is listed there |
 | `title`, `label`, `cover` | English title, Arabic name from the book, and a function that returns one SVG (560 by 300) |
 | `page` | the exam page it belongs to, such as `'ss5'` |
 | `screens` | the screens by name. The first one opens the lesson. Each is `async name(L){…}` |

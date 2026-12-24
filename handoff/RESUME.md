@@ -3,7 +3,7 @@
 For an agent who has never seen the conversation. Updated on 24 December 2026: all 37 lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 26).
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
-**Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Claude works on the branch `cli/project-thread-l1r68d`.
+**Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Who holds which branch: the table below.
 
 ## Goal
 The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
@@ -41,6 +41,7 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
    **Repaired on 24 December:** 214 Arabic lesson lines were recorded again. The voice had lost the vowel of a doubled letter, or read a joining alif as a long a (`tools/README.md`, “voice”). The owner heard الصَّيْفَ and said it is right. The other 213 went live at his word before anybody listened: only software checked them. The exam pages, the coach and the word list were not recorded again: about 100 of those lines have the same fault.
 4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
 5. The child tries the lessons, on his own devices, and again on another day.
+6. **Science and Maths explanations are plans, not lessons.** 28 for Science, 36 for Maths, checked against the books on 24 December: `handoff/games-plan/grade-5-science-explanation-plan.md` and `grade-5-math-explanation-plan.md`. The app can hold them. Don't build them before the owner says go. Open: which cloud numbers the school accepts (end of the Science plan).
 
 ## Exact next step
 The review list of 24 December is finished: `handoff/review/check-decisions.md`, fourth round, says what was changed, what was not real and what was left out. **Don't start another review.** `git log` says the rest.
@@ -58,6 +59,8 @@ The review list of 24 December is finished: `handoff/review/check-decisions.md`,
 |---|---|---|
 | `main` | | **Everything.** The owner asked for the merge on 23 December, 22:38 Cairo. Start new work from here |
 | `cli/project-thread-l1r68d` (pull request 13) | Claude | Lessons and games apart. Merged into `main` |
+| `docs/grade5-science-math-explanations` (pull request 14) | another tool | The two plans for Science and Maths explanations. Merged into `main` |
+| `cli/project-thread-sb10uk` | Claude | The two plans checked and corrected. Waits for the owner's yes before the merge |
 | `cli/project-thread-7okg92` (pull request 15) | Claude | The Arabic lesson lines recorded again |
 | `cli/project-thread-dj7p8n` (pull requests 2 and 8 to 12) | Claude | Merged into `main` |
 | `antigravity/…` (three, deleted on 24 December at the owner's request) | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
