@@ -1,0 +1,2 @@
+.S-puddle #sun{background:transparent;border:0;border-radius:50%;cursor:pointer}
+.S-puddle #sun.pkLit:before{border-radius:50%}
