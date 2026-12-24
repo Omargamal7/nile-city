@@ -10,6 +10,8 @@ School evidence: Grade 5 updates.json contains Oct 15 exam U1 all+U2L1–3; Oct 
 ## Teaching contract
 One concept per visual explanation, as long as the idea needs (owner, 24 December; this replaces three screens and two minutes): (1) an unscored puzzle/guess; (2) learner manipulates the model and sees the cause; (3) a new case, one fresh retry after a mistake, then a visual explanation. Next-day recall. Matching game door only after source-verified school questions. No quiz rewards in Learn Mode. Existing games are thematic hooks, not proof of Maths implementation. All computations below are source-number teaching demonstrations or explicitly proposed variants, not school-provided keys.
 
+**New cases:** the questions for the child (Try, Fresh, Another day) in `handoff/explanations/` win over the ones in this plan, because some here repeat the example that was just explained.
+
 ## 36 explanations covering all 46 textbook lessons
 
 | ID and title | Source | A01 | Puzzle → visual change → new case | Misconception / game hook |

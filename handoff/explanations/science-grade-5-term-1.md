@@ -14,7 +14,9 @@
 - **Go on:**
   1. He holds a heavy bag in the picture, and the inner muscle stands out. → “Feel your own arm. Bend it hard: the inside is hard and the outside is soft.”
   2. The two muscles as two teams in a rope pull: one pulls, the other lets go. If both let go, the arm hangs. If only one could pull, the arm would bend once and never come back. → “A muscle can only pull. So you need a second one to pull the arm back.”
-- **Try:** You stretch your arm to stop a ball. Which muscle contracts? → The outer one. The inner one relaxes.
+- **Try:** You throw a ball, and your arm goes straight. Which muscle contracts? → The outer one. The inner one relaxes.
+- **Fresh:** You bring a glass of water to your mouth. Which muscle contracts now? → The inner one, because the arm bends.
+- **Another day:** Why does your arm need two muscles? → A muscle can only pull. One bends the arm, the other stretches it again.
 - **Not this:** Muscles push bones. They only pull.
 - **School words:** muscle, contract, relax, joint
 - **Source:** M7, M11 · A3
@@ -28,7 +30,9 @@
   1. He tries the joints of a player one by one. Elbow: one direction. Shoulder: around. → “Look where you can bend: shoulders, elbows, wrists, fingers, waist, knees and ankles. Not every joint moves the same way.”
   2. The cushion fades away: the two bones touch and wear out. It comes back: they slide smoothly. → “Without cartilage, the bones would rub and wear out.”
   3. The body as a building: the bones are its frame. → “Bones hold you up. They also protect soft parts, like your brain and your heart.”
-- **Try:** Which joint can turn all the way around, the elbow or the shoulder? → The shoulder. The elbow bends in one direction only.
+- **Try:** You wave, and only your hand moves. Where do the bones meet there, and what lies between them? → At the wrist, a joint. Cartilage lies between them.
+- **Fresh:** You type on a keyboard. Which joints bend the most? → The joints in your fingers.
+- **Another day:** What is a joint, and what does cartilage do? → A joint is where two bones meet. Cartilage is a cushion, so they don't rub.
 - **Not this:** Every joint can turn in every direction. It depends on the joint.
 - **School words:** joint, cartilage, support, protect
 - **Source:** M9, M10 · A4–5
@@ -42,7 +46,9 @@
   1. He touches the ribs. The heart and lungs sit behind them like birds in a cage. → “Take a deep breath and touch your chest. You can feel many thin bones, side by side.”
   2. One long stiff bone: the player cannot bend. He swaps it for many small connected bones: the player bends forward, back, left and right. → “Your backbone holds you up like a pillar. It can bend, because it is many small bones joined together.”
   3. All the parts join. → “All these bones together are your skeleton. It gives your body its shape.”
-- **Try:** Why can your back bend if the backbone is made of bone? → It is many small connected bones, not one long bone.
+- **Try:** A goalkeeper stops a hard shot with his chest. Which bones keep his heart and lungs safe? → The ribs.
+- **Fresh:** You bend down to tie your shoes. Which part of the skeleton lets you do that, and how? → The backbone. It is many small connected bones.
+- **Another day:** Name three parts of the skeleton and the job of each. → Skull: brain. Ribs: heart and lungs. Backbone: holds the body up and bends.
 - **Not this:** The backbone is one stiff bone.
 - **School words:** skeleton, skull, ribs, backbone
 - **Source:** M13 · A6
@@ -56,7 +62,9 @@
   1. He lines up a human arm and a dog's front leg. The elbow lights up in both. → “A dog has an elbow too. It is higher up from the ground than you think.”
   2. The muscles light up on all three. One pulls, and the leg moves. → “In every one of them, a muscle gets short and pulls a bone.”
   3. Extra, from the book's camel pages (M18–19): a camel steps on soft sand, and its toe bones spread wide. → “The camel's toes spread out, so its feet don't sink. And its hump is not water, it is fat: stored energy.”
-- **Try:** Where is a dog's elbow? → In its front leg, higher up from the ground.
+- **Try:** A cat jumps onto a wall. What moves its legs? → Its muscles. They contract and pull the bones, as in your legs.
+- **Fresh:** Two animals have back legs of the same shape, but one has much longer bones in them. Which one is probably better at jumping? → The one with the longer bones, like the rabbit.
+- **Another day:** What is the same in a dog's leg and in your arm? What is different? → Both have bones, joints and muscles that pull. The shape and the length are different.
 - **Not this:** Animals move in a completely different way from people.
 - **School words:** backbone, joints, limbs, mechanism
 - **Source:** M15 · A7–10
@@ -72,7 +80,9 @@
   1. A thermometer stands beside the wheel. Warm: the stem gets tall, the leaves spread, the flowers open. Cold: the plant starts to wither. → “Warm weather makes it grow. Cold weather makes it stop.”
   2. He opens the dry brown fruit: seeds fall out. Next year's plant grows from one of them. → “A plant doesn't just dry up and end. It leaves seeds, and the cycle starts again.”
   3. The same wheel with a tomato. → “Other plants have a yearly cycle too. Look for the same steps.”
-- **Try:** Put in order: fruit, sprout, flower. → Sprout, flower, fruit.
+- **Try:** A pumpkin plant dried up in winter. Its seeds are still in the soil. What can happen when it gets warm? → The seeds sprout, and new plants grow.
+- **Fresh:** A plant has open flowers but no fruit yet. What comes next, and what will be inside? → The fruit, with seeds inside.
+- **Another day:** Tell the whole year of a plant, from seed to seed. → Seed, sprout, stem and leaves, flower, fruit, withering, new seeds.
 - **Not this:** The plant died, so its life is finished. The seeds carry it on.
 - **School words:** sprout, bloom, fruit, wither, yearly cycle
 - **Source:** M21, M25 · A11–12
@@ -88,7 +98,9 @@
   3. A map: flamingos and ducks fly to Egypt. → “Some birds do something else. They travel to a warmer place for the winter. That is migration.”
   4. The two side by side: stay still, or travel. → “Hibernation means staying still. Migration means moving away.”
   5. Extra, from the book's desert pages (M26): the fennec fox with its huge ears. → “This fox gets rid of heat through its big ears. Warm blood goes there, and the wind cools it.”
-- **Try:** Flamingos and ducks do something else. Why do they come to Egypt in winter? → Egypt is warm. This is called migration.
+- **Try:** You can't find a single snake in a cold winter. Where is it probably, and why? → Still in the soil or between rocks, to save energy. That is hibernation.
+- **Fresh:** One animal lies still in its hole all winter. Another flies to a warm country. What do we call each one? → The first is hibernation, the second is migration.
+- **Another day:** What is the difference between hibernation and migration? → Hibernation: staying still to save energy. Migration: moving to a warmer place.
 - **Not this:** The lizard is dead, or it flew away. It is hiding and saving energy.
 - **School words:** temperature, active, hibernation, migration, conserve energy
 - **Source:** M23, M25 · A13–16 · the word “migration” is in A and in the Chapter 2 model answers
@@ -105,7 +117,9 @@
   2. The embryo grows: one part goes down as a root, another goes up as a stem with leaves. → “This tiny part becomes the roots, the stem and the leaves.”
   3. The cotyledons get smaller while the plant gets bigger. → “The new plant has no leaves to make food yet. So it eats the starch first.”
   4. → “When a seed sprouts, we call it germination.”
-- **Try:** We test the cotyledon again some days after it sprouted. Now there is little blue-black. Why? → The new plant used up the starch.
+- **Try:** A worm has eaten the tiny plant inside a bean. The two big halves are still there. Can it still become a plant? → No. The embryo is the part that becomes the new plant. The rest is only its food.
+- **Fresh:** You put iodine on a piece of food, and it turns blue-black. What is in the food? → Starch.
+- **Another day:** Name the two important parts inside a bean, and the job of each. → The embryo becomes the new plant. The cotyledons store its food.
 - **Not this:** The whole bean turns into the plant. Most of it is stored food.
 - **School words:** embryo, cotyledon, starch, iodine solution, germination
 - **Source:** M29, M33 · A17
@@ -120,6 +134,8 @@
   2. An unfair race: one player starts closer to the goal and also has better shoes. → “He won, but why? You can't tell, because two things were different.”
   3. He pours too much water into cup A, until it covers the beans. A warning shows. → “Careful, not too much. The seeds must still touch the air.”
 - **Try:** Cup A is wet and warm. Cup B is dry and cold. Is this a fair test of water? → No. Two things changed, so you can't know which one mattered.
+- **Fresh:** Two cups, one wet and one dry, in the same place. But there are beans in one and other seeds in the other. Is it fair? → No. The kind of seed changed too.
+- **Another day:** How would you test if a seed needs water? → Two cups with everything the same. Only one gets water.
 - **Not this:** Change everything at once to see more. Then you learn nothing.
 - **School words:** germinate, condition to change, conditions to keep the same
 - **Source:** M31–33 · A18–20
@@ -132,7 +148,9 @@
 - **Go on:**
   1. He guesses why the bean under the water doesn't sprout: too cold, no food, or no air? The first two are the same in both cups, so they fall away. → “It has water, it is warm, and it has its own food inside. The only thing missing is air.”
   2. The bean comes out of the water and sits on wet cotton. → “Wet cotton gives it both: water below and air above.”
-- **Try:** What did we change in this test? → Only the air. Water, warmth and light stayed the same.
+- **Try:** A pot of seeds is so full of water that they lie deep under it for days. Why might they not sprout? → They get no air.
+- **Fresh:** Your friend's wet cotton has turned into a small lake, and the beans are covered. What should he do? → Pour water off until the beans touch the air, and keep the cotton wet.
+- **Another day:** Why does a seed under water not sprout, although it has water? → It is alive and needs air too.
 - **Not this:** More water is always better.
 - **School words:** air, submerged, germinate
 - **Source:** M35, M39 · A21
@@ -146,7 +164,9 @@
   1. He forgets the box at first: the fridge is dark, the warm cup is in the light. Two things differ, and the test turns red. → “Now two things are different, light and temperature. So the test isn't fair.”
   2. He puts the box on, but flat on the table: the air is shut out. He lifts it on small blocks. → “Leave a gap, so the air can get in. Now only the temperature is different.”
   3. → “In this test the cold seed didn't start. Seeds need the right warmth.”
-- **Try:** Why is there a box over the warm cup? → To make it as dark as the fridge.
+- **Try:** A farmer puts beans into soil that is as cold as a fridge. He waters them well. What will probably happen? → They won't sprout. It is too cold.
+- **Fresh:** A warm cup has wet cotton. The cup in the fridge has dry cotton. Is this a fair test of temperature? → No. The water is different too.
+- **Another day:** In the test with the fridge, why does the box over the warm cup have a gap? → It must be dark like the fridge, but the seeds still need air.
 - **Not this:** The box keeps the bean warm. It is only there for the darkness.
 - **School words:** appropriate temperature, brightness, compare
 - **Source:** M37, M39 · A22–25
@@ -160,7 +180,9 @@
   1. The results of the three tests come together in a table. Each row has one “no”, and each “no” gives no sprout. → “No water: nothing. No air: nothing. Too cold: nothing.”
   2. A line in the middle: before the sprout, and after it. Water, air and warmth stand on the left. Sunlight and fertilizer stand on the right. → “To start, it needs three things. To grow big and strong, it needs sunlight and fertilizer too.”
   3. Extra, from the book's pages on old seeds (M50): wheat seeds in a dry tomb. → “These seeds are over three thousand years old, and there is still starch inside. In the dry air they never started to grow.” Do not say that they would still sprout: the book does not say it.
-- **Try:** Wet cotton, a warm room, but a dark box. Does the bean sprout? → Yes. It does not need light to start.
+- **Try:** Wet cotton, a warm room, but a dark box with a gap for air. Does the bean sprout? → Yes. It doesn't need light to start.
+- **Fresh:** Dry cotton, a warm room, fresh air and a lot of sun. Does it sprout? What would you change? → No. Give it water.
+- **Another day:** Name the three things a seed needs to start, and two things that help it later. → Water, air, the right temperature. Later sunlight and fertilizer.
 - **Not this:** A seed needs sunlight or fertilizer to sprout. Those help later, when it grows.
 - **School words:** water, air, appropriate temperature, germination
 - **Source:** M41, M42 · A26–27
@@ -176,7 +198,9 @@
   1. He takes the box off after a week. The two plants stand side by side: he compares the color of the leaves, then the thickness of the stem. → “Look at the leaves first, dark green or yellowish. Then look at the stem, thick or thin.”
   2. Why was it a fair test? Water, air, warmth and fertilizer are the same on both cards. → “Only the sunlight was different.”
   3. Back to the bean in the dark box from the last chapter: it sprouted. Now the same bean a week later: pale and thin. → “A seed can start in the dark. But a plant can't grow strong in the dark.”
-- **Try:** A plant is tall, thin and yellowish. What did it miss? → Sunlight.
+- **Try:** Your friend's plant stands in a dark hall. He waters it every day, but it is long and yellowish. What should he change? → Put it in the light.
+- **Fresh:** He gives it more water instead. Will that help? → No. Sunlight was missing, not water.
+- **Another day:** What does a plant do with sunlight? → It makes its own food and grows strong.
 - **Not this:** A taller plant is always a healthier plant.
 - **School words:** sunlight, stem, leaves, seedling
 - **Source:** M45, M49 · A28
@@ -191,7 +215,9 @@
   2. Both pots stand in the same sun. → “Same sun, same water, same warmth. Only the fertilizer is different.”
   3. Three helpers beside the plant: water, sun, fertilizer. He takes the sun away, and the plant weakens although it has fertilizer. → “Fertilizer is like a supplement. It helps, but it can't do the job of the sun.”
   4. Extra, from the book's Nile pages (M51): a flood spreads dark mud over the fields. → “Long ago, the Nile brought new mud every year. It was full of nutrients, like natural fertilizer.”
-- **Try:** A plant has fertilizer but no sunlight. Will it grow strong? → No. It still needs the sun.
+- **Try:** A field has enough sun and water, but few nutrients are left in its soil. What can the farmer add? → Fertilizer.
+- **Fresh:** Plant A had fertilizer and sun. Plant B had no fertilizer and stood in the shade. A grew better. Was it the fertilizer? → You can't know. Two things were different.
+- **Another day:** What does fertilizer give a plant, and what can it not replace? → Nutrients. It can't replace sunlight or water.
 - **Not this:** Fertilizer can do the job of sunlight.
 - **School words:** fertilizer, nutrients, absorb
 - **Source:** M47, M49 · A29–31
@@ -208,7 +234,9 @@
   2. He puts a finger under each flower. One has a small bump, like a tiny luffa. → “Don't look at the color, both are yellow. Look under the petals: is there a swelling?”
   3. He shakes the male flower, and yellow powder falls. → “That powder is pollen. We will need it for the fruit.”
   4. → “Pumpkins do the same. Both kinds of flower grow on one plant.”
-- **Try:** You see a flower with no swelling under it. Male or female? → Male.
+- **Try:** You look into a pumpkin flower. In the middle there is a stamen full of yellow powder. Can this flower turn into a pumpkin? → No. It is a male flower. Only a female one can.
+- **Fresh:** You can't see inside, but there is a small swelling under the petals. Which flower is it? → A female one.
+- **Another day:** How can you tell a male luffa flower from a female one? → Male: stamen with pollen. Female: pistil, and a swelling at the base.
 - **Not this:** All flowers in the world are only male or only female. This is about plants like luffa and pumpkin.
 - **School words:** stamen, pollen, pistil, petal, sepal
 - **Source:** M53, M54, M63 · A32
@@ -223,8 +251,11 @@
   2. He names the parts as he uses them: eyepiece, objective lenses, stage, knob, reflector. → “You look through the eyepiece. The slide lies on the stage.”
   3. He turns the reflector: the dark view gets bright. → “Put it in a bright place, but never in direct sunlight.”
   4. The wrong way: he looks in and turns the lens down. It hits the glass and cracks it. → “If you move it down while you look in, you can't see the glass. So move it away.”
-  5. Low and high side by side: a wide, bright picture and a narrow, darker one. → “First find it with low power. Then change to high power to see more.”
-- **Try:** The eyepiece is 10× and the objective is 40×. How big does it look? → 10 × 40 = 400 times.
+  5. Two numbers stand on the lenses, 10× and 10×. They multiply: 100. → “Eyepiece times objective. So it looks a hundred times bigger.”
+  6. Low and high side by side: a wide, bright picture and a narrow, darker one. → “First find it with low power. Then change to high power to see more.”
+- **Try:** The eyepiece is 10× and the objective is 40×. How many times bigger does it look? → 10 × 40 = 400 times.
+- **Fresh:** You can choose a 4× or a 40× objective. Which one first, and why? → 4×. The view is wide and bright, so you find things easily.
+- **Another day:** Why do you move the lens away while you look in? → So it can't hit the glass and break it.
 - **Not this:** Start with the strongest lens. Its view is narrow and dark, so it is hard to find anything.
 - **School words:** eyepiece lens, objective lens, stage, reflector, adjustment knob, magnification
 - **Source:** M56–59 · A33–34
@@ -237,23 +268,27 @@
 - **Go on:**
   1. The letter F lies on the stage. In the view it stands on its head and points the other way. → “Look at the letter. Up is down, and left is right.”
   2. The pollen is at the left edge of the view. He tries to bring it to the middle: he pushes the slide left, and the pollen goes right, into the middle. → “It looks strange at first. Just push the opposite way.”
-- **Try:** You want the pollen to move up in the view. Which way do you push the slide? → Down.
+- **Try:** The pollen is at the top edge of the view. Which way do you push the slide to bring it to the middle? → Up. Then the pollen goes down in the view.
+- **Fresh:** It is at the right edge now. Which way? → To the right. Then the pollen goes left.
+- **Another day:** What does a microscope do to the picture, and what does that mean for your hands? → It turns it upside down and swaps left and right. So move the slide the opposite way.
 - **Not this:** The microscope is broken.
 - **School words:** upside down, reversed, prepared slide
 - **Source:** M57 · A33–34
 
 ### S5-3 · Why does a fruit grow?
-- **Idea:** No pollen, no fruit.
+- **Idea:** In the luffa: no pollen, no fruit.
 - **Guess:** “Two female flowers, both inside bags. We put pollen on one. Which one grows a fruit?”
 - **Show:** He opens one bag, puts pollen on the pistil and closes it. Days run. That flower's base swells into a fruit with seeds. The other turns yellow and falls off.
-- **Say:** “Pollen on the pistil is called pollination. After that, the base becomes a fruit with seeds inside.”
+- **Say:** “Pollen on the pistil is called pollination. In the luffa, the base then becomes a fruit with seeds inside.”
 - **Go on:**
   1. Before the flowers open, he puts a bag on each. A bee comes and can't get in. → “The bag keeps the bees out. So we decide which flower gets pollen.”
   2. He puts the bag back on after the pollen. → “Both flowers have a bag again. Only the pollen was different.”
   3. Outside: a bee visits a male flower, gets yellow powder on its body and flies to a female flower. → “Bugs like bees do this job. They carry the pollen from flower to flower.”
   4. The circle closes: the fruit opens, seeds fall, and a new plant grows. → “Inside the fruit are seeds. They grow into new plants.”
-- **Try:** Who carries the pollen in a real garden? → Bugs like bees.
-- **Not this:** Pollen is a seed. The seeds are made inside the fruit, after pollination.
+- **Try:** A luffa garden has many flowers, but no bees come and nobody brings pollen. What happens to the female flowers? → They turn yellow and fall off. No luffas grow.
+- **Fresh:** Someone puts pollen on another male flower. Will a luffa grow there? → No. The pollen must reach the pistil of a female flower.
+- **Another day:** Tell the way from a luffa flower to its seeds. → Pollen reaches the pistil, the base swells into a fruit, seeds are made inside.
+- **Not this:** Pollen is a seed. The seeds are made inside the fruit, after pollination. And don't say “no plant makes fruit without pollen”: this test shows it for the luffa only.
 - **School words:** pollination, pistil, swelling, fruit, seeds
 - **Source:** M61–63 · A35–36
 
@@ -270,7 +305,9 @@
   3. → “After that come youth, adulthood and old age.”
   4. The line of one life ends in a new baby, and a second line starts. → “Parents have children, and life goes on. That is called reproduction.”
   5. A baby plant and a kitten join the line. → “All living things grow. They get bigger, stronger and more complex.”
-- **Try:** What comes after childhood? → Youth, then adulthood, then old age.
+- **Try:** Someone is very small and needs help with food, care and everything else. Which stage is it? → Infancy.
+- **Fresh:** A baby has grown. Now it walks, talks and will soon go to school. Which stage is it in? → Childhood.
+- **Another day:** Name the five stages in order. → Infancy, childhood, youth, adulthood, old age.
 - **Not this:** Growing only means getting taller. The body also gets stronger and more complex.
 - **School words:** infancy, childhood, youth, adulthood, old age, growth
 - **Source:** M65 · A37–38
@@ -284,7 +321,9 @@
   1. He compares a boy with his mother and a girl with her father, one feature at a time. → “A boy can look like his mother. A girl can look like her father.”
   2. He marks what is the same and what is different. → “Some things are the same, and some are not. That is normal in every family.”
   3. The parents hold, feed and protect the small child. → “Parents also take care of their children until they grow up.”
-- **Try:** A girl's hair is like her father's. What do we say? → She inherited that feature from her father.
+- **Try:** A boy has his father's nose and his mother's hair. Where do his features come from? → From both. He inherited them.
+- **Fresh:** A girl looks a lot like her father and only a little like her mother. Can that be? → Yes. Children inherit features from both, and every family is different.
+- **Another day:** Why do children look like their parents? → They inherit features from their father and mother.
 - **Not this:** A child is a copy of one parent.
 - **School words:** inherit, features, similarities
 - **Source:** M67, M70 · A39, A41 · use a drawn family, never real people
@@ -300,6 +339,8 @@
   3. Exercise: the heart beats, and the muscles get stronger from training to training. → “Moving makes your heart and your muscles stronger.”
   4. He plans one day for a player and puts in all three. → “Now you are the coach. What do you change in your own day?”
 - **Try:** Your friend eats well and sleeps well but never moves. What is missing? → Proper exercise.
+- **Fresh:** Another friend trains and sleeps enough, but eats only sweets. What is missing? → A healthy diet.
+- **Another day:** Name the three things for healthy growth, and what each one does. → Food gives nutrients. In sleep the body is built. Exercise makes heart and muscles stronger.
 - **Not this:** A lot of one can replace the others.
 - **School words:** healthy diet, enough sleep, proper exercise, nutrients
 - **Source:** M69 · A40–44
@@ -315,7 +356,9 @@
   1. Newborn kittens, very small, but already with the face of a cat. → “They are tiny, but they already look like their father and mother.”
   2. A kitten, a chick and a small fish: which one drinks milk from its mother? → “Cats feed their babies with their own milk.”
   3. → “Every kitten has a father and a mother. Making new life is called reproduction, and it keeps cats on Earth.”
-- **Try:** Is a dog like a cat or like a fish here? → Like a cat. It gives birth to babies.
+- **Try:** A dog has puppies. Do they hatch, or are they born as babies? → They are born as babies, like kittens.
+- **Fresh:** A camel gives birth. Is it like a cat or like a fish here? → Like a cat.
+- **Another day:** How does a mother cat look after her kittens? → She carries them inside her, cleans them after birth and feeds them milk.
 - **Not this:** All animals are born the same way. Some hatch from eggs.
 - **School words:** give birth, reproduction, mother's milk
 - **Source:** M73, M77 · A45
@@ -329,7 +372,9 @@
   1. An egg close up: something moves inside, the egg opens, and a very small fish swims out. → “The baby comes out of the egg by itself. That is hatching.”
   2. Cat and fish side by side. The cat stays with a few babies. The eggs of the fish lie in open water. → “The cat keeps her babies inside her body until they are born. The fish leaves its eggs in the water.”
   3. → “So it needs many eggs. Then enough of them grow up.”
-- **Try:** Where do the eggs of a fish grow? → In the water, not inside the mother.
+- **Try:** A frog lays eggs too. What do we call it when the young come out? → Hatching.
+- **Fresh:** Think of a fish that lays only three eggs in open water and swims away. What could go wrong? → Maybe none of the young survive.
+- **Another day:** Why does a fish lay so many eggs? → So that many small fish can survive in the open water.
 - **Not this:** The water is safe, so she lays many. It is the other way round.
 - **School words:** hatch, hatching, survive
 - **Source:** M75, M79 · A45–47 · the numbers in the picture are only a picture, not a fact
@@ -341,9 +386,11 @@
 - **Say:** “Reproduction keeps the species going. Nature reserves protect the animals, so they can pass on life.”
 - **Go on:**
   1. He fills a table: cat, chicken, fish. How are they born? Where do they live? Who is like them? → “A dog is like a cat: it gives birth. A duck is like a chicken: it lays eggs on land.”
-  2. Two groups grow. He puts new animals in: camel, snake, frog. → “Ask one question: does it give birth, or does it lay eggs?”
+  2. Two groups grow. He puts the dog and the duck in the right one. → “Ask one question: does it give birth, or does it lay eggs?”
   3. The map of Egypt: Ras Mohammed and the White Desert light up. → “Egypt has nature reserves too. There the animals are protected, so there can be more of them.”
-- **Try:** Camel, snake, cat, frog: who lays eggs? → The snake and the frog. The camel and the cat give birth.
+- **Try:** People want to build where a rare animal has its babies. What can the country do, and why? → Make it a nature reserve, so the animals can safely pass on life.
+- **Fresh:** Camel, snake, frog: who lays eggs, and who gives birth? → The snake and the frog lay eggs. The camel gives birth.
+- **Another day:** What are nature reserves for? → They protect animals, so the species doesn't disappear.
 - **Not this:** A nature reserve is a zoo or a fun park.
 - **School words:** species, preserve, nature reserve
 - **Source:** M77–79 · A47–49 · Egypt's examples: Ras Mohammed and the White Desert
@@ -353,16 +400,19 @@
 ### S8-1 · Is it sunny or cloudy?
 - **Idea:** Cut the sky into 8 parts and count the covered ones.
 - **Guess:** “There are some clouds over the pitch. Is this a sunny day or a cloudy day?”
-- **Show:** A sky with 8 blocks. He adds clouds one by one, and the count goes up. From 0 to 6 the sign says sunny. At 7 it changes to cloudy. He adds rain: the sign says rain, whatever the count is.
-- **Say:** “Zero to six parts covered is sunny. Seven or eight is cloudy, but if it rains, we say rain.”
+- **Show:** A sky with 8 blocks. He adds clouds one by one, and the count goes up. From 0 to 6 the sign says sunny. At 7 it changes to cloudy. He adds rain: the sign says rain. He adds snow: the sign says snow. The count doesn't matter then.
+- **Say:** “Zero to six parts covered is sunny. Seven or eight is cloudy, but rain is rain and snow is snow.”
 - **Go on:**
   1. A sky that is half covered. Is it cloudy? The counter shows 4. → “Four of eight parts are covered. By this rule it is still sunny.”
   2. Two skies beside each other, 6 and 7. → “The change comes between six and seven.”
-  3. White clouds and dark clouds. → “Look at the color too. On a rainy day the clouds look different.”
-- **Try:** Five parts are covered, and it is raining. What is the weather? → Rain.
+  3. Two parts covered and rain. Two parts covered and snow. → “When it rains or snows, you don't count. We call it rain or snow.”
+  4. White clouds and dark clouds. → “Look at the color too. On a rainy day the clouds look different.”
+- **Try:** **No marked question yet.** The books disagree on the numbers, so nothing is graded until the teacher has answered. For now only a talk: “Look out of the window. Think of the sky in 8 parts. How many are covered?” Nothing is right or wrong.
+- **Fresh:** **None yet,** for the same reason.
+- **Another day:** **None yet,** for the same reason.
 - **Not this:** One cloud makes a cloudy day.
 - **School words:** cloud cover, sunny, cloudy
-- **Source:** M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. Ask the teacher before this one is used**
+- **Source:** M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers before the teacher has answered**
 
 ### S8-2 · Which way are the clouds going?
 - **Idea:** To see something move, compare it with something that stands still.
@@ -374,7 +424,9 @@
   2. Three pictures, 15 minutes apart. The cloud is left of the tower, above it, then right of it. → “Look again every fifteen minutes. Now you can see which way it goes.”
   3. He takes a passing car as his fixed point: the result makes no sense. → “Choose something that never moves: a building, a tree, a tower.”
   4. Rain clouds stand west of the pitch, then above it. → “The weather travels with the clouds. What is in the west now can be here later.”
-- **Try:** Can you check it from a moving car? → No. You are moving too, so you have no fixed point.
+- **Try:** A cloud is west of a palm tree. Fifteen minutes later it is above the tree. Where will it probably be after fifteen more minutes? → East of the tree.
+- **Fresh:** You watch the clouds from the pitch. What is a better fixed point, the flagpole or a bird? → The flagpole. It doesn't move.
+- **Another day:** How do you find out which way the clouds are going? → Choose something that stands still, find west and east, and look again every 15 minutes.
 - **Not this:** Clouds always go west to east everywhere. It is the usual pattern in places like Egypt and Japan.
 - **School words:** reference point, compass, west, east, wind
 - **Source:** M83, M85 · A50–52
@@ -390,7 +442,9 @@
   3. He adds the wind. → “A forecast puts two things together: how the clouds move, and the wind.”
   4. Clouds in the east instead. → “These clouds have already passed. They usually move away from us.”
   5. Extra, from the book (M89): weather radar shows where it rains right now and how hard. → “Radar sees the rain itself. It helps to tell the next one to three hours.”
-- **Try:** There are no clouds in the west. What do you expect? → Sunny weather for a while.
+- **Try:** This morning the clouds were far away in the west. This evening's picture shows them much closer. What do you tell your team? → The weather will probably get worse.
+- **Fresh:** The clouds are above us now, and there are none in the west behind them. What will probably come next? → Clearer weather, when these clouds have moved on to the east.
+- **Another day:** Which two things does a weather forecast put together? → The movement of the clouds and the wind.
 - **Not this:** A forecast is a promise. It tells what will probably happen.
 - **School words:** satellite image, weather forecast, predict
 - **Source:** M87 · A53
@@ -407,7 +461,9 @@
   2. Two beakers again. In the covered one the dots can't get out. → “The lid keeps the vapor in. So there is more water left.”
   3. Three switches on the puddle: warmth, sun, wind. Each one makes the dots faster. → “Now you know why shirts dry fast on a hot, windy day.”
   4. A cool day with no sun: it still dries, only slowly. → “It doesn't need to boil. It just takes longer.”
-- **Try:** Your team shirt is wet. Where does it dry faster, in the sun or in the shade? → In the sun.
+- **Try:** Two wet towels hang in the shade. One place is windy, the other is still. Which towel dries first? → The one in the wind.
+- **Fresh:** A cup of water stands in a cool room for a week, with no sun on it. Now there is less water. Where did it go? → Into the air, as water vapor. It only took longer.
+- **Another day:** What is evaporation, and what makes it faster? → Water at the surface turns into invisible vapor. Heat, sun and wind make it faster.
 - **Not this:** The water is gone for ever, or it must boil first.
 - **School words:** evaporation, water vapor, invisible, surface
 - **Source:** M93, M97 · A54–55
@@ -422,7 +478,9 @@
   2. The dots from the last lesson float in the air. They touch the cold glass, slow down and join into a drop. → “Remember the vapor you couldn't see? Here it comes back.”
   3. An arrow in two directions: water to vapor, vapor to water. → “Warm it, and water becomes vapor. Cool it, and vapor becomes water.”
   4. Extra, from the book's Nile pages (M102): a cold night in the desert, small drops on a plant. → “The desert gets cold at night. Then drops form on the plants, and small animals drink them.”
-- **Try:** On a cold morning the window is foggy. Why? → Water vapor in the room cooled on the cold glass.
+- **Try:** On a cold morning the window is foggy inside. Why? → Water vapor in the room cooled on the cold glass.
+- **Fresh:** A can from the fridge gets wet. A can from the cupboard stays dry. Why? → Only the cold can cools the vapor in the air into drops.
+- **Another day:** What is the difference between evaporation and condensation? → Evaporation: water becomes vapor. Condensation: vapor cools and becomes water.
 - **Not this:** The glass is sweating, or the water came through it.
 - **School words:** condensation, water vapor, cool
 - **Source:** M95, M97 · A56–57
@@ -433,12 +491,15 @@
 - **Show:** He follows one drop. The sun warms the sea, and the drop goes up as vapor. It cools into a cloud, falls as rain, runs down a river and is back in the sea.
 - **Say:** “The sun lifts water up, the cold sky turns it into clouds, and rain brings it back. It never stops.”
 - **Go on:**
-  1. Stop one, the sea: the sun is on, and vapor rises. He switches the sun off, and the journey stops. → “The heat of the sun starts everything. This is evaporation.”
-  2. Stop two, high in the sky: it is cold, and the vapor turns into tiny drops. → “High up it is cold. The vapor turns back into water and makes clouds. This is condensation.”
-  3. Stop three, the land: rain falls, and rivers carry it to the sea. → “Rain falls on the land, and the river takes it home.”
-  4. He takes one piece out, for example the rain. The circle stops, and the river dries up. → “Every step needs the one before it.”
-  5. Extra, from the book's Nile pages (M103): the rain that falls on the high mountains of Ethiopia runs down to Egypt. → “The water of the Nile comes from far away. It is part of the same journey.”
-- **Try:** What starts the journey up into the sky? → The heat of the sun.
+  1. Stop one, the sea: the sun warms it, and vapor rises. He turns the sun down: less and less vapor rises, but a little still does. The clouds slowly get thinner. → “The heat of the sun drives the journey. With less heat it gets slower, but it doesn't stop at once.”
+  2. The vapor again, close up, as in the puddle lesson. → “Water turns into vapor at the surface. This is evaporation.”
+  3. Stop two, high in the sky: it is cold, and the vapor turns into tiny drops. → “High up it is cold. The vapor turns back into water and makes clouds. This is condensation.”
+  4. Stop three, the land: rain falls, and rivers carry it to the sea. → “Rain falls on the land, and the river takes it home.”
+  5. He takes one piece out, for example the rain. The river gets lower, day by day. → “Every step needs the one before it.”
+  6. Extra, from the book's Nile pages (M103): the rain that falls on the high mountains of Ethiopia runs down to Egypt. → “The water of the Nile comes from far away. It is part of the same journey.”
+- **Try:** You are at the beach and see a cloud. Where could its water have been before? → In the sea. It evaporated and cooled into a cloud.
+- **Fresh:** A drop is in a river now. What are its next two stops? → The sea, then up into the air as vapor.
+- **Another day:** Draw the journey of water, and write evaporation and condensation in the right places. → Sea, vapor (evaporation), clouds (condensation), rain, river, sea.
 - **Not this:** New water is made every time it rains. It is the same water, changing its state.
 - **School words:** water cycle, evaporation, condensation, rain, river
 - **Source:** M99–101 · A58–62

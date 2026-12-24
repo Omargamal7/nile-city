@@ -14,7 +14,9 @@ midterm/packs/g5t1/lessons/ss01-location/
 
 The id is the folder name up to the first dash. Every voice key starts with the id. **The model to copy is `ss03b-daynight/`.** It is complete and it passes every check. Read all of it first.
 
-## The method
+**Science or Maths?** They are taught in English and have no school question or exam page. Read “Science and Maths: English only” first. Where it differs from the rest of this file, it wins for these two subjects.
+
+## The method (Arabic and Social Studies)
 1. **Pure explanation,** never a new game. At most three screens, about two minutes, one idea. If a lesson needs two ideas, make two folders (`ss07a-…`, `ss07b-…`).
 2. **Puzzle, change, use.** Screen 1: a small real situation and his own guess, not marked. Screen 2: he does something (turns, steps back, moves, adds) and sees why. Screen 3: a new case, where a wrong idea leads to a visible wrong result.
 3. **One wrong tap on screen 3 means one fresh task,** then the lesson goes on. Never a third task. He must never get stuck.
@@ -36,18 +38,19 @@ The id is the folder name up to the first dash. Every voice key starts with the 
 | Field | What it is |
 |---|---|
 | `subject` | a subject key from the pack's `pack.json`: `'ar'`, `'ss'`, and also `'ma'` or `'sc'` once that subject is listed there |
-| `title`, `label`, `cover` | English title, Arabic name from the book, and a function that returns one SVG (560 by 300) |
-| `page` | the exam page it belongs to, such as `'ss5'` |
+| `title`, `label`, `cover` | English title, Arabic name from the book (Science and Maths: a short English name), and a function that returns one SVG (560 by 300) |
+| `page` | the exam page it belongs to, such as `'ss5'`. Leave it out if there is none |
+| `steps` | how many steps the lesson has, for the dots at the top. Leave it out for three |
 | `screens` | the screens by name. The first one opens the lesson. Each is `async name(L){…}` |
-| `school` | the school questions, `{page, lines, hear, mean, intro, strips:[[Arabic, English, 'ar-key'],…], names, source}`. The first goes strip by strip. In the next ones he writes first |
-| `later` | one question for another day, same fields |
+| `school` | the school questions, `{page, lines, hear, mean, intro, strips:[[Arabic, English, 'ar-key'],…], names, source}`. The first goes strip by strip. In the next ones he writes first. Leave it out if the lesson has no school question |
+| `later` | one question for another day, same fields. It comes from the day after he finished |
 | `asks`, `names`, `listen` | plain words for the adult's notes |
 
 Inside a screen, `L` has:
 
 | Call | What it does |
 |---|---|
-| `L.screen(n, stage, work)` | draws screen n (1 to 3): a picture of 560 by 300, and what stands under it |
+| `L.screen(n, stage, work)` | draws step n (1 to 3, or up to `steps`): a picture of 560 by 300, and what stands under it |
 | `L.full(svg)`, `L.piece(id, svg, [x,y,w,h], {shown:false})` | the background, and a piece that can move. x is its middle |
 | `L.play('en-key', {before, move, cues, lead, tail})` | plays a line and shows its words. `move` gives `[element, frames, from ms, to ms]`. `cues` gives `[ms, function]`. A move ends where a cue puts it |
 | `L.run(async()=>{…})` | a step that “Again” and “Slower” repeat. Set the start position in `before` |
@@ -60,6 +63,32 @@ Inside a screen, `L` has:
 | `L.to(name)`, `L.finish()` | the next screen, and the end (the school question opens) |
 
 A line without a recording runs in silence for about as long as it takes to say. So a lesson can be built and checked before Claude records it.
+
+## Science and Maths: English only
+A Learn Mode lesson in English, with no exam page, no school question and no Arabic. **The model to copy is `midterm/packs/sample/lessons/sc02-learn-only/`.** The test plays it. The text of every lesson is in `handoff/explanations/`: take it from there, and check it with the page in **Source**.
+
+**What is different**
+| | Arabic and Social Studies | Science and Maths |
+|---|---|---|
+| Length | at most three screens, about two minutes | as long as the idea needs, one change in each step. `steps` says how many |
+| Language | English that leads to a school answer in Arabic | English only. No `ar.txt`, and `label` is English |
+| `page` and `school` | yes | leave both out, until the school gives a real question and its answer |
+| Ends with | the school question on paper | his own use of the idea. `L.finish()` goes back to the menu |
+
+**The steps, from the entry in `handoff/explanations/`**
+1. **Guess:** `L.choose(…, {free:true})`. Nothing is marked.
+2. **Show and Say,** then each step of **Go on** as its own screen. He moves or changes one thing in each. Steps marked “Extra” may be left out.
+3. **Try:** a new case, marked. Its answer or its numbers may not stand in any step before.
+4. **Fresh:** only after a wrong tap (`L.data.run.wrong`). One other case, then the lesson goes on. Never a third.
+5. **Another day:** the field `later`, with English in `strips` and `en-` voice keys. The app offers it from the day after he finished, once. He writes his answer without choices, then sees ours.
+
+**Rules that stay:** no coins, no score, nothing marked except Try and Fresh, “Again” and “Slower” on every step, and he never gets stuck.
+
+**To switch a subject on:** add it to `subjects` in the pack's `pack.json`, with its `groups`. `pages` may be `[]`.
+
+**Cloud numbers (Science S8-1): no marked question** until the teacher has said which numbers count. The books disagree: see the table at the end of `handoff/games-plan/grade-5-science-explanation-plan.md`. The lesson may explain the rule of page 81, with rain and snow before any count.
+
+**Not started:** no Science or Maths lesson is built. The owner says when.
 
 ## Build and check
 ```sh
