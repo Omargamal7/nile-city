@@ -1,0 +1,19 @@
+.S-towels{position:absolute;inset:0;overflow:hidden;background:#9eb0bd;user-select:none;perspective:900px}
+.S-towels .twPlate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+.S-towels .twShadeVeil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,44,64,0.22) 0%,rgba(34,52,72,0.12) 60%,rgba(26,42,60,0.18) 100%);pointer-events:none}
+.S-towels .twLayer{position:absolute;inset:0;pointer-events:none}
+.S-towels .twLayer svg{width:100%;height:100%;display:block}
+.S-towels .twShadow{position:absolute;top:30%;width:21%;height:48%;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,rgba(20,30,44,0.26) 0%,rgba(20,30,44,0.08) 62%,transparent 76%);transform-origin:50% 0%;pointer-events:none;will-change:transform}
+.S-towels .twShadowL{left:19.5%}
+.S-towels .twShadowR{left:62.5%}
+.S-towels .twItem{position:absolute;top:23.2%;width:25.4%;height:57.6%;transform-origin:50% 8%;transform-style:preserve-3d;will-change:transform}
+.S-towels .twItem svg{width:100%;height:100%;display:block;overflow:visible}
+.S-towels .twLeft{left:16.2%}
+.S-towels .twRight{left:58.4%}
+.S-towels .twWetLayer{will-change:opacity}
+.S-towels .twWindBand{position:absolute;width:32%;height:11%;pointer-events:none;opacity:0;will-change:transform,opacity}
+.S-towels .twWindBand svg{width:100%;height:100%;display:block;overflow:visible}
+.S-towels .twVapor{position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;pointer-events:none;opacity:0;will-change:transform,opacity}
+.S-towels .twVapor svg{width:100%;height:100%;display:block}
+.S-towels .twRibbon{position:absolute;top:24.8%;width:5.4%;height:18%;pointer-events:none;transform-origin:50% 4%;will-change:transform}
+.S-towels .twRibbon svg{width:100%;height:100%;display:block;overflow:visible}
