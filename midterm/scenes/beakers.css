@@ -1,0 +1,4 @@
+/* The beakers scene. The camera is the whole picture, so moving closer costs the tablet no redrawing. */
+.S-beakers{background:#d6c3a4}
+.S-beakers .bkCam{position:absolute;inset:0;will-change:transform}
+.S-beakers button.pkPiece{background:none;border:0;padding:0;box-shadow:none;cursor:pointer}

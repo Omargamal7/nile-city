@@ -1,0 +1,4 @@
+/* The puddle scene. The camera is the whole picture: it moves closer by scaling, which a tablet does without redrawing. */
+.S-puddle{background:#5a9247}
+.S-puddle .pdCam{position:absolute;inset:0;transform-origin:51.8% 74%;will-change:transform}
+.S-puddle button.pkPiece{background:none;border:0;padding:0;box-shadow:none;cursor:pointer}
