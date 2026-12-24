@@ -55,7 +55,7 @@ The review list of 24 December is finished: `handoff/review/check-decisions.md`,
 | Branch | Who | What |
 |---|---|---|
 | `main` | | **Everything.** The owner asked for the merge on 23 December, 22:38 Cairo. Start new work from here |
-| `cli/project-thread-dj7p8n` (pull requests 2 and 8 to 11) | Claude | Merged into `main` |
+| `cli/project-thread-dj7p8n` (pull requests 2 and 8 to 10) | Claude | Merged into `main` |
 | `antigravity/social-studies`, `antigravity/clubhouse`, `antigravity/games-plan` | Antigravity | Finished and joined, with corrections. The plan: `handoff/games-plan/` |
 | `chatgpt/arabic-texts`, `chatgpt/lesson-check`, `chatgpt/games` | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |
 | `gemini/text-check`, `gemini/missions`, `gemini/facts` | Gemini | Finished and joined. Findings: `handoff/checks-texts/` and `handoff/built/facts.md` |
