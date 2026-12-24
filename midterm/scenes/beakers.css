@@ -1,0 +1,29 @@
+.S-beakers{position:absolute;inset:0;overflow:hidden;background:#b9d4df;user-select:none}
+.S-beakers .bkWorld{position:absolute;inset:0;transform-origin:41% 34%;will-change:transform}
+.S-beakers .bkPlate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+.S-beakers .bkLayer{position:absolute;inset:0;pointer-events:none}
+.S-beakers .bkLayer svg{width:100%;height:100%;display:block}
+.S-beakers .bkWinPane{position:absolute;left:51.78%;top:13.66%;width:31.78%;height:45%;overflow:hidden;pointer-events:none}
+.S-beakers .bkWinDusk{position:absolute;inset:0;background:linear-gradient(180deg,#f59e0b 0%,#e26748 56%,#4c3b68 100%);opacity:0;will-change:opacity}
+.S-beakers .bkWinNight{position:absolute;inset:0;background:linear-gradient(180deg,#0c1b3b 0%,#1a3363 72%,#263d6e 100%);opacity:0;will-change:opacity}
+.S-beakers .bkWinNight svg{width:100%;height:100%;display:block}
+.S-beakers .bkRoomDusk{opacity:0;mix-blend-mode:soft-light;will-change:opacity}
+.S-beakers .bkRoomNight{opacity:0;will-change:opacity}
+.S-beakers .bkSunLight{opacity:0.76;mix-blend-mode:screen;will-change:opacity}
+.S-beakers .bkCoolRoom{opacity:0}
+.S-beakers .bkDaysHud{position:absolute;top:12px;left:12px;display:flex;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(24,47,78,0.78);border:2px solid rgba(255,253,244,0.88);opacity:0;pointer-events:none;will-change:opacity;z-index:6}
+.S-beakers .bkDayDot{width:16px;height:16px;border-radius:999px;background:rgba(255,253,244,0.28);border:1.5px solid #fffdf4;position:relative;overflow:hidden}
+.S-beakers .bkDayDotFill{position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 35% 32%,#fffde0,#ffce3d 70%,#e69110);transform:scale(0);will-change:transform,opacity;opacity:0}
+.S-beakers .bkBeaker{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 6px 10px rgba(32,18,6,0.22))}
+.S-beakers .bkBeaker svg{width:100%;height:100%;display:block;overflow:visible}
+.S-beakers .bkWaterGrp{will-change:transform}
+.S-beakers .bkFog{will-change:opacity}
+.S-beakers .bkLidShadow{position:absolute;left:5.2%;top:79.8%;width:21%;height:6%;border-radius:999px;background:radial-gradient(circle,rgba(32,18,6,0.34),transparent 72%);pointer-events:none;z-index:2;will-change:opacity}
+.S-beakers .bkLidBtn{padding:0;background:none;border:0;display:grid;place-items:center;will-change:transform,opacity;z-index:4}
+.S-beakers .bkLidBtn:before{inset:4px!important;border-radius:16px!important}
+.S-beakers .bkLidBtn:focus-visible{outline:4px solid #ffce1f;outline-offset:2px}
+.S-beakers .bkLidInner{width:100%;height:100%;display:block;transform-origin:50% 42%;will-change:transform}
+.S-beakers .bkLidInner svg{width:100%;height:100%;display:block;overflow:visible}
+.S-beakers .bkVaporLayer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.S-beakers .bkDot{position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;opacity:0;will-change:transform,opacity}
+.S-beakers .bkDot svg{width:100%;height:100%;display:block}
