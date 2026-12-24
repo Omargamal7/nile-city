@@ -13,6 +13,7 @@ Never reuse a number. A ZIP cannot contain its own SHA-256, so each one is writt
 | 23 | 23 Dec 2026 | All 37 lessons of both revision sheets, with their recordings. Learn Mode sorted into groups. The findings of ChatGPT (25 lessons) and Gemini (12 texts) are answered. Six ZIP parts | An adult listens to the new Arabic, a try on the real devices, and the owner's decision about the games | Below the table |
 | 24 | 23 Dec 2026 | All 15 games repaired, each with a picture that shows why. Lessons open their games. Clubhouse, block garden, shop and 88 missions. One backup for everything. The games' explanations checked against the books. Six ZIP parts | One listening page (339 recordings and the sounds of the games), a try on the real devices, the child's trial | Below the table |
 | 25 | 24 Dec 2026 | The merged list of five reviews is worked through: 30 lessons ask better questions, all 15 games fit the phone, backups are safe. The website opens with 11 MB instead of 111 MB, saves itself and works without internet. GitHub tests everything before it publishes. Six ZIP parts | The owner says yes or no to four Arabic wording changes, the listening page, a try on the real devices, the child's trial | Below the table |
+| 26 | 24 Dec 2026 | The four Arabic wording changes, with the owner's yes. The website goes on saving by itself after a lost download. Six ZIP parts | The listening page, a try on the real devices, the child's trial | Below the table |
 
 After ZIP 20, on 23 December 2026, the same files went to the private GitHub repo, on the branch `checkpoint-20` (merged into `main` and deleted on 23 December), together with `handoff/tools/` and the corrected instruction files. No new ZIP was made.
 
@@ -91,4 +92,17 @@ Extract all six parts into the same folder. Tested: extracted into an empty fold
 | `Nile-City-Full-Game.html` | `141f5b75f33a4880515903a3c5694448a58c08e2e151dcb385c294f4f0ebe7b3` |
 | `Nile-City-Lessons.html` | `001e700f032d44377130c679cade724fa2e5be3df2f1a0db01231bc1a6521b3e` |
 
-After Checkpoint 25 only the website changed: `midterm/web/offline.js` now asks again when a download is lost (before, one lost recording stopped the saving until the game was opened again), and `midterm/qa/webtest.py` tests that. The one-file games in the checkpoint are the same.
+## Checkpoint 26
+
+Extract all six parts into the same folder. Tested: extracted into an empty folder, all files matched MANIFEST.csv, and the build gave the same two pages.
+
+| File | SHA-256 |
+|---|---|
+| `Nile-City-Checkpoint-26-part-1-of-6.zip` | `4ea26317c611275323b30bd611eb78d9edb66f0d8944f37c1522e57b5f2f7ada` |
+| `Nile-City-Checkpoint-26-part-2-of-6.zip` | `a903df5b1d4e9e0dd20974e401884e349e1a8097fea3515ce409b9ae14ffdb63` |
+| `Nile-City-Checkpoint-26-part-3-of-6.zip` | `6db590f3ff238b8ed4ba0ee0e29ebc45cf672c7858d93e8476e55cb545a09501` |
+| `Nile-City-Checkpoint-26-part-4-of-6.zip` | `d0f0f75a8e01fc64020ea2fea86cd32b9221299e0bb8bee3db6def8c8e9c7cb7` |
+| `Nile-City-Checkpoint-26-part-5-of-6.zip` | `56f370b2a7f3a57055e86e0865605580e1f890b0413c883bb627c8079c26ce33` |
+| `Nile-City-Checkpoint-26-part-6-of-6.zip` | `b8e10c331577fa92e2511a1f63d045ff5598f91f844a4a40ef9a5de6438d41b7` |
+| `Nile-City-Full-Game.html` | `e2b28cb2d00c9db36607504f7b1b7785665337323328a2904d4f251c63d0e167` |
+| `Nile-City-Lessons.html` | `118966dec5b8424892ef2551fb103ceb440e573f9bc10061fb403bcd5cd2aabc` |

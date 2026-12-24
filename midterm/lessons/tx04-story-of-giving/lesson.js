@@ -10,9 +10,9 @@ course({id:'tx04',order:114,title:'Can a river make a shirt?',label:'حِكَا�
   cues:[[200,L=>{L.show('gap',0);L.show('cotton',1)}],[1300,L=>L.show('wet',1)],[2700,L=>L.show('thread',1)]]},
  scene:L=>L.full(river),
  story:[
-  {art:tree(60,108,1.1,'#2fae5b')+flower(130,118,'rose',.8)+tree(204,110,1,'#1f9d63')+tree(520,108,1.1,'#2fae5b'),line:'en-tx04S1',say:'ar-tx04S1',words:[['النِّيلُ الْعَذْبُ','the fresh Nile'],['شَاطِئُهُ الْأَخْضَرْ','its green bank']]},
+  {art:tree(60,108,1.1,'#2fae5b')+flower(130,118,'rose',.8)+tree(204,110,1,'#1f9d63')+tree(520,108,1.1,'#2fae5b'),line:'en-tx04S1',say:'ar-tx04S1',words:[['الْبَحْرُ الْفَيَّاضُ','the overflowing sea'],['الْقُدُسُ','pure and blessed']]},
   {art:farmer(296,116,.85)+cotton(372,130,.8)+bottle(244,146,.6),line:'en-tx04S2',say:'ar-tx04S2',words:[['السَّاقِي النَّاسَ','he gives people water'],['وَمَا غَرَسُوا','and what they planted']]},
-  {art:loom(456,122,.8),line:'en-tx04S3',say:'ar-tx04S3',words:[['الْمِنْوَالُ','the loom'],['لِمَا لَبِسُوا','for what they wore']]}
+  {art:loom(456,122,.8),line:'en-tx04S3',say:'ar-tx04S3',words:[['الْمِنْوَالُ لِمَا لَبِسُوا','the loom for what they wore'],['وَالْمُنْعِمُ بِالْقُطْنِ الْأَنْوَرْ','he gives the whitest cotton']]}
  ],idea:'en-tx04Idea',
  use:{stage:L=>L.full(river+mud+tree(90,112,1.1)+tree(470,112,1.1)),ask:'en-tx04Use',buttons:{mud:'The dark mud of the river',tins:'The hot sun'},right:'mud',wrong:'en-tx04UseNo',yes:'en-tx04UseYes'},
  fresh:{stage:L=>L.full(field+garden),ask:'en-tx04Fresh',buttons:{many:'It has many colours',sky:'It has just rained there'},right:'many',wrong:'en-tx04FreshNo',yes:'en-tx04FreshYes'},

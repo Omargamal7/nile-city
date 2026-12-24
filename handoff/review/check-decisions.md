@@ -67,7 +67,7 @@ Claude (two chats), ChatGPT, Gemini, Dot and Antigravity looked at the whole gam
 | G12, G13, G17, G18, G21 to G23, G27, G29, G30, G32, G34, G37, G40, G43, most of G20 and G45 | Changed (pull request 10) | Everything fits on the phone. Arabic inside English keeps its direction. Joined letters stay joined |
 | G5 | Changed (pull request 10) | The website opens with 11 MB, saves itself and works without internet. Test: `midterm/qa/webtest.py` |
 | G26 | Changed (pull request 10) | GitHub runs `midterm/qa/before_publish.sh` before it publishes |
-| G10, G35, T4, tx11 in T25 | Written, **waits for the owner's yes** | Arabic wording. One open pull request, and the listening page |
+| G10, G35, T4, tx11 in T25 | Changed (pull request 12) | Arabic wording, after the owner's yes on 24 December, 04:19 Cairo |
 | G31 | No change | The buttons under the map do the same job at 44 px and more |
 | G28 | Changed (pull request 10) | The skeleton is a little bigger on the phone, so its tap areas grow with it |
 | G38 | Not found any more | The Lessons file lists only the games that are in it |
