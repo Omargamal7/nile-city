@@ -65,7 +65,7 @@ Everything else is shared, and Claude changes it. If the engine lacks something,
 The owner has chosen the games that come later (25 December). **Don't build them, and don't name them in a lesson.** The column “Its game” is there so that things look alike: what he meets in the lesson, he meets again in the game. So give these their final look in the two kits: the lizard and the year wheel (Before the Cold), the bean, cup and plot (Sprout Lab), both luffa flowers and the bee (Flower Switch), the cat, the fish and its eggs (Pond Night), the satellite sky (Forecast FC), water, vapor and cloud (Drop Factory), the number line that can stand upright (River Sonar), the place-value chart (Point Shifter), tenth and hundredth blocks (Load Line), the balance and the missing piece (Mystery Sack), the two jumpers on one line (Twin Ferries), the cut rectangle and the long bar (Cut and Pack), the bar that is cut finer (Twin Zoom), the fence around a sum (Bracket Bot). Which lesson belongs to which game is Claude's reading of the owner's list.
 
 ## How to work
-1. A small copy, because the computer has little free space (about 60 MB):
+1. A small copy, because the computer has little free space (about 140 MB with the build):
 ```sh
 git clone --depth 1 --filter=blob:none --sparse -b cli/project-thread-sb10uk https://github.com/Omargamal7/nile-city.git ~/nile-lessons
 cd ~/nile-lessons
