@@ -1,41 +1,19 @@
 # Brief for Antigravity: the moving scenes for Science and Maths
 
-You bring 66 written explanations to life, 29 for Science and 37 for Maths, in Nile City, a learning game that runs in the browser. The words are finished and the owner approved them on 24 December. **Your part is how they look and move.**
+Nile City is a learning game for a ten-year-old that runs in the browser. 66 explanations are written, 29 for Science and 37 for Maths. **You make the pictures and the movement. How they look is your decision.**
 
-## Lessons and animations are apart
-The owner's rule (25 December, 00:18 Cairo): “from the beginning separate the lessons from the animation for future lesson switch.”
-- **A lesson** is a file with words, numbers and questions: `lesson.json`. Claude writes it. You read it and never change it.
-- **A scene** is a file with pictures and movement: `midterm/scenes/<scene>.js`. You make it. It contains no sentence, no question and no right answer, and it knows no lesson.
+Think rich, modern and 3D: light, real materials, depth, a moving camera, weight. Choose the technique yourself: SVG, CSS 3D, canvas, WebGL, painted pictures, a library such as Three.js. Don't copy the flat look of the older lessons. A child should want to touch it, and with the sound off he should still see why the thing happens.
 
-Next year another lesson uses your scene with other numbers. So a scene must work for **every sensible setting**, not only for the first lesson. The full rules and the exact form: `midterm/scenes/README.md`.
+## Lessons and animations stay apart
+- **A lesson** is `lesson.json`: words, numbers and questions. Claude writes it.
+- **A scene** is `midterm/scenes/<scene>.js`: pictures and movement. You make it.
 
-## Why you
-The owner's words (25 December, 00:14 Cairo): “out of all the models, the anti-gravity have like more 3D, richer, modern looking graphics”. So **don't copy the flat drawings of the older lessons.** Make scenes with depth: light and shadow, real materials (glass, water, soil, wood, metal), a camera that comes closer, several layers that move at different speeds, weight and bounce when something lands. A child of ten should want to touch it.
+A scene holds no sentences and no right answer, and it takes its numbers from its settings, so that another lesson can use it later. The form is in `midterm/scenes/README.md`, with a small working example.
 
-The look serves the idea. In every step the eye goes to the **one thing that changes**. Nothing else moves for decoration at that moment.
+## Start with five scenes
+Two lessons are written: the puddle (`sc91`: `puddle`, `beakers`, `towels`) and adding decimals (`ma07`: `columns`, `hundred-squares`). Make these five, open a pull request into `main` and show the owner. When the owner likes the style, go on with the rest as their lesson files arrive.
 
-## First two, then stop
-1. The five scenes that the two finished lesson files ask for. **`sc91`, the puddle:** `puddle`, `beakers`, `towels`. **`ma07`, adding decimals:** `columns`, `hundred-squares`. The table below says what each one must be able to do. They set the style for all others.
-2. Push, open the pull request, attach the pictures and a short screen recording of both lessons, and **stop. The owner looks at the style.**
-3. After the owner's yes, go on without stopping, one lesson at a time, whenever its `lesson.json` is there. Claude writes the other 64 files in this order and reuses your scenes wherever they fit. Science: chapters 9, 8, 5, 3, 4, 2, 1, 6, 7. Maths: MA16, MA28, MA17, MA18, MA22, then the rest in order. Do one Science lesson, then one Maths lesson.
-
-One agent. No parallel agents unless the owner says yes.
-
-## Your files, and only these
-- `midterm/scenes/<scene>.js`, and `<scene>.css` if it needs one
-- `midterm/scenes/scienceKit.js` and `mathsKit.js`: drawings used in more than one scene. They are empty now. Put in a thing once and use it everywhere: the same bean, luffa flower, cloud and beaker, the same tenth-bar and number line
-- `handoff/built/antigravity-science-maths.md`: your report
-
-Everything else is shared, and Claude changes it. If a lesson file should ask for something else (another state, one movement more), or the engine lacks something, write it in the pull request and work around it. Never push to `main` or to another branch, never merge, never force-push.
-
-## Read first, in this order
-1. `midterm/scenes/README.md`: what a lesson is, what a scene is, and the form of both.
-2. `midterm/scenes/goal-line.js` and its two lessons, `sc02-goal` and `sc03-out` in `midterm/packs/sample/lessons/`. One scene, two lessons. Its picture is plain on purpose; yours should not be.
-3. `midterm/packs/g5t1/lessons/sc91-puddle/lesson.json` and `ma07-add-decimals/lesson.json`, with the entries S9-1 and MA07 in `handoff/explanations/`. The entry says what each picture must show.
-4. `midterm/scene.js`, and in `midterm/pair.js` the functions `pairPlay`, `pairRoll`, `pairPiece`, `pairStill`: how time, Again and Slower work.
-
-## The first five scenes
-The build prints this list for every scene that is missing (`waits for the scene …`).
+This is what the two lessons ask of each scene. Everything beyond it is up to you. If a scene would explain better with another state or movement, propose it and the lesson file will follow.
 
 | Scene | Settings | States | Movements | He taps |
 |---|---|---|---|---|
@@ -45,60 +23,35 @@ The build prints this list for every scene that is missing (`waits for the scene
 | `columns` | `a`, `b`: two decimals as text, such as `"113.39"`, up to three places | `loose` (not in line), `lined` (points in line), `filled` (empty places have a zero), `added` | `line`, `fill`, `add`: from the right, ten pieces join and move one column to the left. From `lined` or `filled` | `b` |
 | `hundred-squares` | `a`, `b`: how many hundredths, 0 to 100 each | `empty`, `full` | `color`: `a` in one colour, `b` in another. When a square is full, it goes on in a second square | |
 
-In a question the picture stands still in the state that the lesson names, and it must not give the answer away: `towels` in `wet` shows two equally wet towels, `columns` in `lined` or `loose` shows no result.
+In a question the picture must not give the answer away: `towels` in `wet` shows two equally wet towels, `columns` in `lined` or `loose` shows no result.
 
-## How a scene explains
-- **One movement shows one thing.** The entry in `handoff/explanations/` says what (Show, Go on), and what must look wrong (Not this).
-- **He causes the change:** where the lesson says `tap`, he taps the thing in the picture. Make it look like something one wants to touch. Taps only, no dragging: the test must be able to play it too.
-- **No sentences in a picture.** Numbers and short labels that belong to the thing come from the settings.
-- The spoken words are in `lesson.json`. They have no recordings yet, so a lesson runs in silence for about as long as the words take. A mistake in a text goes into your report.
+What each picture should explain, and the mistake it should clear up, is in `handoff/explanations/` under S9-1 and MA07.
 
-## Making it rich, and keeping it fast
-- The stage is 560 by 300. It may hold SVG with gradients, filters and masks, CSS 3D (`perspective`, `rotateX`, layers), canvas, or your own small WebGL. No library: if you think one is needed, ask in the pull request first and give its size.
-- Painted pictures are allowed as WebP, written into the scene file as data, **at most 100 KB for one scene** (all lessons load together). If the style needs more, say so after the first two. Never paint words, numbers, or anything that he must count into them. Those are drawn live. Check every painted plant, animal and body part against the page of the book.
-- **The slowest device decides: a Lenovo Tab M10 HD (2nd Gen).** Animate `transform` and `opacity`. Don't animate large blurs or filters. A canvas or WebGL scene draws at most 30 pictures a second, stops when nothing moves, and lets go of everything when he leaves the screen.
-- Movements belong in `play` and `cues`, so that Again, Slower and leaving the screen work by themselves. If you draw on a canvas, let it follow such a movement instead of a clock of its own.
-- **`prefers-reduced-motion`:** `L.still()` is true. Then show the first and the last picture, and they must explain the same thing.
-- Offline: no network, no `eval`, no web fonts, no sound files.
-- Chrome on Android and Linux. Touch and mouse. Buttons at least 44 pixels.
+## What the game needs
+- It works offline: everything a scene uses is inside the game, libraries too.
+- It runs smoothly on a phone and on a modest Android tablet, by touch and by mouse.
+- On a device with movement switched off, the first and last picture still explain the idea.
 
-## Things that must be right
+## The facts
 - **Sources:** the pages stand under **Source** in every entry. M = `grade-5/science/B01-…english-textbook.pdf`, A = `grade-5/science/A03-…assessment-book.pdf`, P = `grade-5/mathematics/B02-…english.pdf`, and in Maths A = `grade-5/mathematics/A01-…assessment-book-english.pdf`, all in the public repository `Omargamal7/Begoodboy`. Look at the page as a picture before you draw a plant, an animal, a bone or an instrument. Don't copy the book's pictures.
 - **Clouds (sc81):** the scene shows the rule of page 81 only. Rain or snow comes before any count.
 - **Water (sc91, sc93):** water evaporates without sun too, only more slowly. Nothing stops suddenly.
 - **Luffa flowers (sc51, sc53):** both flowers are yellow. The female has the swelling under the petals and a pistil, the male has a stamen with pollen. He tells them apart by shape. Never by colour, and never by which side they stand on.
 - **Maths:** pieces have their true size. A tenth is ten times a hundredth on the screen, bars and number lines are to scale, and the number under the picture always matches it. The decimal point stands still and the digits move. Nothing goes below zero.
-- Families are drawn, never real people. No child's name, no school name: the repository is public.
-- No coins, score, timer, shop, or “failed”.
+- No child's name and no school name: the repository is public.
 
-## The games
-The owner has chosen the games that come later (25 December). **Don't build them, and don't name them in a scene.** The column “Its game” is there so that things look alike: what he meets in the lesson, he meets again in the game. So give these their final look in the two kits: the lizard and the year wheel (Before the Cold), the bean, cup and plot (Sprout Lab), both luffa flowers and the bee (Flower Switch), the cat, the fish and its eggs (Pond Night), the satellite sky (Forecast FC), water, vapor and cloud (Drop Factory), the number line that can stand upright (River Sonar), the place-value chart (Point Shifter), tenth and hundredth blocks (Load Line), the balance and the missing piece (Mystery Sack), the two jumpers on one line (Twin Ferries), the cut rectangle and the long bar (Cut and Pack), the bar that is cut finer (Twin Zoom), the fence around a sum (Bracket Bot). Which lesson belongs to which game is Claude's reading of the owner's list.
-
-## How to work
-1. A small copy, because the computer has little free space (about 140 MB with the build):
+## Try it
 ```sh
-git clone --depth 1 --filter=blob:none --sparse -b cli/project-thread-sb10uk https://github.com/Omargamal7/nile-city.git ~/nile-lessons
-cd ~/nile-lessons
-git sparse-checkout set --no-cone "/*" "!/*.html" "!/*.zip" "!/midterm/packs/g5t1/audio/" "/midterm/packs/g5t1/audio/*-pilot-*" "!/midterm/packs/g5t1/paper/" "!/midterm/packs/g5t1/*.pdf" "!/handoff/review/"
+git clone -b cli/project-thread-sb10uk https://github.com/Omargamal7/nile-city.git && cd nile-city
 git switch -c antigravity/science-maths
-```
-2. Before you draw, write in your report for each scene: the one thing he must see, the mistake that must look wrong, and the book pages you looked at.
-3. Build and look. A lesson shows up as soon as all its scenes are there:
-```sh
 mkdir -p midterm/build && python3 midterm/pilot_small.py && cp Nile-City-Two-Lessons.html midterm/build/
 python3 -m http.server 3000 --bind 127.0.0.1 --directory midterm/build     # in a second terminal
-python3 midterm/qa/lessontest.py sc91 pictures                            # CHROMIUM=/path/to/chrome if it is not found
+python3 midterm/qa/lessontest.py sc91 pictures                            # and ma07
 ```
-   The lesson itself: `http://127.0.0.1:3000/Nile-City-Two-Lessons.html`. Don't build the whole game.
-4. Done means: “All checks passed”, **and** you looked at every picture on the phone and the tablet size, **and** you watched the lesson once at normal speed. Ask yourself with the sound off: can he see why? Then try your scene with other settings: `columns` with 9.99 and 0.01, `hundred-squares` with 100 and 5.
-5. Commit one scene at a time (`Scene puddle`) and push at once, because any tool can run out of credit. Only your own files.
-6. After the first five scenes open one pull request into `main`. Before each new lesson run `git pull --no-rebase https://github.com/Omargamal7/nile-city.git main`, and read the new comments on your pull request.
-
-## What to hand back, for each scene
-In the report, a short block: the file, the lessons that use it, its settings, the last line of the test, the size of its painted pictures, the book pages you looked at, your doubts, and what you did not check. Never call something tested that you did not run.
+Open `http://127.0.0.1:3000/Nile-City-Two-Lessons.html`. A lesson appears as soon as all its scenes are there. Shared drawings and a library go into `midterm/scenes/scienceKit.js` or `mathsKit.js`. If the engine or a lesson file stands in your way, say so in the pull request and Claude changes it.
 
 ## All lessons
-Claude names the scenes when it writes a lesson file. One scene may serve several of these.
+For later, so that you see the whole. The last column is the game that may follow a lesson. The games are not part of this work.
 
 ### Science
 | Id | Text | Title | `order` | Its game |

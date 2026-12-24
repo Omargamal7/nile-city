@@ -48,7 +48,7 @@ scene('goal-line',{
 - **It must work for every sensible setting,** not only for the first lesson. `columns` adds any two decimals it is given, `hundred-squares` colours any two numbers.
 - Every state must be complete: it puts **all** pieces in place, because Again, a jump into the lesson and a device with movement switched off go straight to a state.
 - The movement goes from the state `from` to the state `to`. The game sets both by itself. With `prefers-reduced-motion` it shows only these two pictures, so they must explain the same thing.
-- Again, Slower and leaving the screen work by themselves, as long as every movement is in `play` and `cues`. A canvas follows such a movement and has no clock of its own.
+- Again, Slower and leaving the screen work by themselves, as long as every movement is in `play` and `cues`. A canvas or WebGL scene may run a loop of its own, if it follows such a movement and stops when he leaves the screen.
 - In the css file every rule starts with `.S-<scene>`.
 - Shared drawings (the bean, the luffa flower, a tenth-bar) stand in `scienceKit.js` and `mathsKit.js`.
 - Names are plain and general: `beakers`, not `sc91-beakers`.

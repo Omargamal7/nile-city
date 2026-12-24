@@ -93,7 +93,7 @@ The drafts, findings and plan are history. The lessons and games were corrected 
 - **Plain, short language** for the owner.
 
 ## Main decisions so far
-- **How it moves:** the browser's own animation tool and the drawings already in the game. No library, 0 KB. The voice is the clock. Only moving, scaling and fading.
+- **How it moves (the 37 older lessons; the Science and Maths scenes are free to use other means):** the browser's own animation tool and the drawings already in the game. No library, 0 KB. The voice is the clock. Only moving, scaling and fading.
 - **The method:** puzzle, switch, solve. Then the matching game, then the school question, then another day.
 - **First school question for the pair:** «الطالبان» on page 17. Then «رسالتَينِ» and «الرسالتان» on page 18.
 - **The wall:** one whole season, one square for each day.
