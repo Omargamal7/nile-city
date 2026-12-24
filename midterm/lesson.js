@@ -9,7 +9,7 @@ function lesson(o){
  if(!openPack.subjects[o.subject])throw Error('Lesson '+o.id+': no subject '+o.subject+' in pack.json')
  if(lessons[o.id])throw Error('Two lessons are called '+o.id)
  const first=Object.keys(o.screens)[0]
- const me={k:o.id,title:o.title,subject:o.subject,data:()=>lessonData(o.id),foot:()=>revBtn('Play the lesson again',`lessonStart('${o.id}','again')`,'link tiny')}
+ const me={k:o.id,title:o.title,subject:o.subject,steps:o.steps,data:()=>lessonData(o.id),foot:()=>revBtn('Play the lesson again',`lessonStart('${o.id}','again')`,'link tiny')}
  const L=o.L={
   get data(){return lessonData(o.id)},
   keep(change){change(L.data);saveClub()},
@@ -23,7 +23,7 @@ function lesson(o){
    else if(at==='day')lessonPaper(o,'day',o.later)
    else lessonPaper(o,+at.slice(1),o.school[at.slice(1)-1])
   },
-  // n is 1, 2 or 3. The stage is a picture of 560 by 300. The work is what stands under it.
+  // n is 1 to 3, or 1 to o.steps in a longer lesson. The stage is a picture of 560 by 300. The work is what stands under it.
   screen(n,stage,work='',kind=''){pairScreen(n,stage?`<div class="pkStage">${stage}</div>`:'',`<div class="pkLines">${work}</div>${'<p class="pkSay" role="status"></p><div class="pkDo"></div>'}`,kind+(stage?'':' pkOnly'))},
   lines(html){pairOne('.pkLines').innerHTML=html},
   run:pairDo,play:pairPlay,wait:pairWait,say:pairSay,next:pairNext,piece:pairPiece,full:pairFull,slide:pairSlide,put:pairPut,show:pairShow,still:pairStill,one:pairOne,all:pairAll,mix:pairMix,
@@ -58,7 +58,8 @@ function lesson(o){
    })
   },
   // The end of the lesson. The first time through stays on record; later times are kept beside it.
-  record(){L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.first??={...d.run};d.latest={...d.run}})},
+  // A lesson without a school question (Science, Maths) is finished here. So its question for another day comes the next day.
+  record(){L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()})},
   finish(){L.record();L.to(lessonGames(o).length?'door':o.school?.length?'q1':'menu')}
  }
  o.start=at=>{

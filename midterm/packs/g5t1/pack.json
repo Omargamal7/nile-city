@@ -87,6 +87,18 @@
    "key": true,
    "answers": "grade-5/social-studies/toddle/model-answers/اجابة مراجعة الفصل الدراسى الأول الصف الخامس - Copy_698145.pdf",
    "source": "grade-5/social-studies/toddle/general/مراجعة الفصل الدراسى الأول الصف الخامس_202071.pdf"
+  },
+  "sc": {
+   "name": "Science",
+   "sheet": "Science",
+   "groups": [[310, "The body"], [320, "The seasons"], [330, "Seeds and plants"], [350, "Flowers and fruit"], [360, "How people and animals grow"], [380, "Weather and water"]],
+   "pages": []
+  },
+  "ma": {
+   "name": "Maths",
+   "sheet": "Maths",
+   "groups": [[401, "Decimals"], [410, "Equations, factors and multiples"], [417, "Multiplying big numbers"], [420, "Dividing"], [424, "Multiplying and dividing decimals"], [433, "Order and patterns"]],
+   "pages": []
   }
  },
  "games": [

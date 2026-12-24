@@ -34,3 +34,9 @@ If a tool needs a change in a shared file, it writes the request in its pull req
 | **Claude** | Everything shared, Penalty Shootout, the four games in `tryouts.html`, the three games in the main page, the joining, all recordings, all final tests | `cli/project-thread-dj7p8n` | everything else |
 
 The briefs: `brief-antigravity-clubhouse.md`, `brief-chatgpt-games.md`, `brief-gemini-missions.md`. Each tool pushes to its own branch and stops. Claude takes the files over.
+
+## Science and Maths lessons (25 December 2026)
+| Tool | Owns | Branch | Files it may write |
+|---|---|---|---|
+| **Antigravity** | The moving lessons, from the finished texts in `handoff/explanations/`. First two, then the owner looks at the style. Brief: `brief-antigravity-science-maths.md` | `antigravity/science-maths` | `midterm/packs/g5t1/lessons/sc…` and `ma…`, `midterm/scienceKit.js`, `midterm/mathsKit.js`, `handoff/built/antigravity-science-maths.md` |
+| **Claude** | The texts, the engine, checking the lessons against the books, all recordings, the joining | `cli/project-thread-sb10uk` | everything else |

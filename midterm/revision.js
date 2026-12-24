@@ -1,6 +1,6 @@
 // Exam Mode. The pages come from the pack; what only one pack has (maps, small scenes) is in its exam.js.
 const packExam={scene:()=>'',links:()=>'',story:()=>0,storyPages:[],map:()=>'',source:()=>''}
-const revSubjects=Object.keys(openPack.subjects)
+const revSubjects=Object.keys(openPack.subjects).filter(s=>openPack.subjects[s].pages?.length)   // Science and Maths have lessons, but no exam pages.
 const revNames=Object.fromEntries(revSubjects.map(s=>[s,openPack.subjects[s].name]))
 const revSets=Object.fromEntries(revSubjects.map(s=>[s,openPack.subjects[s].pages||[]]))
 let rs=revSubjects[0],rid=Object.keys(revBank)[0]||'',rIndex=0,rView='',radioStep=0,radioUnit=1,radioBack=null,revZoom=1,revList=[],revPos=0,revReturn=null

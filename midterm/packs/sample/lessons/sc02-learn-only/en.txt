@@ -1,0 +1,10 @@
+sc02Guess|The ball stops on the line. Is it a goal?
+sc02Part|Look closely. A part of the ball is still on this side.
+sc02Whole|Now the whole ball is over the line. That's a goal.
+sc02Side|It's the same at the side line. The ball is only out when all of it is over.
+sc02Use|The ball stops here. What do you say, referee?
+sc02Look|Look at the line. Is all of the ball on the other side?
+sc02Fresh|One more. Is this a goal?
+sc02Later|The ball is in the air. Half of it is over the goal line. Then the keeper punches it out. Is it a goal? Write it, and say why.
+sc02A|No goal.
+sc02B|The whole ball must be over the line.

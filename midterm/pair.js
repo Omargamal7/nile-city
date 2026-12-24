@@ -116,7 +116,7 @@ const pairTurtle='<svg viewBox="0 0 32 24" width="29" height="22" aria-hidden="t
 const pairLoop='<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12A8 8 0 1 1 17.500 6.200M18 2V7H13"/></svg>'
 function pairScreen(n,stage,work,kind=''){
  revMain('pilot',`<section class="pair ${kind} L-${pairNow.k}"><header class="pkTop">${revBtn(icon('back',17)+' Learn Mode','home()','link')}
- ${n?`<span class="pkSteps" role="img" aria-label="Screen ${n} of 3">${[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')}</span>`:'<span></span>'}
+ ${n?`<span class="pkSteps" role="img" aria-label="Screen ${n} of ${pairNow.steps||3}">${Array.from({length:pairNow.steps||3},(_,i)=>i+1).map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')}</span>`:'<span></span>'}
  <span class="pkTools"><button aria-label="Again" title="Again" onclick="pairAgain()">${pairLoop}</button><button id="pairSlow" aria-label="Slower" title="Slower" aria-pressed="${pairRate<1}" onclick="pairSlower()">${pairTurtle}</button></span></header>
  <h1 class="pkHide" tabindex="-1">${pairNow.title}</h1>${stage}<div class="pkWork">${work}</div></section>`,pairNow.subject)
  pairOne('h1').focus({preventScroll:true})
@@ -532,7 +532,7 @@ const pairWriting={before:()=>{pairShow('spotRed');pairShow('letters',0);pairSho
 // He compares his paper with the answer and ticks for himself. Nothing is graded.
 function pairCompare(n,a,next,small,goSmall){
  const t=pairNow.data().school[n]?.ticks||{},keep=change=>{change(pairNow.data().school[n]??={});saveClub()}
- pairOne('.pkLines').innerHTML=`<div class="pkAnswer"><p lang="ar" dir="rtl">${a.strips.map((s,i)=>`<button data-i="${i}">${s[0]}${a.plain?'':i<2?'،':'.'}</button>`).join(' ')}</p><small>${a.source||pairSource}</small></div>
+ pairOne('.pkLines').innerHTML=`<div class="pkAnswer"><p ${tongue(a.strips.map(s=>s[0]).join())}>${a.strips.map((s,i)=>`<button data-i="${i}">${s[0]}${a.plain?'':i<2?'،':'.'}</button>`).join(' ')}</p><small>${a.source||pairSource}</small></div>
  <p class="pkTickAsk">Look at your paper. Tick what you wrote.</p><div class="pkTicks">${(a.ticks||['job','kit','sign','why']).map(x=>`<label><input type="checkbox" data-tick="${x}" ${t[x]?'checked':''}> ${x}</label>`).join('')}</div>`
  pairAll('.pkAnswer button').forEach(b=>b.onclick=()=>pairDo(()=>pairHearStrip(a,+b.dataset.i)))
  pairAll('[data-tick]').forEach(b=>b.onchange=()=>keep(q=>{(q.ticks??={})[b.dataset.tick]=b.checked}))
