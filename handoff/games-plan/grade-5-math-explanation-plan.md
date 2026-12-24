@@ -1,6 +1,6 @@
 # Nile City — Grade Five Mathematics, Term One explanation plan
 
-Design handoff, not implementation • 24 December 2026 • English • **Checked against the books on 24 December: see “What the check changed” at the end. Nothing is built. Building waits for the owner's go.**
+Design handoff, not implementation • 24 December 2026 • English • **Checked against the books on 24 December: see “What the check changed” at the end. Nothing is built. Building waits for the owner's go. The short explanations for the child are in `handoff/explanations/`.**
 
 ## Coverage and evidence
 Current main 21c8266 has 37 Learn Mode lessons, all Arabic or Social Studies. No Maths lessons or Maths revision bank is integrated. The Grade 5 Ministry English Maths textbook (Begoodboy: grade-5/mathematics/B02-ministry-mathematics-grade-5-term-1-english.pdf, image-reviewed scratch transcription) contains 46 lessons in six units. P refers to physical PDF page; printed page = P−8. The assessment book A01 has unit opening pages P5,21,32,36,43,62; the A01 column gives the pages of each explanation. Use it as practice, not a school exam scope or key.
@@ -16,7 +16,7 @@ One concept per short visual explanation, ideally three screens and two minutes:
 |---|---|---|---|---|
 | MA01 Read a tiny piece | U1L1 P11–14 | P5 | Guess thousandths in 0.875; zoom whole→tenths→hundredths→thousandths, set digits 8/7/5; identify hundredths 7 in 1.27. | Same whole; proposed Decimal Workshop / Egypt Craft. |
 | MA02 Move the digits, not the point | U1L2 P15–18 | P6 | 3,615×10; slide digit tokens left, placeholder zero; reverse with ÷10. New case with a decimal (P17): 6.5×10=65, 345÷10=34.5. | “Just add a zero” (6.5→6.50) changes nothing; the point stays, the digits move; Decimal Workshop. |
-| MA03 One number, different pieces | U1L3 P19–22 | P7 | Book puzzle (P22): Samir reads 16.3 as “sixteen and three tenths”, Tahani as “sixteen and thirty hundredths”. Who is right? Both: exchange 3 tenths for 30 hundredths. Then 12.42 = 10+2+0.4+0.02; 34.527 =34+0.5+0.02+0.007. | Value stays same; Egypt Craft. |
+| MA03 One number, different pieces | U1L3 P19–22 | P7 | Book puzzle (P22): Tahani reads 16.3 as “sixteen and three tenths”, Samir as “sixteen and thirty hundredths”. Who is right? Both: exchange 3 tenths for 30 hundredths. Then 12.42 = 10+2+0.4+0.02; 34.527 =34+0.5+0.02+0.007. | Value stays same; Egypt Craft. |
 | MA04 Which is bigger? | U1L4 P23–24 | P9–10 | Compare 38.80 vs 38.8 on equal grids; then 10.1 vs 10.011 on number line. | Compare first differing place, not string length; proposed Decimal Race / Penalty. |
 | MA05 Closest landing | U1L5 P25–27 | P10–11 | 50.90 nearest whole; move marker, reveal midpoint →51. New 15.36 →15. The book also asks for tenths and hundredths (P26): 3.54→3.5, midpoint 3.55; 1.277→1.28, midpoint 1.275. | Select rounding place explicitly; Decimal Race. |
 | MA06 Estimate without exact work | U1L6+L9 P28–29,42–44 | P11–12, 17 | 2.361+3.783 near 6 or 60? Round 2+4≈6; new 29.98−11.99≈18, then show the exact 17.99 beside it. | Estimate≠exact; Nile Diner. |
