@@ -1,0 +1,29 @@
+.S-puddle{position:absolute;inset:0;overflow:hidden;background:#68a9db;user-select:none}
+.S-puddle .pdWorld{position:absolute;inset:0;transform-origin:51% 86%;will-change:transform}
+.S-puddle .pdPlate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+.S-puddle .pdLayer{position:absolute;inset:0;pointer-events:none}
+.S-puddle .pdLayer svg{width:100%;height:100%;display:block}
+.S-puddle .pdWarm{opacity:0;mix-blend-mode:soft-light;will-change:opacity}
+.S-puddle .pdCool{opacity:0;will-change:opacity}
+.S-puddle .pdShafts{opacity:0;transform-origin:84% 16%;will-change:transform,opacity}
+.S-puddle .pdCloudsCool{opacity:0;will-change:transform,opacity}
+.S-puddle .pdPuddleWrap{position:absolute;left:18%;top:64%;width:64%;height:29%;pointer-events:none}
+.S-puddle .pdDamp{position:absolute;inset:0;transform-origin:50% 52%;opacity:0;mix-blend-mode:multiply;will-change:transform,opacity}
+.S-puddle .pdDryRing{position:absolute;inset:0;opacity:0.42;pointer-events:none}
+.S-puddle .pdWater{position:absolute;inset:0;transform-origin:50% 52%;will-change:transform,opacity}
+.S-puddle .pdRipple{position:absolute;inset:0;transform-origin:50% 52%;opacity:0;will-change:transform,opacity}
+.S-puddle .pdDamp svg,.S-puddle .pdDryRing svg,.S-puddle .pdWater svg,.S-puddle .pdRipple svg{width:100%;height:100%;display:block}
+.S-puddle .pdVaporLayer{position:absolute;inset:0;pointer-events:none}
+.S-puddle .pdDot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;opacity:0;will-change:transform,opacity}
+.S-puddle .pdDot svg{width:100%;height:100%;display:block}
+.S-puddle .pdWindLayer{position:absolute;inset:0;pointer-events:none;opacity:0}
+.S-puddle .pdWind{position:absolute;pointer-events:none;opacity:0;will-change:transform,opacity}
+.S-puddle .pdWind svg{width:100%;height:100%;display:block;overflow:visible}
+.S-puddle .pdDial{position:absolute;left:12px;top:12px;width:48px;height:48px;pointer-events:none;opacity:0;will-change:opacity}
+.S-puddle .pdDial svg{width:100%;height:100%;display:block}
+.S-puddle .pdHand{transform-origin:24px 24px;will-change:transform}
+.S-puddle .pdSunBtn{padding:0;background:none;border:0;border-radius:999px!important;display:grid;place-items:center}
+.S-puddle .pdSunBtn:before{border-radius:999px!important;inset:2px!important}
+.S-puddle .pdSunBtn:focus-visible{outline:4px solid #ffce1f;outline-offset:2px}
+.S-puddle .pdSunInner{width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform,opacity}
+.S-puddle .pdSunInner svg{width:100%;height:100%;display:block;overflow:visible}
