@@ -1,0 +1,25 @@
+{
+ "order": 406, "subject": "ma", "title": "Can you guess before you count?", "label": "A quick answer that is close",
+ "source": "Text MA06 in handoff/explanations/maths-grade-5-term-1.md. Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17 · steps 5 and 6: October revision p2",
+ "listen": "An estimate is a quick answer that is close.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"six": "Near 6", "sixty": "Near 60", "less": "About 8", "more": "About 180", "big": "About 150", "small": "About 5"},
+ "scene": "estimate",
+ "steps": [
+  {"name": "guess", "set": {"a": "2.361", "b": "3.783"}, "at": "start", "ask": "2.361 + 3.783. Is the answer near 6 or near 60?", "choices": {"six": "Near 6", "sixty": "Near 60"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "exact": "6.144"}, "tap": {"thing": "a", "ask": "Tap the first number to round it."}, "do": "check", "say": "Round first, then add. If your exact answer is far from the estimate, check it again."},
+  {"name": "go1", "set": {"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "near2": ["2.4", "3.8"], "about2": "6.2"}, "do": "ways", "say": "Rounding to ones is fast. Rounding to tenths is closer."},
+  {"name": "go2", "set": {"a": "54.20", "b": "45.75", "near": ["54", "46"], "about": "100", "exact": "99.95", "limit": "100"}, "do": "check", "say": "About 54 and 46, that is about 100. This is very close, so here you need the exact answer."},
+  {"name": "go3", "set": {"a": "35.9", "b": "10.8", "op": "−", "near": ["36", "11"], "about": "25"}, "do": "round", "say": "Round both numbers, then take away."},
+  {"name": "go4", "set": {"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "wrong": "61.44"}, "do": "stop", "say": "The estimate is your goalkeeper. It stops answers that can't be right."},
+  {"name": "go5", "scene": "number-line", "set": {"from": "0", "to": "1", "points": ["0.08", "0.46", "0.93"], "stops": ["0", "0.5", "1"]}, "do": "round", "say": "0, a half and 1 are benchmarks. They are easy numbers to aim at. Ask which one is closest."},
+  {"name": "go6", "set": {"a": "67.2", "b": "31.9", "op": "−", "near": ["70", "30"], "about": "40", "exact": "35.3"}, "do": "check", "say": "You can round to tens too. First round both numbers, then take away.", "next": "Use it"},
+  {"name": "use", "set": {"a": "29.98", "b": "11.99", "op": "−", "near": ["30", "12"], "about": "18", "exact": "17.99"}, "at": "start", "ask": "About how much is 29.98 − 11.99?", "choices": {"r": "About 18", "less": "About 8", "more": "About 180"}, "look": "three", "right": "r", "wrong": "Round both numbers, then take away.", "then": {"do": "check", "say": "30 − 12 = 18. The exact answer is 17.99."}},
+  {"name": "fresh", "set": {"a": "9.98", "b": "4.56", "near": ["10", "5"], "about": "15", "exact": "14.54"}, "at": "start", "ask": "About how much is 9.98 + 4.56?", "choices": {"rf": "About 15", "big": "About 150", "small": "About 5"}, "look": "three", "right": "rf", "wrong": "Rounding to ones is fast. Rounding to tenths is closer.", "then": {"do": "check", "say": "10 + 5 = 15. The exact answer is 14.54."}}
+ ],
+ "later": {
+  "ask": "Someone says 3.451 + 8.091 = 115.42. How can you see at once that it is wrong?",
+  "answer": [["3 + 8 = 11.", "The estimate"], ["The answer must be near 11.", "What it tells you"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

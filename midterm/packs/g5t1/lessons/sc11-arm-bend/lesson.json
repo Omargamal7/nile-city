@@ -1,0 +1,22 @@
+{
+ "order": 311, "subject": "sc", "title": "Why can your arm bend?", "label": "Muscles in pairs",
+ "source": "Text S1-1 in handoff/explanations/science-grade-5-term-1.md. M7, M11 · A3",
+ "listen": "Muscles pull bones. They work in turns.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"inner": "The inner one", "outer": "The outer one"},
+ "scene": "arm-muscles",
+ "steps": [
+  {"name": "guess", "at": "straight", "ask": "Bend your arm like you are lifting a trophy. Which muscle does the work?", "choices": {"inner": "The inner one", "outer": "The outer one"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "hand", "ask": "Tap the hand to bend the arm."}, "do": "bend", "say": "To bend, the inner muscle pulls and the outer one relaxes."},
+  {"name": "show2", "tap": {"thing": "hand", "ask": "Tap the hand to stretch it again."}, "do": "stretch", "say": "To stretch, they swap jobs."},
+  {"name": "go1", "set": {"load": "bag"}, "do": "bend", "say": "Feel your own arm. Bend it hard: the inside is hard and the outside is soft."},
+  {"name": "go2", "set": {"teams": true}, "do": "alone", "say": "A muscle can only pull. So you need a second one to pull the arm back.", "next": "Use it"},
+  {"name": "use", "set": {"load": "ball", "glow": false}, "at": "bent", "ask": "You throw a ball, and your arm goes straight. Which muscle contracts?", "choices": {"outer": "The outer one", "inner": "The inner one"}, "right": "outer", "wrong": "A muscle can only pull. So you need a second one to pull the arm back.", "then": {"do": "stretch", "say": "The outer one. The inner one relaxes."}},
+  {"name": "fresh", "set": {"load": "glass", "glow": false}, "at": "straight", "ask": "You bring a glass of water to your mouth. Which muscle contracts now?", "choices": {"inner": "The inner one", "outer": "The outer one"}, "right": "inner", "wrong": "To bend, the inner muscle pulls and the outer one relaxes.", "then": {"do": "bend", "say": "The inner one, because the arm bends."}}
+ ],
+ "later": {
+  "ask": "Why does your arm need two muscles?",
+  "answer": [["A muscle can only pull.", "Why two"], ["One bends the arm, the other stretches it again.", "What each one does"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

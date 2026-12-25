@@ -1,0 +1,23 @@
+{
+ "order": 332, "subject": "sc", "title": "Does a seed need water?", "label": "A fair test",
+ "source": "Text S3-2 in handoff/explanations/science-grade-5-term-1.md. M31–33 · A18–20",
+ "listen": "To test one thing, change only that thing.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"wet": "The wet one", "dry": "The dry one", "yes": "Yes, it is fair", "yesf": "Yes, it is fair"},
+ "scene": "seed-cups",
+ "set": {"seed-cups": {"a": {"water": "wet", "temp": "warm", "light": "light", "air": true, "seed": "bean"}, "b": {"water": "dry", "temp": "warm", "light": "light", "air": true, "seed": "bean"}}},
+ "steps": [
+  {"name": "guess", "at": "ready", "ask": "Two cups, the same beans. One is wet and one is dry. Which one sprouts?", "choices": {"wet": "The wet one", "dry": "The dry one"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "can", "ask": "Tap the watering can."}, "do": "days", "say": "Only the water was different. So the water made the difference."},
+  {"name": "go1", "do": "compare", "say": "This is a fair test. One thing is different, and everything else is the same."},
+  {"name": "go2", "scene": "unfair-race", "do": "run", "say": "He won, but why? You can't tell, because two things were different."},
+  {"name": "go3", "set": {"a": {"water": "wet", "temp": "warm", "light": "light", "air": true, "seed": "bean"}}, "do": "flood", "say": "Careful, not too much. The seeds must still touch the air.", "next": "Use it"},
+  {"name": "use", "set": {"a": {"water": "wet", "temp": "warm", "light": "light", "air": true, "seed": "bean"}, "b": {"water": "dry", "temp": "cold", "light": "light", "air": true, "seed": "bean"}}, "at": "ready", "ask": "Cup A is wet and warm. Cup B is dry and cold. Is this a fair test of water?", "choices": {"no": "No, two things changed", "yes": "Yes, it is fair"}, "right": "no", "wrong": "This is a fair test. One thing is different, and everything else is the same.", "then": {"do": "compare", "say": "No. Two things changed, so you can't know which one mattered."}},
+  {"name": "fresh", "set": {"a": {"water": "wet", "temp": "warm", "light": "light", "air": true, "seed": "bean"}, "b": {"water": "dry", "temp": "warm", "light": "light", "air": true, "seed": "other"}}, "at": "ready", "ask": "Two cups, one wet and one dry, in the same place. But there are beans in one and other seeds in the other. Is it fair?", "choices": {"nof": "No, the seeds changed too", "yesf": "Yes, it is fair"}, "right": "nof", "wrong": "This is a fair test. One thing is different, and everything else is the same.", "then": {"do": "compare", "say": "No. The kind of seed changed too."}}
+ ],
+ "later": {
+  "ask": "How would you test if a seed needs water?",
+  "answer": [["Two cups with everything the same.", "Two cups"], ["Only one gets water.", "One difference"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

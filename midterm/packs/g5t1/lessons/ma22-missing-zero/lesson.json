@@ -1,0 +1,25 @@
+{
+ "order": 422, "subject": "ma", "title": "Did I forget a zero?", "label": "Every place needs a digit",
+ "source": "Text MA22 in handoff/explanations/maths-grade-5-term-1.md. Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40 · step 5: November revision p7, A50, A51 and A68",
+ "listen": "Multiply back to check. Every place in the answer needs a digit.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"no": "No", "yes": "Yes", "not": "No", "yesf": "Yes"},
+ "scene": "long-division",
+ "steps": [
+  {"name": "guess", "set": {"n": "8,858", "by": "43"}, "at": "start", "ask": "Ayman says 8,858 ÷ 43 = 26. Can that be right?", "choices": {"no": "No", "yes": "Yes"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"n": "8,858", "by": "43", "claim": "26"}, "tap": {"thing": "n", "ask": "Tap 8,858 to divide it again."}, "do": "run", "say": "If the divisor doesn't fit, write a zero and go on."},
+  {"name": "show2", "set": {"n": "8,858", "by": "43", "claim": "26"}, "do": "check", "say": "Then multiply back to check."},
+  {"name": "go1", "set": {"n": "1,376", "by": "43"}, "do": "run", "say": "How many fit? Multiply, take away, bring down the next digit."},
+  {"name": "go2", "set": {"n": "1,376", "by": "43"}, "do": "rectangle", "say": "The three really means thirty. That is why it stands above the seven."},
+  {"name": "go3", "set": {"n": "8,858", "by": "43"}, "do": "run", "say": "Every time a digit comes down, something goes on top, even if it is a zero."},
+  {"name": "go4", "set": {"n": "8,858", "by": "43"}, "do": "rest", "say": "If more is left than the divisor, one more fits."},
+  {"name": "go5", "scene": "equation-line", "set": {"line": "□ ÷ 6 = 14", "x": "84", "gives": "14"}, "do": "put", "say": "Here the first number is hiding. Divide was done, so undo it with times. 14 times 6 is 84.", "next": "Use it"},
+  {"name": "use", "scene": "equation-line", "set": {"line": "17 × □ + 13 = 200", "x": "11", "gives": "200"}, "at": "open", "ask": "200 ÷ 17 is 11, and 13 are left. Is it right?", "choices": {"yest": "Yes", "not": "No"}, "right": "yest", "wrong": "Then multiply back to check.", "then": {"do": "put", "say": "17 × 11 = 187, and 187 + 13 = 200. Yes."}},
+  {"name": "fresh", "scene": "equation-line", "set": {"line": "24 × □ = 2,448", "x": "12", "gives": "288"}, "at": "open", "ask": "Someone says 2,448 ÷ 24 is 12. Is it right?", "choices": {"nof": "No", "yesf": "Yes"}, "right": "nof", "wrong": "Then multiply back to check.", "then": {"do": "put", "say": "No. 24 × 12 = 288. Right is 102."}}
+ ],
+ "later": {
+  "ask": "3,535 ÷ 35 = ? Check it.",
+  "answer": [["101, because 35 × 101 = 3,535.", "The answer and the check"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

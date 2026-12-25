@@ -1,0 +1,23 @@
+{
+ "order": 415, "subject": "ma", "title": "When do they meet again?", "label": "The first number both reach",
+ "source": "Text MA15 in handoff/explanations/maths-grade-5-term-1.md. Lessons 2.6 and 2.7 · P64–69 · A27",
+ "listen": "The LCM is the first number that both skip-counts reach.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"g18": "After 18 seconds", "g54": "After 54 seconds", "g15": "After 15 seconds", "sum": "11", "half": "12", "times": "40", "sumf": "14"},
+ "scene": "jump-line",
+ "steps": [
+  {"name": "guess", "set": {"jumps": ["6", "9"], "look": "lights"}, "at": "start", "ask": "One light flashes every 6 seconds, another every 9. They flash together now. When is the next time?", "choices": {"g18": "After 18 seconds", "g54": "After 54 seconds", "g15": "After 15 seconds"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"jumps": ["6", "9"], "stop": "18"}, "tap": {"thing": "jumper", "ask": "Tap the first jumper."}, "do": "jump", "say": "Count in sixes and count in nines. The first number they share is eighteen."},
+  {"name": "go1", "set": {"jumps": ["3"], "stop": "forever"}, "do": "jump", "say": "Multiples are what you get when you skip count. They go on for ever."},
+  {"name": "go2", "scene": "number-lists", "set": {"a": ["3", "6", "9", "12"], "b": ["6", "8", "10", "12"], "look": "bus"}, "do": "list", "say": "At six and at twelve both are there. We look for what they share."},
+  {"name": "go3", "set": {"jumps": ["6", "8"], "stop": "24", "look": "laps"}, "do": "jump", "say": "Six, twelve, eighteen, twenty-four. Eight, sixteen, twenty-four. They meet after 24 minutes."},
+  {"name": "go4", "set": {"jumps": ["10", "5"], "stop": "10"}, "do": "jump", "say": "Sometimes the bigger number is already the answer. Ten is a multiple of five.", "next": "Use it"},
+  {"name": "use", "set": {"jumps": ["3", "8"], "stop": "24"}, "at": "start", "ask": "LCM of 3 and 8?", "choices": {"r": "24", "sum": "11", "half": "12"}, "look": "three", "right": "r", "wrong": "Count in sixes and count in nines.", "then": {"do": "jump", "say": "24"}},
+  {"name": "fresh", "set": {"jumps": ["4", "10"], "stop": "20"}, "at": "start", "ask": "LCM of 4 and 10?", "choices": {"rf": "20", "times": "40", "sumf": "14"}, "look": "three", "right": "rf", "wrong": "Count in sixes and count in nines.", "then": {"do": "jump", "say": "20"}}
+ ],
+ "later": {
+  "ask": "LCM of 5 and 6? Show your jumps.",
+  "answer": [["30", "The LCM"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

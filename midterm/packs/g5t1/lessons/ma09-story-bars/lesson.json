@@ -1,0 +1,22 @@
+{
+ "order": 409, "subject": "ma", "title": "What does the story want?", "label": "Plus or minus",
+ "source": "Text MA09 in handoff/explanations/maths-grade-5-term-1.md. Lesson 1.11 · P48–49 (Book: the bridges and the fish) · A19",
+ "listen": "Draw the story first. Then choose plus or minus.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"take": "Take away", "add": "Add", "minus": "Take away: 6.45 kg", "plus": "Add: 231.368 cm"},
+ "scene": "bars",
+ "steps": [
+  {"name": "guess", "set": {"kind": "compare", "parts": ["67.3", "11.7"], "look": "bridge"}, "at": "story", "ask": "One bridge is 67.3 meters wide. Another is 11.7 meters thinner. How wide is it? Do you add or take away?", "choices": {"take": "Take away", "add": "Add"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"kind": "compare", "parts": ["67.3", "11.7"], "result": "55.6", "look": "bridge"}, "tap": {"thing": "piece", "ask": "Tap the second bar to cut it."}, "do": "run", "say": "Thinner means less, so we take away. The second bridge is 55.6 meters wide."},
+  {"name": "go1", "set": {"stories": ["join", "compare", "left"]}, "do": "kinds", "say": "Look at the picture. Do things come together, or do we compare them?"},
+  {"name": "go2", "set": {"stories": ["join", "compare"]}, "do": "kinds", "say": "Don't trust one word. Read what happens."},
+  {"name": "go3", "set": {"kind": "left", "whole": "16.7", "parts": ["3.25"], "result": "13.45", "look": "bridge"}, "do": "run", "say": "The whole way is 16.7. He did 3.25, so 13.45 kilometers are left.", "next": "Use it"},
+  {"name": "use", "set": {"kind": "join", "parts": ["53.25", "46.8"], "result": "100.05", "look": "fish"}, "at": "story", "ask": "One fish weighs 53.25 kg and another 46.8 kg. How much together?", "choices": {"r": "Add: 100.05 kg", "minus": "Take away: 6.45 kg"}, "right": "r", "wrong": "Look at the picture. Do things come together, or do we compare them?", "then": {"do": "run", "say": "Together means add: 100.05 kg."}},
+  {"name": "fresh", "set": {"kind": "compare", "parts": ["201.168", "30.2"], "result": "170.968", "look": "fish"}, "at": "story", "ask": "One fish is 201.168 cm long, another 30.2 cm. How much longer is the first?", "choices": {"rf": "Take away: 170.968 cm", "plus": "Add: 231.368 cm"}, "right": "rf", "wrong": "Look at the picture. Do things come together, or do we compare them?", "then": {"do": "run", "say": "Compare, so take away: 170.968 cm."}}
+ ],
+ "later": {
+  "ask": "You ride 3.4 km to the pool and the same way back. How far is that? Draw it first.",
+  "answer": [["6.8 km", "The way there and back"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

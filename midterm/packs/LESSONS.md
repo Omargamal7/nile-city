@@ -86,11 +86,11 @@ A Learn Mode lesson in English, with no exam page, no school question and no Ara
 
 **Rules that stay:** no coins, no score, nothing marked except Try and Fresh, “Again” and “Slower” on every step, and he never gets stuck.
 
-**Switched on in `g5t1`** (`sc` from 310, `ma` from 401): a heading shows up with its first lesson. In another pack add the subject to `pack.json` with its `groups`; `pages` may be `[]`. Pictures for more than one lesson stand in `midterm/scenes/scienceKit.js` and `mathsKit.js`.
+**Switched on in `g5t1`** (`sc` from 310, `ma` from 401): a heading shows up with its first lesson. In another pack add the subject to `pack.json` with its `groups`; `pages` may be `[]`. Pictures are scenes: `midterm/scenes/README.md`.
 
-**Cloud numbers (Science S8-1): no marked question** until the teacher has said which numbers count. The books disagree: see the table at the end of `handoff/games-plan/grade-5-science-explanation-plan.md`. The lesson may explain the rule of page 81, with rain and snow before any count.
+**Cloud numbers (Science S8-1): no marked question.** The books disagree, so no single answer is certain. This is settled and waits for nobody: see the table at the end of `handoff/games-plan/grade-5-science-explanation-plan.md`. The lesson may explain the rule of page 81, with rain and snow before any count.
 
-**Who does what:** Claude writes each `lesson.json` from the approved texts. Antigravity draws the scenes (owner, 24 December, 23:50 Cairo), because its pictures are the richest: `handoff/split/brief-antigravity-science-maths.md`.
+**Who does what:** Claude writes each `lesson.json` from the approved texts. Other tools draw the scenes, each its own package, after the owner's go: `handoff/scene-contracts/README.md`. The reference is pull request 26 (owner, 25 December, 15:24 Cairo).
 
 ## Build and check
 ```sh

@@ -1,0 +1,24 @@
+{
+ "order": 431, "subject": "ma", "title": "Can you share what is left over?", "label": "Share the remainder too",
+ "source": "Text MA31 in handoff/explanations/maths-grade-5-term-1.md. Lesson 5.12 · P124 (Book: the first problem) · A59",
+ "listen": "If you can cut it, share the remainder too.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"cut": "Cut the 30 meters and share them too", "stop": "Stop, they stay left over", "rem": "2.3", "two": "2.025", "lf": "2.5 L", "hf": "0.04 L"},
+ "scene": "wire-share",
+ "steps": [
+  {"name": "guess", "set": {"length": "150", "parts": "40", "each": ["3"], "rest": ["30"]}, "at": "wholes", "ask": "A wire is 150 meters. You need 40 equal parts. Each gets 3 meters and 30 are left. Now what?", "choices": {"cut": "Cut the 30 meters and share them too", "stop": "Stop, they stay left over"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"length": "150", "parts": "40", "each": ["3", "0.7", "0.05"], "rest": ["30", "2", "0"]}, "tap": {"thing": "rest", "ask": "Tap the wire that is left."}, "do": "tenths", "say": "Wire can be cut, so we keep sharing."},
+  {"name": "show2", "set": {"length": "150", "parts": "40", "each": ["3", "0.7", "0.05"], "rest": ["30", "2", "0"]}, "do": "hundredths", "say": "Put the point, add a zero and go on."},
+  {"name": "go1", "set": {"length": "150", "parts": "40", "each": ["3"], "rest": ["30"]}, "do": "things", "say": "You can cut wire. You can't cut a football."},
+  {"name": "go2", "scene": "long-division", "set": {"n": "150", "by": "40", "places": 2}, "do": "run", "say": "Each zero means: cut what is left into ten smaller pieces."},
+  {"name": "go3", "scene": "long-division", "set": {"n": "4.5", "by": "30", "places": 2}, "do": "run", "say": "Nothing fits yet? Write zero, then go on."},
+  {"name": "go4", "scene": "equation-line", "set": {"line": "40 × □ = 150", "x": "3.75", "gives": "150"}, "do": "put", "say": "Multiply back. It fits.", "next": "Use it"},
+  {"name": "use", "scene": "long-division", "set": {"n": "27", "by": "12", "places": 2}, "at": "start", "ask": "27 ÷ 12 = ?", "choices": {"r": "2.25", "rem": "2.3", "two": "2.025"}, "look": "three", "right": "r", "wrong": "Each zero means: cut what is left into ten smaller pieces.", "then": {"do": "run", "say": "2.25"}},
+  {"name": "fresh", "scene": "long-division", "set": {"n": "20", "by": "50", "places": 1}, "at": "start", "ask": "20 liters go into 50 equal bottles. How much is in one?", "choices": {"rf": "0.4 L", "lf": "2.5 L", "hf": "0.04 L"}, "look": "three", "right": "rf", "wrong": "Nothing fits yet? Write zero, then go on.", "then": {"do": "run", "say": "0.4 L"}}
+ ],
+ "later": {
+  "ask": "7.5 ÷ 6 = ? Check it.",
+  "answer": [["1.25, because 6 × 1.25 = 7.5.", "The answer and the check"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

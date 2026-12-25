@@ -1,0 +1,22 @@
+{
+ "order": 433, "subject": "ma", "title": "Which part do you do first?", "label": "Times and divide first",
+ "source": "Text MA33 in handoff/explanations/maths-grade-5-term-1.md. Lesson 6.1 · P129 (Book: 35 × 0.1 + 89.14 ÷ 0.1) · A62",
+ "listen": "First × and ÷ from left to right. Then + and − from left to right.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"f14": "14", "f20": "20", "l": "926.4", "s": "12.414", "lf": "6"},
+ "scene": "crates",
+ "steps": [
+  {"name": "guess", "set": {"loose": 2, "boxes": 3, "each": 4}, "at": "scene", "ask": "2 + 3 × 4. Is it 20 or 14?", "choices": {"f14": "14", "f20": "20"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"loose": 2, "boxes": 3, "each": 4, "wrong": 20}, "tap": {"thing": "boxes", "ask": "Tap the boxes to count them."}, "do": "count", "say": "Times and divide go first. Then plus and minus, always from left to right."},
+  {"name": "go1", "scene": "sum-lines", "set": {"lines": ["20 ÷ 2 × 5", "10 × 5 = 50"]}, "do": "reveal", "say": "In one team, whoever stands on the left goes first."},
+  {"name": "go2", "scene": "sum-lines", "set": {"lines": ["300.53 − 11.04 × 0.2 ÷ 0.01 + 13.07", "300.53 − 2.208 ÷ 0.01 + 13.07", "300.53 − 220.8 + 13.07", "79.73 + 13.07", "92.8"]}, "do": "reveal", "say": "Do one step, then write the whole line again. That way nothing gets lost."},
+  {"name": "go3", "scene": "sum-lines", "set": {"lines": ["2 + 3 × 4", "2 + 12 = 14", "2 + 3 × 4", "5 × 4 = 20"], "columns": 2, "wrong": [3]}, "do": "reveal", "say": "Without a rule, everybody would get something else. So we all use the same order.", "next": "Use it"},
+  {"name": "use", "scene": "sum-lines", "set": {"lines": ["35 × 0.1 + 89.14 ÷ 0.1", "3.5 + 891.4 = 894.9"]}, "at": "first", "ask": "35 × 0.1 + 89.14 ÷ 0.1 = ?", "choices": {"r": "894.9", "l": "926.4", "s": "12.414"}, "look": "three", "right": "r", "wrong": "Times and divide go first. Then plus and minus, always from left to right.", "then": {"do": "reveal", "say": "3.5 + 891.4 = 894.9"}},
+  {"name": "fresh", "scene": "sum-lines", "set": {"lines": ["18 − 6 ÷ 2", "18 − 3 = 15"]}, "at": "first", "ask": "18 − 6 ÷ 2 = ?", "choices": {"rf": "15", "lf": "6"}, "right": "rf", "wrong": "Times and divide go first.", "then": {"do": "reveal", "say": "18 − 3 = 15"}}
+ ],
+ "later": {
+  "ask": "5 × 4 − 12 ÷ 3 + 1 = ? Write each step.",
+  "answer": [["20 − 4 + 1 = 17", "The steps"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

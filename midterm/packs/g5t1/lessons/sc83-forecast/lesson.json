@@ -1,0 +1,25 @@
+{
+ "order": 383, "subject": "sc", "title": "How do we know tomorrow's weather?", "label": "Clouds from the west",
+ "source": "Text S8-3 in handoff/explanations/science-grade-5-term-1.md. M87 · A53",
+ "listen": "Look at the clouds in the west. They will probably come here next.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"west": "To the west", "east": "To the east", "better": "The weather will probably get better", "rain": "More clouds"},
+ "scene": "satellite",
+ "steps": [
+  {"name": "guess", "at": "blank", "ask": "You have a match tomorrow. Where do you look to see if clouds are coming?", "choices": {"west": "To the west", "east": "To the east"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "do": "spot", "say": "The white parts are clouds."},
+  {"name": "show2", "tap": {"thing": "clouds", "ask": "Tap the clouds to move the time forward."}, "do": "time", "say": "If they are in the west, the weather will probably get worse here."},
+  {"name": "go1", "do": "orbit", "say": "A weather satellite looks down from space. It sees the clouds over a very wide area."},
+  {"name": "go2", "tap": {"thing": "clouds", "ask": "Tap the clouds."}, "do": "arrow", "say": "See how far they moved. Where will they be tomorrow?"},
+  {"name": "go3", "do": "wind", "say": "A forecast puts two things together: how the clouds move, and the wind."},
+  {"name": "go4", "set": {"clouds": "east"}, "do": "time", "say": "These clouds have already passed. They usually move away from us."},
+  {"name": "go5", "do": "radar", "say": "Radar sees the rain itself. It helps to tell the next one to three hours.", "next": "Use it"},
+  {"name": "use", "at": "closer", "ask": "This morning the clouds were far away in the west. This evening's picture shows them much closer. What do you tell your team?", "choices": {"worse": "The weather will probably get worse", "better": "The weather will probably get better"}, "right": "worse", "wrong": "If they are in the west, the weather will probably get worse here.", "then": {"do": "arrive", "say": "The weather will probably get worse."}},
+  {"name": "fresh", "set": {"clouds": "here"}, "at": "now", "ask": "The clouds are above us now, and there are none in the west behind them. What will probably come next?", "choices": {"clear": "Clearer weather", "rain": "More clouds"}, "right": "clear", "wrong": "These clouds have already passed. They usually move away from us.", "then": {"do": "time", "say": "Clearer weather, when these clouds have moved on to the east."}}
+ ],
+ "later": {
+  "ask": "Which two things does a weather forecast put together?",
+  "answer": [["The movement of the clouds and the wind.", "The two things"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}
