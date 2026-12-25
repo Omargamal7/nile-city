@@ -31,5 +31,5 @@ Built on 25 December 2026, at the owner's word. It covers the five maps on pages
 ## Doubts
 - The sheet draws the Qattara Depression nearer to the Nile than it is, and puts the number of the Tropic of Cancer close to the southern border. The lesson shows both in their true places. On the school's own map the number stays where the sheet has it.
 - «لأستخراج», «ملاحى» and «عالمى» are written as the sheet prints them.
-- Vowel marks are only in the text for the recordings. No marked source was found for بنبان, السكري, أم بجمة, البحرية and مارمريكا: those readings are ours. An adult listens before the child hears them.
+- Vowel marks are only in the text for the recordings. No marked source was found for بنبان, السكري, أم بجمة, البحرية and مارمريكا: those readings are ours. The owner listened to all of them on 25 December. At his word the three plateau names are read هَضَبَة and were recorded again (dictionaries also have هَضْبَة).
 - Not tested on a real phone or with the child.
