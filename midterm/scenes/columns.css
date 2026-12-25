@@ -1,1 +1,2 @@
 .S-columns button.pkPiece{background:transparent;border:0;box-shadow:none;padding:0;min-width:0;min-height:0}
+.S-columns .pkPiece+.pkBack{pointer-events:none}
