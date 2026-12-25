@@ -8,7 +8,7 @@ You draw the moving scenes of Seeds and plants (`seeds`) and People and animals 
 | Start every branch from | `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` |
 | Branch for `seeds` | `scenes/seeds` |
 | Branch for `life` | `scenes/life` |
-| **Draw now, alone** | **`seed-cups`** |
+| **Drawn, in review** | **`seed-cups`** |
 | Reviewed by | Claude and Dot. Both must pass it |
 
 ## Now: `seed-cups`
@@ -59,7 +59,7 @@ midterm/scenes/fish-eggs.js   midterm/scenes/fish-eggs.css
 midterm/scenes/animal-line.js   midterm/scenes/animal-line.css
 ```
 
-Until `seed-cups` has passed, only its own two files.
+In each package only the two files of its first scene, until that scene has passed both reviews.
 
 **Not yours:** every `lesson.json`, the short texts, narration and sounds, `scienceKit.js`, `mathsKit.js`, the engine, `registry.json`, built pages, `MANIFEST.csv` and all other scenes. Put helpers into your own scene file. If something there must change, write it in the pull request; Claude does it.
 
@@ -73,9 +73,9 @@ Until `seed-cups` has passed, only its own two files.
 
 ## After it has passed
 1. The rest of `seeds`, in batches of two to four, with the same evidence: `two-plants` (2 lessons), `bean`, `unfair-race`, `seed-switches`, `tomb-seeds`, `field`. Claude and Dot must pass each scene.
-2. `life` on its own branch, with its own first scene alone: **`life-line`**. One and the same person must be recognised at five ages while he slides along the line. Lessons: sc61. `sc61` needs no other new scene, so you can play it for real. Claude and Dot must both pass it. Then: `birth-or-egg` (3 lessons), `family`, `three-pillars`, `cat-family`, `fish-eggs`, `animal-line`.
+2. `life` on its own branch, with its own first scene alone: **`life-line`**. One and the same person must be recognised at five ages while he slides along the line. Lessons: sc61. `sc61` needs no other new scene, so you can play it for real. Claude and Dot must both pass it. Then: `birth-or-egg` (3 lessons), `family`, `three-pillars`, `cat-family`, `fish-eggs`, `animal-line`. Claude and Dot must pass each scene.
 
 ## You also review
-Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `microscope` (Helium), `water-cycle` (Helium), `columns-minus` (Dot), `estimate` (Dot), `area-cut` (GPT-6.2). In `numbers` and `lines` you review every scene. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `microscope` (Helium), `water-cycle` (Helium), `columns-minus` (Dot), `estimate` (Dot), `area-cut` (Dot). In `numbers`, `lines` and `areas` you review every scene. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
 Don't merge, and don't push to `main`. The owner of the project approves every merge.

@@ -33,14 +33,14 @@ The owner's production framework of 25 December 2026, complete, with its accepta
 Nobody starts because a proposal names him. Styles may differ from package to package.
 
 ## Work: nine packages, 78 scenes
-The table with counts, first scenes, owners and branches is in [status.md](status.md); it is made from the registry, so it is never copied here. No package waits for another one, for a new helper or for a change in the engine. **Five first scenes run side by side,** one for each animator: status.md names them. An animator's second package begins with its own first scene.
+The table with counts, first scenes, owners and branches is in [status.md](status.md); it is made from the registry, so it is never copied here. No package waits for another one, for a new helper or for a change in the engine. **First scenes run side by side:** status.md names them. An animator's next package begins with its own first scene.
 
 Don't judge the size of a package by the number of lessons. Bodies, the microscope and the cut rectangles are heavy; another setting of a finished scene is light. After the first scene, note what it really took, and let the integration owner move scenes that nobody has begun if a package is too big.
 
 If a package seems to need something from another one, or a change in a shared file, write it in the pull request. Don't guess, and don't push a second helper of the same name: the build loads only `scienceKit.js`, `mathsKit.js` and the scene files.
 
 ## The way of one package
-1. **Claim.** The registry names owner, branch and base. Branch: `scenes/<package>`, from that commit.
+1. **Claim.** The registry names owner, branch and base. Branch: `scenes/<package>`, from that commit (`areas` keeps `scenes/areas-dot`).
 2. **Plan the first scene.** A short plan or key pictures before any code: before, his tap, what causes what, after, and the case that must not happen. Say what a child understands with the sound off. Check the facts against the page that the contract names, above all anatomy and apparatus.
 3. **Build it.** Any technique: SVG, canvas, WebGL, rendered backgrounds. Everything offline, your own or allowed material, no brands, no names of children or schools.
 4. **Test it yourself and record it** (below). Open the pull request with the evidence.
