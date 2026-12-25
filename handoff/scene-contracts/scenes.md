@@ -8,7 +8,7 @@ Made by `check.py write` from `registry.json`. Do not edit here. How to work wit
 
 A bare arm from the side with bones, elbow and two muscles: the inner one (front of the upper arm) and the outer one (back).
 
-**Status:** ready · **Lessons:** sc11
+**Status:** review · **Lessons:** sc11
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1573,7 +1573,7 @@ A small plant in the desert.
 
 One landscape: sea on one side, sky, mountains and land, a river back to the sea. One drop with a face or a glow can be followed.
 
-**Status:** review · **Lessons:** sc93
+**Status:** done · **Lessons:** sc93
 
 | State | The complete picture |
 |---|---|
@@ -1858,7 +1858,7 @@ Two numbers, one above the other, points in line, in columns.
 
 Taking away on paper: two decimals with the points in line.
 
-**Status:** review · **Lessons:** ma08
+**Status:** done · **Lessons:** ma08
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2515,7 +2515,7 @@ A table with two columns, in and out, and a rule machine between them.
 
 Bar models: one or two long bars, to scale, with small pictures of the story.
 
-**Status:** review · **Lessons:** ma09, ma10, ma11, ma12, ma23, ma29
+**Status:** done · **Lessons:** ma09, ma10, ma11, ma12, ma23, ma29
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3236,7 +3236,7 @@ One line for one number: its factors on the left up to it, its multiples on the 
 
 A rectangle (a floor of tiles, or dots) that is cut into parts.
 
-**Status:** review · **Lessons:** ma17, ma18, ma25, ma26b
+**Status:** done · **Lessons:** ma17, ma18, ma25, ma26b
 
 | Setting | Usual value | Means |
 |---|---|---|

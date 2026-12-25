@@ -2,7 +2,7 @@
 
 The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as the reference for the animations: its quality, how its movements teach, and how its scenes can be used again. Scenes may have different art styles. This folder says what every scene must do, so that several animators can draw at the same time.
 
-**The nine packages have their owners since 25 December (19:18 Cairo).** Five first scenes start side by side, one for each animator ([status.md](status.md)). An animator starts when the owner sends the brief.
+**The nine packages have their owners since 25 December (19:18 Cairo).** Four first scenes are merged: `columns-minus`, `area-cut`, `bars` and `water-cycle`. Their packages go on in batches ([status.md](status.md), “The next batches”). Every other package still begins with its own first scene. An animator starts when the owner sends the brief.
 
 | File | What it is for |
 |---|---|
@@ -19,14 +19,16 @@ The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as 
 The words of the lessons stand in `midterm/packs/g5t1/lessons/<id>-<name>/lesson.json`. Doubts stand beside them in `notes.md`.
 
 ## For an animator
-**First the hardest scene of your package, alone.** `status.md` names it. Send it for review and stop. The rest begins when Claude and the second reviewer have both passed it ([framework.md](framework.md)).
+**First the hardest scene of your package, alone.** `status.md` names it. Send it for review and stop. The rest begins when Claude and the second reviewer have both passed it, it is merged and the owner sends the text to go on ([framework.md](framework.md)).
 
 1. **Take a whole package,** never single scenes of somebody else's. `registry.json` names the owner of each package. Only Claude changes it, after the owner's word. No scene belongs to two packages.
 2. **Your files are only** `midterm/scenes/<scene>.js` and, if you need it, `<scene>.css`, for the scenes of your package. Nothing else: no lesson, no `registry.json`, no engine file.
 3. **Leave `scienceKit.js` and `mathsKit.js` alone.** All pilots changed them, so two animators would collide there. Helpers and pictures of your own go into the scene's own file. The build puts each scene file in its own space, so names cannot clash between files.
-4. **Your own branch,** `scenes/<package>`, from the commit that `base` in `registry.json` names, with a pull request into `main`. Don't merge it yourself.
+4. **Your own branch,** `scenes/<package>`, from the commit that `base` in `registry.json` names (a package that goes on has a `base` of its own), with a pull request into `main`. Don't merge it yourself.
 5. **Keep the names of the contract:** every setting, state, movement and thing. You may add more. If something would explain better in another way, say it in the pull request, and the lesson will follow.
 6. The general rules are in [`midterm/scenes/README.md`](../../midterm/scenes/README.md). Pull request 26 is the example.
+
+**Hold it to the end.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. If it settles earlier than the whole movement, hold its last frame until the full `ms`, or set its end with a cue. This happened in two first scenes, and the end picture alone hides it.
 
 **One movement for one piece.** If a piece does several things in one movement, put them into one list of frames with `offset`, over the whole time, as `puddle` does. A second movement on the same piece shows its end too early in the engine on `main`. Where an end must hold before the movement is over, set it with a cue, as `columns` does. Then no scene needs a change in the engine.
 
@@ -52,9 +54,9 @@ Don't commit `Nile-City-Two-Lessons.html`, `MANIFEST.csv`, `midterm/build/` or t
 ## What depends on what
 | What | Waits for |
 |---|---|
-| All 78 new scenes | nothing in the code. They work with the engine that is on `main` |
-| `ma08` in the game | `columns-minus` and `tenth-bars`, both in the package numbers. `columns` is there |
-| `sc93` in the game | `water-cycle` and `egypt-map`, both in the package weather. `puddle` is there |
+| All new scenes, 78 in the beginning | nothing in the code. They work with the engine that is on `main` |
+| `ma08` in the game | `tenth-bars`, in the package numbers. `columns` and `columns-minus` are there |
+| `sc93` in the game | `egypt-map`, in the package weather. `puddle` and `water-cycle` are there |
 | The new short texts | the owner's yes to `new-words.md` |
 | Recordings | the words above, then one round at the end. About 150 lines have signs or short units (×, ÷, =, kg), so they need a spoken form first. Until then a line runs in silence |
 | A lesson from two or three packages | all of them. `status.md` lists it. That holds nobody up: each scene is checked by itself |
