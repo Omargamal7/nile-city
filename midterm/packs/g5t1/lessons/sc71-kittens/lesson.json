@@ -1,0 +1,23 @@
+{
+ "order": 371, "subject": "sc", "title": "How does a kitten start its life?", "label": "Born as babies",
+ "source": "Text S7-1 in handoff/explanations/science-grade-5-term-1.md. M73, M77 · A45",
+ "listen": "Cats give birth to babies and feed them milk.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"no": "No", "yes": "Yes", "hatch": "They hatch from eggs", "fish": "Like a fish"},
+ "scene": "cat-family",
+ "steps": [
+  {"name": "guess", "at": "mother", "ask": "Does a kitten come out of an egg?", "choices": {"no": "No", "yes": "Yes"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "do": "birth", "say": "The mother carries her babies inside her body."},
+  {"name": "show2", "tap": {"thing": "mother", "ask": "Tap the mother cat."}, "do": "feed", "say": "After birth she cleans them and feeds them milk."},
+  {"name": "go1", "do": "look", "say": "They are tiny, but they already look like their father and mother."},
+  {"name": "go2", "scene": "birth-or-egg", "set": {"animals": ["kitten", "chick", "fish"]}, "do": "milk", "say": "Cats feed their babies with their own milk."},
+  {"name": "go3", "tap": {"thing": "kitten", "ask": "Tap a kitten to let time run."}, "do": "grow", "say": "Every kitten has a father and a mother. Making new life is called reproduction, and it keeps cats on Earth.", "next": "Use it"},
+  {"name": "use", "scene": "birth-or-egg", "set": {"animals": ["dog"]}, "at": "cards", "ask": "A dog has puppies. Do they hatch, or are they born as babies?", "choices": {"born": "They are born as babies", "hatch": "They hatch from eggs"}, "right": "born", "wrong": "The mother carries her babies inside her body. After birth she cleans them and feeds them milk.", "then": {"do": "sort", "say": "They are born as babies, like kittens."}},
+  {"name": "fresh", "scene": "birth-or-egg", "set": {"animals": ["camel"]}, "at": "cards", "ask": "A camel gives birth. Is it like a cat or like a fish here?", "choices": {"cat": "Like a cat", "fish": "Like a fish"}, "right": "cat", "wrong": "Does a camel lay eggs?", "then": {"do": "sort", "say": "Like a cat."}}
+ ],
+ "later": {
+  "ask": "How does a mother cat look after her kittens?",
+  "answer": [["She carries them inside her, cleans them after birth and feeds them milk.", "How she looks after them"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

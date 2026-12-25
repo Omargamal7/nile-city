@@ -1,0 +1,23 @@
+{
+ "order": 419, "subject": "ma", "title": "Which step comes first?", "label": "Small steps in order",
+ "source": "Text MA19 in handoff/explanations/maths-grade-5-term-1.md. Lesson 3.5 · P86 (Book: the kebabs, the nuts and the sandstorm) · A35",
+ "listen": "A long story is a few small steps. Do them in order.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"kebabs": "How many kebabs there are", "meat": "83 times 402 and nothing else", "first": "510 g", "one": "3,060 g", "firstf": "135", "onef": "540"},
+ "scene": "story-groups",
+ "steps": [
+  {"name": "guess", "set": {"groups": ["402", "753"], "each": "83", "look": "kebab"}, "at": "piles", "ask": "A restaurant sold 402 kebabs, then 753. Each one needs 83 grams of meat. What do you find first?", "choices": {"kebabs": "How many kebabs there are", "meat": "83 times 402 and nothing else"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"groups": ["402", "753"], "each": "83", "look": "kebab", "total": "1,155"}, "tap": {"thing": "piles", "ask": "Tap the piles to join them."}, "do": "join", "say": "First find how many kebabs there are."},
+  {"name": "show2", "set": {"groups": ["402", "753"], "each": "83", "look": "kebab", "total": "1,155", "result": "95,865"}, "do": "times", "say": "Then multiply by the meat in each one."},
+  {"name": "go1", "scene": "checklist", "set": {"lines": ["What is asked?", "What do I know?", "What comes first?"]}, "do": "tick", "say": "Read the question first. It tells you where you are going."},
+  {"name": "go2", "set": {"groups": ["402", "753"], "each": "83", "look": "kebab", "parts": ["33,366", "62,499"], "result": "95,865"}, "do": "other", "say": "You can also find the meat for each month and then add. Both ways are right."},
+  {"name": "go3", "scene": "estimate", "set": {"a": "1,155", "b": "83", "op": "×", "near": ["1,200", "80"], "about": "96,000", "exact": "95,865"}, "do": "check", "say": "Close to 95,865. So it makes sense.", "next": "Use it"},
+  {"name": "use", "set": {"groups": ["170", "170", "170"], "each": "18", "look": "nuts", "total": "510", "result": "9,180"}, "at": "piles", "ask": "170 g of each of 3 nuts, and the recipe 18 times. How many grams?", "choices": {"r": "9,180 g", "first": "510 g", "one": "3,060 g"}, "look": "three", "right": "r", "wrong": "Read the question first. It tells you where you are going.", "then": {"do": "run", "say": "3 × 170 = 510, then 510 × 18 = 9,180 g."}},
+  {"name": "fresh", "set": {"groups": ["45", "45", "45"], "each": "12", "look": "pencils", "total": "135", "result": "1,620"}, "at": "piles", "ask": "3 classes have 45 children each. Every child gets 12 pencils. How many pencils?", "choices": {"rf": "1,620", "firstf": "135", "onef": "540"}, "look": "three", "right": "rf", "wrong": "Read the question first. It tells you where you are going.", "then": {"do": "run", "say": "3 × 45 = 135, then 135 × 12 = 1,620."}}
+ ],
+ "later": {
+  "ask": "A sandstorm blows 120 minutes a day for 33 days. How many minutes, and how many hours?",
+  "answer": [["3,960 minutes, 66 hours.", "The answer"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

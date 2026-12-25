@@ -1,0 +1,23 @@
+{
+ "order": 314, "subject": "sc", "title": "Do animals move like us?", "label": "Same joints, other shapes",
+ "source": "Text S1-4 in handoff/explanations/science-grade-5-term-1.md. M15 · A7–10",
+ "listen": "Dogs, cats and rabbits move the way we do: muscles pull bones. Only the shapes differ.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"bones": "It has long bones in its back legs", "light": "It weighs almost nothing", "push": "Its bones push by themselves", "short": "The one with the shorter bones", "same": "Both the same"},
+ "scene": "same-joints",
+ "steps": [
+  {"name": "guess", "set": {"bodies": ["rabbit"]}, "at": "plain", "ask": "Why can a rabbit jump so far?", "choices": {"bones": "It has long bones in its back legs", "light": "It weighs almost nothing"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "do": "joints", "say": "Same idea, different shape."},
+  {"name": "show2", "tap": {"thing": "rabbit", "ask": "Tap the rabbit."}, "do": "jump", "say": "Long bones in its back legs help the rabbit jump."},
+  {"name": "go1", "set": {"bodies": ["arm", "dog"]}, "do": "elbow", "say": "A dog has an elbow too. It is higher up from the ground than you think."},
+  {"name": "go2", "do": "pull", "say": "In every one of them, a muscle gets short and pulls a bone."},
+  {"name": "go3", "scene": "camel-foot", "do": "sink", "say": "The camel's toes spread out, so its feet don't sink. And its hump is not water, it is fat: stored energy.", "next": "Use it"},
+  {"name": "use", "set": {"bodies": ["cat"]}, "at": "plain", "ask": "A cat jumps onto a wall. What moves its legs?", "choices": {"muscles": "Its muscles pull the bones", "push": "Its bones push by themselves"}, "right": "muscles", "wrong": "In every one of them, a muscle gets short and pulls a bone.", "then": {"do": "pull", "say": "Its muscles. They contract and pull the bones, as in your legs."}},
+  {"name": "fresh", "set": {"bodies": ["short-leg", "long-leg"]}, "at": "plain", "ask": "Two animals have back legs of the same shape, but one has much longer bones in them. Which one is probably better at jumping?", "choices": {"long": "The one with the longer bones", "short": "The one with the shorter bones", "same": "Both the same"}, "right": "long", "wrong": "Long bones in its back legs help the rabbit jump.", "then": {"do": "jump", "say": "The one with the longer bones, like the rabbit."}}
+ ],
+ "later": {
+  "ask": "What is the same in a dog's leg and in your arm? What is different?",
+  "answer": [["Both have bones, joints and muscles that pull.", "The same"], ["The shape and the length are different.", "Different"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

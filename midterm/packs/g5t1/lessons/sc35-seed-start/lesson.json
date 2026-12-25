@@ -1,0 +1,23 @@
+{
+ "order": 335, "subject": "sc", "title": "What does a seed need to start?", "label": "Three things to start",
+ "source": "Text S3-5 in handoff/explanations/science-grade-5-term-1.md. M41, M42 · A26–27",
+ "listen": "Three things together: water, air and the right temperature.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"waw": "Water, air and warmth", "sun": "Sun, water and fertilizer", "soil": "Soil, sun and wind", "no": "No", "nosun": "No, give it more sun", "yesf": "Yes, it sprouts"},
+ "scene": "seed-switches",
+ "steps": [
+  {"name": "guess", "set": {"water": false, "air": false, "warm": false}, "at": "ready", "ask": "Your team can't start with a player missing. What are the three things a seed can't start without?", "choices": {"waw": "Water, air and warmth", "sun": "Sun, water and fertilizer", "soil": "Soil, sun and wind"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "water", "ask": "Tap the water switch."}, "do": "run", "say": "Water, air and the right temperature."},
+  {"name": "show2", "do": "miss", "say": "Miss one, and the seed won't start."},
+  {"name": "go1", "do": "table", "say": "No water: nothing. No air: nothing. Too cold: nothing."},
+  {"name": "go2", "do": "line", "say": "To start, it needs three things. To grow big and strong, it needs sunlight and fertilizer too."},
+  {"name": "go3", "scene": "tomb-seeds", "do": "open", "say": "These seeds are over three thousand years old, and there is still starch inside. In the dry air they never started to grow.", "next": "Use it"},
+  {"name": "use", "set": {"sun": false}, "at": "ready", "ask": "Wet cotton, a warm room, but a dark box with a gap for air. Does the bean sprout?", "choices": {"yes": "Yes", "no": "No"}, "right": "yes", "wrong": "Water, air and the right temperature.", "then": {"do": "run", "say": "Yes. It doesn't need light to start."}},
+  {"name": "fresh", "set": {"water": false, "sun": true}, "at": "ready", "ask": "Dry cotton, a warm room, fresh air and a lot of sun. Does it sprout? What would you change?", "choices": {"nowater": "No, give it water", "nosun": "No, give it more sun", "yesf": "Yes, it sprouts"}, "right": "nowater", "wrong": "Water, air and the right temperature. Miss one, and the seed won't start.", "then": {"do": "run", "say": "No. Give it water."}}
+ ],
+ "later": {
+  "ask": "Name the three things a seed needs to start, and two things that help it later.",
+  "answer": [["Water, air, the right temperature.", "To start"], ["Later sunlight and fertilizer.", "Later"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

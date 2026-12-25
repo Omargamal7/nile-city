@@ -1,0 +1,25 @@
+{
+ "order": 424, "subject": "ma", "title": "Can multiplying make a number smaller?", "label": "Times less than one",
+ "source": "Text MA24 in handoff/explanations/maths-grade-5-term-1.md. Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 · steps 2 and 6: November revision, question 3 and p7",
+ "listen": "× 10 makes a number ten times bigger. × 0.1 makes it ten times smaller.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"small": "It gets smaller", "big": "It gets bigger", "bigt": "740", "one": "0.74", "bigf": "3,600", "two": "3.6"},
+ "scene": "pencil-scale",
+ "steps": [
+  {"name": "guess", "set": {"length": "15.2"}, "at": "same", "ask": "A pencil is 15.2 cm. What happens if we multiply it by 0.1?", "choices": {"small": "It gets smaller", "big": "It gets bigger"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"length": "15.2", "by": ["10", "100", "0.1"], "results": ["152", "1,520", "1.52"]}, "tap": {"thing": "pencil", "ask": "Tap the pencil."}, "do": "row", "say": "Times 0.1 means take one tenth of it. So the number gets ten times smaller."},
+  {"name": "go1", "scene": "sum-lines", "set": {"lines": ["3 × 2 tens = 6 tens", "3 × 2 tenths = 6 tenths", "3 × 2 hundredths = 6 hundredths"]}, "do": "reveal", "say": "Three times two is always six. Only the place changes."},
+  {"name": "go2", "scene": "sum-lines", "set": {"lines": ["21 × 3 = 63", "21 × 3 hundreds = 63 hundreds", "21 × 300 = 6,300"]}, "do": "reveal", "say": "21 times 3 is 63. So 21 times 300 is 63 hundreds, and that is 6,300."},
+  {"name": "go3", "set": {"length": "15.2", "by": ["10", "1", "0.1", "0.01"], "results": ["152", "15.2", "1.52", "0.152"]}, "do": "row", "say": "Times one stays the same. Times less than one gets smaller."},
+  {"name": "go4", "scene": "place-chart", "set": {"n": "152", "by": -3, "count": true, "key": "× 0.001"}, "do": "step", "say": "Count the places after the point. That is how many steps the digits take."},
+  {"name": "go5", "scene": "place-chart", "set": {"n": "0.72", "by": 3, "count": true, "key": "× 1,000"}, "do": "step", "say": "Three steps to the left: 720 meters."},
+  {"name": "go6", "scene": "place-chart", "set": {"n": "3.6", "by": -2, "key": "× 0.01"}, "do": "worth", "say": "The point stays still. The digits change place, so they are worth less. The 3 was 3 ones, and now it is 3 hundredths. So 3.6 times 0.01 is 0.036.", "next": "Use it"},
+  {"name": "use", "scene": "place-chart", "set": {"n": "7.4", "by": -2, "key": "× 0.01"}, "at": "placed", "ask": "7.4 × 0.01 = ?", "choices": {"r": "0.074", "bigt": "740", "one": "0.74"}, "look": "three", "right": "r", "wrong": "Count the places after the point. That is how many steps the digits take.", "then": {"do": "step", "say": "0.074. The digits step two places to the right."}},
+  {"name": "fresh", "scene": "place-chart", "set": {"n": "360", "by": -1, "key": "× 0.1"}, "at": "placed", "ask": "360 × 0.1 = ?", "choices": {"rf": "36", "bigf": "3,600", "two": "3.6"}, "look": "three", "right": "rf", "wrong": "Count the places after the point. That is how many steps the digits take.", "then": {"do": "step", "say": "36"}}
+ ],
+ "later": {
+  "ask": "What are 4.2 × 10 and 602.1 × 0.01? Which number gets smaller, and why?",
+  "answer": [["42 and 6.021.", "The answers"], ["Times less than one makes it smaller.", "Which gets smaller"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

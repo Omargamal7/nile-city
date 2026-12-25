@@ -1,0 +1,23 @@
+{
+ "order": 334, "subject": "sc", "title": "Can a seed sprout in the fridge?", "label": "The right warmth",
+ "source": "Text S3-4 in handoff/explanations/science-grade-5-term-1.md. M37, M39 · A22–25",
+ "listen": "A seed needs the right warmth.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"warm": "Only the warm one sprouts", "bothw": "Both sprout", "coldw": "Only the cold one sprouts", "sprout": "They sprout, they have water", "yes": "Yes, it is fair"},
+ "scene": "seed-cups",
+ "set": {"seed-cups": {"a": {"water": "wet", "temp": "warm", "light": "dark", "air": true, "seed": "bean"}, "b": {"water": "wet", "temp": "cold", "light": "dark", "air": true, "seed": "bean"}}},
+ "steps": [
+  {"name": "guess", "at": "ready", "ask": "Both beans have water and air. One goes into the fridge. What happens?", "choices": {"warm": "Only the warm one sprouts", "bothw": "Both sprout", "coldw": "Only the cold one sprouts"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "box", "ask": "Tap the box to cover the warm cup."}, "do": "days", "say": "We made both cups dark to keep it fair. The warm bean sprouted, so a seed needs warmth."},
+  {"name": "go1", "set": {"a": {"water": "wet", "temp": "warm", "light": "light", "air": true, "seed": "bean"}}, "do": "compare", "say": "Now two things are different, light and temperature. So the test isn't fair."},
+  {"name": "go2", "tap": {"thing": "box", "ask": "Tap the box to lift it."}, "do": "lift", "say": "Leave a gap, so the air can get in. Now only the temperature is different."},
+  {"name": "go3", "do": "grow", "say": "In this test the cold seed didn't start. Seeds need the right warmth.", "next": "Use it"},
+  {"name": "use", "set": {"count": 1, "a": {"water": "wet", "temp": "cold", "light": "light", "air": true, "seed": "bean"}, "vessel": "soil"}, "at": "ready", "ask": "A farmer puts beans into soil that is as cold as a fridge. He waters them well. What will probably happen?", "choices": {"nosprout": "They won't sprout, it is too cold", "sprout": "They sprout, they have water"}, "right": "nosprout", "wrong": "In this test the cold seed didn't start. Seeds need the right warmth.", "then": {"do": "grow", "say": "They won't sprout. It is too cold."}},
+  {"name": "fresh", "set": {"a": {"water": "wet", "temp": "warm", "light": "dark", "air": true, "seed": "bean"}, "b": {"water": "dry", "temp": "cold", "light": "dark", "air": true, "seed": "bean"}}, "at": "ready", "ask": "A warm cup has wet cotton. The cup in the fridge has dry cotton. Is this a fair test of temperature?", "choices": {"no": "No, the water is different too", "yes": "Yes, it is fair"}, "right": "no", "wrong": "Look at the cotton in both cups.", "then": {"do": "compare", "say": "No. The water is different too."}}
+ ],
+ "later": {
+  "ask": "In the test with the fridge, why does the box over the warm cup have a gap?",
+  "answer": [["It must be dark like the fridge, but the seeds still need air.", "Why there is a gap"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

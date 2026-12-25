@@ -1,0 +1,18 @@
+{
+ "order": 381, "subject": "sc", "title": "Is it sunny or cloudy?", "label": "Eight parts of the sky",
+ "source": "Text S8-1 in handoff/explanations/science-grade-5-term-1.md. M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers**",
+ "listen": "Cut the sky into 8 parts and count the covered ones.",
+ "asks": {"guess": "His guess"},
+ "names": {"sunny": "Sunny", "cloudy": "Cloudy"},
+ "scene": "sky-eight",
+ "steps": [
+  {"name": "guess", "set": {"skies": [{"covered": 3}]}, "at": "sky", "ask": "There are some clouds over the pitch. Is this a sunny day or a cloudy day?", "choices": {"sunny": "Sunny", "cloudy": "Cloudy"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"skies": [{"covered": 6}]}, "tap": {"thing": "cloud", "ask": "Tap the cloud to add more."}, "do": "fill", "say": "Zero to six parts covered is sunny."},
+  {"name": "show2", "set": {"skies": [{"covered": 6}]}, "do": "weather", "say": "Seven or eight is cloudy, but rain is rain and snow is snow."},
+  {"name": "go1", "set": {"skies": [{"covered": 4}]}, "do": "count", "say": "Four of eight parts are covered. By this rule it is still sunny."},
+  {"name": "go2", "set": {"skies": [{"covered": 6}, {"covered": 7}]}, "do": "count", "say": "The change comes between six and seven."},
+  {"name": "go3", "set": {"skies": [{"covered": 2, "fall": "rain"}, {"covered": 2, "fall": "snow"}]}, "do": "count", "say": "When it rains or snows, you don't count. We call it rain or snow."},
+  {"name": "go4", "set": {"skies": [{"covered": 6, "tone": "white"}, {"covered": 6, "tone": "dark"}]}, "do": "colors", "say": "Look at the color too. On a rainy day the clouds look different.", "next": "Use it"},
+  {"name": "talk", "set": {"skies": [{"covered": 0}]}, "at": "sky", "say": "Look out of the window. Think of the sky in 8 parts. How many are covered?"}
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "order": 412, "subject": "ma", "title": "How do you turn a story into maths?", "label": "Give the missing thing a letter",
+ "source": "Text MA12 in handoff/explanations/maths-grade-5-term-1.md. Lesson 2.3 · P57 (Book: the garden and the rain) · A23",
+ "listen": "Say what you don't know, give it a letter, then write what happens.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"missing": "How much wood is missing?", "all": "How much wood is that together?", "add": "30.25 + 45.5 = x", "addf": "27.5 cm"},
+ "scene": "bars",
+ "steps": [
+  {"name": "guess", "set": {"kind": "left", "whole": "10", "parts": ["3.5"], "look": "wood"}, "at": "story", "ask": "You build a garden bed. You need 10 meters of wood and you have 3.5. What is the question?", "choices": {"missing": "How much wood is missing?", "all": "How much wood is that together?"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"kind": "left", "whole": "10", "parts": ["3.5"], "hidden": "x", "line": "3.5 + x = 10", "look": "wood"}, "tap": {"thing": "piece", "ask": "Tap the wood to lay it down."}, "do": "run", "say": "We call the missing wood x. What you have plus what is missing makes ten."},
+  {"name": "go1", "scene": "checklist", "set": {"lines": ["What do I know?", "What don't I know?", "What happens?", "Write it."]}, "do": "tick", "say": "Give the missing thing a letter. Then tell the story with numbers."},
+  {"name": "go2", "set": {"kind": "compare", "parts": ["12.5", "9.17"], "hidden": "x", "result": "3.33", "look": "rain"}, "do": "run", "say": "Difference means the gap. Here the gap is 3.33."},
+  {"name": "go3", "set": {"kind": "join", "parts": ["2.8", "1.5"], "hidden": "C", "line": "2.8 + 1.5 = C", "look": "walk"}, "do": "run", "say": "You walk 2.8 kilometers, then 1.5 more. C is the whole way.", "next": "Use it"},
+  {"name": "use", "set": {"kind": "left", "whole": "45.5", "parts": ["30.25"], "hidden": "x", "line": "30.25 + x = 45.5", "result": "15.25"}, "at": "story", "ask": "A book costs 45.5 LE. You have 30.25 LE. Write the equation for what is missing.", "choices": {"r": "30.25 + x = 45.5", "add": "30.25 + 45.5 = x"}, "right": "r", "wrong": "What you have plus what is missing makes ten.", "then": {"do": "run", "say": "30.25 + x = 45.5, so x is 15.25 LE."}},
+  {"name": "fresh", "set": {"kind": "left", "whole": "15.1", "parts": ["12.4"], "hidden": "x", "line": "12.4 + x = 15.1", "result": "2.7", "look": "plant"}, "at": "story", "ask": "A plant was 12.4 cm high. Now it is 15.1 cm. How much did it grow?", "choices": {"rf": "2.7 cm", "addf": "27.5 cm"}, "right": "rf", "wrong": "Difference means the gap. Here the gap is 3.33.", "then": {"do": "run", "say": "12.4 + x = 15.1, so x is 2.7 cm."}}
+ ],
+ "later": {
+  "ask": "Tell a story for 5.5 − 2.25 = x, and find x.",
+  "answer": [["Any story where 2.25 goes away from 5.5.", "The story"], ["x is 3.25.", "x"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

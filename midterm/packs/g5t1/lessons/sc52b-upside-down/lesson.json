@@ -1,0 +1,22 @@
+{
+ "order": 352.5, "subject": "sc", "title": "Why does it move the wrong way?", "label": "Upside down and swapped",
+ "source": "Text S5-2b in handoff/explanations/science-grade-5-term-1.md. M57 · A33–34",
+ "listen": "A microscope shows things upside down and with left and right swapped.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"leftg": "To the left", "rightg": "To the right", "down": "Down", "left": "To the left"},
+ "scene": "microscope-view",
+ "steps": [
+  {"name": "guess", "set": {"at": "centre", "push": "right"}, "at": "start", "ask": "You push the slide to the right. Where does the pollen go?", "choices": {"leftg": "To the left", "rightg": "To the right"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"at": "centre", "push": "right"}, "tap": {"thing": "slide", "ask": "Tap the slide to push it right."}, "do": "push", "say": "The view is upside down and swapped."},
+  {"name": "show2", "set": {"at": "centre", "push": "up"}, "tap": {"thing": "slide", "ask": "Tap the slide to push it up."}, "do": "push", "say": "So push the slide the opposite way."},
+  {"name": "go1", "set": {"thing": "F"}, "do": "look", "say": "Look at the letter. Up is down, and left is right."},
+  {"name": "go2", "set": {"at": "left", "push": "left"}, "tap": {"thing": "slide", "ask": "Tap the slide to push it left."}, "do": "push", "say": "It looks strange at first. Just push the opposite way.", "next": "Use it"},
+  {"name": "use", "set": {"at": "top", "push": "up"}, "at": "start", "ask": "The pollen is at the top edge of the view. Which way do you push the slide to bring it to the middle?", "choices": {"up": "Up", "down": "Down"}, "right": "up", "wrong": "So push the slide the opposite way.", "then": {"do": "push", "say": "Up. Then the pollen goes down in the view."}},
+  {"name": "fresh", "set": {"at": "right", "push": "right"}, "at": "start", "ask": "It is at the right edge now. Which way?", "choices": {"right": "To the right", "left": "To the left"}, "right": "right", "wrong": "So push the slide the opposite way.", "then": {"do": "push", "say": "To the right. Then the pollen goes left."}}
+ ],
+ "later": {
+  "ask": "What does a microscope do to the picture, and what does that mean for your hands?",
+  "answer": [["It turns it upside down and swaps left and right.", "The picture"], ["So move the slide the opposite way.", "Your hands"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

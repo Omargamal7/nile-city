@@ -1,0 +1,24 @@
+{
+ "order": 436, "subject": "ma", "title": "What is the rule?", "label": "One rule for every row",
+ "source": "Text MA36 in handoff/explanations/maths-grade-5-term-1.md. Lesson 6.4 · P136–139 (Book: the plus shape and 28 → 4) · A66 · Stage 10 has 41 tiles",
+ "listen": "A rule turns every input into its output.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"g17": "17", "g16": "16", "g18": "18", "yahia": "Yahia, n × 7", "l": "n + 9", "b": "n ÷ 4"},
+ "scene": "tile-arms",
+ "steps": [
+  {"name": "guess", "set": {"arms": 4, "middle": 1}, "at": "three", "ask": "A pattern of tiles has 5, then 9, then 13. How many come next?", "choices": {"g17": "17", "g16": "16", "g18": "18"}, "look": "three", "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"arms": 4, "middle": 1}, "tap": {"thing": "tiles", "ask": "Tap the tiles to add four."}, "do": "grow", "say": "Four new tiles every time, and one in the middle."},
+  {"name": "show2", "set": {"arms": 4, "middle": 1, "rule": "4 × n + 1"}, "do": "rule", "say": "So the rule is four times n, plus one."},
+  {"name": "go1", "scene": "rule-table", "set": {"rows": [["1", "8"], ["2", "16"], ["3", "24"]], "rule": "× 8"}, "do": "find", "say": "What do I do to the input to get the output? Times eight, every time."},
+  {"name": "go2", "scene": "rule-table", "set": {"rows": [["1", "8"], ["2", "16"], ["3", "24"]], "rule": "+ 7"}, "do": "test", "say": "One pair is not enough. The rule must work for every row."},
+  {"name": "go3", "set": {"arms": 4, "middle": 1, "rule": "4 × n + 1", "stage": 10, "result": "41"}, "do": "ahead", "say": "With a rule you can jump ahead. You don't have to draw it."},
+  {"name": "go4", "scene": "rule-table", "set": {"rows": [["2", "3"], ["4", "7"], ["6", "11"]], "rule": "× 2 − 1"}, "do": "find", "say": "Double it, then take one away.", "next": "Use it"},
+  {"name": "use", "scene": "rule-table", "set": {"rows": [["28", "4"]], "rule": "÷ 7"}, "at": "rows", "ask": "Input 28, output 4. Yahia says n × 7, Walid says n ÷ 7. Who is right?", "choices": {"walid": "Walid, n ÷ 7", "yahia": "Yahia, n × 7"}, "right": "walid", "wrong": "What do I do to the input to get the output? Times eight, every time.", "then": {"do": "find", "say": "Walid. 28 ÷ 7 = 4."}},
+  {"name": "fresh", "scene": "rule-table", "set": {"rows": [["3", "12"], ["6", "24"], ["9", "36"]], "rule": "× 4"}, "at": "rows", "ask": "3 → 12, 6 → 24, 9 → 36. What is the rule?", "choices": {"r": "n × 4", "l": "n + 9", "b": "n ÷ 4"}, "look": "three", "right": "r", "wrong": "One pair is not enough. The rule must work for every row.", "then": {"do": "find", "say": "n × 4"}}
+ ],
+ "later": {
+  "ask": "1 bicycle has 2 wheels, 2 have 4, 3 have 6. Write the rule. How many wheels do 7 bicycles have?",
+  "answer": [["n × 2, so 14.", "The rule and the wheels"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

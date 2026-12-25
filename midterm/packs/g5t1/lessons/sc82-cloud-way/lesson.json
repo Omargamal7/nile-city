@@ -1,0 +1,24 @@
+{
+ "order": 382, "subject": "sc", "title": "Which way are the clouds going?", "label": "A fixed point",
+ "source": "Text S8-2 in handoff/explanations/science-grade-5-term-1.md. M83, M85 · A50–52",
+ "listen": "To see something move, compare it with something that stands still.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"compare": "Compare it with something that stands still", "feel": "Just look at the cloud", "west": "West of the tree", "stay": "Still above the tree", "bird": "The bird"},
+ "scene": "cloud-watch",
+ "steps": [
+  {"name": "guess", "set": {"mark": "none"}, "at": "alone", "ask": "Is that cloud moving? How can you be sure?", "choices": {"compare": "Compare it with something that stands still", "feel": "Just look at the cloud"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "mark", "ask": "Tap the tower to put it there."}, "do": "wait", "say": "The tower stays still, so you can see the cloud move."},
+  {"name": "show2", "do": "east", "say": "In Egypt, clouds generally go from west to east."},
+  {"name": "go1", "tap": {"thing": "compass", "ask": "Tap the compass."}, "do": "compass", "say": "First find west and east with the compass."},
+  {"name": "go2", "do": "three", "say": "Look again every fifteen minutes. Now you can see which way it goes."},
+  {"name": "go3", "set": {"mark": "car"}, "do": "wait", "say": "Choose something that never moves: a building, a tree, a tower."},
+  {"name": "go4", "set": {"cloud": "rain", "mark": "pitch"}, "do": "arrive", "say": "The weather travels with the clouds. What is in the west now can be here later.", "next": "Use it"},
+  {"name": "use", "set": {"mark": "palm"}, "at": "above", "ask": "A cloud is west of a palm tree. Fifteen minutes later it is above the tree. Where will it probably be after fifteen more minutes?", "choices": {"east": "East of the tree", "west": "West of the tree", "stay": "Still above the tree"}, "right": "east", "wrong": "Look again every fifteen minutes. Now you can see which way it goes.", "then": {"do": "next", "say": "East of the tree."}},
+  {"name": "fresh", "set": {"mark": "flagpole"}, "at": "choose", "ask": "You watch the clouds from the pitch. What is a better fixed point, the flagpole or a bird?", "choices": {"pole": "The flagpole", "bird": "The bird"}, "right": "pole", "wrong": "Choose something that never moves: a building, a tree, a tower.", "then": {"do": "test", "say": "The flagpole. It doesn't move."}}
+ ],
+ "later": {
+  "ask": "How do you find out which way the clouds are going?",
+  "answer": [["Choose something that stands still, find west and east, and look again every 15 minutes.", "How you find out"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

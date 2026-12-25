@@ -1,0 +1,24 @@
+{
+ "order": 363, "subject": "sc", "title": "What makes a body strong?", "label": "Food, sleep and exercise",
+ "source": "Text S6-3 in handoff/explanations/science-grade-5-term-1.md. M69 · A40–44",
+ "listen": "Three things together: healthy food, enough sleep and exercise.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"no": "No, something is missing", "yes": "Yes, training is enough", "sleep": "Enough sleep", "diet": "A healthy diet", "sleepf": "Enough sleep", "exercisef": "Proper exercise"},
+ "scene": "three-pillars",
+ "steps": [
+  {"name": "guess", "at": "standing", "ask": "A player trains hard every day but hardly sleeps. Is that enough to grow strong?", "choices": {"no": "No, something is missing", "yes": "Yes, training is enough"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"pillar": "food"}, "tap": {"thing": "pillar", "ask": "Tap the food pillar to take it away."}, "do": "take", "say": "Food gives your body what it needs."},
+  {"name": "show2", "set": {"pillar": "food"}, "tap": {"thing": "pillar", "ask": "Tap the pillar to put it back."}, "do": "back", "say": "Your body is built while you sleep, and exercise makes your heart and muscles stronger."},
+  {"name": "go1", "set": {"pillar": "food"}, "do": "inside", "say": "Milk, vegetables and fruit give your body the nutrients it needs."},
+  {"name": "go2", "set": {"pillar": "sleep"}, "do": "inside", "say": "While you sleep, your brain rests and your body is built."},
+  {"name": "go3", "set": {"pillar": "exercise"}, "do": "inside", "say": "Moving makes your heart and your muscles stronger."},
+  {"name": "go4", "do": "plan", "say": "Now you are the coach. What do you change in your own day?", "next": "Use it"},
+  {"name": "use", "set": {"pillar": "exercise"}, "at": "covered", "ask": "Your friend eats well and sleeps well but never moves. What is missing?", "choices": {"exercise": "Proper exercise", "sleep": "Enough sleep", "diet": "A healthy diet"}, "right": "exercise", "wrong": "Food gives your body what it needs. Your body is built while you sleep, and exercise makes your heart and muscles stronger.", "then": {"do": "reveal", "say": "Proper exercise."}},
+  {"name": "fresh", "set": {"pillar": "food"}, "at": "covered", "ask": "Another friend trains and sleeps enough, but eats only sweets. What is missing?", "choices": {"dietf": "A healthy diet", "sleepf": "Enough sleep", "exercisef": "Proper exercise"}, "right": "dietf", "wrong": "Milk, vegetables and fruit give your body the nutrients it needs.", "then": {"do": "reveal", "say": "A healthy diet."}}
+ ],
+ "later": {
+  "ask": "Name the three things for healthy growth, and what each one does.",
+  "answer": [["Food gives nutrients.", "Food"], ["In sleep the body is built.", "Sleep"], ["Exercise makes heart and muscles stronger.", "Exercise"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

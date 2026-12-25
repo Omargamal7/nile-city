@@ -1,0 +1,24 @@
+{
+ "order": 331, "subject": "sc", "title": "What is inside a seed?", "label": "Inside a seed",
+ "source": "Text S3-1 in handoff/explanations/science-grade-5-term-1.md. M29, M33 · A17",
+ "listen": "A seed holds a tiny new plant and its packed lunch.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"plant": "A tiny plant and its food", "same": "The same all the way through", "empty": "Nothing, it is empty", "yes": "Yes", "water": "Water", "embryo": "An embryo"},
+ "scene": "bean",
+ "steps": [
+  {"name": "guess", "at": "closed", "ask": "We split a bean in half. What do you think is inside?", "choices": {"plant": "A tiny plant and its food", "same": "The same all the way through", "empty": "Nothing, it is empty"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "bean", "ask": "Tap the bean to open it."}, "do": "open", "say": "The embryo becomes the new plant."},
+  {"name": "show2", "tap": {"thing": "drop", "ask": "Tap the drop of iodine."}, "do": "iodine", "say": "The cotyledons are full of starch, its food."},
+  {"name": "go1", "tap": {"thing": "water", "ask": "Tap the water."}, "do": "soak", "say": "First we soak it, so the coat gets soft. Then we can open it."},
+  {"name": "go2", "do": "grow", "say": "This tiny part becomes the roots, the stem and the leaves."},
+  {"name": "go3", "do": "feed", "say": "The new plant has no leaves to make food yet. So it eats the starch first."},
+  {"name": "go4", "do": "sprout", "say": "When a seed sprouts, we call it germination.", "next": "Use it"},
+  {"name": "use", "set": {"embryo": false}, "at": "split", "ask": "A worm has eaten the tiny plant inside a bean. The two big halves are still there. Can it still become a plant?", "choices": {"no": "No", "yes": "Yes"}, "right": "no", "wrong": "The embryo becomes the new plant.", "then": {"do": "grow", "say": "No. The embryo is the part that becomes the new plant. The rest is only its food."}},
+  {"name": "fresh", "set": {"on": "food"}, "at": "starch", "ask": "You put iodine on a piece of food, and it turns blue-black. What is in the food?", "choices": {"starch": "Starch", "water": "Water", "embryo": "An embryo"}, "look": "three", "right": "starch", "wrong": "The cotyledons are full of starch, its food.", "then": {"say": "Starch."}}
+ ],
+ "later": {
+  "ask": "Name the two important parts inside a bean, and the job of each.",
+  "answer": [["The embryo becomes the new plant.", "Embryo"], ["The cotyledons store its food.", "Cotyledons"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

@@ -17,5 +17,6 @@ for part in "ar01 ar02 ar04 ar05" "ar06 ar07 ar08 ar09 ar10" "ss01 ss02 ss03 ss0
 python3 -c "import sys;sys.path.insert(0,'midterm');from pilot_build import lesson_folders,lesson_id;print(*map(lesson_id,lesson_folders()),sep='\n')" | xargs -P 4 -I{} bash -c 'if python3 midterm/qa/lessontest.py {} phone >"$0/{}" 2>&1; then echo "ok  lesson {}"; else echo "NOT OK  lesson {}"; tail -n 8 "$0/{}"; touch "$0/failed"; fi' "$out"
 echo kit mine egypt glitch penalty-shootout plural-crafting spot-the-foul egypt-treasure-map match-weather-report era-draft-league build-a-baller team-doctor | xargs -n 1 -P 4 bash -c 'if SIZE=1 python3 midterm/qa/gametest.py "$1" >"$0/game-$1" 2>&1; then echo "ok  game $1"; else echo "NOT OK  game $1"; tail -n 15 "$0/game-$1"; touch "$0/failed"; fi' "$out"
 run second-pack python3 midterm/qa/packtest.py
+run columns python3 midterm/qa/columnstest.py   # carrying: every piece is there, ten move, the rest stays
 run website python3 midterm/qa/webtest.py
 [ ! -e "$out/failed" ]

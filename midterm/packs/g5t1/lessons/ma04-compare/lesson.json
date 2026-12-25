@@ -1,0 +1,22 @@
+{
+ "order": 404, "subject": "ma", "title": "Which decimal is bigger?", "label": "The first difference decides",
+ "source": "Text MA04 in handoff/explanations/maths-grade-5-term-1.md. Lesson 1.4 · P23 (Book: 10.1, 10.011, 2.01 and 2.099) · A9–10",
+ "listen": "Compare from the left, place by place. The first different digit decides.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"a": "10.1", "b": "10.011", "same": "They are the same", "other": "2.01", "equal": "They are the same", "otherf": "45.057", "equalf": "They are the same"},
+ "scene": "compare-columns",
+ "steps": [
+  {"name": "guess", "set": {"a": "10.1", "b": "10.011"}, "at": "lined", "ask": "Which is bigger, 10.1 or 10.011?", "choices": {"a": "10.1", "b": "10.011", "same": "They are the same"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"a": "10.1", "b": "10.011"}, "tap": {"thing": "column", "ask": "Tap the first column."}, "do": "check", "say": "Start from the left. The first place that is different tells you which is bigger."},
+  {"name": "go1", "set": {"a": "10.1", "b": "10.011"}, "do": "zeros", "say": "A zero at the end changes nothing. Now both have the same number of places, and it is easy to see."},
+  {"name": "go2", "scene": "number-line", "set": {"from": "10", "to": "10.2", "points": ["10.011", "10.1"]}, "do": "drop", "say": "Farther to the right means bigger."},
+  {"name": "go3", "scene": "number-line", "set": {"from": "34", "to": "35", "points": ["34.5", "34.500"]}, "do": "drop", "say": "They look different, but they are the same number.", "next": "Use it"},
+  {"name": "use", "set": {"a": "2.01", "b": "2.099"}, "at": "lined", "ask": "Which is bigger, 2.01 or 2.099?", "choices": {"r": "2.099", "other": "2.01", "equal": "They are the same"}, "right": "r", "wrong": "Start from the left. The first place that is different tells you which is bigger.", "then": {"do": "check", "say": "2.099. The hundredths decide: 1 against 9."}},
+  {"name": "fresh", "set": {"a": "45.1", "b": "45.057"}, "at": "lined", "ask": "Which is bigger, 45.1 or 45.057?", "choices": {"rf": "45.1", "otherf": "45.057", "equalf": "They are the same"}, "right": "rf", "wrong": "Start from the left. The first place that is different tells you which is bigger.", "then": {"do": "check", "say": "45.1. The tenths decide: 1 against 0."}}
+ ],
+ "later": {
+  "ask": "Put in order, smallest first: 0.7, 0.65, 0.703.",
+  "answer": [["0.65, 0.7, 0.703", "In order"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

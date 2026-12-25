@@ -1,0 +1,22 @@
+{
+ "order": 333, "subject": "sc", "title": "Can a seed have too much water?", "label": "Seeds need air",
+ "source": "Text S3-3 in handoff/explanations/science-grade-5-term-1.md. M35, M39 · A21",
+ "listen": "A seed is alive, so it needs air too.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"cotton": "The one on wet cotton", "deep": "The one deep under water", "both": "Both", "food": "They have no food", "cold": "They are too cold", "more": "Add more water", "sun": "Put them in the sun"},
+ "scene": "seed-cups",
+ "set": {"seed-cups": {"a": {"water": "wet", "temp": "warm", "light": "light", "air": true, "seed": "bean"}, "b": {"water": "deep", "temp": "warm", "light": "light", "air": false, "seed": "bean"}}},
+ "steps": [
+  {"name": "guess", "at": "ready", "ask": "One bean sits on wet cotton. One is deep under water. Which one sprouts?", "choices": {"cotton": "The one on wet cotton", "deep": "The one deep under water", "both": "Both"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "b", "ask": "Tap the second bean to lower it."}, "do": "days", "say": "Both had water. The bean under the water had no air, so it didn't sprout."},
+  {"name": "go1", "do": "compare", "say": "It has water, it is warm, and it has its own food inside. The only thing missing is air."},
+  {"name": "go2", "tap": {"thing": "b", "ask": "Tap the bean under the water."}, "do": "rescue", "say": "Wet cotton gives it both: water below and air above.", "next": "Use it"},
+  {"name": "use", "set": {"count": 1, "a": {"water": "deep", "temp": "warm", "light": "light", "air": false, "seed": "bean"}, "vessel": "pot"}, "at": "flooded", "ask": "A pot of seeds is so full of water that they lie deep under it for days. Why might they not sprout?", "choices": {"air": "They get no air", "food": "They have no food", "cold": "They are too cold"}, "right": "air", "wrong": "Both had water. The bean under the water had no air, so it didn't sprout.", "then": {"do": "wait", "say": "They get no air."}},
+  {"name": "fresh", "set": {"count": 1, "a": {"water": "deep", "temp": "warm", "light": "light", "air": false, "seed": "bean"}}, "at": "flooded", "ask": "Your friend's wet cotton has turned into a small lake, and the beans are covered. What should he do?", "choices": {"pour": "Pour water off until the beans touch the air", "more": "Add more water", "sun": "Put them in the sun"}, "right": "pour", "wrong": "Wet cotton gives it both: water below and air above.", "then": {"do": "rescue", "say": "Pour water off until the beans touch the air, and keep the cotton wet."}}
+ ],
+ "later": {
+  "ask": "Why does a seed under water not sprout, although it has water?",
+  "answer": [["It is alive and needs air too.", "Why it does not sprout"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

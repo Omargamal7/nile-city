@@ -1,5 +1,7 @@
 # Brief for Antigravity: the moving scenes for Science and Maths
 
+**This was the brief for the first five scenes. They are done.** For all other scenes: `handoff/scene-contracts/README.md`.
+
 Nile City is a learning game for a ten-year-old that runs in the browser. 66 explanations are written, 29 for Science and 37 for Maths. **You make the pictures and the movement. How they look is your decision.**
 
 Think rich, modern and 3D: light, real materials, depth, a moving camera, weight. Choose the technique yourself: SVG, CSS 3D, canvas, WebGL, painted pictures, a library such as Three.js. Don't copy the flat look of the older lessons. A child should want to touch it, and with the sound off he should still see why the thing happens.

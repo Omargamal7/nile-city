@@ -1,0 +1,22 @@
+{
+ "order": 430, "subject": "ma", "title": "Can dividing make a number bigger?", "label": "How many tenths fit",
+ "source": "Text MA30 in handoff/explanations/maths-grade-5-term-1.md. Lessons 5.10 and 5.11 · P120–123 (Book: 2,500 and 387.23) · A57–58",
+ "listen": "÷ 0.1 asks: how many tenths fit in?",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"p20": "20", "p02": "0.2", "p2": "2", "l": "4.8 and 4,800", "same": "4.8 and 0.48", "lf": "0.065", "tf": "65"},
+ "scene": "cut-pieces",
+ "steps": [
+  {"name": "guess", "set": {"bars": 2}, "at": "bars", "ask": "You have 2 bars of chocolate and cut them into tenths. How many pieces?", "choices": {"p20": "20", "p02": "0.2", "p2": "2"}, "look": "three", "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"bars": 2, "into": 10, "twin": "2 × 10 = 20"}, "tap": {"thing": "bar", "ask": "Tap a bar to cut it."}, "do": "cut", "say": "There are ten tenths in every whole. So dividing by 0.1 is the same as times ten."},
+  {"name": "go1", "scene": "sum-lines", "set": {"lines": ["2,500 ÷ 100 = 25", "2,500 ÷ 10 = 250", "2,500 ÷ 1 = 2,500", "2,500 ÷ 0.1 = 25,000"]}, "do": "reveal", "say": "The smaller the piece, the more pieces fit."},
+  {"name": "go2", "scene": "sum-lines", "set": {"lines": ["÷ 10", "× 0.1", "÷ 0.1", "× 10"], "pairs": [[0, 1], [2, 3]]}, "do": "pair", "say": "Every division has a twin that multiplies."},
+  {"name": "go3", "scene": "sum-lines", "set": {"lines": ["357 ÷ 100 = 3.57", "357 × 0.01 = 3.57"], "pairs": [[0, 1]]}, "do": "pair", "say": "Both give 3.57 meters. Use the one you like.", "next": "Use it"},
+  {"name": "use", "scene": "sum-lines", "set": {"lines": ["48 ÷ 0.1 = 480", "48 ÷ 100 = 0.48"]}, "at": "first", "ask": "48 ÷ 0.1 and 48 ÷ 100?", "choices": {"r": "480 and 0.48", "l": "4.8 and 4,800", "same": "4.8 and 0.48"}, "right": "r", "wrong": "There are ten tenths in every whole. So dividing by 0.1 is the same as times ten.", "then": {"do": "reveal", "say": "480 and 0.48"}},
+  {"name": "fresh", "scene": "sum-lines", "set": {"lines": ["6.5 ÷ 0.01 = 650"]}, "at": "first", "ask": "6.5 ÷ 0.01 = ?", "choices": {"rf": "650", "lf": "0.065", "tf": "65"}, "look": "three", "right": "rf", "wrong": "The smaller the piece, the more pieces fit.", "then": {"do": "reveal", "say": "650"}}
+ ],
+ "later": {
+  "ask": "387.23 ÷ 100 = ? Which times does the same?",
+  "answer": [["3.8723, the same as × 0.01.", "The answer and its twin"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

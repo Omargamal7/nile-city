@@ -1,0 +1,24 @@
+{
+ "order": 322, "subject": "sc", "title": "Where did the lizard go?", "label": "Hibernation and migration",
+ "source": "Text S2-2 in handoff/explanations/science-grade-5-term-1.md. M23, M25 · A13–16 · the word “migration” is in A and in the Chapter 2 model answers",
+ "listen": "Lizards, snakes and frogs are fast when it is hot and slow when it is cold.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"hiding": "It is hiding and keeping still", "dead": "It is dead", "away": "It went to another country", "flew": "In a warmer country, because it moved away", "mh": "First migration, then hibernation"},
+ "scene": "lizard-year",
+ "steps": [
+  {"name": "guess", "at": "empty", "ask": "In summer you see a lizard on a rock. In winter you can't find one. Where is it?", "choices": {"hiding": "It is hiding and keeping still", "dead": "It is dead", "away": "It went to another country"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "dial", "ask": "Tap the thermometer to make it colder."}, "do": "cool", "say": "In a cold winter it stays still to save energy. That is called hibernation."},
+  {"name": "go1", "do": "hunt", "say": "When it is hot, it moves fast. It can find food and escape danger."},
+  {"name": "go2", "do": "save", "say": "If it ran around in the cold, it would waste energy. So it stays still until it gets warm."},
+  {"name": "go3", "scene": "egypt-map", "set": {"layer": "birds"}, "do": "fly", "say": "Some birds do something else. They travel to a warmer place for the winter. That is migration."},
+  {"name": "go4", "scene": "stay-or-go", "do": "go", "say": "Hibernation means staying still. Migration means moving away."},
+  {"name": "go5", "scene": "fox-ears", "do": "cool", "say": "This fox gets rid of heat through its big ears. Warm blood goes there, and the wind cools it.", "next": "Use it"},
+  {"name": "use", "set": {"animal": "snake"}, "at": "empty", "ask": "You can't find a single snake in a cold winter. Where is it probably, and why?", "choices": {"still": "Still in the soil or between rocks, to save energy", "flew": "In a warmer country, because it moved away"}, "right": "still", "wrong": "In a cold winter it stays still to save energy. That is called hibernation.", "then": {"do": "dig", "say": "Still in the soil or between rocks, to save energy. That is hibernation."}},
+  {"name": "fresh", "scene": "stay-or-go", "set": {"words": false}, "at": "before", "ask": "One animal lies still in its hole all winter. Another flies to a warm country. What do we call each one?", "choices": {"hm": "First hibernation, then migration", "mh": "First migration, then hibernation"}, "right": "hm", "wrong": "Hibernation means staying still. Migration means moving away.", "then": {"do": "go", "say": "The first is hibernation, the second is migration."}}
+ ],
+ "later": {
+  "ask": "What is the difference between hibernation and migration?",
+  "answer": [["Hibernation: staying still to save energy.", "Hibernation"], ["Migration: moving to a warmer place.", "Migration"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

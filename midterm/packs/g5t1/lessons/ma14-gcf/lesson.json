@@ -1,0 +1,24 @@
+{
+ "order": 414, "subject": "ma", "title": "What is the biggest group that fits both?", "label": "The biggest group that fits both",
+ "source": "Text MA14 in handoff/explanations/maths-grade-5-term-1.md. Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · step 4: P67, November revision p3",
+ "listen": "The GCF is the biggest number that divides both numbers.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"four": "4", "two": "2", "five": "5", "three": "3", "lcm": "72", "threef": "3", "one": "1"},
+ "scene": "equal-piles",
+ "steps": [
+  {"name": "guess", "set": {"a": 20, "b": 28, "look": "shirts"}, "at": "heap", "ask": "You have 20 red shirts and 28 white shirts. You want equal piles with no shirt left. How big can a pile be?", "choices": {"four": "4", "two": "2", "five": "5"}, "look": "three", "free": true, "next": "Let me see"},
+  {"name": "show1", "scene": "factor-tree", "set": {"trees": [{"n": 20, "first": [2, 10]}, {"n": 28, "first": [2, 14]}]}, "do": "share", "say": "Look for the blocks that both numbers have."},
+  {"name": "show2", "set": {"a": 20, "b": 28, "look": "shirts", "sizes": [2, 4, 5], "keep": 4}, "tap": {"thing": "piles", "ask": "Tap the shirts to make piles."}, "do": "pile", "say": "Two times two is four, so the biggest pile is four."},
+  {"name": "go1", "scene": "number-lists", "set": {"a": ["1", "2", "4", "5", "10", "20"], "b": ["1", "2", "4", "7", "14", "28"], "names": ["20", "28"]}, "do": "list", "say": "These are the common factors. The greatest one is four."},
+  {"name": "go2", "scene": "factor-tree", "set": {"trees": [{"n": 42, "first": [6, 7]}, {"n": 28, "first": [4, 7]}]}, "do": "share", "say": "Only take blocks that have a partner. Two times seven is fourteen."},
+  {"name": "go3", "set": {"a": 16, "b": 12, "look": "money", "sizes": [4], "keep": 4}, "do": "pile", "say": "What is the most a ticket can cost? The greatest common factor: four pounds."},
+  {"name": "go4", "scene": "number-lists", "set": {"a": ["1", "2", "4", "8"], "b": ["1", "3", "9"], "names": ["8", "9"]}, "do": "list", "say": "Only the 1 is in both lists. One is a factor of every number, so here the GCF is 1.", "next": "Use it"},
+  {"name": "use", "scene": "factor-tree", "set": {"trees": [{"n": 18, "first": [2, 9]}, {"n": 24, "first": [4, 6]}]}, "at": "root", "ask": "GCF of 18 and 24?", "choices": {"r": "6", "three": "3", "lcm": "72"}, "look": "three", "right": "r", "wrong": "Only take blocks that have a partner. Two times seven is fourteen.", "then": {"do": "share", "say": "6. They share 2 and 3."}},
+  {"name": "fresh", "scene": "factor-tree", "set": {"trees": [{"n": 15, "first": [3, 5]}, {"n": 25, "first": [5, 5]}]}, "at": "root", "ask": "GCF of 15 and 25?", "choices": {"rf": "5", "threef": "3", "one": "1"}, "look": "three", "right": "rf", "wrong": "Only take blocks that have a partner. Two times seven is fourteen.", "then": {"do": "share", "say": "5"}}
+ ],
+ "later": {
+  "ask": "16 red balls and 40 blue balls go into equal piles, one color in each pile, and none is left over. How big can a pile be?",
+  "answer": [["8", "The pile"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

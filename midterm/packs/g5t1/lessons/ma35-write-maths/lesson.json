@@ -1,0 +1,23 @@
+{
+ "order": 435, "subject": "ma", "title": "Can you write a sentence in maths?", "label": "From words to maths",
+ "source": "Text MA35 in handoff/explanations/maths-grade-5-term-1.md. Lesson 6.3 · P134 (Book: the first one; the numbers of the last two, in shorter questions) · A65",
+ "listen": "Write the steps in order. Use parentheses for what must go first.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"r": "(4.62 − 3.1) × 2", "l": "4.62 − 3.1 × 2", "lt": "3 + 5 × 2", "lf": "93 ÷ (0.3 + 114.7)"},
+ "scene": "word-blocks",
+ "steps": [
+  {"name": "guess", "set": {"words": ["Subtract 3.1 from 4.62", "then multiply by 2"]}, "at": "words", "ask": "Subtract 3.1 from 4.62, then multiply by 2. How do you write that in one line?", "choices": {"r": "(4.62 − 3.1) × 2", "l": "4.62 − 3.1 × 2"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"words": ["Subtract 3.1 from 4.62", "then multiply by 2"], "blocks": ["4.62 − 3.1", "× 2"], "fence": 0, "result": "3.04"}, "tap": {"thing": "block", "ask": "Tap the first words."}, "do": "turn", "say": "The minus must go first, so it gets parentheses. Then times two."},
+  {"name": "go1", "set": {"words": ["subtract", "add", "multiply", "divide"], "blocks": ["−", "+", "×", "÷"], "extra": ["then", "the result"]}, "do": "signs", "say": "The result means: everything you have so far. Put it in parentheses."},
+  {"name": "go2", "set": {"words": ["subtract 3.1", "from 4.62"], "blocks": ["4.62", "− 3.1"]}, "do": "swap", "say": "Take 3.1 away from 4.62. So 4.62 goes first."},
+  {"name": "go3", "scene": "sum-lines", "set": {"lines": ["1,000 + 4 × (50 + 30)", "1,000 + 4 × 80", "1,000 + 320 = 1,320"]}, "do": "reveal", "say": "Each week 80, four times, and the first thousand: 1,000 + 4 × (50 + 30) = 1,320."},
+  {"name": "go4", "scene": "sum-lines", "set": {"lines": ["1,000 + 4 × (50 + 30) = 1,320", "4 × (50 + 30) + 1,000 = 1,320"], "pairs": [[0, 1]]}, "do": "pair", "say": "Different line, same value. Both are right.", "next": "Use it"},
+  {"name": "use", "set": {"words": ["add 3 and 5", "then multiply by 2"], "blocks": ["3 + 5", "× 2"], "fence": 0, "result": "16"}, "at": "words", "ask": "Write: add 3 and 5, then multiply by 2.", "choices": {"rt": "(3 + 5) × 2", "lt": "3 + 5 × 2"}, "right": "rt", "wrong": "The minus must go first, so it gets parentheses.", "then": {"do": "turn", "say": "(3 + 5) × 2 = 16"}},
+  {"name": "fresh", "set": {"words": ["divide 93 by 0.3", "then add 114.7"], "blocks": ["93 ÷ 0.3", "+ 114.7"], "fence": -1, "result": "424.7"}, "at": "words", "ask": "Write: divide 93 by 0.3, then add 114.7.", "choices": {"rf": "93 ÷ 0.3 + 114.7", "lf": "93 ÷ (0.3 + 114.7)"}, "right": "rf", "wrong": "The divide comes first. What does the fence do in the other line?", "then": {"do": "turn", "say": "93 ÷ 0.3 + 114.7 = 424.7"}}
+ ],
+ "later": {
+  "ask": "Write: add 30.4 and 17.5, then subtract the result from 100.",
+  "answer": [["100 − (30.4 + 17.5) = 52.1", "The line"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

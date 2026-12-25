@@ -1,0 +1,120 @@
+# How many animators work at the same time
+
+The owner's production framework of 25 December 2026, complete, with its acceptance checklist. The owner decided the same day (18:11 Cairo) that the packages made of **scenes** and [`registry.json`](registry.json) are the only allocation. The framework first grouped lessons (S-A to S-D, M-A to M-E). Those groups are replaced and must not be used: 28 scenes serve more than one lesson, and some would have had two animators.
+
+**Nothing here starts any work.** Drawing starts when the owner says so and `registry.json` names an owner, a reviewer and the base commit for a package.
+
+| Question | The one place that answers it |
+|---|---|
+| Who draws what, from which commit, who reviews it, how far is it | `registry.json` (readable: [status.md](status.md)) |
+| What must a scene do | [scenes.md](scenes.md), and [lessons.md](lessons.md) for every step of every lesson |
+| How is a scene file written | [`midterm/scenes/README.md`](../../midterm/scenes/README.md) |
+| What may the lessons say | `handoff/explanations/`, approved. An animator changes no word of it |
+| How do we work together, and when is a scene good enough | this file |
+
+## The rules that nobody skips
+`check.py` refuses a registry that breaks the first three.
+
+1. **One owner for each package, and an independent reviewer.** The reviewer is somebody other than the owner, is named before the drawing starts, and looks at the scenes himself. The owner's own report is not a review.
+2. **The hardest scene comes first, alone.** Each package names it (`first` in the registry, the reason in status.md). The owner draws that one scene and stops. The reviewer checks it against every gate below. Only when it has passed, and the link to that review stands in `first_review`, does the rest of the package begin.
+3. **One base.** All packages start from the commit in `base`.
+4. **Only your own files:** `midterm/scenes/<scene>.js` and `<scene>.css` of your package. No lesson, shared kit, engine, sound, built page or registry.
+5. **Nobody merges their own work, and nobody pushes to `main`.** The integration owner joins, the owner of the project decides.
+
+## Who does what
+| Role | Who | Does |
+|---|---|---|
+| Owner of the project | the owner | gives the go, chooses who draws, approves what is published |
+| Integration owner | Claude | keeps lessons, contracts, registry, shared kits, engine and build; gives out packages after the go; joins the pull requests |
+| Package owner | one tool or person for each package. It can change after a clean handover, never while two hold the same file | draws the scenes |
+| Reviewer | somebody else, one for each package | passes or returns, gate by gate |
+
+Nobody starts because a proposal names him. Styles may differ from package to package.
+
+## Work: nine packages, 78 scenes
+The table with counts, first scenes, owners and reviewers is in [status.md](status.md); it is made from the registry, so it is never copied here. No package waits for another one, for a new helper or for pull request 20. So up to nine can run at once. With fewer animators, a finished one takes the next free package.
+
+Don't judge the size of a package by the number of lessons. Bodies, the microscope and the cut rectangles are heavy; another setting of a finished scene is light. After the first scene, note what it really took, and let the integration owner move scenes that nobody has begun if a package is too big.
+
+If a package seems to need something from another one, or a change in a shared file, write it in the pull request. Don't guess, and don't push a second helper of the same name: the build loads only `scienceKit.js`, `mathsKit.js` and the scene files.
+
+## The way of one package
+1. **Claim.** The integration owner writes owner, reviewer and base into the registry. Branch: `scenes/<package>`, from that commit.
+2. **Plan the first scene.** A short plan or key pictures before any code: before, his tap, what causes what, after, and the case that must not happen. Say what a child understands with the sound off. Check the facts against the page that the contract names, above all anatomy and apparatus.
+3. **Build it.** Any technique: SVG, canvas, WebGL, rendered backgrounds. Everything offline, your own or allowed material, no brands, no names of children or schools.
+4. **Test it yourself and record it** (below). Open the pull request with the evidence.
+5. **First review.** The reviewer goes through the gates. What fails goes back with the steps to see it again. After the pass the integration owner enters the link in `first_review`.
+6. **The rest, in small batches** of two to four scenes, each with the same evidence and the same reviewer. Scenes that several lessons share come early. No stop is needed for another setting of a scene that has passed.
+7. **Joining.** The integration owner checks that only allowed files changed, plays every lesson that is now complete, runs the whole test and merges what the owner of the project has approved. Then the scene is `done`.
+8. **Sound and the doors to the games** are separate work with their own check.
+
+## Quality: the recipe, not a look
+Pull request 26 (Dot v2) is the reference for quality, not a style to copy.
+
+**A scene begins with** its lessons, the pages, the one idea, the usual mistake, the first comparison, what he touches, the causal steps, the moment of the answer, the last comparison, the usual settings and at least three others, and the pictures for reduced motion. All of that is in its contract, except your own steps.
+
+**Art.** Start with the object that he must understand. Give it a place that helps, such as a puddle on the pitch. Use perspective, one direction of light, shadows where things touch the ground, and make glass, water, cloth and wood look different. Close for a detail, wide for a comparison. Never hide the evidence behind beauty. A playful drawing can be as good as 3D.
+
+**Movement.**
+- The order: *get ready → he acts → the cause begins → it unfolds → it settles → a pause to understand*.
+- In a comparison everything is equal except the one thing that is tested.
+- Time passes on a calendar or a clock, not by a jump.
+- Movement shows the fact. It never marks the right choice.
+- As long as understanding needs. A tap answers at once. Slower, Again and reduced motion work.
+- The camera moves only to teach, and goes back when he leaves or repeats.
+- Things land and settle. No jumps, no vanishing, no result before its time, no hint.
+- **A number on the screen fits the picture at that moment**, not a piece that is still on its way.
+- **Show where all of the material goes.** 8 + 7 hundredths: all 15, ten move to the tenths, 5 stay, and a 1 that was carried in is a piece too. `columns` does this now.
+
+**Teaching.** Before, cause and result are clear with the sound off. He is asked before he is shown. The picture of a question is neutral. A wrong choice is shown only in the answer to it. Keep the facts and examples of the approved text and add none.
+- Science: particles are symbols. Vapor is not visible, and evaporation does not stop at sunset. The controlled thing stays controlled. Both luffa flowers are yellow; what is inside tells them apart, not color or place. Cloud numbers are never marked.
+- Maths: pieces, areas, scales and the decimal point are always true. The digits change their place value; the point stands still. No negative numbers.
+
+**Code.** The scene space is 560 by 300. `set` is the only input. Each state sets every position, opacity and value from nothing. Movements go through `play` and `cues`. Everything survives reset, repeat, speed, reduced motion and leaving. Class names begin with `.S-<scene>`, SVG ids with the scene's name. No sentence and no right answer in a scene. No network, no endless loops. Keep still backgrounds small and move transforms.
+
+## The acceptance checklist
+Every gate must pass. It is not an average. A wrong fact or an answer shown too early blocks a scene however good the art is. For each gate the reviewer writes **pass**, **fail** or **not checked**; “not checked” is not a pass.
+
+| Gate | What the reviewer needs to see |
+|---|---|
+| 1. Curriculum and truth | The source and the exact step of the lesson are covered. No wrong impression, nothing invented. Labels, counts and sizes are right |
+| 2. Clear without sound | Before, cause and effect can be read in the real video. Two controlled conditions where they belong. The result comes only at its moment. Nothing disappears |
+| 3. Art and touch | Framing, materials, outlines and focus help the idea. What he taps is easy to find and hit (80 by 80 of 560 by 300) and answers. Nothing is cut off or overlaps |
+| 4. Time and states | Normal speed, Again, wrong answer and retry, Slower, leaving and coming back, reduced motion. A calm end. No jump, no early answer, nothing left over from before |
+| 5. Other settings | The usual one and at least three really different ones: extremes, swapped conditions, and “no change” where it fits. Every state is right in all of them |
+| 6. Screens and offline | Chrome at 360×640, a wider phone, a tablet upright and lying, and a laptop. Touch and mouse. Works after a reload without internet, no request, no error. Real devices are reported apart |
+| 7. Build and files | The lessons you expect beside those that are in the build (`check.py built`). The tests that ran, with their results. Only your own files changed |
+| 8. The reviewer's yes | Somebody other than the owner has watched the real pictures and the silent recording at normal speed, checked the riskiest moments, and marked every gate. No promise without evidence |
+
+Look at how smoothly it runs with a slowed-down browser. That is not a test on a real device; say so. If two versions are compared, judge art, silent explanation, touch and place in the game apart, not with one mark.
+
+**The commands**
+```sh
+python3 handoff/scene-contracts/check.py scene bean     # the contract, with every setting that the lessons use
+python3 midterm/pilot_small.py && mkdir -p midterm/build && cp Nile-City-Two-Lessons.html midterm/build/
+python3 handoff/scene-contracts/check.py built sc31     # is the lesson really in the build?
+python3 -m http.server 3000 --bind 127.0.0.1 --directory midterm/build     # in a second terminal
+python3 midterm/qa/lessontest.py sc31 pictures          # plays it: right, wrong, retry, another day, five sizes
+```
+A green build is not a pass: a lesson whose scene is missing stays out without an error. If other scenes of the lesson are missing, play yours with a small lesson of your own that you don't commit. Don't commit built pages, `MANIFEST.csv` or pictures.
+
+**The review, to copy into the pull request**
+```
+Scene:            Package:            Commit:
+Reviewer (not the owner):
+1 Truth            pass / fail / not checked   what I saw:
+2 Without sound    pass / fail / not checked   what I saw:
+3 Art and touch    pass / fail / not checked   what I saw:
+4 Time and states  pass / fail / not checked   what I saw:
+5 Other settings   pass / fail / not checked   which ones:
+6 Screens, offline pass / fail / not checked   which ones:
+7 Build and files  pass / fail / not checked   expected / built:
+8 Verdict          pass / back                 what must change, and how to see it:
+Recording at normal speed, without sound:
+Not tested on a real device:
+```
+
+## What each animator gets
+> You own the package **[package]** from commit **[base]**. Read `handoff/scene-contracts/framework.md`, then the contracts of your scenes in `scenes.md` and their lessons in `lessons.md`. Your files are only `midterm/scenes/<scene>.js` and `.css` for these scenes: **[scenes]**. Make original scenes that work offline and with every setting in the contract. Lessons, facts, questions, sound and all other code stay as they are.
+>
+> Begin with **[first scene]** on the branch `scenes/[package]`. Send a short plan, the code, a silent recording at normal speed and the test results in a pull request, then stop. **[Reviewer]** checks it. When it has passed, draw the rest in small batches, with the same evidence. If the contract misses something or a shared file must change, write it in the pull request instead of guessing. Don't merge, and don't push to `main`.

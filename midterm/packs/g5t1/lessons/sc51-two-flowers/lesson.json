@@ -1,0 +1,24 @@
+{
+ "order": 351, "subject": "sc", "title": "Which flower will become a fruit?", "label": "Male and female flowers",
+ "source": "Text S5-1 in handoff/explanations/science-grade-5-term-1.md. M53, M54, M63 · A32",
+ "listen": "A luffa has two kinds of flower. Only the female one can become a fruit.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"left": "The one on the left", "right": "The one on the right", "yes": "Yes, every flower can", "male": "A male one"},
+ "scene": "luffa-flower",
+ "steps": [
+  {"name": "guess", "at": "closed", "ask": "Two yellow flowers on one plant. Only one can grow a luffa. Which one?", "choices": {"left": "The one on the left", "right": "The one on the right"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "left", "ask": "Tap the first flower to look inside."}, "do": "open", "say": "The male flower makes pollen."},
+  {"name": "show2", "tap": {"thing": "right", "ask": "Tap the other flower."}, "do": "under", "say": "The female flower has a swelling that can become the fruit."},
+  {"name": "go1", "do": "apart", "say": "First the green sepals, then the yellow petals. In the middle is the stamen or the pistil."},
+  {"name": "go2", "do": "under", "say": "Don't look at the color, both are yellow. Look under the petals: is there a swelling?"},
+  {"name": "go3", "tap": {"thing": "left", "ask": "Tap the male flower to shake it."}, "do": "shake", "say": "That powder is pollen. We will need it for the fruit."},
+  {"name": "go4", "set": {"plant": "pumpkin"}, "do": "open", "say": "Pumpkins do the same. Both kinds of flower grow on one plant.", "next": "Use it"},
+  {"name": "use", "set": {"plant": "pumpkin", "left": "male", "right": "none"}, "at": "inside", "ask": "You look into a pumpkin flower. In the middle there is a stamen full of yellow powder. Can this flower turn into a pumpkin?", "choices": {"no": "No, it is a male flower", "yes": "Yes, every flower can"}, "right": "no", "wrong": "The male flower makes pollen. The female flower has a swelling that can become the fruit.", "then": {"do": "shake", "say": "No. It is a male flower. Only a female one can."}},
+  {"name": "fresh", "set": {"left": "none", "right": "female"}, "at": "bump", "ask": "You can't see inside, but there is a small swelling under the petals. Which flower is it?", "choices": {"female": "A female one", "male": "A male one"}, "right": "female", "wrong": "The female flower has a swelling that can become the fruit.", "then": {"say": "A female one."}}
+ ],
+ "later": {
+  "ask": "How can you tell a male luffa flower from a female one?",
+  "answer": [["Male: stamen with pollen.", "Male"], ["Female: pistil, and a swelling at the base.", "Female"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

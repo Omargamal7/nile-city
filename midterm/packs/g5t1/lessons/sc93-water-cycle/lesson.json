@@ -1,0 +1,25 @@
+{
+ "order": 393, "subject": "sc", "title": "Where does water travel?", "label": "The water cycle",
+ "source": "Text S9-3 in handoff/explanations/science-grade-5-term-1.md. M99–101 · A58–62",
+ "listen": "The same water goes round and round: sea, sky, land, sea.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"back": "The same water comes back", "new": "New water is made every day", "newc": "Nowhere, a cloud makes new water", "space": "In space", "cloudsea": "A cloud, then the sea", "ground": "It stays in the river"},
+ "scene": "water-cycle",
+ "steps": [
+  {"name": "guess", "at": "river", "ask": "Rivers run into the sea all day. Why doesn't it run out of water to send?", "choices": {"back": "The same water comes back", "new": "New water is made every day"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "drop", "ask": "Tap the drop to follow it."}, "do": "trip", "say": "The sun lifts water up, the cold sky turns it into clouds, and rain brings it back. It never stops."},
+  {"name": "go1", "tap": {"thing": "sun", "ask": "Tap the sun to turn it down."}, "do": "lowsun", "say": "The heat of the sun drives the journey. With less heat it gets slower, but it doesn't stop at once."},
+  {"name": "go2", "scene": "puddle", "do": "rise", "say": "Water turns into vapor at the surface. This is evaporation."},
+  {"name": "go3", "do": "cool", "say": "High up it is cold. The vapor turns back into water and makes clouds. This is condensation."},
+  {"name": "go4", "do": "rain", "say": "Rain falls on the land, and the river takes it home."},
+  {"name": "go5", "tap": {"thing": "rain", "ask": "Tap the rain to take it out."}, "do": "norain", "say": "Every step needs the one before it."},
+  {"name": "go6", "scene": "egypt-map", "set": {"layer": "nile"}, "do": "flow", "say": "The water of the Nile comes from far away. It is part of the same journey.", "next": "Use it"},
+  {"name": "use", "at": "cloud", "ask": "You are at the beach and see a cloud. Where could its water have been before?", "choices": {"sea": "In the sea", "newc": "Nowhere, a cloud makes new water", "space": "In space"}, "right": "sea", "wrong": "Water turns into vapor at the surface. This is evaporation.", "then": {"do": "back", "say": "In the sea. It evaporated and cooled into a cloud."}},
+  {"name": "fresh", "at": "river", "ask": "A drop is in a river now. What are its next two stops?", "choices": {"seaair": "The sea, then up into the air as vapor", "cloudsea": "A cloud, then the sea", "ground": "It stays in the river"}, "right": "seaair", "wrong": "Rain falls on the land, and the river takes it home.", "then": {"do": "home", "say": "The sea, then up into the air as vapor."}}
+ ],
+ "later": {
+  "ask": "Draw the journey of water, and write evaporation and condensation in the right places.",
+  "answer": [["Sea, vapor (evaporation), clouds (condensation), rain, river, sea.", "The journey"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

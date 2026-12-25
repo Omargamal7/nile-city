@@ -1,0 +1,23 @@
+{
+ "order": 373, "subject": "sc", "title": "How do we stop animals from disappearing?", "label": "Nature reserves",
+ "source": "Text S7-3 in handoff/explanations/science-grade-5-term-1.md. M77–79 · A47–49 · Egypt's examples: Ras Mohammed and the White Desert",
+ "listen": "Babies keep a kind of animal going. Nature reserves give them a safe place.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"stop": "It disappears", "same": "Nothing changes", "zoo": "Build a zoo there", "park": "Build a fun park there", "eggs3": "All three lay eggs", "eggs1": "Only the frog lays eggs"},
+ "scene": "animal-line",
+ "steps": [
+  {"name": "guess", "at": "start", "ask": "What happens to a kind of animal if no more babies are born?", "choices": {"stop": "It disappears", "same": "Nothing changes"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "do": "time", "say": "Reproduction keeps the species going."},
+  {"name": "show2", "tap": {"thing": "fence", "ask": "Tap the fence to put it around their home."}, "do": "protect", "say": "Nature reserves protect the animals, so they can pass on life."},
+  {"name": "go1", "scene": "birth-or-egg", "set": {"animals": ["cat", "chicken", "fish"]}, "do": "table", "say": "A dog is like a cat: it gives birth. A duck is like a chicken: it lays eggs on land."},
+  {"name": "go2", "scene": "birth-or-egg", "set": {"animals": ["dog", "duck"]}, "do": "sort", "say": "Ask one question: does it give birth, or does it lay eggs?"},
+  {"name": "go3", "scene": "egypt-map", "set": {"layer": "reserves"}, "do": "light", "say": "Egypt has nature reserves too. There the animals are protected, so there can be more of them.", "next": "Use it"},
+  {"name": "use", "set": {"builders": true}, "at": "threat", "ask": "People want to build where a rare animal has its babies. What can the country do, and why?", "choices": {"reserve": "Make it a nature reserve", "zoo": "Build a zoo there", "park": "Build a fun park there"}, "right": "reserve", "wrong": "Nature reserves protect the animals, so they can pass on life.", "then": {"do": "protect", "say": "Make it a nature reserve, so the animals can safely pass on life."}},
+  {"name": "fresh", "scene": "birth-or-egg", "set": {"animals": ["camel", "snake", "frog"]}, "at": "cards", "ask": "Camel, snake, frog: who lays eggs, and who gives birth?", "choices": {"eggs2": "The snake and the frog lay eggs, the camel gives birth", "eggs3": "All three lay eggs", "eggs1": "Only the frog lays eggs"}, "right": "eggs2", "wrong": "Ask one question: does it give birth, or does it lay eggs?", "then": {"do": "sort", "say": "The snake and the frog lay eggs. The camel gives birth."}}
+ ],
+ "later": {
+  "ask": "What are nature reserves for?",
+  "answer": [["They protect animals, so the species doesn't disappear.", "What they are for"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}
