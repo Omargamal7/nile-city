@@ -13,7 +13,7 @@ def spoken(t):
     # The same for the alif of al- after bi-: بِالْقَوْلِ is bilqawli, بِالنِّسْبَةِ is binnisbati. The voice said bi-aal.
     t = re.sub('((?:^|[^ء-ي\u064b-\u0652])(?:[وف]\u064e)?ب\u0650)ا(?:ل(?=[ء-ي]\u0651)|(?=ل))', '\\1', t)
     # الله is written without its long a, and رَأْيِكَ came out as ra'yiika.
-    t = re.sub('(?<![ء-ي\u064b-\u0652])الله(?=[\u064e-\u0650])', 'اللّ\u064eاه', t)
+    t = re.sub('(?<![ء-ي\u064b-\u0652])الل(?:\u0651\u064e)?ه(?=[\u064e-\u0650])', 'أَلْلَاه', t)
     t = re.sub('رَأْيِكَ([،.]?)', lambda m: '[[raʔjˈikˌa' + m.group(1).replace('،', ',') + ']]', t)
     # 3. At the start of a line it is i, or u when the third letter has u. The voice said a: اشْرَحِ, اكْتُبْ.
     def start(m):
