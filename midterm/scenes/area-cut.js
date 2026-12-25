@@ -19,8 +19,8 @@
  function layout(s){
   let w=num(s.w),h=num(s.h),wrong=num(s.wrongW)||w,ratio=Math.max(1,wrong/w),scale=Math.min(388/Math.max(w,wrong),154/h);
   // Fixed minimum for legibility; the relative size order is retained.
-  let W=Math.min(388/ratio,Math.max(228,w*scale)),H=Math.min(154,Math.max(128,h*scale));
-  let ws=fit(s.cutW,W,Math.min(s.names?104:76,W/s.cutW.length)),hs=fit(s.cutH,H,Math.min(s.names?62:50,H/s.cutH.length));
+  let W=Math.min(388/ratio,Math.max(w<h?132:228,w*scale)),H=Math.min(154,Math.max(128,h*scale));
+  let ws=fit(s.cutW,W,Math.min(s.names?104:w<h?48:76,W/s.cutW.length)),hs=fit(s.cutH,H,Math.min(s.names?62:50,H/s.cutH.length));
   let x=62+(388-W*ratio)/2,y=65+(154-H)/2,cells=[],yy=y;
   hs.forEach((hh,j)=>{let xx=x;ws.forEach((ww,i)=>{let a=s.cutW[i],b=s.cutH[j];cells.push({i,j,x:xx,y:yy,w:ww,h:hh,a,b,v:mul(a,b),dx:(i-(ws.length-1)/2)*18,dy:(j-(hs.length-1)/2)*22});xx+=ww});yy+=hh});
   return {x,y,W,H,ws,hs,cells,wrongW:W*wrong/w,total:sum(cells.map(c=>c.v)),rowSums:hs.map((_,j)=>sum(cells.filter(c=>c.j===j).map(c=>c.v)))};
