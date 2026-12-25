@@ -15,10 +15,10 @@ Made by `check.py write`. Do not edit here.
 | **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Claude, Duet | Claude | nobody yet |
 | **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | Duet | `scenes/life` | `life-line` | Claude, Dot | Claude, Dot | nobody yet |
 | **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Helium | `scenes/weather` | `water-cycle` | Claude, Duet | Claude | Claude |
-| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Claude, Duet | nobody yet |
+| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Claude, Duet | Claude |
 | **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | Dot | `scenes/lines` | `estimate` | Claude, Duet | Claude, Duet | nobody yet |
 | **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | Gemini | `scenes/stories` | `bars` | Claude, Dot | Claude | Claude, Dot |
-| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | GPT-6.2 | `scenes/areas` | `area-cut` | Claude, Dot | Claude | nobody yet |
+| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | GPT-6.2 | `scenes/areas` | `area-cut` | Claude, Dot | Claude | Claude |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
 To draw: 78 scenes, 327 states, 244 movements.
