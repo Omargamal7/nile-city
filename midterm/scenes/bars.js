@@ -113,27 +113,27 @@ function storyArt(p,look){
   '</g>';
   return frame+bolt(88,'#f3ae5b','#c87a35')+bolt(233,'#65c7dd','#3287b5')+bolt(378,'#ef8f6b','#c6583e');
  }
- // plain: clean geometry grid header
+ // plain: neutral geometry grid header
  return frame+
-  '<g stroke="#92c9d9" stroke-opacity=".16" stroke-width="1">'+
+  '<g stroke="#92c9d9" stroke-opacity=".18" stroke-width="1">'+
    Array.from({length:13},(_,i)=>'<path d="M'+(48+i*38)+' 18V86"/>').join('')+
    '<path d="M26 40H534M26 64H534"/>'+
-  '</g>'+
-  '<rect x="196" y="34" width="168" height="14" rx="5" fill="#f3ae5b" opacity=".55"/>'+
-  '<rect x="196" y="54" width="106" height="14" rx="5" fill="#65c7dd" opacity=".55"/>'+
-  '<rect x="306" y="54" width="58" height="14" rx="5" fill="#5fd4a9" opacity=".55"/>';
+  '</g>';
 }
 
-// Crisp beveled bar with automatic inside-vs-callout label placement so narrow scaled bars stay legible.
+const BAR_ACCENT={gold:'#f3ae5b',blue:'#65c7dd',coral:'#ef8f6b',cut:'#9de6f2',mint:'#5fd4a9'};
+
+// Crisp beveled bar with true proportional width: zero-length renders as a point/tick marker
+// (never a positive-width bar), and narrow slivers keep exact width + callout pill for legibility.
 function barBody(p,x,y,w,h,label,color,opts={}){
- const rw=Math.max(3,w),txt=esc(label);
- const fill=color==='mint'?S.url(p+'mint'):color==='coral'?S.url(p+'coral'):color==='cut'?S.url(p+'cut'):S.url(p+color);
+ const rw=Math.max(0,Number(w)||0),txt=esc(label);
+ const accent=BAR_ACCENT[color]||'#65c7dd';
  const stroke=opts.lit?'#d7fff0':opts.dashed?'#c7e7f2':'#e4f7f4';
- const dash=opts.dashed?' stroke-dasharray="5 4"':'';
  const fs=opts.small?14:17;
  const estW=String(label||'').length*fs*0.62+14;
  const fitsInside=rw>=estW&&h>=20;
  const cx=x+rw/2;
+ const minX=opts.inPiece?0:18,maxX=opts.inPiece?460:542;
  let labelSvg='';
  if(label){
   if(fitsInside){
@@ -141,19 +141,37 @@ function barBody(p,x,y,w,h,label,color,opts={}){
   }else{
    const pw=Math.max(40,estW+6),ph=22;
    const py=opts.labelAbove?y-ph-7:y+h+8;
-   const px=Math.max(18,Math.min(542-pw,cx-pw/2));
+   const px=Math.max(minX,Math.min(maxX-pw,cx-pw/2));
    const lineY1=opts.labelAbove?y-1:y+h+1;
    const lineY2=opts.labelAbove?py+ph:py;
-   labelSvg='<path d="M'+cx+' '+lineY1+'L'+cx+' '+lineY2+'" stroke="'+stroke+'" stroke-width="1.5" opacity=".85"/>'+
-    '<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" rx="7" fill="#0d2233" stroke="'+stroke+'" stroke-width="1.3"/>'+
+   const pillStroke=rw===0?accent:stroke;
+   labelSvg='<path d="M'+cx+' '+lineY1+'L'+cx+' '+lineY2+'" stroke="'+pillStroke+'" stroke-width="1.5" opacity=".88"/>'+
+    '<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" rx="7" fill="#0d2233" stroke="'+pillStroke+'" stroke-width="1.3"/>'+
     B.type(px+pw/2,py+15.5,txt,13.5,opts.lit?'#b8ffe4':'#eef9fa');
   }
  }
+ if(rw===0){
+  const midY=y+h/2;
+  const ring=opts.lit?'<circle cx="'+x+'" cy="'+midY+'" r="6.5" fill="none" stroke="#85f7ce" stroke-width="1.8" opacity=".8"/>':'';
+  return ring+
+   '<path d="M'+x+' '+y+'v'+h+'" stroke="'+accent+'" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 3" opacity=".92"/>'+
+   '<circle cx="'+x+'" cy="'+midY+'" r="3.6" fill="'+accent+'" stroke="#0d2233" stroke-width="1.2"/>'+
+   labelSvg;
+ }
+ const rx=Math.min(8,rw/2,h/2);
+ if(rw<3){
+  const glow=opts.lit?'<path d="M'+cx+' '+(y-2)+'v'+(h+4)+'" stroke="#85f7ce" stroke-width="2" opacity=".75"/>':'';
+  return glow+
+   '<rect x="'+x+'" y="'+y+'" width="'+rw+'" height="'+h+'" rx="'+rx+'" fill="'+accent+'" stroke="none"/>'+
+   labelSvg;
+ }
+ const fill=color==='mint'?S.url(p+'mint'):color==='coral'?S.url(p+'coral'):color==='cut'?S.url(p+'cut'):S.url(p+color);
+ const dash=opts.dashed?' stroke-dasharray="5 4"':'';
  const sheen=rw>14?'<path d="M'+(x+5)+' '+(y+4.5)+'h'+(rw-10)+'" stroke="#fff" stroke-width="1.4" stroke-opacity=".58" stroke-linecap="round"/>':'';
  const glow=opts.lit?'<rect x="'+(x-3)+'" y="'+(y-3)+'" width="'+(rw+6)+'" height="'+(h+6)+'" rx="10" fill="none" stroke="#85f7ce" stroke-width="2.2" opacity=".8"/>':'';
  return glow+
-  '<rect x="'+x+'" y="'+(y+4)+'" width="'+rw+'" height="'+h+'" rx="8" fill="#06121d" opacity=".52"/>'+
-  '<rect x="'+x+'" y="'+y+'" width="'+rw+'" height="'+h+'" rx="8" fill="'+fill+'" stroke="'+stroke+'" stroke-opacity="'+(opts.lit?.95:.5)+'" stroke-width="'+(opts.lit?1.8:1.2)+'"'+dash+'/>'+
+  '<rect x="'+x+'" y="'+(y+4)+'" width="'+rw+'" height="'+h+'" rx="'+rx+'" fill="#06121d" opacity=".52"/>'+
+  '<rect x="'+x+'" y="'+y+'" width="'+rw+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-opacity="'+(opts.lit?.95:.5)+'" stroke-width="'+(opts.lit?1.8:1.2)+'"'+dash+'/>'+
   sheen+labelSvg;
 }
 
@@ -307,7 +325,7 @@ function drawSingleBack(p,s){
    '<path d="M'+BAR_X+' '+(TOP_Y-4)+'v'+(SOLVED_Y-TOP_Y+BAR_H+8)+'M'+cutX+' '+(TOP_Y-4)+'v'+(SOLVED_Y-TOP_Y+BAR_H+8)+'M'+(BAR_X+BAR_W)+' '+(TOP_Y-4)+'v'+(SOLVED_Y-TOP_Y+BAR_H+8)+'" stroke="#9de6f2" stroke-width="1.5" stroke-dasharray="4 4" opacity=".68"/>',
    'style="opacity:0"');
   const remBar=S.group('unknownBar',barBody(p,BAR_X,SOLVED_Y,d.wDiff,BAR_H,unknownText(s),'mint',{lit:true}),'style="opacity:0"');
-  const cutGhost=S.group('cutShadow','<rect x="'+cutX+'" y="'+SOLVED_Y+'" width="'+d.wSmall+'" height="'+BAR_H+'" rx="8" fill="#8adbf0" fill-opacity=".12" stroke="#9de6f2" stroke-width="1.4" stroke-dasharray="4 4"/>','style="opacity:0"');
+  const cutGhost=S.group('cutShadow',d.wSmall>0?'<rect x="'+cutX+'" y="'+SOLVED_Y+'" width="'+d.wSmall+'" height="'+BAR_H+'" rx="'+Math.min(8,d.wSmall/2)+'" fill="#8adbf0" fill-opacity=".12" stroke="#9de6f2" stroke-width="1.4" stroke-dasharray="4 4"/>':'','style="opacity:0"');
   return B.board(p)+barsDefs(p)+art+topBar+guides+cutGhost+remBar+eq;
  }
  const gapX=BAR_X+d.wSmall;
@@ -335,26 +353,26 @@ function drawPieceSvg(p,s){
  '</defs>';
  if(d.kind==='join'){
   // Drawn at its solved X (LX + w0), moved by transform in story state.
-  return B.svg(defs+S.group('pieceBar',barBody(p,LX+d.w0,LY_SOLVED,d.w1,BAR_H,d.p1,'blue',{labelAbove:true}),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
+  return B.svg(defs+S.group('pieceBar',barBody(p,LX+d.w0,LY_SOLVED,d.w1,BAR_H,d.p1,'blue',{labelAbove:true,inPiece:true}),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
  }
  if(d.kind==='left'){
   if(d.parts.length>=2){
    const w0=d.wParts[0],w1=d.wParts[1];
    return B.svg(defs+
     S.group('pieceBar',
-     S.group('partA',barBody(p,LX,LY_SOLVED,w0,BAR_H,d.parts[0],'blue'),'style="transform-box:view-box;transform-origin:center"')+
-     S.group('partB',barBody(p,LX+w0,LY_SOLVED,w1,BAR_H,d.parts[1],'coral'),'style="transform-box:view-box;transform-origin:center"'),
+     S.group('partA',barBody(p,LX,LY_SOLVED,w0,BAR_H,d.parts[0],'blue',{inPiece:true}),'style="transform-box:view-box;transform-origin:center"')+
+     S.group('partB',barBody(p,LX+w0,LY_SOLVED,w1,BAR_H,d.parts[1],'coral',{inPiece:true}),'style="transform-box:view-box;transform-origin:center"'),
      'style="transform-box:view-box;transform-origin:center"'),
     '0 0 460 86');
   }
-  return B.svg(defs+S.group('pieceBar',barBody(p,LX,LY_SOLVED,d.wParts[0]||60,BAR_H,d.parts[0]||'','blue'),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
+  return B.svg(defs+S.group('pieceBar',barBody(p,LX,LY_SOLVED,d.wParts[0]??0,BAR_H,d.parts[0]||'','blue',{inPiece:true}),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
  }
  // compare
  if(d.cut){
   // Cut piece sits at LX + wDiff in solved (shifted slightly right when cut off).
-  return B.svg(defs+S.group('pieceBar',barBody(p,LX+d.wDiff,LY_SOLVED,d.wSmall,BAR_H,d.p1,'cut',{dashed:true}),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
+  return B.svg(defs+S.group('pieceBar',barBody(p,LX+d.wDiff,LY_SOLVED,d.wSmall,BAR_H,d.p1,'cut',{dashed:true,inPiece:true}),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
  }
- return B.svg(defs+S.group('pieceBar',barBody(p,LX,LY_SOLVED,d.wSmall,BAR_H,d.p1,'blue'),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
+ return B.svg(defs+S.group('pieceBar',barBody(p,LX,LY_SOLVED,d.wSmall,BAR_H,d.p1,'blue',{inPiece:true}),'style="transform-box:view-box;transform-origin:center"'),'0 0 460 86');
 }
 
 // Computes exact story-state offsets so piece starts clearly separated and neutral.
@@ -594,7 +612,7 @@ function drawCover(s){
  const sub=d.kind==='join'
   ?barBody(p,BAR_X+d.w0,TOP_Y,d.w1,BAR_H,d.p1,'blue',{labelAbove:true})
   :d.kind==='left'
-   ?barBody(p,BAR_X,SOLVED_Y,d.wParts[0]||60,BAR_H,d.parts[0]||'','blue')
+   ?barBody(p,BAR_X,SOLVED_Y,d.wParts[0]??0,BAR_H,d.parts[0]||'','blue')
    :barBody(p,BAR_X,SOLVED_Y,d.wSmall,BAR_H,d.p1,'blue');
  return B.svg(B.board(p)+barsDefs(p)+storyArt(p,s.look)+top+sub);
 }
