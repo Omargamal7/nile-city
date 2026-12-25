@@ -1,0 +1,22 @@
+{
+ "order": 426, "subject": "ma", "title": "Why is tenths times tenths so small?", "label": "A tenth of a tenth",
+ "source": "Text MA26a in handoff/explanations/maths-grade-5-term-1.md. Lesson 5.3 · P105 (Book: 0.5 × 0.7) · A45",
+ "listen": "A tenth of a tenth is a hundredth.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"small": "0.12", "big": "1.2", "tenth": "Tenths", "bigf": "1.2", "addf": "0.8"},
+ "scene": "tenth-square",
+ "steps": [
+  {"name": "guess", "set": {"squares": [{"cols": 3, "rows": 4}]}, "at": "empty", "ask": "0.3 × 0.4. Is it 1.2 or 0.12?", "choices": {"small": "0.12", "big": "1.2"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"squares": [{"cols": 3, "rows": 4}]}, "tap": {"thing": "square", "ask": "Tap the square to color it."}, "do": "cross", "say": "Twelve of the hundred boxes have both colors. That is twelve hundredths, 0.12."},
+  {"name": "go1", "set": {"squares": [{"cols": 1, "rows": 1}]}, "do": "cross", "say": "A tenth of a tenth is one tiny box. One hundredth."},
+  {"name": "go2", "set": {"squares": [{"cols": 3, "rows": 4}]}, "do": "part", "say": "Times 0.4 means less than half of it. So it must be smaller than 0.3."},
+  {"name": "go3", "scene": "sum-lines", "set": {"lines": ["8 × 3 = 24", "0.8 × 3 = 2.4", "0.8 × 0.3 = 0.24"]}, "do": "reveal", "say": "Each time one number gets ten times smaller, the answer does too.", "next": "Use it"},
+  {"name": "use", "set": {"squares": [{"cols": 5, "rows": 7}]}, "at": "empty", "ask": "0.5 × 0.7: tenths or hundredths?", "choices": {"hund": "Hundredths", "tenth": "Tenths"}, "right": "hund", "wrong": "A tenth of a tenth is one tiny box. One hundredth.", "then": {"do": "cross", "say": "Hundredths: 35 of them, 0.35."}},
+  {"name": "fresh", "set": {"squares": [{"cols": 6, "rows": 2}]}, "at": "empty", "ask": "0.6 × 0.2 = ?", "choices": {"rf": "0.12", "bigf": "1.2", "addf": "0.8"}, "look": "three", "right": "rf", "wrong": "A tenth of a tenth is one tiny box. One hundredth.", "then": {"do": "cross", "say": "0.12"}}
+ ],
+ "later": {
+  "ask": "0.9 × 0.9 = ? Is it bigger or smaller than 0.9? Why?",
+  "answer": [["0.81.", "The answer"], ["Smaller, because it is only a part of 0.9.", "Why"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

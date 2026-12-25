@@ -34,6 +34,15 @@ function lesson(o){
    pairOne('.pkDo').innerHTML=`<div class="pkPicks lsPicks ${kind}">${pairMix(o.id+names.join(),names).map(k=>`<button data-name="${k}">${parts[k]}</button>`).join('')}</div>`
    return Object.fromEntries(names.map(k=>[k,pairOne(`.lsPicks [data-name="${k}"]`)]))
   },
+  // Waits until he taps one thing in the picture. Not a question, so nothing is marked or kept.
+  touch(id,ask){
+   const b=pairOne('#'+id);b.disabled=false;b.classList.add('pkLit')
+   return new Promise(ok=>{
+    lessonPath.splice(0,9,{right:b,wrong:[]})
+    b.onclick=()=>{b.disabled=true;b.classList.remove('pkLit');lessonPath.length=0;pairBeat=null;ok()}
+    if(ask)pairDo(()=>pairPlay(ask))
+   })
+  },
   // Waits for the right one of some buttons, or of some pieces made with {tap:'…'}.
   // A wrong tap says why. After two wrong taps the right one lights up and is the only one left.
   // The first tap is kept for the adult, and one wrong tap means a fresh task later (L.data.run.wrong).

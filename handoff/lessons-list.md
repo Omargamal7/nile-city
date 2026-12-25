@@ -1,5 +1,7 @@
 # The lessons behind the two revision sheets
 
+> **All built. This is a list, not a queue of work.** It covers Arabic and Social Studies only. The 66 Science and Maths explanations are in `handoff/explanations/`.
+
 Written 23 December 2026. The lesson names were read from the contents pages of the two Ministry books, Grade 5, Term 1, as images: Arabic PDF pages 5 and 6, Social Studies PDF page 4. The books are in the owner's other repository, `Omargamal7/Begoodboy`, under `grade-5/arabic/` and `grade-5/social-studies/` (files that start with `B01`). They are read there and not copied here.
 
 Both sheets cover the whole of term 1. The Arabic cover says «الفصل الدراسي الأول» and «التقييمات الأسبوعية من كتاب الأداءات والتقييمات». The Social Studies sheet has questions from all 11 lessons.
@@ -52,9 +54,9 @@ Answers: the Arabic sheet has no printed key. `Begoodboy/grade-5/arabic/M01…mo
 ## What exists today (23 December 2026)
 Every topic in the two tables has its explanation: 37 lessons, 22 for Arabic and 15 for Social Studies. The 12 texts are `tx01` to `tx12`, in the order of the first Arabic table. What each lesson covers, and what it leaves to the revision pages, stands in its own `notes.md`.
 
-**Who builds which lesson:** `handoff/split/the-split.md`.
+**Who built which lesson:** `handoff/split/the-split.md`.
 
-## Order (proposed 23 December)
+## Order (proposed 23 December, all done)
 1. الطقس والمناخ
 2. Five Arabic rules: المفعول به, جمع المؤنث السالم, جمع المذكر السالم, المفعول لأجله, ظرفا الزمان والمكان
 3. Social Studies in book order, starting with موقع مصر الفلكي

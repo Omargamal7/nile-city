@@ -1,0 +1,23 @@
+{
+ "order": 428, "subject": "ma", "title": "Same thing, other number?", "label": "New number, same size",
+ "source": "Text MA28 in handoff/explanations/maths-grade-5-term-1.md. Lessons 5.7 and 5.8 · P113–117 (Book: 142 cm, 4,230 mL and 317 kg) · A53–54",
+ "listen": "A new unit changes the number, not the size.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"r": "1.42 meters", "l": "14.2 meters", "lt": "42.3 L", "many": "4,230,000 L", "sf": "0.317 g", "mf": "3,170 g"},
+ "scene": "two-rulers",
+ "steps": [
+  {"name": "guess", "set": {"lengths": ["142 cm"]}, "at": "first", "ask": "You are 142 centimeters tall. How many meters is that?", "choices": {"r": "1.42 meters", "l": "14.2 meters"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"lengths": ["142 cm", "1.42 m"]}, "tap": {"thing": "ruler", "ask": "Tap the second ruler."}, "do": "measure", "say": "A meter is a hundred centimeters. Bigger units, so a smaller number."},
+  {"name": "go1", "scene": "unit-ladder", "set": {"ladders": [["km", "m", "cm", "mm"]], "steps": [[1000, 100, 10]]}, "do": "walk", "say": "Going to a smaller unit, you need more of them. So multiply."},
+  {"name": "go2", "scene": "unit-ladder", "set": {"ladders": [["kg", "g"], ["L", "mL"]], "steps": [[1000], [1000]]}, "do": "walk", "say": "Kilo means a thousand. So one kilogram is a thousand grams."},
+  {"name": "go3", "scene": "label-scale", "set": {"items": ["3.648 kg"], "to": ["3,648 g"]}, "do": "relabel", "say": "Same weight, other name."},
+  {"name": "go4", "scene": "sum-lines", "set": {"lines": ["142 × 0.01 = 1.42", "142 ÷ 100 = 1.42"], "pairs": [[0, 1]]}, "do": "pair", "say": "You can multiply by 0.01 or divide by 100. It is the same.", "next": "Use it"},
+  {"name": "use", "scene": "unit-ladder", "set": {"ladders": [["L", "mL"]], "steps": [[1000]], "from": "4,230 mL", "into": "4.23 L"}, "at": "top", "ask": "4,230 milliliters of water. How many liters?", "choices": {"rt": "4.23 L", "lt": "42.3 L", "many": "4,230,000 L"}, "look": "three", "right": "rt", "wrong": "Bigger units, so a smaller number.", "then": {"do": "convert", "say": "4.23 L, because 1,000 milliliters make one liter."}},
+  {"name": "fresh", "scene": "unit-ladder", "set": {"ladders": [["kg", "g"]], "steps": [[1000]], "from": "317 kg", "into": "317,000 g"}, "at": "top", "ask": "317 kilograms. How many grams?", "choices": {"rf": "317,000 g", "sf": "0.317 g", "mf": "3,170 g"}, "look": "three", "right": "rf", "wrong": "Going to a smaller unit, you need more of them. So multiply.", "then": {"do": "convert", "say": "317,000 g"}}
+ ],
+ "later": {
+  "ask": "2.5 km in meters, and 85 mm in centimeters?",
+  "answer": [["2,500 m and 8.5 cm", "Both answers"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

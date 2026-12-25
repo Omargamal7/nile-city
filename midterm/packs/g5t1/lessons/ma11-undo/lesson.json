@@ -1,0 +1,22 @@
+{
+ "order": 411, "subject": "ma", "title": "What is hiding in the box?", "label": "Undo what was done",
+ "source": "Text MA11 in handoff/explanations/maths-grade-5-term-1.md. Lesson 2.2 · P55 (Book: all equations) · A22",
+ "listen": "To find the missing number, undo what was done.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"minus": "Take 8.23 away from 10.24", "plus": "Add 8.23 and 10.24", "sub": "5.59", "sum": "7.69"},
+ "scene": "bars",
+ "steps": [
+  {"name": "guess", "set": {"kind": "left", "whole": "10.24", "parts": ["8.23"], "hidden": "p"}, "at": "story", "ask": "8.23 + p = 10.24. How can you find p?", "choices": {"minus": "Take 8.23 away from 10.24", "plus": "Add 8.23 and 10.24"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"kind": "left", "whole": "10.24", "parts": ["8.23"], "hidden": "p", "result": "2.01"}, "tap": {"thing": "piece", "ask": "Tap 8.23 to take it away."}, "do": "run", "say": "Plus was done, so we undo it with minus. Then put the number back in and check."},
+  {"name": "go1", "set": {"kind": "join", "parts": ["2.45", "0.26"], "hidden": "T", "result": "2.71"}, "do": "run", "say": "What was taken away, plus what is left, makes the start."},
+  {"name": "go2", "scene": "equation-line", "set": {"line": "□ − 2.45 = 0.26", "x": "2.71", "gives": "0.26"}, "do": "put", "say": "Always put your number back in. If both sides are the same, it is right."},
+  {"name": "go3", "set": {"kind": "left", "whole": "9.21", "parts": ["5.52", "2.01"], "group": "7.53", "hidden": "m", "result": "1.68"}, "do": "run", "say": "First join what you know. Then find what is missing.", "next": "Use it"},
+  {"name": "use", "set": {"kind": "join", "parts": ["6.82", "1.23"], "hidden": "h", "result": "8.05"}, "at": "story", "ask": "h − 6.82 = 1.23. What is h?", "choices": {"r": "8.05", "sub": "5.59"}, "right": "r", "wrong": "What was taken away, plus what is left, makes the start.", "then": {"do": "run", "say": "1.23 + 6.82 = 8.05"}},
+  {"name": "fresh", "set": {"kind": "left", "whole": "5.24", "parts": ["2.45"], "hidden": "n", "result": "2.79"}, "at": "story", "ask": "2.45 + n = 5.24. What is n?", "choices": {"rf": "2.79", "sum": "7.69"}, "right": "rf", "wrong": "Plus was done, so we undo it with minus.", "then": {"do": "run", "say": "5.24 − 2.45 = 2.79"}}
+ ],
+ "later": {
+  "ask": "j − 12.40 = 3.01. Find j and check it.",
+  "answer": [["15.41, because 15.41 − 12.40 = 3.01.", "j and the check"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

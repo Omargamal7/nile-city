@@ -1,0 +1,22 @@
+{
+ "order": 302, "subject": "sc", "title": "When is it a goal?", "label": "The whole ball",
+ "source": "IFAB, Laws of the Game, Law 10 and Law 9: the whole ball must be over the line",
+ "listen": "The whole ball must cross the line, not a part of it.",
+ "asks": {"guess": "His guess", "use": "A ball that is nearly over the line", "fresh": "The fresh case"},
+ "names": {"goal": "A goal", "no": "Not a goal"},
+ "scene": "goal-line",
+ "steps": [
+  {"name": "guess", "at": "on", "ask": "The ball stops on the line. Is it a goal?", "choices": {"goal": "A goal", "no": "Not a goal"}, "free": true, "next": "Let me see"},
+  {"name": "part", "tap": {"thing": "ball", "ask": "Tap the ball to roll it."}, "do": "short", "say": "Look closely. A part of the ball is still on this side.", "next": "Roll it on"},
+  {"name": "whole", "do": "through", "say": "Now the whole ball is over the line. That's a goal.", "next": "What about the sides?"},
+  {"name": "side", "set": {"line": "side"}, "do": "short", "say": "It's the same at the side line. The ball is only out when all of it is over.", "next": "Use it"},
+  {"name": "use", "at": "nearly", "ask": "The ball stops here. What do you say, referee?", "choices": {"goal": "A goal", "no": "Not a goal"}, "right": "no", "wrong": "Look at the line. Is all of the ball on the other side?"},
+  {"name": "fresh", "at": "over", "ask": "One more. Is this a goal?", "choices": {"goal": "A goal", "no": "Not a goal"}, "right": "goal", "wrong": "Look at the line. Is all of the ball on the other side?"}
+ ],
+ "later": {
+  "ask": "The ball is in the air. Half of it is over the goal line. Then the keeper punches it out. Is it a goal? Why?",
+  "say": "The ball is in the air. Half of it is over the goal line. Then the keeper punches it out. Is it a goal? Write it, and say why.",
+  "answer": [["No goal.", "Goal?"], ["The whole ball must be over the line.", "Why?"]],
+  "source": "Our own question. The rule: Laws of the Game, Law 10."
+ }
+}

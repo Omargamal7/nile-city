@@ -1,0 +1,25 @@
+{
+ "order": 416, "subject": "ma", "title": "Do I need the GCF or the LCM?", "label": "Sharing or meeting",
+ "source": "Text MA16 in handoff/explanations/maths-grade-5-term-1.md. Lesson 2.8 · P70 (Book: 12 and 8, 7 and 4 days) · A31",
+ "listen": "Sharing into groups needs the GCF. Meeting again needs the LCM.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"meeting": "Meeting", "sharing": "Sharing", "two": "In 2 days", "sixty": "In 60 days", "threeb": "3", "thirtysix": "36"},
+ "scene": "equal-piles",
+ "steps": [
+  {"name": "guess", "scene": "jump-line", "set": {"jumps": ["7", "4"], "look": "days"}, "at": "start", "ask": "You hike every 7 days and lift weights every 4 days. You did both today. When do you do both again? Is this sharing or meeting?", "choices": {"meeting": "Meeting", "sharing": "Sharing"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"a": 12, "b": 8, "look": "teams", "mode": "groups", "sizes": [4], "keep": 4}, "tap": {"thing": "piles", "ask": "Tap the players to make teams."}, "do": "pile", "say": "Splitting things up? Find the greatest factor."},
+  {"name": "show2", "scene": "jump-line", "set": {"jumps": ["12", "8"], "stop": "24"}, "tap": {"thing": "jumper", "ask": "Tap the first jumper."}, "do": "jump", "say": "Waiting until things meet? Find the first multiple."},
+  {"name": "go1", "scene": "factors-multiples", "set": {"n": 12}, "do": "show", "say": "Factors are small and there are only a few. Multiples get bigger and never end."},
+  {"name": "go2", "set": {"a": 12, "b": 8, "look": "teams", "mode": "groups", "sizes": [4], "keep": 4}, "do": "pile", "say": "We split, so we use the GCF."},
+  {"name": "go3", "scene": "jump-line", "set": {"jumps": ["12", "8"], "stop": "24", "look": "lights"}, "do": "jump", "say": "We wait until they meet, so we use the LCM."},
+  {"name": "go4", "scene": "factors-multiples", "set": {"n": 12, "other": 8, "gcf": 4, "lcm": 24}, "do": "size", "say": "The GCF is never bigger than your numbers. The LCM is never smaller."},
+  {"name": "go5", "scene": "jump-line", "set": {"jumps": ["7", "4"], "stop": "28", "look": "days"}, "do": "jump", "say": "You wait until both days meet. So it is the LCM: in 28 days.", "next": "Use it"},
+  {"name": "use", "scene": "jump-line", "set": {"jumps": ["6", "10"], "stop": "30", "look": "days"}, "at": "start", "ask": "You water a plant every 6 days and clean its pot every 10 days. You did both today. When do you do both again?", "choices": {"r": "In 30 days", "two": "In 2 days", "sixty": "In 60 days"}, "look": "three", "right": "r", "wrong": "Waiting until things meet? Find the first multiple.", "then": {"do": "jump", "say": "In 30 days. We wait until they meet, so it is the LCM."}},
+  {"name": "fresh", "set": {"a": 12, "b": 18, "look": "fruit", "mode": "groups", "sizes": [6], "keep": 6}, "at": "heap", "ask": "12 apples and 18 bananas go into bags. All bags are the same, and nothing is left. What is the biggest number of bags?", "choices": {"six": "6", "threeb": "3", "thirtysix": "36"}, "look": "three", "right": "six", "wrong": "Splitting things up? Find the greatest factor.", "then": {"do": "pile", "say": "6. That is the GCF."}}
+ ],
+ "later": {
+  "ask": "Find the GCF and the LCM of 9 and 12. Which one is for sharing?",
+  "answer": [["3 and 36.", "GCF and LCM"], ["The GCF, 3, is for sharing.", "Which is for sharing"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

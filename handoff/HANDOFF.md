@@ -1,6 +1,6 @@
 # Handoff from Codex, 22 December 2026
 
-> **Background only.** The review described in the last section is finished. Lines marked “23 December” were added later. For the next step read `handoff/RESUME.md`. For the newest rules read the START HERE block in `CLAUDE.md`.
+> **History. Background only, never a list of work.** The lessons, the games and the clubhouse are built since this was written, so every “not started”, “needs the owner's go” and “the gaps are still in the game” below is out of date. The review described in the last section is finished. Lines marked “23 December” were added later. For the next step read `handoff/RESUME.md`. For the newest rules read the START HERE block in `CLAUDE.md`.
 
 ## Goal
 He can close the game, explain the idea in his own words, use it in a new situation, and gradually say it in Arabic.

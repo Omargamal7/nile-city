@@ -1,0 +1,23 @@
+{
+ "order": 313, "subject": "sc", "title": "What does your skeleton do?", "label": "What the skeleton does",
+ "source": "Text S1-3 in handoff/explanations/science-grade-5-term-1.md. M13 · A6",
+ "listen": "The skeleton holds the body up and protects the soft parts inside.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"skull": "The skull", "hair": "My hair", "muscle": "A muscle", "skullb": "The skull", "back": "The backbone", "stiff": "The backbone, because it is one long bone", "ribsf": "The ribs, because they are thin"},
+ "scene": "skeleton",
+ "steps": [
+  {"name": "guess", "set": {"ball": "head"}, "at": "outline", "ask": "A football hits your head. What keeps your brain safe?", "choices": {"skull": "The skull", "hair": "My hair", "muscle": "A muscle"}, "look": "three", "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "skull", "ask": "Tap the skull to put it on."}, "do": "skull", "say": "The skull is a helmet for your brain."},
+  {"name": "show2", "tap": {"thing": "ribs", "ask": "Tap the ribs to put them in."}, "do": "ribs", "say": "The ribs are a cage around your heart and lungs."},
+  {"name": "go1", "tap": {"thing": "ribs", "ask": "Tap the ribs."}, "do": "breathe", "say": "Take a deep breath and touch your chest. You can feel many thin bones, side by side."},
+  {"name": "go2", "scene": "backbone", "tap": {"thing": "bone", "ask": "Tap the long bone to change it."}, "do": "swap", "say": "Your backbone holds you up like a pillar. It can bend, because it is many small bones joined together."},
+  {"name": "go3", "do": "join", "say": "All these bones together are your skeleton. It gives your body its shape.", "next": "Use it"},
+  {"name": "use", "set": {"ball": "chest"}, "at": "outline", "ask": "A goalkeeper stops a hard shot with his chest. Which bones keep his heart and lungs safe?", "choices": {"ribs": "The ribs", "skullb": "The skull", "back": "The backbone"}, "look": "three", "right": "ribs", "wrong": "The ribs are a cage around your heart and lungs.", "then": {"do": "shield", "say": "The ribs."}},
+  {"name": "fresh", "scene": "backbone", "at": "upright", "ask": "You bend down to tie your shoes. Which part of the skeleton lets you do that, and how?", "choices": {"many": "The backbone, because it is many small bones", "stiff": "The backbone, because it is one long bone", "ribsf": "The ribs, because they are thin"}, "right": "many", "wrong": "Your backbone holds you up like a pillar. It can bend, because it is many small bones joined together.", "then": {"do": "tie", "say": "The backbone. It is many small connected bones."}}
+ ],
+ "later": {
+  "ask": "Name three parts of the skeleton and the job of each.",
+  "answer": [["Skull: brain.", "Skull"], ["Ribs: heart and lungs.", "Ribs"], ["Backbone: holds the body up and bends.", "Backbone"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

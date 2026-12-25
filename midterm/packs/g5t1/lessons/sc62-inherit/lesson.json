@@ -1,0 +1,22 @@
+{
+ "order": 362, "subject": "sc", "title": "Why do children look like their parents?", "label": "Features from both parents",
+ "source": "Text S6-2 in handoff/explanations/science-grade-5-term-1.md. M67, M70 · A39, A41 · use a drawn family, never real people",
+ "listen": "Children inherit features from their father and their mother.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"from": "He got them from her", "chance": "It just happened", "father": "Only from his father", "motheronly": "Only from his mother", "no": "No"},
+ "scene": "family",
+ "steps": [
+  {"name": "guess", "set": {"child": "boy", "links": {"eyes": "mother"}}, "at": "plain", "ask": "This boy has his mother's eyes. How did that happen?", "choices": {"from": "He got them from her", "chance": "It just happened"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "feature", "ask": "Tap one of his features."}, "do": "trace", "say": "Children get features from both parents. That is why they look like them."},
+  {"name": "go1", "do": "pairs", "say": "A boy can look like his mother. A girl can look like her father."},
+  {"name": "go2", "do": "mark", "say": "Some things are the same, and some are not. That is normal in every family."},
+  {"name": "go3", "do": "care", "say": "Parents also take care of their children until they grow up.", "next": "Use it"},
+  {"name": "use", "set": {"child": "boy", "links": {"nose": "father", "hair": "mother"}}, "at": "plain", "ask": "A boy has his father's nose and his mother's hair. Where do his features come from?", "choices": {"both": "From both parents", "father": "Only from his father", "motheronly": "Only from his mother"}, "right": "both", "wrong": "Children get features from both parents.", "then": {"do": "trace", "say": "From both. He inherited them."}},
+  {"name": "fresh", "set": {"child": "girl", "links": {"eyes": "father", "nose": "father", "hair": "mother"}}, "at": "plain", "ask": "A girl looks a lot like her father and only a little like her mother. Can that be?", "choices": {"yes": "Yes", "no": "No"}, "right": "yes", "wrong": "Some things are the same, and some are not. That is normal in every family.", "then": {"do": "trace", "say": "Yes. Children inherit features from both, and every family is different."}}
+ ],
+ "later": {
+  "ask": "Why do children look like their parents?",
+  "answer": [["They inherit features from their father and mother.", "Why they look alike"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

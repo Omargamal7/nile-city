@@ -6,7 +6,8 @@ Grade 5, Term 1, in English, as the school teaches both subjects in English.
 - [Maths](maths-grade-5-term-1.md): 46 lessons in 36 topics
 
 **What they are:** one explanation for each lesson, ready to go into any game. The owner has chosen the games since (25 December); no explanation names one, so that each still fits any game. They explain; they are not a question bank. The longer plans, with the evidence for each lesson, are in `../games-plan/`.
-**Status (24 December 2026):** written and checked against the books. The owner read them on 24 December: “It's perfect now. It's a good foundation for the lessons animation.” Antigravity animates them: `../split/brief-antigravity-science-maths.md`. Not recorded yet.
+**Status (24 December 2026):** written and checked against the books. The owner read them on 24 December: “It's perfect now. It's a good foundation for the lessons animation.” Not recorded yet. How they become lessons and scenes: `../scene-contracts/README.md`.
+**Added on 25 December 2026, with the owner's yes:** 17 “Go on” steps in 11 maths texts (MA03, 05, 06, 13, 14, 17, 18, 20, 22, 23 and 24), after a check against the October and November revision. They name the rounding place, and they say that digits change place while the point stands still. **Source** says which steps are new. Their numbers are ours, except where a line of the revision has only that one fact (21 × 300, the smallest odd prime).
 
 ## The fields
 | Field | What a game does with it |
@@ -34,5 +35,5 @@ Grade 5, Term 1, in English, as the school teaches both subjects in English.
 - The same colors and words in the explanation and in its game.
 - With motion switched off, the first and last pictures show the same thing.
 - No fact without a page. Where the books disagree, the entry says so.
-- **Cloud numbers (S8-1): explain only.** Build no marked question about them until the teacher has said which numbers count. Rain or snow comes before any count: that part the book says clearly (M81).
+- **Cloud numbers (S8-1): explain only.** Build no marked question about them: the books disagree, so no single answer is certain. This is settled (owner, 25 December) and waits for nobody. Rain or snow comes before any count: that part the book says clearly (M81).
 - **How to build one as a lesson:** “Science and Maths: English only” in `../../midterm/packs/LESSONS.md`.

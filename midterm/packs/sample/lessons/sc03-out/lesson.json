@@ -1,0 +1,12 @@
+{
+ "order": 303, "subject": "sc", "title": "When is the ball out?", "label": "The side line",
+ "source": "IFAB, Laws of the Game, Law 9",
+ "scene": "goal-line",
+ "set": {"goal-line": {"line": "side"}},
+ "steps": [
+  {"name": "guess", "at": "nearly", "ask": "The ball is nearly over the side line. Does the game stop?", "choices": {"stop": "It stops", "on": "It goes on"}, "free": true, "next": "Let me see"},
+  {"name": "roll", "tap": {"thing": "ball", "ask": "Tap the ball to roll it."}, "do": "far", "say": "The game stops only now, when the whole ball is over.", "next": "Use it"},
+  {"name": "use", "at": "on", "ask": "The ball rolls along on the line. What now?", "choices": {"stop": "The game stops", "on": "Play on"}, "right": "on", "wrong": "A part of the ball is still inside.", "then": {"do": "short", "say": "A part of it is still inside. Play on!"}},
+  {"name": "fresh", "at": "far", "ask": "And here?", "choices": {"stop": "The game stops", "on": "Play on"}, "right": "stop", "wrong": "Look at the line. Is any part still inside?"}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "order": 312, "subject": "sc", "title": "How do hard bones bend?", "label": "Joints and cartilage",
+ "source": "Text S1-2 in handoff/explanations/science-grade-5-term-1.md. M9, M10 · A4–5",
+ "listen": "Bones don't bend. The body bends at joints.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"joint": "It bends where two bones meet", "bone": "The bone itself bends", "elbow": "At the elbow, with a muscle between them", "knees": "The joints in your knees", "shoulders": "The joints in your shoulders"},
+ "scene": "joint-closeup",
+ "steps": [
+  {"name": "guess", "set": {"joint": "knee"}, "at": "stiff", "ask": "Your bones are hard. So how does your knee bend to kick a ball?", "choices": {"joint": "It bends where two bones meet", "bone": "The bone itself bends"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"joint": "knee"}, "tap": {"thing": "joint", "ask": "Tap the joint to put it in."}, "do": "join", "say": "Two bones meet at a joint, so you can move there."},
+  {"name": "show2", "set": {"joint": "knee"}, "do": "zoom", "say": "Cartilage is the cushion that stops them rubbing."},
+  {"name": "go1", "scene": "body-joints", "tap": {"thing": "elbow", "ask": "Tap the elbow first."}, "do": "tour", "say": "Look where you can bend: shoulders, elbows, wrists, fingers, waist, knees and ankles. Not every joint moves the same way."},
+  {"name": "go2", "set": {"joint": "knee"}, "do": "wear", "say": "Without cartilage, the bones would rub and wear out."},
+  {"name": "go3", "scene": "skeleton", "do": "frame", "say": "Bones hold you up. They also protect soft parts, like your brain and your heart.", "next": "Use it"},
+  {"name": "use", "set": {"joint": "wrist"}, "at": "bent", "ask": "You wave, and only your hand moves. Where do the bones meet there, and what lies between them?", "choices": {"wrist": "At the wrist, with cartilage between them", "elbow": "At the elbow, with a muscle between them"}, "right": "wrist", "wrong": "Two bones meet at a joint, so you can move there. Cartilage is the cushion that stops them rubbing.", "then": {"do": "zoom", "say": "At the wrist, a joint. Cartilage lies between them."}},
+  {"name": "fresh", "scene": "body-joints", "set": {"task": "keyboard"}, "at": "plain", "ask": "You type on a keyboard. Which joints bend the most?", "choices": {"fingers": "The joints in your fingers", "knees": "The joints in your knees", "shoulders": "The joints in your shoulders"}, "right": "fingers", "wrong": "Which part moves when you press a key?", "then": {"do": "use", "say": "The joints in your fingers."}}
+ ],
+ "later": {
+  "ask": "What is a joint, and what does cartilage do?",
+  "answer": [["A joint is where two bones meet.", "Joint"], ["Cartilage is a cushion, so they don't rub.", "Cartilage"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

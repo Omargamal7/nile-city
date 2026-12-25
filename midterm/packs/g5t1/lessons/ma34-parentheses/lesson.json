@@ -1,0 +1,22 @@
+{
+ "order": 434, "subject": "ma", "title": "What do parentheses change?", "label": "Do me first",
+ "source": "Text MA34 in handoff/explanations/maths-grade-5-term-1.md. Lesson 6.2 · P131–133 (Book: the numbers 10 × 4 − 3 and 15 ÷ 3 + 2) · A63",
+ "listen": "Whatever is inside the parentheses goes first.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"yes": "Yes", "no": "No", "l": "7", "lf": "18"},
+ "scene": "fence",
+ "steps": [
+  {"name": "guess", "set": {"before": "10 × 4 − 3"}, "at": "plain", "ask": "10 × 4 − 3 is 37. Can you make it smaller without changing a number?", "choices": {"yes": "Yes", "no": "No"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"before": "10 × 4 − 3", "was": "37", "after": "10 × (4 − 3)", "steps": ["10 × 1", "10"]}, "tap": {"thing": "gap", "ask": "Tap 4 − 3 to put a fence around it."}, "do": "fence", "say": "Parentheses say: do me first! The same numbers can give a new answer."},
+  {"name": "go1", "scene": "crates", "set": {"loose": 2, "boxes": 3, "each": 4}, "do": "bags", "say": "Parentheses change the story, not only the number."},
+  {"name": "go2", "scene": "sum-lines", "set": {"lines": ["(45.84 + 13.05) ÷ 5", "58.89 ÷ 5"]}, "do": "reveal", "say": "First the inside, then the rest."},
+  {"name": "go3", "set": {"before": "2 × [10 − (3 + 1)]", "after": "2 × [10 − (3 + 1)]", "steps": ["2 × [10 − 4]", "2 × 6", "12"]}, "do": "inside", "say": "Start with the smallest fence, inside. Then go out.", "next": "Use it"},
+  {"name": "use", "scene": "sum-lines", "set": {"lines": ["15 ÷ (3 + 2)", "15 ÷ 5 = 3"]}, "at": "first", "ask": "15 ÷ (3 + 2) = ?", "choices": {"r": "3", "l": "7"}, "right": "r", "wrong": "Parentheses say: do me first! The same numbers can give a new answer.", "then": {"do": "reveal", "say": "15 ÷ 5 = 3. Without them it is 7."}},
+  {"name": "fresh", "scene": "sum-lines", "set": {"lines": ["(12 + 24) ÷ 4", "36 ÷ 4 = 9"]}, "at": "first", "ask": "(12 + 24) ÷ 4 = ?", "choices": {"rf": "9", "lf": "18"}, "right": "rf", "wrong": "First the inside, then the rest.", "then": {"do": "reveal", "say": "36 ÷ 4 = 9"}}
+ ],
+ "later": {
+  "ask": "40 − (8 + 2) × 3 = ? What is it without the parentheses?",
+  "answer": [["10.", "With them"], ["Without them it is 38.", "Without them"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

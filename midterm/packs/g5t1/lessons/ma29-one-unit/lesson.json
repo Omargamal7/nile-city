@@ -1,0 +1,23 @@
+{
+ "order": 429, "subject": "ma", "title": "Can you add grams and kilograms?", "label": "One unit first",
+ "source": "Text MA29 in handoff/explanations/maths-grade-5-term-1.md. Lesson 5.9 · P118–119 (Book: the computer, the bandage and Eman) · A55",
+ "listen": "First change everything to one unit. Then add.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"no": "No, the units are different", "yes": "Yes", "l": "81.35 m", "lf": "2.4 kg"},
+ "scene": "label-scale",
+ "steps": [
+  {"name": "guess", "set": {"items": ["2 kg", "600 g", "0.03 kg", "1,750 g"]}, "at": "weighed", "ask": "The parts of a computer: 2 kilograms, 600 grams, 0.03 kilograms and 1,750 grams. Can you just add the numbers?", "choices": {"no": "No, the units are different", "yes": "Yes"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"items": ["2 kg", "600 g", "0.03 kg", "1,750 g"], "to": ["2 kg", "0.6 kg", "0.03 kg", "1.75 kg"]}, "tap": {"thing": "labels", "ask": "Tap the labels to change them."}, "do": "relabel", "say": "Grams go with grams, and kilograms go with kilograms."},
+  {"name": "show2", "set": {"items": ["2 kg", "600 g", "0.03 kg", "1,750 g"], "to": ["2 kg", "0.6 kg", "0.03 kg", "1.75 kg"], "total": "4.38 kg"}, "do": "stack", "say": "Change them first, then add."},
+  {"name": "go1", "set": {"items": ["2 kg", "600 g", "0.03 kg", "1,750 g"], "to": ["2,000 g", "600 g", "30 g", "1,750 g"], "total": "4,380 g"}, "do": "run", "say": "You choose the unit. 4,380 grams is the same as 4.38 kilograms."},
+  {"name": "go2", "set": {"whole": "1 L", "items": ["320 mL", "0.25 L"], "to": ["0.32 L", "0.25 L"], "total": "0.43 L", "look": "juice"}, "do": "remove", "say": "Change first. Then do one step after the other."},
+  {"name": "go3", "scene": "bars", "set": {"kind": "compare", "parts": ["150", "138.2"], "result": "11.8", "look": "child"}, "do": "run", "say": "1.5 meters is 150 centimeters. So he grew 11.8 centimeters.", "next": "Use it"},
+  {"name": "use", "set": {"items": ["1.35 m", "80 cm"], "to": ["1.35 m", "0.8 m"], "total": "2.15 m", "look": "bandage"}, "at": "weighed", "ask": "You have 1.35 m of bandage and 80 cm more. How much is it?", "choices": {"r": "2.15 m", "l": "81.35 m"}, "right": "r", "wrong": "Change them first, then add.", "then": {"do": "run", "say": "1.35 + 0.8 = 2.15 m"}},
+  {"name": "fresh", "set": {"whole": "3 kg", "items": ["450 g", "0.6 kg"], "to": ["0.45 kg", "0.6 kg"], "total": "1.95 kg", "look": "rice"}, "at": "weighed", "ask": "A bag has 3 kg of rice. You take out 450 g and then 0.6 kg. What is left?", "choices": {"rf": "1.95 kg", "lf": "2.4 kg"}, "right": "rf", "wrong": "Change first. Then do one step after the other.", "then": {"do": "remove", "say": "3 − 0.45 − 0.6 = 1.95 kg"}}
+ ],
+ "later": {
+  "ask": "Eman was 1.34 m tall. Now she is 145 cm. How much did she grow?",
+  "answer": [["11 cm", "How much"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

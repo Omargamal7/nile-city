@@ -1,5 +1,7 @@
 # Who does what (23 December 2026)
 
+> **Only the last section, “Science and Maths lessons”, is current.** Everything above it is finished and is kept as history: the owners, branches and old folder names there are not in use any more. What still holds: no two tools edit the same file, Claude joins the work, no tool pushes to `main`, and only the owner decides a merge. Who draws which scene: `handoff/scene-contracts/README.md`.
+
 The owner wants the lessons faster, shared between three tools, without mixing anything up (voice call, 16:26 Cairo: “Yes, please”). Each lesson is one folder that the build finds by itself, so **no two tools ever edit the same file.**
 
 | Tool | Owns | Branch | Files it may write |
@@ -38,5 +40,5 @@ The briefs: `brief-antigravity-clubhouse.md`, `brief-chatgpt-games.md`, `brief-g
 ## Science and Maths lessons (25 December 2026)
 | Tool | Owns | Branch | Files it may write |
 |---|---|---|---|
-| **Antigravity** | The moving lessons, from the finished texts in `handoff/explanations/`. First two, then the owner looks at the style. Brief: `brief-antigravity-science-maths.md` | `antigravity/science-maths` | `midterm/packs/g5t1/lessons/sc…` and `ma…`, `midterm/scienceKit.js`, `midterm/mathsKit.js`, `handoff/built/antigravity-science-maths.md` |
-| **Claude** | The texts, the engine, checking the lessons against the books, all recordings, the joining | `cli/project-thread-sb10uk` | everything else |
+| **The animators** (one for each package, whoever the owner names) | The scenes: pictures and movement, without words. The five scenes of the style test are done; the owner chose pull request 26 as the reference. The other 78 are shared out in packages, after his go: `handoff/scene-contracts/README.md` | `scenes/<package>` | only the `.js` and `.css` files in `midterm/scenes/` that belong to their package. Never `scienceKit.js`, `mathsKit.js`, `README.md` or `goal-line.js` |
+| **Claude** | The words (`lesson.json` of every `sc…` and `ma…` lesson), the engine, checking the lessons against the books, all recordings, the joining | its own branches | everything else |

@@ -1,0 +1,22 @@
+{
+ "order": 432, "subject": "ma", "title": "How do you divide by a decimal?", "label": "Change both numbers",
+ "source": "Text MA32 in handoff/explanations/maths-grade-5-term-1.md. Lesson 5.13 · P126–127 (Book: 26.4 ÷ 2.2, 77.43 ÷ 0.3 and 99 ÷ 0.4) · A61",
+ "listen": "Make both numbers ten times bigger. The answer stays the same.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"both": "Make both numbers ten times bigger", "one": "Make only 2.2 ten times bigger", "l": "2.4", "h": "240", "lf": "24", "sf": "2.4"},
+ "scene": "fit-bar",
+ "steps": [
+  {"name": "guess", "set": {"whole": "26.4", "piece": "2.2"}, "at": "empty", "ask": "26.4 ÷ 2.2. What could make this easier?", "choices": {"both": "Make both numbers ten times bigger", "one": "Make only 2.2 ten times bigger"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"whole": "26.4", "piece": "2.2", "times": 10, "fits": 12}, "tap": {"thing": "key", "ask": "Tap × 10."}, "do": "grow", "say": "Times ten on both sides, so 264 divided by 22. The answer is the same, twelve."},
+  {"name": "go1", "scene": "trays", "set": {"n": 6, "per": 2, "mode": "share", "look": "balls", "second": {"n": 60, "per": 20}}, "do": "twice", "say": "Ten times more balls and ten times more children. Everyone still gets the same."},
+  {"name": "go2", "scene": "sum-lines", "set": {"lines": ["1.5 ÷ 0.04", "15 ÷ 0.4", "150 ÷ 4 = 37.5"]}, "do": "reveal", "say": "Go on until the number you divide by is whole. Do the same to both."},
+  {"name": "go3", "scene": "sum-lines", "set": {"lines": ["77.43 ÷ 0.3", "7.743 ÷ 3", "774.3 ÷ 3 = 258.1"], "wrong": [1]}, "do": "reveal", "say": "Both points must go the same way.", "next": "Use it"},
+  {"name": "use", "set": {"whole": "9.6", "piece": "0.4", "times": 10, "fits": 24}, "at": "empty", "ask": "9.6 ÷ 0.4 = ?", "choices": {"r": "24", "l": "2.4", "h": "240"}, "look": "three", "right": "r", "wrong": "Times ten on both sides, so 264 divided by 22. The answer is the same, twelve.", "then": {"do": "grow", "say": "96 ÷ 4 = 24"}},
+  {"name": "fresh", "scene": "sum-lines", "set": {"lines": ["7.2 ÷ 0.03", "720 ÷ 3 = 240"]}, "at": "first", "ask": "7.2 ÷ 0.03 = ?", "choices": {"rf": "240", "lf": "24", "sf": "2.4"}, "look": "three", "right": "rf", "wrong": "Go on until the number you divide by is whole. Do the same to both.", "then": {"do": "reveal", "say": "720 ÷ 3 = 240"}}
+ ],
+ "later": {
+  "ask": "99 ÷ 0.4 = ? What did you do to both numbers?",
+  "answer": [["990 ÷ 4 = 247.5.", "The answer"], ["Both times ten.", "What you did"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

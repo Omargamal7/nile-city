@@ -1,0 +1,22 @@
+{
+ "order": 425, "subject": "ma", "title": "What is 4 times 0.3?", "label": "The same jump again",
+ "source": "Text MA25 in handoff/explanations/maths-grade-5-term-1.md. Lesson 5.2 · P103 (Book: 0.35 × 5) · A44",
+ "listen": "Multiplying is making the same jump again and again.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"yes": "Yes", "no": "No", "tenth": "0.42", "add": "7.6", "tenf": "7.2", "addf": "3.24"},
+ "scene": "jump-line",
+ "steps": [
+  {"name": "guess", "set": {"jumps": ["0.3"], "times": 4, "mark": "1"}, "at": "start", "ask": "You jump 0.3 meters, four times. Do you get past one meter?", "choices": {"yes": "Yes", "no": "No"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"jumps": ["0.3"], "times": 4, "mark": "1"}, "tap": {"thing": "jumper", "ask": "Tap the jumper."}, "do": "jump", "say": "Three tenths, four times, is twelve tenths. Twelve tenths is 1.2."},
+  {"name": "go1", "scene": "area-cut", "set": {"w": "0.35", "h": "5", "cutW": ["0.3", "0.05"], "cutH": ["5"], "total": "1.75"}, "do": "run", "say": "First the tenths, then the hundredths. Then add."},
+  {"name": "go2", "set": {"jumps": ["2.5"], "times": 3}, "do": "jump", "say": "It is just adding the same number again."},
+  {"name": "go3", "scene": "point-places", "set": {"digits": "175", "places": [2, 0], "about": ""}, "do": "place", "say": "Hundredths times a whole number are still hundredths.", "next": "Use it"},
+  {"name": "use", "set": {"jumps": ["0.6"], "times": 7}, "at": "start", "ask": "0.6 × 7 = ?", "choices": {"r": "4.2", "tenth": "0.42", "add": "7.6"}, "look": "three", "right": "r", "wrong": "Three tenths, four times, is twelve tenths. Twelve tenths is 1.2.", "then": {"do": "jump", "say": "4.2"}},
+  {"name": "fresh", "set": {"jumps": ["0.24"], "times": 3}, "at": "start", "ask": "0.24 × 3 = ?", "choices": {"rf": "0.72", "tenf": "7.2", "addf": "3.24"}, "look": "three", "right": "rf", "wrong": "Hundredths times a whole number are still hundredths.", "then": {"do": "jump", "say": "0.72"}}
+ ],
+ "later": {
+  "ask": "1.25 × 4 = ? Show it as jumps.",
+  "answer": [["5", "The answer"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

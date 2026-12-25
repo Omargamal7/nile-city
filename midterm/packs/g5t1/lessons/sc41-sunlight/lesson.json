@@ -1,0 +1,23 @@
+{
+ "order": 341, "subject": "sc", "title": "What does sunlight do for a plant?", "label": "Sunlight makes food",
+ "source": "Text S4-1 in handoff/explanations/science-grade-5-term-1.md. M45, M49 · A28",
+ "listen": "With sunlight a plant makes its own food and grows strong.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"green": "Green and strong", "yellow": "Yellow and thin", "gone": "It disappears", "water": "Give it more water", "pot": "Give it a bigger pot", "yes": "Yes"},
+ "scene": "two-plants",
+ "set": {"two-plants": {"a": {"sun": true, "water": true, "fertilizer": false}, "b": {"sun": false, "water": true, "fertilizer": false}}},
+ "steps": [
+  {"name": "guess", "at": "young", "ask": "Two young plants, the same size. We cover one with a box. What will it look like in a week?", "choices": {"green": "Green and strong", "yellow": "Yellow and thin", "gone": "It disappears"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "box", "ask": "Tap the box to cover one plant."}, "do": "weeks", "say": "In the sun, the plant makes its own food. In the dark it gets yellow, thin and long."},
+  {"name": "go1", "do": "look", "say": "Look at the leaves first, dark green or yellowish. Then look at the stem, thick or thin."},
+  {"name": "go2", "do": "compare", "say": "Only the sunlight was different."},
+  {"name": "go3", "set": {"count": 1, "a": {"sun": false, "water": true, "fertilizer": false}}, "do": "later", "say": "A seed can start in the dark. But a plant can't grow strong in the dark.", "next": "Use it"},
+  {"name": "use", "set": {"count": 1, "a": {"sun": false, "water": true, "fertilizer": false}}, "at": "pale", "ask": "Your friend's plant stands in a dark hall. He waters it every day, but it is long and yellowish. What should he change?", "choices": {"light": "Put it in the light", "water": "Give it more water", "pot": "Give it a bigger pot"}, "right": "light", "wrong": "In the sun, the plant makes its own food. In the dark it gets yellow, thin and long.", "then": {"do": "tolight", "say": "Put it in the light."}},
+  {"name": "fresh", "set": {"count": 1, "a": {"sun": false, "water": true, "fertilizer": false}}, "at": "pale", "ask": "He gives it more water instead. Will that help?", "choices": {"no": "No", "yes": "Yes"}, "right": "no", "wrong": "In the sun, the plant makes its own food.", "then": {"do": "morewater", "say": "No. Sunlight was missing, not water."}}
+ ],
+ "later": {
+  "ask": "What does a plant do with sunlight?",
+  "answer": [["It makes its own food and grows strong.", "What sunlight does"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

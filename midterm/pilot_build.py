@@ -24,17 +24,72 @@ def bundles(pack=None):
  return out
 def lesson_folders():
  # Every folder in the pack's lessons/ is one lesson. A folder whose name starts with _ is left out, except with LESSON_EXAMPLE=1.
- return [p for p in sorted((P/'lessons').iterdir()) if p.is_dir() and (p/'lesson.js').exists() and (p.name[0]!='_' or os.getenv('LESSON_EXAMPLE'))]
+ # A lesson is lesson.js (words and pictures together, the older way) or lesson.json (only words; its pictures are scenes).
+ out=[]
+ for p in sorted((P/'lessons').iterdir()):
+  if not p.is_dir() or p.name[0]=='_' and not os.getenv('LESSON_EXAMPLE'):continue
+  if (p/'lesson.js').exists():out.append(p)
+  elif (p/'lesson.json').exists() and all((SCENES/(s+'.js')).exists() for s in lesson_scenes(p)):out.append(p)
+ return out
+SCENES=r/'scenes'
+def content(p):return json.loads((p/'lesson.json').read_text())
+def lesson_scenes(p):
+ o=content(p);return sorted({s.get('scene',o.get('scene')) for s in o['steps']+[o.get('cover',{})]})
+def waiting():
+ # What a lesson asks of the scenes that nobody has drawn yet.
+ out={}
+ for p in sorted((P/'lessons').iterdir()) if (P/'lessons').exists() else []:
+  if not (p/'lesson.json').exists():continue
+  o=content(p);scene_lesson(p)   # Checks the words now, long before the pictures are there.
+  for s in o['steps']:
+   n=s.get('scene',o.get('scene'))
+   if (SCENES/(n+'.js')).exists():continue
+   w=out.setdefault(n,{'lessons':set(),'set':set(),'states':set(),'moves':set(),'things':set()});w['lessons'].add(lesson_id(p))
+   w['set']|=set(s.get('set',{}))|set(o.get('set',{}).get(n,{}));w['states']|={s.get('at')};w['things']|={s.get('tap',{}).get('thing')}
+   w['moves']|={s.get('do'),s.get('then',{}).get('do'),*s.get('oops',{}).values()}
+ return {n:{k:sorted(v-{None}) for k,v in w.items()} for n,w in out.items()}
+def scene_lesson(p):
+ # The words of lesson.json become the lesson: each spoken text gets the key of its recording, made from the lesson and the step.
+ o=content(p);i=lesson_id(p);lines={}
+ assert not {'id'}&set(o),(p.name,'the id is the name of the folder')
+ def key(name,text):
+  k=i+name;assert re.fullmatch('[A-Za-z0-9]+',k) and k not in lines and '|' not in text and text.strip(),(p.name,'step names have only letters and digits, and stand once',k)
+  lines[k]=text;return 'en-'+k
+ names=[s['name'] for s in o['steps']];assert len(set(names))==len(names),(p.name,'two steps have the same name')
+ for s in o['steps']:
+  assert set(s)<=set('name scene set at do say next tap choices right free ask wrong oops then look'.split()),(p.name,s['name'],'unknown field',set(s))
+  N=s['name'][0].upper()+s['name'][1:]
+  for f in ('say','ask'):
+   if f in s:s[f]=key(N,s[f])
+  if isinstance(s.get('wrong'),str):s['wrong']=key(N+'No',s['wrong'])
+  elif 'wrong' in s:s['wrong']={k:key(N+'No'+k[0].upper()+k[1:],v) for k,v in s['wrong'].items()}
+  for f in ('tap','then'):
+   if f in s:
+    t='ask' if f=='tap' else 'say';s[f][t]=key(N+f.capitalize(),s[f][t])
+ if 'later' in o:
+  o['later']['say']=key('Later',o['later'].get('say',o['later']['ask']))
+  o['later']['answer']=[{'text':t,'part':part,'key':key('Later'+'ABCDEF'[n],t)} for n,(t,part) in enumerate(o['later']['answer'])]
+ return "sceneLesson({id:'"+i+"',..."+text(o)+'})',lines
 def lesson_css():
  out=(r/'rule.css').read_text()+((r/'clubhouse'/'house.css').read_text() if (r/'clubhouse'/'house.css').exists() else '')
  for p in lesson_folders():
-  if (p/'lesson.css').exists():
+  if (p/'lesson.js').exists() and (p/'lesson.css').exists():
    css=(p/'lesson.css').read_text();mine='.L-'+lesson_id(p)
    for rule in re.findall(r'([^{}]+)\{',re.sub(r'/\*.*?\*/','',css,flags=re.S)):
     rule=rule.strip()
     if rule[0]!='@' and not re.fullmatch(r'from|to|[\d.%, ]+',rule):assert all(x.strip().startswith(mine) for x in rule.split(',')),(p.name,'every rule starts with '+mine,rule)
    out+=css
+ for n in used_scenes():
+  if (SCENES/(n+'.css')).exists():
+   css=(SCENES/(n+'.css')).read_text()
+   for rule in re.findall(r'([^{}]+)\{',re.sub(r'/\*.*?\*/','',css,flags=re.S)):
+    rule=rule.strip()
+    if rule[0]!='@' and not re.fullmatch(r'from|to|[\d.%, ]+',rule):assert all(x.strip().startswith('.S-'+n) for x in rule.split(',')),(n+'.css','every rule starts with .S-'+n,rule)
+   out+=css
  return out
+def used_scenes():
+ # Only the scenes that a lesson of this pack uses are in the page.
+ return sorted({n for p in lesson_folders() if (p/'lesson.json').exists() and not (p/'lesson.js').exists() for n in lesson_scenes(p)})
 def course_source():
  # The pack that is open, for the screens (course.js). Where a file came from stays out of it.
  c=load();c={k:v for k,v in c.items() if k not in ('ready','scripts','sources')}
@@ -45,18 +100,26 @@ def pilot_sources(audio,small=False):
  c=load();en,ar=[get(P/'pilot'/f) if (P/'pilot'/f).exists() else {} for f in ('lines.txt','arabic.txt')]
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','door.js','ruleKit.js','textKit.js','scienceKit.js','mathsKit.js')]
+ js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','door.js','ruleKit.js','textKit.js','scene.js')]
+ if used_scenes():js+=[(SCENES/f).read_text() for f in ('scienceKit.js','mathsKit.js')]
+ for n in used_scenes():
+  code=(SCENES/(n+'.js')).read_text()
+  assert re.search(r"\bscene\('"+n+"'",code),(n+'.js',"scene('"+n+"', … is missing")
+  assert not re.search(r'https?://(?!www\.w3\.org)|\bfetch\(|\beval\(|<script src',code),(n+'.js','no network, no eval')
+  js.append(";(()=>{'use strict'\n"+code+'})();')
+ for n,w in waiting().items():print('waits for the scene',n+':','; '.join(k+' '+', '.join(v) for k,v in w.items() if v))
  # The clubhouse: things and missions are data, the rest is drawn by houseArt.js, garden.js and house.js.
  js.insert(0,'const clubThings='+json.dumps(json.loads((r/'clubhouse'/'things.json').read_text()),ensure_ascii=False)+',clubMissions='+json.dumps(missions(c),ensure_ascii=False)+';')
  js+=[(r/'clubhouse'/f).read_text() for f in ('houseArt.js','garden.js','house.js') if (r/'clubhouse'/f).exists()]
  silent=[]
  for p in lesson_folders():
-  i=lesson_id(p);code=''.join((p/f).read_text()+'\n' for f in ('art.js','lesson.js') if (p/f).exists())
+  i=lesson_id(p);own={}
+  if (p/'lesson.js').exists():code=''.join((p/f).read_text()+'\n' for f in ('art.js','lesson.js') if (p/f).exists())
+  else:code,own=scene_lesson(p)
   assert re.search(r"\bid:'"+i+"'",code),(p.name,"lesson({id:'"+i+"' … is missing")
   assert not re.search(r'https?://(?!www\.w3\.org)|\bfetch\(|\beval\(|<script src',code),(p.name,'no network, no eval')
   for lang,table in [('en',en),('ar',ar)]:
-   if not (p/(lang+'.txt')).exists():continue
-   for k,v in get(p/(lang+'.txt')).items():
+   for k,v in (get(p/(lang+'.txt')) if (p/(lang+'.txt')).exists() else own if lang=='en' else {}).items():
     assert k.startswith(i) and k not in table,(p.name,'a voice key starts with '+i+' and is used once',k)
     table[k]=v
     if 'mid-'+lang+'-pilot-'+k not in audio:silent.append(lang+'-'+k)

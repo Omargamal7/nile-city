@@ -20,6 +20,8 @@ python3 -m http.server 3000 --bind 127.0.0.1 --directory midterm/build     # lea
 
 ## readable-game: the game without its sound
 
+> **A picture of the past.** These copies were last made on 23 December, before the 15 games were repaired. Since then twelve games stand as readable source files in `midterm/games/`: read those first.
+
 The built page is mostly recordings and far too big to read. These are the same files with every recording, font and picture file replaced by `[media]`.
 
 | File | What it is |

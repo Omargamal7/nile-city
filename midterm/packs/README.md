@@ -5,7 +5,7 @@ A pack is one term of one grade: its lessons, exam pages, questions, recordings 
 | Folder | What it is |
 |---|---|
 | `g5t1/` | Grade 5, Term 1. The finished pack, and the example of every kind of file |
-| `sample/` | A tiny pack about football rules, with two lessons: one with a school question, and one in English only, the model for Science and Maths. It shows the smallest set of files that works, and the test `midterm/qa/packtest.py` plays it. It is never published |
+| `sample/` | A tiny pack about football rules, with three lessons: one with a school question, and two in English only that share one scene, the model for Science and Maths. It shows the smallest set of files that works, and the test `midterm/qa/packtest.py` plays it. It is never published |
 | `start.txt` | The pack that opens first on the website |
 | `LESSONS.md` | How to write one lesson folder |
 
