@@ -64,7 +64,7 @@ function pose(W,name){
  put(P+'calnum','none',1);put(P+'calpage',T(),0);
  if(W.fridge){const open=!before&&!W.fridgeDark;put(P+'door',T({ox:446,sx:open?-.2:1}));put(P+'lamp','none',open?1:0);put(P+'fdark','none',open?0:.74)}
  put(P+'panel',T({y:listed?0:-150}),listed?1:0);
- ROWS.forEach((r,n)=>{const lit=!!W.diff[n];put(P+'rowh'+n,'none',listed&&lit?1:0);put(P+'rowc'+n,'none',listed?(lit?1:.42):0)});
+ ROWS.forEach((r,n)=>{const lit=!!W.diff[n];put(P+'rowh'+n,'none',listed&&lit?1:0);put(P+'rowc'+n,'none',listed?(lit?1:.72):0)});
  const nd=W.diff.filter(Boolean).length;
  put(P+'frameG','none',listed&&nd===1?1:0);put(P+'frameR','none',listed&&nd>1?1:0);
  W.cups.forEach(c=>{
@@ -254,7 +254,7 @@ function room(W,ps,p){
  return out.join('');
 }
 function boxInner(p){
- return '<path d="M0 8L8 0H84L92 8V98H86V12H6V98H0Z" fill="'+U(p,'card')+'" stroke="#7b5226" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 12H86V98H6Z" fill="#1b1209" fill-opacity=".66"/>'+
+ return '<path d="M0 8L8 0H84L92 8V98H86V12H6V98H0Z" fill="'+U(p,'card')+'" stroke="#7b5226" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 12H86V98H6Z" fill="#1b1209" fill-opacity=".52"/>'+
   '<path d="M6 12H86V98" fill="none" stroke="#f0d3a3" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M6 98V12" stroke="#f0d3a3" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M34 0V8H58V0" fill="#e9c58f" stroke="#7b5226" stroke-width="1"/>';
 }
 const block=(ps,id)=>G(ps,id,'<rect x="-4.5" y="-8.5" width="9" height="8.5" rx="1.2" fill="#c7a06a" stroke="#6e4c25" stroke-width="1"/><path d="M-3 -6H3" stroke="#e9cf9f" stroke-width="1"/>');
@@ -273,13 +273,6 @@ function bowl(W,ps,p,c){
   '<g transform="translate(0 -1)">'+G(ps,P+'bowlw-'+c.k,'<path d="M-20 -11Q-18 -1 0 -1Q18 -1 20 -11Z" fill="#5fb6dc" fill-opacity=".85"/>')+'</g><ellipse cy="-18" rx="24" ry="3" fill="none" stroke="#9ea7ad" stroke-width="1.2"/>')+
   '<g transform="translate('+(-s*9)+' -80)">'+G(ps,P+'out-'+c.k,'<path d="M0 0Q'+(s*3)+' 33 0 66" stroke="#6cc6ea" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-opacity=".9"/>')+'</g></g>';
 }
-const legend={
- seed:'<g transform="scale(1.15)" opacity=".75">'+bean.replace(/#c98b55/,'#d8d2c6').replace(/#784622/,'#6f6a62')+'</g>',
- water:'<path d="M0 -8C4 -2 6 1 6 3.5A6 6 0 0 1 -6 3.5C-6 1 -4 -2 0 -8Z" fill="#cfd8de" stroke="#6f6a62" stroke-width="1.2"/>',
- air:'<g opacity=".8">'+air([[-5,2],[1,-4],[5,4]],2.3).replace(/#5f9fc4/g,'#6f6a62')+'</g>',
- temp:'<rect x="-2.6" y="-9" width="5.2" height="13" rx="2.6" fill="#fff" stroke="#6f6a62" stroke-width="1.1"/><circle cy="5.5" r="3.8" fill="#cfd8de" stroke="#6f6a62" stroke-width="1.1"/>',
- light:'<circle r="4.5" fill="#e7e2d6" stroke="#6f6a62" stroke-width="1.1"/><path d="M0 -9V-7M0 7V9M-9 0H-7M7 0H9M-6.4 -6.4L-5 -5M5 5L6.4 6.4M-6.4 6.4L-5 5M5 -5L6.4 -6.4" stroke="#6f6a62" stroke-width="1.2"/>'
-};
 function value(row,c){
  if(row==='seed')return '<g transform="scale(1.25)">'+(c.seed==='other'?other:bean)+'</g>';
  if(row==='water'){const h=c.water==='dry'?0:c.water==='wet'?2.6:11;return '<path d="M-7 -9L-5.6 8H5.6L7 -9" fill="#ffffff" stroke="#6b8796" stroke-width="1.1"/>'+(h?'<path d="M-6.7 '+(7.6-h)+'H6.7L5.6 7.6H-5.6Z" fill="#5fb6dc" fill-opacity=".85"/>':'')+'<g transform="translate(0 3.4) scale(.55)">'+bean+'</g>'+(h?'<path d="M-6.7 '+(7.6-h)+'H6.7" stroke="#2f86b5" stroke-width="1"/>':'')}
@@ -289,13 +282,16 @@ function value(row,c){
  return c.light==='dark'?'<rect x="-7.5" y="-7.5" width="15" height="15" rx="3" fill="#1d2536" stroke="#0b0f18"/><path d="M-2 -4a4.5 4.5 0 1 0 4 7a3.6 3.6 0 1 1 -4 -7Z" fill="#8792a8"/>'
   :'<circle r="4.6" fill="#ffd54a" stroke="#c98a10"/><path d="M0 -9.5V-7M0 7V9.5M-9.5 0H-7M7 0H9.5M-6.7 -6.7L-5 -5M5 5L6.7 6.7M-6.7 6.7L-5 5M5 -5L6.7 -6.7" stroke="#e0a21a" stroke-width="1.6" stroke-linecap="round"/>';
 }
+// The list stands on the wall above the cups, out of reach of a box on the table: one line for each cup, one column for each of
+// seed, water, air, place (warmth) and light. Each sign says what it is, so it needs no label. A column that differs lights up.
 function panel(W,ps){
- const cs=W.cups.map(c=>c.c),cols=[292,386];
- const rows=ROWS.map((r,n)=>{const y=34+n*20;return G(ps,P+'rowh'+n,'<rect x="174" y="'+(y-9.5)+'" width="252" height="19" rx="6" fill="#ffe36b" stroke="#e0b21a" stroke-width="1.2"/>')+
-  G(ps,P+'rowc'+n,'<g transform="translate(198 '+y+') scale(1.1)">'+legend[r]+'</g>'+cs.map((c,i)=>'<g transform="translate('+cols[i]+' '+y+') scale(1.2)">'+value(r,c)+'</g>').join(''))}).join('');
- const frame=(id,col)=>G(ps,P+id,'<rect x="168" y="2" width="264" height="124" rx="10" fill="none" stroke="'+col+'" stroke-width="5"/>');
- return G(ps,P+'panel','<rect x="171" y="6" width="264" height="124" rx="10" fill="#4a3a28" opacity=".18"/><rect x="168" y="2" width="264" height="124" rx="10" fill="#fffaf0" stroke="#9aa0a8" stroke-width="3"/><path d="M226 10V120M339 24V120" stroke="#e6dccb" stroke-width="1.2"/>'+
-  W.cups.map((c,i)=>letterBadge(cols[i],15,c.k)).join('')+rows+frame('frameG','#2fa35d')+frame('frameR','#d8433a'));
+ const cs=W.cups.map(c=>c.c),ph=8+33*cs.length,cx=n=>248+43*n,cy=i=>21+33*i;
+ const cols=ROWS.map((r,n)=>G(ps,P+'rowh'+n,'<rect x="'+(cx(n)-20)+'" y="6" width="40" height="'+(ph-8)+'" rx="7" fill="#ffe36b" stroke="#e0b21a" stroke-width="1.3"/>')+
+  G(ps,P+'rowc'+n,cs.map((c,i)=>'<g transform="translate('+cx(n)+' '+cy(i)+') scale(1.6)">'+value(r,c)+'</g>').join(''))).join('');
+ const frame=(id,col)=>G(ps,P+id,'<rect x="196" y="2" width="244" height="'+ph+'" rx="10" fill="none" stroke="'+col+'" stroke-width="5"/>');
+ return G(ps,P+'panel','<rect x="199" y="6" width="244" height="'+ph+'" rx="10" fill="#4a3a28" opacity=".18"/><rect x="196" y="2" width="244" height="'+ph+'" rx="10" fill="#fffaf0" stroke="#9aa0a8" stroke-width="3"/>'+
+  '<path d="M227 8V'+(ph-4)+'" stroke="#e6dccb" stroke-width="1.4"/>'+(cs.length>1?'<path d="M202 37.5H434" stroke="#eee5d6" stroke-width="1.2"/>':'')+
+  W.cups.map((c,i)=>'<g transform="translate(212 '+cy(i)+') scale(1.3) translate(-212 '+(-cy(i))+')">'+letterBadge(212,cy(i),c.k)+'</g>').join('')+cols+frame('frameG','#2fa35d')+frame('frameR','#d8433a'));
 }
 const canInner='<path d="M14 30Q12 8 32 8H40Q60 8 58 30" fill="none" stroke="#2f7a55" stroke-width="5"/><path d="M14 28H58L56 74Q36 80 16 74Z" fill="#46a876" stroke="#24603f" stroke-width="1.6"/><path d="M20 34V68" stroke="#8fd6ad" stroke-width="3" stroke-linecap="round"/>'+
  '<path d="M56 62L84 24" stroke="#2f7a55" stroke-width="6" stroke-linecap="round"/><path d="M80 18L90 26L86 30L77 22Z" fill="#c9d6cf" stroke="#24603f" stroke-width="1.2"/><circle cx="85.5" cy="23" r=".9" fill="#24603f"/><circle cx="83" cy="21" r=".9" fill="#24603f"/>';
@@ -355,7 +351,8 @@ scene('seed-cups',{
   // The list runs down both cups, row by row. Rows that differ light up, then the frame takes its colour.
   compare:move('ready','listed',4200,(W,tr,to)=>{
    tr.go(P+'panel',100,700,{t:T(),o:1});
-   ROWS.forEach((_,n)=>{const a=850+n*520,id=P+'rowc'+n;tr.go(id,a,a+300,{o:to.m[id].o});if(to.m[P+'rowh'+n].o)tr.go(P+'rowh'+n,a+120,a+380,{o:1})});
+   ROWS.forEach((_,n)=>{const a=850+n*520,id=P+'rowc'+n;   // the columns, one after another
+   tr.go(id,a,a+300,{o:to.m[id].o});if(to.m[P+'rowh'+n].o)tr.go(P+'rowh'+n,a+120,a+380,{o:1})});
    ['frameG','frameR'].forEach(n=>{if(to.m[P+n].o)tr.go(P+n,3550,3900,{o:1})});
   }),
   // Too much water goes into the cup, until it stands over the seeds. The warning shows.
