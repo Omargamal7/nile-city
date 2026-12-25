@@ -1,0 +1,23 @@
+{
+ "order": 410, "subject": "ma", "title": "What does “=” really mean?", "label": "Both sides are worth the same",
+ "source": "Text MA10 in handoff/explanations/maths-grade-5-term-1.md. Lesson 2.1 · P52–54 (Book: the balance, 3.5 + 2.456 = 2.5 + 3.456, 25.6 − 9 and 14 × 7 = x) · A21",
+ "listen": "The equal sign says that both sides are worth the same.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"no": "No", "yes": "Yes", "not": "No, it has no letter", "ex": "25.6 − 9"},
+ "scene": "balance",
+ "steps": [
+  {"name": "guess", "set": {"left": ["180", "x"]}, "at": "alone", "ask": "Is 180 + x an equation?", "choices": {"no": "No", "yes": "Yes"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"left": ["180", "x"], "right": ["275"], "x": "95"}, "tap": {"thing": "box", "ask": "Tap the box to drop numbers in."}, "do": "fill", "say": "An equation has an equal sign, and both sides are worth the same."},
+  {"name": "show2", "set": {"left": ["180", "x"], "right": ["275"], "x": "95"}, "do": "remove", "say": "Without the equal sign it is an expression."},
+  {"name": "go1", "scene": "sort-cards", "set": {"cards": ["125 − 27.3", "56 − x = 47.5", "Amir had 3.5 kg of apples"], "boxes": ["expression", "equation", "neither"], "into": [0, 1, 2]}, "do": "sort", "say": "Look for the equal sign first. It decides."},
+  {"name": "go2", "scene": "bars", "set": {"kind": "compare", "parts": ["275", "180"], "hidden": "x", "look": "gulf"}, "do": "run", "say": "The letter stands for a number we don't know yet. Here it is the difference between the two."},
+  {"name": "go3", "set": {"left": ["4.5", "6.25"], "right": ["x"], "names": ["x", "M"]}, "do": "rename", "say": "The letter can have any name. The number behind it is the same.", "next": "Use it"},
+  {"name": "use", "set": {"left": ["3.5", "2.456"], "right": ["2.5", "3.456"]}, "at": "covered", "ask": "3.5 + 2.456 = 2.5 + 3.456. Is it an equation? It has no letter!", "choices": {"yest": "Yes, it has an equal sign", "not": "No, it has no letter"}, "right": "yest", "wrong": "Without the equal sign it is an expression.", "then": {"do": "weigh", "say": "Yes. The equal sign makes it an equation, not the letter."}},
+  {"name": "fresh", "scene": "sort-cards", "set": {"cards": ["25.6 − 9", "14 × 7 = x"], "boxes": ["expression", "equation"], "into": [0, 1]}, "at": "pile", "ask": "Which one is an equation: 25.6 − 9 or 14 × 7 = x?", "choices": {"eq": "14 × 7 = x", "ex": "25.6 − 9"}, "right": "eq", "wrong": "Look for the equal sign first. It decides.", "then": {"do": "sort", "say": "14 × 7 = x. It has an equal sign."}}
+ ],
+ "later": {
+  "ask": "Write one expression and one equation of your own. What is the difference?",
+  "answer": [["Only the equation has an equal sign, and both sides are worth the same.", "The difference"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

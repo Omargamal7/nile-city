@@ -38,5 +38,5 @@ The briefs: `brief-antigravity-clubhouse.md`, `brief-chatgpt-games.md`, `brief-g
 ## Science and Maths lessons (25 December 2026)
 | Tool | Owns | Branch | Files it may write |
 |---|---|---|---|
-| **Antigravity** | The scenes: pictures and movement, without words. First the five scenes of two lessons, then the owner looks at the style. Brief: `brief-antigravity-science-maths.md` | `antigravity/science-maths` | `midterm/scenes/` except `README.md` and `goal-line.js`, `handoff/built/antigravity-science-maths.md` |
+| **The animators** (one for each package, whoever the owner names) | The scenes: pictures and movement, without words. The five scenes of the style test are done; the owner chose pull request 26 as the reference. The other 78 are shared out in packages, after his go: `handoff/scene-contracts/README.md` | `scenes/<package>` | only the `.js` and `.css` files in `midterm/scenes/` that belong to their package. Never `scienceKit.js`, `mathsKit.js`, `README.md` or `goal-line.js` |
 | **Claude** | The words (`lesson.json` of every `sc…` and `ma…` lesson), the engine, checking the lessons against the books, all recordings, the joining | its own branches | everything else |

@@ -1,0 +1,1820 @@
+{
+ "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), done (merged), pilot (drawn, waits for the merge). Only one person edits this file: whoever gives out the work. Animators edit only their own scene files.",
+ "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "e921c0e1e869a1bd68dde523c77e07f130303091"},
+ "packages": {
+  "body": {"name": "Bones and muscles", "subject": "sc", "owner": "", "branch": "scenes/body"},
+  "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "", "branch": "scenes/seeds"},
+  "flowers": {"name": "Flowers and the microscope", "subject": "sc", "owner": "", "branch": "scenes/flowers"},
+  "life": {"name": "People and animals", "subject": "sc", "owner": "", "branch": "scenes/life"},
+  "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "", "branch": "scenes/weather"},
+  "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "", "branch": "scenes/numbers"},
+  "lines": {"name": "Number lines and written maths", "subject": "ma", "owner": "", "branch": "scenes/lines"},
+  "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "", "branch": "scenes/stories"},
+  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "", "branch": "scenes/areas"},
+  "pilot": {"name": "The five pilot scenes", "subject": "both", "owner": "", "branch": "antigravity/science-maths-dot-v2"}
+ },
+ "scenes": {
+  "arm-muscles": {
+   "package": "body", "status": "ready", "needs": [],
+   "shows": "A bare arm from the side with bones, elbow and two muscles: the inner one (front of the upper arm) and the outer one (back).",
+   "set": {
+    "load": {"default": "none", "means": "What the hand holds: none, bag, ball or glass"},
+    "glow": {"default": true, "means": "true: the working muscle is lit. false: both muscles look alike until the movement starts, for questions"},
+    "teams": {"default": false, "means": "true: the two muscles are drawn as two teams in a rope pull"}
+   },
+   "states": {
+    "straight": "The arm is stretched. Inner muscle long and soft, outer one short and thick.",
+    "bent": "The arm is bent, hand at the shoulder. Inner muscle short and thick, outer one long and soft.",
+    "stuck": "The arm is bent and cannot come back: only the inner muscle is there, and it only pulls."
+   },
+   "moves": {
+    "bend": {"from": "straight", "to": "bent", "ms": 2600, "shows": "The inner muscle gets short and thick and pulls the lower arm up. The outer one gets long and soft."},
+    "stretch": {"from": "bent", "to": "straight", "ms": 2600, "shows": "They swap: the outer muscle pulls, the inner one relaxes, the arm goes straight."},
+    "alone": {"from": "straight", "to": "stuck", "ms": 5200, "shows": "With teams: one side pulls while the other lets go. Both let go: the arm hangs. Then only one side is left: the arm bends once and never comes back."}
+   },
+   "things": {"hand": "The hand"},
+   "facts": ["A muscle only pulls. Nothing may look as if a muscle pushes a bone."]
+  },
+  "joint-closeup": {
+   "package": "body", "status": "ready", "needs": [],
+   "shows": "One limb of a player, and a zoom into its joint: two bones and the cartilage between them.",
+   "set": {
+    "joint": {"default": "knee", "means": "Which joint: knee or wrist"}
+   },
+   "states": {
+    "stiff": "The limb is one stiff piece without a joint. The leg cannot kick (the hand cannot wave).",
+    "bent": "The joint is in, and the limb is bent there. No zoom, no cartilage to see.",
+    "close": "The zoom: two bone ends and the smooth cushion of cartilage between them.",
+    "compared": "Two zooms side by side: without cartilage, bones rubbed and worn. With cartilage, smooth."
+   },
+   "moves": {
+    "join": {"from": "stiff", "to": "bent", "ms": 2600, "shows": "The joint slides into its place, then the limb bends there. The bones stay straight."},
+    "zoom": {"from": "bent", "to": "close", "ms": 2800, "shows": "The camera goes into the joint. The cartilage sits between the bones like a cushion."},
+    "wear": {"from": "close", "to": "compared", "ms": 4800, "shows": "The cushion fades, the bones touch and wear out. The cushion comes back in the second zoom, and the bones slide smoothly."}
+   },
+   "things": {"joint": "The joint"},
+   "facts": ["Bones never bend."]
+  },
+  "body-joints": {
+   "package": "body", "status": "ready", "needs": [],
+   "shows": "A whole player, front view, with the joints as points: shoulders, elbows, wrists, fingers, waist, knees, ankles.",
+   "set": {
+    "task": {"default": "player", "means": "player: standing on the pitch. keyboard: sitting and typing"}
+   },
+   "states": {
+    "plain": "The body in its pose. No joint is lit.",
+    "toured": "All seven kinds of joint are lit. A flat arc stands at the elbow, a round one at the shoulder.",
+    "used": "The joints that this task uses most are lit (keyboard: the fingers)."
+   },
+   "moves": {
+    "tour": {"from": "plain", "to": "toured", "ms": 6000, "shows": "One joint after the other lights up and moves. The elbow goes one way, the shoulder goes around."},
+    "use": {"from": "plain", "to": "used", "ms": 2600, "shows": "The body does its task, and the joints that move most light up."}
+   },
+   "things": {"elbow": "The elbow"},
+   "facts": ["Elbow: one direction. Shoulder: around."]
+  },
+  "skeleton": {
+   "package": "body", "status": "ready", "needs": [],
+   "shows": "A body outline with brain, heart and lungs, and the bones that cover them.",
+   "set": {
+    "ball": {"default": "none", "means": "Where a football comes from in the picture: none, head or chest"}
+   },
+   "states": {
+    "outline": "The body outline with brain, heart and lungs. No bones. The ball, if there is one, waits beside the body.",
+    "skull": "As outline, and the skull covers the brain.",
+    "standing": "Skull, ribs and backbone are in. The body stands upright.",
+    "breath": "As standing, seen close at the chest: many thin ribs side by side, heart and lungs behind them.",
+    "parts": "Skull, ribs, backbone, arm and leg bones lie apart.",
+    "building": "As standing, with the frame of a building beside it: bones and beams match.",
+    "shielded": "As standing. The ball has bounced off, the ribs are lit, heart and lungs are safe."
+   },
+   "moves": {
+    "skull": {"from": "outline", "to": "skull", "ms": 2200, "shows": "The skull lands over the brain like a helmet."},
+    "ribs": {"from": "skull", "to": "standing", "ms": 3800, "shows": "The ribs close around heart and lungs like a cage. Then the backbone goes in and the body stands up."},
+    "breathe": {"from": "standing", "to": "breath", "ms": 3200, "shows": "The camera goes to the chest. The ribs lift and sink with one breath."},
+    "join": {"from": "parts", "to": "standing", "ms": 3600, "shows": "All parts come together into one skeleton."},
+    "frame": {"from": "standing", "to": "building", "ms": 3200, "shows": "The frame of a building grows beside the body, beam by beam next to the bones."},
+    "shield": {"from": "outline", "to": "shielded", "ms": 3400, "shows": "The bones appear, the ball hits the chest, the ribs take it and light up."}
+   },
+   "things": {"skull": "The skull", "ribs": "The ribs"},
+   "facts": ["Ribs protect heart and lungs, the skull protects the brain."]
+  },
+  "backbone": {
+   "package": "body", "status": "ready", "needs": [],
+   "shows": "A player from the side with the backbone visible.",
+   "set": {},
+   "states": {
+    "stiff": "The backbone is one long stiff bone. The player stands straight and cannot bend.",
+    "bent": "The backbone is many small connected bones. The player is bent forward.",
+    "upright": "A player stands with open laces. The backbone is hidden under the shirt.",
+    "tied": "The player is bent down to the shoe, the many small bones are visible in a curve."
+   },
+   "moves": {
+    "swap": {"from": "stiff", "to": "bent", "ms": 5200, "shows": "The long bone turns into many small ones. The player bends forward, back, left and right, and ends forward."},
+    "tie": {"from": "upright", "to": "tied", "ms": 2800, "shows": "The player bends down. The small bones show and follow the curve."}
+   },
+   "things": {"bone": "The long bone"},
+   "facts": ["Each small bone stays hard. Only the joints between them turn."]
+  },
+  "same-joints": {
+   "package": "body", "status": "ready", "needs": [],
+   "shows": "Bodies or limbs side by side, each with bones, joints and muscles that can light up.",
+   "set": {
+    "bodies": {"default": ["child", "dog", "rabbit"], "means": "One to three of: child, dog, rabbit, cat, arm (a human arm), short-leg, long-leg (two back legs of the same shape)"}
+   },
+   "states": {
+    "plain": "The bodies stand still. Nothing is lit.",
+    "joints": "The same joints are lit in the same colours in every body.",
+    "jumped": "The body with the longest back leg bones has landed far away, its back leg bones are lit. The others stand where they were.",
+    "elbow": "The elbows are lit. The bodies are lined up at the elbow.",
+    "pulled": "One muscle in every body is short and thick, and its leg has moved."
+   },
+   "moves": {
+    "joints": {"from": "plain", "to": "joints", "ms": 3200, "shows": "Joint after joint lights up, in all bodies at the same time."},
+    "jump": {"from": "plain", "to": "jumped", "ms": 3000, "shows": "The back leg bones light up, long ones clearly longer. Then the jump."},
+    "elbow": {"from": "plain", "to": "elbow", "ms": 2800, "shows": "The limbs slide into line and the elbows light up. The elbow of the dog is higher up from the ground."},
+    "pull": {"from": "plain", "to": "pulled", "ms": 2800, "shows": "In every body one muscle gets short and pulls its bone. The leg moves."}
+   },
+   "things": {"rabbit": "The rabbit"},
+   "facts": ["Same parts, other shapes and lengths.", "short-leg and long-leg have the same shape. Only the length differs."]
+  },
+  "camel-foot": {
+   "package": "body", "status": "ready", "needs": [],
+   "shows": "A camel on soft desert sand, with a close view of one foot and of the hump.",
+   "set": {},
+   "states": {
+    "lifted": "The foot is in the air, toes together. The hump is closed.",
+    "spread": "The foot stands on the sand, the toe bones wide apart, not sunk in. The hump is open and shows fat."
+   },
+   "moves": {
+    "sink": {"from": "lifted", "to": "spread", "ms": 3600, "shows": "The foot comes down, the toes spread, the sand holds. Then the hump opens: fat, not water."}
+   },
+   "things": {},
+   "facts": ["The hump holds fat, not water (M18-19)."]
+  },
+  "bean": {
+   "package": "seeds", "status": "ready", "needs": [],
+   "shows": "A bean seed, large, and the young plant that comes out of it.",
+   "set": {
+    "embryo": {"default": true, "means": "false: the tiny plant has been eaten by a worm, the two halves are left"},
+    "on": {"default": "bean", "means": "What the iodine is on: bean or food (a plain piece of food without a name)"}
+   },
+   "states": {
+    "closed": "A dry bean with its coat, seen from outside.",
+    "soaked": "The bean after a night in water. The coat is soft and has come off.",
+    "split": "The bean is open: two big halves, and the tiny plant between them (missing if embryo is false). No labels.",
+    "starch": "As split, and the halves (or the piece of food) are blue-black.",
+    "young": "A root goes down and a stem with small leaves goes up. The two halves are still big. If embryo is false: only the halves, nothing has grown.",
+    "bigger": "The plant is clearly bigger, the two halves are clearly smaller."
+   },
+   "moves": {
+    "open": {"from": "closed", "to": "split", "ms": 2800, "shows": "The bean opens. The tiny plant between the halves lights up."},
+    "iodine": {"from": "split", "to": "starch", "ms": 2600, "shows": "The two halves light up. A drop of iodine falls, and they turn blue-black."},
+    "soak": {"from": "closed", "to": "soaked", "ms": 3000, "shows": "Day turns to night over the water glass. The coat gets soft and comes off."},
+    "grow": {"from": "split", "to": "young", "ms": 4200, "shows": "One part of the tiny plant goes down as a root, another goes up as a stem with leaves. If embryo is false, the days pass and nothing grows."},
+    "feed": {"from": "young", "to": "bigger", "ms": 4200, "shows": "The halves get smaller while the plant gets bigger, at the same speed."},
+    "sprout": {"from": "closed", "to": "young", "ms": 3800, "shows": "The whole way once more: coat off, root out, stem up."}
+   },
+   "things": {"bean": "The bean", "drop": "The drop of iodine", "water": "The water"},
+   "facts": ["The embryo becomes root, stem and leaves. The two halves (cotyledons) hold starch.", "The question about the worm shows split with embryo: false."]
+  },
+  "seed-cups": {
+   "package": "seeds", "status": "ready", "needs": [],
+   "shows": "One or two cups with seeds on cotton, seen from the side so that water, seeds and air can be seen. Letters A and B on the cups.",
+   "set": {
+    "count": {"default": 2, "means": "1 or 2 cups. With 1 only cup A is there"},
+    "a": {"default": {"water": "wet", "temp": "warm", "light": "light", "air": true, "seed": "bean"}, "means": "Cup A, always the whole object: water dry, wet or deep (over the seeds); temp warm or cold (in a fridge); light light or dark (under a box, or in the closed fridge); air true or false; seed bean or other"},
+    "b": {"default": {"water": "dry", "temp": "warm", "light": "light", "air": true, "seed": "bean"}, "means": "Cup B, the same fields"},
+    "vessel": {"default": "cup", "means": "cup, pot or soil"}
+   },
+   "states": {
+    "before": "The cups as they are before he changes anything: same seeds, same place, no water, box or fridge yet.",
+    "ready": "The cups with everything that their settings say. Nothing has sprouted.",
+    "after": "Some days later. A cup has sprouted only if it had water that is not over the seeds, air and warmth.",
+    "listed": "As ready, with a list on both cups: seed, water, air, place, light. Equal rows are quiet, different rows are lit. One lit row: the frame is green. Two or more: red.",
+    "flooded": "Water stands over the seeds. A warning sign is on the cup.",
+    "drowned": "Days later under water: nothing has sprouted.",
+    "rescued": "The seeds lie on wet cotton: water below, air above.",
+    "flat": "The box stands flat on the table over the warm cup. No air gets in.",
+    "gap": "The box stands on small blocks. Air gets in through the gap, light does not."
+   },
+   "moves": {
+    "days": {"from": "before", "to": "after", "ms": 6400, "shows": "First the cups get what their settings say (he pours water, lowers a seed, puts on the box, closes the fridge). Then days and nights pass, and the seeds that can sprout do."},
+    "grow": {"from": "ready", "to": "after", "ms": 4600, "shows": "Only the days and nights pass, and the seeds that can sprout do."},
+    "compare": {"from": "ready", "to": "listed", "ms": 4200, "shows": "The list runs down both cups row by row. The rows that differ light up, and the frame takes its colour."},
+    "flood": {"from": "ready", "to": "flooded", "ms": 3000, "shows": "Too much water goes into cup A until it stands over the seeds. The warning shows."},
+    "wait": {"from": "flooded", "to": "drowned", "ms": 3600, "shows": "Days pass. Nothing sprouts."},
+    "rescue": {"from": "flooded", "to": "rescued", "ms": 3000, "shows": "Water is poured off (or the seed is lifted out) until the seeds touch the air. The cotton stays wet."},
+    "lift": {"from": "flat", "to": "gap", "ms": 2800, "shows": "The box is lifted onto small blocks. Air flows in, no light does."}
+   },
+   "things": {"can": "The watering can", "b": "Cup B", "box": "The box"},
+   "facts": ["Sprouting needs water, air and the right warmth. Light is not needed.", "For fridge and box: both dark is fair, the box has a gap.", "The scene works out from the settings which rows differ and which seeds sprout. It says no “fair” or “not fair” in words."]
+  },
+  "unfair-race": {
+   "package": "seeds", "status": "ready", "needs": [],
+   "shows": "Two players in a running race on a pitch.",
+   "set": {},
+   "states": {
+    "line": "Two players at the start. One stands closer to the goal and has better shoes. Both things are easy to see.",
+    "finished": "The one who was closer and had better shoes is at the goal. Both differences are lit."
+   },
+   "moves": {
+    "run": {"from": "line", "to": "finished", "ms": 3600, "shows": "They run. The one with both advantages wins. Then the two differences light up together."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "seed-switches": {
+   "package": "seeds", "status": "ready", "needs": [],
+   "shows": "One seed and four switches: water, air, warmth, sunlight.",
+   "set": {
+    "water": {"default": true, "means": "Switch on or off"},
+    "air": {"default": true, "means": "Switch on or off"},
+    "warm": {"default": true, "means": "Switch on or off"},
+    "sun": {"default": false, "means": "Switch on or off"}
+   },
+   "states": {
+    "ready": "The switches stand as set. The seed is closed.",
+    "result": "As set, and the seed has sprouted only if water, air and warmth are on. Sunlight changes nothing.",
+    "missed": "Four small results side by side: without water nothing, without air nothing, too cold nothing, without sunlight a sprout.",
+    "table": "A table with the three tests. Each row has one missing thing and no sprout.",
+    "line": "A line with the sprout in the middle. Left, before it: water, air, warmth. Right, after it: sunlight, fertilizer."
+   },
+   "moves": {
+    "run": {"from": "ready", "to": "result", "ms": 4200, "shows": "The switches go to their places one by one, then the days run."},
+    "miss": {"from": "ready", "to": "missed", "ms": 7000, "shows": "One switch after the other goes off and on again. Each time the seed shows what happens."},
+    "table": {"from": "ready", "to": "table", "ms": 4800, "shows": "The results of the three tests drop into the table, row by row."},
+    "line": {"from": "ready", "to": "line", "ms": 4200, "shows": "The things sort themselves to the left or right of the sprout."}
+   },
+   "things": {"water": "The water switch"},
+   "facts": ["Sunlight and fertilizer are for later growth, never for the start.", "`ready` in a question must not show whether it will sprout."]
+  },
+  "tomb-seeds": {
+   "package": "seeds", "status": "ready", "needs": [],
+   "shows": "Wheat seeds in a jar in a dry Egyptian tomb.",
+   "set": {},
+   "states": {
+    "dark": "The jar stands in the dark tomb, closed.",
+    "inside": "One seed is large and open: there is still starch inside. No sprout."
+   },
+   "moves": {
+    "open": {"from": "dark", "to": "inside", "ms": 3600, "shows": "Light falls in, the camera goes to one seed, it opens and shows its starch."}
+   },
+   "things": {},
+   "facts": ["Never show that these seeds sprout. The book does not say it (M50)."]
+  },
+  "two-plants": {
+   "package": "seeds", "status": "ready", "needs": [],
+   "shows": "One or two young bean plants in pots on a sunny window or yard, with a ruler behind each.",
+   "set": {
+    "count": {"default": 2, "means": "1 or 2 plants. With 1 only plant A is there"},
+    "a": {"default": {"sun": true, "water": true, "fertilizer": false}, "means": "Plant A, always the whole object: sun, water, fertilizer true or false"},
+    "b": {"default": {"sun": true, "water": true, "fertilizer": false}, "means": "Plant B, the same fields"}
+   },
+   "states": {
+    "young": "The plants are small and the same size. Box and fertilizer lie beside them, not used.",
+    "grown": "Some weeks later. Sun: dark green leaves, thick stem. No sun: yellowish leaves, thin and long stem. Fertilizer with sun and water: taller, with more leaves.",
+    "looked": "As grown, with the leaves and then the stems enlarged side by side.",
+    "listed": "As grown, with a list on both plants: sun, water, air, warmth, fertilizer. Different rows are lit.",
+    "measured": "As grown, with two bar charts of the heights measured every few days.",
+    "pale": "One plant in a dark place: long, thin, yellowish.",
+    "later": "A bean that has sprouted in a dark box, and beside it the same bean a week later: pale and thin.",
+    "lit": "The pale plant stands in the light. It still looks pale.",
+    "watered": "The pale plant has got more water and is still in the dark. It still looks pale.",
+    "weak": "The plant still has fertilizer and water but no sun: it hangs and gets paler."
+   },
+   "moves": {
+    "weeks": {"from": "young", "to": "grown", "ms": 6400, "shows": "First each plant gets what its settings say (box on, fertilizer mixed into the water). Then the days run."},
+    "look": {"from": "grown", "to": "looked", "ms": 3600, "shows": "The box is off. The camera compares the leaves, then the stems."},
+    "compare": {"from": "grown", "to": "listed", "ms": 4000, "shows": "The list runs down both plants row by row. The rows that differ light up."},
+    "measure": {"from": "young", "to": "measured", "ms": 5600, "shows": "He measures again and again. The two bar charts grow, one pulls ahead."},
+    "later": {"from": "young", "to": "later", "ms": 4600, "shows": "A bean sprouts in the dark box. A week runs: the same bean is pale and thin."},
+    "tolight": {"from": "pale", "to": "lit", "ms": 2800, "shows": "The plant is carried from the dark place into the light."},
+    "morewater": {"from": "pale", "to": "watered", "ms": 3000, "shows": "More water goes into the pot. The plant does not change."},
+    "nosun": {"from": "young", "to": "weak", "ms": 4400, "shows": "Three helpers stand beside the plant: water, sun, fertilizer. The sun goes away, and the plant weakens."}
+   },
+   "things": {"box": "The box", "spoon": "The fertilizer", "sun": "The sun"},
+   "facts": ["Taller is not always healthier: the plant without sun is longer but thin and yellowish.", "Do not show a pale plant getting green again. The book does not say how fast it does."]
+  },
+  "field": {
+   "package": "seeds", "status": "ready", "needs": [],
+   "shows": "A field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients.",
+   "set": {
+    "river": {"default": true, "means": "true: the Nile runs beside the field"}
+   },
+   "states": {
+    "before": "The river is low. The field has its old soil.",
+    "mud": "The water has gone down again. A layer of dark mud with many nutrients lies on the field.",
+    "poor": "The field has sun and water, but almost no nutrients in the soil. The plants are small.",
+    "fed": "Fertilizer is in the soil: many nutrients, bigger plants."
+   },
+   "moves": {
+    "flood": {"from": "before", "to": "mud", "ms": 5200, "shows": "The river rises over the field, goes back and leaves dark mud."},
+    "feed": {"from": "poor", "to": "fed", "ms": 4200, "shows": "The farmer spreads fertilizer. The roots take the nutrients in, and the plants grow."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "plant-year": {
+   "package": "flowers", "status": "ready", "needs": [],
+   "shows": "A year wheel with the plant in the middle: seed, sprout, leaves, flower, fruit, dry plant.",
+   "set": {
+    "plant": {"default": "luffa", "means": "luffa, tomato or pumpkin"},
+    "wheel": {"default": true, "means": "false: the wheel is hidden, for questions"},
+    "thermometer": {"default": false, "means": "true: a thermometer stands beside the wheel"}
+   },
+   "states": {
+    "seed": "A seed in the soil. The wheel stands at the start.",
+    "flower": "The plant has open flowers and no fruit yet.",
+    "fruit": "The flower has become a fruit. It is cut open a little: seeds are inside.",
+    "dry": "The plant is brown and dry in winter. A dry fruit hangs on it, closed.",
+    "seeds": "The dry plant has dropped its seeds, and the wheel points to the start again.",
+    "soil": "The plant above is dry and gone. Its seeds lie in the cold soil.",
+    "new": "New young plants grow from the seeds. It is warm.",
+    "cold": "The thermometer is low. The plant withers."
+   },
+   "moves": {
+    "year": {"from": "seed", "to": "seeds", "ms": 8400, "shows": "The wheel turns once: sprout, leaves, flower, fruit, dry plant. The last picture drops seeds."},
+    "weather": {"from": "seed", "to": "cold", "ms": 6400, "shows": "Warm: the stem gets tall, the leaves spread, the flowers open. Then the thermometer falls, and the plant starts to wither."},
+    "open": {"from": "dry", "to": "new", "ms": 4800, "shows": "The dry fruit opens, seeds fall out. It gets warm, and a new plant grows from one of them."},
+    "sprout": {"from": "soil", "to": "new", "ms": 3800, "shows": "It gets warm. The seeds sprout."},
+    "fruit": {"from": "flower", "to": "fruit", "ms": 3600, "shows": "The flower falls off, the fruit grows, and its inside shows the seeds."}
+   },
+   "things": {"wheel": "The year wheel", "fruit": "The dry fruit"},
+   "facts": ["Luffa and pumpkin have yellow flowers.", "The fruit grows from a female flower (luffa-flower, luffa-bags)."]
+  },
+  "luffa-flower": {
+   "package": "flowers", "status": "ready", "needs": [],
+   "shows": "Two yellow flowers of one plant, large. One is male, one is female.",
+   "set": {
+    "plant": {"default": "luffa", "means": "luffa or pumpkin"},
+    "left": {"default": "male", "means": "male, female or none"},
+    "right": {"default": "female", "means": "male, female or none"}
+   },
+   "states": {
+    "closed": "The flowers from the front and outside. Both are yellow. The part under the petals is covered by a leaf.",
+    "inside": "The view into the flowers: a stamen with yellow powder in the male one, a pistil in the female one.",
+    "bump": "The flowers from the side, petals closed. The female one has a small swelling under the petals, the male one a plain stalk.",
+    "under": "As bump, with the swelling enlarged beside the plain stalk.",
+    "parts": "One flower taken apart from outside to inside: green sepals, yellow petals, then the stamen or the pistil.",
+    "powder": "As inside, and yellow powder lies under the male flower."
+   },
+   "moves": {
+    "open": {"from": "closed", "to": "inside", "ms": 3200, "shows": "The petals of each flower open and the camera looks inside."},
+    "under": {"from": "closed", "to": "under", "ms": 3200, "shows": "The leaf goes away, a finger goes under each flower. The swelling shows."},
+    "apart": {"from": "closed", "to": "parts", "ms": 4800, "shows": "The parts come off one after the other: sepals, petals, and the middle stays."},
+    "shake": {"from": "inside", "to": "powder", "ms": 2800, "shows": "The male flower shakes, and yellow powder falls."}
+   },
+   "things": {"left": "The first flower", "right": "The other flower"},
+   "facts": ["Both flowers are yellow. He tells them apart by shape, never by colour or side.", "Male: stamen with pollen. Female: pistil, swelling at the base (M53-54, M63)."]
+  },
+  "luffa-bags": {
+   "package": "flowers", "status": "ready", "needs": [],
+   "shows": "Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, flower 2 does not.",
+   "set": {},
+   "states": {
+    "buds": "Two female buds, not open yet. Bags lie beside them. A bee is near.",
+    "bagged": "Both flowers are in closed bags. They look the same.",
+    "dusted": "The bag of flower 1 is open, pollen lies on its pistil. Bag 2 is closed.",
+    "closed": "Both bags are closed again. A small yellow mark shows where the pollen is.",
+    "grown": "Flower 1: its base is a small luffa, cut open to show seeds. Flower 2: yellow, on the ground."
+   },
+   "moves": {
+    "bag": {"from": "buds", "to": "bagged", "ms": 3200, "shows": "A bag goes on each bud. The bee comes and cannot get in."},
+    "pollen": {"from": "bagged", "to": "dusted", "ms": 3200, "shows": "He opens one bag and puts pollen on the pistil."},
+    "close": {"from": "dusted", "to": "closed", "ms": 2200, "shows": "The bag goes back on."},
+    "days": {"from": "dusted", "to": "grown", "ms": 6400, "shows": "The bag closes, days run. The base with pollen swells into a fruit with seeds. The other flower turns yellow and falls off."}
+   },
+   "things": {"brush": "The pollen", "bag": "The bag"},
+   "facts": ["Only the pollen is different. This is shown for the luffa only.", "Seeds are made inside the fruit. Pollen is not a seed."]
+  },
+  "bee-visit": {
+   "package": "flowers", "status": "ready", "needs": [],
+   "shows": "A luffa garden with a male and several female flowers.",
+   "set": {
+    "bees": {"default": true, "means": "false: no bees come"},
+    "to": {"default": "female", "means": "Where pollen is brought to: female or male"}
+   },
+   "states": {
+    "start": "The flowers are open. No pollen has moved.",
+    "carried": "A bee sits on a female flower, yellow powder on its body and on the pistil.",
+    "after": "Days later. Female flowers with pollen: small luffas. Female flowers without: yellow, fallen off. Male flowers never have a fruit."
+   },
+   "moves": {
+    "carry": {"from": "start", "to": "carried", "ms": 4600, "shows": "A bee visits the male flower, gets powder on its body and flies to a female one."},
+    "days": {"from": "start", "to": "after", "ms": 5400, "shows": "With bees they carry pollen first. Then the days run, and each flower shows what its settings lead to."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "slide-prep": {
+   "package": "flowers", "status": "ready", "needs": [],
+   "shows": "A glass slide on a table, from the side.",
+   "set": {},
+   "states": {
+    "ready": "A slide with a drop of water and pollen in it. The thin cover glass stands at one side, tilted.",
+    "covered": "The cover glass lies flat. No air bubbles."
+   },
+   "moves": {
+    "lower": {"from": "ready", "to": "covered", "ms": 3600, "shows": "The cover glass goes down slowly from one side, and the water spreads under it."}
+   },
+   "things": {"glass": "The thin glass"},
+   "facts": []
+  },
+  "microscope": {
+   "package": "flowers", "status": "ready", "needs": [],
+   "shows": "A school microscope from the side, and beside it the round view through it.",
+   "set": {
+    "eyepiece": {"default": 10, "means": "Number on the eyepiece"},
+    "objective": {"default": 10, "means": "Number on the objective that is used"},
+    "names": {"default": ["eyepiece", "objective lens", "stage", "adjustment knob", "reflector"], "means": "Labels for the five parts"}
+   },
+   "states": {
+    "bench": "The microscope with its numbers. The round view is dark. No product is shown.",
+    "wide": "The lowest lens is in place. The view is wide and bright, the pollen is small and blurry.",
+    "sharp": "The lens is a little farther away than at its closest point. The pollen is sharp.",
+    "named": "The five parts have their labels.",
+    "bright": "The reflector is turned to a bright window. The view is bright.",
+    "cracked": "The lens stands on the slide, and the glass has a crack.",
+    "times": "The two numbers and their product stand beside the microscope, and the pollen is that much bigger.",
+    "both": "Two views side by side: low power wide and bright, high power narrow and darker, with bigger pollen."
+   },
+   "moves": {
+    "low": {"from": "bench", "to": "wide", "ms": 2800, "shows": "The lowest lens turns into its place. The view opens wide."},
+    "focus": {"from": "wide", "to": "sharp", "ms": 5200, "shows": "Seen from the side the lens comes close to the glass. Then he looks in, the lens moves away, and the picture gets sharp."},
+    "parts": {"from": "bench", "to": "named", "ms": 5000, "shows": "The parts light up in the order in which he uses them, each with its label."},
+    "light": {"from": "bench", "to": "bright", "ms": 2800, "shows": "The reflector turns to the window. The dark view gets bright."},
+    "crash": {"from": "wide", "to": "cracked", "ms": 3000, "shows": "He looks in and turns the lens down. It hits the glass. A crack."},
+    "multiply": {"from": "bench", "to": "times", "ms": 3000, "shows": "The number of the eyepiece and the number of the objective move together and multiply."},
+    "both": {"from": "sharp", "to": "both", "ms": 3600, "shows": "The view divides: the same pollen with low and with high power."}
+   },
+   "things": {"lens": "The lowest lens", "knob": "The knob", "mirror": "The reflector"},
+   "facts": ["Never in direct sunlight: the reflector points to a bright window, not to the sun (M56-59).", "Focusing moves the lens away from the slide."]
+  },
+  "microscope-view": {
+   "package": "flowers", "status": "ready", "needs": [],
+   "shows": "Left: the slide on the stage with two fingers on it. Right: the round view through the microscope.",
+   "set": {
+    "thing": {"default": "pollen", "means": "pollen or F (the letter)"},
+    "at": {"default": "centre", "means": "Where the thing is in the view at the start: centre, left, right, top or bottom"},
+    "push": {"default": "right", "means": "Which way he pushes the slide: right, left, up or down"}
+   },
+   "states": {
+    "start": "The slide in the middle of the stage. In the view the thing is at its place. The view is always turned: upside down and swapped.",
+    "moved": "The slide has moved one step in the push direction. In the view the thing has moved the opposite way (from an edge: into the middle).",
+    "flipped": "The letter on the slide and the letter in the view side by side: upside down and left and right swapped."
+   },
+   "moves": {
+    "push": {"from": "start", "to": "moved", "ms": 2800, "shows": "Fingers push the slide. At the same time the thing in the view goes the opposite way."},
+    "look": {"from": "start", "to": "flipped", "ms": 3200, "shows": "The camera goes from the slide to the view. The letter stands on its head and points the other way."}
+   },
+   "things": {"slide": "The slide"},
+   "facts": ["Turning by 180 degrees: up is down and left is right (M57).", "`start` must not show the push direction. It gives the answer away."]
+  },
+  "life-line": {
+   "package": "life", "status": "ready", "needs": [],
+   "shows": "Five drawn pictures of one person: infancy, childhood, youth, adulthood, old age.",
+   "set": {
+    "stage": {"default": "infancy", "means": "Which picture is close: infancy, childhood or later (the last three one after the other)"},
+    "words": {"default": true, "means": "false: no stage names, for questions"}
+   },
+   "states": {
+    "mixed": "The pictures of a baby, a school child and a grandfather, mixed, without names.",
+    "ordered": "All five pictures on a line in their order, with names.",
+    "one": "Only the picture of the chosen stage, large, without a name.",
+    "visited": "The chosen stage, large, doing what belongs to it. With its name if words is true.",
+    "newline": "The line ends in a new baby, and a second line starts there.",
+    "three": "A young plant, a kitten and a child on three lines. All three get bigger."
+   },
+   "moves": {
+    "order": {"from": "mixed", "to": "ordered", "ms": 5200, "shows": "The pictures sort themselves on the line. One person grows and changes along it."},
+    "visit": {"from": "one", "to": "visited", "ms": 3200, "shows": "The picture comes to life: a baby is held, a child walks to school, or youth, adulthood and old age follow each other."},
+    "next": {"from": "ordered", "to": "newline", "ms": 3800, "shows": "A new baby appears beside the grown-ups, and its own line begins."},
+    "others": {"from": "ordered", "to": "three", "ms": 3800, "shows": "A baby plant and a kitten join, and all three grow."}
+   },
+   "things": {"baby": "The baby"},
+   "facts": ["Order: infancy, childhood, youth, adulthood, old age (M65).", "Drawn people, never real ones."]
+  },
+  "family": {
+   "package": "life", "status": "ready", "needs": [],
+   "shows": "A drawn family: mother, father, one child, or two pairs.",
+   "set": {
+    "child": {"default": "boy", "means": "boy or girl"},
+    "links": {"default": {"eyes": "mother", "nose": "father", "hair": "mother"}, "means": "Which feature the child shares with whom. Always the whole object"}
+   },
+   "states": {
+    "plain": "The family stands together. The shared features are drawn alike, but no line shows them.",
+    "linked": "A line runs from each feature of the child to the parent who has it too.",
+    "paired": "A boy beside his mother and a girl beside her father, with the shared features lit.",
+    "marked": "Same features have one mark, different ones another.",
+    "cared": "The parents hold, feed and protect a small child."
+   },
+   "moves": {
+    "trace": {"from": "plain", "to": "linked", "ms": 3600, "shows": "Feature after feature lights up, and a line runs to the parent."},
+    "pairs": {"from": "plain", "to": "paired", "ms": 4200, "shows": "The two pairs stand side by side. One feature at a time is compared."},
+    "mark": {"from": "plain", "to": "marked", "ms": 3600, "shows": "Marks appear on what is the same and on what is different."},
+    "care": {"from": "plain", "to": "cared", "ms": 3600, "shows": "The parents pick the small child up, feed and protect it."}
+   },
+   "things": {"feature": "A feature of the child"},
+   "facts": ["Drawn family only, never real people.", "Every child has features from both parents, never a copy of one. A question may name only the features that it needs."]
+  },
+  "three-pillars": {
+   "package": "life", "status": "ready", "needs": [],
+   "shows": "A building on three pillars: food, sleep, exercise. A player lives in it.",
+   "set": {
+    "pillar": {"default": "food", "means": "The pillar that is meant: food, sleep or exercise"}
+   },
+   "states": {
+    "standing": "All three pillars hold the building. It stands straight.",
+    "leaning": "The meant pillar is away. The building leans to that side.",
+    "inside": "A look into the meant pillar. Food: milk, vegetables, fruit. Sleep: small builders at work at night. Exercise: a beating heart and stronger muscles.",
+    "covered": "The building leans, but fog hides all three pillars.",
+    "planned": "One day of a player with all three things in it: food, exercise, sleep."
+   },
+   "moves": {
+    "take": {"from": "standing", "to": "leaning", "ms": 2600, "shows": "The meant pillar goes away, and the building leans."},
+    "back": {"from": "leaning", "to": "standing", "ms": 2600, "shows": "The pillar comes back, and the building stands."},
+    "inside": {"from": "standing", "to": "inside", "ms": 4200, "shows": "The camera goes into the pillar and shows its work."},
+    "plan": {"from": "standing", "to": "planned", "ms": 5000, "shows": "A day from morning to night fills up with food, exercise and sleep."},
+    "reveal": {"from": "covered", "to": "leaning", "ms": 2600, "shows": "The fog goes. The empty place shows."}
+   },
+   "things": {"pillar": "The pillar"},
+   "facts": ["`covered` must not show which pillar is missing."]
+  },
+  "cat-family": {
+   "package": "life", "status": "ready", "needs": [],
+   "shows": "A mother cat, her place, and her kittens.",
+   "set": {},
+   "states": {
+    "mother": "The mother cat with a round belly. No kittens and no egg.",
+    "kittens": "Very small kittens lie beside her.",
+    "fed": "She has cleaned them, and they drink her milk.",
+    "close": "One newborn kitten close up. It already has the face of a cat.",
+    "grown": "The kittens are grown and look like their mother and father, who sit beside them."
+   },
+   "moves": {
+    "birth": {"from": "mother", "to": "kittens", "ms": 3400, "shows": "Night and morning pass in the window. Then small kittens lie beside her. The birth itself is not shown."},
+    "feed": {"from": "kittens", "to": "fed", "ms": 3400, "shows": "She licks them clean, then they drink."},
+    "look": {"from": "kittens", "to": "close", "ms": 2600, "shows": "The camera goes to one kitten."},
+    "grow": {"from": "kittens", "to": "grown", "ms": 4600, "shows": "Time runs, and they grow."}
+   },
+   "things": {"mother": "The mother cat", "kitten": "A kitten"},
+   "facts": []
+  },
+  "birth-or-egg": {
+   "package": "life", "status": "ready", "needs": [],
+   "shows": "Animals on cards, and two groups: gives birth, lays eggs.",
+   "set": {
+    "animals": {"default": ["cat", "chicken", "fish"], "means": "One to three of: cat, dog, camel, chicken, duck, fish, frog, snake, kitten, chick"},
+    "heads": {"default": ["gives birth", "lays eggs"], "means": "The heads of the two groups"},
+    "rows": {"default": ["How are they born?", "Where do they live?", "Who is like them?"], "means": "The heads of the table"}
+   },
+   "states": {
+    "cards": "The animals on their cards. No group, no egg, no young.",
+    "sorted": "Every animal stands in its group, with its young beside it: a baby, or an egg that opens.",
+    "table": "A table with one column for each animal and three rows as pictures.",
+    "milk": "The one that drinks milk from its mother is lit and drinks. The others eat other food."
+   },
+   "moves": {
+    "sort": {"from": "cards", "to": "sorted", "ms": 3400, "shows": "Each card goes to its group, and its young appear."},
+    "table": {"from": "cards", "to": "table", "ms": 5600, "shows": "The table fills cell by cell: born or egg, land or water, the animal that is like it."},
+    "milk": {"from": "cards", "to": "milk", "ms": 3400, "shows": "The kitten drinks its mother's milk. Chick and fish do not."}
+   },
+   "things": {},
+   "facts": ["Birth: cat, dog, camel. Eggs: chicken, duck, fish, frog, snake (M77-79). A dog is like a cat, a duck is like a chicken.", "`cards` must not hint at the group."]
+  },
+  "fish-eggs": {
+   "package": "life", "status": "ready", "needs": [],
+   "shows": "Open water with the eggs of a fish. The mother swims away.",
+   "set": {
+    "eggs": {"default": "many", "means": "few, many or three"}
+   },
+   "states": {
+    "laid": "The eggs lie in open water. Nothing has happened yet.",
+    "after": "The dangers have passed. few or three: almost none or none are left. many: many small fish swim on.",
+    "egg": "One egg close up. Something moves inside.",
+    "out": "A very small fish is beside the open egg.",
+    "sides": "Left the cat with a few babies close to her. Right many eggs alone in open water."
+   },
+   "moves": {
+    "dangers": {"from": "laid", "to": "after", "ms": 5600, "shows": "Eggs hatch into small fish. Bigger fish pass by, and some are gone."},
+    "hatch": {"from": "egg", "to": "out", "ms": 3600, "shows": "The egg opens, and a very small fish swims out by itself."},
+    "sides": {"from": "laid", "to": "sides", "ms": 3400, "shows": "The picture divides: cat and fish side by side."}
+   },
+   "things": {"eggs": "The eggs"},
+   "facts": ["The numbers of eggs in the picture are not a fact.", "No blood. Lost ones just disappear behind a bigger fish."]
+  },
+  "animal-line": {
+   "package": "life", "status": "ready", "needs": [],
+   "shows": "A line of one kind of animal through time, parents to young, and the place where they live.",
+   "set": {
+    "builders": {"default": false, "means": "true: machines stand at the edge and want to build there"}
+   },
+   "states": {
+    "start": "Some animals of one kind in their home. The line of time begins.",
+    "stopped": "No young were born. The line stops, the home is empty.",
+    "threat": "The animals in their home without protection (with builders at the edge if set).",
+    "safe": "A fence with a sign of a nature reserve stands around the home. Young animals are there, and the line goes on."
+   },
+   "moves": {
+    "time": {"from": "start", "to": "stopped", "ms": 5200, "shows": "First young are born and the line goes on. Then no more are born: the line gets thin and stops."},
+    "protect": {"from": "threat", "to": "safe", "ms": 4600, "shows": "The fence goes around the home. Young are born safely, and the line goes on."}
+   },
+   "things": {"fence": "The fence"},
+   "facts": ["A nature reserve is not a zoo: no cages, no visitors."]
+  },
+  "lizard-year": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "Sunny ground with rocks, and a cut through the soil below.",
+   "set": {
+    "animal": {"default": "lizard", "means": "lizard, snake or frog"}
+   },
+   "states": {
+    "empty": "Winter. Rocks and ground without any animal. The soil is closed.",
+    "hot": "Summer. The animal is on a sunny rock. The thermometer is high.",
+    "cold": "Winter. The cut through the ground shows the animal lying still in the soil or in a crack.",
+    "fed": "Summer. The animal has caught its food.",
+    "saved": "As cold, with an energy bar that is still almost full."
+   },
+   "moves": {
+    "cool": {"from": "hot", "to": "cold", "ms": 6000, "shows": "The thermometer falls. The animal runs, gets slower, goes into the ground and lies still."},
+    "hunt": {"from": "hot", "to": "fed", "ms": 3800, "shows": "It warms up on the rock and runs after its food."},
+    "save": {"from": "cold", "to": "saved", "ms": 4200, "shows": "Weeks pass. The animal lies still, and its energy bar goes down very slowly."},
+    "dig": {"from": "empty", "to": "cold", "ms": 3000, "shows": "The ground opens in a cut and shows the animal, still."}
+   },
+   "things": {"dial": "The thermometer"},
+   "facts": ["`empty` must not show where the animal is."]
+  },
+  "stay-or-go": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "Two pictures side by side in winter: an animal in its hole, and birds.",
+   "set": {
+    "words": {"default": true, "means": "false: the two names are hidden, for questions"},
+    "names": {"default": ["hibernation", "migration"], "means": "The two names"}
+   },
+   "states": {
+    "before": "Autumn. The animal is at its hole, the birds are on the water. No names.",
+    "both": "Winter. Left it lies still in its hole. Right the birds have arrived in a warm place. Names if words is true."
+   },
+   "moves": {
+    "go": {"from": "before", "to": "both", "ms": 4600, "shows": "It gets cold. One goes into its hole and lies still, the others fly away to a warm place."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "fox-ears": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "A fennec fox in the hot desert.",
+   "set": {},
+   "states": {
+    "warm": "The fox stands in the heat. Its ears are huge.",
+    "cooled": "Warm blood is visible in the ears, wind goes over them, and the fox is cooler."
+   },
+   "moves": {
+    "cool": {"from": "warm", "to": "cooled", "ms": 3600, "shows": "Warm blood flows into the ears, the wind takes the heat away."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "egypt-map": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "A simple map of Egypt and what lies around it.",
+   "set": {
+    "layer": {"default": "birds", "means": "birds, reserves or nile"},
+    "places": {"default": ["Ras Mohammed", "White Desert"], "means": "Names on the reserves layer"}
+   },
+   "states": {
+    "plain": "The map without anything on it.",
+    "shown": "birds: flamingos and ducks have arrived in Egypt from the north. reserves: the two places are lit with their names. nile: the water has come from the mountains of Ethiopia down to Egypt."
+   },
+   "moves": {
+    "fly": {"from": "plain", "to": "shown", "ms": 4600, "shows": "Flamingos and ducks fly to Egypt."},
+    "light": {"from": "plain", "to": "shown", "ms": 3200, "shows": "The two reserves light up, one after the other."},
+    "flow": {"from": "plain", "to": "shown", "ms": 5200, "shows": "Rain falls on the high mountains of Ethiopia, and the water runs down to Egypt."}
+   },
+   "things": {},
+   "facts": ["Ras Mohammed: south tip of Sinai. White Desert: Western Desert. Take the places from a real map.", "The nile layer needs a view that reaches to Ethiopia."]
+  },
+  "sky-eight": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "One or two skies over a pitch. A grid divides each sky into 8 equal parts.",
+   "set": {
+    "skies": {"default": [{"covered": 3}], "means": "One or two skies: covered 0 to 8, fall none, rain or snow, tone white or dark"},
+    "signs": {"default": ["sunny", "cloudy", "rain", "snow"], "means": "The words on the sign"}
+   },
+   "states": {
+    "sky": "The skies with their clouds. No grid, no number, no sign.",
+    "counted": "The grid is there, the number of covered parts, and the sign: 0 to 6 sunny, 7 or 8 cloudy. With rain or snow: no number, the sign says rain or snow.",
+    "clear": "A sky without clouds, the grid, the number 0 and the sign sunny. The cloud that he taps waits at the edge.",
+    "wet": "A sky with 8 covered parts and snow. The sign says snow.",
+    "coloured": "The white and the dark clouds side by side, the dark ones with rain."
+   },
+   "moves": {
+    "fill": {"from": "clear", "to": "counted", "ms": 6000, "shows": "Clouds cover part after part up to the set number. Number and sign follow at every step."},
+    "weather": {"from": "counted", "to": "wet", "ms": 5200, "shows": "At 7 the sign changes to cloudy. Rain falls: the sign says rain, and the number goes away. Snow falls: the sign says snow."},
+    "count": {"from": "sky", "to": "counted", "ms": 4200, "shows": "The grid comes down, the covered parts light up one by one, the sign appears."},
+    "colors": {"from": "sky", "to": "coloured", "ms": 3200, "shows": "The light shows the difference between white and dark clouds."}
+   },
+   "things": {"cloud": "The cloud"},
+   "facts": ["Only the rule of page M81. Rain or snow comes before any count.", "`sky` never shows a number: nothing about cloud numbers is asked or marked."]
+  },
+  "cloud-watch": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "A pitch with a wide sky. A cloud moves from west (left) to east (right), with W and E at the edges.",
+   "set": {
+    "mark": {"default": "tower", "means": "What stands still under the cloud: tower, palm, flagpole, pitch, none, or car (which does not stand still)"},
+    "cloud": {"default": "white", "means": "white or rain"},
+    "minutes": {"default": 15, "means": "Minutes between two pictures"}
+   },
+   "states": {
+    "alone": "One cloud in an empty sky. No mark, no W and E.",
+    "passed": "The mark is there. The cloud is on its other side, a pale outline shows where it was. A clock shows the minutes. With the mark car: the car has moved too, and no direction can be seen.",
+    "eastward": "An arrow from W to E follows the cloud.",
+    "found": "A compass in his hand, W and E are found on the ground.",
+    "three": "Three pictures: the cloud left of the mark, above it, right of it.",
+    "above": "Two pictures: the cloud west of the mark, then above it. No third picture.",
+    "right": "As above, and the third picture: east of the mark.",
+    "west": "Rain clouds stand west of the pitch.",
+    "here": "The rain clouds are above the pitch.",
+    "choose": "A flagpole and a bird under the clouds. Neither is lit.",
+    "tested": "The flagpole stands where it was and shows how the cloud moved. The bird is somewhere else."
+   },
+   "moves": {
+    "wait": {"from": "alone", "to": "passed", "ms": 4400, "shows": "The mark appears. 15 minutes run on the clock, and the cloud passes it."},
+    "east": {"from": "passed", "to": "eastward", "ms": 2600, "shows": "The arrow draws itself from west to east."},
+    "compass": {"from": "alone", "to": "found", "ms": 3000, "shows": "The needle settles, W and E appear."},
+    "three": {"from": "alone", "to": "three", "ms": 5200, "shows": "Picture after picture, 15 minutes apart."},
+    "arrive": {"from": "west", "to": "here", "ms": 4200, "shows": "The rain clouds move over the pitch, and it starts to rain."},
+    "next": {"from": "above", "to": "right", "ms": 2800, "shows": "15 more minutes: the cloud is east of the mark."},
+    "test": {"from": "choose", "to": "tested", "ms": 3400, "shows": "Time runs. The flagpole stays, the bird flies off."}
+   },
+   "things": {"mark": "The tower", "compass": "The compass"},
+   "facts": ["West to east is the usual way in places like Egypt and Japan, not everywhere (M83).", "West is on the left, as on a map."]
+  },
+  "satellite": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "A satellite picture of Egypt from above, west on the left, with a small pitch on it. A small window shows the weather on the pitch.",
+   "set": {
+    "clouds": {"default": "west", "means": "Where the clouds are at the start: west, here, east or none"}
+   },
+   "states": {
+    "blank": "The map without clouds. The window shows a sunny pitch.",
+    "now": "White clouds at their place. The window shows the weather that belongs to it.",
+    "spotted": "As now, and the white parts are lit.",
+    "later": "The clouds have moved east. west: they are over the pitch. here and east: they have gone on to the east, and it is clearer. none: still sunny.",
+    "space": "The satellite high above the Earth. Its view falls on a very wide area.",
+    "arrow": "Two pictures at two times, and an arrow from the old place of the clouds to the new one.",
+    "forecast": "As arrow, with the wind beside it, and a pale outline where the clouds will probably be.",
+    "closer": "Two pictures: this morning far in the west, this evening much closer. The window is empty.",
+    "radar": "A radar screen shows where rain falls right now and how hard."
+   },
+   "moves": {
+    "spot": {"from": "now", "to": "spotted", "ms": 2400, "shows": "The white parts light up."},
+    "time": {"from": "now", "to": "later", "ms": 4600, "shows": "Time runs, the clouds move east, and the window changes with them."},
+    "orbit": {"from": "space", "to": "now", "ms": 4200, "shows": "The camera goes from the satellite down to its picture."},
+    "arrow": {"from": "now", "to": "arrow", "ms": 3400, "shows": "The second picture appears, and the arrow is drawn."},
+    "wind": {"from": "arrow", "to": "forecast", "ms": 3200, "shows": "The wind joins, and the outline of tomorrow appears."},
+    "arrive": {"from": "closer", "to": "later", "ms": 3200, "shows": "The clouds reach the pitch."},
+    "radar": {"from": "now", "to": "radar", "ms": 3400, "shows": "The radar turns, and the rain shows on its screen."}
+   },
+   "things": {"clouds": "The clouds"},
+   "facts": ["A forecast is probable, not certain: tomorrow is an outline, not a picture.", "`later` after `closer` always has the clouds over the pitch."]
+  },
+  "cold-glass": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "A glass, a window or cans in a room. Drops grow on the outside of what is cold.",
+   "set": {
+    "thing": {"default": "glass", "means": "glass, window or can"},
+    "count": {"default": 2, "means": "1: only the cold one. 2: a cold one and one that is not cold"}
+   },
+   "states": {
+    "dry": "Everything is dry. The glass is closed and full of water with ice.",
+    "marked": "A line marks the water level.",
+    "wet": "Drops are on the cold one. The other one is dry. The water level is where it was.",
+    "joined": "Close up: dots of vapor in the air, and on the cold side they have joined into a drop.",
+    "arrows": "Water and vapor with two arrows: warm it and water becomes vapor, cool it and vapor becomes water."
+   },
+   "moves": {
+    "mark": {"from": "dry", "to": "marked", "ms": 2000, "shows": "A line is drawn at the water level."},
+    "time": {"from": "dry", "to": "wet", "ms": 4600, "shows": "Time runs. Drops grow out of the air on the cold side. The water level stays at the line."},
+    "join": {"from": "wet", "to": "joined", "ms": 4200, "shows": "The camera goes to the cold side. Dots float in, touch it, slow down and join into a drop."},
+    "arrows": {"from": "wet", "to": "arrows", "ms": 4000, "shows": "The two arrows light up in turn, once with warmth and once with cold."}
+   },
+   "things": {"level": "The water level"},
+   "facts": ["The drops come out of the air. Nothing goes through the glass.", "Vapor cannot be seen. The dots are a picture of it and must fade in and out, never look like steam.", "window: the fog is inside, on the cold glass."]
+  },
+  "desert-night": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "A small plant in the desert.",
+   "set": {},
+   "states": {
+    "evening": "The sun goes down. The plant is dry.",
+    "dew": "Early morning. Small drops hang on the plant, and a small animal drinks them."
+   },
+   "moves": {
+    "night": {"from": "evening", "to": "dew", "ms": 4800, "shows": "The night gets cold. Drops form on the plant, and a small animal comes."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "water-cycle": {
+   "package": "weather", "status": "ready", "needs": [],
+   "shows": "One landscape: sea on one side, sky, mountains and land, a river back to the sea. One drop with a face or a glow can be followed.",
+   "set": {},
+   "states": {
+    "river": "The river runs into the sea. The drop is in the river.",
+    "round": "All stops are visible: vapor over the sea, cloud, rain, river, sea. The drop is back in the sea.",
+    "thin": "The sun is low. A little vapor still rises, and the clouds are thinner.",
+    "vapor": "Vapor stands high in the cold sky. No cloud yet.",
+    "cloud": "A cloud stands in the sky over the sea.",
+    "rained": "Rain has fallen on the land, and the river carries it to the sea.",
+    "low": "No rain. The river is lower than before.",
+    "sea": "The drop is in the sea, and the sun is on it.",
+    "backtrack": "As cloud, with the way of its water lit backwards: cloud, vapor, sea.",
+    "risen": "The drop went into the sea and is now vapor above it."
+   },
+   "moves": {
+    "trip": {"from": "sea", "to": "round", "ms": 9000, "shows": "The drop goes once round: up as vapor, into a cloud, down as rain, along the river, into the sea."},
+    "lowsun": {"from": "round", "to": "thin", "ms": 5000, "shows": "The sun goes down a little. Less vapor rises, but some still does. The clouds slowly get thinner."},
+    "cool": {"from": "vapor", "to": "cloud", "ms": 3800, "shows": "High up it is cold. The vapor turns into tiny drops, and they make a cloud."},
+    "rain": {"from": "cloud", "to": "rained", "ms": 4400, "shows": "The cloud goes over the land, rain falls, and the river takes it home."},
+    "norain": {"from": "round", "to": "low", "ms": 4600, "shows": "The rain is taken out. Day by day the river gets lower."},
+    "back": {"from": "cloud", "to": "backtrack", "ms": 3600, "shows": "The way lights up backwards from the cloud to the sea."},
+    "home": {"from": "river", "to": "risen", "ms": 4200, "shows": "The drop runs into the sea, then goes up as vapor."}
+   },
+   "things": {"drop": "The drop", "sun": "The sun", "rain": "The rain"},
+   "facts": ["Nothing stops suddenly: with less sun it gets slower.", "The same water goes round. No new water appears."]
+  },
+  "place-chart": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "A place chart with a fixed decimal point and one digit in each column.",
+   "set": {
+    "n": {"default": "6.5", "means": "The number, up to 6 digits, up to 3 decimal places"},
+    "by": {"default": 1, "means": "Steps of the digits: 1 to 3 to the left (times), -1 to -3 to the right (divide)"},
+    "count": {"default": false, "means": "true: each step is counted"},
+    "heads": {"default": ["thousands", "hundreds", "tens", "ones", "tenths", "hundredths", "thousandths"], "means": "Names of the columns"}
+   },
+   "states": {
+    "bare": "The number in the chart, the columns without names.",
+    "placed": "The number in the chart with column names. The key for the set step (such as × 10) is beside it. No result.",
+    "named": "As placed, and under each digit stands its value (8 tenths).",
+    "moved": "The digits stand in their new columns. Empty places up to the point have a zero.",
+    "worth": "As moved, with the old and the new value of each digit (50, then 500)."
+   },
+   "moves": {
+    "name": {"from": "bare", "to": "named", "ms": 4200, "shows": "The column names appear, and each digit shows what it is worth."},
+    "step": {"from": "placed", "to": "moved", "ms": 3200, "shows": "All digits step together, column by column. The point never moves. A zero fills an empty place."},
+    "worth": {"from": "placed", "to": "worth", "ms": 4400, "shows": "The digits step, and the value under each one changes."}
+   },
+   "things": {"key": "The key"},
+   "facts": ["The decimal point stands still. The digits move.", "For × 0.1, × 0.01 and × 0.001 the same steps are used: -1, -2, -3.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "zoom-blocks": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "One whole block that can be cut into 10, 100 and 1,000 equal pieces.",
+   "set": {
+    "n": {"default": "0.875", "means": "The number that lights up"}
+   },
+   "states": {
+    "whole": "One whole block.",
+    "cut": "The block with one tenth cut into hundredths and one hundredth cut into thousandths, each size once enlarged.",
+    "lit": "As cut, and the pieces of the number are lit: for 0.875 eight tenths, seven hundredths, five thousandths."
+   },
+   "moves": {
+    "cut": {"from": "whole", "to": "cut", "ms": 6400, "shows": "Three cuts, each into ten equal pieces, with the camera going closer each time."},
+    "light": {"from": "cut", "to": "lit", "ms": 4200, "shows": "The pieces of the number light up, size by size."},
+    "join": {"from": "cut", "to": "whole", "ms": 6000, "shows": "The way back: ten small ones join into one bigger one, three times."}
+   },
+   "things": {"block": "The block"},
+   "facts": ["True sizes: a tenth is ten times a hundredth.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "tenth-bars": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "Whole blocks, tenth bars and small pieces on a table.",
+   "set": {
+    "ones": {"default": 0, "means": "Whole blocks"},
+    "big": {"default": 1, "means": "How many bigger pieces"},
+    "cut": {"default": 1, "means": "How many of them are broken into ten"},
+    "take": {"default": 0, "means": "How many small pieces go away"},
+    "unit": {"default": "tenth", "means": "tenth: tenths break into hundredths. hundredth: hundredths break into thousandths"}
+   },
+   "states": {
+    "bars": "The blocks and the unbroken bigger pieces.",
+    "broken": "The set number of bigger pieces is broken into ten small ones each. The covered area is the same as before.",
+    "left": "The small pieces that were taken stand aside, pale. What is left is together."
+   },
+   "moves": {
+    "break": {"from": "bars", "to": "broken", "ms": 3400, "shows": "Each piece breaks into ten small ones in its own place."},
+    "take": {"from": "broken", "to": "left", "ms": 3000, "shows": "The small pieces go away one by one."},
+    "run": {"from": "bars", "to": "left", "ms": 5600, "shows": "Break, then take away."}
+   },
+   "things": {"bar": "A bar"},
+   "facts": ["True sizes. Breaking changes no area."]
+  },
+  "number-parts": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "A number like a box that opens into its parts.",
+   "set": {
+    "n": {"default": "34.527", "means": "The number"},
+    "parts": {"default": ["30", "4", "0.5", "0.02", "0.007"], "means": "The parts it opens into"},
+    "next": {"default": [], "means": "A second set of parts, for recut"}
+   },
+   "states": {
+    "whole": "The number, closed. No parts and no plus signs.",
+    "parts": "The parts with plus signs between them.",
+    "recut": "The second set of parts. The number above is the same."
+   },
+   "moves": {
+    "open": {"from": "whole", "to": "parts", "ms": 3600, "shows": "The number opens, and each part comes out."},
+    "recut": {"from": "parts", "to": "recut", "ms": 4200, "shows": "The parts join again and come apart in other places."}
+   },
+   "things": {"box": "The number"},
+   "facts": ["Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "compare-columns": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "Two numbers, one above the other, points in line, in columns.",
+   "set": {
+    "a": {"default": "10.1", "means": "Upper number"},
+    "b": {"default": "10.011", "means": "Lower number"}
+   },
+   "states": {
+    "lined": "Both numbers with the points in line. Nothing is lit, empty places are empty.",
+    "decided": "All columns up to the first different one are ticked. There the bigger digit is lit, and its number is lifted a little.",
+    "padded": "As decided, with pale zeros in the empty places at the end."
+   },
+   "moves": {
+    "check": {"from": "lined", "to": "decided", "ms": 4600, "shows": "A light goes from the left, column by column: equal, equal, different. Stop."},
+    "zeros": {"from": "decided", "to": "padded", "ms": 2800, "shows": "Zeros drop into the empty places at the end. The size of the numbers does not change."}
+   },
+   "things": {"column": "The first column"},
+   "facts": ["An empty place counts as 0.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "columns-minus": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "Taking away on paper: two decimals with the points in line.",
+   "set": {
+    "a": {"default": "0.2", "means": "Upper number, the bigger one"},
+    "b": {"default": "0.05", "means": "Lower number"}
+   },
+   "states": {
+    "lined": "Both numbers with the points in line. No zeros added, no result.",
+    "filled": "Empty decimal places have a zero.",
+    "done": "The result, with the broken pieces marked above the digits."
+   },
+   "moves": {
+    "fill": {"from": "lined", "to": "filled", "ms": 2200, "shows": "A zero drops into each empty place."},
+    "subtract": {"from": "lined", "to": "done", "ms": 7000, "shows": "Zeros first. Then from the right: if a digit is too small, one bigger piece breaks into ten and comes over. Then take away."}
+   },
+   "things": {},
+   "facts": ["The brother of the pilot scene `columns`, which only adds. Same look if possible.", "a is never smaller than b.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "pencil-scale": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "A pencil with a ruler, and copies of it that are longer or shorter.",
+   "set": {
+    "length": {"default": "15.2", "means": "Length in cm"},
+    "by": {"default": ["10"], "means": "What it is multiplied by, one copy for each"},
+    "results": {"default": ["152"], "means": "The length of each copy in cm"}
+   },
+   "states": {
+    "same": "One pencil with its length.",
+    "row": "One row for each factor: factor, pencil, new length. The order is the order of the list."
+   },
+   "moves": {
+    "row": {"from": "same", "to": "row", "ms": 7200, "shows": "Row by row the pencil grows or shrinks. The camera goes far away for the long ones and close for the short ones."}
+   },
+   "things": {"pencil": "The pencil"},
+   "facts": ["True proportions inside one camera position. When the camera moves, the first pencil stays visible for comparison.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "point-places": {
+   "package": "numbers", "status": "ready", "needs": [],
+   "shows": "A row of digits without a point, and a point that can stand between them.",
+   "set": {
+    "digits": {"default": "4292", "means": "The digits"},
+    "places": {"default": [1, 1], "means": "Decimal places of the two factors. Their sum says how many digits stand after the point"},
+    "about": {"default": "", "means": "The estimate, shown as a goal. Empty: none"}
+   },
+   "states": {
+    "bare": "Only the digits. No point, no estimate.",
+    "tried": "The point stands where the number is near the estimate. The other places it tried are pale.",
+    "counted": "The places of the two factors are marked, and the point stands that many digits from the right."
+   },
+   "moves": {
+    "try": {"from": "bare", "to": "tried", "ms": 5200, "shows": "The point tries place after place. Each number is compared with the estimate."},
+    "count": {"from": "bare", "to": "counted", "ms": 4200, "shows": "The places are counted from the right, first those of one factor, then those of the other."},
+    "place": {"from": "bare", "to": "counted", "ms": 2800, "shows": "The point goes to its place in one step."}
+   },
+   "things": {"point": "The point"},
+   "facts": ["If the last digit is a zero it stays visible (26.10).", "`bare` must not show places or the estimate."]
+  },
+  "number-line": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "A number line between two ends, and numbers that drop onto it.",
+   "set": {
+    "from": {"default": "50", "means": "Left end"},
+    "to": {"default": "51", "means": "Right end"},
+    "points": {"default": ["50.90"], "means": "The numbers"},
+    "middle": {"default": false, "means": "true: the middle is marked"}
+   },
+   "states": {
+    "empty": "The line with its ends and ten equal parts. The numbers wait above it. No middle.",
+    "placed": "The numbers are at their true places.",
+    "rolled": "The middle is marked. The number has rolled to the nearer end. Exactly in the middle: to the right end.",
+    "zoomed": "Three lines under each other, to the nearest whole, tenth and hundredth, with the number on each.",
+    "digit": "As rolled, with the number written above and its next digit lit: 0 to 4 stays, 5 to 9 goes up."
+   },
+   "moves": {
+    "drop": {"from": "empty", "to": "placed", "ms": 3200, "shows": "Each number drops to its place."},
+    "round": {"from": "empty", "to": "rolled", "ms": 4600, "shows": "The middle appears, the number drops, then it rolls to the nearer end."},
+    "zoom": {"from": "empty", "to": "zoomed", "ms": 4800, "shows": "The camera goes closer twice. Each time the ends change."},
+    "digit": {"from": "rolled", "to": "digit", "ms": 3400, "shows": "The number is written out and its next digit lights up."}
+   },
+   "things": {"ball": "The number"},
+   "facts": ["Always to scale.", "Equal numbers (34.5 and 34.500) land on one point.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "jump-line": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "A number line with one or two jumpers.",
+   "set": {
+    "jumps": {"default": ["6", "9"], "means": "Length of the jump of each jumper"},
+    "stop": {"default": "", "means": "Where they stop: a number, or forever. Empty: use times"},
+    "times": {"default": 0, "means": "Number of jumps, if stop is empty"},
+    "mark": {"default": "", "means": "A number that is marked on the line"},
+    "look": {"default": "jumpers", "means": "jumpers, lights, laps or days"}
+   },
+   "states": {
+    "start": "The jumpers stand at 0. No landing point is marked.",
+    "landed": "All jumps are drawn as arcs with their numbers. If two jumpers meet, the first shared number is lit. forever: the arcs go on past the edge."
+   },
+   "moves": {
+    "jump": {"from": "start", "to": "landed", "ms": 6800, "shows": "Both jump, each with its own length. Every landing shows its number. At the first shared number both light up."}
+   },
+   "things": {"jumper": "The first jumper"},
+   "facts": ["Always to scale.", "`start` must not show the meeting point.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "estimate": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "Two numbers that slide to friendly numbers near them, and the quick answer.",
+   "set": {
+    "a": {"default": "2.361", "means": "First number"},
+    "b": {"default": "3.783", "means": "Second number"},
+    "op": {"default": "+", "means": "+, −, × or ÷"},
+    "near": {"default": [], "means": "The two friendly numbers"},
+    "about": {"default": "", "means": "The estimate"},
+    "exact": {"default": "", "means": "The exact answer"},
+    "near2": {"default": [], "means": "A second pair"},
+    "about2": {"default": "", "means": "Its estimate"},
+    "wrong": {"default": "", "means": "A wrong answer that comes in"},
+    "limit": {"default": "", "means": "A limit that the exact answer is compared with"}
+   },
+   "states": {
+    "start": "The two numbers with their sign. No friendly numbers, no answer.",
+    "joined": "The friendly numbers under the two numbers, and the estimate.",
+    "checked": "As joined, with the exact answer close beside the estimate. With a limit: the limit as a line. With wrong: the wrong answer far away, crossed out.",
+    "two": "Both ways under each other, each with its estimate.",
+    "stopped": "The wrong answer has bounced off the estimate and lies crossed out.",
+    "zeros": "One zero is covered on both numbers, and the easy division stands under them with its answer."
+   },
+   "moves": {
+    "round": {"from": "start", "to": "joined", "ms": 3600, "shows": "Each number slides to its friendly number, then they join."},
+    "check": {"from": "start", "to": "checked", "ms": 5600, "shows": "Round, join, then the exact answer lands beside the estimate."},
+    "ways": {"from": "joined", "to": "two", "ms": 4200, "shows": "The second way appears under the first."},
+    "stop": {"from": "joined", "to": "stopped", "ms": 3400, "shows": "The wrong answer flies in, and the estimate stops it like a goalkeeper."},
+    "zeros": {"from": "start", "to": "zeros", "ms": 3600, "shows": "A hand covers one zero on each number."}
+   },
+   "things": {"a": "The first number"},
+   "facts": ["The scene calculates nothing. All numbers come from the settings.", "`start` must not show friendly numbers.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "sum-lines": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "Written maths, line under line, like on a board.",
+   "set": {
+    "lines": {"default": ["8 × 3 = 24", "0.8 × 3 = 2.4"], "means": "The lines, 1 to 5, up to 42 signs"},
+    "pairs": {"default": [], "means": "Pairs of lines that belong together, by place, counted from 0"},
+    "wrong": {"default": [], "means": "Lines that are crossed out, by place"},
+    "columns": {"default": 1, "means": "2: the first half of the lines on the left, the second half on the right"},
+    "align": {"default": "left", "means": "point: the decimal points stand under each other"}
+   },
+   "states": {
+    "first": "Only the first line, up to its = sign, or the whole line if it has none. All other lines are hidden, also their number.",
+    "all": "All lines. The wrong ones are crossed out in red.",
+    "paired": "All lines, and each pair has its own colour and a bracket."
+   },
+   "moves": {
+    "reveal": {"from": "first", "to": "all", "ms": 5600, "shows": "The line gets its answer, then line after line appears. What changed from the line above lights up for a moment."},
+    "pair": {"from": "all", "to": "paired", "ms": 3000, "shows": "The pairs light up, one after the other."}
+   },
+   "things": {},
+   "facts": ["Used by the most lessons, so draw it first in this package.", "A question uses only `first`, which never shows a result.", "A long line gets smaller letters, never two rows. It must be readable at 360 px."]
+  },
+  "fence": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "One line of maths and a fence (parentheses) that goes around a part of it.",
+   "set": {
+    "before": {"default": "10 × 4 − 3", "means": "The line without the fence"},
+    "was": {"default": "", "means": "Its value"},
+    "after": {"default": "", "means": "The line with the fence"},
+    "steps": {"default": [], "means": "The lines that follow"}
+   },
+   "states": {
+    "plain": "The line. No value.",
+    "solved": "The line with its fence, the steps under it, the last one lit. The old value stands beside it if was is set.",
+    "nested": "The line with its fences, the smallest one lit."
+   },
+   "moves": {
+    "fence": {"from": "plain", "to": "solved", "ms": 5600, "shows": "The old value shows. The fence goes around the part, that part is done first, then the rest."},
+    "inside": {"from": "nested", "to": "solved", "ms": 5600, "shows": "From the smallest fence outwards: each solved fence disappears."}
+   },
+   "things": {"gap": "The place for the fence"},
+   "facts": []
+  },
+  "word-blocks": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "Word blocks above, maths blocks below.",
+   "set": {
+    "words": {"default": ["Subtract 3.1 from 4.62", "then multiply by 2"], "means": "The word blocks"},
+    "blocks": {"default": [], "means": "The maths blocks, one for each word block"},
+    "fence": {"default": -1, "means": "Which maths block gets the fence, counted from 0. -1: none"},
+    "result": {"default": "", "means": "The answer"},
+    "extra": {"default": [], "means": "More words that light up"}
+   },
+   "states": {
+    "words": "The word blocks in their order. No maths blocks.",
+    "maths": "The maths blocks in one line, with the fence and the answer.",
+    "signs": "Each word beside its sign, and the extra words lit.",
+    "swapped": "The maths blocks have changed places: the second word block gives the first maths block."
+   },
+   "moves": {
+    "turn": {"from": "words", "to": "maths", "ms": 5200, "shows": "Block after block turns into maths. The fence goes around its block. The answer appears."},
+    "signs": {"from": "words", "to": "signs", "ms": 4200, "shows": "Each word finds its sign. Then the extra words light up."},
+    "swap": {"from": "words", "to": "swapped", "ms": 3800, "shows": "The blocks turn, and the two change places."}
+   },
+   "things": {"block": "The first words"},
+   "facts": ["`words` must not show signs or a fence."]
+  },
+  "equation-line": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "One written equation with an empty box □.",
+   "set": {
+    "line": {"default": "□ − 2.45 = 0.26", "means": "The equation with one □"},
+    "x": {"default": "2.71", "means": "The number for the box"},
+    "gives": {"default": "0.26", "means": "What the side with the box comes to"}
+   },
+   "states": {
+    "open": "The equation with x in the box if the question is about it, nothing marked, no result of the check.",
+    "filled": "The number is in the box, and what it gives stands under it. Equal to the other side: green. Not equal: red, with both numbers visible."
+   },
+   "moves": {
+    "put": {"from": "open", "to": "filled", "ms": 3600, "shows": "The number goes into the box. The side is worked out, then compared with the other side."}
+   },
+   "things": {},
+   "facts": ["The scene compares the texts. It never calculates.", "`open` shows the number x beside the box, so that he can check it himself."]
+  },
+  "checklist": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "A card with lines and boxes to tick, in the hand of a builder or coach.",
+   "set": {
+    "lines": {"default": ["What do I know?"], "means": "2 to 5 lines"}
+   },
+   "states": {
+    "empty": "All lines, no ticks.",
+    "ticked": "All lines have a tick."
+   },
+   "moves": {
+    "tick": {"from": "empty", "to": "ticked", "ms": 4200, "shows": "Line after line lights up and gets its tick."}
+   },
+   "things": {},
+   "facts": ["The words come only from the settings."]
+  },
+  "sort-cards": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "Cards with short texts, and two or three boxes with names.",
+   "set": {
+    "cards": {"default": ["1"], "means": "1 to 4 cards"},
+    "boxes": {"default": ["prime", "not prime"], "means": "2 or 3 boxes"},
+    "into": {"default": [1], "means": "The box of each card, counted from 0"}
+   },
+   "states": {
+    "pile": "The cards in front of the boxes. No card is lit, nothing points to a box.",
+    "sorted": "Every card is in its box, the sign that decided it (such as =) is lit."
+   },
+   "moves": {
+    "sort": {"from": "pile", "to": "sorted", "ms": 4400, "shows": "Card after card goes to its box. A card at a wrong door is sent away to the right one."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "rule-table": {
+   "package": "lines", "status": "ready", "needs": [],
+   "shows": "A table with two columns, in and out, and a rule machine between them.",
+   "set": {
+    "rows": {"default": [["1", "8"], ["2", "16"]], "means": "The rows, 1 to 4"},
+    "rule": {"default": "× 8", "means": "The rule"}
+   },
+   "states": {
+    "rows": "The rows with in and out. The machine is empty.",
+    "found": "The rule is in the machine and every row has a tick.",
+    "failed": "The rule is in the machine. The rows where it fits have a tick, the first one where it does not is red, with what the rule would give."
+   },
+   "moves": {
+    "find": {"from": "rows", "to": "found", "ms": 4200, "shows": "Row after row goes through the machine and fits."},
+    "test": {"from": "rows", "to": "failed", "ms": 4200, "shows": "The rule is tried: the first row fits, the second does not."}
+   },
+   "things": {},
+   "facts": ["`rows` must not show the rule. The direction in to out is always clear."]
+  },
+  "bars": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "Bar models: one or two long bars, to scale, with small pictures of the story.",
+   "set": {
+    "kind": {"default": "compare", "means": "join: parts lie end to end. compare: one bar under the other, the gap is the question. left: a part goes away from a whole. steps: one bar for each step"},
+    "whole": {"default": "", "means": "The whole, for left"},
+    "parts": {"default": ["67.3", "11.7"], "means": "The parts. compare: the longer bar, then the other bar, or the piece that is cut off"},
+    "hidden": {"default": "", "means": "The letter for the unknown bar"},
+    "result": {"default": "", "means": "The number for the unknown bar"},
+    "group": {"default": "", "means": "The sum of the first two parts, if they are joined first"},
+    "line": {"default": "", "means": "An equation that writes itself under the bars"},
+    "stories": {"default": [], "means": "2 or 3 small stories by kind, for kinds"},
+    "look": {"default": "plain", "means": "plain, bridge, fish, gulf, wood, rain, walk, plant, child or cloth"}
+   },
+   "states": {
+    "story": "The picture of the story with the known numbers. No bars joined or cut, no sign, no result.",
+    "solved": "The bars in their final place. The unknown bar is lit with its letter and result, the equation stands under it.",
+    "kinds": "Small bar pictures side by side, one for each kind: two bars joined, a gap lit, a piece gone.",
+    "steps": "One bar for each step, each beginning under the start of the first, then all together with the result."
+   },
+   "moves": {
+    "run": {"from": "story", "to": "solved", "ms": 5600, "shows": "The bars come out of the story, join, lie on each other or lose a piece. What is asked lights up."},
+    "kinds": {"from": "story", "to": "kinds", "ms": 5600, "shows": "Story after story turns into its bars."},
+    "steps": {"from": "story", "to": "steps", "ms": 5600, "shows": "Bar after bar is worked out, then they join."}
+   },
+   "things": {"piece": "The bar that he moves"},
+   "facts": ["To scale. In compare the settings of MA09 give the piece that is cut off (11.7), those of MA10, MA12 and MA29 give both lengths. The result says which: it is always the part that is lit.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "balance": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "A balance with number weights on both sides.",
+   "set": {
+    "left": {"default": ["180", "x"], "means": "Weights on the left"},
+    "right": {"default": ["275"], "means": "Weights on the right"},
+    "x": {"default": "", "means": "The number in the box x"},
+    "names": {"default": [], "means": "Two names for the same unknown"}
+   },
+   "states": {
+    "alone": "Only the left side is there, written as an expression. No beam to compare with.",
+    "tilted": "Both sides are on the balance, x is a closed box, the beam is not level.",
+    "level": "The number is in the box, the beam is level.",
+    "covered": "Both sides are written under the balance. The balance itself is under a cloth.",
+    "renamed": "The box has its second name. The balance has not moved."
+   },
+   "moves": {
+    "fill": {"from": "tilted", "to": "level", "ms": 4800, "shows": "Numbers drop into the box, too small, too big, then the right one. The beam gets level."},
+    "remove": {"from": "level", "to": "alone", "ms": 3200, "shows": "The right side goes away. What is left is only an expression."},
+    "weigh": {"from": "covered", "to": "level", "ms": 3200, "shows": "The cloth goes away. The beam is level."},
+    "rename": {"from": "level", "to": "renamed", "ms": 2600, "shows": "The name on the box changes. The beam stays level."}
+   },
+   "things": {"box": "The box"},
+   "facts": ["Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "label-scale": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "Things with labels on a scale or side by side on a table.",
+   "set": {
+    "items": {"default": ["2 kg", "600 g"], "means": "The labels"},
+    "to": {"default": [], "means": "The same amounts in other units"},
+    "total": {"default": "", "means": "The sum, or what is left"},
+    "whole": {"default": "", "means": "What there was at the start, for remove"},
+    "limit": {"default": "", "means": "A mark on the scale"},
+    "look": {"default": "parts", "means": "parts, heron, juice, bandage or rice"}
+   },
+   "states": {
+    "weighed": "The things with their first labels. No total, no comparison.",
+    "compared": "The things on the scale, the mark is visible, those above it are lit.",
+    "relabelled": "The same things in the same size with the new labels.",
+    "stacked": "The things with the new labels, together, with the total.",
+    "rest": "The parts are taken out of the whole, and what is left has its label."
+   },
+   "moves": {
+    "weigh": {"from": "weighed", "to": "compared", "ms": 4200, "shows": "One after the other goes on the scale. The needle passes the mark or does not."},
+    "relabel": {"from": "weighed", "to": "relabelled", "ms": 3800, "shows": "Label after label turns. The things do not change, the needle does not move."},
+    "stack": {"from": "relabelled", "to": "stacked", "ms": 3000, "shows": "The things come together, and the total appears."},
+    "run": {"from": "weighed", "to": "stacked", "ms": 5600, "shows": "Relabel, then bring together."},
+    "remove": {"from": "weighed", "to": "rest", "ms": 5600, "shows": "Relabel, then take one part after the other out of the whole."}
+   },
+   "things": {"labels": "The labels"},
+   "facts": ["A new unit never changes the size of a thing.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "story-groups": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "Two or three piles of things. Each thing gets the same amount.",
+   "set": {
+    "groups": {"default": ["402", "753"], "means": "The piles"},
+    "each": {"default": "83", "means": "The amount for each"},
+    "total": {"default": "", "means": "The piles together"},
+    "parts": {"default": [], "means": "The amount for each pile alone"},
+    "result": {"default": "", "means": "The whole amount"},
+    "look": {"default": "kebab", "means": "kebab, nuts or pencils"}
+   },
+   "states": {
+    "piles": "The piles with their numbers and the amount for one. No total.",
+    "joined": "The piles are one, with their total.",
+    "timed": "As joined, each with its amount, and the result.",
+    "split": "Each pile with its own amount, then both amounts together: the same result."
+   },
+   "moves": {
+    "join": {"from": "piles", "to": "joined", "ms": 3200, "shows": "The piles slide together and are counted."},
+    "times": {"from": "joined", "to": "timed", "ms": 4200, "shows": "Each one gets its amount, and the amounts add up."},
+    "run": {"from": "piles", "to": "timed", "ms": 5800, "shows": "Join, then multiply."},
+    "other": {"from": "piles", "to": "split", "ms": 5200, "shows": "The other way: first the amount for each pile, then add."}
+   },
+   "things": {"piles": "The piles"},
+   "facts": ["Nuts: three kinds of nuts of the same weight are the piles, 18 recipes are the amount.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "trays": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "Things that are put on trays, into buses, or shared among children.",
+   "set": {
+    "n": {"default": 140, "means": "How many things"},
+    "per": {"default": 12, "means": "How many on one tray, or how many children in mode share"},
+    "mode": {"default": "fill", "means": "fill or share"},
+    "look": {"default": "baklava", "means": "baklava, bus, sweets or balls"},
+    "second": {"default": {}, "means": "A second story beside the first, {n, per}"}
+   },
+   "states": {
+    "table": "All things and one empty tray (or the children). No counting yet.",
+    "filled": "All full trays, and what is left on the table. share: everybody has the same number of whole things, and the rest lies on the table.",
+    "done": "As filled, and one more tray for the rest.",
+    "three": "Three small pictures: all trays, only the full trays, only the rest.",
+    "twins": "Two stories side by side: ten times more things and ten times more children, and everybody has the same."
+   },
+   "moves": {
+    "fill": {"from": "table", "to": "filled", "ms": 4800, "shows": "Tray after tray fills up. The rest stays on the table."},
+    "more": {"from": "filled", "to": "done", "ms": 2800, "shows": "One more tray comes for the rest."},
+    "run": {"from": "table", "to": "done", "ms": 5800, "shows": "Fill, then one more for the rest."},
+    "three": {"from": "filled", "to": "three", "ms": 4200, "shows": "The picture divides into three, one for each question."},
+    "twice": {"from": "table", "to": "twins", "ms": 5200, "shows": "The first story is shared out. Beside it the second one, ten times bigger, is shared out too."}
+   },
+   "things": {"tray": "The empty tray"},
+   "facts": ["Sweets are not cut here (MA23).", "`table` must not show how many trays are needed."]
+  },
+  "equal-piles": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "Two kinds of things that go into equal piles or teams.",
+   "set": {
+    "a": {"default": 20, "means": "How many of the first kind"},
+    "b": {"default": 28, "means": "How many of the second kind"},
+    "sizes": {"default": [2, 4, 5], "means": "The sizes that he tries, in this order"},
+    "keep": {"default": 4, "means": "The size that stays at the end"},
+    "mode": {"default": "piles", "means": "piles: the number is the size of a pile, one kind in each. groups: the number is how many groups, each with both kinds"},
+    "look": {"default": "shirts", "means": "shirts, money, teams or fruit"}
+   },
+   "states": {
+    "heap": "Both kinds in two heaps with their numbers. No piles.",
+    "piled": "Equal piles (or groups) of the size that stays, nothing left over. The sizes he tried stand beside it: fits both, or does not."
+   },
+   "moves": {
+    "pile": {"from": "heap", "to": "piled", "ms": 6400, "shows": "Size after size is tried. If something is left over, it lights up and the piles fall apart. The last one stays."}
+   },
+   "things": {"piles": "The things"},
+   "facts": ["`heap` must not hint at a size."]
+  },
+  "crates": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "Loose balls in front of two goals and boxes with balls, and the maths line above.",
+   "set": {
+    "loose": {"default": 2, "means": "Loose balls or goals"},
+    "boxes": {"default": 3, "means": "Boxes"},
+    "each": {"default": 4, "means": "Balls in a box"},
+    "wrong": {"default": 0, "means": "The answer if plus is done first. 0: not shown"}
+   },
+   "states": {
+    "scene": "The loose ones and the boxes with their balls. No total.",
+    "counted": "The boxes are counted first, then the loose ones are added, with the total. If wrong is set: that number beside it, crossed out, with a picture that does not match.",
+    "bagged": "Two pictures: loose balls and full boxes, and beside them (loose + boxes) things in each of as many bags as each says. Both with their lines and totals."
+   },
+   "moves": {
+    "count": {"from": "scene", "to": "counted", "ms": 5400, "shows": "The boxes light up and are counted, then the loose ones join."},
+    "bags": {"from": "scene", "to": "bagged", "ms": 5200, "shows": "The first picture gets its line. Then the fence goes around the plus, and the things pack themselves into bags."}
+   },
+   "things": {"boxes": "The boxes"},
+   "facts": ["2 + 3 × 4 is two and three packs of four: 14. (2 + 3) × 4 is four bags with five: 20."]
+  },
+  "two-rulers": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "One child (drawn) beside one or two rulers.",
+   "set": {
+    "lengths": {"default": ["142 cm", "1.42 m"], "means": "The length on each ruler"}
+   },
+   "states": {
+    "first": "The child beside the first ruler.",
+    "both": "The same child beside two rulers of the same height with other numbers."
+   },
+   "moves": {
+    "measure": {"from": "first", "to": "both", "ms": 3800, "shows": "The second ruler comes, and its number appears. The child does not change."}
+   },
+   "things": {"ruler": "The second ruler"},
+   "facts": ["Both rulers are equally long and to scale."]
+  },
+  "unit-ladder": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "A ladder of units, the biggest one at the top.",
+   "set": {
+    "ladders": {"default": [["km", "m", "cm", "mm"]], "means": "One or two ladders, biggest unit first"},
+    "steps": {"default": [[1000, 100, 10]], "means": "The factor of each step"},
+    "from": {"default": "", "means": "An amount to change"},
+    "into": {"default": "", "means": "The same amount in the other unit"}
+   },
+   "states": {
+    "top": "The ladder with its units and factors. If from is set: that amount at its step, without the other one.",
+    "walked": "Arrows: down with times, up with divide, a factor on each step.",
+    "changed": "The amount stands at its new step in the new unit."
+   },
+   "moves": {
+    "walk": {"from": "top", "to": "walked", "ms": 5200, "shows": "Down the ladder the number gets bigger, up it gets smaller."},
+    "convert": {"from": "top", "to": "changed", "ms": 3600, "shows": "The amount goes along the ladder, and its digits step."}
+   },
+   "things": {},
+   "facts": ["1 km = 1,000 m, 1 m = 100 cm, 1 cm = 10 mm, 1 kg = 1,000 g, 1 L = 1,000 mL.", "`top` must not show the amount in the other unit."]
+  },
+  "cut-pieces": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "Bars of chocolate that are cut into equal pieces.",
+   "set": {
+    "bars": {"default": 2, "means": "How many bars"},
+    "into": {"default": 10, "means": "Pieces of each bar"},
+    "twin": {"default": "", "means": "A times line with the same answer"}
+   },
+   "states": {
+    "bars": "The whole bars.",
+    "pieces": "All pieces, counted, with the twin beside them."
+   },
+   "moves": {
+    "cut": {"from": "bars", "to": "pieces", "ms": 4200, "shows": "Each bar is cut into equal pieces, and they are counted."}
+   },
+   "things": {"bar": "A bar"},
+   "facts": []
+  },
+  "fit-bar": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "A long bar that is filled with equal pieces.",
+   "set": {
+    "whole": {"default": "26.4", "means": "The long bar"},
+    "piece": {"default": "2.2", "means": "One piece"},
+    "times": {"default": 10, "means": "Both numbers times this"},
+    "fits": {"default": 12, "means": "How many pieces fit"}
+   },
+   "states": {
+    "empty": "The long bar and one piece, with their numbers. Not filled, no count.",
+    "grown": "Two bars: filled with pieces, and under it both numbers times ten, filled with just as many pieces. The count stands beside both."
+   },
+   "moves": {
+    "grow": {"from": "empty", "to": "grown", "ms": 6200, "shows": "The pieces fill the bar and are counted. Both numbers grow ten times. The same number of pieces fits."}
+   },
+   "things": {"key": "The key × 10"},
+   "facts": ["To scale inside each bar.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "wire-share": {
+   "package": "stories", "status": "ready", "needs": [],
+   "shows": "A long wire that is shared into equal parts.",
+   "set": {
+    "length": {"default": "150", "means": "The length in meters"},
+    "parts": {"default": "40", "means": "How many parts"},
+    "each": {"default": ["3", "0.7", "0.05"], "means": "What each part gets, round by round"},
+    "rest": {"default": ["30", "2", "0"], "means": "What is left after each round"}
+   },
+   "states": {
+    "wholes": "Every part has its whole meters. The rest of the wire lies beside them.",
+    "tenths": "The rest was cut into tenths and shared. The new rest is smaller.",
+    "hundredths": "The rest was cut into hundredths and shared. Nothing is left, each part shows its full length.",
+    "things": "Two things side by side: a wire with a cut, a football that cannot be cut."
+   },
+   "moves": {
+    "tenths": {"from": "wholes", "to": "tenths", "ms": 5200, "shows": "The rest is cut into tenths, and every part gets the same."},
+    "hundredths": {"from": "tenths", "to": "hundredths", "ms": 5200, "shows": "What is left is cut into hundredths and shared. The parts show their full length."},
+    "things": {"from": "wholes", "to": "things", "ms": 3400, "shows": "A cutter goes through the wire. In front of the football it stops."}
+   },
+   "things": {"rest": "The rest of the wire"},
+   "facts": ["Not all 40 parts must be drawn one by one, but the number must be right.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "factor-tree": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "One or two factor trees made of blocks.",
+   "set": {
+    "trees": {"default": [{"n": 24, "first": [4, 6]}], "means": "One or two trees: the number and its first pair"}
+   },
+   "states": {
+    "root": "Only the numbers at the top. No branches.",
+    "split": "All branches, the prime blocks lit at the bottom.",
+    "second": "The second tree beside the first, with the same prime blocks lit.",
+    "shared": "Both trees. Blocks that both have are paired and lit, their product stands below. The others are pale.",
+    "joined": "The prime blocks in one row with times signs, and the number they make."
+   },
+   "moves": {
+    "split": {"from": "root", "to": "split", "ms": 5200, "shows": "Each number that is not prime splits, until every block is prime."},
+    "again": {"from": "root", "to": "second", "ms": 7600, "shows": "The first tree grows. Then the same number starts with another pair and ends with the same blocks."},
+    "share": {"from": "root", "to": "shared", "ms": 7600, "shows": "Both trees grow. Then equal blocks find their partner, one to one."},
+    "multiply": {"from": "split", "to": "joined", "ms": 3600, "shows": "The prime blocks come together and multiply."}
+   },
+   "things": {"root": "The number at the top"},
+   "facts": ["The scene splits by itself after the first pair, into primes only.", "1 is never a block."]
+  },
+  "tile-rectangles": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "Square tiles that form rectangles.",
+   "set": {
+    "counts": {"default": [24, 7], "means": "One or two numbers of tiles"}
+   },
+   "states": {
+    "heap": "The tiles in one heap for each number.",
+    "arranged": "All rectangles for each number, with their sides. 24: 1 by 24, 2 by 12, 3 by 8, 4 by 6. 7: 1 by 7."
+   },
+   "moves": {
+    "arrange": {"from": "heap", "to": "arranged", "ms": 6200, "shows": "Rectangle after rectangle is laid out. For a prime number there is only one."}
+   },
+   "things": {},
+   "facts": ["All tiles of one number have the same size."]
+  },
+  "number-lists": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "Two rows of numbers.",
+   "set": {
+    "a": {"default": [], "means": "First row"},
+    "b": {"default": [], "means": "Second row"},
+    "names": {"default": [], "means": "What stands in front of each row"},
+    "look": {"default": "plain", "means": "plain or bus (two bus lines with a clock)"}
+   },
+   "states": {
+    "empty": "Only the names of the rows.",
+    "lit": "Both rows, numbers that stand in both are lit in one colour. If names are set (factors): the greatest shared one has a ring."
+   },
+   "moves": {
+    "list": {"from": "empty", "to": "lit", "ms": 5600, "shows": "The rows fill up from the left. Then the shared numbers light up."}
+   },
+   "things": {},
+   "facts": ["Bus: the lit numbers are hours at which both buses are there."]
+  },
+  "factors-multiples": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "One line for one number: its factors on the left up to it, its multiples on the right from it.",
+   "set": {
+    "n": {"default": 12, "means": "The number"},
+    "other": {"default": 0, "means": "A second number, for size"},
+    "gcf": {"default": 0, "means": "Their GCF"},
+    "lcm": {"default": 0, "means": "Their LCM"}
+   },
+   "states": {
+    "empty": "The line with the number in the middle.",
+    "shown": "Factors to the left (1, 2, 3, 4, 6, 12), multiples to the right (12, 24, 36), with an arrow that goes on.",
+    "sized": "As shown, with both numbers, the GCF on their left and the LCM on their right."
+   },
+   "moves": {
+    "show": {"from": "empty", "to": "shown", "ms": 5200, "shows": "First the factors, only a few. Then the multiples, on and on."},
+    "size": {"from": "shown", "to": "sized", "ms": 3600, "shows": "The second number comes. The GCF lights up on the small side, the LCM on the big side."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "area-cut": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "A rectangle (a floor of tiles, or dots) that is cut into parts.",
+   "set": {
+    "w": {"default": "206", "means": "The width"},
+    "h": {"default": "45", "means": "The height"},
+    "cutW": {"default": ["200", "6"], "means": "The parts of the width"},
+    "cutH": {"default": ["40", "5"], "means": "The parts of the height"},
+    "total": {"default": "", "means": "The whole area"},
+    "names": {"default": false, "means": "true: each part shows its sum, such as 1 × 6 = 6"},
+    "wrongW": {"default": "", "means": "A wrong width, for overlay"},
+    "look": {"default": "floor", "means": "floor or dots"}
+   },
+   "states": {
+    "whole": "The rectangle with its two lengths. No cuts, no numbers inside.",
+    "cut": "The cuts and the parts of both sides. The parts are empty.",
+    "joined": "Every part has its number, and the total stands beside it.",
+    "rows": "The parts have slid into two rows, one for each part of the height, each with its sum. Then the total.",
+    "overlay": "The wrong rectangle lies behind the right one. What is too much is lit."
+   },
+   "moves": {
+    "cut": {"from": "whole", "to": "cut", "ms": 3200, "shows": "The cuts go through the rectangle at the places of the digits."},
+    "fill": {"from": "cut", "to": "joined", "ms": 5600, "shows": "Part after part fills up with its number. Then they add up."},
+    "run": {"from": "whole", "to": "joined", "ms": 7200, "shows": "Cut, fill, add."},
+    "rows": {"from": "whole", "to": "rows", "ms": 7200, "shows": "Cut and fill. Then the parts slide together into two rows, as in the written way."},
+    "overlay": {"from": "whole", "to": "overlay", "ms": 3600, "shows": "The wrong rectangle comes, much longer. The part that is too much lights up."}
+   },
+   "things": {"floor": "The floor"},
+   "facts": ["The sides are to scale as far as a phone allows: a small part may be a little bigger, but the order of sizes stays right.", "The scene multiplies the parts exactly, with whole numbers and places, not with floating point.", "`whole` must not show where to cut.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "area-divide": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "A long rectangle: its area and one side are known, the other side is looked for.",
+   "set": {
+    "n": {"default": "2,207", "means": "The area"},
+    "by": {"default": "7", "means": "The known side"},
+    "pieces": {"default": [], "means": "The areas that are cut off, in this order"},
+    "tops": {"default": [], "means": "What each piece adds to the unknown side"},
+    "left": {"default": "0", "means": "What is left over"}
+   },
+   "states": {
+    "whole": "The rectangle with its area and the known side. No pieces.",
+    "named": "As whole, and the unknown side is lit with a question mark.",
+    "taken": "All pieces with their areas, above them their part of the side, together the answer. The rest stands beside it.",
+    "checked": "As taken, with the way back under it: side times side, plus the rest, is the area."
+   },
+   "moves": {
+    "take": {"from": "whole", "to": "taken", "ms": 6800, "shows": "Piece after piece is cut off and gets its number on top. The rest stays."},
+    "name": {"from": "whole", "to": "named", "ms": 2800, "shows": "The two known things light up, then the side that is looked for."},
+    "check": {"from": "taken", "to": "checked", "ms": 3800, "shows": "The pieces go back together, the rest is added."}
+   },
+   "things": {"piece": "The first piece"},
+   "facts": ["`whole` must not show a first piece.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
+  },
+  "written-times": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "Long multiplication on paper, two rows and a sum.",
+   "set": {
+    "a": {"default": "45", "means": "Upper number"},
+    "b": {"default": "37", "means": "Lower number, two digits"},
+    "wrong": {"default": "", "means": "A wrong second row, for fix"}
+   },
+   "states": {
+    "start": "The two numbers under each other. No rows.",
+    "opened": "Row one is there. The tens digit of the lower number is open and shows its value (30). Row two is there and ends in zero.",
+    "done": "Both rows and their sum.",
+    "fixed": "The wrong second row is crossed out. The right one, with its zero, stands under it, and the sum."
+   },
+   "moves": {
+    "second": {"from": "start", "to": "opened", "ms": 6400, "shows": "Row one appears. The tens digit opens and shows its value. Row two is worked out and gets its zero."},
+    "add": {"from": "opened", "to": "done", "ms": 4200, "shows": "The two rows are added from the right."},
+    "run": {"from": "start", "to": "done", "ms": 8200, "shows": "Row one, row two, sum."},
+    "fix": {"from": "start", "to": "fixed", "ms": 6400, "shows": "The wrong row stands there. It is worked out again slowly: first times the digit, then the zero."}
+   },
+   "things": {"digit": "The tens digit"},
+   "facts": ["`start` must not show the value of the digit.", "The scene calculates exactly with whole numbers."]
+  },
+  "long-division": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "Long division on paper.",
+   "set": {
+    "n": {"default": "1,376", "means": "The number that is divided. A decimal is allowed"},
+    "by": {"default": "43", "means": "The divisor"},
+    "places": {"default": 0, "means": "Decimal places of the answer. 0: stop with a remainder"},
+    "claim": {"default": "", "means": "A wrong answer that stands beside it"}
+   },
+   "states": {
+    "start": "The two numbers in the frame. No answer. A claim, if there is one, stands beside it without a mark.",
+    "done": "The whole way with the answer on top. A zero stands in every place where the divisor did not fit.",
+    "checked": "As done, and both checks: divisor times the claim (far too small) and divisor times the answer (right).",
+    "drawn": "Under each step the rectangle that belongs to it, such as 30 × 43 and 2 × 43.",
+    "rest": "As done, with each rest lit beside the divisor: always smaller."
+   },
+   "moves": {
+    "run": {"from": "start", "to": "done", "ms": 9000, "shows": "How many fit? Multiply, take away, bring down the next digit. If none fits, a zero goes on top. With places: the point, then a zero is added to the rest, and it goes on."},
+    "check": {"from": "done", "to": "checked", "ms": 4600, "shows": "The claim is multiplied back, then the right answer."},
+    "rectangle": {"from": "done", "to": "drawn", "ms": 4800, "shows": "The rectangle appears under each step."},
+    "rest": {"from": "done", "to": "rest", "ms": 3600, "shows": "The rests light up one after the other."}
+   },
+   "things": {"n": "The number"},
+   "facts": ["It must work for 8,858 ÷ 43, 1,376 ÷ 43, 150 ÷ 40, 4.5 ÷ 30, 27 ÷ 12 and 20 ÷ 50.", "The scene calculates exactly with whole numbers and places."]
+  },
+  "tenth-square": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "One or two squares of 10 by 10 small boxes. A whole square is 1.",
+   "set": {
+    "squares": {"default": [{"cols": 3, "rows": 4}], "means": "One or two squares: cols (0 to 10) and rows (0 to 10) are coloured strips, boxes (0 to 100) are single boxes"}
+   },
+   "states": {
+    "empty": "The squares without colour. No number.",
+    "shaded": "cols and boxes are coloured. Under each square stands its decimal (3 strips: 0.3, 30 boxes: 0.30).",
+    "crossed": "cols in one colour, rows in another, the boxes with both colours lit and counted.",
+    "part": "Only the coloured columns are left, and in them the part that the rows cover is lit."
+   },
+   "moves": {
+    "shade": {"from": "empty", "to": "shaded", "ms": 4200, "shows": "Strips fill the first square, boxes the second. The same area is coloured."},
+    "cross": {"from": "empty", "to": "crossed", "ms": 5200, "shows": "Columns first, then rows. The boxes with both colours light up and are counted."},
+    "part": {"from": "crossed", "to": "part", "ms": 3600, "shows": "Everything outside the columns goes away. Only a part of them is lit."}
+   },
+   "things": {"square": "The square"},
+   "facts": ["The pilot scene `hundred-squares` adds two amounts. This one crosses and compares. They stay two scenes.", "`empty` must not show the product."]
+  },
+  "tile-arms": {
+   "package": "areas", "status": "ready", "needs": [],
+   "shows": "A plus shape of tiles: one in the middle and four arms.",
+   "set": {
+    "arms": {"default": 4, "means": "How many arms"},
+    "middle": {"default": 1, "means": "Tiles in the middle"},
+    "rule": {"default": "", "means": "The rule"},
+    "stage": {"default": 4, "means": "The stage that he jumps to"},
+    "result": {"default": "", "means": "Its number of tiles"}
+   },
+   "states": {
+    "three": "Stages 1, 2 and 3 side by side with their numbers (5, 9, 13).",
+    "four": "Stage 4 is there too, the new tiles are lit.",
+    "ruled": "As four, and the rule stands under it, its parts in the colours of arms and middle.",
+    "ahead": "The rule with the far stage in it and the result. That stage is not drawn."
+   },
+   "moves": {
+    "grow": {"from": "three", "to": "four", "ms": 3800, "shows": "One new tile goes to the end of each arm."},
+    "rule": {"from": "four", "to": "ruled", "ms": 3600, "shows": "The arms light up, then the middle, and the rule writes itself."},
+    "ahead": {"from": "ruled", "to": "ahead", "ms": 3400, "shows": "The number of the stage goes into the rule, and the result comes out."}
+   },
+   "things": {"tiles": "The tiles"},
+   "facts": ["`three` must not show the next number or the rule."]
+  },
+  "puddle": {
+   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "shows": "A puddle on a training pitch.",
+   "set": {
+    "sun": {"default": false, "means": "The sun shines"},
+    "wind": {"default": false, "means": "Wind blows"}
+   },
+   "states": {
+    "wet": "The whole puddle.",
+    "smaller": "A smaller puddle.",
+    "dry": "No water."
+   },
+   "moves": {
+    "rise": {"from": "wet", "to": "smaller", "ms": 4800, "shows": "Vapor leaves the surface and spreads until it cannot be seen."},
+    "dry": {"from": "wet", "to": "dry", "ms": 4300, "shows": "With the sun and wind that are set."},
+    "slow": {"from": "wet", "to": "dry", "ms": 8400, "shows": "A cool day, clearly slower."}
+   },
+   "things": {"sun": "The sun"},
+   "facts": []
+  },
+  "beakers": {
+   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "shows": "One or two beakers with water.",
+   "set": {
+    "count": {"default": 2, "means": "1 or 2"},
+    "lid": {"default": true, "means": "A lid of plastic wrap lies beside them"}
+   },
+   "states": {
+    "open": "No lid on.",
+    "covered": "One is covered.",
+    "lower": "Days later: the open one has less water."
+   },
+   "moves": {
+    "cover": {"from": "open", "to": "covered", "ms": 2250, "shows": "The lid lands on one."},
+    "days": {"from": "covered", "to": "lower", "ms": 7200, "shows": "Days and nights pass."},
+    "trapped": {"from": "lower", "to": "lower", "ms": 5600, "shows": "The vapor stays under the lid."}
+   },
+   "things": {"lid": "The lid"},
+   "facts": []
+  },
+  "towels": {
+   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "shows": "Two wet towels in the shade.",
+   "set": {
+    "left": {"default": "wind", "means": "wind or still"},
+    "right": {"default": "still", "means": "wind or still"}
+   },
+   "states": {
+    "wet": "Both equally wet.",
+    "dry": "The one in the wind is dry."
+   },
+   "moves": {
+    "dry": {"from": "wet", "to": "dry", "ms": 5600, "shows": "The wind dries one of them."}
+   },
+   "things": {},
+   "facts": []
+  },
+  "columns": {
+   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "shows": "Adding two decimals in columns.",
+   "set": {
+    "a": {"default": "1.2", "means": "Upper number"},
+    "b": {"default": "0.34", "means": "Lower number"}
+   },
+   "states": {
+    "loose": "Not in line.",
+    "lined": "Points in line.",
+    "filled": "Empty places have a zero.",
+    "added": "With the sum."
+   },
+   "moves": {
+    "line": {"from": "loose", "to": "lined", "ms": 1700, "shows": "The lower number slides."},
+    "fill": {"from": "lined", "to": "filled", "ms": 1700, "shows": "Zeros drop in."},
+    "add": {"from": "lined", "to": "added", "ms": 8800, "shows": "From the right, ten pieces join and move one column to the left."}
+   },
+   "things": {"b": "The lower number"},
+   "facts": []
+  },
+  "hundred-squares": {
+   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "shows": "Squares of 100 boxes that add two amounts.",
+   "set": {
+    "a": {"default": 13, "means": "Hundredths, 0 to 100"},
+    "b": {"default": 23, "means": "Hundredths, 0 to 100"}
+   },
+   "states": {
+    "empty": "No colour.",
+    "full": "Both amounts coloured, a full square goes on in the next one."
+   },
+   "moves": {
+    "color": {"from": "empty", "to": "full", "ms": 6200, "shows": "a in one colour, b in another."}
+   },
+   "things": {},
+   "facts": []
+  }
+ }
+}

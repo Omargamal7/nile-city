@@ -1,0 +1,23 @@
+{
+ "order": 372, "subject": "sc", "title": "Why does a fish lay so many eggs?", "label": "Why so many eggs",
+ "source": "Text S7-2 in handoff/explanations/science-grade-5-term-1.md. M75, M79 · A45–47 · the numbers in the picture are only a picture, not a fact",
+ "listen": "Open water is dangerous. Many eggs mean that many small fish can survive.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"danger": "Many of them get lost", "safe": "The water is safe", "birth": "Giving birth", "migrating": "Migration", "all": "Nothing, three is enough"},
+ "scene": "fish-eggs",
+ "steps": [
+  {"name": "guess", "set": {"eggs": "many"}, "at": "laid", "ask": "A cat has a few babies. A fish lays countless eggs. Why?", "choices": {"danger": "Many of them get lost", "safe": "The water is safe"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"eggs": "few"}, "do": "dangers", "say": "Baby fish come out of the eggs. That is called hatching."},
+  {"name": "show2", "set": {"eggs": "many"}, "tap": {"thing": "eggs", "ask": "Tap the eggs to add many more."}, "do": "dangers", "say": "With many eggs, many small fish can survive."},
+  {"name": "go1", "do": "hatch", "say": "The baby comes out of the egg by itself. That is hatching."},
+  {"name": "go2", "do": "sides", "say": "The cat keeps her babies inside her body until they are born. The fish leaves its eggs in the water."},
+  {"name": "go3", "set": {"eggs": "many"}, "do": "dangers", "say": "So it needs many eggs. Then enough of them grow up.", "next": "Use it"},
+  {"name": "use", "scene": "birth-or-egg", "set": {"animals": ["frog"]}, "at": "cards", "ask": "A frog lays eggs too. What do we call it when the young come out?", "choices": {"hatching": "Hatching", "birth": "Giving birth", "migrating": "Migration"}, "look": "three", "right": "hatching", "wrong": "The baby comes out of the egg by itself. That is hatching.", "then": {"do": "sort", "say": "Hatching."}},
+  {"name": "fresh", "set": {"eggs": "three"}, "at": "laid", "ask": "Think of a fish that lays only three eggs in open water and swims away. What could go wrong?", "choices": {"none": "Maybe none of the young survive", "all": "Nothing, three is enough"}, "right": "none", "wrong": "With many eggs, many small fish can survive.", "then": {"do": "dangers", "say": "Maybe none of the young survive."}}
+ ],
+ "later": {
+  "ask": "Why does a fish lay so many eggs?",
+  "answer": [["So that many small fish can survive in the open water.", "Why"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

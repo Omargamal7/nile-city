@@ -1,0 +1,23 @@
+{
+ "order": 423, "subject": "ma", "title": "What do I do with what is left?", "label": "What the remainder means",
+ "source": "Text MA23 in handoff/explanations/maths-grade-5-term-1.md. Lesson 4.5 · P97 (Book: the baklava and the factory) · A41",
+ "listen": "The story tells you what the remainder means.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"t12": "12", "t11": "11", "t8": "8", "three": "3 sweets", "twof": "2", "ten": "10"},
+ "scene": "trays",
+ "steps": [
+  {"name": "guess", "set": {"n": 140, "per": 12, "look": "baklava"}, "at": "table", "ask": "140 pieces of baklava, 12 on a tray. The answer is 11, remainder 8. How many trays do you need?", "choices": {"t12": "12", "t11": "11", "t8": "8"}, "look": "three", "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"n": 140, "per": 12, "look": "baklava"}, "do": "fill", "say": "The last eight pieces need a tray too."},
+  {"name": "show2", "set": {"n": 140, "per": 12, "look": "baklava"}, "tap": {"thing": "tray", "ask": "Tap the empty tray."}, "do": "more", "say": "So we need twelve trays, not eleven."},
+  {"name": "go1", "set": {"n": 140, "per": 12, "look": "baklava"}, "do": "three", "say": "Same numbers, three questions, three answers. Read what they ask."},
+  {"name": "go2", "scene": "bars", "set": {"kind": "steps", "parts": ["11,650", "6,700", "3,200"], "result": "21,550", "look": "cloth"}, "do": "steps", "say": "First the silk: 6,700. Then the wool: 3,200. Then add all three."},
+  {"name": "go3", "scene": "checklist", "set": {"lines": ["Cotton: 11,650 m", "Silk: 6,700 m", "Wool: 3,200 m", "Total: 21,550 m"]}, "do": "tick", "say": "Write down what each answer means. Then you don't get lost.", "next": "Use it"},
+  {"name": "use", "set": {"n": 10, "per": 4, "mode": "share", "look": "sweets"}, "at": "table", "ask": "10 sweets for 4 children. How many does each child get?", "choices": {"two": "2 whole sweets", "three": "3 sweets"}, "right": "two", "wrong": "Same numbers, three questions, three answers. Read what they ask.", "then": {"do": "fill", "say": "2 whole sweets, and 2 are left. Here you don't go up."}},
+  {"name": "fresh", "set": {"n": 50, "per": 20, "look": "bus"}, "at": "table", "ask": "50 children go by bus. A bus holds 20. How many buses?", "choices": {"threef": "3", "twof": "2", "ten": "10"}, "look": "three", "right": "threef", "wrong": "The last eight pieces need a tray too.", "then": {"do": "run", "say": "3. The last ten need a bus too."}}
+ ],
+ "later": {
+  "ask": "A ribbon is 100 cm long. How many pieces of 30 cm can you cut? What does the remainder mean?",
+  "answer": [["3 pieces.", "The pieces"], ["10 cm are left, too short for one more.", "The remainder"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

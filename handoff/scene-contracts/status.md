@@ -1,0 +1,128 @@
+# What waits for what
+
+Made by `check.py write`. Do not edit here.
+
+## Work packages
+
+| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner |
+|---|---|---|---|---|---|---|
+| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | free |
+| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | free |
+| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | free |
+| **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | free |
+| **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | free |
+| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | free |
+| **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | free |
+| **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | free |
+| **areas**: Factors, areas and long ways | 10 | 38 | 30 | 156 s | 2: ma17, ma20 | free |
+| **pilot**: The five pilot scenes | 5 | 14 | 11 | 57 s | 2: ma07, sc91 | free |
+
+Ready to draw: 78 scenes, 324 states, 242 movements.
+
+## Lessons
+
+A lesson appears in the game by itself as soon as all its scenes are in `main`.
+
+| Lesson | Title | Scenes to draw | Packages | Also needs |
+|---|---|---|---|---|
+| ma01 | How small is a thousandth? | `label-scale`, `place-chart`, `zoom-blocks` | numbers, stories |  |
+| ma02 | What does × 10 really do? | `place-chart` | numbers |  |
+| ma03 | Can one number have two names? | `number-parts`, `tenth-bars`, `tenth-square` | areas, numbers |  |
+| ma04 | Which decimal is bigger? | `compare-columns`, `number-line` | lines, numbers |  |
+| ma05 | Which side is closer? | `number-line` | lines |  |
+| ma06 | Can you guess before you count? | `estimate` | lines |  |
+| ma07 | How do you add decimals? | none | pilot | `columns`, a pilot scene, `hundred-squares`, a pilot scene |
+| ma08 | What if there is not enough to take away? | `columns-minus`, `tenth-bars` | numbers | `columns`, a pilot scene |
+| ma09 | What does the story want? | `bars` | stories |  |
+| ma10 | What does “=” really mean? | `balance`, `bars`, `sort-cards` | lines, stories |  |
+| ma11 | What is hiding in the box? | `bars`, `equation-line` | lines, stories |  |
+| ma12 | How do you turn a story into maths? | `bars`, `checklist` | lines, stories |  |
+| ma13 | What is a number built from? | `factor-tree`, `sort-cards`, `tile-rectangles` | areas, lines |  |
+| ma14 | What is the biggest group that fits both? | `equal-piles`, `factor-tree`, `number-lists` | areas, stories |  |
+| ma15 | When do they meet again? | `jump-line`, `number-lists` | areas, lines |  |
+| ma16 | Do I need the GCF or the LCM? | `equal-piles`, `factors-multiples`, `jump-line` | areas, lines, stories |  |
+| ma17 | How do you multiply in pieces? | `area-cut` | areas |  |
+| ma18 | Why does the second row end in zero? | `area-cut`, `estimate`, `written-times` | areas, lines |  |
+| ma19 | Which step comes first? | `checklist`, `estimate`, `story-groups` | lines, stories |  |
+| ma20 | How do you divide in pieces? | `area-divide` | areas |  |
+| ma21 | Is my answer possible? | `equation-line`, `estimate` | lines |  |
+| ma22 | Did I forget a zero? | `equation-line`, `long-division` | areas, lines |  |
+| ma23 | What do I do with what is left? | `bars`, `checklist`, `trays` | lines, stories |  |
+| ma24 | Can multiplying make a number smaller? | `pencil-scale`, `place-chart`, `sum-lines` | lines, numbers |  |
+| ma25 | What is 4 times 0.3? | `area-cut`, `jump-line`, `point-places` | areas, lines, numbers |  |
+| ma26a | Why is tenths times tenths so small? | `sum-lines`, `tenth-square` | areas, lines |  |
+| ma26b | How big is a floor of 1.3 by 6.8? | `area-cut`, `estimate`, `sum-lines` | areas, lines |  |
+| ma27 | Where does the point go? | `estimate`, `point-places`, `sum-lines` | lines, numbers |  |
+| ma28 | Same thing, other number? | `label-scale`, `sum-lines`, `two-rulers`, `unit-ladder` | lines, stories |  |
+| ma29 | Can you add grams and kilograms? | `bars`, `label-scale` | stories |  |
+| ma30 | Can dividing make a number bigger? | `cut-pieces`, `sum-lines` | lines, stories |  |
+| ma31 | Can you share what is left over? | `equation-line`, `long-division`, `wire-share` | areas, lines, stories |  |
+| ma32 | How do you divide by a decimal? | `fit-bar`, `sum-lines`, `trays` | lines, stories |  |
+| ma33 | Which part do you do first? | `crates`, `sum-lines` | lines, stories |  |
+| ma34 | What do parentheses change? | `crates`, `fence`, `sum-lines` | lines, stories |  |
+| ma35 | Can you write a sentence in maths? | `sum-lines`, `word-blocks` | lines |  |
+| ma36 | What is the rule? | `rule-table`, `tile-arms` | areas, lines |  |
+| sc11 | Why can your arm bend? | `arm-muscles` | body |  |
+| sc12 | How do hard bones bend? | `body-joints`, `joint-closeup`, `skeleton` | body |  |
+| sc13 | What does your skeleton do? | `backbone`, `skeleton` | body |  |
+| sc14 | Do animals move like us? | `camel-foot`, `same-joints` | body |  |
+| sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
+| sc22 | Where did the lizard go? | `egypt-map`, `fox-ears`, `lizard-year`, `stay-or-go` | weather |  |
+| sc31 | What is inside a seed? | `bean` | seeds |  |
+| sc32 | Does a seed need water? | `seed-cups`, `unfair-race` | seeds |  |
+| sc33 | Can a seed have too much water? | `seed-cups` | seeds |  |
+| sc34 | Can a seed sprout in the fridge? | `seed-cups` | seeds |  |
+| sc35 | What does a seed need to start? | `seed-switches`, `tomb-seeds` | seeds |  |
+| sc41 | What does sunlight do for a plant? | `two-plants` | seeds |  |
+| sc42 | What does fertilizer add? | `field`, `two-plants` | seeds |  |
+| sc51 | Which flower will become a fruit? | `luffa-flower` | flowers |  |
+| sc52a | How do you focus a microscope safely? | `microscope`, `slide-prep` | flowers |  |
+| sc52b | Why does it move the wrong way? | `microscope-view` | flowers |  |
+| sc53 | Why does a fruit grow? | `bee-visit`, `luffa-bags`, `plant-year` | flowers |  |
+| sc61 | How does a person grow up? | `life-line` | life |  |
+| sc62 | Why do children look like their parents? | `family` | life |  |
+| sc63 | What makes a body strong? | `three-pillars` | life |  |
+| sc71 | How does a kitten start its life? | `birth-or-egg`, `cat-family` | life |  |
+| sc72 | Why does a fish lay so many eggs? | `birth-or-egg`, `fish-eggs` | life |  |
+| sc73 | How do we stop animals from disappearing? | `animal-line`, `birth-or-egg`, `egypt-map` | life, weather |  |
+| sc81 | Is it sunny or cloudy? | `sky-eight` | weather |  |
+| sc82 | Which way are the clouds going? | `cloud-watch` | weather |  |
+| sc83 | How do we know tomorrow's weather? | `satellite` | weather |  |
+| sc91 | Where did the puddle go? | none | pilot | `beakers`, a pilot scene, `puddle`, a pilot scene, `towels`, a pilot scene |
+| sc92 | Why is a cold glass wet outside? | `cold-glass`, `desert-night` | weather |  |
+| sc93 | Where does water travel? | `egypt-map`, `water-cycle` | weather | `puddle`, a pilot scene |
+
+## Scenes that several lessons share
+
+Draw these first in their package: they open the most lessons.
+
+| Scene | Package | Lessons |
+|---|---|---|
+| `sum-lines` | lines | ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35 |
+| `estimate` | lines | ma06, ma18, ma19, ma21, ma26b, ma27 |
+| `bars` | stories | ma09, ma10, ma11, ma12, ma23, ma29 |
+| `equation-line` | lines | ma11, ma21, ma22, ma31 |
+| `area-cut` | areas | ma17, ma18, ma25, ma26b |
+| `seed-cups` | seeds | sc32, sc33, sc34 |
+| `place-chart` | numbers | ma01, ma02, ma24 |
+| `label-scale` | stories | ma01, ma28, ma29 |
+| `jump-line` | lines | ma15, ma16, ma25 |
+| `egypt-map` | weather | sc22, sc73, sc93 |
+| `checklist` | lines | ma12, ma19, ma23 |
+| `birth-or-egg` | life | sc71, sc72, sc73 |
+| `two-plants` | seeds | sc41, sc42 |
+| `trays` | stories | ma23, ma32 |
+| `tenth-square` | areas | ma03, ma26a |
+| `tenth-bars` | numbers | ma03, ma08 |
+| `sort-cards` | lines | ma10, ma13 |
+| `skeleton` | body | sc12, sc13 |
+| `puddle` | pilot | sc91, sc93 |
+| `point-places` | numbers | ma25, ma27 |
+| `plant-year` | flowers | sc21, sc53 |
+| `number-lists` | areas | ma14, ma15 |
+| `number-line` | lines | ma04, ma05 |
+| `long-division` | areas | ma22, ma31 |
+| `factor-tree` | areas | ma13, ma14 |
+| `equal-piles` | stories | ma14, ma16 |
+| `crates` | stories | ma33, ma34 |
+| `columns` | pilot | ma07, ma08 |

@@ -1,0 +1,24 @@
+{
+ "order": 342, "subject": "sc", "title": "What does fertilizer add?", "label": "Extra nutrients",
+ "source": "Text S4-2 in handoff/explanations/science-grade-5-term-1.md. M47, M49 · A29–31",
+ "listen": "Fertilizer gives extra nutrients, so the plant grows bigger. It does not replace water or sun.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"bigger": "One grows bigger", "same": "Nothing, both grow the same", "nosun": "One no longer needs the sun", "sunt": "More sun", "box": "A box", "yes": "Yes, it was the fertilizer", "nof": "No, it was the pot"},
+ "scene": "two-plants",
+ "set": {"two-plants": {"a": {"sun": true, "water": true, "fertilizer": false}, "b": {"sun": true, "water": true, "fertilizer": true}}},
+ "steps": [
+  {"name": "guess", "at": "young", "ask": "Both plants get sun and water. One also gets fertilizer. What changes?", "choices": {"bigger": "One grows bigger", "same": "Nothing, both grow the same", "nosun": "One no longer needs the sun"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "spoon", "ask": "Tap the fertilizer to mix it in."}, "do": "weeks", "say": "The plant takes in nutrients from the fertilizer. With sun and water, it grows even bigger."},
+  {"name": "go1", "do": "measure", "say": "Measure them again and again. The one with fertilizer pulls ahead."},
+  {"name": "go2", "do": "compare", "say": "Same sun, same water, same warmth. Only the fertilizer is different."},
+  {"name": "go3", "set": {"count": 1, "a": {"sun": true, "water": true, "fertilizer": true}}, "tap": {"thing": "sun", "ask": "Tap the sun to take it away."}, "do": "nosun", "say": "Fertilizer is like a supplement. It helps, but it can't do the job of the sun."},
+  {"name": "go4", "scene": "field", "do": "flood", "say": "Long ago, the Nile brought new mud every year. It was full of nutrients, like natural fertilizer.", "next": "Use it"},
+  {"name": "use", "scene": "field", "set": {"river": false}, "at": "poor", "ask": "A field has enough sun and water, but few nutrients are left in its soil. What can the farmer add?", "choices": {"fert": "Fertilizer", "sunt": "More sun", "box": "A box"}, "look": "three", "right": "fert", "wrong": "The plant takes in nutrients from the fertilizer.", "then": {"do": "feed", "say": "Fertilizer."}},
+  {"name": "fresh", "set": {"a": {"sun": true, "water": true, "fertilizer": true}, "b": {"sun": false, "water": true, "fertilizer": false}}, "at": "grown", "ask": "Plant A had fertilizer and sun. Plant B had no fertilizer and stood in the shade. A grew better. Was it the fertilizer?", "choices": {"cant": "You can't know, two things were different", "yes": "Yes, it was the fertilizer", "nof": "No, it was the pot"}, "right": "cant", "wrong": "Same sun, same water, same warmth. Only the fertilizer is different.", "then": {"do": "compare", "say": "You can't know. Two things were different."}}
+ ],
+ "later": {
+  "ask": "What does fertilizer give a plant, and what can it not replace?",
+  "answer": [["Nutrients.", "What it gives"], ["It can't replace sunlight or water.", "What it cannot replace"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

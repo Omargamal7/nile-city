@@ -1,0 +1,24 @@
+{
+ "order": 408, "subject": "ma", "title": "What if there is not enough to take away?", "label": "Break a bigger piece",
+ "source": "Text MA08 in handoff/explanations/maths-grade-5-term-1.md. Lessons 1.8 and 1.10 · P37–47 (Book: 0.2 − 0.05 and 4.14 − 3.09) · A15, A18",
+ "listen": "Break one bigger piece into ten smaller ones. Then take away.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"yes": "Yes", "no": "No", "swap": "0.37", "two": "0.04", "swapf": "0.96", "keep": "1.84"},
+ "scene": "tenth-bars",
+ "steps": [
+  {"name": "guess", "set": {"big": 1}, "at": "bars", "ask": "You have 1 tenth. You must take away 9 hundredths. Can you?", "choices": {"yes": "Yes", "no": "No"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"big": 1, "cut": 1}, "tap": {"thing": "bar", "ask": "Tap the bar to break it."}, "do": "break", "say": "One tenth is the same as ten hundredths."},
+  {"name": "show2", "set": {"big": 1, "cut": 1, "take": 9}, "do": "take", "say": "Now you can take nine away, and one hundredth is left."},
+  {"name": "go1", "set": {"big": 2, "cut": 1, "take": 5}, "do": "run", "say": "One tenth is left, and five hundredths. That is 0.15."},
+  {"name": "go2", "scene": "columns-minus", "set": {"a": "0.2", "b": "0.05"}, "do": "fill", "say": "Write 0.2 as 0.20. Now you can see the hundredths."},
+  {"name": "go3", "set": {"big": 5, "cut": 5, "take": 24, "unit": "hundredth"}, "do": "run", "say": "Change both to thousandths. Fifty take away twenty-four is twenty-six."},
+  {"name": "go4", "scene": "columns", "set": {"a": "0.026", "b": "0.024"}, "do": "add", "say": "Add it back. If you get the first number, it is right.", "next": "Use it"},
+  {"name": "use", "scene": "columns-minus", "set": {"a": "0.3", "b": "0.07"}, "at": "lined", "ask": "0.3 − 0.07 = ?", "choices": {"r": "0.23", "swap": "0.37", "two": "0.04"}, "look": "three", "right": "r", "wrong": "Write 0.2 as 0.20. Now you can see the hundredths.", "then": {"do": "subtract", "say": "0.23"}},
+  {"name": "fresh", "scene": "columns-minus", "set": {"a": "1.4", "b": "0.56"}, "at": "lined", "ask": "1.4 − 0.56 = ?", "choices": {"rf": "0.84", "swapf": "0.96", "keep": "1.84"}, "look": "three", "right": "rf", "wrong": "One tenth is the same as ten hundredths.", "then": {"do": "subtract", "say": "0.84"}}
+ ],
+ "later": {
+  "ask": "4.14 − 3.09 = ? Explain what you had to break.",
+  "answer": [["1.05.", "The answer"], ["One tenth became ten hundredths.", "What you broke"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

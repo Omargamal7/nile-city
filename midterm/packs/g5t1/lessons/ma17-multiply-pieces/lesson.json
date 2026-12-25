@@ -1,0 +1,23 @@
+{
+ "order": 417, "subject": "ma", "title": "How do you multiply in pieces?", "label": "Cut the rectangle",
+ "source": "Text MA17 in handoff/explanations/maths-grade-5-term-1.md. Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32",
+ "listen": "Cut a big rectangle into easy pieces and add them.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"places": "Into 200 and 6, and into 40 and 5", "sixty": "Into 200 and 60, and into 40 and 5", "half": "2,012", "tens": "3,220", "halff": "312", "addf": "372"},
+ "scene": "area-cut",
+ "steps": [
+  {"name": "guess", "set": {"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"]}, "at": "whole", "ask": "A floor is 206 tiles long and 45 tiles wide. How would you cut it into easy parts?", "choices": {"places": "Into 200 and 6, and into 40 and 5", "sixty": "Into 200 and 60, and into 40 and 5"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"]}, "tap": {"thing": "floor", "ask": "Tap the floor to cut it."}, "do": "cut", "say": "Split each number by its places."},
+  {"name": "show2", "set": {"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"], "total": "9,270"}, "do": "fill", "say": "Multiply every part, then add them all."},
+  {"name": "go1", "set": {"w": "9", "h": "8", "cutW": ["5", "4"], "cutH": ["8"], "look": "dots", "total": "72"}, "do": "run", "say": "Cut it anywhere you like. The number of dots doesn't change."},
+  {"name": "go2", "set": {"w": "234", "h": "27", "cutW": ["200", "30", "4"], "cutH": ["20", "7"], "total": "6,318"}, "do": "run", "say": "Three parts times two parts makes six boxes. Fill every box."},
+  {"name": "go3", "set": {"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"], "wrongW": "260"}, "do": "overlay", "say": "His floor is too big. The zero in 206 means: no tens.", "next": "Use it"},
+  {"name": "use", "set": {"w": "104", "h": "23", "cutW": ["100", "4"], "cutH": ["20", "3"], "total": "2,392"}, "at": "whole", "ask": "104 × 23 = ?", "choices": {"r": "2,392", "half": "2,012", "tens": "3,220"}, "look": "three", "right": "r", "wrong": "Multiply every part, then add them all.", "then": {"do": "run", "say": "2,000 + 300 + 80 + 12 = 2,392"}},
+  {"name": "fresh", "set": {"w": "36", "h": "12", "cutW": ["30", "6"], "cutH": ["10", "2"], "total": "432"}, "at": "whole", "ask": "36 × 12 = ?", "choices": {"rf": "432", "halff": "312", "addf": "372"}, "look": "three", "right": "rf", "wrong": "Multiply every part, then add them all.", "then": {"do": "run", "say": "300 + 60 + 60 + 12 = 432"}}
+ ],
+ "later": {
+  "ask": "215 × 14 = ? Draw the rectangle.",
+  "answer": [["3,010", "The answer"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

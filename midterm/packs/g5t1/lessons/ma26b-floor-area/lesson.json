@@ -1,0 +1,22 @@
+{
+ "order": 426.5, "subject": "ma", "title": "How big is a floor of 1.3 by 6.8?", "label": "Cut at the whole numbers",
+ "source": "Text MA26b in handoff/explanations/maths-grade-5-term-1.md. Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47–48",
+ "listen": "Cut the rectangle at the whole numbers and add the parts.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"more": "More", "less": "Less", "two": "20.12", "noparts": "22.4", "twof": "2.2", "threef": "3.3"},
+ "scene": "area-cut",
+ "steps": [
+  {"name": "guess", "set": {"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"]}, "at": "whole", "ask": "A floor is 1.3 meters by 6.8 meters. Is it more or less than 6.8 square meters?", "choices": {"more": "More", "less": "Less"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"], "total": "8.84"}, "tap": {"thing": "floor", "ask": "Tap the floor to cut it."}, "do": "run", "say": "Four easy parts, then add them. It is more than 6.8, because 1.3 is more than one."},
+  {"name": "go1", "set": {"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"], "total": "8.84", "names": true}, "do": "fill", "say": "Big times big first. The small corner comes last."},
+  {"name": "go2", "scene": "sum-lines", "set": {"lines": ["6.00", "0.80", "1.80", "0.24", "8.84"], "align": "point"}, "do": "reveal", "say": "Write the zeros, so the places stand under each other."},
+  {"name": "go3", "scene": "estimate", "set": {"a": "1.3", "b": "6.8", "op": "×", "near": ["1", "7"], "about": "7", "exact": "8.84", "wrong": "432"}, "do": "check", "say": "Seven and 8.84 are not far apart. 432 would be nonsense.", "next": "Use it"},
+  {"name": "use", "set": {"w": "5.6", "h": "4.2", "cutW": ["5", "0.6"], "cutH": ["4", "0.2"], "total": "23.52"}, "at": "whole", "ask": "4.2 × 5.6 = ?", "choices": {"r": "23.52", "two": "20.12", "noparts": "22.4"}, "look": "three", "right": "r", "wrong": "Four easy parts, then add them.", "then": {"do": "run", "say": "20 + 2.4 + 1 + 0.12 = 23.52"}},
+  {"name": "fresh", "set": {"w": "2.5", "h": "1.4", "cutW": ["2", "0.5"], "cutH": ["1", "0.4"], "total": "3.5"}, "at": "whole", "ask": "2.5 × 1.4 = ?", "choices": {"rf": "3.5", "twof": "2.2", "threef": "3.3"}, "look": "three", "right": "rf", "wrong": "Four easy parts, then add them.", "then": {"do": "run", "say": "2 + 0.8 + 0.5 + 0.2 = 3.5"}}
+ ],
+ "later": {
+  "ask": "5.7 × 9.1 = ? Draw the four parts.",
+  "answer": [["45 + 0.5 + 6.3 + 0.07 = 51.87", "The answer"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

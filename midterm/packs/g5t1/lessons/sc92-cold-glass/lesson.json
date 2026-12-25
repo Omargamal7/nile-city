@@ -1,0 +1,24 @@
+{
+ "order": 392, "subject": "sc", "title": "Why is a cold glass wet outside?", "label": "Condensation",
+ "source": "Text S9-2 in handoff/explanations/science-grade-5-term-1.md. M95, M97 · A56–57",
+ "listen": "Air holds water you can't see. When it gets cold, it turns back into drops.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"leak": "Yes, it leaked", "air": "No, the water came from somewhere else", "through": "Water came through the glass", "leaks": "The can from the fridge leaks"},
+ "scene": "cold-glass",
+ "steps": [
+  {"name": "guess", "set": {"count": 1}, "at": "wet", "ask": "A closed glass of ice has drops on the outside. Did it leak?", "choices": {"leak": "Yes, it leaked", "air": "No, the water came from somewhere else"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"count": 1}, "tap": {"thing": "level", "ask": "Tap the water level to mark it."}, "do": "mark", "say": "The glass did not leak."},
+  {"name": "show2", "set": {"count": 1}, "do": "time", "say": "Water vapor in the air touched the cold glass and turned into water."},
+  {"name": "go1", "do": "time", "say": "Both stand in the same air. Only the cold glass gets wet."},
+  {"name": "go2", "set": {"count": 1}, "do": "join", "say": "Remember the vapor you couldn't see? Here it comes back."},
+  {"name": "go3", "set": {"count": 1}, "do": "arrows", "say": "Warm it, and water becomes vapor. Cool it, and vapor becomes water."},
+  {"name": "go4", "scene": "desert-night", "do": "night", "say": "The desert gets cold at night. Then drops form on the plants, and small animals drink them.", "next": "Use it"},
+  {"name": "use", "set": {"count": 1, "thing": "window"}, "at": "wet", "ask": "On a cold morning the window is foggy inside. Why?", "choices": {"vapor": "Water vapor in the room cooled on the glass", "through": "Water came through the glass"}, "right": "vapor", "wrong": "Water vapor in the air touched the cold glass and turned into water.", "then": {"do": "join", "say": "Water vapor in the room cooled on the cold glass."}},
+  {"name": "fresh", "set": {"thing": "can"}, "at": "wet", "ask": "A can from the fridge gets wet. A can from the cupboard stays dry. Why?", "choices": {"cold": "Only the cold can cools the vapor in the air", "leaks": "The can from the fridge leaks"}, "right": "cold", "wrong": "Both stand in the same air. Only the cold glass gets wet.", "then": {"do": "join", "say": "Only the cold can cools the vapor in the air into drops."}}
+ ],
+ "later": {
+  "ask": "What is the difference between evaporation and condensation?",
+  "answer": [["Evaporation: water becomes vapor.", "Evaporation"], ["Condensation: vapor cools and becomes water.", "Condensation"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

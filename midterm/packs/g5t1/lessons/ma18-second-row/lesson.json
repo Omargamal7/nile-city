@@ -1,0 +1,23 @@
+{
+ "order": 418, "subject": "ma", "title": "Why does the second row end in zero?", "label": "The second row",
+ "source": "Text MA18 in handoff/explanations/maths-grade-5-term-1.md. Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35",
+ "listen": "In 45 × 37, the 3 means 30. So the second row is 45 × 30.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"thirty": "30", "three": "3", "nozero": "208 and 156", "swap": "1,560 and 1,040", "nozerof": "340 and 136"},
+ "scene": "written-times",
+ "steps": [
+  {"name": "guess", "set": {"a": "45", "b": "37"}, "at": "start", "ask": "45 × 37. First we do 45 × 7. What does the 3 stand for?", "choices": {"thirty": "30", "three": "3"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"a": "45", "b": "37"}, "tap": {"thing": "digit", "ask": "Tap the 3 to open it."}, "do": "second", "say": "The three is thirty, so the second row ends in zero."},
+  {"name": "show2", "set": {"a": "45", "b": "37"}, "do": "add", "say": "Then add both rows."},
+  {"name": "go1", "scene": "area-cut", "set": {"w": "45", "h": "37", "cutW": ["40", "5"], "cutH": ["30", "7"], "total": "1,665"}, "do": "rows", "say": "It is the same as the boxes. The rows only save space."},
+  {"name": "go2", "scene": "estimate", "set": {"a": "45", "b": "37", "op": "×", "near": ["50", "40"], "about": "2,000", "exact": "1,665"}, "do": "check", "say": "Estimate first. Then you know if 1,665 makes sense."},
+  {"name": "go3", "set": {"a": "357", "b": "36", "wrong": "10,521"}, "do": "fix", "say": "He mixed up the small carried numbers. Do each row slowly, then add.", "next": "Use it"},
+  {"name": "use", "set": {"a": "52", "b": "34"}, "at": "start", "ask": "52 × 34 = ? What are the two rows?", "choices": {"r": "208 and 1,560", "nozero": "208 and 156", "swap": "1,560 and 1,040"}, "right": "r", "wrong": "The three is thirty, so the second row ends in zero.", "then": {"do": "run", "say": "208 and 1,560. Together 1,768."}},
+  {"name": "fresh", "set": {"a": "68", "b": "25"}, "at": "start", "ask": "68 × 25 = ?", "choices": {"rf": "340 and 1,360", "nozerof": "340 and 136"}, "right": "rf", "wrong": "The three is thirty, so the second row ends in zero.", "then": {"do": "run", "say": "340 and 1,360. Together 1,700."}}
+ ],
+ "later": {
+  "ask": "123 × 41 = ? Why does the second row end in zero?",
+  "answer": [["5,043.", "The answer"], ["The 4 means 40.", "Why the zero"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

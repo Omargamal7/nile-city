@@ -1,0 +1,23 @@
+{
+ "order": 402, "subject": "ma", "title": "What does × 10 really do?", "label": "The digits move",
+ "source": "Text MA02 in handoff/explanations/maths-grade-5-term-1.md. Lesson 1.2 · P15–17 (Book: 6.5 × 10, 57 ÷ 10) · A6",
+ "listen": "The point stays. The digits move one place.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"yes": "Yes, 6.50", "no": "No, something else", "zero": "0.840", "far": "84", "wrongway": "206", "lost": "2.6"},
+ "scene": "place-chart",
+ "steps": [
+  {"name": "guess", "set": {"n": "6.5"}, "at": "placed", "ask": "What is 6.5 × 10? Is it 6.50?", "choices": {"yes": "Yes, 6.50", "no": "No, something else"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "set": {"n": "6.5", "by": 1}, "tap": {"thing": "key", "ask": "Tap × 10."}, "do": "step", "say": "Times ten moves every digit one place to the left."},
+  {"name": "show2", "set": {"n": "6.5", "by": 1}, "do": "worth", "say": "Each digit is now worth ten times more."},
+  {"name": "go1", "set": {"n": "57", "by": 1}, "do": "worth", "say": "The five was fifty, now it is five hundred. Every digit is worth ten times more."},
+  {"name": "go2", "set": {"n": "3,615", "by": 1}, "tap": {"thing": "key", "ask": "Tap × 10."}, "do": "step", "say": "Here you do see a new zero. It only fills the empty place."},
+  {"name": "go3", "set": {"n": "57", "by": -1}, "tap": {"thing": "key", "ask": "Tap ÷ 10."}, "do": "step", "say": "Dividing by ten goes the other way. Each digit is worth ten times less.", "next": "Use it"},
+  {"name": "use", "set": {"n": "0.84", "by": 1}, "at": "placed", "ask": "0.84 × 10 = ?", "choices": {"r": "8.4", "zero": "0.840", "far": "84"}, "look": "three", "right": "r", "wrong": "Times ten moves every digit one place to the left.", "then": {"do": "step", "say": "8.4"}},
+  {"name": "fresh", "set": {"n": "20.6", "by": -1}, "at": "placed", "ask": "20.6 ÷ 10 = ?", "choices": {"rf": "2.06", "wrongway": "206", "lost": "2.6"}, "look": "three", "right": "rf", "wrong": "Dividing by ten goes the other way. Each digit is worth ten times less.", "then": {"do": "step", "say": "2.06"}}
+ ],
+ "later": {
+  "ask": "What are 7.3 × 10 and 7.3 ÷ 10? Why is 7.30 wrong?",
+  "answer": [["73 and 0.73.", "Both answers"], ["A zero at the end of a decimal changes nothing.", "Why 7.30 is wrong"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

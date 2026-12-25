@@ -1,0 +1,23 @@
+{
+ "order": 405, "subject": "ma", "title": "Which side is closer?", "label": "Go to the nearest one",
+ "source": "Text MA05 in handoff/explanations/maths-grade-5-term-1.md. Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up",
+ "listen": "Rounding means going to the nearest one.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"up": "To 51", "down": "To 50", "upt": "3.6", "cut": "3", "upf": "147.8", "whole": "148"},
+ "scene": "number-line",
+ "steps": [
+  {"name": "guess", "set": {"from": "50", "to": "51", "points": ["50.90"]}, "at": "empty", "ask": "A lake is 50.90 square kilometers. Is that closer to 50 or to 51?", "choices": {"up": "To 51", "down": "To 50"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"from": "50", "to": "51", "points": ["50.90"], "middle": true}, "tap": {"thing": "ball", "ask": "Tap the number to drop it."}, "do": "round", "say": "Find the middle. Past the middle, go up. Before the middle, go down."},
+  {"name": "go1", "set": {"from": "50", "to": "51", "points": ["50.90"]}, "do": "zoom", "say": "First ask: round to what? That tells you which two numbers it lies between."},
+  {"name": "go2", "set": {"from": "1.27", "to": "1.28", "points": ["1.277"], "middle": true}, "do": "round", "say": "It is past the middle, so it goes up to 1.28."},
+  {"name": "go3", "set": {"from": "1.27", "to": "1.28", "points": ["1.277"], "middle": true}, "do": "digit", "say": "The next digit tells you the same thing. It shows which side of the middle you are on."},
+  {"name": "go4", "set": {"from": "7", "to": "8", "points": ["7.5"], "middle": true}, "do": "round", "say": "Exactly in the middle? Then we go up.", "next": "Use it"},
+  {"name": "use", "set": {"from": "3.5", "to": "3.6", "points": ["3.54"], "middle": true}, "at": "empty", "ask": "Round 3.54 to the nearest tenth.", "choices": {"r": "3.5", "upt": "3.6", "cut": "3"}, "look": "three", "right": "r", "wrong": "Find the middle. Past the middle, go up. Before the middle, go down.", "then": {"do": "round", "say": "3.5. The middle is 3.55, and 3.54 is before it."}},
+  {"name": "fresh", "set": {"from": "147.7", "to": "147.8", "points": ["147.72"], "middle": true}, "at": "empty", "ask": "Round 147.72 to the nearest tenth.", "choices": {"rf": "147.7", "upf": "147.8", "whole": "148"}, "look": "three", "right": "rf", "wrong": "Find the middle. Past the middle, go up. Before the middle, go down.", "then": {"do": "round", "say": "147.7. The middle is 147.75."}}
+ ],
+ "later": {
+  "ask": "Round 73.255 to the nearest hundredth. How do you know?",
+  "answer": [["73.26.", "The answer"], ["It is exactly in the middle, so it goes up.", "How you know"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

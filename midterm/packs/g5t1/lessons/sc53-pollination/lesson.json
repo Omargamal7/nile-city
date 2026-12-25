@@ -1,0 +1,24 @@
+{
+ "order": 353, "subject": "sc", "title": "Why does a fruit grow?", "label": "From pollen to fruit",
+ "source": "Text S5-3 in handoff/explanations/science-grade-5-term-1.md. M61–63 · A35–36",
+ "listen": "In the luffa: no pollen, no fruit.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"pollen": "The one with pollen", "without": "The one without pollen", "bothg": "Both", "grow": "They all grow luffas", "yes": "Yes"},
+ "scene": "luffa-bags",
+ "steps": [
+  {"name": "guess", "at": "bagged", "ask": "Two female flowers, both inside bags. We put pollen on one. Which one grows a fruit?", "choices": {"pollen": "The one with pollen", "without": "The one without pollen", "bothg": "Both"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "brush", "ask": "Tap the pollen to bring it."}, "do": "pollen", "say": "Pollen on the pistil is called pollination."},
+  {"name": "show2", "do": "days", "say": "In the luffa, the base then becomes a fruit with seeds inside."},
+  {"name": "go1", "tap": {"thing": "bag", "ask": "Tap the bag to put it on."}, "do": "bag", "say": "The bag keeps the bees out. So we decide which flower gets pollen."},
+  {"name": "go2", "tap": {"thing": "bag", "ask": "Tap the bag to close it."}, "do": "close", "say": "Both flowers have a bag again. Only the pollen was different."},
+  {"name": "go3", "scene": "bee-visit", "do": "carry", "say": "Bugs like bees do this job. They carry the pollen from flower to flower."},
+  {"name": "go4", "scene": "plant-year", "do": "open", "say": "Inside the fruit are seeds. They grow into new plants.", "next": "Use it"},
+  {"name": "use", "scene": "bee-visit", "set": {"bees": false}, "at": "start", "ask": "A luffa garden has many flowers, but no bees come and nobody brings pollen. What happens to the female flowers?", "choices": {"fall": "They turn yellow and fall off", "grow": "They all grow luffas"}, "right": "fall", "wrong": "Pollen on the pistil is called pollination. In the luffa, the base then becomes a fruit with seeds inside.", "then": {"do": "days", "say": "They turn yellow and fall off. No luffas grow."}},
+  {"name": "fresh", "scene": "bee-visit", "set": {"to": "male"}, "at": "start", "ask": "Someone puts pollen on another male flower. Will a luffa grow there?", "choices": {"no": "No", "yes": "Yes"}, "right": "no", "wrong": "Pollen on the pistil is called pollination.", "then": {"do": "days", "say": "No. The pollen must reach the pistil of a female flower."}}
+ ],
+ "later": {
+  "ask": "Tell the way from a luffa flower to its seeds.",
+  "answer": [["Pollen reaches the pistil, the base swells into a fruit, seeds are made inside.", "The way"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "order": 403, "subject": "ma", "title": "Can one number have two names?", "label": "One number, many pieces",
+ "source": "Text MA03 in handoff/explanations/maths-grade-5-term-1.md. Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7",
+ "listen": "You can break a number into different pieces. The number stays the same.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"both": "Both are right", "tahani": "Only Tahani", "samir": "Only Samir", "places": "10 + 2 + 4 + 2", "swap": "10 + 2 + 0.04 + 0.2", "tenths": "5 + 0.8", "eight": "5 + 8"},
+ "scene": "tenth-bars",
+ "steps": [
+  {"name": "guess", "set": {"ones": 16, "big": 3}, "at": "bars", "ask": "Tahani says 16.3 is sixteen and three tenths. Samir says sixteen and thirty hundredths. Who is right?", "choices": {"both": "Both are right", "tahani": "Only Tahani", "samir": "Only Samir"}, "free": true, "next": "Let me see"},
+  {"name": "show", "set": {"ones": 16, "big": 3, "cut": 3}, "tap": {"thing": "bar", "ask": "Tap the bars to cut them."}, "do": "break", "say": "Both are right. Three tenths and thirty hundredths are the same amount."},
+  {"name": "go1", "scene": "number-parts", "set": {"n": "34.527", "parts": ["30", "4", "0.5", "0.02", "0.007"]}, "tap": {"thing": "box", "ask": "Tap the number to open it."}, "do": "open", "say": "This is the expanded form. Every digit shows what it is worth."},
+  {"name": "go2", "scene": "number-parts", "set": {"n": "34.527", "parts": ["34", "0.5", "0.027"], "next": ["34", "0.527"]}, "do": "recut", "say": "You can cut it in different places. Put it together, and it is the same number."},
+  {"name": "go3", "scene": "tenth-square", "set": {"squares": [{"cols": 3}, {"boxes": 30}]}, "do": "shade", "say": "Three big strips or thirty small boxes. It is the same amount.", "next": "Use it"},
+  {"name": "use", "scene": "number-parts", "set": {"n": "12.42", "parts": ["10", "2", "0.4", "0.02"]}, "at": "whole", "ask": "Build 12.42 from its pieces.", "choices": {"r": "10 + 2 + 0.4 + 0.02", "places": "10 + 2 + 4 + 2", "swap": "10 + 2 + 0.04 + 0.2"}, "right": "r", "wrong": "This is the expanded form. Every digit shows what it is worth.", "then": {"do": "open", "say": "10 + 2 + 0.4 + 0.02"}},
+  {"name": "fresh", "scene": "number-parts", "set": {"n": "5.08", "parts": ["5", "0.08"]}, "at": "whole", "ask": "Build 5.08 from its pieces.", "choices": {"rf": "5 + 0.08", "tenths": "5 + 0.8", "eight": "5 + 8"}, "look": "three", "right": "rf", "wrong": "This is the expanded form. Every digit shows what it is worth.", "then": {"do": "open", "say": "5 + 0.08. There are no tenths."}}
+ ],
+ "later": {
+  "ask": "Say 4.7 in two ways.",
+  "answer": [["Four and seven tenths, or four and seventy hundredths.", "Two names"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

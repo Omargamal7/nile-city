@@ -1,0 +1,23 @@
+{
+ "order": 401, "subject": "ma", "title": "How small is a thousandth?", "label": "Ten times smaller",
+ "source": "Text MA01 in handoff/explanations/maths-grade-5-term-1.md. Lesson 1.1 · P11 (Book: 0.875 and 1.27) · A5",
+ "listen": "Each place to the right is ten times smaller.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"less": "Less than one kilogram", "more": "More than one kilogram", "hundredths": "6 hundredths", "thousands": "6 thousand", "two": "The 2", "nine": "The 9"},
+ "scene": "zoom-blocks",
+ "steps": [
+  {"name": "guess", "scene": "label-scale", "set": {"items": ["0.875 kg"]}, "at": "weighed", "ask": "A heron weighs 0.875 kilograms. Is that more or less than one kilogram?", "choices": {"less": "Less than one kilogram", "more": "More than one kilogram"}, "free": true, "next": "Let me see"},
+  {"name": "show1", "tap": {"thing": "block", "ask": "Tap the block to cut it."}, "do": "cut", "say": "Every cut makes ten smaller pieces."},
+  {"name": "show2", "set": {"n": "0.875"}, "do": "light", "say": "So 0.875 is 8 tenths, 7 hundredths and 5 thousandths."},
+  {"name": "go1", "scene": "place-chart", "set": {"n": "0.875"}, "do": "name", "say": "The first place after the point is tenths. Then come hundredths, then thousandths."},
+  {"name": "go2", "tap": {"thing": "block", "ask": "Tap the small pieces to join them."}, "do": "join", "say": "Ten small ones always make one bigger one."},
+  {"name": "go3", "scene": "label-scale", "set": {"items": ["0.65 kg", "1.27 kg", "0.875 kg"], "limit": "1 kg"}, "do": "weigh", "say": "Only one of them is heavier than a kilogram. Look at the ones place.", "next": "Use it"},
+  {"name": "use", "scene": "place-chart", "set": {"n": "3.406"}, "at": "bare", "ask": "In 3.406, what does the 6 mean?", "choices": {"thousandths": "6 thousandths", "hundredths": "6 hundredths", "thousands": "6 thousand"}, "right": "thousandths", "wrong": "The first place after the point is tenths. Then come hundredths, then thousandths.", "then": {"do": "name", "say": "6 thousandths."}},
+  {"name": "fresh", "scene": "place-chart", "set": {"n": "0.259"}, "at": "bare", "ask": "In 0.259, which digit shows the hundredths?", "choices": {"five": "The 5", "two": "The 2", "nine": "The 9"}, "look": "three", "right": "five", "wrong": "The first place after the point is tenths. Then come hundredths, then thousandths.", "then": {"do": "name", "say": "The 5."}}
+ ],
+ "later": {
+  "ask": "Write the number with 2 ones, 4 tenths and 9 thousandths.",
+  "answer": [["2.409.", "The number"], ["The hundredths place gets a 0.", "The empty place"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}

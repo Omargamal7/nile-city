@@ -1,0 +1,22 @@
+{
+ "order": 321, "subject": "sc", "title": "What happens to a plant in one year?", "label": "The yearly cycle",
+ "source": "Text S2-1 in handoff/explanations/science-grade-5-term-1.md. M21, M25 · A11–12",
+ "listen": "A plant grows when it is warm. It withers when it is cold, but it leaves seeds for the next year.",
+ "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
+ "names": {"end": "Yes, it is the end", "not": "No, something is left", "nothing": "Nothing, the plant is finished", "leaves": "More leaves, with nothing inside", "sproutf": "A sprout, with a flower inside"},
+ "scene": "plant-year",
+ "steps": [
+  {"name": "guess", "set": {"wheel": false}, "at": "dry", "ask": "This luffa plant is brown and dry in winter. Is that the end?", "choices": {"end": "Yes, it is the end", "not": "No, something is left"}, "free": true, "next": "Let me see"},
+  {"name": "show", "tap": {"thing": "wheel", "ask": "Tap the wheel to turn it."}, "do": "year", "say": "The plant withers in the cold. But its seeds wait for the next warm season."},
+  {"name": "go1", "set": {"thermometer": true}, "do": "weather", "say": "Warm weather makes it grow. Cold weather makes it stop."},
+  {"name": "go2", "tap": {"thing": "fruit", "ask": "Tap the dry fruit to open it."}, "do": "open", "say": "A plant doesn't just dry up and end. It leaves seeds, and the cycle starts again."},
+  {"name": "go3", "set": {"plant": "tomato"}, "do": "year", "say": "Other plants have a yearly cycle too. Look for the same steps.", "next": "Use it"},
+  {"name": "use", "set": {"plant": "pumpkin", "wheel": false}, "at": "soil", "ask": "A pumpkin plant dried up in winter. Its seeds are still in the soil. What can happen when it gets warm?", "choices": {"sprout": "The seeds sprout, and new plants grow", "nothing": "Nothing, the plant is finished"}, "right": "sprout", "wrong": "The plant withers in the cold. But its seeds wait for the next warm season.", "then": {"do": "sprout", "say": "The seeds sprout, and new plants grow."}},
+  {"name": "fresh", "set": {"wheel": false}, "at": "flower", "ask": "A plant has open flowers but no fruit yet. What comes next, and what will be inside?", "choices": {"fruit": "The fruit, with seeds inside", "leaves": "More leaves, with nothing inside", "sproutf": "A sprout, with a flower inside"}, "right": "fruit", "wrong": "Other plants have a yearly cycle too. Look for the same steps.", "then": {"do": "fruit", "say": "The fruit, with seeds inside."}}
+ ],
+ "later": {
+  "ask": "Tell the whole year of a plant, from seed to seed.",
+  "answer": [["Seed, sprout, stem and leaves, flower, fruit, withering, new seeds.", "From seed to seed"]],
+  "source": "Our own question, from the approved explanation."
+ }
+}
