@@ -1,7 +1,7 @@
 {
  "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), review (drawn, waits for the reviewer), done (merged). This file is the only place that says who draws what. Only the integration owner (Claude) edits it. Animators edit only their own scene files. base: the commit on main that all packages start from. owner: who draws the package. reviewer: somebody other than the owner, named before the drawing starts. first: the hardest scene of the package. It is drawn and reviewed before any other scene of the package begins. first_review: empty until the reviewer has passed it, then the link to that review. framework.md has the rules, check.py enforces them.",
- "base": "",
- "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "77c0766"},
+ "base": "92aafb6ce6b3f9738e97ba48848eed2f75b04fab",
+ "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "77c0766e8d7b3541d327b09c580caaa1468be452"},
  "packages": {
   "body": {"name": "Bones and muscles", "subject": "sc", "owner": "", "reviewer": "", "first": "arm-muscles", "why_first": "Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies.", "first_review": "", "branch": "scenes/body"},
   "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "", "reviewer": "", "first": "seed-cups", "why_first": "Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly.", "first_review": "", "branch": "scenes/seeds"},

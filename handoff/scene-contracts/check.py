@@ -177,7 +177,7 @@ def write():
     out.insert(3,f'{total} short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.');out.insert(4,'')
     (here/'new-words.md').write_text('\n'.join(out))
     ready=[n for n in SC if SC[n]['status']!='done']
-    out=['# What waits for what','','Made by `check.py write`. Do not edit here.','','## Work packages','','| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Reviewer | First scene | First review |','|---|---|---|---|---|---|---|---|---|---|']
+    out=['# What waits for what','','Made by `check.py write`. Do not edit here.','',f"**The common base of all packages:** commit `{REG['base'] or 'not named yet'}` on `main`.",'','## Work packages','','| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Reviewer | First scene | First review |','|---|---|---|---|---|---|---|---|---|---|']
     home={i:{SC[n]['package'] for n in live(i)} for i in LES}
     for p,q in REG['packages'].items():
         c=[SC[n] for n in SC if SC[n]['package']==p];own=[i for i in LES if home[i]=={p}]
