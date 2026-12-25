@@ -7,7 +7,7 @@ You draw the moving scenes of Stories, bars and measures (`stories`) for Nile Ci
 | Repository | https://github.com/Omargamal7/nile-city |
 | Start every branch from | `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` |
 | Branch for `stories` | `scenes/stories` |
-| **Draw now, alone** | **`bars`** |
+| **Passed by both reviewers, waits for the merge** | **`bars`** |
 | Reviewed by | Claude and Dot. Both must pass it |
 
 ## Now: `bars`
@@ -53,7 +53,7 @@ midterm/scenes/fit-bar.js   midterm/scenes/fit-bar.css
 midterm/scenes/wire-share.js   midterm/scenes/wire-share.css
 ```
 
-Until `bars` has passed, only its own two files.
+In each package only the two files of its first scene, until that scene has passed both reviews.
 
 **Not yours:** every `lesson.json`, the short texts, narration and sounds, `scienceKit.js`, `mathsKit.js`, the engine, `registry.json`, built pages, `MANIFEST.csv` and all other scenes. Put helpers into your own scene file. If something there must change, write it in the pull request; Claude does it.
 

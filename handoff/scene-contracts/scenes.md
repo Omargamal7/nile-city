@@ -337,7 +337,7 @@ A bean seed, large, and the young plant that comes out of it.
 
 One or two cups with seeds on cotton, seen from the side so that water, seeds and air can be seen. Letters A and B on the cups.
 
-**Status:** ready · **Lessons:** sc32, sc33, sc34
+**Status:** review · **Lessons:** sc32, sc33, sc34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -351,7 +351,7 @@ One or two cups with seeds on cotton, seen from the side so that water, seeds an
 | `before` | The cups as they are before he changes anything: same seeds, same place, no water, box or fridge yet. |
 | `ready` | The cups with everything that their settings say. Nothing has sprouted. |
 | `after` | Some days later. A cup has sprouted only if it had water that is not over the seeds, air and warmth. |
-| `listed` | As ready, with a list on both cups: seed, water, air, place, light. Equal rows are quiet, different rows are lit. One lit row: the frame is green. Two or more: red. |
+| `listed` | As ready, with a list on both cups: seed, water, air, place, light. Equal rows are quiet, different rows are lit. The water row compares only whether a cup has water: wet and deep are both yes, dry is no. So wet beside deep lights only the air row. One lit row: the frame is green. Two or more: red. |
 | `flooded` | Water stands over the seeds. A warning sign is on the cup. |
 | `drowned` | Days later under water: nothing has sprouted. |
 | `rescued` | The seeds lie on wet cotton: water below, air above. |
@@ -1573,7 +1573,7 @@ A small plant in the desert.
 
 One landscape: sea on one side, sky, mountains and land, a river back to the sea. One drop with a face or a glow can be followed.
 
-**Status:** ready · **Lessons:** sc93
+**Status:** review · **Lessons:** sc93
 
 | State | The complete picture |
 |---|---|
@@ -1858,7 +1858,7 @@ Two numbers, one above the other, points in line, in columns.
 
 Taking away on paper: two decimals with the points in line.
 
-**Status:** ready · **Lessons:** ma08
+**Status:** review · **Lessons:** ma08
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2515,7 +2515,7 @@ A table with two columns, in and out, and a rule machine between them.
 
 Bar models: one or two long bars, to scale, with small pictures of the story.
 
-**Status:** ready · **Lessons:** ma09, ma10, ma11, ma12, ma23, ma29
+**Status:** review · **Lessons:** ma09, ma10, ma11, ma12, ma23, ma29
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3236,7 +3236,7 @@ One line for one number: its factors on the left up to it, its multiples on the 
 
 A rectangle (a floor of tiles, or dots) that is cut into parts.
 
-**Status:** ready · **Lessons:** ma17, ma18, ma25, ma26b
+**Status:** review · **Lessons:** ma17, ma18, ma25, ma26b
 
 | Setting | Usual value | Means |
 |---|---|---|
