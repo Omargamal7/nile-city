@@ -12,9 +12,10 @@
  const grad=(id,a,b)=>`<linearGradient id="area-cut-${id}" x2=".18" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`,u=id=>`url(#area-cut-${id})`;
  const colors=[['#bce8df','#4f998f'],['#f5d5a2','#bb8751'],['#b5d9f1','#658ba9'],['#e5c3d1','#aa7894'],['#dce4a8','#8b9e59'],['#c3c4ef','#8587be']];
  function fit(parts,extent,min){
-  let a=parts.map(num),lo=0,hi=extent/a.reduce((x,y)=>x+y,0);
-  for(let i=0;i<40;i++){let m=(lo+hi)/2;if(a.reduce((x,y)=>x+Math.max(min,y*m),0)>extent)hi=m;else lo=m}
-  return a.map(v=>Math.max(min,v*lo));
+  const a=parts.map(num),total=a.reduce((x,y)=>x+y,0),small=Math.min(...a),n=a.length;
+  if(small*extent/total>=min||total===n*small)return a.map(v=>v*extent/total);
+  // Affine enlargement: only the minimum needed for labels, never equalize unequal parts.
+  return a.map(v=>min+(extent-n*min)*(v-small)/(total-n*small));
  }
  function layout(s){
   let w=num(s.w),h=num(s.h),wrong=num(s.wrongW)||w,ratio=Math.max(1,wrong/w),scale=Math.min(388/Math.max(w,wrong),154/h);
