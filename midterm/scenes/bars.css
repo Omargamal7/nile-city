@@ -1,0 +1,2 @@
+.S-bars button.pkPiece{background:transparent;border:0;box-shadow:none;padding:0;min-width:0;min-height:0}
+.S-bars .pkPiece+.pkBack{pointer-events:none}
