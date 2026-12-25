@@ -8,7 +8,7 @@ You draw the moving scenes of Weather, water and winter (`weather`) and Flowers 
 | Start every branch from | `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` |
 | Branch for `weather` | `scenes/weather` |
 | Branch for `flowers` | `scenes/flowers` |
-| **Draw now, alone** | **`water-cycle`** |
+| **Passed by both reviewers, waits for the merge** | **`water-cycle`** |
 | Reviewed by | Claude and Duet. Both must pass it |
 
 ## Now: `water-cycle`
@@ -61,7 +61,7 @@ midterm/scenes/slide-prep.js   midterm/scenes/slide-prep.css
 midterm/scenes/microscope-view.js   midterm/scenes/microscope-view.css
 ```
 
-Until `water-cycle` has passed, only its own two files.
+In each package only the two files of its first scene, until that scene has passed both reviews.
 
 **Not yours:** every `lesson.json`, the short texts, narration and sounds, `scienceKit.js`, `mathsKit.js`, the engine, `registry.json`, built pages, `MANIFEST.csv` and all other scenes. Put helpers into your own scene file. If something there must change, write it in the pull request; Claude does it.
 

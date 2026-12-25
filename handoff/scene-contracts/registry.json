@@ -4,11 +4,16 @@
  "animators": {
   "Helium": {"tool": "Antigravity", "packages": ["weather", "flowers"]},
   "Duet": {"tool": "Duet", "packages": ["seeds", "life"]},
-  "Dot": {"tool": "Dot", "packages": ["numbers", "lines"]},
-  "GPT-6.2": {"tool": "GPT-6.2", "packages": ["areas", "body"]},
+  "Dot": {"tool": "Dot", "packages": ["numbers", "areas", "lines"]},
+  "GPT-6.2": {"tool": "GPT-6.2", "packages": ["body"]},
   "Gemini": {"tool": "Gemini chat", "packages": ["stories"]}
  },
- "reviews": {},
+ "reviews": {
+  "bars": {"Claude": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443", "Dot": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320"},
+  "water-cycle": {"Claude": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624", "Duet": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905"},
+  "columns-minus": {"Claude": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303", "Duet": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954"},
+  "area-cut": {"Claude": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524", "Duet": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134"}
+ },
  "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "77c0766e8d7b3541d327b09c580caaa1468be452"},
  "packages": {
   "body": {"name": "Bones and muscles", "subject": "sc", "owner": "GPT-6.2", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude"]}, "first": "arm-muscles", "why_first": "Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies.", "branch": "scenes/body"},
@@ -19,7 +24,7 @@
   "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "columns-minus", "why_first": "Breaking a bigger piece into ten: the same place where the first version of columns lost pieces.", "branch": "scenes/numbers"},
   "lines": {"name": "Number lines and written maths", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "estimate", "why_first": "Six lessons and ten settings: numbers of any length, four signs, and the exact answer only at the end.", "branch": "scenes/lines"},
   "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "Gemini", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude"]}, "first": "bars", "why_first": "Six lessons and nine settings. Every bar must be to scale with any numbers.", "branch": "scenes/stories"},
-  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "GPT-6.2", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude"]}, "first": "area-cut", "why_first": "Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size.", "branch": "scenes/areas"},
+  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "area-cut", "why_first": "Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size.", "branch": "scenes/areas-dot"},
   "pilot": {"name": "The five pilot scenes", "subject": "both", "owner": "", "branch": "antigravity/science-maths-dot-v2"}
  },
  "scenes": {
@@ -188,7 +193,7 @@
    "facts": ["The embryo becomes root, stem and leaves. The two halves (cotyledons) hold starch.", "The question about the worm shows split with embryo: false."]
   },
   "seed-cups": {
-   "package": "seeds", "status": "ready", "needs": [],
+   "package": "seeds", "status": "review", "needs": [],
    "shows": "One or two cups with seeds on cotton, seen from the side so that water, seeds and air can be seen. Letters A and B on the cups.",
    "set": {
     "count": {"default": 2, "means": "1 or 2 cups. With 1 only cup A is there"},
@@ -200,7 +205,7 @@
     "before": "The cups as they are before he changes anything: same seeds, same place, no water, box or fridge yet.",
     "ready": "The cups with everything that their settings say. Nothing has sprouted.",
     "after": "Some days later. A cup has sprouted only if it had water that is not over the seeds, air and warmth.",
-    "listed": "As ready, with a list on both cups: seed, water, air, place, light. Equal rows are quiet, different rows are lit. One lit row: the frame is green. Two or more: red.",
+    "listed": "As ready, with a list on both cups: seed, water, air, place, light. Equal rows are quiet, different rows are lit. The water row compares only whether a cup has water: wet and deep are both yes, dry is no. So wet beside deep lights only the air row. One lit row: the frame is green. Two or more: red.",
     "flooded": "Water stands over the seeds. A warning sign is on the cup.",
     "drowned": "Days later under water: nothing has sprouted.",
     "rescued": "The seeds lie on wet cotton: water below, air above.",
@@ -827,7 +832,7 @@
    "facts": []
   },
   "water-cycle": {
-   "package": "weather", "status": "ready", "needs": [],
+   "package": "weather", "status": "review", "needs": [],
    "shows": "One landscape: sea on one side, sky, mountains and land, a river back to the sea. One drop with a face or a glow can be followed.",
    "set": {},
    "states": {
@@ -961,7 +966,7 @@
    "facts": ["An empty place counts as 0.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
   },
   "columns-minus": {
-   "package": "numbers", "status": "ready", "needs": [],
+   "package": "numbers", "status": "review", "needs": [],
    "shows": "Taking away on paper: two decimals with the points in line.",
    "set": {
     "a": {"default": "0.2", "means": "Upper number, the bigger one"},
@@ -1236,7 +1241,7 @@
    "facts": ["`rows` must not show the rule. The direction in to out is always clear."]
   },
   "bars": {
-   "package": "stories", "status": "ready", "needs": [],
+   "package": "stories", "status": "review", "needs": [],
    "shows": "Bar models: one or two long bars, to scale, with small pictures of the story.",
    "set": {
     "kind": {"default": "compare", "means": "join: parts lie end to end. compare: one bar under the other, the gap is the question. left: a part goes away from a whole. steps: one bar for each step"},
@@ -1587,7 +1592,7 @@
    "facts": []
   },
   "area-cut": {
-   "package": "areas", "status": "ready", "needs": [],
+   "package": "areas", "status": "review", "needs": [],
    "shows": "A rectangle (a floor of tiles, or dots) that is cut into parts.",
    "set": {
     "w": {"default": "206", "means": "The width"},

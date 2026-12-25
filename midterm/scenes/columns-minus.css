@@ -1,0 +1,2 @@
+/* Fine mathematical labels must not inherit the old lesson illustration outline. */
+.S-columns-minus svg text {stroke:none;stroke-width:0;paint-order:normal}
