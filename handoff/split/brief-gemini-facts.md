@@ -1,5 +1,7 @@
 # Brief for Gemini: is every explanation true?
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 After each answer the games show the child why it is right, in English and Arabic. You check those explanations against his school books. You fix nothing. Text work only; you need no pictures.
 
 **Yours:** `handoff/built/facts.md` and the report `handoff/built/gemini-2.md`. Nothing else.

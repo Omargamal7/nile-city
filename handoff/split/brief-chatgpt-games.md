@@ -1,5 +1,7 @@
 # Brief for ChatGPT: three games
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 You bring three existing games of a learning game up to a new standard. The games work; what is missing is a layout that fits a phone, sound, nothing that gives the answer away, and pictures that show why an answer is right.
 
 **Yours:** `midterm/games/plural-crafting.html`, `midterm/games/spot-the-foul.html`, `midterm/games/era-draft-league.html`. Nothing else, except your report.

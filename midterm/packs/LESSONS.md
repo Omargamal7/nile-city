@@ -29,8 +29,8 @@ The id is the folder name up to the first dash. Every voice key starts with the 
 
 ## The words
 - A school question is copied from the sheet, letter by letter (`midterm/packs/g5t1/Social-Studies.pdf`, `midterm/packs/g5t1/Arabic.pdf`).
-- A school answer for Social Studies is copied from the printed key, `midterm/packs/g5t1/Social-Studies-Key.pdf`, same page number. `midterm/packs/g5t1/bank/ss*.json` sometimes words it differently: **the key wins**. Look at the page as a picture (`pdftoppm -r 100 -f 5 -l 5 -png …`), because text taken out of these PDFs can be broken.
-- Facts come from the Ministry book. If the book, the sheet and the key disagree, do not choose. Write it in `notes.md` under “Doubts”.
+- A school answer for Social Studies is copied from the printed key, `midterm/packs/g5t1/Social-Studies-Key.pdf`, same page number. `midterm/packs/g5t1/bank/ss*.json` sometimes words it differently: **the key wins**, unless the key itself is wrong and exactly one answer is certainly right. Then use the right one and say why in `notes.md` (owner, 25 December). Look at the page as a picture (`pdftoppm -r 100 -f 5 -l 5 -png …`), because text taken out of these PDFs can be broken.
+- Facts come from the Ministry book. If the book, the sheet and the key disagree and no answer is certain, do not choose: mark nothing, and write it in `notes.md` under “Doubts”. Nothing waits for a teacher.
 - **Never invent Arabic.** Every Arabic word on the screen or in `ar.txt` stands in the sheet, the key or the book, and `notes.md` says where (file and page). Leave vowel marks out if the source has none. Claude adds them before recording, and an adult listens. In Social Studies the owner said that vowel marks matter little: never hold a lesson back over them.
 - Weather is a short time (a day, a week, a month). Climate is a long time (a season, a year). Never write “many years”.
 
@@ -100,4 +100,4 @@ python3 midterm/qa/lessontest.py ss01 pictures
 ```
 Needs Python Playwright and a Chromium (`CHROMIUM=/path/to/chrome`). It plays the lesson right and wrong on five screen sizes, checks the size of every button and text, and saves a picture of every step in `midterm/qa/pictures/`. **Look at the pictures.** The check cannot see an ugly or a wrong drawing.
 
-Never commit `Nile-City-Two-Lessons.html`, `MANIFEST.csv`, `midterm/build/` or recordings. Before each commit: `git checkout -- Nile-City-Two-Lessons.html MANIFEST.csv midterm/build`.
+Never commit `Nile-City-Two-Lessons.html`, `MANIFEST.csv`, `midterm/build/` or recordings. Before each commit look at `git status`, then add only your own folder by its name: `git add midterm/packs/g5t1/lessons/ss01-location`. Never `git add -A` or `git commit -a`, and never throw away a change that you did not make yourself.

@@ -1,15 +1,15 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 24 December 2026: all 37 lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 26).
+For an agent who has never seen the conversation. Updated on 25 December 2026: all 37 Arabic and Social Studies lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 26). The work now is Science and Maths: see “Exact next step”.
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Who holds which branch: the table below.
 
 ## Goal
-The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
+Steps 1 to 3 and 5 are done; they are kept as the owner's order of 23 December. The learner is about ten, thinks in English and is weak in school Arabic. The owner's order (23 December):
 1. Build the Arabic pair lesson, المثنى. **Built. The owner approved the Arabic on 23 December.**
 2. Build the weather and climate lesson, الطقس والمناخ, and correct the six places that say “many years” or miss the key's words. **Built on 23 December, all of it.**
-3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, **shared between Claude, Antigravity and ChatGPT as `handoff/split/the-split.md` says.** **All 37 built.** No stop for the child's trial, no stop between lessons.**
+3. Then straight on to the other lessons of both revision sheets, in the order of `handoff/lessons-list.md`, shared between Claude, Antigravity and ChatGPT. **All 37 built.** No stop for the child's trial, no stop between lessons.
 4. The child tries the lessons when the owner arranges it. What it shows is corrected in all of them.
 5. **The games stage, open since 23 December, 21:33 Cairo.** A lesson with a matching game opens it at its own questions. The games are repaired and show why an answer is right. Missions, a clubhouse and a block garden reward him.
 
@@ -44,6 +44,10 @@ The learner is about ten, thinks in English and is weak in school Arabic. The ow
 6. **Science and Maths explanations are written, not built.** 28 for Science, 36 for Maths, checked against the books on 24 December: `handoff/games-plan/grade-5-science-explanation-plan.md` and `grade-5-math-explanation-plan.md`. The text for the child, one explanation for each lesson and as long as the idea needs, is in `handoff/explanations/`. It names no game. The app can hold them. How to build one: “Science and Maths: English only” in `midterm/packs/LESSONS.md`, with a small model lesson that the tests play. Cloud numbers are never marked until the teacher has answered. **Lessons and animations are apart** (owner, 25 December, 00:18 Cairo): words in `lesson.json`, pictures in `midterm/scenes/`, see its README. Claude writes the words, Antigravity the scenes (24 December, 23:50), first two lessons as a style test: `handoff/split/brief-antigravity-science-maths.md`. Claude then checks them against the books and records the voices. Open: which cloud numbers the school accepts (end of the Science plan).
 
 ## Exact next step
+**Science and Maths (25 December).** There are 66 explanations: 29 for Science and 37 for Maths. (The plans count 28 and 36 topics; S5-2 and MA26 have two parts each.) Two of them, `sc91` and `ma07`, were drawn as a style test. The other 64 still need their scenes. The rules, the packages, who draws what and what waits for what: `handoff/scene-contracts/README.md`. The reference is pull request 26. **Drawing starts only when the owner says so.**
+
+**Arabic, Social Studies and the games:**
+
 The review list of 24 December is finished: `handoff/review/check-decisions.md`, fourth round, says what was changed, what was not real and what was left out. **Don't start another review.** `git log` says the rest.
 
 1. **Done on 23 December:** the tests of all lessons, the full check of the game (543 tasks, 15 games, every recording), Checkpoint 23, and both rounds of findings (`handoff/review/check-decisions.md`).
@@ -67,20 +71,23 @@ The review list of 24 December is finished: `handoff/review/check-decisions.md`,
 | `chatgpt/…` (three, deleted on 24 December) | ChatGPT | Finished and joined. First drafts of the 12 texts: `handoff/drafts/`. Findings: `handoff/checks/` |
 | `gemini/…` (three, deleted on 24 December) | Gemini | Finished and joined. Findings: `handoff/checks-texts/` and `handoff/built/facts.md` |
 
+**Open pull requests that are easy to misread (25 December):** 21 to 26 are six versions of the same five pilot scenes, not six pieces of work. The owner chose 26; never join another one on top of it. 19 holds vowel marks for the voice, which an adult checks; it has nothing to do with the scenes. 20 repairs the engine for a piece with several movements in a row; the scene contracts are written so that no new scene needs it.
+
 The drafts, findings and plan are history. The lessons and games were corrected after them: what was changed is in `review/check-decisions.md`. Never copy a lesson from a draft.
 
 ## The owner's rules
 - **The owner's go for the games** came on 23 December, 21:33 Cairo, and at 21:38: “you can take any decision you want, since it's gonna be on a branch”. The Arabic question bank and Exam Mode stay as they are.
 - **Stop before each new stage** (not between the lessons: the owner lifted that on 23 December), and whenever the next work needs a different level. Say: the next stage, the effort level it needs, Ultracode on or off, and why in one sentence. The owner switches it, then says continue.
-- **Three tools, never the same file** (23 December): `handoff/split/the-split.md`. Claude itself works as one agent in one thread. For more, say how many, which effort level and why, and wait for a yes.
+- **Several tools, never the same file.** For the scenes: `handoff/scene-contracts/README.md`. Claude itself works as one agent in one thread. For more, say how many, which effort level and why, and wait for a yes.
 - **Merging into `main`:** on 24 December, 02:11 Cairo, the owner said for the review list: “you don't need to stop for me for a review, just merge”. Later work: ask again. A new Arabic wording always waits for his yes.
 - **Save findings and decisions at once,** with the reason. After a usage limit, continue from the saved files.
 - **Check-in after each finished step, and before and after each workflow:** Done, On track? (against `ROADMAP.md`), Doubts, Need from me. If something is off track, stop and ask.
-- **A ZIP after each finished piece:** next is `Nile-City-Checkpoint-26.zip`. Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
-- **The explanations:** pure explanation before the games, never a 16th game. The core idea in 3 screens or fewer and about 2 minutes. Animated, and every movement teaches. The Arabic grows step by step. They lead to him writing the school answer. The school question and the next-day check come after the game. Cut what does not teach the one idea.
-- **He must never get stuck.** Two fresh tasks at most. Then the answer with its reason, the door opens, and it is saved as “with help”. Tapping without thinking never counts as “alone”.
+- **A ZIP after each finished piece:** take the next number that `CHECKPOINTS.md` does not list (27 on 25 December). Never overwrite one. Pack the full source and the playable game. Parts under 20 MB. Test that it opens. Send it with its SHA-256 and two lines: what is new, what is next. List it in `CHECKPOINTS.md`.
+- **The explanations for Arabic and Social Studies:** pure explanation before the games, never a 16th game. The core idea in 3 screens or fewer and about 2 minutes. Animated, and every movement teaches. The Arabic grows step by step. They lead to him writing the school answer. The school question and the next-day check come after the game. Cut what does not teach the one idea.
+- **The explanations for Science and Maths** follow their own rules: English only, as many steps as the idea needs, no school question and no exam page. Only Try and Fresh are marked, and there is one Fresh, not two. See “Science and Maths: English only” in `midterm/packs/LESSONS.md`.
+- **He must never get stuck.** Two fresh tasks at most in the pair lesson, one in all others. Then the answer with its reason, the door opens, and it is saved as “with help”. Tapping without thinking never counts as “alone”.
 - **Only the games pay.** No coins in lessons or Exam Mode. Nothing he has can be lost, no chance boxes, no deadlines.
-- **Sources, in order:** the revision sheet and its key, then the Ministry book, then the answer guide as support only. Never add the guide's questions to Exam Mode. If they disagree, list it and ask. Never choose silently.
+- **Sources, in order:** the revision sheet and its key, then the Ministry book, then the answer guide as support only. Never add the guide's questions to Exam Mode. **If a key is wrong and exactly one answer is certainly right, use the right one** and write the reason down (owner, 25 December). If no answer is certain, the question stays unmarked. Never choose silently, and never leave work waiting for a teacher.
 - **Weather and climate:** weather is a short time (a day, a week or a month). Climate is a long time (a season or a year). Teach “short time” and “long time” in the sheet's wording. Never mark “a season or a year” as wrong. Keep the wall. Never say climate must be “many years”. Say the longer we record, the clearer the pattern. Match Weather's definition stays.
 - **His devices:** Nothing Phone 2, Lenovo Tab M10 HD (2nd Gen), one more 10-inch tablet (model to come) and a MacBook Air 6,2 that runs Linux. Android and Linux only, in Chrome. No macOS, Safari, iPhone or iPad.
 - **The door opens the matching part of the game.** From the menu he plays the whole game.

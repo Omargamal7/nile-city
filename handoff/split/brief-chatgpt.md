@@ -1,5 +1,7 @@
 # Your job: write the explanations for the 12 Arabic reading texts
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 This is for Nile City, a learning game for a Grade 5 revision in Egypt. You write **words only**. No code, no game changes. Claude checks your drafts against the revision sheet and builds the lessons from them. Two other tools work on other parts at the same time, so stay inside your own files.
 
 ## Hard limits

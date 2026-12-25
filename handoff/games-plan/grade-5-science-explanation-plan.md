@@ -1,7 +1,7 @@
 # Nile City — Grade Five Science, Term 1 explanation plan
 **Design handoff, not implementation • Dec 24, 2026 • English • grounded in 28 mapped lessons**
 
-**Checked against the books on 24 December: see “What the check changed” at the end. Nothing is built. Antigravity builds from the finished texts (`handoff/split/brief-antigravity-science-maths.md`). The explanations for the child are in `handoff/explanations/`.**
+**Checked against the books on 24 December: see “What the check changed” at the end. This plan is evidence and history. The words that count are the finished explanations and the `lesson.json` files; the scenes follow `handoff/scene-contracts/README.md`. The explanations for the child are in `handoff/explanations/`.**
 
 **New cases:** the questions for the child (Try, Fresh, Another day) in `handoff/explanations/` win over the ones in this plan, because some here repeat the example that was just explained.
 

@@ -1,5 +1,7 @@
 # Your next job: check the finished lessons for mistakes
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 Your 12 Arabic drafts are in and checked, thank you. Claude is building them now. This job is different: you are the second pair of eyes for lessons that **you did not write**. You find mistakes and write them down. You do not fix anything.
 
 This is a check of facts, Arabic and answers. It is not a new design review: do not propose new storyboards, games or a new look.

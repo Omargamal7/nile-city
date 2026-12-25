@@ -14,7 +14,7 @@ python3 build.py
 
 This rebuilds both games. The flag `--verify-17` compares the release files with Checkpoint 17. It only fits that old version (commit `1e6aeac`). Open `midterm/build/index.html` for the full game. The smaller standalone file is regenerated at the root and copied to the same build folder. The full game includes Exam Mode, the 15 games, the clubhouse, three listening passages and all the lessons. The small game has separate local progress. It also holds the games that the lessons open, except Film Studio and Rescue Egypt, which need the full game.
 
-To iterate on the two lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py 26` using an unused number (`handoff/CHECKPOINTS.md` lists the used ones). This creates a player ZIP. Keep the editable source separately.
+To work on lessons only, run `python3 midterm/pilot_small.py` and open the root HTML. Despite its name, `Nile-City-Two-Lessons.html` holds every lesson that is ready. A Science or Maths lesson is ready when all its scenes are drawn; until then the build prints `waits for the scene …` and leaves it out without an error. To make a new numbered player release after testing both builds, update `midterm/build/Read-me.txt`, run `python3 build.py`, then run `python3 midterm/pilot_zip.py NUMBER` with the next number that `handoff/CHECKPOINTS.md` does not list. This creates a player ZIP. Keep the editable source separately.
 
 ## File guide
 
