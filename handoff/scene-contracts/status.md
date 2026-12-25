@@ -2,6 +2,8 @@
 
 Made by `check.py write`. Do not edit here.
 
+**The common base of all packages:** commit `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` on `main`.
+
 ## Work packages
 
 | Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Reviewer | First scene | First review |
