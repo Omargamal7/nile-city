@@ -220,9 +220,9 @@
   3. The cards 1, 2 and 3 go to their doors: not prime, prime and even, prime and odd. → “1 is not prime. 2 is prime, but it is even. So 3 is the smallest odd prime number.”
   4. He multiplies the blocks again: 2 × 2 × 2 × 3 = 24. → “Multiply all the blocks, and you get your number back.”
   5. He splits 20 and 75 the same way: 2 × 2 × 5 and 3 × 5 × 5. → “Start with any pair you see. The last blocks are always the same.”
-- **Try:** Split 18. → 2 × 3 × 3
-- **Fresh:** Split 42. → 2 × 3 × 7
-- **Another day:** Split 28. How do you know when to stop? → 2 × 2 × 7. Stop when every block is prime.
+- **Try:** What is the prime factorization of 18? Use only prime numbers. → 2 × 3 × 3
+- **Fresh:** What is the prime factorization of 42? Use only prime numbers. → 2 × 3 × 7
+- **Another day:** What is the prime factorization of 28? How do you know when to stop? → 2 × 2 × 7. Stop when every block is prime.
 - **Not this:** 1 is a prime number. It has only one factor, so it is not.
 - **School words:** prime, composite, factor, factor tree, prime factorization
 - **Source:** Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · step 3: November revision, question 7
@@ -310,7 +310,7 @@
   3. Ashraf in the book writes 10,521 in the second row of 357 × 36. He does it again: 357 × 3 = 1,071, then one zero: 10,710. → “He mixed up the small carried numbers. Do each row slowly, then add.”
   4. 46 × 38 in four boxes: 1,200, 320, 180 and 48. The 48 lights up. → “Three boxes end in zero. Only 6 times 8 has ones. It is 48, so the answer ends in 8.”
 - **Try:** 52 × 34 = ? What are the two rows? → 208 and 1,560. Together 1,768.
-- **Fresh:** 68 × 25 = ? → 340 and 1,360. Together 1,700.
+- **Fresh:** 68 × 25 = ? What are the two rows? → 340 and 1,360. Together 1,700.
 - **Another day:** 123 × 41 = ? Why does the second row end in zero? → 5,043. The 4 means 40.
 - **Not this:** The second row is 45 × 3 = 135.
 - **School words:** standard algorithm, product, estimate

@@ -13,11 +13,11 @@
   {"name": "go3", "scene": "sort-cards", "set": {"cards": ["1", "2", "3"], "boxes": ["not prime", "prime and even", "prime and odd"], "into": [0, 1, 2]}, "do": "sort", "say": "1 is not prime. 2 is prime, but it is even. So 3 is the smallest odd prime number."},
   {"name": "go4", "set": {"trees": [{"n": 24, "first": [4, 6]}]}, "do": "multiply", "say": "Multiply all the blocks, and you get your number back."},
   {"name": "go5", "set": {"trees": [{"n": 20, "first": [2, 10]}, {"n": 75, "first": [3, 25]}]}, "do": "split", "say": "Start with any pair you see. The last blocks are always the same.", "next": "Use it"},
-  {"name": "use", "set": {"trees": [{"n": 18, "first": [2, 9]}]}, "at": "root", "ask": "Split 18.", "choices": {"r": "2 × 3 × 3", "early": "2 × 9", "one": "1 × 2 × 9"}, "look": "three", "right": "r", "wrong": "Split until every block is prime.", "then": {"do": "split", "say": "2 × 3 × 3"}},
-  {"name": "fresh", "set": {"trees": [{"n": 42, "first": [6, 7]}]}, "at": "root", "ask": "Split 42.", "choices": {"rf": "2 × 3 × 7", "earlyf": "6 × 7", "onef": "2 × 21"}, "look": "three", "right": "rf", "wrong": "Split until every block is prime.", "then": {"do": "split", "say": "2 × 3 × 7"}}
+  {"name": "use", "set": {"trees": [{"n": 18, "first": [2, 9]}]}, "at": "root", "ask": "What is the prime factorization of 18? Use only prime numbers.", "choices": {"r": "2 × 3 × 3", "early": "2 × 9", "one": "1 × 2 × 9"}, "look": "three", "right": "r", "wrong": "Split until every block is prime.", "then": {"do": "split", "say": "2 × 3 × 3"}},
+  {"name": "fresh", "set": {"trees": [{"n": 42, "first": [6, 7]}]}, "at": "root", "ask": "What is the prime factorization of 42? Use only prime numbers.", "choices": {"rf": "2 × 3 × 7", "earlyf": "6 × 7", "onef": "2 × 21"}, "look": "three", "right": "rf", "wrong": "Split until every block is prime.", "then": {"do": "split", "say": "2 × 3 × 7"}}
  ],
  "later": {
-  "ask": "Split 28. How do you know when to stop?",
+  "ask": "What is the prime factorization of 28? How do you know when to stop?",
   "answer": [["2 × 2 × 7.", "The blocks"], ["Stop when every block is prime.", "When to stop"]],
   "source": "Our own question, from the approved explanation."
  }

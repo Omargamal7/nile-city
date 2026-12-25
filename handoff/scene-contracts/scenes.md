@@ -3111,8 +3111,8 @@ One or two factor trees made of blocks.
 - 1 is never a block.
 
 **The picture must not give these answers away:**
-- `root` with `{"trees": [{"n": 18, "first": [2, 9]}]}` (ma13 use): Split 18. → 2 × 3 × 3
-- `root` with `{"trees": [{"n": 42, "first": [6, 7]}]}` (ma13 fresh): Split 42. → 2 × 3 × 7
+- `root` with `{"trees": [{"n": 18, "first": [2, 9]}]}` (ma13 use): What is the prime factorization of 18? Use only prime numbers. → 2 × 3 × 3
+- `root` with `{"trees": [{"n": 42, "first": [6, 7]}]}` (ma13 fresh): What is the prime factorization of 42? Use only prime numbers. → 2 × 3 × 7
 - `root` with `{"trees": [{"n": 18, "first": [2, 9]}, {"n": 24, "first": [4, 6]}]}` (ma14 use): GCF of 18 and 24? → 6
 - `root` with `{"trees": [{"n": 15, "first": [3, 5]}, {"n": 25, "first": [5, 5]}]}` (ma14 fresh): GCF of 15 and 25? → 5
 
@@ -3398,7 +3398,7 @@ Long multiplication on paper, two rows and a sum.
 
 **The picture must not give these answers away:**
 - `start` with `{"a": "52", "b": "34"}` (ma18 use): 52 × 34 = ? What are the two rows? → 208 and 1,560
-- `start` with `{"a": "68", "b": "25"}` (ma18 fresh): 68 × 25 = ? → 340 and 1,360
+- `start` with `{"a": "68", "b": "25"}` (ma18 fresh): 68 × 25 = ? What are the two rows? → 340 and 1,360
 
 **Mistakes to make look wrong, or at least never to suggest:**
 - ma18: The second row is 45 × 3 = 135.
@@ -3558,7 +3558,7 @@ A plus shape of tiles: one in the middle and four arms.
 
 A puddle on a training pitch.
 
-**Status:** pilot · **Lessons:** sc91, sc93 · **Needs:** Pull request 26 (Dot v2, the reference) merged by the owner
+**Status:** done · **Lessons:** sc91, sc93
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3593,7 +3593,7 @@ A puddle on a training pitch.
 
 One or two beakers with water.
 
-**Status:** pilot · **Lessons:** sc91 · **Needs:** Pull request 26 (Dot v2, the reference) merged by the owner
+**Status:** done · **Lessons:** sc91
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3630,7 +3630,7 @@ One or two beakers with water.
 
 Two wet towels in the shade.
 
-**Status:** pilot · **Lessons:** sc91 · **Needs:** Pull request 26 (Dot v2, the reference) merged by the owner
+**Status:** done · **Lessons:** sc91
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3661,7 +3661,7 @@ Two wet towels in the shade.
 
 Adding two decimals in columns.
 
-**Status:** pilot · **Lessons:** ma07, ma08 · **Needs:** Pull request 26 (Dot v2, the reference) merged by the owner; A fix by whoever joins pull request 26: its regrouping tray always draws just ten pieces. With 8 + 7 it must show all 15, move ten to the next column and leave 5
+**Status:** done · **Lessons:** ma07, ma08
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3679,13 +3679,13 @@ Adding two decimals in columns.
 |---|---|---|---|
 | `line` | `loose` → `lined` | 1.7 s | The lower number slides. |
 | `fill` | `lined` → `filled` | 1.7 s | Zeros drop in. |
-| `add` | `lined` → `added` | 8.8 s | From the right, ten pieces join and move one column to the left. |
+| `add` | `lined` → `added` | 11 s | From the right. A column that makes ten or more shows all its pieces; ten become one bigger piece and move one column to the left, the rest settles into the digit below. |
 
 **He taps:** `b` (The lower number)
 
 **Must be right:**
 - Where a column makes ten or more, the tray shows every piece of it, also the one that was carried in. Ten of them become one bigger piece in the next column. The rest stays in its own column and is the digit below. 2.58 + 1.67: 15 hundredths, ten move, 5 stay. 0.026 + 0.024: 10 thousandths, ten move, 0 stay.
-- The sum is right in Dot v2. Only the picture leaves out the pieces that stay.
+- midterm/qa/columnstest.py checks this with twelve sums. With movement switched off, the last picture keeps the first tray open: ten in a ring, and the rest.
 
 **The picture must not give these answers away:**
 - `lined` with `{"a": "2.58", "b": "1.67"}` (ma07 use): 2.58 plus 1.67. How much is it? → 4.25
@@ -3707,7 +3707,7 @@ Adding two decimals in columns.
 
 Squares of 100 boxes that add two amounts.
 
-**Status:** pilot · **Lessons:** ma07 · **Needs:** Pull request 26 (Dot v2, the reference) merged by the owner
+**Status:** done · **Lessons:** ma07
 
 | Setting | Usual value | Means |
 |---|---|---|

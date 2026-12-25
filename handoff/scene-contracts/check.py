@@ -2,6 +2,7 @@
 
   python3 handoff/scene-contracts/check.py              every check
   python3 handoff/scene-contracts/check.py write        the same, then writes scenes.md, lessons.md, new-words.md and status.md
+  python3 handoff/scene-contracts/check.py built sc31 sc32   are these lessons in the build? Without names: what is in it, and what each other lesson waits for
   python3 handoff/scene-contracts/check.py scene bean   an animator's own check: does midterm/scenes/bean.js keep its contract? (needs node)
 
 registry.json is the source for scenes, lesson.json for lessons. These .md files are made from them: never edit those by hand.
@@ -80,9 +81,31 @@ def contracts():
             if t in c['moves']:need(c['moves'][t]['from']==s['at'],where,'the question stands at',s['at'],'but',t,'starts at',c['moves'][t]['from'])
             if 'tap' in s:need(s['tap']['thing'] in c['things'],where,'has no thing',s['tap']['thing']);seen['things'].add(s['tap']['thing'])
             for k in st:need(k in c['set'],where,'has no setting',k);seen['set'].add(k)
-        if c['status']=='pilot':continue
+        if c['package']=='pilot':continue
         for k in seen:need(not set(c[k])-seen[k] or k=='set',n,'nobody uses',k,sorted(set(c[k])-seen[k]))
         need(USES[n],n,'is used by no lesson')
+
+def allocation():
+    """Who draws what: framework.md, "The rules that nobody skips"."""
+    for p,q in REG['packages'].items():
+        if p=='pilot':continue
+        mine={n:c for n,c in SC.items() if c['package']==p};begun=[n for n,c in mine.items() if c['status']!='ready']
+        need(q.get('first') in mine,p,'has no first scene of its own')
+        need(q['branch']=='scenes/'+p,p,'has another branch name')
+        for n,c in mine.items():need(c['status'] in ('ready','drawing','review','done'),n,'has the unknown status',c['status'])
+        if q['owner'] or begun:
+            need(q['owner'] and q['reviewer'],p,'is given out without an owner and a reviewer');need(q['owner'].strip().lower()!=q['reviewer'].strip().lower(),p,'is reviewed by its own owner')
+            need(re.fullmatch('[0-9a-f]{40}',REG['base']),'base must be a full commit before a package is given out')
+        if not q['first_review']:
+            need(not set(begun)-{q['first']},p,'may not go on: its first scene',q['first'],'has no review yet, but these have begun:',sorted(set(begun)-{q['first']}))
+            need(SC[q['first']]['status']!='done',q['first'],'is done without a review')
+        else:need(q['first_review'].startswith('https://github.com/'),p,'first_review must be the link to the review')
+def built(want):
+    sys.path.insert(0,str(root/'midterm'));from pilot_build import lesson_folders,lesson_id,SCENES
+    have={lesson_id(p) for p in lesson_folders()};todo={i:[n for n in live(i) if not (SCENES/(n+'.js')).exists()] for i in LES}
+    for i in want:need(i in LES,i,'is no lesson here');need(i in have,i,'is not in the build. It waits for:',', '.join(todo.get(i,[])))
+    print('In the build:',', '.join(i for i in LES if i in have),f'({sum(i in have for i in LES)} of {len(LES)})')
+    if not want:print('\n'.join(f'{i} waits for {", ".join(n)}' for i,n in todo.items() if n))
 
 # ---------- One finished scene against its contract
 NODE=r"""
@@ -120,7 +143,7 @@ def write():
     for p,q in REG['packages'].items():
         names=[n for n in SC if SC[n]['package']==p];out+=[f"## Package {p}: {q['name']} ({len(names)} scenes)",'']
         for n in names:
-            c=SC[n];ls=sorted({i for i,_,_ in USES[n]});src=sorted({LES[i][1]['source'].split('.md. ',1)[-1] for i in ls} if c['status']!='pilot' else {LES[i][1]['source'] for i in ls})
+            c=SC[n];ls=sorted({i for i,_,_ in USES[n]});src=sorted({LES[i][1]['source'].split('.md. ',1)[-1] for i in ls} if c['package']!='pilot' else {LES[i][1]['source'] for i in ls})
             out+=[f'### {n}','',c['shows'],'',f"**Status:** {c['status']} · **Lessons:** {', '.join(ls)}"+(f" · **Needs:** {'; '.join(c['needs'])}" if c['needs'] else ''),'']
             if c['set']:out+=['| Setting | Usual value | Means |','|---|---|---|']+[f"| `{k}` | `{cell(j(v['default']))}` | {cell(v['means'])} |" for k,v in c['set'].items()]+['']
             out+=['| State | The complete picture |','|---|---|']+[f'| `{k}` | {cell(v)} |' for k,v in c['states'].items()]+['']
@@ -153,27 +176,29 @@ def write():
         w=new_words(o);total+=len(w);out+=[f"## {i} · {o['title']}",'','| Step | What | Words |','|---|---|---|']+[f'| {a} | {b} | {cell(t)} |' for a,b,t in w]+['']
     out.insert(3,f'{total} short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.');out.insert(4,'')
     (here/'new-words.md').write_text('\n'.join(out))
-    ready=[n for n in SC if SC[n]['status']=='ready']
-    out=['# What waits for what','','Made by `check.py write`. Do not edit here.','','## Work packages','','| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner |','|---|---|---|---|---|---|---|']
+    ready=[n for n in SC if SC[n]['status']!='done']
+    out=['# What waits for what','','Made by `check.py write`. Do not edit here.','','## Work packages','','| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Reviewer | First scene | First review |','|---|---|---|---|---|---|---|---|---|---|']
     home={i:{SC[n]['package'] for n in live(i)} for i in LES}
     for p,q in REG['packages'].items():
         c=[SC[n] for n in SC if SC[n]['package']==p];own=[i for i in LES if home[i]=={p}]
-        out.append(f"| **{p}**: {q['name']} | {len(c)} | {sum(len(x['states']) for x in c)} | {sum(len(x['moves']) for x in c)} | {sum(m['ms'] for x in c for m in x['moves'].values())/1000:.0f} s | {len(own)}: {', '.join(own)} | {q['owner'] or 'free'} |")
-    c=[SC[n] for n in ready];out+=['',f"Ready to draw: {len(ready)} scenes, {sum(len(x['states']) for x in c)} states, {sum(len(x['moves']) for x in c)} movements.",'','## Lessons','','A lesson appears in the game by itself as soon as all its scenes are in `main`.','','| Lesson | Title | Scenes to draw | Packages | Also needs |','|---|---|---|---|---|']
+        out.append(f"| **{p}**: {q['name']} | {len(c)} | {sum(len(x['states']) for x in c)} | {sum(len(x['moves']) for x in c)} | {sum(m['ms'] for x in c for m in x['moves'].values())/1000:.0f} s | {len(own)}: {', '.join(own)} | "+('merged | the owner of the project |  |  |' if p=='pilot' else f"{q['owner'] or 'free'} | {q['reviewer'] or 'not named'} | `{q['first']}` | {'passed: '+q['first_review'] if q['first_review'] else 'not yet'} |"))
+    c=[SC[n] for n in ready];out+=['',f"To draw: {len(ready)} scenes, {sum(len(x['states']) for x in c)} states, {sum(len(x['moves']) for x in c)} movements.",'','## Lessons','','A lesson appears in the game by itself as soon as all its scenes are in `main`.','','| Lesson | Title | Scenes to draw | Packages | Already there |','|---|---|---|---|---|']
     for i,(d,o) in LES.items():
-        n=live(i);out.append(f"| {i} | {o['title']} | {', '.join('`'+x+'`' for x in n if SC[x]['status'] not in ('pilot','done')) or 'none'} | {', '.join(sorted(home[i]-{'pilot'})) or 'pilot'} | {', '.join('`'+x+'`, a pilot scene' for x in n if SC[x]['status']=='pilot')} |")
+        n=live(i);out.append(f"| {i} | {o['title']} | {', '.join('`'+x+'`' for x in n if SC[x]['status']!='done') or 'none'} | {', '.join(sorted(home[i]-{'pilot'})) or 'pilot'} | {', '.join('`'+x+'`' for x in n if SC[x]['status']=='done')} |")
+    out+=['','## The first scene of each package','','It is drawn, sent with a silent recording and reviewed before the package goes on ([framework.md](framework.md)).','','| Package | First scene | Why this one |','|---|---|---|']+[f"| {p} | `{q['first']}` | {q['why_first']} |" for p,q in REG['packages'].items() if p!='pilot']
     many=sorted(((len({i for i,_,_ in USES[n]}),n) for n in SC),reverse=True)
-    out+=['','## Scenes that several lessons share','','Draw these first in their package: they open the most lessons.','','| Scene | Package | Lessons |','|---|---|---|']+[f"| `{n}` | {SC[n]['package']} | {', '.join(sorted({i for i,_,_ in USES[n]}))} |" for k,n in many if k>1]+['']
+    out+=['','## Scenes that several lessons share','','After the first scene, draw these early in their package: they open the most lessons.','','| Scene | Package | Lessons |','|---|---|---|']+[f"| `{n}` | {SC[n]['package']} | {', '.join(sorted({i for i,_,_ in USES[n]}))} |" for k,n in many if k>1]+['']
     (here/'status.md').write_text('\n'.join(out))
     print('written: scenes.md, lessons.md, new-words.md, status.md')
 
 if __name__=='__main__':
     if sys.argv[1:2]==['scene']:finished(sys.argv[2])
+    elif sys.argv[1:2]==['built']:built(sys.argv[2:])
     else:
         for i,(d,o) in LES.items():
             if i not in PILOT:words(i,o)
         need(len(LES)==66 and len({text(o) for _,o in LES.values()})==66,'there must be one lesson for each of the 66 explanations, found',len(LES))
-        contracts()
+        contracts();allocation()
         if sys.argv[1:2]==['write'] and not bad:write()
         print(len(LES),'lessons,',len(SC),'scenes,',sum(map(len,USES.values())),'steps')
     if bad:print('\n'.join(bad));sys.exit(1)

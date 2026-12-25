@@ -4,26 +4,26 @@ Made by `check.py write`. Do not edit here.
 
 ## Work packages
 
-| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner |
-|---|---|---|---|---|---|---|
-| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | free |
-| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | free |
-| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | free |
-| **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | free |
-| **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | free |
-| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | free |
-| **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | free |
-| **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | free |
-| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | free |
-| **pilot**: The five pilot scenes | 5 | 14 | 11 | 57 s | 2: ma07, sc91 | free |
+| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Reviewer | First scene | First review |
+|---|---|---|---|---|---|---|---|---|---|
+| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | free | not named | `arm-muscles` | not yet |
+| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | free | not named | `seed-cups` | not yet |
+| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | free | not named | `microscope` | not yet |
+| **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | free | not named | `life-line` | not yet |
+| **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | free | not named | `water-cycle` | not yet |
+| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | free | not named | `columns-minus` | not yet |
+| **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | free | not named | `estimate` | not yet |
+| **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | free | not named | `bars` | not yet |
+| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | free | not named | `area-cut` | not yet |
+| **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | the owner of the project |  |  |
 
-Ready to draw: 78 scenes, 327 states, 244 movements.
+To draw: 78 scenes, 327 states, 244 movements.
 
 ## Lessons
 
 A lesson appears in the game by itself as soon as all its scenes are in `main`.
 
-| Lesson | Title | Scenes to draw | Packages | Also needs |
+| Lesson | Title | Scenes to draw | Packages | Already there |
 |---|---|---|---|---|
 | ma01 | How small is a thousandth? | `label-scale`, `place-chart`, `zoom-blocks` | numbers, stories |  |
 | ma02 | What does × 10 really do? | `place-chart` | numbers |  |
@@ -31,8 +31,8 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma04 | Which decimal is bigger? | `compare-columns`, `number-line` | lines, numbers |  |
 | ma05 | Which side is closer? | `equation-line`, `number-line` | lines |  |
 | ma06 | Can you guess before you count? | `estimate`, `number-line` | lines |  |
-| ma07 | How do you add decimals? | none | pilot | `columns`, a pilot scene, `hundred-squares`, a pilot scene |
-| ma08 | What if there is not enough to take away? | `columns-minus`, `tenth-bars` | numbers | `columns`, a pilot scene |
+| ma07 | How do you add decimals? | none | pilot | `columns`, `hundred-squares` |
+| ma08 | What if there is not enough to take away? | `columns-minus`, `tenth-bars` | numbers | `columns` |
 | ma09 | What does the story want? | `bars` | stories |  |
 | ma10 | What does “=” really mean? | `balance`, `bars`, `sort-cards` | lines, stories |  |
 | ma11 | What is hiding in the box? | `bars`, `equation-line` | lines, stories |  |
@@ -88,13 +88,29 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc81 | Is it sunny or cloudy? | `sky-eight` | weather |  |
 | sc82 | Which way are the clouds going? | `cloud-watch` | weather |  |
 | sc83 | How do we know tomorrow's weather? | `satellite` | weather |  |
-| sc91 | Where did the puddle go? | none | pilot | `beakers`, a pilot scene, `puddle`, a pilot scene, `towels`, a pilot scene |
+| sc91 | Where did the puddle go? | none | pilot | `beakers`, `puddle`, `towels` |
 | sc92 | Why is a cold glass wet outside? | `cold-glass`, `desert-night` | weather |  |
-| sc93 | Where does water travel? | `egypt-map`, `water-cycle` | weather | `puddle`, a pilot scene |
+| sc93 | Where does water travel? | `egypt-map`, `water-cycle` | weather | `puddle` |
+
+## The first scene of each package
+
+It is drawn, sent with a silent recording and reviewed before the package goes on ([framework.md](framework.md)).
+
+| Package | First scene | Why this one |
+|---|---|---|
+| body | `arm-muscles` | Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies. |
+| seeds | `seed-cups` | Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly. |
+| flowers | `microscope` | The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree. |
+| life | `life-line` | One and the same person must be recognised at five ages while he slides along the line. |
+| weather | `water-cycle` | Ten states in one landscape. One drop is followed all the way and never gets lost. |
+| numbers | `columns-minus` | Breaking a bigger piece into ten: the same place where the first version of columns lost pieces. |
+| lines | `estimate` | Six lessons and ten settings: numbers of any length, four signs, and the exact answer only at the end. |
+| stories | `bars` | Six lessons and nine settings. Every bar must be to scale with any numbers. |
+| areas | `area-cut` | Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size. |
 
 ## Scenes that several lessons share
 
-Draw these first in their package: they open the most lessons.
+After the first scene, draw these early in their package: they open the most lessons.
 
 | Scene | Package | Lessons |
 |---|---|---|

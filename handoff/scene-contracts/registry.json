@@ -1,17 +1,17 @@
 {
- "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), done (merged), pilot (drawn, waits for the merge). Only one person edits this file: whoever gives out the work. Animators edit only their own scene files. base: the commit on main that all packages start from, written in when the drawing starts. reviewer: somebody other than the owner of the package.",
+ "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), review (drawn, waits for the reviewer), done (merged). This file is the only place that says who draws what. Only the integration owner (Claude) edits it. Animators edit only their own scene files. base: the commit on main that all packages start from. owner: who draws the package. reviewer: somebody other than the owner, named before the drawing starts. first: the hardest scene of the package. It is drawn and reviewed before any other scene of the package begins. first_review: empty until the reviewer has passed it, then the link to that review. framework.md has the rules, check.py enforces them.",
  "base": "",
- "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "e921c0e1e869a1bd68dde523c77e07f130303091"},
+ "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "77c0766"},
  "packages": {
-  "body": {"name": "Bones and muscles", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/body"},
-  "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/seeds"},
-  "flowers": {"name": "Flowers and the microscope", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/flowers"},
-  "life": {"name": "People and animals", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/life"},
-  "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/weather"},
-  "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/numbers"},
-  "lines": {"name": "Number lines and written maths", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/lines"},
-  "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/stories"},
-  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/areas"},
+  "body": {"name": "Bones and muscles", "subject": "sc", "owner": "", "reviewer": "", "first": "arm-muscles", "why_first": "Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies.", "first_review": "", "branch": "scenes/body"},
+  "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "", "reviewer": "", "first": "seed-cups", "why_first": "Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly.", "first_review": "", "branch": "scenes/seeds"},
+  "flowers": {"name": "Flowers and the microscope", "subject": "sc", "owner": "", "reviewer": "", "first": "microscope", "why_first": "The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree.", "first_review": "", "branch": "scenes/flowers"},
+  "life": {"name": "People and animals", "subject": "sc", "owner": "", "reviewer": "", "first": "life-line", "why_first": "One and the same person must be recognised at five ages while he slides along the line.", "first_review": "", "branch": "scenes/life"},
+  "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "", "reviewer": "", "first": "water-cycle", "why_first": "Ten states in one landscape. One drop is followed all the way and never gets lost.", "first_review": "", "branch": "scenes/weather"},
+  "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "", "reviewer": "", "first": "columns-minus", "why_first": "Breaking a bigger piece into ten: the same place where the first version of columns lost pieces.", "first_review": "", "branch": "scenes/numbers"},
+  "lines": {"name": "Number lines and written maths", "subject": "ma", "owner": "", "reviewer": "", "first": "estimate", "why_first": "Six lessons and ten settings: numbers of any length, four signs, and the exact answer only at the end.", "first_review": "", "branch": "scenes/lines"},
+  "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "", "reviewer": "", "first": "bars", "why_first": "Six lessons and nine settings. Every bar must be to scale with any numbers.", "first_review": "", "branch": "scenes/stories"},
+  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "", "reviewer": "", "first": "area-cut", "why_first": "Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size.", "first_review": "", "branch": "scenes/areas"},
   "pilot": {"name": "The five pilot scenes", "subject": "both", "owner": "", "reviewer": "", "branch": "antigravity/science-maths-dot-v2"}
  },
  "scenes": {
@@ -1732,7 +1732,7 @@
    "facts": ["`three` must not show the next number or the rule."]
   },
   "puddle": {
-   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "package": "pilot", "status": "done", "needs": [],
    "shows": "A puddle on a training pitch.",
    "set": {
     "sun": {"default": false, "means": "The sun shines"},
@@ -1752,7 +1752,7 @@
    "facts": []
   },
   "beakers": {
-   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "package": "pilot", "status": "done", "needs": [],
    "shows": "One or two beakers with water.",
    "set": {
     "count": {"default": 2, "means": "1 or 2"},
@@ -1772,7 +1772,7 @@
    "facts": []
   },
   "towels": {
-   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "package": "pilot", "status": "done", "needs": [],
    "shows": "Two wet towels in the shade.",
    "set": {
     "left": {"default": "wind", "means": "wind or still"},
@@ -1789,7 +1789,7 @@
    "facts": []
   },
   "columns": {
-   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner", "A fix by whoever joins pull request 26: its regrouping tray always draws just ten pieces. With 8 + 7 it must show all 15, move ten to the next column and leave 5"],
+   "package": "pilot", "status": "done", "needs": [],
    "shows": "Adding two decimals in columns.",
    "set": {
     "a": {"default": "1.2", "means": "Upper number"},
@@ -1804,13 +1804,13 @@
    "moves": {
     "line": {"from": "loose", "to": "lined", "ms": 1700, "shows": "The lower number slides."},
     "fill": {"from": "lined", "to": "filled", "ms": 1700, "shows": "Zeros drop in."},
-    "add": {"from": "lined", "to": "added", "ms": 8800, "shows": "From the right, ten pieces join and move one column to the left."}
+    "add": {"from": "lined", "to": "added", "ms": 11000, "shows": "From the right. A column that makes ten or more shows all its pieces; ten become one bigger piece and move one column to the left, the rest settles into the digit below."}
    },
    "things": {"b": "The lower number"},
-   "facts": ["Where a column makes ten or more, the tray shows every piece of it, also the one that was carried in. Ten of them become one bigger piece in the next column. The rest stays in its own column and is the digit below. 2.58 + 1.67: 15 hundredths, ten move, 5 stay. 0.026 + 0.024: 10 thousandths, ten move, 0 stay.", "The sum is right in Dot v2. Only the picture leaves out the pieces that stay."]
+   "facts": ["Where a column makes ten or more, the tray shows every piece of it, also the one that was carried in. Ten of them become one bigger piece in the next column. The rest stays in its own column and is the digit below. 2.58 + 1.67: 15 hundredths, ten move, 5 stay. 0.026 + 0.024: 10 thousandths, ten move, 0 stay.", "midterm/qa/columnstest.py checks this with twelve sums. With movement switched off, the last picture keeps the first tray open: ten in a ring, and the rest."]
   },
   "hundred-squares": {
-   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "package": "pilot", "status": "done", "needs": [],
    "shows": "Squares of 100 boxes that add two amounts.",
    "set": {
     "a": {"default": 13, "means": "Hundredths, 0 to 100"},
