@@ -8,7 +8,7 @@ You draw the moving scenes of Seeds and plants (`seeds`) and People and animals 
 | Start every branch from | `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` |
 | Branch for `seeds` | `scenes/seeds` |
 | Branch for `life` | `scenes/life` |
-| **Drawn, in review** | **`seed-cups`** |
+| **Passed by both reviewers, waits for the merge** | **`seed-cups`** |
 | Reviewed by | Claude and Dot. Both must pass it |
 
 ## Now: `seed-cups`
