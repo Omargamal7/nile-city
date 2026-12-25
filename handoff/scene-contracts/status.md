@@ -4,20 +4,22 @@ Made by `check.py write`. Do not edit here.
 
 **The common base of all packages:** commit `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` on `main`.
 
+**Claude reviews every package.** Dot and Duet review each other, and the first scene of every package has one of them as its second reviewer. Nobody approves their own work.
+
 ## Work packages
 
-| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Reviewer | First scene | First review |
-|---|---|---|---|---|---|---|---|---|---|
-| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | free | not named | `arm-muscles` | not yet |
-| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | free | not named | `seed-cups` | not yet |
-| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | free | not named | `microscope` | not yet |
-| **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | free | not named | `life-line` | not yet |
-| **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | free | not named | `water-cycle` | not yet |
-| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | free | not named | `columns-minus` | not yet |
-| **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | free | not named | `estimate` | not yet |
-| **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | free | not named | `bars` | not yet |
-| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | free | not named | `area-cut` | not yet |
-| **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | the owner of the project |  |  |
+| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Branch | First scene | Its reviewers | Other scenes | First scene passed by |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Claude | nobody yet |
+| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Duet | `scenes/seeds` | `seed-cups` | Claude, Dot | Claude, Dot | nobody yet |
+| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Claude, Duet | Claude | nobody yet |
+| **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | Duet | `scenes/life` | `life-line` | Claude, Dot | Claude, Dot | nobody yet |
+| **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Helium | `scenes/weather` | `water-cycle` | Claude, Duet | Claude | nobody yet |
+| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Claude, Duet | nobody yet |
+| **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | Dot | `scenes/lines` | `estimate` | Claude, Duet | Claude, Duet | nobody yet |
+| **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | Gemini | `scenes/stories` | `bars` | Claude, Dot | Claude | nobody yet |
+| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | GPT-6.2 | `scenes/areas` | `area-cut` | Claude, Dot | Claude | nobody yet |
+| **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
 To draw: 78 scenes, 327 states, 244 movements.
 
@@ -93,6 +95,32 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc91 | Where did the puddle go? | none | pilot | `beakers`, `puddle`, `towels` |
 | sc92 | Why is a cold glass wet outside? | `cold-glass`, `desert-night` | weather |  |
 | sc93 | Where does water travel? | `egypt-map`, `water-cycle` | weather | `puddle` |
+
+| Animator | Packages, in this order | Scenes | Starts with |
+|---|---|---|---|
+| Antigravity (Helium) | weather, flowers | 17 | `water-cycle` |
+| Duet | seeds, life | 14 | `seed-cups` |
+| Dot | numbers, lines | 18 | `columns-minus` |
+| GPT-6.2 | areas, body | 17 | `area-cut` |
+| Gemini chat | stories | 12 | `bars` |
+
+The five starting scenes run side by side. The second package of an animator begins with its own first scene, after the first one has passed. The text for each animator is in `briefs/`.
+
+## The scenes of each package
+
+For each scene the owner may change exactly two files: `midterm/scenes/<scene>.js` and, if it needs one, `midterm/scenes/<scene>.css`. `check.py files <package> origin/scenes/<package>` compares a branch with this list.
+
+| Package | Scenes |
+|---|---|
+| body | `arm-muscles`, `joint-closeup`, `body-joints`, `skeleton`, `backbone`, `same-joints`, `camel-foot` |
+| seeds | `bean`, `seed-cups`, `unfair-race`, `seed-switches`, `tomb-seeds`, `two-plants`, `field` |
+| flowers | `plant-year`, `luffa-flower`, `luffa-bags`, `bee-visit`, `slide-prep`, `microscope`, `microscope-view` |
+| life | `life-line`, `family`, `three-pillars`, `cat-family`, `birth-or-egg`, `fish-eggs`, `animal-line` |
+| weather | `lizard-year`, `stay-or-go`, `fox-ears`, `egypt-map`, `sky-eight`, `cloud-watch`, `satellite`, `cold-glass`, `desert-night`, `water-cycle` |
+| numbers | `place-chart`, `zoom-blocks`, `tenth-bars`, `number-parts`, `compare-columns`, `columns-minus`, `pencil-scale`, `point-places` |
+| lines | `number-line`, `jump-line`, `estimate`, `sum-lines`, `fence`, `word-blocks`, `equation-line`, `checklist`, `sort-cards`, `rule-table` |
+| stories | `bars`, `balance`, `label-scale`, `story-groups`, `trays`, `equal-piles`, `crates`, `two-rulers`, `unit-ladder`, `cut-pieces`, `fit-bar`, `wire-share` |
+| areas | `factor-tree`, `tile-rectangles`, `number-lists`, `factors-multiples`, `area-cut`, `area-divide`, `written-times`, `long-division`, `tenth-square`, `tile-arms` |
 
 ## The first scene of each package
 

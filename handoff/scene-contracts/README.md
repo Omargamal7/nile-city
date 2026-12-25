@@ -2,31 +2,33 @@
 
 The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as the reference for the animations: its quality, how its movements teach, and how its scenes can be used again. Scenes may have different art styles. This folder says what every scene must do, so that several animators can draw at the same time.
 
-**Nothing here is drawn yet.** Drawing starts when the owner says so.
+**The nine packages have their owners since 25 December (19:18 Cairo).** Five first scenes start side by side, one for each animator ([status.md](status.md)). An animator starts when the owner sends the brief.
 
 | File | What it is for |
 |---|---|
 | [framework.md](framework.md) | **Start here:** how the animators work side by side, the first scene and its review, and the acceptance checklist |
+| [review-checklist.md](review-checklist.md) | the form for the reviewers: Claude for every package, Dot and Duet as second reviewers |
+| [briefs/](briefs/) | the text for each animator, with branches and exact files |
 | [status.md](status.md) | the work packages, what each lesson waits for, and which scenes open the most lessons |
 | [scenes.md](scenes.md) | the contract of every scene: settings, states, movements, what he taps, facts, mistakes to avoid |
 | [lessons.md](lessons.md) | every step of the 64 lessons: the picture that the text asks for, scene, settings, tap, start, end and movement |
 | [new-words.md](new-words.md) | the short texts that the explanations did not have (buttons, wrong choices, tap lines). **They wait for the owner's yes** |
-| `registry.json` | the source of the contracts, and the only allocation: owner, reviewer, first scene, review, base and status |
-| `check.py` | all checks, also of the allocation, and it makes the four lists above again |
+| `registry.json` | the source of the contracts, and the only allocation: owner, branch, first scene, reviews, base and status |
+| `check.py` | all checks, also of the allocation, and it makes the four lists above and the briefs again |
 
 The words of the lessons stand in `midterm/packs/g5t1/lessons/<id>-<name>/lesson.json`. Doubts stand beside them in `notes.md`.
 
 ## For an animator
-**First the hardest scene of your package, alone.** `status.md` names it. Send it for review and stop. The rest begins when the reviewer has passed it ([framework.md](framework.md)).
+**First the hardest scene of your package, alone.** `status.md` names it. Send it for review and stop. The rest begins when Claude and the second reviewer have both passed it ([framework.md](framework.md)).
 
-1. **Take a whole package,** never single scenes of somebody else's. Claude writes your name into `registry.json` after the owner's go, with a reviewer who is somebody else. No scene belongs to two packages.
+1. **Take a whole package,** never single scenes of somebody else's. `registry.json` names the owner of each package. Only Claude changes it, after the owner's word. No scene belongs to two packages.
 2. **Your files are only** `midterm/scenes/<scene>.js` and, if you need it, `<scene>.css`, for the scenes of your package. Nothing else: no lesson, no `registry.json`, no engine file.
 3. **Leave `scienceKit.js` and `mathsKit.js` alone.** All pilots changed them, so two animators would collide there. Helpers and pictures of your own go into the scene's own file. The build puts each scene file in its own space, so names cannot clash between files.
 4. **Your own branch,** `scenes/<package>`, from the commit that `base` in `registry.json` names, with a pull request into `main`. Don't merge it yourself.
 5. **Keep the names of the contract:** every setting, state, movement and thing. You may add more. If something would explain better in another way, say it in the pull request, and the lesson will follow.
 6. The general rules are in [`midterm/scenes/README.md`](../../midterm/scenes/README.md). Pull request 26 is the example.
 
-**One movement for one piece.** If a piece does several things in one movement, put them into one list of frames with `offset`, over the whole time, as `puddle` does. A second movement on the same piece shows its end too early in the engine on `main`. Where an end must hold before the movement is over, set it with a cue, as `columns` does. Then no scene needs the engine repair in pull request 20.
+**One movement for one piece.** If a piece does several things in one movement, put them into one list of frames with `offset`, over the whole time, as `puddle` does. A second movement on the same piece shows its end too early in the engine on `main`. Where an end must hold before the movement is over, set it with a cue, as `columns` does. Then no scene needs a change in the engine.
 
 **More rules that keep scenes apart**
 - Every `id` inside an SVG (gradients, masks) begins with the scene's name, and the cover uses other ids than the scene. Many covers stand on one home screen.
@@ -58,7 +60,7 @@ Don't commit `Nile-City-Two-Lessons.html`, `MANIFEST.csv`, `midterm/build/` or t
 | A lesson from two or three packages | all of them. `status.md` lists it. That holds nobody up: each scene is checked by itself |
 
 ## Why packages are made of scenes
-The owner decided it on 25 December (18:11 Cairo): the packages and `registry.json` here are the only allocation. 28 scenes serve more than one lesson, so with packages made of lessons some scenes would have two animators: `place-chart` serves `ma02` and `ma24`, `area-cut` serves `ma17` and `ma25`. Here every scene has one owner. Shared charts and number lines are whole scenes that lessons call, so no package waits for another one, and pull request 20 is not needed first.
+The owner decided it on 25 December (18:11 Cairo): the packages and `registry.json` here are the only allocation. 28 scenes serve more than one lesson, so with packages made of lessons some scenes would have two animators: `place-chart` serves `ma02` and `ma24`, `area-cut` serves `ma17` and `ma25`. Here every scene has one owner. Shared charts and number lines are whole scenes that lessons call, so no package waits for another one, and no engine change is needed first.
 
 ## Decisions in the contracts
 - **`sc81` has no marked question.** The books disagree on the cloud numbers, so no single answer is certain. This is settled and waits for nobody.
