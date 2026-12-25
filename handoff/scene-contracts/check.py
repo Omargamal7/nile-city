@@ -204,7 +204,9 @@ def go_on(a):
     f"3. Stop there. {who(ps[0])} review{'' if len(P[ps[0]]['reviewers']['rest'])>1 else 's'} the exact commit. A new commit needs a new look.",
     "4. The owner of the project approves the merge. Then begin the branch again from the newest `main` and draw the next batch. No new brief is needed.",'',
     '## What the first reviews showed',"- **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.",
-    "- **The last moment of a movement and the end state are the same picture.** With movement switched off, he sees only the first and the last one."]
+    "- **The last moment of a movement and the end state are the same picture.** With movement switched off, he sees only the first and the last one.",
+    "- **The engine eases every list of frames once more,** over its whole time. A list with its own slow start and end runs through its middle much faster than planned: one swing of 2.6 s was over in 0.9 s. Measure what he really sees.",
+    "- **Look at the middle of a movement too.** Nothing may leave the picture on the way, with every setting."]
     out+=[f"- `{P[p]['first']}`: {t}" for p in ps for t in P[p]['learnt']]
     out+=['',f"These are lessons for the next scenes. Leave {code([P[p]['first'] for p in ps])} as {'they are' if len(ps)>1 else 'it is'}, unless the owner asks for a change. Reviews: "+'; '.join(f"`{P[p]['first']}` by {links(P[p]['first'])}" for p in ps)+'.']
     if a=='Gemini':out+=['',"**If you cannot run a real browser,** say so plainly and leave out the recording and the test results. Never describe a test that did not run. Claude then tests it in Chrome before it can pass. **If you cannot push to GitHub,** give the complete `.js` and `.css` files in the chat. Claude puts them on your branch unchanged."]

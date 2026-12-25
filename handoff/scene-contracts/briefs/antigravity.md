@@ -50,6 +50,8 @@ One or two skies over a pitch. A grid divides each sky into 8 equal parts. 5 sta
 ## What the first reviews showed
 - **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.
 - **The last moment of a movement and the end state are the same picture.** With movement switched off, he sees only the first and the last one.
+- **The engine eases every list of frames once more,** over its whole time. A list with its own slow start and end runs through its middle much faster than planned: one swing of 2.6 s was over in 0.9 s. Measure what he really sees.
+- **Look at the middle of a movement too.** Nothing may leave the picture on the way, with every setting.
 - `water-cycle`: Move only what the step is about. In `norain` the cloud also drifts away, which looks like a second cause.
 - `water-cycle`: Rest a moment on each day of a calendar, so that he can see the change step by step.
 - `water-cycle`: Pale vapor signs are easy to miss on a phone. Check every faint thing at 360 pixels.

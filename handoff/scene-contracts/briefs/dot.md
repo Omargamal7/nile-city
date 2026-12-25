@@ -86,6 +86,8 @@ Two rows of numbers. 2 states, 1 movement, 3 different settings in the lessons.
 ## What the first reviews showed
 - **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.
 - **The last moment of a movement and the end state are the same picture.** With movement switched off, he sees only the first and the last one.
+- **The engine eases every list of frames once more,** over its whole time. A list with its own slow start and end runs through its middle much faster than planned: one swing of 2.6 s was over in 0.9 s. Measure what he really sees.
+- **Look at the middle of a movement too.** Nothing may leave the picture on the way, with every setting.
 - `columns-minus`: Let the time of a movement grow with the number of steps in the sum. A fixed 12 seconds is calm for 1.4 − 0.56 and too fast for 1000 − 1.
 - `columns-minus`: A label stays as long as the thing that it counts. For a moment, “10” stood over an empty tray.
 - `columns-minus`: Marks and frames need air between them at 360 pixels.
