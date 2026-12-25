@@ -407,12 +407,12 @@
   2. Two skies beside each other, 6 and 7. → “The change comes between six and seven.”
   3. Two parts covered and rain. Two parts covered and snow. → “When it rains or snows, you don't count. We call it rain or snow.”
   4. White clouds and dark clouds. → “Look at the color too. On a rainy day the clouds look different.”
-- **Try:** **No marked question yet.** The books disagree on the numbers, so nothing is graded until the teacher has answered. For now only a talk: “Look out of the window. Think of the sky in 8 parts. How many are covered?” Nothing is right or wrong.
-- **Fresh:** **None yet,** for the same reason.
-- **Another day:** **None yet,** for the same reason.
+- **Try:** **No marked question.** The books disagree on the numbers, so no single answer is certain. Only a talk: “Look out of the window. Think of the sky in 8 parts. How many are covered?” Nothing is right or wrong.
+- **Fresh:** **None,** for the same reason.
+- **Another day:** **None,** for the same reason.
 - **Not this:** One cloud makes a cloudy day.
 - **School words:** cloud cover, sunny, cloudy
-- **Source:** M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers before the teacher has answered**
+- **Source:** M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers**
 
 ### S8-2 · Which way are the clouds going?
 - **Idea:** To see something move, compare it with something that stands still.

@@ -1,6 +1,6 @@
 {
  "order": 420, "subject": "ma", "title": "How do you divide in pieces?", "label": "Easy pieces first",
- "source": "Text MA20 in handoff/explanations/maths-grade-5-term-1.md. Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36",
+ "source": "Text MA20 in handoff/explanations/maths-grade-5-term-1.md. Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36 · steps 5 and 6: November revision p3",
  "listen": "Take away big easy groups, one after the other.",
  "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
  "names": {"big": "2,100", "small": "70", "seven": "7", "lost": "15", "near": "105", "lostf": "14", "tens": "140"},
@@ -11,7 +11,9 @@
   {"name": "go1", "set": {"n": "2,207", "by": "7"}, "do": "name", "say": "Multiplying finds the area. Dividing finds the missing side."},
   {"name": "go2", "set": {"n": "1,625", "by": "13", "pieces": ["1,300", "260", "65"], "tops": ["100", "20", "5"], "left": "0"}, "do": "take", "say": "One hundred thirteens, twenty thirteens, five thirteens. Together 125."},
   {"name": "go3", "set": {"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2"}, "do": "check", "say": "Multiply back and add what is left over."},
-  {"name": "go4", "set": {"n": "2,207", "by": "7", "pieces": ["700", "700", "700", "70", "35"], "tops": ["100", "100", "100", "10", "5"], "left": "2"}, "do": "take", "say": "Smaller steps are fine. They only take longer.", "next": "Use it"},
+  {"name": "go4", "set": {"n": "2,207", "by": "7", "pieces": ["700", "700", "700", "70", "35"], "tops": ["100", "100", "100", "10", "5"], "left": "2"}, "do": "take", "say": "Smaller steps are fine. They only take longer."},
+  {"name": "go5", "set": {"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2"}, "do": "label", "say": "The number you share is the dividend. The divisor is what you divide by. The answer is the quotient, and what is left is the remainder."},
+  {"name": "go6", "set": {"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2", "words": true}, "do": "check", "say": "Quotient times divisor, plus the remainder, gives the dividend back.", "next": "Use it"},
   {"name": "use", "set": {"n": "1,050", "by": "7", "pieces": ["700", "350"], "tops": ["100", "50"], "left": "0"}, "at": "whole", "ask": "1,050 ÷ 7 = ?", "choices": {"r": "150", "lost": "15", "near": "105"}, "look": "three", "right": "r", "wrong": "Smaller steps are fine. They only take longer.", "then": {"do": "take", "say": "150, because 700 + 350 = 1,050."}},
   {"name": "fresh", "set": {"n": "936", "by": "9", "pieces": ["900", "36"], "tops": ["100", "4"], "left": "0"}, "at": "whole", "ask": "936 ÷ 9 = ?", "choices": {"rf": "104", "lostf": "14", "tens": "140"}, "look": "three", "right": "rf", "wrong": "Smaller steps are fine. They only take longer.", "then": {"do": "take", "say": "104, because 900 + 36 = 936."}}
  ],

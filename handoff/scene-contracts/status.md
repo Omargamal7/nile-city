@@ -14,10 +14,10 @@ Made by `check.py write`. Do not edit here.
 | **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | free |
 | **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | free |
 | **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | free |
-| **areas**: Factors, areas and long ways | 10 | 38 | 30 | 156 s | 2: ma17, ma20 | free |
+| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | free |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 57 s | 2: ma07, sc91 | free |
 
-Ready to draw: 78 scenes, 324 states, 242 movements.
+Ready to draw: 78 scenes, 327 states, 244 movements.
 
 ## Lessons
 
@@ -29,8 +29,8 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma02 | What does × 10 really do? | `place-chart` | numbers |  |
 | ma03 | Can one number have two names? | `number-parts`, `tenth-bars`, `tenth-square` | areas, numbers |  |
 | ma04 | Which decimal is bigger? | `compare-columns`, `number-line` | lines, numbers |  |
-| ma05 | Which side is closer? | `number-line` | lines |  |
-| ma06 | Can you guess before you count? | `estimate` | lines |  |
+| ma05 | Which side is closer? | `equation-line`, `number-line` | lines |  |
+| ma06 | Can you guess before you count? | `estimate`, `number-line` | lines |  |
 | ma07 | How do you add decimals? | none | pilot | `columns`, a pilot scene, `hundred-squares`, a pilot scene |
 | ma08 | What if there is not enough to take away? | `columns-minus`, `tenth-bars` | numbers | `columns`, a pilot scene |
 | ma09 | What does the story want? | `bars` | stories |  |
@@ -101,10 +101,11 @@ Draw these first in their package: they open the most lessons.
 | `sum-lines` | lines | ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35 |
 | `estimate` | lines | ma06, ma18, ma19, ma21, ma26b, ma27 |
 | `bars` | stories | ma09, ma10, ma11, ma12, ma23, ma29 |
-| `equation-line` | lines | ma11, ma21, ma22, ma31 |
+| `equation-line` | lines | ma05, ma11, ma21, ma22, ma31 |
 | `area-cut` | areas | ma17, ma18, ma25, ma26b |
 | `seed-cups` | seeds | sc32, sc33, sc34 |
 | `place-chart` | numbers | ma01, ma02, ma24 |
+| `number-line` | lines | ma04, ma05, ma06 |
 | `label-scale` | stories | ma01, ma28, ma29 |
 | `jump-line` | lines | ma15, ma16, ma25 |
 | `egypt-map` | weather | sc22, sc73, sc93 |
@@ -120,7 +121,6 @@ Draw these first in their package: they open the most lessons.
 | `point-places` | numbers | ma25, ma27 |
 | `plant-year` | flowers | sc21, sc53 |
 | `number-lists` | areas | ma14, ma15 |
-| `number-line` | lines | ma04, ma05 |
 | `long-division` | areas | ma22, ma31 |
 | `factor-tree` | areas | ma13, ma14 |
 | `equal-piles` | stories | ma14, ma16 |

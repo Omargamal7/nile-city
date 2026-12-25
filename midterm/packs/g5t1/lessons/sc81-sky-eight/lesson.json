@@ -1,6 +1,6 @@
 {
  "order": 381, "subject": "sc", "title": "Is it sunny or cloudy?", "label": "Eight parts of the sky",
- "source": "Text S8-1 in handoff/explanations/science-grade-5-term-1.md. M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers before the teacher has answered**",
+ "source": "Text S8-1 in handoff/explanations/science-grade-5-term-1.md. M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers**",
  "listen": "Cut the sky into 8 parts and count the covered ones.",
  "asks": {"guess": "His guess"},
  "names": {"sunny": "Sunny", "cloudy": "Cloudy"},

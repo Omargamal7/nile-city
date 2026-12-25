@@ -34,13 +34,13 @@ Text MA02 · Lesson 1.2 · P15–17 (Book: 6.5 × 10, 57 ÷ 10) · A6 · `ma02-t
 | show2 | see Show | `place-chart` `{"n": "6.5", "by": 1}` |  | `placed` → `worth` | `worth` |
 | go1 | 57 × 10 on the chart. The 5 was worth 50, now it is worth 500. The 7 was worth 7, now it is worth 70. | `place-chart` `{"n": "57", "by": 1}` |  | `placed` → `worth` | `worth` |
 | go2 | A whole number: 3,615 × 10. All digits step left, and an empty place opens at the end. A zero fills it: 36,150. | `place-chart` `{"n": "3,615", "by": 1}` | `key` | `placed` → `moved` | `step` |
-| go3 | 57 ÷ 10. The digits step right, over the point: 5.7. | `place-chart` `{"n": "57", "by": -1}` | `key` | `placed` → `moved` | `step` |
+| go3 | 57 ÷ 10. The digits step right, over the point: 5.7. | `place-chart` `{"n": "57", "by": -1, "key": "÷ 10"}` | `key` | `placed` → `moved` | `step` |
 | use | (the new case) | `place-chart` `{"n": "0.84", "by": 1}` |  | `placed` → `moved` after the right answer | `step` |
-| fresh | (one other case, only after a wrong answer) | `place-chart` `{"n": "20.6", "by": -1}` |  | `placed` → `moved` after the right answer | `step` |
+| fresh | (one other case, only after a wrong answer) | `place-chart` `{"n": "20.6", "by": -1, "key": "÷ 10"}` |  | `placed` → `moved` after the right answer | `step` |
 
 ## ma03 · Can one number have two names?
 
-Text MA03 · Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 · `ma03-two-names/lesson.json` · scenes: `number-parts`, `tenth-bars`, `tenth-square`
+Text MA03 · Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 · step 4: October revision p3 · `ma03-two-names/lesson.json` · scenes: `number-parts`, `tenth-bars`, `tenth-square`
 
 **Show:** Sixteen blocks and 3 tenth-bars. He cuts each bar into 10 small pieces: now there are 30 hundredths. The size on the screen does not change.
 
@@ -51,6 +51,7 @@ Text MA03 · Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 · `ma03-two-na
 | go1 | He opens 34.527 like a box: 30, 4, 0.5, 0.02 and 0.007. | `number-parts` `{"n": "34.527", "parts": ["30", "4", "0.5", "0.02", "0.007"]}` | `box` | `whole` → `parts` | `open` |
 | go2 | He builds the same number in another way: 34 + 0.5 + 0.027. Then another: 34 + 0.527. | `number-parts` `{"n": "34.527", "parts": ["34", "0.5", "0.027"], "next": ["34", "0.527"]}` |  | `parts` → `recut` | `recut` |
 | go3 | 0.3 and 0.30 on two equal squares: the same area is colored. | `tenth-square` `{"squares": [{"cols": 3}, {"boxes": 30}]}` |  | `empty` → `shaded` | `shade` |
+| go4 | 23.4 tenths opens into 2, 0.3 and 0.04. | `number-parts` `{"n": "23.4 tenths", "parts": ["2", "0.3", "0.04"]}` |  | `whole` → `parts` | `open` |
 | use | (the new case) | `number-parts` `{"n": "12.42", "parts": ["10", "2", "0.4", "0.02"]}` |  | `whole` → `parts` after the right answer | `open` |
 | fresh | (one other case, only after a wrong answer) | `number-parts` `{"n": "5.08", "parts": ["5", "0.08"]}` |  | `whole` → `parts` after the right answer | `open` |
 
@@ -72,7 +73,7 @@ Text MA04 · Lesson 1.4 · P23 (Book: 10.1, 10.011, 2.01 and 2.099) · A9–10 �
 
 ## ma05 · Which side is closer?
 
-Text MA05 · Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up · `ma05-rounding/lesson.json` · scenes: `number-line`
+Text MA05 · Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up · steps 5 to 7: October revision p2, October test 2 · `ma05-rounding/lesson.json` · scenes: `equation-line`, `number-line`
 
 **Show:** A line from 50 to 51 with the middle marked at 50.5. He drops 50.90 on it. It has passed the middle, so it rolls to 51.
 
@@ -84,12 +85,15 @@ Text MA05 · Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A1
 | go2 | 1.277 to the nearest hundredth: the line goes from 1.27 to 1.28, the middle is 1.275. The number lies after the middle. | `number-line` `{"from": "1.27", "to": "1.28", "points": ["1.277"], "middle": true}` |  | `empty` → `rolled` | `round` |
 | go3 | The shortcut appears after the line: look at the next digit. 0 to 4 stays, 5 to 9 goes up. | `number-line` `{"from": "1.27", "to": "1.28", "points": ["1.277"], "middle": true}` |  | `rolled` → `digit` | `digit` |
 | go4 | A number exactly in the middle: 7.5. | `number-line` `{"from": "7", "to": "8", "points": ["7.5"], "middle": true}` |  | `empty` → `rolled` | `round` |
+| go5 | 3.97 to the nearest tenth: the line goes from 3.9 to 4.0, and 3.97 rolls to 4.0. | `number-line` `{"from": "3.9", "to": "4.0", "points": ["3.97"], "middle": true}` |  | `empty` → `rolled` | `round` |
+| go6 | 2.4638 to the nearest thousandth: the line goes from 2.463 to 2.464. | `number-line` `{"from": "2.463", "to": "2.464", "points": ["2.4638"], "middle": true}` |  | `empty` → `rolled` | `round` |
+| go7 | A digit is hidden: 4.6□7 ≈ 4.64. A 3 goes into the box. | `equation-line` `{"line": "4.6□7 ≈ 4.64", "x": "3", "gives": "4.64"}` |  | `open` → `filled` | `put` |
 | use | (the new case) | `number-line` `{"from": "3.5", "to": "3.6", "points": ["3.54"], "middle": true}` |  | `empty` → `rolled` after the right answer | `round` |
 | fresh | (one other case, only after a wrong answer) | `number-line` `{"from": "147.7", "to": "147.8", "points": ["147.72"], "middle": true}` |  | `empty` → `rolled` after the right answer | `round` |
 
 ## ma06 · Can you guess before you count?
 
-Text MA06 · Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17 · `ma06-estimate/lesson.json` · scenes: `estimate`
+Text MA06 · Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17 · steps 5 and 6: October revision p2 · `ma06-estimate/lesson.json` · scenes: `estimate`, `number-line`
 
 **Show:** Each number slides to its nearest whole: 2 and 4. They join: 6. Then the exact answer, 6.144, lands beside it.
 
@@ -101,6 +105,8 @@ Text MA06 · Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.
 | go2 | Two brothers want apples for 100 LE. They have 54.20 and 45.75. Exact: 99.95 LE, not enough. | `estimate` `{"a": "54.20", "b": "45.75", "near": ["54", "46"], "about": "100", "exact": "99.95", "limit": "100"}` |  | `start` → `checked` | `check` |
 | go3 | Minus works the same way: 35.9 − 10.8 becomes 36 − 11 = 25. | `estimate` `{"a": "35.9", "b": "10.8", "op": "−", "near": ["36", "11"], "about": "25"}` |  | `start` → `joined` | `round` |
 | go4 | A wrong answer comes in: 2.361 + 3.783 = 61.44. The estimate 6 stops it. | `estimate` `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "wrong": "61.44"}` |  | `joined` → `stopped` | `stop` |
+| go5 | A line with 0, 0.5 and 1. 0.08, 0.46 and 0.93 each roll to the closest one. | `number-line` `{"from": "0", "to": "1", "points": ["0.08", "0.46", "0.93"], "stops": ["0", "0.5", "1"]}` |  | `empty` → `rolled` | `round` |
+| go6 | 67.2 − 31.9 becomes 70 − 30 = 40. The exact answer is 35.3. | `estimate` `{"a": "67.2", "b": "31.9", "op": "−", "near": ["70", "30"], "about": "40", "exact": "35.3"}` |  | `start` → `checked` | `check` |
 | use | (the new case) | `estimate` `{"a": "29.98", "b": "11.99", "op": "−", "near": ["30", "12"], "about": "18", "exact": "17.99"}` |  | `start` → `checked` after the right answer | `check` |
 | fresh | (one other case, only after a wrong answer) | `estimate` `{"a": "9.98", "b": "4.56", "near": ["10", "5"], "about": "15", "exact": "14.54"}` |  | `start` → `checked` after the right answer | `check` |
 
@@ -189,7 +195,7 @@ Text MA12 · Lesson 2.3 · P57 (Book: the garden and the rain) · A23 · `ma12-s
 
 ## ma13 · What is a number built from?
 
-Text MA13 · Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · `ma13-prime-blocks/lesson.json` · scenes: `factor-tree`, `sort-cards`, `tile-rectangles`
+Text MA13 · Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · step 3: November revision, question 7 · `ma13-prime-blocks/lesson.json` · scenes: `factor-tree`, `sort-cards`, `tile-rectangles`
 
 **Show:** 24 splits into 4 and 6. Each splits again, until nothing can split: 2, 2, 2, 3. He starts again with 3 and 8, and gets the same blocks.
 
@@ -199,14 +205,15 @@ Text MA13 · Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · `ma13-prime-bloc
 | show | see Show | `factor-tree` `{"trees": [{"n": 24, "first": [4, 6]}, {"n": 24, "first": [3, 8]}]}` | `root` | `root` → `second` | `again` |
 | go1 | Tiles in rectangles. 24 tiles: 1 by 24, 2 by 12, 3 by 8, 4 by 6. 7 tiles: only 1 by 7. | `tile-rectangles` `{"counts": [24, 7]}` |  | `heap` → `arranged` | `arrange` |
 | go2 | The 1 comes to the door of the primes and is sent away. | `sort-cards` `{"cards": ["1"], "boxes": ["prime", "not prime"], "into": [1]}` |  | `pile` → `sorted` | `sort` |
-| go3 | He multiplies the blocks again: 2 × 2 × 2 × 3 = 24. | `factor-tree` `{"trees": [{"n": 24, "first": [4, 6]}]}` |  | `split` → `joined` | `multiply` |
-| go4 | He splits 20 and 75 the same way: 2 × 2 × 5 and 3 × 5 × 5. | `factor-tree` `{"trees": [{"n": 20, "first": [2, 10]}, {"n": 75, "first": [3, 25]}]}` |  | `root` → `split` | `split` |
+| go3 | The cards 1, 2 and 3 go to their doors: not prime, prime and even, prime and odd. | `sort-cards` `{"cards": ["1", "2", "3"], "boxes": ["not prime", "prime and even", "prime and odd"], "into": [0, 1, 2]}` |  | `pile` → `sorted` | `sort` |
+| go4 | He multiplies the blocks again: 2 × 2 × 2 × 3 = 24. | `factor-tree` `{"trees": [{"n": 24, "first": [4, 6]}]}` |  | `split` → `joined` | `multiply` |
+| go5 | He splits 20 and 75 the same way: 2 × 2 × 5 and 3 × 5 × 5. | `factor-tree` `{"trees": [{"n": 20, "first": [2, 10]}, {"n": 75, "first": [3, 25]}]}` |  | `root` → `split` | `split` |
 | use | (the new case) | `factor-tree` `{"trees": [{"n": 18, "first": [2, 9]}]}` |  | `root` → `split` after the right answer | `split` |
 | fresh | (one other case, only after a wrong answer) | `factor-tree` `{"trees": [{"n": 42, "first": [6, 7]}]}` |  | `root` → `split` after the right answer | `split` |
 
 ## ma14 · What is the biggest group that fits both?
 
-Text MA14 · Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · `ma14-gcf/lesson.json` · scenes: `equal-piles`, `factor-tree`, `number-lists`
+Text MA14 · Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · step 4: P67, November revision p3 · `ma14-gcf/lesson.json` · scenes: `equal-piles`, `factor-tree`, `number-lists`
 
 **Show:** He tries piles of 2: it works. Piles of 4: it works. Piles of 5: the red fits, the white does not. Then the trees: 20 = 2 × 2 × 5 and 28 = 2 × 2 × 7. The blocks they share light up: 2 × 2.
 
@@ -218,6 +225,7 @@ Text MA14 · Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · `ma14-gcf/lesson
 | go1 | First by listing. Factors of 20: 1, 2, 4, 5, 10, 20. Factors of 28: 1, 2, 4, 7, 14, 28. The same ones light up: 1, 2, 4. | `number-lists` `{"a": ["1", "2", "4", "5", "10", "20"], "b": ["1", "2", "4", "7", "14", "28"], "names": ["20", "28"]}` |  | `empty` → `lit` | `list` |
 | go2 | Then with trees: 42 = 2 × 3 × 7 and 28 = 2 × 2 × 7. One 2 and one 7 pair up. The other blocks stay alone. | `factor-tree` `{"trees": [{"n": 42, "first": [6, 7]}, {"n": 28, "first": [4, 7]}]}` |  | `root` → `shared` | `share` |
 | go3 | A story: two groups pay 16 LE and 12 LE, and every ticket costs the same. | `equal-piles` `{"a": 16, "b": 12, "look": "money", "sizes": [4], "keep": 4}` |  | `heap` → `piled` | `pile` |
+| go4 | Factors of 8: 1, 2, 4, 8. Factors of 9: 1, 3, 9. Only the 1 lights up. | `number-lists` `{"a": ["1", "2", "4", "8"], "b": ["1", "3", "9"], "names": ["8", "9"]}` |  | `empty` → `lit` | `list` |
 | use | (the new case) | `factor-tree` `{"trees": [{"n": 18, "first": [2, 9]}, {"n": 24, "first": [4, 6]}]}` |  | `root` → `shared` after the right answer | `share` |
 | fresh | (one other case, only after a wrong answer) | `factor-tree` `{"trees": [{"n": 15, "first": [3, 5]}, {"n": 25, "first": [5, 5]}]}` |  | `root` → `shared` after the right answer | `share` |
 
@@ -259,7 +267,7 @@ Text MA16 · Lesson 2.8 · P70 (Book: 12 and 8, 7 and 4 days) · A31 · `ma16-gc
 
 ## ma17 · How do you multiply in pieces?
 
-Text MA17 · Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32 · `ma17-multiply-pieces/lesson.json` · scenes: `area-cut`
+Text MA17 · Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32 · steps 4 and 5: November revision p3, A50 and A68 · `ma17-multiply-pieces/lesson.json` · scenes: `area-cut`
 
 **Show:** The rectangle is cut at 200 and 6, and at 40 and 5. He fills the four parts: 8,000, 240, 1,000 and 30. They join: 9,270.
 
@@ -271,12 +279,14 @@ Text MA17 · Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32 · `ma17-m
 | go1 | He starts small: 8 × 9 as dots, cut into 8 × 5 and 8 × 4. 40 + 32 = 72. | `area-cut` `{"w": "9", "h": "8", "cutW": ["5", "4"], "cutH": ["8"], "look": "dots", "total": "72"}` |  | `whole` → `joined` | `run` |
 | go2 | 234 × 27: the sides are cut into 200, 30, 4 and 20, 7. Six parts fill up: 4,000, 600, 80, 1,400, 210, 28. Together 6,318. | `area-cut` `{"w": "234", "h": "27", "cutW": ["200", "30", "4"], "cutH": ["20", "7"], "total": "6,318"}` |  | `whole` → `joined` | `run` |
 | go3 | Badir's mistake: his rectangle is 260 long, much longer than 206. | `area-cut` `{"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"], "wrongW": "260"}` |  | `whole` → `overlay` | `overlay` |
+| go4 | Two rectangles, 3 by 52 and 4 by 52, slide together into one of 7 by 52. | `area-cut` `{"w": "52", "h": "7", "cutW": ["52"], "cutH": ["3", "4"], "total": "364"}` |  | `apart` → `merged` | `merge` |
+| go5 | Four pieces, 60 × 20, 60 × 4, 3 × 20 and 3 × 4, slide together into 63 by 24. | `area-cut` `{"w": "63", "h": "24", "cutW": ["60", "3"], "cutH": ["20", "4"], "total": "1,512"}` |  | `apart` → `merged` | `merge` |
 | use | (the new case) | `area-cut` `{"w": "104", "h": "23", "cutW": ["100", "4"], "cutH": ["20", "3"], "total": "2,392"}` |  | `whole` → `joined` after the right answer | `run` |
 | fresh | (one other case, only after a wrong answer) | `area-cut` `{"w": "36", "h": "12", "cutW": ["30", "6"], "cutH": ["10", "2"], "total": "432"}` |  | `whole` → `joined` after the right answer | `run` |
 
 ## ma18 · Why does the second row end in zero?
 
-Text MA18 · Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35 · `ma18-second-row/lesson.json` · scenes: `area-cut`, `estimate`, `written-times`
+Text MA18 · Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35 · step 4: November revision p1 · `ma18-second-row/lesson.json` · scenes: `area-cut`, `estimate`, `written-times`
 
 **Show:** Two rows appear. Row one: 45 × 7 = 315. The 3 opens and shows 30. Row two: 45 × 30 = 1,350. They add up to 1,665.
 
@@ -288,6 +298,7 @@ Text MA18 · Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A
 | go1 | The four boxes of 45 × 37 slide together into two rows: 280 + 35 = 315, and 1,200 + 150 = 1,350. | `area-cut` `{"w": "45", "h": "37", "cutW": ["40", "5"], "cutH": ["30", "7"], "total": "1,665"}` |  | `whole` → `rows` | `rows` |
 | go2 | Before he starts: 45 × 37 is about 50 × 40 = 2,000. | `estimate` `{"a": "45", "b": "37", "op": "×", "near": ["50", "40"], "about": "2,000", "exact": "1,665"}` |  | `start` → `checked` | `check` |
 | go3 | Ashraf in the book writes 10,521 in the second row of 357 × 36. He does it again: 357 × 3 = 1,071, then one zero: 10,710. | `written-times` `{"a": "357", "b": "36", "wrong": "10,521"}` |  | `start` → `fixed` | `fix` |
+| go4 | 46 × 38 in four boxes: 1,200, 320, 180 and 48. The 48 lights up. | `area-cut` `{"w": "46", "h": "38", "cutW": ["40", "6"], "cutH": ["30", "8"], "total": "1,748", "lit": ["6", "8"]}` |  | `whole` → `joined` | `run` |
 | use | (the new case) | `written-times` `{"a": "52", "b": "34"}` |  | `start` → `done` after the right answer | `run` |
 | fresh | (one other case, only after a wrong answer) | `written-times` `{"a": "68", "b": "25"}` |  | `start` → `done` after the right answer | `run` |
 
@@ -310,7 +321,7 @@ Text MA19 · Lesson 3.5 · P86 (Book: the kebabs, the nuts and the sandstorm) ·
 
 ## ma20 · How do you divide in pieces?
 
-Text MA20 · Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36 · `ma20-divide-pieces/lesson.json` · scenes: `area-divide`
+Text MA20 · Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36 · steps 5 and 6: November revision p3 · `ma20-divide-pieces/lesson.json` · scenes: `area-divide`
 
 **Show:** A long bar of 2,207. He cuts off 2,100, which is 300 sevens. Then 70, which is 10 sevens. Then 35, which is 5 sevens. 2 are left over.
 
@@ -322,6 +333,8 @@ Text MA20 · Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,
 | go2 | 1,625 ÷ 13: he takes 1,300, then 260, then 65. On top stand 100, 20 and 5. | `area-divide` `{"n": "1,625", "by": "13", "pieces": ["1,300", "260", "65"], "tops": ["100", "20", "5"], "left": "0"}` |  | `whole` → `taken` | `take` |
 | go3 | He checks: 7 × 315 = 2,205, and 2 more is 2,207. | `area-divide` `{"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2"}` |  | `taken` → `checked` | `check` |
 | go4 | Another child takes smaller pieces: 700, 700, 700, 70, 35. The answer is the same. | `area-divide` `{"n": "2,207", "by": "7", "pieces": ["700", "700", "700", "70", "35"], "tops": ["100", "100", "100", "10", "5"], "left": "2"}` |  | `whole` → `taken` | `take` |
+| go5 | 2,207 ÷ 7 again. Four name tags land on 2,207, 7, 315 and 2. | `area-divide` `{"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2"}` |  | `taken` → `labelled` | `label` |
+| go6 | With the name tags on, the pieces go back together. | `area-divide` `{"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2", "words": true}` |  | `taken` → `checked` | `check` |
 | use | (the new case) | `area-divide` `{"n": "1,050", "by": "7", "pieces": ["700", "350"], "tops": ["100", "50"], "left": "0"}` |  | `whole` → `taken` after the right answer | `take` |
 | fresh | (one other case, only after a wrong answer) | `area-divide` `{"n": "936", "by": "9", "pieces": ["900", "36"], "tops": ["100", "4"], "left": "0"}` |  | `whole` → `taken` after the right answer | `take` |
 
@@ -344,7 +357,7 @@ Text MA21 · Lesson 4.2 · P91 (Book: 5,814 ÷ 47 and 5,600 ÷ 70) · A37 · `ma
 
 ## ma22 · Did I forget a zero?
 
-Text MA22 · Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40 · `ma22-missing-zero/lesson.json` · scenes: `equation-line`, `long-division`
+Text MA22 · Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40 · step 5: November revision p7, A50, A51 and A68 · `ma22-missing-zero/lesson.json` · scenes: `equation-line`, `long-division`
 
 **Show:** He multiplies back: 43 × 26 = 1,118. That is far too small. He divides again slowly: 2, then 25 is too small for 43, so a 0 goes in, then 6. The answer is 206.
 
@@ -357,12 +370,13 @@ Text MA22 · Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from t
 | go2 | Under each step the rectangle shows the same thing: 30 × 43 and 2 × 43. | `long-division` `{"n": "1,376", "by": "43"}` |  | `done` → `drawn` | `rectangle` |
 | go3 | Ayman's problem again, 8,858 ÷ 43. 88 ÷ 43: 2 fit, and 88 − 86 = 2. The 5 comes down: 25. That is less than 43, so a 0 goes on top. The 8 comes down: 258. 6 fit. | `long-division` `{"n": "8,858", "by": "43"}` |  | `start` → `done` | `run` |
 | go4 | The rule for what is left: it must be smaller than the divisor. | `long-division` `{"n": "8,858", "by": "43"}` |  | `done` → `rest` | `rest` |
+| go5 | □ ÷ 6 = 14. The number 84 goes into the box. | `equation-line` `{"line": "□ ÷ 6 = 14", "x": "84", "gives": "14"}` |  | `open` → `filled` | `put` |
 | use | (the new case) | `equation-line` `{"line": "17 × □ + 13 = 200", "x": "11", "gives": "200"}` |  | `open` → `filled` after the right answer | `put` |
 | fresh | (one other case, only after a wrong answer) | `equation-line` `{"line": "24 × □ = 2,448", "x": "12", "gives": "288"}` |  | `open` → `filled` after the right answer | `put` |
 
 ## ma23 · What do I do with what is left?
 
-Text MA23 · Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 · `ma23-remainder/lesson.json` · scenes: `bars`, `checklist`, `trays`
+Text MA23 · Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 · step 4: November revision p2 · `ma23-remainder/lesson.json` · scenes: `bars`, `checklist`, `trays`
 
 **Show:** 11 trays fill up. 8 pieces are still on the table. He must bring one more tray: 12.
 
@@ -374,12 +388,13 @@ Text MA23 · Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 · `ma
 | go1 | Three stories with the same sum, 140 ÷ 12. Trays for all: 12. Full trays only: 11. Pieces on the last tray: 8. | `trays` `{"n": 140, "per": 12, "look": "baklava"}` |  | `filled` → `three` | `three` |
 | go2 | A story with several steps: a factory used 11,650 m of cotton, 4,950 m less silk, and 3,500 m less wool than silk. Total: 21,550 m. | `bars` `{"kind": "steps", "parts": ["11,650", "6,700", "3,200"], "result": "21,550", "look": "cloth"}` |  | `story` → `steps` | `steps` |
 | go3 | He draws a bar for each step and checks off what he has found. | `checklist` `{"lines": ["Cotton: 11,650 m", "Silk: 6,700 m", "Wool: 3,200 m", "Total: 21,550 m"]}` |  | `empty` → `ticked` | `tick` |
+| go4 | An empty table and 5 children. | `trays` `{"n": 0, "per": 5, "mode": "share", "look": "sweets"}` |  | `table` → `filled` | `fill` |
 | use | (the new case) | `trays` `{"n": 10, "per": 4, "mode": "share", "look": "sweets"}` |  | `table` → `filled` after the right answer | `fill` |
 | fresh | (one other case, only after a wrong answer) | `trays` `{"n": 50, "per": 20, "look": "bus"}` |  | `table` → `done` after the right answer | `run` |
 
 ## ma24 · Can multiplying make a number smaller?
 
-Text MA24 · Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 · `ma24-times-tenth/lesson.json` · scenes: `pencil-scale`, `place-chart`, `sum-lines`
+Text MA24 · Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 · steps 2 and 6: November revision, question 3 and p7 · `ma24-times-tenth/lesson.json` · scenes: `pencil-scale`, `place-chart`, `sum-lines`
 
 **Show:** A pencil on the screen. × 10: it grows to 152 cm. × 100: 1,520 cm. × 0.1: it shrinks to 1.52 cm. The digits step left or right each time.
 
@@ -388,11 +403,13 @@ Text MA24 · Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four ques
 | guess | (the situation of the question) | `pencil-scale` `{"length": "15.2"}` |  | `same` |  |
 | show | see Show | `pencil-scale` `{"length": "15.2", "by": ["10", "100", "0.1"], "results": ["152", "1,520", "1.52"]}` | `pencil` | `same` → `row` | `row` |
 | go1 | 3 × 2 tens = 6 tens. 3 × 2 tenths = 6 tenths. 3 × 2 hundredths = 6 hundredths. | `sum-lines` `{"lines": ["3 × 2 tens = 6 tens", "3 × 2 tenths = 6 tenths", "3 × 2 hundredths = 6 hundredths"]}` |  | `first` → `all` | `reveal` |
-| go2 | The pencil in a row: × 10, × 1, × 0.1, × 0.01. It gets smaller each time. | `pencil-scale` `{"length": "15.2", "by": ["10", "1", "0.1", "0.01"], "results": ["152", "15.2", "1.52", "0.152"]}` |  | `same` → `row` | `row` |
-| go3 | He counts the steps: × 0.1 one step right, × 0.01 two, × 0.001 three. | `place-chart` `{"n": "15.2", "by": -3, "count": true}` |  | `placed` → `moved` | `step` |
-| go4 | Hoda takes 1,000 steps of 0.72 m. | `place-chart` `{"n": "0.72", "by": 3, "count": true}` |  | `placed` → `moved` | `step` |
-| use | (the new case) | `place-chart` `{"n": "7.4", "by": -2}` |  | `placed` → `moved` after the right answer | `step` |
-| fresh | (one other case, only after a wrong answer) | `place-chart` `{"n": "360", "by": -1}` |  | `placed` → `moved` after the right answer | `step` |
+| go2 | 21 × 3 = 63. 21 × 3 hundreds = 63 hundreds. 21 × 300 = 6,300. | `sum-lines` `{"lines": ["21 × 3 = 63", "21 × 3 hundreds = 63 hundreds", "21 × 300 = 6,300"]}` |  | `first` → `all` | `reveal` |
+| go3 | The pencil in a row: × 10, × 1, × 0.1, × 0.01. It gets smaller each time. | `pencil-scale` `{"length": "15.2", "by": ["10", "1", "0.1", "0.01"], "results": ["152", "15.2", "1.52", "0.152"]}` |  | `same` → `row` | `row` |
+| go4 | He counts the steps: × 0.1 one step right, × 0.01 two, × 0.001 three. | `place-chart` `{"n": "152", "by": -3, "count": true, "key": "× 0.001"}` |  | `placed` → `moved` | `step` |
+| go5 | Hoda takes 1,000 steps of 0.72 m. | `place-chart` `{"n": "0.72", "by": 3, "count": true, "key": "× 1,000"}` |  | `placed` → `moved` | `step` |
+| go6 | 3.6 × 0.01 = 0.036 on the place chart. The point stands still. Under each digit stands what it is worth, before and after. | `place-chart` `{"n": "3.6", "by": -2, "key": "× 0.01"}` |  | `placed` → `worth` | `worth` |
+| use | (the new case) | `place-chart` `{"n": "7.4", "by": -2, "key": "× 0.01"}` |  | `placed` → `moved` after the right answer | `step` |
+| fresh | (one other case, only after a wrong answer) | `place-chart` `{"n": "360", "by": -1, "key": "× 0.1"}` |  | `placed` → `moved` after the right answer | `step` |
 
 ## ma25 · What is 4 times 0.3?
 
@@ -1004,7 +1021,7 @@ Text S7-3 · M77–79 · A47–49 · Egypt's examples: Ras Mohammed and the Whit
 
 ## sc81 · Is it sunny or cloudy?
 
-Text S8-1 · M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers before the teacher has answered** · `sc81-sky-eight/lesson.json` · scenes: `sky-eight`
+Text S8-1 · M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers** · `sc81-sky-eight/lesson.json` · scenes: `sky-eight`
 
 **Show:** A sky with 8 blocks. He adds clouds one by one, and the count goes up. From 0 to 6 the sign says sunny. At 7 it changes to cloudy. He adds rain: the sign says rain. He adds snow: the sign says snow. The count doesn't matter then.
 

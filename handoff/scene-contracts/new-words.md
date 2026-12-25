@@ -1,7 +1,7 @@
 # Words that the approved text does not have
 
 Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, which the explanations do not contain. Everything else in the lessons is the approved text, letter by letter.
-411 short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.
+410 short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.
 
 
 **For the owner:** these are the only new words. Say which to change. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.
@@ -254,7 +254,6 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 | use | wrong choice | 740 |
 | use | wrong choice | 0.74 |
 | fresh | wrong choice | 3,600 |
-| fresh | wrong choice | 3.6 |
 
 ## ma25 · What is 4 times 0.3?
 

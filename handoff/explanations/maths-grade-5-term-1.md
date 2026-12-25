@@ -47,12 +47,13 @@
   1. He opens 34.527 like a box: 30, 4, 0.5, 0.02 and 0.007. → “This is the expanded form. Every digit shows what it is worth.”
   2. He builds the same number in another way: 34 + 0.5 + 0.027. Then another: 34 + 0.527. → “You can cut it in different places. Put it together, and it is the same number.”
   3. 0.3 and 0.30 on two equal squares: the same area is colored. → “Three big strips or thirty small boxes. It is the same amount.”
+  4. 23.4 tenths opens into 2, 0.3 and 0.04. → “Ten tenths make one whole. So 23.4 tenths is 2 wholes, 3 tenths and 4 hundredths.”
 - **Try:** Build 12.42 from its pieces. → 10 + 2 + 0.4 + 0.02
 - **Fresh:** Build 5.08 from its pieces. → 5 + 0.08. There are no tenths.
 - **Another day:** Say 4.7 in two ways. → Four and seven tenths, or four and seventy hundredths.
 - **Not this:** 0.30 is bigger than 0.3, because 30 is bigger than 3.
 - **School words:** compose, decompose, expanded form
-- **Source:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7
+- **Source:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 · step 4: October revision p3
 
 ### MA04 · Which decimal is bigger?
 - **Idea:** Compare from the left, place by place. The first different digit decides.
@@ -77,15 +78,18 @@
 - **Say:** “Find the middle. Past the middle, go up. Before the middle, go down.”
 - **Go on:**
   1. He first chooses where to land: whole number, tenth or hundredth. The line changes with it. → “First ask: round to what? That tells you which two numbers it lies between.”
-  2. 1.277 to the nearest hundredth: the line goes from 1.27 to 1.28, the middle is 1.275. The number lies after the middle. → “It is past the middle, so it goes up to 1.28.”
+  2. 1.277 to the nearest hundredth: the line goes from 1.27 to 1.28, the middle is 1.275. The number lies after the middle. → “To the nearest hundredth, it is past the middle, so it goes up to 1.28.”
   3. The shortcut appears after the line: look at the next digit. 0 to 4 stays, 5 to 9 goes up. → “The next digit tells you the same thing. It shows which side of the middle you are on.”
   4. A number exactly in the middle: 7.5. → “Exactly in the middle? Then we go up.”
+  5. 3.97 to the nearest tenth: the line goes from 3.9 to 4.0, and 3.97 rolls to 4.0. → “Now to the nearest tenth. After 3.9 comes 4.0. So 3.97 rounds to 4.0, and that is 4.”
+  6. 2.4638 to the nearest thousandth: the line goes from 2.463 to 2.464. → “To the nearest thousandth it works too. 2.4638 is past the middle, so it goes up to 2.464.”
+  7. A digit is hidden: 4.6□7 ≈ 4.64. A 3 goes into the box. → “To the nearest hundredth, this number is 4.64. The last digit is 7, so the digit before it goes up by one. It becomes 4, so it was 3.”
 - **Try:** Round 3.54 to the nearest tenth. → 3.5. The middle is 3.55, and 3.54 is before it.
 - **Fresh:** Round 147.72 to the nearest tenth. → 147.7. The middle is 147.75.
 - **Another day:** Round 73.255 to the nearest hundredth. How do you know? → 73.26. It is exactly in the middle, so it goes up.
 - **Not this:** Rounding means cutting off the end. A student in the book wrote 50, and that is wrong.
 - **School words:** round, nearest, midpoint, tenth, hundredth
-- **Source:** Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up
+- **Source:** Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up · steps 5 to 7: October revision p2, October test 2
 
 ### MA06 · Can you guess before you count?
 - **Idea:** An estimate is a quick answer that is close.
@@ -97,12 +101,14 @@
   2. Two brothers want apples for 100 LE. They have 54.20 and 45.75. → “About 54 and 46, that is about 100. This is very close, so here you need the exact answer.” Exact: 99.95 LE, not enough.
   3. Minus works the same way: 35.9 − 10.8 becomes 36 − 11 = 25. → “Round both numbers, then take away.”
   4. A wrong answer comes in: 2.361 + 3.783 = 61.44. The estimate 6 stops it. → “The estimate is your goalkeeper. It stops answers that can't be right.”
+  5. A line with 0, 0.5 and 1. 0.08, 0.46 and 0.93 each roll to the closest one. → “0, a half and 1 are benchmarks. They are easy numbers to aim at. Ask which one is closest.”
+  6. 67.2 − 31.9 becomes 70 − 30 = 40. The exact answer is 35.3. → “You can round to tens too. First round both numbers, then take away.”
 - **Try:** About how much is 29.98 − 11.99? → 30 − 12 = 18. The exact answer is 17.99.
 - **Fresh:** About how much is 9.98 + 4.56? → 10 + 5 = 15. The exact answer is 14.54.
 - **Another day:** Someone says 3.451 + 8.091 = 115.42. How can you see at once that it is wrong? → 3 + 8 = 11. The answer must be near 11.
 - **Not this:** The estimate is the answer. It only tells you if the answer makes sense.
 - **School words:** estimate, about, exact
-- **Source:** Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17
+- **Source:** Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17 · steps 5 and 6: October revision p2
 
 ### MA07 · How do you add decimals?
 - **Idea:** Add pieces of the same size.
@@ -211,14 +217,15 @@
 - **Go on:**
   1. Tiles in rectangles. 24 tiles: 1 by 24, 2 by 12, 3 by 8, 4 by 6. 7 tiles: only 1 by 7. → “A prime number can make only one kind of rectangle. A composite number can make more.”
   2. The 1 comes to the door of the primes and is sent away. → “One has only one factor. A prime needs exactly two.”
-  3. He multiplies the blocks again: 2 × 2 × 2 × 3 = 24. → “Multiply all the blocks, and you get your number back.”
-  4. He splits 20 and 75 the same way: 2 × 2 × 5 and 3 × 5 × 5. → “Start with any pair you see. The last blocks are always the same.”
+  3. The cards 1, 2 and 3 go to their doors: not prime, prime and even, prime and odd. → “1 is not prime. 2 is prime, but it is even. So 3 is the smallest odd prime number.”
+  4. He multiplies the blocks again: 2 × 2 × 2 × 3 = 24. → “Multiply all the blocks, and you get your number back.”
+  5. He splits 20 and 75 the same way: 2 × 2 × 5 and 3 × 5 × 5. → “Start with any pair you see. The last blocks are always the same.”
 - **Try:** Split 18. → 2 × 3 × 3
 - **Fresh:** Split 42. → 2 × 3 × 7
 - **Another day:** Split 28. How do you know when to stop? → 2 × 2 × 7. Stop when every block is prime.
 - **Not this:** 1 is a prime number. It has only one factor, so it is not.
 - **School words:** prime, composite, factor, factor tree, prime factorization
-- **Source:** Lesson 2.4 · P59–60 (Book: 24 and 18) · A25
+- **Source:** Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · step 3: November revision, question 7
 
 ### MA14 · What is the biggest group that fits both?
 - **Idea:** The GCF is the biggest number that divides both numbers.
@@ -229,12 +236,13 @@
   1. First by listing. Factors of 20: 1, 2, 4, 5, 10, 20. Factors of 28: 1, 2, 4, 7, 14, 28. The same ones light up: 1, 2, 4. → “These are the common factors. The greatest one is four.”
   2. Then with trees: 42 = 2 × 3 × 7 and 28 = 2 × 2 × 7. One 2 and one 7 pair up. The other blocks stay alone. → “Only take blocks that have a partner. Two times seven is fourteen.”
   3. A story: two groups pay 16 LE and 12 LE, and every ticket costs the same. → “What is the most a ticket can cost? The greatest common factor: four pounds.”
+  4. Factors of 8: 1, 2, 4, 8. Factors of 9: 1, 3, 9. Only the 1 lights up. → “Only the 1 is in both lists. One is a factor of every number, so here the GCF is 1.”
 - **Try:** GCF of 18 and 24? → 6. They share 2 and 3.
 - **Fresh:** GCF of 15 and 25? → 5
 - **Another day:** 16 red balls and 40 blue balls go into equal piles, one color in each pile, and none is left over. How big can a pile be? → 8
 - **Not this:** Stop at the first number that fits. 2 fits, but it is not the greatest.
 - **School words:** common factor, greatest common factor (GCF)
-- **Source:** Lesson 2.5 · P62–63 (Book: 42 and 28) · A26
+- **Source:** Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · step 4: P67, November revision p3
 
 ### MA15 · When do they meet again?
 - **Idea:** The LCM is the first number that both skip-counts reach.
@@ -282,12 +290,14 @@
   1. He starts small: 8 × 9 as dots, cut into 8 × 5 and 8 × 4. 40 + 32 = 72. → “Cut it anywhere you like. The number of dots doesn't change.”
   2. 234 × 27: the sides are cut into 200, 30, 4 and 20, 7. Six parts fill up: 4,000, 600, 80, 1,400, 210, 28. Together 6,318. → “Three parts times two parts makes six boxes. Fill every box.”
   3. Badir's mistake: his rectangle is 260 long, much longer than 206. → “His floor is too big. The zero in 206 means: no tens.”
+  4. Two rectangles, 3 by 52 and 4 by 52, slide together into one of 7 by 52. → “Both are 52 long, so push them together. 3 and 4 make 7. It is 7 times 52.”
+  5. Four pieces, 60 × 20, 60 × 4, 3 × 20 and 3 × 4, slide together into 63 by 24. → “Now go backwards. 60 and 3 make 63, and 20 and 4 make 24. So it was 63 times 24.”
 - **Try:** 104 × 23 = ? → 2,000 + 300 + 80 + 12 = 2,392
 - **Fresh:** 36 × 12 = ? → 300 + 60 + 60 + 12 = 432
 - **Another day:** 215 × 14 = ? Draw the rectangle. → 3,010
 - **Not this:** 206 is 200 and 60. Badir in the book did that and got 11,700. The 6 is ones, not tens.
 - **School words:** area model, partial products, Distributive Property
-- **Source:** Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32
+- **Source:** Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32 · steps 4 and 5: November revision p3, A50 and A68
 
 ### MA18 · Why does the second row end in zero?
 - **Idea:** In 45 × 37, the 3 means 30. So the second row is 45 × 30.
@@ -298,12 +308,13 @@
   1. The four boxes of 45 × 37 slide together into two rows: 280 + 35 = 315, and 1,200 + 150 = 1,350. → “It is the same as the boxes. The rows only save space.”
   2. Before he starts: 45 × 37 is about 50 × 40 = 2,000. → “Estimate first. Then you know if 1,665 makes sense.”
   3. Ashraf in the book writes 10,521 in the second row of 357 × 36. He does it again: 357 × 3 = 1,071, then one zero: 10,710. → “He mixed up the small carried numbers. Do each row slowly, then add.”
+  4. 46 × 38 in four boxes: 1,200, 320, 180 and 48. The 48 lights up. → “Three boxes end in zero. Only 6 times 8 has ones. It is 48, so the answer ends in 8.”
 - **Try:** 52 × 34 = ? What are the two rows? → 208 and 1,560. Together 1,768.
 - **Fresh:** 68 × 25 = ? → 340 and 1,360. Together 1,700.
 - **Another day:** 123 × 41 = ? Why does the second row end in zero? → 5,043. The 4 means 40.
 - **Not this:** The second row is 45 × 3 = 135.
 - **School words:** standard algorithm, product, estimate
-- **Source:** Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35
+- **Source:** Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35 · step 4: November revision p1
 
 ### MA19 · Which step comes first?
 - **Idea:** A long story is a few small steps. Do them in order.
@@ -333,12 +344,14 @@
   2. 1,625 ÷ 13: he takes 1,300, then 260, then 65. On top stand 100, 20 and 5. → “One hundred thirteens, twenty thirteens, five thirteens. Together 125.”
   3. He checks: 7 × 315 = 2,205, and 2 more is 2,207. → “Multiply back and add what is left over.”
   4. Another child takes smaller pieces: 700, 700, 700, 70, 35. The answer is the same. → “Smaller steps are fine. They only take longer.”
+  5. 2,207 ÷ 7 again. Four name tags land on 2,207, 7, 315 and 2. → “The number you share is the dividend. The divisor is what you divide by. The answer is the quotient, and what is left is the remainder.”
+  6. With the name tags on, the pieces go back together. → “Quotient times divisor, plus the remainder, gives the dividend back.”
 - **Try:** 1,050 ÷ 7 = ? → 150, because 700 + 350 = 1,050.
 - **Fresh:** 936 ÷ 9 = ? → 104, because 900 + 36 = 936.
 - **Another day:** 3,622 ÷ 31 = ? Which easy piece do you take first? → 116, and 26 are left. 3,100 is a good start.
 - **Not this:** You must find the answer in one go. Any easy piece is a good start.
 - **School words:** dividend, divisor, quotient, remainder, area model
-- **Source:** Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36
+- **Source:** Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36 · steps 5 and 6: November revision p3
 
 ### MA21 · Is my answer possible?
 - **Idea:** Change the numbers a little so that they divide easily. Then you know about how big the answer is.
@@ -367,12 +380,13 @@
   2. Under each step the rectangle shows the same thing: 30 × 43 and 2 × 43. → “The three really means thirty. That is why it stands above the seven.”
   3. Ayman's problem again, 8,858 ÷ 43. 88 ÷ 43: 2 fit, and 88 − 86 = 2. The 5 comes down: 25. That is less than 43, so a 0 goes on top. The 8 comes down: 258. 6 fit. → “Every time a digit comes down, something goes on top, even if it is a zero.”
   4. The rule for what is left: it must be smaller than the divisor. → “If more is left than the divisor, one more fits.”
+  5. □ ÷ 6 = 14. The number 84 goes into the box. → “Here the first number is hiding. Divide was done, so undo it with times. 14 times 6 is 84.”
 - **Try:** 200 ÷ 17 is 11, and 13 are left. Is it right? → 17 × 11 = 187, and 187 + 13 = 200. Yes.
 - **Fresh:** Someone says 2,448 ÷ 24 is 12. Is it right? → No. 24 × 12 = 288. Right is 102.
 - **Another day:** 3,535 ÷ 35 = ? Check it. → 101, because 35 × 101 = 3,535.
 - **Not this:** Skip the place when it doesn't fit.
 - **School words:** divisor, quotient, remainder, check
-- **Source:** Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40
+- **Source:** Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40 · step 5: November revision p7, A50, A51 and A68
 
 ### MA23 · What do I do with what is left?
 - **Idea:** The story tells you what the remainder means.
@@ -383,12 +397,13 @@
   1. Three stories with the same sum, 140 ÷ 12. Trays for all: 12. Full trays only: 11. Pieces on the last tray: 8. → “Same numbers, three questions, three answers. Read what they ask.”
   2. A story with several steps: a factory used 11,650 m of cotton, 4,950 m less silk, and 3,500 m less wool than silk. → “First the silk: 6,700. Then the wool: 3,200. Then add all three.” Total: 21,550 m.
   3. He draws a bar for each step and checks off what he has found. → “Write down what each answer means. Then you don't get lost.”
+  4. An empty table and 5 children. → “Zero sweets for five children. Everybody gets zero. So 0 ÷ 5 is 0.”
 - **Try:** 10 sweets for 4 children. How many does each child get? → 2 whole sweets, and 2 are left. Here you don't go up.
 - **Fresh:** 50 children go by bus. A bus holds 20. How many buses? → 3. The last ten need a bus too.
 - **Another day:** A ribbon is 100 cm long. How many pieces of 30 cm can you cut? What does the remainder mean? → 3 pieces. 10 cm are left, too short for one more.
 - **Not this:** Always write the remainder and stop, or always go up by one.
 - **School words:** remainder, multistep, how many are needed
-- **Source:** Lesson 4.5 · P97 (Book: the baklava and the factory) · A41
+- **Source:** Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 · step 4: November revision p2
 
 ## Unit 5. Multiplying and dividing decimals
 
@@ -399,15 +414,17 @@
 - **Say:** “Times 0.1 means take one tenth of it. So the number gets ten times smaller.”
 - **Go on:**
   1. 3 × 2 tens = 6 tens. 3 × 2 tenths = 6 tenths. 3 × 2 hundredths = 6 hundredths. → “Three times two is always six. Only the place changes.”
-  2. The pencil in a row: × 10, × 1, × 0.1, × 0.01. It gets smaller each time. → “Times one stays the same. Times less than one gets smaller.”
-  3. He counts the steps: × 0.1 one step right, × 0.01 two, × 0.001 three. → “Count the places after the point. That is how many steps the digits take.”
-  4. Hoda takes 1,000 steps of 0.72 m. → “Three steps to the left: 720 meters.”
+  2. 21 × 3 = 63. 21 × 3 hundreds = 63 hundreds. 21 × 300 = 6,300. → “21 times 3 is 63. So 21 times 300 is 63 hundreds, and that is 6,300.”
+  3. The pencil in a row: × 10, × 1, × 0.1, × 0.01. It gets smaller each time. → “Times one stays the same. Times less than one gets smaller.”
+  4. He counts the steps: × 0.1 one step right, × 0.01 two, × 0.001 three. → “Count the places after the point. That is how many steps the digits take.”
+  5. Hoda takes 1,000 steps of 0.72 m. → “Three steps to the left: 720 meters.”
+  6. 3.6 × 0.01 = 0.036 on the place chart. The point stands still. Under each digit stands what it is worth, before and after. → “The point stays still. The digits change place, so they are worth less. The 3 was 3 ones, and now it is 3 hundredths. So 3.6 times 0.01 is 0.036.”
 - **Try:** 7.4 × 0.01 = ? → 0.074. The digits step two places to the right.
 - **Fresh:** 360 × 0.1 = ? → 36
 - **Another day:** What are 4.2 × 10 and 602.1 × 0.01? Which number gets smaller, and why? → 42 and 6.021. Times less than one makes it smaller.
-- **Not this:** Multiplying always makes a number bigger.
+- **Not this:** Multiplying always makes a number bigger. Or: the point moves. It stands still, and the digits move to places that are worth more or less.
 - **School words:** powers of ten, tenth, hundredth, thousandth
-- **Source:** Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43
+- **Source:** Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 · steps 2 and 6: November revision, question 3 and p7
 
 ### MA25 · What is 4 times 0.3?
 - **Idea:** Multiplying is making the same jump again and again.

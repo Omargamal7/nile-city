@@ -1,17 +1,18 @@
 {
- "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), done (merged), pilot (drawn, waits for the merge). Only one person edits this file: whoever gives out the work. Animators edit only their own scene files.",
+ "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), done (merged), pilot (drawn, waits for the merge). Only one person edits this file: whoever gives out the work. Animators edit only their own scene files. base: the commit on main that all packages start from, written in when the drawing starts. reviewer: somebody other than the owner of the package.",
+ "base": "",
  "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "e921c0e1e869a1bd68dde523c77e07f130303091"},
  "packages": {
-  "body": {"name": "Bones and muscles", "subject": "sc", "owner": "", "branch": "scenes/body"},
-  "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "", "branch": "scenes/seeds"},
-  "flowers": {"name": "Flowers and the microscope", "subject": "sc", "owner": "", "branch": "scenes/flowers"},
-  "life": {"name": "People and animals", "subject": "sc", "owner": "", "branch": "scenes/life"},
-  "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "", "branch": "scenes/weather"},
-  "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "", "branch": "scenes/numbers"},
-  "lines": {"name": "Number lines and written maths", "subject": "ma", "owner": "", "branch": "scenes/lines"},
-  "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "", "branch": "scenes/stories"},
-  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "", "branch": "scenes/areas"},
-  "pilot": {"name": "The five pilot scenes", "subject": "both", "owner": "", "branch": "antigravity/science-maths-dot-v2"}
+  "body": {"name": "Bones and muscles", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/body"},
+  "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/seeds"},
+  "flowers": {"name": "Flowers and the microscope", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/flowers"},
+  "life": {"name": "People and animals", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/life"},
+  "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "", "reviewer": "", "branch": "scenes/weather"},
+  "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/numbers"},
+  "lines": {"name": "Number lines and written maths", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/lines"},
+  "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/stories"},
+  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "", "reviewer": "", "branch": "scenes/areas"},
+  "pilot": {"name": "The five pilot scenes", "subject": "both", "owner": "", "reviewer": "", "branch": "antigravity/science-maths-dot-v2"}
  },
  "scenes": {
   "arm-muscles": {
@@ -849,14 +850,15 @@
    "package": "numbers", "status": "ready", "needs": [],
    "shows": "A place chart with a fixed decimal point and one digit in each column.",
    "set": {
-    "n": {"default": "6.5", "means": "The number, up to 6 digits, up to 3 decimal places"},
+    "n": {"default": "6.5", "means": "The number, from ten thousands to thousandths. The result stays in these columns too"},
     "by": {"default": 1, "means": "Steps of the digits: 1 to 3 to the left (times), -1 to -3 to the right (divide)"},
     "count": {"default": false, "means": "true: each step is counted"},
-    "heads": {"default": ["thousands", "hundreds", "tens", "ones", "tenths", "hundredths", "thousandths"], "means": "Names of the columns"}
+    "key": {"default": "× 10", "means": "What stands on the key"},
+    "heads": {"default": ["ten thousands", "thousands", "hundreds", "tens", "ones", "tenths", "hundredths", "thousandths"], "means": "Names of the columns. Draw only the columns that the number and its result need"}
    },
    "states": {
     "bare": "The number in the chart, the columns without names.",
-    "placed": "The number in the chart with column names. The key for the set step (such as × 10) is beside it. No result.",
+    "placed": "The number in the chart with column names. The key is beside it. No result.",
     "named": "As placed, and under each digit stands its value (8 tenths).",
     "moved": "The digits stand in their new columns. Empty places up to the point have a zero.",
     "worth": "As moved, with the old and the new value of each digit (50, then 500)."
@@ -915,7 +917,7 @@
    "package": "numbers", "status": "ready", "needs": [],
    "shows": "A number like a box that opens into its parts.",
    "set": {
-    "n": {"default": "34.527", "means": "The number"},
+    "n": {"default": "34.527", "means": "The number. It may have a unit, such as 23.4 tenths"},
     "parts": {"default": ["30", "4", "0.5", "0.02", "0.007"], "means": "The parts it opens into"},
     "next": {"default": [], "means": "A second set of parts, for recut"}
    },
@@ -1015,18 +1017,19 @@
     "from": {"default": "50", "means": "Left end"},
     "to": {"default": "51", "means": "Right end"},
     "points": {"default": ["50.90"], "means": "The numbers"},
-    "middle": {"default": false, "means": "true: the middle is marked"}
+    "middle": {"default": false, "means": "true: the middle is marked"},
+    "stops": {"default": [], "means": "Other places to roll to than the two ends, such as 0, 0.5 and 1. They are marked on the line with their numbers"}
    },
    "states": {
     "empty": "The line with its ends and ten equal parts. The numbers wait above it. No middle.",
     "placed": "The numbers are at their true places.",
-    "rolled": "The middle is marked. The number has rolled to the nearer end. Exactly in the middle: to the right end.",
+    "rolled": "The middle is marked. The number has rolled to the nearer end. Exactly in the middle: to the right end. With stops: each number has rolled to its nearest stop, and no middle is marked.",
     "zoomed": "Three lines under each other, to the nearest whole, tenth and hundredth, with the number on each.",
     "digit": "As rolled, with the number written above and its next digit lit: 0 to 4 stays, 5 to 9 goes up."
    },
    "moves": {
     "drop": {"from": "empty", "to": "placed", "ms": 3200, "shows": "Each number drops to its place."},
-    "round": {"from": "empty", "to": "rolled", "ms": 4600, "shows": "The middle appears, the number drops, then it rolls to the nearer end."},
+    "round": {"from": "empty", "to": "rolled", "ms": 4600, "shows": "The middle appears, the number drops, then it rolls to the nearer end. With stops: each number drops and rolls to its nearest stop."},
     "zoom": {"from": "empty", "to": "zoomed", "ms": 4800, "shows": "The camera goes closer twice. Each time the ends change."},
     "digit": {"from": "rolled", "to": "digit", "ms": 3400, "shows": "The number is written out and its next digit lights up."}
    },
@@ -1157,9 +1160,9 @@
    "package": "lines", "status": "ready", "needs": [],
    "shows": "One written equation with an empty box □.",
    "set": {
-    "line": {"default": "□ − 2.45 = 0.26", "means": "The equation with one □"},
+    "line": {"default": "□ − 2.45 = 0.26", "means": "The equation with one □. It may have ≈ in place of =, and the □ may stand for one digit inside a number: 4.6□7 ≈ 4.64"},
     "x": {"default": "2.71", "means": "The number for the box"},
-    "gives": {"default": "0.26", "means": "What the side with the box comes to"}
+    "gives": {"default": "0.26", "means": "What the side with the box comes to. With ≈: what it rounds to"}
    },
    "states": {
     "open": "The equation with x in the box if the question is about it, nothing marked, no result of the check.",
@@ -1356,7 +1359,7 @@
     "twice": {"from": "table", "to": "twins", "ms": 5200, "shows": "The first story is shared out. Beside it the second one, ten times bigger, is shared out too."}
    },
    "things": {"tray": "The empty tray"},
-   "facts": ["Sweets are not cut here (MA23).", "`table` must not show how many trays are needed."]
+   "facts": ["It must also work with n 0: an empty table and the children, and at the end everybody has zero.", "Sweets are not cut here (MA23).", "`table` must not show how many trays are needed."]
   },
   "equal-piles": {
    "package": "stories", "status": "ready", "needs": [],
@@ -1586,21 +1589,25 @@
     "total": {"default": "", "means": "The whole area"},
     "names": {"default": false, "means": "true: each part shows its sum, such as 1 × 6 = 6"},
     "wrongW": {"default": "", "means": "A wrong width, for overlay"},
-    "look": {"default": "floor", "means": "floor or dots"}
+    "look": {"default": "floor", "means": "floor or dots"},
+    "lit": {"default": [], "means": "One part that lights up at the end, by its two sides, such as 6 and 8"}
    },
    "states": {
     "whole": "The rectangle with its two lengths. No cuts, no numbers inside.",
     "cut": "The cuts and the parts of both sides. The parts are empty.",
     "joined": "Every part has its number, and the total stands beside it.",
     "rows": "The parts have slid into two rows, one for each part of the height, each with its sum. Then the total.",
-    "overlay": "The wrong rectangle lies behind the right one. What is too much is lit."
+    "overlay": "The wrong rectangle lies behind the right one. What is too much is lit.",
+    "apart": "The parts as separate rectangles with gaps, each with its two sides on it (3 × 52). The whole width and height are not shown.",
+    "merged": "The parts lie together as one rectangle with its whole width and height. The total stands beside it."
    },
    "moves": {
     "cut": {"from": "whole", "to": "cut", "ms": 3200, "shows": "The cuts go through the rectangle at the places of the digits."},
     "fill": {"from": "cut", "to": "joined", "ms": 5600, "shows": "Part after part fills up with its number. Then they add up."},
-    "run": {"from": "whole", "to": "joined", "ms": 7200, "shows": "Cut, fill, add."},
+    "run": {"from": "whole", "to": "joined", "ms": 7200, "shows": "Cut, fill, add. Then the part in lit, if there is one, lights up."},
     "rows": {"from": "whole", "to": "rows", "ms": 7200, "shows": "Cut and fill. Then the parts slide together into two rows, as in the written way."},
-    "overlay": {"from": "whole", "to": "overlay", "ms": 3600, "shows": "The wrong rectangle comes, much longer. The part that is too much lights up."}
+    "overlay": {"from": "whole", "to": "overlay", "ms": 3600, "shows": "The wrong rectangle comes, much longer. The part that is too much lights up."},
+    "merge": {"from": "apart", "to": "merged", "ms": 5200, "shows": "The parts slide together along their equal sides. Then the lengths of the sides join, such as 3 and 4 to 7, and the total appears."}
    },
    "things": {"floor": "The floor"},
    "facts": ["The sides are to scale as far as a phone allows: a small part may be a little bigger, but the order of sizes stays right.", "The scene multiplies the parts exactly, with whole numbers and places, not with floating point.", "`whole` must not show where to cut.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
@@ -1613,18 +1620,21 @@
     "by": {"default": "7", "means": "The known side"},
     "pieces": {"default": [], "means": "The areas that are cut off, in this order"},
     "tops": {"default": [], "means": "What each piece adds to the unknown side"},
-    "left": {"default": "0", "means": "What is left over"}
+    "left": {"default": "0", "means": "What is left over"},
+    "words": {"default": false, "means": "true: the four name tags are on the numbers, also in checked"}
    },
    "states": {
     "whole": "The rectangle with its area and the known side. No pieces.",
     "named": "As whole, and the unknown side is lit with a question mark.",
     "taken": "All pieces with their areas, above them their part of the side, together the answer. The rest stands beside it.",
-    "checked": "As taken, with the way back under it: side times side, plus the rest, is the area."
+    "checked": "As taken, with the way back under it: side times side, plus the rest, is the area. With words: the name tags stay on their numbers.",
+    "labelled": "As taken, with a name tag on each of the four numbers: dividend on the area, divisor on the known side, quotient on the answer, remainder on what is left."
    },
    "moves": {
     "take": {"from": "whole", "to": "taken", "ms": 6800, "shows": "Piece after piece is cut off and gets its number on top. The rest stays."},
     "name": {"from": "whole", "to": "named", "ms": 2800, "shows": "The two known things light up, then the side that is looked for."},
-    "check": {"from": "taken", "to": "checked", "ms": 3800, "shows": "The pieces go back together, the rest is added."}
+    "check": {"from": "taken", "to": "checked", "ms": 3800, "shows": "The pieces go back together, the rest is added."},
+    "label": {"from": "taken", "to": "labelled", "ms": 6400, "shows": "The four name tags land one after the other: dividend, divisor, quotient, remainder."}
    },
    "things": {"piece": "The first piece"},
    "facts": ["`whole` must not show a first piece.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
@@ -1779,7 +1789,7 @@
    "facts": []
   },
   "columns": {
-   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],
+   "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner", "A fix by whoever joins pull request 26: its regrouping tray always draws just ten pieces. With 8 + 7 it must show all 15, move ten to the next column and leave 5"],
    "shows": "Adding two decimals in columns.",
    "set": {
     "a": {"default": "1.2", "means": "Upper number"},
@@ -1797,7 +1807,7 @@
     "add": {"from": "lined", "to": "added", "ms": 8800, "shows": "From the right, ten pieces join and move one column to the left."}
    },
    "things": {"b": "The lower number"},
-   "facts": []
+   "facts": ["Where a column makes ten or more, the tray shows every piece of it, also the one that was carried in. Ten of them become one bigger piece in the next column. The rest stays in its own column and is the digit below. 2.58 + 1.67: 15 hundredths, ten move, 5 stay. 0.026 + 0.024: 10 thousandths, ten move, 0 stay.", "The sum is right in Dot v2. Only the picture leaves out the pieces that stay."]
   },
   "hundred-squares": {
    "package": "pilot", "status": "pilot", "needs": ["Pull request 26 (Dot v2, the reference) merged by the owner"],

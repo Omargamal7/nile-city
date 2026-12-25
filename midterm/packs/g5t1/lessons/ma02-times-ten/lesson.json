@@ -11,9 +11,9 @@
   {"name": "show2", "set": {"n": "6.5", "by": 1}, "do": "worth", "say": "Each digit is now worth ten times more."},
   {"name": "go1", "set": {"n": "57", "by": 1}, "do": "worth", "say": "The five was fifty, now it is five hundred. Every digit is worth ten times more."},
   {"name": "go2", "set": {"n": "3,615", "by": 1}, "tap": {"thing": "key", "ask": "Tap × 10."}, "do": "step", "say": "Here you do see a new zero. It only fills the empty place."},
-  {"name": "go3", "set": {"n": "57", "by": -1}, "tap": {"thing": "key", "ask": "Tap ÷ 10."}, "do": "step", "say": "Dividing by ten goes the other way. Each digit is worth ten times less.", "next": "Use it"},
+  {"name": "go3", "set": {"n": "57", "by": -1, "key": "÷ 10"}, "tap": {"thing": "key", "ask": "Tap ÷ 10."}, "do": "step", "say": "Dividing by ten goes the other way. Each digit is worth ten times less.", "next": "Use it"},
   {"name": "use", "set": {"n": "0.84", "by": 1}, "at": "placed", "ask": "0.84 × 10 = ?", "choices": {"r": "8.4", "zero": "0.840", "far": "84"}, "look": "three", "right": "r", "wrong": "Times ten moves every digit one place to the left.", "then": {"do": "step", "say": "8.4"}},
-  {"name": "fresh", "set": {"n": "20.6", "by": -1}, "at": "placed", "ask": "20.6 ÷ 10 = ?", "choices": {"rf": "2.06", "wrongway": "206", "lost": "2.6"}, "look": "three", "right": "rf", "wrong": "Dividing by ten goes the other way. Each digit is worth ten times less.", "then": {"do": "step", "say": "2.06"}}
+  {"name": "fresh", "set": {"n": "20.6", "by": -1, "key": "÷ 10"}, "at": "placed", "ask": "20.6 ÷ 10 = ?", "choices": {"rf": "2.06", "wrongway": "206", "lost": "2.6"}, "look": "three", "right": "rf", "wrong": "Dividing by ten goes the other way. Each digit is worth ten times less.", "then": {"do": "step", "say": "2.06"}}
  ],
  "later": {
   "ask": "What are 7.3 × 10 and 7.3 ÷ 10? Why is 7.30 wrong?",

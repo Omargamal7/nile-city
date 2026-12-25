@@ -1,6 +1,6 @@
 {
  "order": 413, "subject": "ma", "title": "What is a number built from?", "label": "Split until every block is prime",
- "source": "Text MA13 in handoff/explanations/maths-grade-5-term-1.md. Lesson 2.4 · P59–60 (Book: 24 and 18) · A25",
+ "source": "Text MA13 in handoff/explanations/maths-grade-5-term-1.md. Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · step 3: November revision, question 7",
  "listen": "Keep splitting a number until only prime numbers are left.",
  "asks": {"guess": "His guess", "use": "The new case", "fresh": "The fresh case"},
  "names": {"primes": "2, 2, 2 and 3", "two": "4 and 6", "ones": "24 ones", "early": "2 × 9", "one": "1 × 2 × 9", "earlyf": "6 × 7", "onef": "2 × 21"},
@@ -10,8 +10,9 @@
   {"name": "show", "set": {"trees": [{"n": 24, "first": [4, 6]}, {"n": 24, "first": [3, 8]}]}, "tap": {"thing": "root", "ask": "Tap 24 to split it."}, "do": "again", "say": "A prime number has only two factors, one and itself. Split until every block is prime."},
   {"name": "go1", "scene": "tile-rectangles", "set": {"counts": [24, 7]}, "do": "arrange", "say": "A prime number can make only one kind of rectangle. A composite number can make more."},
   {"name": "go2", "scene": "sort-cards", "set": {"cards": ["1"], "boxes": ["prime", "not prime"], "into": [1]}, "do": "sort", "say": "One has only one factor. A prime needs exactly two."},
-  {"name": "go3", "set": {"trees": [{"n": 24, "first": [4, 6]}]}, "do": "multiply", "say": "Multiply all the blocks, and you get your number back."},
-  {"name": "go4", "set": {"trees": [{"n": 20, "first": [2, 10]}, {"n": 75, "first": [3, 25]}]}, "do": "split", "say": "Start with any pair you see. The last blocks are always the same.", "next": "Use it"},
+  {"name": "go3", "scene": "sort-cards", "set": {"cards": ["1", "2", "3"], "boxes": ["not prime", "prime and even", "prime and odd"], "into": [0, 1, 2]}, "do": "sort", "say": "1 is not prime. 2 is prime, but it is even. So 3 is the smallest odd prime number."},
+  {"name": "go4", "set": {"trees": [{"n": 24, "first": [4, 6]}]}, "do": "multiply", "say": "Multiply all the blocks, and you get your number back."},
+  {"name": "go5", "set": {"trees": [{"n": 20, "first": [2, 10]}, {"n": 75, "first": [3, 25]}]}, "do": "split", "say": "Start with any pair you see. The last blocks are always the same.", "next": "Use it"},
   {"name": "use", "set": {"trees": [{"n": 18, "first": [2, 9]}]}, "at": "root", "ask": "Split 18.", "choices": {"r": "2 × 3 × 3", "early": "2 × 9", "one": "1 × 2 × 9"}, "look": "three", "right": "r", "wrong": "Split until every block is prime.", "then": {"do": "split", "say": "2 × 3 × 3"}},
   {"name": "fresh", "set": {"trees": [{"n": 42, "first": [6, 7]}]}, "at": "root", "ask": "Split 42.", "choices": {"rf": "2 × 3 × 7", "earlyf": "6 × 7", "onef": "2 × 21"}, "look": "three", "right": "rf", "wrong": "Split until every block is prime.", "then": {"do": "split", "say": "2 × 3 × 7"}}
  ],

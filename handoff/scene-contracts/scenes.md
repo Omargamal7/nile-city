@@ -1385,7 +1385,7 @@ One or two skies over a pitch. A grid divides each sky into 8 equal parts.
 - `{"skies": [{"covered": 6, "tone": "white"}, {"covered": 6, "tone": "dark"}]}`
 - `{"skies": [{"covered": 0}]}`
 
-**Pages to look at first:** M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers before the teacher has answered**
+**Pages to look at first:** M81 · A49 · **other pages give other numbers: see “Cloud numbers” in the science plan. No marked question about cloud numbers**
 
 ### cloud-watch
 
@@ -1626,15 +1626,16 @@ A place chart with a fixed decimal point and one digit in each column.
 
 | Setting | Usual value | Means |
 |---|---|---|
-| `n` | `"6.5"` | The number, up to 6 digits, up to 3 decimal places |
+| `n` | `"6.5"` | The number, from ten thousands to thousandths. The result stays in these columns too |
 | `by` | `1` | Steps of the digits: 1 to 3 to the left (times), -1 to -3 to the right (divide) |
 | `count` | `false` | true: each step is counted |
-| `heads` | `["thousands", "hundreds", "tens", "ones", "tenths", "hundredths", "thousandths"]` | Names of the columns |
+| `key` | `"× 10"` | What stands on the key |
+| `heads` | `["ten thousands", "thousands", "hundreds", "tens", "ones", "tenths", "hundredths", "thousandths"]` | Names of the columns. Draw only the columns that the number and its result need |
 
 | State | The complete picture |
 |---|---|
 | `bare` | The number in the chart, the columns without names. |
-| `placed` | The number in the chart with column names. The key for the set step (such as × 10) is beside it. No result. |
+| `placed` | The number in the chart with column names. The key is beside it. No result. |
 | `named` | As placed, and under each digit stands its value (8 tenths). |
 | `moved` | The digits stand in their new columns. Empty places up to the point have a zero. |
 | `worth` | As moved, with the old and the new value of each digit (50, then 500). |
@@ -1656,14 +1657,14 @@ A place chart with a fixed decimal point and one digit in each column.
 - `bare` with `{"n": "3.406"}` (ma01 use): In 3.406, what does the 6 mean? → 6 thousandths
 - `bare` with `{"n": "0.259"}` (ma01 fresh): In 0.259, which digit shows the hundredths? → The 5
 - `placed` with `{"n": "0.84", "by": 1}` (ma02 use): 0.84 × 10 = ? → 8.4
-- `placed` with `{"n": "20.6", "by": -1}` (ma02 fresh): 20.6 ÷ 10 = ? → 2.06
-- `placed` with `{"n": "7.4", "by": -2}` (ma24 use): 7.4 × 0.01 = ? → 0.074
-- `placed` with `{"n": "360", "by": -1}` (ma24 fresh): 360 × 0.1 = ? → 36
+- `placed` with `{"n": "20.6", "by": -1, "key": "÷ 10"}` (ma02 fresh): 20.6 ÷ 10 = ? → 2.06
+- `placed` with `{"n": "7.4", "by": -2, "key": "× 0.01"}` (ma24 use): 7.4 × 0.01 = ? → 0.074
+- `placed` with `{"n": "360", "by": -1, "key": "× 0.1"}` (ma24 fresh): 360 × 0.1 = ? → 36
 
 **Mistakes to make look wrong, or at least never to suggest:**
 - ma01: Thousandths are big, because a thousand is big. They are tiny pieces.
 - ma02: Just write a zero at the end. 6.50 is still 6.5.
-- ma24: Multiplying always makes a number bigger.
+- ma24: Multiplying always makes a number bigger. Or: the point moves. It stands still, and the digits move to places that are worth more or less.
 
 **Settings to try (all that the lessons use):**
 - `{"n": "0.875"}`
@@ -1673,15 +1674,16 @@ A place chart with a fixed decimal point and one digit in each column.
 - `{"n": "6.5", "by": 1}`
 - `{"n": "57", "by": 1}`
 - `{"n": "3,615", "by": 1}`
-- `{"n": "57", "by": -1}`
+- `{"n": "57", "by": -1, "key": "÷ 10"}`
 - `{"n": "0.84", "by": 1}`
-- `{"n": "20.6", "by": -1}`
-- `{"n": "15.2", "by": -3, "count": true}`
-- `{"n": "0.72", "by": 3, "count": true}`
-- `{"n": "7.4", "by": -2}`
-- `{"n": "360", "by": -1}`
+- `{"n": "20.6", "by": -1, "key": "÷ 10"}`
+- `{"n": "152", "by": -3, "count": true, "key": "× 0.001"}`
+- `{"n": "0.72", "by": 3, "count": true, "key": "× 1,000"}`
+- `{"n": "3.6", "by": -2, "key": "× 0.01"}`
+- `{"n": "7.4", "by": -2, "key": "× 0.01"}`
+- `{"n": "360", "by": -1, "key": "× 0.1"}`
 
-**Pages to look at first:** Lesson 1.1 · P11 (Book: 0.875 and 1.27) · A5 / Lesson 1.2 · P15–17 (Book: 6.5 × 10, 57 ÷ 10) · A6 / Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43
+**Pages to look at first:** Lesson 1.1 · P11 (Book: 0.875 and 1.27) · A5 / Lesson 1.2 · P15–17 (Book: 6.5 × 10, 57 ÷ 10) · A6 / Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 · steps 2 and 6: November revision, question 3 and p7
 
 ### zoom-blocks
 
@@ -1764,7 +1766,7 @@ Whole blocks, tenth bars and small pieces on a table.
 - `{"big": 2, "cut": 1, "take": 5}`
 - `{"big": 5, "cut": 5, "take": 24, "unit": "hundredth"}`
 
-**Pages to look at first:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 / Lessons 1.8 and 1.10 · P37–47 (Book: 0.2 − 0.05 and 4.14 − 3.09) · A15, A18
+**Pages to look at first:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 · step 4: October revision p3 / Lessons 1.8 and 1.10 · P37–47 (Book: 0.2 − 0.05 and 4.14 − 3.09) · A15, A18
 
 ### number-parts
 
@@ -1774,7 +1776,7 @@ A number like a box that opens into its parts.
 
 | Setting | Usual value | Means |
 |---|---|---|
-| `n` | `"34.527"` | The number |
+| `n` | `"34.527"` | The number. It may have a unit, such as 23.4 tenths |
 | `parts` | `["30", "4", "0.5", "0.02", "0.007"]` | The parts it opens into |
 | `next` | `[]` | A second set of parts, for recut |
 
@@ -1804,10 +1806,11 @@ A number like a box that opens into its parts.
 **Settings to try (all that the lessons use):**
 - `{"n": "34.527", "parts": ["30", "4", "0.5", "0.02", "0.007"]}`
 - `{"n": "34.527", "parts": ["34", "0.5", "0.027"], "next": ["34", "0.527"]}`
+- `{"n": "23.4 tenths", "parts": ["2", "0.3", "0.04"]}`
 - `{"n": "12.42", "parts": ["10", "2", "0.4", "0.02"]}`
 - `{"n": "5.08", "parts": ["5", "0.08"]}`
 
-**Pages to look at first:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7
+**Pages to look at first:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 · step 4: October revision p3
 
 ### compare-columns
 
@@ -1920,14 +1923,14 @@ A pencil with a ruler, and copies of it that are longer or shorter.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
 **Mistakes to make look wrong, or at least never to suggest:**
-- ma24: Multiplying always makes a number bigger.
+- ma24: Multiplying always makes a number bigger. Or: the point moves. It stands still, and the digits move to places that are worth more or less.
 
 **Settings to try (all that the lessons use):**
 - `{"length": "15.2"}`
 - `{"length": "15.2", "by": ["10", "100", "0.1"], "results": ["152", "1,520", "1.52"]}`
 - `{"length": "15.2", "by": ["10", "1", "0.1", "0.01"], "results": ["152", "15.2", "1.52", "0.152"]}`
 
-**Pages to look at first:** Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43
+**Pages to look at first:** Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 · steps 2 and 6: November revision, question 3 and p7
 
 ### point-places
 
@@ -1985,7 +1988,7 @@ A row of digits without a point, and a point that can stand between them.
 
 A number line between two ends, and numbers that drop onto it.
 
-**Status:** ready · **Lessons:** ma04, ma05
+**Status:** ready · **Lessons:** ma04, ma05, ma06
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1993,19 +1996,20 @@ A number line between two ends, and numbers that drop onto it.
 | `to` | `"51"` | Right end |
 | `points` | `["50.90"]` | The numbers |
 | `middle` | `false` | true: the middle is marked |
+| `stops` | `[]` | Other places to roll to than the two ends, such as 0, 0.5 and 1. They are marked on the line with their numbers |
 
 | State | The complete picture |
 |---|---|
 | `empty` | The line with its ends and ten equal parts. The numbers wait above it. No middle. |
 | `placed` | The numbers are at their true places. |
-| `rolled` | The middle is marked. The number has rolled to the nearer end. Exactly in the middle: to the right end. |
+| `rolled` | The middle is marked. The number has rolled to the nearer end. Exactly in the middle: to the right end. With stops: each number has rolled to its nearest stop, and no middle is marked. |
 | `zoomed` | Three lines under each other, to the nearest whole, tenth and hundredth, with the number on each. |
 | `digit` | As rolled, with the number written above and its next digit lit: 0 to 4 stays, 5 to 9 goes up. |
 
 | Movement | From → to | About | What moves |
 |---|---|---|---|
 | `drop` | `empty` → `placed` | 3.2 s | Each number drops to its place. |
-| `round` | `empty` → `rolled` | 4.6 s | The middle appears, the number drops, then it rolls to the nearer end. |
+| `round` | `empty` → `rolled` | 4.6 s | The middle appears, the number drops, then it rolls to the nearer end. With stops: each number drops and rolls to its nearest stop. |
 | `zoom` | `empty` → `zoomed` | 4.8 s | The camera goes closer twice. Each time the ends change. |
 | `digit` | `rolled` → `digit` | 3.4 s | The number is written out and its next digit lights up. |
 
@@ -2023,6 +2027,7 @@ A number line between two ends, and numbers that drop onto it.
 **Mistakes to make look wrong, or at least never to suggest:**
 - ma04: More digits means a bigger number.
 - ma05: Rounding means cutting off the end. A student in the book wrote 50, and that is wrong.
+- ma06: The estimate is the answer. It only tells you if the answer makes sense.
 
 **Settings to try (all that the lessons use):**
 - `{"from": "10", "to": "10.2", "points": ["10.011", "10.1"]}`
@@ -2031,10 +2036,13 @@ A number line between two ends, and numbers that drop onto it.
 - `{"from": "50", "to": "51", "points": ["50.90"], "middle": true}`
 - `{"from": "1.27", "to": "1.28", "points": ["1.277"], "middle": true}`
 - `{"from": "7", "to": "8", "points": ["7.5"], "middle": true}`
+- `{"from": "3.9", "to": "4.0", "points": ["3.97"], "middle": true}`
+- `{"from": "2.463", "to": "2.464", "points": ["2.4638"], "middle": true}`
 - `{"from": "3.5", "to": "3.6", "points": ["3.54"], "middle": true}`
 - `{"from": "147.7", "to": "147.8", "points": ["147.72"], "middle": true}`
+- `{"from": "0", "to": "1", "points": ["0.08", "0.46", "0.93"], "stops": ["0", "0.5", "1"]}`
 
-**Pages to look at first:** Lesson 1.4 · P23 (Book: 10.1, 10.011, 2.01 and 2.099) · A9–10 / Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up
+**Pages to look at first:** Lesson 1.4 · P23 (Book: 10.1, 10.011, 2.01 and 2.099) · A9–10 / Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up · steps 5 to 7: October revision p2, October test 2 / Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17 · steps 5 and 6: October revision p2
 
 ### jump-line
 
@@ -2162,6 +2170,7 @@ Two numbers that slide to friendly numbers near them, and the quick answer.
 - `{"a": "54.20", "b": "45.75", "near": ["54", "46"], "about": "100", "exact": "99.95", "limit": "100"}`
 - `{"a": "35.9", "b": "10.8", "op": "−", "near": ["36", "11"], "about": "25"}`
 - `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "wrong": "61.44"}`
+- `{"a": "67.2", "b": "31.9", "op": "−", "near": ["70", "30"], "about": "40", "exact": "35.3"}`
 - `{"a": "29.98", "b": "11.99", "op": "−", "near": ["30", "12"], "about": "18", "exact": "17.99"}`
 - `{"a": "9.98", "b": "4.56", "near": ["10", "5"], "about": "15", "exact": "14.54"}`
 - `{"a": "45", "b": "37", "op": "×", "near": ["50", "40"], "about": "2,000", "exact": "1,665"}`
@@ -2176,7 +2185,7 @@ Two numbers that slide to friendly numbers near them, and the quick answer.
 - `{"a": "1.3", "b": "6.8", "op": "×", "near": ["1", "7"], "about": "7", "exact": "8.84", "wrong": "432"}`
 - `{"a": "5.8", "b": "7.4", "op": "×", "near": ["6", "7"], "about": "42"}`
 
-**Pages to look at first:** Lesson 3.5 · P86 (Book: the kebabs, the nuts and the sandstorm) · A35 / Lesson 4.2 · P91 (Book: 5,814 ÷ 47 and 5,600 ÷ 70) · A37 / Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47–48 / Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17 / Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35 / Lessons 5.5 and 5.6 · P109–112 (Book: 5.8 × 7.4, 43 × 18 and the last three) · A48–49
+**Pages to look at first:** Lesson 3.5 · P86 (Book: the kebabs, the nuts and the sandstorm) · A35 / Lesson 4.2 · P91 (Book: 5,814 ÷ 47 and 5,600 ÷ 70) · A37 / Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47–48 / Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.99, 9.98 + 4.56 and 3.451 + 8.091) · A11–12, A17 · steps 5 and 6: October revision p2 / Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35 · step 4: November revision p1 / Lessons 5.5 and 5.6 · P109–112 (Book: 5.8 × 7.4, 43 × 18 and the last three) · A48–49
 
 ### sum-lines
 
@@ -2218,7 +2227,7 @@ Written maths, line under line, like on a board.
 - `first` with `{"lines": ["(12 + 24) ÷ 4", "36 ÷ 4 = 9"]}` (ma34 fresh): (12 + 24) ÷ 4 = ? → 9
 
 **Mistakes to make look wrong, or at least never to suggest:**
-- ma24: Multiplying always makes a number bigger.
+- ma24: Multiplying always makes a number bigger. Or: the point moves. It stands still, and the digits move to places that are worth more or less.
 - ma26a: Tenths times tenths stays tenths.
 - ma26b: Multiply only 1 × 6 and 0.3 × 0.8. Then two parts of the floor are missing.
 - ma27: Line the point up with the numbers above, as in adding.
@@ -2231,6 +2240,7 @@ Written maths, line under line, like on a board.
 
 **Settings to try (all that the lessons use):**
 - `{"lines": ["3 × 2 tens = 6 tens", "3 × 2 tenths = 6 tenths", "3 × 2 hundredths = 6 hundredths"]}`
+- `{"lines": ["21 × 3 = 63", "21 × 3 hundreds = 63 hundreds", "21 × 300 = 6,300"]}`
 - `{"lines": ["8 × 3 = 24", "0.8 × 3 = 2.4", "0.8 × 0.3 = 0.24"]}`
 - `{"lines": ["6.00", "0.80", "1.80", "0.24", "8.84"], "align": "point"}`
 - `{"lines": ["43 × 18 = 774", "4.3 × 0.18 = 0.774"]}`
@@ -2254,7 +2264,7 @@ Written maths, line under line, like on a board.
 - `{"lines": ["1,000 + 4 × (50 + 30)", "1,000 + 4 × 80", "1,000 + 320 = 1,320"]}`
 - `{"lines": ["1,000 + 4 × (50 + 30) = 1,320", "4 × (50 + 30) + 1,000 = 1,320"], "pairs": [[0, 1]]}`
 
-**Pages to look at first:** Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 / Lesson 5.13 · P126–127 (Book: 26.4 ÷ 2.2, 77.43 ÷ 0.3 and 99 ÷ 0.4) · A61 / Lesson 5.3 · P105 (Book: 0.5 × 0.7) · A45 / Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47–48 / Lesson 6.1 · P129 (Book: 35 × 0.1 + 89.14 ÷ 0.1) · A62 / Lesson 6.2 · P131–133 (Book: the numbers 10 × 4 − 3 and 15 ÷ 3 + 2) · A63 / Lesson 6.3 · P134 (Book: the first one; the numbers of the last two, in shorter questions) · A65 / Lessons 5.10 and 5.11 · P120–123 (Book: 2,500 and 387.23) · A57–58 / Lessons 5.5 and 5.6 · P109–112 (Book: 5.8 × 7.4, 43 × 18 and the last three) · A48–49 / Lessons 5.7 and 5.8 · P113–117 (Book: 142 cm, 4,230 mL and 317 kg) · A53–54
+**Pages to look at first:** Lesson 5.1 · P100–102 (Book: the pencil, 15.2, and all four questions at the end) · A43 · steps 2 and 6: November revision, question 3 and p7 / Lesson 5.13 · P126–127 (Book: 26.4 ÷ 2.2, 77.43 ÷ 0.3 and 99 ÷ 0.4) · A61 / Lesson 5.3 · P105 (Book: 0.5 × 0.7) · A45 / Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47–48 / Lesson 6.1 · P129 (Book: 35 × 0.1 + 89.14 ÷ 0.1) · A62 / Lesson 6.2 · P131–133 (Book: the numbers 10 × 4 − 3 and 15 ÷ 3 + 2) · A63 / Lesson 6.3 · P134 (Book: the first one; the numbers of the last two, in shorter questions) · A65 / Lessons 5.10 and 5.11 · P120–123 (Book: 2,500 and 387.23) · A57–58 / Lessons 5.5 and 5.6 · P109–112 (Book: 5.8 × 7.4, 43 × 18 and the last three) · A48–49 / Lessons 5.7 and 5.8 · P113–117 (Book: 142 cm, 4,230 mL and 317 kg) · A53–54
 
 ### fence
 
@@ -2345,13 +2355,13 @@ Word blocks above, maths blocks below.
 
 One written equation with an empty box □.
 
-**Status:** ready · **Lessons:** ma11, ma21, ma22, ma31
+**Status:** ready · **Lessons:** ma05, ma11, ma21, ma22, ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
-| `line` | `"□ − 2.45 = 0.26"` | The equation with one □ |
+| `line` | `"□ − 2.45 = 0.26"` | The equation with one □. It may have ≈ in place of =, and the □ may stand for one digit inside a number: 4.6□7 ≈ 4.64 |
 | `x` | `"2.71"` | The number for the box |
-| `gives` | `"0.26"` | What the side with the box comes to |
+| `gives` | `"0.26"` | What the side with the box comes to. With ≈: what it rounds to |
 
 | State | The complete picture |
 |---|---|
@@ -2371,19 +2381,22 @@ One written equation with an empty box □.
 - `open` with `{"line": "24 × □ = 2,448", "x": "12", "gives": "288"}` (ma22 fresh): Someone says 2,448 ÷ 24 is 12. Is it right? → No
 
 **Mistakes to make look wrong, or at least never to suggest:**
+- ma05: Rounding means cutting off the end. A student in the book wrote 50, and that is wrong.
 - ma11: Always subtract. If the story took away, you add.
 - ma21: There is only one right estimate. Any close and easy pair is fine.
 - ma22: Skip the place when it doesn't fit.
 - ma31: Stop at 3 remainder 30. That is right for whole parts only.
 
 **Settings to try (all that the lessons use):**
+- `{"line": "4.6□7 ≈ 4.64", "x": "3", "gives": "4.64"}`
 - `{"line": "□ − 2.45 = 0.26", "x": "2.71", "gives": "0.26"}`
 - `{"line": "47 × □ + 33 = 5,814", "x": "123", "gives": "5,814"}`
+- `{"line": "□ ÷ 6 = 14", "x": "84", "gives": "14"}`
 - `{"line": "17 × □ + 13 = 200", "x": "11", "gives": "200"}`
 - `{"line": "24 × □ = 2,448", "x": "12", "gives": "288"}`
 - `{"line": "40 × □ = 150", "x": "3.75", "gives": "150"}`
 
-**Pages to look at first:** Lesson 2.2 · P55 (Book: all equations) · A22 / Lesson 4.2 · P91 (Book: 5,814 ÷ 47 and 5,600 ÷ 70) · A37 / Lesson 5.12 · P124 (Book: the first problem) · A59 / Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40
+**Pages to look at first:** Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A10–11 · exactly in the middle goes up · steps 5 to 7: October revision p2, October test 2 / Lesson 2.2 · P55 (Book: all equations) · A22 / Lesson 4.2 · P91 (Book: 5,814 ÷ 47 and 5,600 ÷ 70) · A37 / Lesson 5.12 · P124 (Book: the first problem) · A59 / Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40 · step 5: November revision p7, A50, A51 and A68
 
 ### checklist
 
@@ -2417,7 +2430,7 @@ A card with lines and boxes to tick, in the hand of a builder or coach.
 - `{"lines": ["What is asked?", "What do I know?", "What comes first?"]}`
 - `{"lines": ["Cotton: 11,650 m", "Silk: 6,700 m", "Wool: 3,200 m", "Total: 21,550 m"]}`
 
-**Pages to look at first:** Lesson 2.3 · P57 (Book: the garden and the rain) · A23 / Lesson 3.5 · P86 (Book: the kebabs, the nuts and the sandstorm) · A35 / Lesson 4.5 · P97 (Book: the baklava and the factory) · A41
+**Pages to look at first:** Lesson 2.3 · P57 (Book: the garden and the rain) · A23 / Lesson 3.5 · P86 (Book: the kebabs, the nuts and the sandstorm) · A35 / Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 · step 4: November revision p2
 
 ### sort-cards
 
@@ -2451,8 +2464,9 @@ Cards with short texts, and two or three boxes with names.
 - `{"cards": ["125 − 27.3", "56 − x = 47.5", "Amir had 3.5 kg of apples"], "boxes": ["expression", "equation", "neither"], "into": [0, 1, 2]}`
 - `{"cards": ["25.6 − 9", "14 × 7 = x"], "boxes": ["expression", "equation"], "into": [0, 1]}`
 - `{"cards": ["1"], "boxes": ["prime", "not prime"], "into": [1]}`
+- `{"cards": ["1", "2", "3"], "boxes": ["not prime", "prime and even", "prime and odd"], "into": [0, 1, 2]}`
 
-**Pages to look at first:** Lesson 2.1 · P52–54 (Book: the balance, 3.5 + 2.456 = 2.5 + 3.456, 25.6 − 9 and 14 × 7 = x) · A21 / Lesson 2.4 · P59–60 (Book: 24 and 18) · A25
+**Pages to look at first:** Lesson 2.1 · P52–54 (Book: the balance, 3.5 + 2.456 = 2.5 + 3.456, 25.6 − 9 and 14 × 7 = x) · A21 / Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · step 3: November revision, question 7
 
 ### rule-table
 
@@ -2574,7 +2588,7 @@ Bar models: one or two long bars, to scale, with small pictures of the story.
 - `{"kind": "steps", "parts": ["11,650", "6,700", "3,200"], "result": "21,550", "look": "cloth"}`
 - `{"kind": "compare", "parts": ["150", "138.2"], "result": "11.8", "look": "child"}`
 
-**Pages to look at first:** Lesson 1.11 · P48–49 (Book: the bridges and the fish) · A19 / Lesson 2.1 · P52–54 (Book: the balance, 3.5 + 2.456 = 2.5 + 3.456, 25.6 − 9 and 14 × 7 = x) · A21 / Lesson 2.2 · P55 (Book: all equations) · A22 / Lesson 2.3 · P57 (Book: the garden and the rain) · A23 / Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 / Lesson 5.9 · P118–119 (Book: the computer, the bandage and Eman) · A55
+**Pages to look at first:** Lesson 1.11 · P48–49 (Book: the bridges and the fish) · A19 / Lesson 2.1 · P52–54 (Book: the balance, 3.5 + 2.456 = 2.5 + 3.456, 25.6 − 9 and 14 × 7 = x) · A21 / Lesson 2.2 · P55 (Book: all equations) · A22 / Lesson 2.3 · P57 (Book: the garden and the rain) · A23 / Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 · step 4: November revision p2 / Lesson 5.9 · P118–119 (Book: the computer, the bandage and Eman) · A55
 
 ### balance
 
@@ -2768,6 +2782,7 @@ Things that are put on trays, into buses, or shared among children.
 **He taps:** `tray` (The empty tray)
 
 **Must be right:**
+- It must also work with n 0: an empty table and the children, and at the end everybody has zero.
 - Sweets are not cut here (MA23).
 - `table` must not show how many trays are needed.
 
@@ -2781,11 +2796,12 @@ Things that are put on trays, into buses, or shared among children.
 
 **Settings to try (all that the lessons use):**
 - `{"n": 140, "per": 12, "look": "baklava"}`
+- `{"n": 0, "per": 5, "mode": "share", "look": "sweets"}`
 - `{"n": 10, "per": 4, "mode": "share", "look": "sweets"}`
 - `{"n": 50, "per": 20, "look": "bus"}`
 - `{"n": 6, "per": 2, "mode": "share", "look": "balls", "second": {"n": 60, "per": 20}}`
 
-**Pages to look at first:** Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 / Lesson 5.13 · P126–127 (Book: 26.4 ÷ 2.2, 77.43 ÷ 0.3 and 99 ÷ 0.4) · A61
+**Pages to look at first:** Lesson 4.5 · P97 (Book: the baklava and the factory) · A41 · step 4: November revision p2 / Lesson 5.13 · P126–127 (Book: 26.4 ÷ 2.2, 77.43 ÷ 0.3 and 99 ÷ 0.4) · A61
 
 ### equal-piles
 
@@ -2830,7 +2846,7 @@ Two kinds of things that go into equal piles or teams.
 - `{"a": 12, "b": 8, "look": "teams", "mode": "groups", "sizes": [4], "keep": 4}`
 - `{"a": 12, "b": 18, "look": "fruit", "mode": "groups", "sizes": [6], "keep": 6}`
 
-**Pages to look at first:** Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 / Lesson 2.8 · P70 (Book: 12 and 8, 7 and 4 days) · A31
+**Pages to look at first:** Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · step 4: P67, November revision p3 / Lesson 2.8 · P70 (Book: 12 and 8, 7 and 4 days) · A31
 
 ### crates
 
@@ -3115,7 +3131,7 @@ One or two factor trees made of blocks.
 - `{"trees": [{"n": 18, "first": [2, 9]}, {"n": 24, "first": [4, 6]}]}`
 - `{"trees": [{"n": 15, "first": [3, 5]}, {"n": 25, "first": [5, 5]}]}`
 
-**Pages to look at first:** Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 / Lesson 2.5 · P62–63 (Book: 42 and 28) · A26
+**Pages to look at first:** Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · step 3: November revision, question 7 / Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · step 4: P67, November revision p3
 
 ### tile-rectangles
 
@@ -3145,7 +3161,7 @@ Square tiles that form rectangles.
 **Settings to try (all that the lessons use):**
 - `{"counts": [24, 7]}`
 
-**Pages to look at first:** Lesson 2.4 · P59–60 (Book: 24 and 18) · A25
+**Pages to look at first:** Lesson 2.4 · P59–60 (Book: 24 and 18) · A25 · step 3: November revision, question 7
 
 ### number-lists
 
@@ -3178,9 +3194,10 @@ Two rows of numbers.
 
 **Settings to try (all that the lessons use):**
 - `{"a": ["1", "2", "4", "5", "10", "20"], "b": ["1", "2", "4", "7", "14", "28"], "names": ["20", "28"]}`
+- `{"a": ["1", "2", "4", "8"], "b": ["1", "3", "9"], "names": ["8", "9"]}`
 - `{"a": ["3", "6", "9", "12"], "b": ["6", "8", "10", "12"], "look": "bus"}`
 
-**Pages to look at first:** Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 / Lessons 2.6 and 2.7 · P64–69 · A27
+**Pages to look at first:** Lesson 2.5 · P62–63 (Book: 42 and 28) · A26 · step 4: P67, November revision p3 / Lessons 2.6 and 2.7 · P64–69 · A27
 
 ### factors-multiples
 
@@ -3231,6 +3248,7 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 | `names` | `false` | true: each part shows its sum, such as 1 × 6 = 6 |
 | `wrongW` | `""` | A wrong width, for overlay |
 | `look` | `"floor"` | floor or dots |
+| `lit` | `[]` | One part that lights up at the end, by its two sides, such as 6 and 8 |
 
 | State | The complete picture |
 |---|---|
@@ -3239,14 +3257,17 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 | `joined` | Every part has its number, and the total stands beside it. |
 | `rows` | The parts have slid into two rows, one for each part of the height, each with its sum. Then the total. |
 | `overlay` | The wrong rectangle lies behind the right one. What is too much is lit. |
+| `apart` | The parts as separate rectangles with gaps, each with its two sides on it (3 × 52). The whole width and height are not shown. |
+| `merged` | The parts lie together as one rectangle with its whole width and height. The total stands beside it. |
 
 | Movement | From → to | About | What moves |
 |---|---|---|---|
 | `cut` | `whole` → `cut` | 3.2 s | The cuts go through the rectangle at the places of the digits. |
 | `fill` | `cut` → `joined` | 5.6 s | Part after part fills up with its number. Then they add up. |
-| `run` | `whole` → `joined` | 7.2 s | Cut, fill, add. |
+| `run` | `whole` → `joined` | 7.2 s | Cut, fill, add. Then the part in lit, if there is one, lights up. |
 | `rows` | `whole` → `rows` | 7.2 s | Cut and fill. Then the parts slide together into two rows, as in the written way. |
 | `overlay` | `whole` → `overlay` | 3.6 s | The wrong rectangle comes, much longer. The part that is too much lights up. |
+| `merge` | `apart` → `merged` | 5.2 s | The parts slide together along their equal sides. Then the lengths of the sides join, such as 3 and 4 to 7, and the total appears. |
 
 **He taps:** `floor` (The floor)
 
@@ -3274,9 +3295,12 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 - `{"w": "9", "h": "8", "cutW": ["5", "4"], "cutH": ["8"], "look": "dots", "total": "72"}`
 - `{"w": "234", "h": "27", "cutW": ["200", "30", "4"], "cutH": ["20", "7"], "total": "6,318"}`
 - `{"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"], "wrongW": "260"}`
+- `{"w": "52", "h": "7", "cutW": ["52"], "cutH": ["3", "4"], "total": "364"}`
+- `{"w": "63", "h": "24", "cutW": ["60", "3"], "cutH": ["20", "4"], "total": "1,512"}`
 - `{"w": "104", "h": "23", "cutW": ["100", "4"], "cutH": ["20", "3"], "total": "2,392"}`
 - `{"w": "36", "h": "12", "cutW": ["30", "6"], "cutH": ["10", "2"], "total": "432"}`
 - `{"w": "45", "h": "37", "cutW": ["40", "5"], "cutH": ["30", "7"], "total": "1,665"}`
+- `{"w": "46", "h": "38", "cutW": ["40", "6"], "cutH": ["30", "8"], "total": "1,748", "lit": ["6", "8"]}`
 - `{"w": "0.35", "h": "5", "cutW": ["0.3", "0.05"], "cutH": ["5"], "total": "1.75"}`
 - `{"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"]}`
 - `{"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"], "total": "8.84"}`
@@ -3284,7 +3308,7 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 - `{"w": "5.6", "h": "4.2", "cutW": ["5", "0.6"], "cutH": ["4", "0.2"], "total": "23.52"}`
 - `{"w": "2.5", "h": "1.4", "cutW": ["2", "0.5"], "cutH": ["1", "0.4"], "total": "3.5"}`
 
-**Pages to look at first:** Lesson 5.2 · P103 (Book: 0.35 × 5) · A44 / Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47–48 / Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32 / Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35
+**Pages to look at first:** Lesson 5.2 · P103 (Book: 0.35 × 5) · A44 / Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47–48 / Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32 · steps 4 and 5: November revision p3, A50 and A68 / Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35 · step 4: November revision p1
 
 ### area-divide
 
@@ -3299,19 +3323,22 @@ A long rectangle: its area and one side are known, the other side is looked for.
 | `pieces` | `[]` | The areas that are cut off, in this order |
 | `tops` | `[]` | What each piece adds to the unknown side |
 | `left` | `"0"` | What is left over |
+| `words` | `false` | true: the four name tags are on the numbers, also in checked |
 
 | State | The complete picture |
 |---|---|
 | `whole` | The rectangle with its area and the known side. No pieces. |
 | `named` | As whole, and the unknown side is lit with a question mark. |
 | `taken` | All pieces with their areas, above them their part of the side, together the answer. The rest stands beside it. |
-| `checked` | As taken, with the way back under it: side times side, plus the rest, is the area. |
+| `checked` | As taken, with the way back under it: side times side, plus the rest, is the area. With words: the name tags stay on their numbers. |
+| `labelled` | As taken, with a name tag on each of the four numbers: dividend on the area, divisor on the known side, quotient on the answer, remainder on what is left. |
 
 | Movement | From → to | About | What moves |
 |---|---|---|---|
 | `take` | `whole` → `taken` | 6.8 s | Piece after piece is cut off and gets its number on top. The rest stays. |
 | `name` | `whole` → `named` | 2.8 s | The two known things light up, then the side that is looked for. |
 | `check` | `taken` → `checked` | 3.8 s | The pieces go back together, the rest is added. |
+| `label` | `taken` → `labelled` | 6.4 s | The four name tags land one after the other: dividend, divisor, quotient, remainder. |
 
 **He taps:** `piece` (The first piece)
 
@@ -3331,10 +3358,11 @@ A long rectangle: its area and one side are known, the other side is looked for.
 - `{"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2"}`
 - `{"n": "1,625", "by": "13", "pieces": ["1,300", "260", "65"], "tops": ["100", "20", "5"], "left": "0"}`
 - `{"n": "2,207", "by": "7", "pieces": ["700", "700", "700", "70", "35"], "tops": ["100", "100", "100", "10", "5"], "left": "2"}`
+- `{"n": "2,207", "by": "7", "pieces": ["2,100", "70", "35"], "tops": ["300", "10", "5"], "left": "2", "words": true}`
 - `{"n": "1,050", "by": "7", "pieces": ["700", "350"], "tops": ["100", "50"], "left": "0"}`
 - `{"n": "936", "by": "9", "pieces": ["900", "36"], "tops": ["100", "4"], "left": "0"}`
 
-**Pages to look at first:** Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36
+**Pages to look at first:** Lesson 4.1 · P89 (Book: 2,207 ÷ 7, 1,625 ÷ 13, 1,050 ÷ 7 and 3,622 ÷ 31) · A36 · steps 5 and 6: November revision p3
 
 ### written-times
 
@@ -3381,7 +3409,7 @@ Long multiplication on paper, two rows and a sum.
 - `{"a": "52", "b": "34"}`
 - `{"a": "68", "b": "25"}`
 
-**Pages to look at first:** Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35
+**Pages to look at first:** Lessons 3.3 and 3.4 · P80–85 (Book: 45 × 37 and 357 × 36) · A33, A35 · step 4: November revision p1
 
 ### long-division
 
@@ -3434,7 +3462,7 @@ Long division on paper.
 - `{"n": "27", "by": "12", "places": 2}`
 - `{"n": "20", "by": "50", "places": 1}`
 
-**Pages to look at first:** Lesson 5.12 · P124 (Book: the first problem) · A59 / Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40
+**Pages to look at first:** Lesson 5.12 · P124 (Book: the first problem) · A59 / Lessons 4.3 and 4.4 · P93–96 (Book: Ayman, and 200 and 17 from the division game) · A39–40 · step 5: November revision p7, A50, A51 and A68
 
 ### tenth-square
 
@@ -3480,7 +3508,7 @@ One or two squares of 10 by 10 small boxes. A whole square is 1.
 - `{"squares": [{"cols": 5, "rows": 7}]}`
 - `{"squares": [{"cols": 6, "rows": 2}]}`
 
-**Pages to look at first:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 / Lesson 5.3 · P105 (Book: 0.5 × 0.7) · A45
+**Pages to look at first:** Lesson 1.3 · P19–22 (Book: 16.3 and 12.42) · A7 · step 4: October revision p3 / Lesson 5.3 · P105 (Book: 0.5 × 0.7) · A45
 
 ### tile-arms
 
@@ -3633,7 +3661,7 @@ Two wet towels in the shade.
 
 Adding two decimals in columns.
 
-**Status:** pilot · **Lessons:** ma07, ma08 · **Needs:** Pull request 26 (Dot v2, the reference) merged by the owner
+**Status:** pilot · **Lessons:** ma07, ma08 · **Needs:** Pull request 26 (Dot v2, the reference) merged by the owner; A fix by whoever joins pull request 26: its regrouping tray always draws just ten pieces. With 8 + 7 it must show all 15, move ten to the next column and leave 5
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3654,6 +3682,10 @@ Adding two decimals in columns.
 | `add` | `lined` → `added` | 8.8 s | From the right, ten pieces join and move one column to the left. |
 
 **He taps:** `b` (The lower number)
+
+**Must be right:**
+- Where a column makes ten or more, the tray shows every piece of it, also the one that was carried in. Ten of them become one bigger piece in the next column. The rest stays in its own column and is the digit below. 2.58 + 1.67: 15 hundredths, ten move, 5 stay. 0.026 + 0.024: 10 thousandths, ten move, 0 stay.
+- The sum is right in Dot v2. Only the picture leaves out the pieces that stay.
 
 **The picture must not give these answers away:**
 - `lined` with `{"a": "2.58", "b": "1.67"}` (ma07 use): 2.58 plus 1.67. How much is it? → 4.25
