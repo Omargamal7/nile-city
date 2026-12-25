@@ -11,8 +11,8 @@
  "reviews": {
   "bars": {"Claude": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443", "Dot": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320"},
   "water-cycle": {"Claude": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624"},
-  "columns-minus": {"Claude": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303"},
-  "area-cut": {"Claude": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524"}
+  "columns-minus": {"Claude": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303", "Duet": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954"},
+  "area-cut": {"Claude": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524", "Duet": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134"}
  },
  "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "77c0766e8d7b3541d327b09c580caaa1468be452"},
  "packages": {

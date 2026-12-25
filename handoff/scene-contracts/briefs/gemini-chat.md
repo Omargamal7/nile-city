@@ -7,7 +7,7 @@ You draw the moving scenes of Stories, bars and measures (`stories`) for Nile Ci
 | Repository | https://github.com/Omargamal7/nile-city |
 | Start every branch from | `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` |
 | Branch for `stories` | `scenes/stories` |
-| **Drawn, in review** | **`bars`** |
+| **Passed by both reviewers, waits for the merge** | **`bars`** |
 | Reviewed by | Claude and Dot. Both must pass it |
 
 ## Now: `bars`

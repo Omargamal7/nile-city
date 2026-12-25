@@ -9,7 +9,7 @@ You draw the moving scenes of Digits, places and pieces (`numbers`), Factors, ar
 | Branch for `numbers` | `scenes/numbers` |
 | Branch for `areas` | `scenes/areas-dot` |
 | Branch for `lines` | `scenes/lines` |
-| **Drawn, in review** | **`columns-minus`** |
+| **Passed by both reviewers, waits for the merge** | **`columns-minus`** |
 | Reviewed by | Claude and Duet. Both must pass it |
 
 ## Now: `columns-minus`
@@ -92,7 +92,7 @@ In each package only the two files of its first scene, until that scene has pass
 
 ## After it has passed
 1. The rest of `numbers`, in batches of two to four, with the same evidence: `place-chart` (3 lessons), `tenth-bars` (2 lessons), `point-places` (2 lessons), `zoom-blocks`, `number-parts`, `compare-columns`, `pencil-scale`. Claude and Duet must pass each scene.
-2. `areas` on its own branch, with its own first scene alone: **`area-cut`**. Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size. Lessons: ma17, ma18, ma25, ma26b. `ma17` needs no other new scene, so you can play it for real. Claude and Duet must both pass it. It is already drawn and in review: stay on that branch, fix what comes back, and draw nothing else of this package before both have passed it. Then: `factor-tree` (2 lessons), `number-lists` (2 lessons), `long-division` (2 lessons), `tenth-square` (2 lessons), `tile-rectangles`, `factors-multiples`, `area-divide`, `written-times`, `tile-arms`. Claude and Duet must pass each scene.
+2. `areas` on its own branch, with its own first scene alone: **`area-cut`**. Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size. Lessons: ma17, ma18, ma25, ma26b. `ma17` needs no other new scene, so you can play it for real. Claude and Duet must both pass it. Both have passed it. Draw nothing else of this package before it is merged and the owner sends the next brief. Then: `factor-tree` (2 lessons), `number-lists` (2 lessons), `long-division` (2 lessons), `tenth-square` (2 lessons), `tile-rectangles`, `factors-multiples`, `area-divide`, `written-times`, `tile-arms`. Claude and Duet must pass each scene.
 3. `lines` on its own branch, with its own first scene alone: **`estimate`**. Six lessons and ten settings: numbers of any length, four signs, and the exact answer only at the end. Lessons: ma06, ma18, ma19, ma21, ma26b, ma27. Each of them still waits for another scene, so play yours with a small lesson of your own, and don't commit that lesson. Claude and Duet must both pass it. Then: `sum-lines` (10 lessons), `equation-line` (5 lessons), `number-line` (3 lessons), `jump-line` (3 lessons), `checklist` (3 lessons), `sort-cards` (2 lessons), `fence`, `word-blocks`, `rule-table`. Claude and Duet must pass each scene.
 
 ## You also review
