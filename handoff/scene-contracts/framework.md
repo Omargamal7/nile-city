@@ -2,7 +2,7 @@
 
 The owner's production framework of 25 December 2026, complete, with its acceptance checklist. The owner decided the same day (18:11 Cairo) that the packages made of **scenes** and [`registry.json`](registry.json) are the only allocation. The framework first grouped lessons (S-A to S-D, M-A to M-E). Those groups are replaced and must not be used: 28 scenes serve more than one lesson, and some would have had two animators.
 
-**Nothing here starts any work.** An animator starts when the owner sends the brief. The owner gave out all nine packages on 25 December (19:18 Cairo). [status.md](status.md) shows who has which one.
+**Nothing here starts any work.** An animator starts when the owner sends the brief. The owner gave out all nine packages on 25 December (19:18 Cairo). The first scenes of numbers, areas, stories and weather are merged since that night, so these four packages go on in batches. [status.md](status.md) shows who has which one.
 
 | Question | The one place that answers it |
 |---|---|
@@ -17,7 +17,7 @@ The owner's production framework of 25 December 2026, complete, with its accepta
 
 1. **One owner for each package, and nobody approves their own work.** Claude reviews every package. The first scene of each package has a second reviewer, Dot or Duet, never its own animator. Dot and Duet review every scene of each other, and may review others too. The owner's own report is not a review.
 2. **The hardest scene comes first, alone.** Each package names it (`first` in the registry, the reason in status.md). The owner draws that one scene and stops. Both reviewers check it ([review-checklist.md](review-checklist.md)). Only when both have passed it, and the links to both reviews stand under `reviews` in the registry, does the rest of the package begin. This holds for each package by itself: a pass for `water-cycle` opens weather, not flowers.
-3. **One base.** All packages start from the commit in `base`.
+3. **One base for a first scene:** the commit in `base`. A package whose first scene is merged goes on from the newer commit that its own entry in the registry names.
 4. **Only your own files:** `midterm/scenes/<scene>.js` and `<scene>.css` of your package. No lesson, shared kit, engine, sound, built page or registry.
 5. **Nobody merges their own work, and nobody pushes to `main`.** The integration owner joins, the owner of the project decides.
 
@@ -40,12 +40,12 @@ Don't judge the size of a package by the number of lessons. Bodies, the microsco
 If a package seems to need something from another one, or a change in a shared file, write it in the pull request. Don't guess, and don't push a second helper of the same name: the build loads only `scienceKit.js`, `mathsKit.js` and the scene files.
 
 ## The way of one package
-1. **Claim.** The registry names owner, branch and base. Branch: `scenes/<package>`, from that commit (`areas` keeps `scenes/areas-dot`).
+1. **Claim.** The registry names owner, branch and base. Branch: `scenes/<package>`, from that commit (`areas` keeps `scenes/areas-dot`). When its pull request is merged, the branch begins again under the same name from the newest `main`.
 2. **Plan the first scene.** A short plan or key pictures before any code: before, his tap, what causes what, after, and the case that must not happen. Say what a child understands with the sound off. Check the facts against the page that the contract names, above all anatomy and apparatus.
 3. **Build it.** Any technique: SVG, canvas, WebGL, rendered backgrounds. Everything offline, your own or allowed material, no brands, no names of children or schools.
 4. **Test it yourself and record it** (below). Open the pull request with the evidence.
 5. **First review, twice.** Claude and the second reviewer each post their own form in the pull request. What fails goes back with the steps to see it again, and both look at the changed commit. The integration owner enters both links in the registry.
-6. **The rest, in small batches** of two to four scenes, each with the same evidence and the reviewers in the registry. Scenes that several lessons share come early. No stop is needed for another setting of a scene that has passed.
+6. **The rest, in small batches** of two to four scenes: `batches` in the registry, readable in status.md. One pull request for each batch, with the same evidence and the reviewers in the registry. The next batch of a package begins after the merge of the one before. Scenes that complete a lesson or that several lessons share come early. No stop is needed for another setting of a scene that has passed.
 7. **Joining.** The integration owner checks that only allowed files changed, plays every lesson that is now complete, runs the whole test and merges only what the owner of the project has approved. Nothing merges by itself, also not after two passes. Then the scene is `done`.
 8. **The 411 short texts (`new-words.md`), the sound and the doors to the games** are separate work with their own yes. No animator and no scene waits for them.
 

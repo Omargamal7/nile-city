@@ -1,5 +1,5 @@
 {
- "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), review (drawn, waits for the reviewers), done (merged). This file is the only place that says who draws what. Only the integration owner (Claude) edits it. Animators edit only their own scene files. base: the commit on main that all packages start from. owner: who draws the package. reviewers: who must pass a scene, never the owner. first: for the hardest scene of the package, which is drawn and reviewed before any other scene of the package begins. rest: for the other scenes. More reviews are welcome. reviews: for each scene the link to the passing review of each reviewer, on GitHub. A scene is done only when all its reviewers have passed it. animators: who draws, with the packages in their order. The first scene of the first package comes first. framework.md has the rules, check.py enforces them.",
+ "about": "One entry for each scene. Status: ready (can be drawn now), drawing (somebody has it), review (drawn, waits for the reviewers), done (merged). This file is the only place that says who draws what. Only the integration owner (Claude) edits it. Animators edit only their own scene files. base: the commit on main that a package starts from with its first scene. A package whose first scene is merged has a base of its own: main after that merge. batches: the other scenes of such a package, in the order and in the groups in which they are drawn and reviewed. learnt: what the reviews of its first scene showed. owner: who draws the package. reviewers: who must pass a scene, never the owner. first: for the hardest scene of the package, which is drawn and reviewed before any other scene of the package begins. rest: for the other scenes. More reviews are welcome. reviews: for each scene the link to the passing review of each reviewer, on GitHub. A scene is done only when all its reviewers have passed it. animators: who draws, with the packages in their order. The first scene of the first package comes first. framework.md has the rules, check.py enforces them.",
  "base": "92aafb6ce6b3f9738e97ba48848eed2f75b04fab",
  "animators": {
   "Helium": {"tool": "Antigravity", "packages": ["weather", "flowers"]},
@@ -10,7 +10,7 @@
  },
  "reviews": {
   "bars": {"Claude": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443", "Dot": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320"},
-  "water-cycle": {"Claude": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624", "Duet": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905"},
+  "water-cycle": {"Claude": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624", "Duet": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905"}, "seed-cups": {"Claude": "https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250"},
   "columns-minus": {"Claude": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303", "Duet": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954"},
   "area-cut": {"Claude": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524", "Duet": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134"}
  },
@@ -20,16 +20,16 @@
   "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "Duet", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude", "Dot"]}, "first": "seed-cups", "why_first": "Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly.", "branch": "scenes/seeds"},
   "flowers": {"name": "Flowers and the microscope", "subject": "sc", "owner": "Helium", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude"]}, "first": "microscope", "why_first": "The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree.", "branch": "scenes/flowers"},
   "life": {"name": "People and animals", "subject": "sc", "owner": "Duet", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude", "Dot"]}, "first": "life-line", "why_first": "One and the same person must be recognised at five ages while he slides along the line.", "branch": "scenes/life"},
-  "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "Helium", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude"]}, "first": "water-cycle", "why_first": "Ten states in one landscape. One drop is followed all the way and never gets lost.", "branch": "scenes/weather"},
-  "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "columns-minus", "why_first": "Breaking a bigger piece into ten: the same place where the first version of columns lost pieces.", "branch": "scenes/numbers"},
+  "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "Helium", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude"]}, "first": "water-cycle", "why_first": "Ten states in one landscape. One drop is followed all the way and never gets lost.", "branch": "scenes/weather", "base": "8494ed8301f46ce90664dd0ceb2fe66e246d3470", "batches": [["egypt-map", "sky-eight"], ["cloud-watch", "satellite"], ["lizard-year", "stay-or-go", "fox-ears"], ["cold-glass", "desert-night"]], "learnt": ["Move only what the step is about. In `norain` the cloud also drifts away, which looks like a second cause.", "Rest a moment on each day of a calendar, so that he can see the change step by step.", "Pale vapor signs are easy to miss on a phone. Check every faint thing at 360 pixels."]},
+  "numbers": {"name": "Digits, places and pieces", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "columns-minus", "why_first": "Breaking a bigger piece into ten: the same place where the first version of columns lost pieces.", "branch": "scenes/numbers", "base": "8494ed8301f46ce90664dd0ceb2fe66e246d3470", "batches": [["place-chart", "tenth-bars"], ["point-places", "zoom-blocks", "number-parts"], ["compare-columns", "pencil-scale"]], "learnt": ["Let the time of a movement grow with the number of steps in the sum. A fixed 12 seconds is calm for 1.4 − 0.56 and too fast for 1000 − 1.", "A label stays as long as the thing that it counts. For a moment, “10” stood over an empty tray.", "Marks and frames need air between them at 360 pixels."]},
   "lines": {"name": "Number lines and written maths", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "estimate", "why_first": "Six lessons and ten settings: numbers of any length, four signs, and the exact answer only at the end.", "branch": "scenes/lines"},
-  "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "Gemini", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude"]}, "first": "bars", "why_first": "Six lessons and nine settings. Every bar must be to scale with any numbers.", "branch": "scenes/stories"},
-  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "area-cut", "why_first": "Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size.", "branch": "scenes/areas-dot"},
+  "stories": {"name": "Stories, bars and measures", "subject": "ma", "owner": "Gemini", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude"]}, "first": "bars", "why_first": "Six lessons and nine settings. Every bar must be to scale with any numbers.", "branch": "scenes/stories", "base": "8494ed8301f46ce90664dd0ceb2fe66e246d3470", "batches": [["label-scale", "equal-piles"], ["trays", "fit-bar", "crates"], ["two-rulers", "unit-ladder", "balance"], ["story-groups", "cut-pieces", "wire-share"]], "learnt": ["Zero is a point or an empty place, never a small amount. Lengths stay true to the numbers, also the very short ones.", "The size of a thing may not contradict its number. The two fish look almost the same size although one is far heavier.", "Try the longest numbers. One label covered the end of a bracket, and small numbers are hard to read on a phone."]},
+  "areas": {"name": "Factors, areas and long ways", "subject": "ma", "owner": "Dot", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude", "Duet"]}, "first": "area-cut", "why_first": "Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size.", "branch": "scenes/areas-dot", "base": "8494ed8301f46ce90664dd0ceb2fe66e246d3470", "batches": [["area-divide", "factor-tree", "number-lists"], ["long-division", "written-times", "tenth-square"], ["tile-rectangles", "factors-multiples", "tile-arms"]], "learnt": ["Where two parts join and become a sum, show the way there: 3 and 4 travel, meet and become 7. Let the new number come in while the old ones go, so the place is never empty.", "Try the longest numbers at 360 pixels. With six parts, the cards became small and an equals sign touched a zero.", "If the lesson writes 0.3 × 6, the picture writes it in the same order."]},
   "pilot": {"name": "The five pilot scenes", "subject": "both", "owner": "", "branch": "antigravity/science-maths-dot-v2"}
  },
  "scenes": {
   "arm-muscles": {
-   "package": "body", "status": "ready", "needs": [],
+   "package": "body", "status": "review", "needs": [],
    "shows": "A bare arm from the side with bones, elbow and two muscles: the inner one (front of the upper arm) and the outer one (back).",
    "set": {
     "load": {"default": "none", "means": "What the hand holds: none, bag, ball or glass"},
@@ -832,7 +832,7 @@
    "facts": []
   },
   "water-cycle": {
-   "package": "weather", "status": "review", "needs": [],
+   "package": "weather", "status": "done", "needs": [],
    "shows": "One landscape: sea on one side, sky, mountains and land, a river back to the sea. One drop with a face or a glow can be followed.",
    "set": {},
    "states": {
@@ -966,7 +966,7 @@
    "facts": ["An empty place counts as 0.", "Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
   },
   "columns-minus": {
-   "package": "numbers", "status": "review", "needs": [],
+   "package": "numbers", "status": "done", "needs": [],
    "shows": "Taking away on paper: two decimals with the points in line.",
    "set": {
     "a": {"default": "0.2", "means": "Upper number, the bigger one"},
@@ -1241,7 +1241,7 @@
    "facts": ["`rows` must not show the rule. The direction in to out is always clear."]
   },
   "bars": {
-   "package": "stories", "status": "review", "needs": [],
+   "package": "stories", "status": "done", "needs": [],
    "shows": "Bar models: one or two long bars, to scale, with small pictures of the story.",
    "set": {
     "kind": {"default": "compare", "means": "join: parts lie end to end. compare: one bar under the other, the gap is the question. left: a part goes away from a whole. steps: one bar for each step"},
@@ -1592,7 +1592,7 @@
    "facts": []
   },
   "area-cut": {
-   "package": "areas", "status": "review", "needs": [],
+   "package": "areas", "status": "done", "needs": [],
    "shows": "A rectangle (a floor of tiles, or dots) that is cut into parts.",
    "set": {
     "w": {"default": "206", "means": "The width"},

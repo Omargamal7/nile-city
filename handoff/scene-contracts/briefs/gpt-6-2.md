@@ -7,7 +7,7 @@ You draw the moving scenes of Bones and muscles (`body`) for Nile City: 7 scenes
 | Repository | https://github.com/Omargamal7/nile-city |
 | Start every branch from | `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` |
 | Branch for `body` | `scenes/body` |
-| **Draw now, alone** | **`arm-muscles`** |
+| **Drawn, in review** | **`arm-muscles`** |
 | Reviewed by | Claude and Dot. Both must pass it |
 
 ## Now: `arm-muscles`

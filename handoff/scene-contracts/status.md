@@ -2,7 +2,7 @@
 
 Made by `check.py write`. Do not edit here.
 
-**The common base of all packages:** commit `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` on `main`.
+**The common base for a first scene:** commit `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` on `main`. A package whose first scene is merged goes on from a later commit, see “The next batches”.
 
 **Claude reviews every package.** Dot and Duet review each other, and the first scene of every package has one of them as its second reviewer. Nobody approves their own work.
 
@@ -11,7 +11,7 @@ Made by `check.py write`. Do not edit here.
 | Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Branch | First scene | Its reviewers | Other scenes | First scene passed by |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Claude | nobody yet |
-| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Duet | `scenes/seeds` | `seed-cups` | Claude, Dot | Claude, Dot | nobody yet |
+| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Duet | `scenes/seeds` | `seed-cups` | Claude, Dot | Claude, Dot | Claude |
 | **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Claude, Duet | Claude | nobody yet |
 | **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | Duet | `scenes/life` | `life-line` | Claude, Dot | Claude, Dot | nobody yet |
 | **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Helium | `scenes/weather` | `water-cycle` | Claude, Duet | Claude | Claude, Duet |
@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Claude, Duet | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-To draw: 78 scenes, 327 states, 244 movements.
+To draw: 74 scenes, 303 states, 226 movements.
 
 ## Lessons
 
@@ -36,29 +36,29 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma05 | Which side is closer? | `equation-line`, `number-line` | lines |  |
 | ma06 | Can you guess before you count? | `estimate`, `number-line` | lines |  |
 | ma07 | How do you add decimals? | none | pilot | `columns`, `hundred-squares` |
-| ma08 | What if there is not enough to take away? | `columns-minus`, `tenth-bars` | numbers | `columns` |
-| ma09 | What does the story want? | `bars` | stories |  |
-| ma10 | What does “=” really mean? | `balance`, `bars`, `sort-cards` | lines, stories |  |
-| ma11 | What is hiding in the box? | `bars`, `equation-line` | lines, stories |  |
-| ma12 | How do you turn a story into maths? | `bars`, `checklist` | lines, stories |  |
+| ma08 | What if there is not enough to take away? | `tenth-bars` | numbers | `columns`, `columns-minus` |
+| ma09 | What does the story want? | none | stories | `bars` |
+| ma10 | What does “=” really mean? | `balance`, `sort-cards` | lines, stories | `bars` |
+| ma11 | What is hiding in the box? | `equation-line` | lines, stories | `bars` |
+| ma12 | How do you turn a story into maths? | `checklist` | lines, stories | `bars` |
 | ma13 | What is a number built from? | `factor-tree`, `sort-cards`, `tile-rectangles` | areas, lines |  |
 | ma14 | What is the biggest group that fits both? | `equal-piles`, `factor-tree`, `number-lists` | areas, stories |  |
 | ma15 | When do they meet again? | `jump-line`, `number-lists` | areas, lines |  |
 | ma16 | Do I need the GCF or the LCM? | `equal-piles`, `factors-multiples`, `jump-line` | areas, lines, stories |  |
-| ma17 | How do you multiply in pieces? | `area-cut` | areas |  |
-| ma18 | Why does the second row end in zero? | `area-cut`, `estimate`, `written-times` | areas, lines |  |
+| ma17 | How do you multiply in pieces? | none | areas | `area-cut` |
+| ma18 | Why does the second row end in zero? | `estimate`, `written-times` | areas, lines | `area-cut` |
 | ma19 | Which step comes first? | `checklist`, `estimate`, `story-groups` | lines, stories |  |
 | ma20 | How do you divide in pieces? | `area-divide` | areas |  |
 | ma21 | Is my answer possible? | `equation-line`, `estimate` | lines |  |
 | ma22 | Did I forget a zero? | `equation-line`, `long-division` | areas, lines |  |
-| ma23 | What do I do with what is left? | `bars`, `checklist`, `trays` | lines, stories |  |
+| ma23 | What do I do with what is left? | `checklist`, `trays` | lines, stories | `bars` |
 | ma24 | Can multiplying make a number smaller? | `pencil-scale`, `place-chart`, `sum-lines` | lines, numbers |  |
-| ma25 | What is 4 times 0.3? | `area-cut`, `jump-line`, `point-places` | areas, lines, numbers |  |
+| ma25 | What is 4 times 0.3? | `jump-line`, `point-places` | areas, lines, numbers | `area-cut` |
 | ma26a | Why is tenths times tenths so small? | `sum-lines`, `tenth-square` | areas, lines |  |
-| ma26b | How big is a floor of 1.3 by 6.8? | `area-cut`, `estimate`, `sum-lines` | areas, lines |  |
+| ma26b | How big is a floor of 1.3 by 6.8? | `estimate`, `sum-lines` | areas, lines | `area-cut` |
 | ma27 | Where does the point go? | `estimate`, `point-places`, `sum-lines` | lines, numbers |  |
 | ma28 | Same thing, other number? | `label-scale`, `sum-lines`, `two-rulers`, `unit-ladder` | lines, stories |  |
-| ma29 | Can you add grams and kilograms? | `bars`, `label-scale` | stories |  |
+| ma29 | Can you add grams and kilograms? | `label-scale` | stories | `bars` |
 | ma30 | Can dividing make a number bigger? | `cut-pieces`, `sum-lines` | lines, stories |  |
 | ma31 | Can you share what is left over? | `equation-line`, `long-division`, `wire-share` | areas, lines, stories |  |
 | ma32 | How do you divide by a decimal? | `fit-bar`, `sum-lines`, `trays` | lines, stories |  |
@@ -94,7 +94,18 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc83 | How do we know tomorrow's weather? | `satellite` | weather |  |
 | sc91 | Where did the puddle go? | none | pilot | `beakers`, `puddle`, `towels` |
 | sc92 | Why is a cold glass wet outside? | `cold-glass`, `desert-night` | weather |  |
-| sc93 | Where does water travel? | `egypt-map`, `water-cycle` | weather | `puddle` |
+| sc93 | Where does water travel? | `egypt-map` | weather | `puddle`, `water-cycle` |
+
+## The next batches
+
+The first scenes of these packages are merged. The rest is drawn in this order, one batch and one pull request at a time.
+
+| Package | Goes on from | Batches |
+|---|---|---|
+| weather | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `egypt-map`, `sky-eight`<br>2. `cloud-watch`, `satellite`<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
+| numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart`, `tenth-bars`<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
+| stories | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `label-scale`, `equal-piles`<br>2. `trays`, `fit-bar`, `crates`<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
+| areas | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `area-divide`, `factor-tree`, `number-lists`<br>2. `long-division`, `written-times`, `tenth-square`<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
 
 | Animator | Packages, in this order | Scenes | Starts with |
 |---|---|---|---|
@@ -104,7 +115,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | GPT-6.2 | body | 7 | `arm-muscles` |
 | Gemini chat | stories | 12 | `bars` |
 
-The five starting scenes run side by side. The second package of an animator begins with its own first scene, after the first one has passed. The text for each animator is in `briefs/`.
+A package that nobody has begun starts with its own first scene, when the owner sends the brief for it. The text for each animator is in `briefs/`.
 
 ## The scenes of each package
 
