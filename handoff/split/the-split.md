@@ -1,5 +1,7 @@
 # Who does what (23 December 2026)
 
+> **Only the last section, “Science and Maths lessons”, is current.** Everything above it is finished and is kept as history: the owners, branches and old folder names there are not in use any more. What still holds: no two tools edit the same file, Claude joins the work, no tool pushes to `main`, and only the owner decides a merge. Who draws which scene: `handoff/scene-contracts/README.md`.
+
 The owner wants the lessons faster, shared between three tools, without mixing anything up (voice call, 16:26 Cairo: “Yes, please”). Each lesson is one folder that the build finds by itself, so **no two tools ever edit the same file.**
 
 | Tool | Owns | Branch | Files it may write |

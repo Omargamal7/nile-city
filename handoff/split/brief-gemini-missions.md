@@ -1,5 +1,7 @@
 # Brief for Gemini: the missions, and questions that give the answer away
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 You write the missions of a learning game, and you check its questions for places that give the answer away. Text work only; you need no pictures.
 
 The owner's words: “we need some missions within the game … missions to earn stuff … to make it more tempting … related to the games, like for example, solve two consecutive right answers.”

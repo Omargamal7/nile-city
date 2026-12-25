@@ -1,5 +1,7 @@
 # Brief for Antigravity: the clubhouse, the garden, and four games
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 You build the reward part of a finished learning game: **a clubhouse with missions, and a block-building garden below it**. After that, four of the existing games.
 
 The owner's words: “a clubhouse … with garden under the clubhouse that you can … put some animals or something. Or, like kind of a Minecraft implementation.” And: “we need some missions within the game … missions to earn stuff … to make it more tempting … like for example, solve two consecutive right answers.”

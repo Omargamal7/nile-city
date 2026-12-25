@@ -1,6 +1,8 @@
 # Nile City · Grade 5 teaching roadmap
 
-**Current checkpoint 24, 23 December 2026, evening.** Built: all 37 lessons of both revision sheets (phases 1, 2 and 4), the 15 games repaired and joined to the lessons, and the clubhouse with its garden and missions (phase 5, by the owner's go at 21:33 Cairo). The owner lifted the wait for the child's trial on 23 December, so the trial (phase 3) is still to come, and its findings go back into every lesson and game. The final storyboards of the two pilots: `handoff/review/final-storyboards.md`. The lessons and their order: `handoff/lessons-list.md`. What is left: `handoff/RESUME.md`.
+**Since 25 December 2026: Science and Maths.** 66 explanations are written and their scenes come next. This page is the roadmap for the two revision sheets and the games; for Science and Maths read `handoff/scene-contracts/README.md`.
+
+**State since Checkpoint 24 (23 December 2026, evening); the newest is 26.** Built: all 37 lessons of both revision sheets (phases 1, 2 and 4), the 15 games repaired and joined to the lessons, and the clubhouse with its garden and missions (phase 5, by the owner's go at 21:33 Cairo). The owner lifted the wait for the child's trial on 23 December, so the trial (phase 3) is still to come, and its findings go back into every lesson and game. The final storyboards of the two pilots: `handoff/review/final-storyboards.md`. The lessons and their order: `handoff/lessons-list.md`. What is left: `handoff/RESUME.md`.
 
 **What counts as success?** The learner can tell someone why the idea matters, use it in a new situation and start a school answer in Arabic without seeing the model first. Record help separately. A correct tap by itself tells us very little.
 

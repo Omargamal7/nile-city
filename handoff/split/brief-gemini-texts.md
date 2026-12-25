@@ -1,5 +1,7 @@
 # Your job: check the twelve Arabic text lessons for mistakes
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 These are short lessons for a ten-year-old whose strongest language is English and who finds school Arabic hard. Each one explains one Arabic reading text or poem from a printed school revision sheet. ChatGPT drafted the words and Claude built the lessons, so you are the first fresh pair of eyes. You find mistakes and write them down. **You do not fix anything.** Do not propose new lessons, games or a new look.
 
 ## Hard limits

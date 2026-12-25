@@ -1,5 +1,7 @@
 # Your job: ten Social Studies lessons for Nile City
 
+> **Finished in December 2026. History: do not start from this brief.** The text below is the one the tool received; its branches and folder names are old. Current work: `CLAUDE.md`, “START HERE”.
+
 You work in the repository `Omargamal7/nile-city`. Two other tools work on other parts at the same time. Nothing gets mixed up as long as you stay in your own branch and your own folders.
 
 ## Hard limits
