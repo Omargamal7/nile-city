@@ -41,7 +41,10 @@ function world(s){
  cups.forEach(c=>{c.side=c.at.x+70<=432?1:-1;c.bowl=c.at.x+c.side*72});
  const covered=cups.filter(c=>c.covered),flatCups=covered.length?covered:[cups[0]];
  const deepOnes=cups.filter(c=>c.deep),targets=deepOnes.length?deepOnes:[cups[0]];
- const diff=keys.length<2?[]:ROWS.map(r=>full('a')[r]!==full('b')[r]);
+ // The water row compares whether a cup has water at all (owner, 25 December): wet and deep both have water, dry has none.
+ // The list still shows each cup's own level, and the air row still tells deep water from wet cotton.
+ const row=(k,r)=>r==='water'?full(k).water!=='dry':full(k)[r];
+ const diff=keys.length<2?[]:ROWS.map(r=>row('a',r)!==row('b',r));
  return {v,V,g,cups,covered,flatCups,nb:flatCups.length,targets,fridge,fridgeDark:cups.filter(c=>c.inF).every(c=>c.dark),
   idle:keys.length===1?[340,404]:[235,404],diff,count:keys.length};
 }
