@@ -1,5 +1,5 @@
 // Decimal subtraction, using exact place digits; written marks and physical pieces tell the same story.
-const K=mathsKit,P='cmin-',MS=7600;
+const K=mathsKit,P='cmin-',MS=12000;
 const parse=v=>{const s=String(v).trim().replace(/,/g,'');if(!/^\d+(\.\d*)?$/.test(s))throw Error('columns-minus expects a nonnegative decimal');const [w,f='']=s.split('.');return {w:w.replace(/^0+(?=\d)/,''),f}};
 const place=p=>p===0?'1':p>0?'1'+'0'.repeat(p):'0.'+'0'.repeat(-p-1)+'1';
 function layout(s){
@@ -32,7 +32,7 @@ function takePanel(p,d,e){
  const n=e.n,tiles=Array.from({length:e.amount},(_,i)=>{const [x,y]=leftSlot(i);return K.group(`take${n}-${i}`,pieceArt(p,x,y),'style="transform-box:fill-box;transform-origin:center"')}).join('');
  return hidden('panel'+n,box(29,146,502,78,'#091d2d','#94c6cd')+box(38,166,231,51,'#132b39','#e8bd78')+box(333,166,187,51,'#102b3d','#6ebed6')+
  label(154,161,e.amount,16,'#ffe1a1')+label(301,195,'→',25,'#c6e1e5')+label(427,161,e.take,16,'#a4ebf5')+
- hidden('rest'+n,box(124,148,60,18,'#153e3d','#8edac1')+label(154,162,e.left,16,'#a9f4c9')+label(290,161,`${e.amount} − ${e.take} = ${e.left}`,15,'#a9f4c9'))+tiles);
+ hidden('rest'+n,box(124,148,60,18,'#153e3d','#8edac1')+label(154,162,e.left,16,'#a9f4c9')+label(290,161,`${e.amount} − ${e.take} = ${e.left}`,15,'#a9f4c9'))+tiles+(e.left===0?hidden('zero'+n,label(154,195,'0',24,'#a9f4c9')):''));
 }
 // A single bigger unit is partitioned into ten equal smaller units, not ten new units.
 function borrowPanel(p,d,e){
@@ -44,9 +44,9 @@ function borrowPanel(p,d,e){
 }
 function art(p,d){
  const {x,step,places,f,dot}=d,w=step*.84,h=34;
- const header=places.map(k=>`<rect x="${x(k)-w/2}" y="12" width="${w}" height="130" rx="8" fill="#93bacb" fill-opacity=".06" stroke="#91c8dc" stroke-opacity=".13"/>`+label(x(k),25,place(k),Math.min(16,step/(place(k).length*.66)),'#a5bfce')).join('');
+ const header=places.map(k=>`<rect x="${x(k)-w/2}" y="12" width="${w}" height="130" rx="8" fill="#93bacb" fill-opacity=".06" stroke="#91c8dc" stroke-opacity=".13"/>`+label(x(k),22,place(k),Math.min(16,step/(place(k).length*.66)),'#a5bfce')).join('');
  const row=(v,y,color,pad)=>places.map(k=>{const n=d.raw(v,k);return n!==''?K.chip(p,x(k),y,w,h,n,color):k<0?hidden(pad+k,K.chip(p,x(k),y,w,h,'0',color)):''}).join('');
- const marks=d.events.filter(e=>e.kind==='borrow').map(e=>hidden('mark'+e.n+'d',label(x(e.from),40,e.afterDonor,Math.min(18,step*.45),'#ffb6cc'))+hidden('mark'+e.n+'r',label(x(e.p),40,e.afterReceiver,Math.min(18,step*.45),'#ffb6cc'))).join('');
+ const marks=d.events.filter(e=>e.kind==='borrow').map(e=>hidden('mark'+e.n+'d',label(x(e.from),43,e.afterDonor,Math.min(21,step*.48),'#ffb6cc'))+hidden('mark'+e.n+'r',label(x(e.p),43,e.afterReceiver,Math.min(21,step*.48),'#ffb6cc'))).join('');
  const strike=places.map(k=>hidden('strike'+k,`<path d="M${x(k)-w*.43} 77l${w*.86} -20" stroke="#7b2441" stroke-width="2.8" stroke-linecap="round"/>`)).join('');
  const focus=places.map(k=>hidden('focus'+k,`<rect x="${x(k)-w/2}" y="42" width="${w}" height="98" rx="8" fill="none" stroke="#ffe4a5" stroke-width="2.3"/>`)).join('');
  const results=places.filter(k=>k<=d.first).map(k=>hidden('result'+k,K.chip(p,x(k),246,w,34,d.out[k],'result'))).join('');
@@ -60,18 +60,19 @@ function reset(L,s,state){
   show(L,'strike'+k,done&&!!d.marks[k]);show(L,'focus'+k,false);if(k<=d.first)show(L,'result'+k,done);
  }
  if(d.f)show(L,'resultdot',done);
- for(const e of d.events){const n=e.n,isRecap=done&&e===d.recap;show(L,'panel'+n,isRecap);if(e.kind==='borrow'){
+ for(const e of d.events){const n=e.n,isRecap=done&&L.still()&&e===d.recap;show(L,'panel'+n,isRecap);if(e.kind==='borrow'){
   show(L,'mark'+n+'d',done&&d.marks[e.from]==='mark'+n+'d');show(L,'mark'+n+'r',done&&d.marks[e.p]==='mark'+n+'r');show(L,'rod'+n,false);show(L,'landing'+n,false);K.scale(L,'rod'+n,'none');for(let i=0;i<10;i++){show(L,'split'+n+'-'+i,false);K.scale(L,'split'+n+'-'+i,'none')}
- }else{show(L,'rest'+n,isRecap);for(let i=0;i<e.amount;i++){const [sx,sy]=leftSlot(i),[tx,ty]=i<e.take?rightSlot(i):leftSlot(i-e.take);K.scale(L,'take'+n+'-'+i,isRecap?shift(tx-sx,ty-sy):'none');show(L,'take'+n+'-'+i,true)}}}
+ }else{show(L,'rest'+n,isRecap);if(e.left===0){show(L,'zero'+n,isRecap);K.scale(L,'zero'+n,'none')}for(let i=0;i<e.amount;i++){const [sx,sy]=leftSlot(i),[tx,ty]=i<e.take?rightSlot(i):leftSlot(i-e.take);K.scale(L,'take'+n+'-'+i,isRecap?shift(tx-sx,ty-sy):'none');show(L,'take'+n+'-'+i,true)}}}
 }
 // The engine eases time across each movement. Convert desired real offsets to its eased positions.
 const ease=u=>{let a=0,b=1;const cubic=(t,p,q)=>3*(1-t)*(1-t)*t*p+3*(1-t)*t*t*q+t*t*t;for(let i=0;i<30;i++){const m=(a+b)/2;cubic(m,.4,.3)<u?a=m:b=m}return cubic((a+b)/2,0,1)};
 const frames=xs=>xs.map(([u,o])=>({...o,offset:u===0?0:u===1?1:ease(u),easing:'ease-in-out'}));
-function pads(L,d,dur){const a=[];for(const k of d.places.filter(k=>k<0))for(const [v,id] of [[d.a,'za'],[d.b,'zb']])if(!d.raw(v,k))a.push(K.key(L,id+k,[{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(1px)',offset:.8},{opacity:1,transform:'none'}],80,dur));return a}
+function pads(L,d,dur){const a=[];for(const k of d.places.filter(k=>k<0))for(const [v,id] of [[d.a,'za'],[d.b,'zb']])if(!d.raw(v,k))a.push(K.key(L,id+k,[{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0px)',offset:.85},{opacity:1,transform:'translateY(0px)'}],80,dur));return a}
+function padCues(L,d,dur){return d.places.filter(k=>k<0).flatMap(k=>[[d.a,'za'],[d.b,'zb']].filter(([v])=>!d.raw(v,k)).map(([,id])=>[dur,()=>{show(L,id+k,true);K.scale(L,id+k,'none')}]))}
 function plan(L,s){
- const d=layout(s),moves=pads(L,d,360),cues=[],fixed=new Set(),weight=e=>e.kind==='borrow'?2.4:e.amount||e.take?1.65:.8,total=d.events.reduce((a,e)=>a+weight(e),0);let start=430;
- for(const k of d.places.filter(k=>k<0))for(const [v,id] of [[d.a,'za'],[d.b,'zb']])if(!d.raw(v,k))cues.push([400,()=>show(L,id+k,true)]);
- for(const e of d.events){const n=e.n,t=start,span=(MS-730)*weight(e)/total,end=t+span;start=end;const at=u=>t+span*u,add=(id,f)=>{if(fixed.has(id))throw Error('duplicate movement '+id);fixed.add(id);moves.push(K.key(L,id,frames(f),t,end))};
+ const d=layout(s),moves=pads(L,d,480),cues=padCues(L,d,480),fixed=new Set(),weight=e=>e.kind==='borrow'?2.5:e.amount||e.take?2:.95,total=d.events.reduce((a,e)=>a+weight(e),0);let start=560;
+ // Complex subtractions get proportionally more of the twelve-second clock. All stages have a distinct hold for the quantity, transfer and result.
+ for(const e of d.events){const n=e.n,t=start,span=(MS-850)*weight(e)/total,end=t+span;start=end;const at=u=>t+span*u,add=(id,f)=>{if(fixed.has(id))throw Error('duplicate movement '+id);fixed.add(id);moves.push(K.key(L,id,frames(f),t,end))};
   const panel='panel'+n;add(panel,[[0,{opacity:0}],[.06,{opacity:1}],[.97,{opacity:1}],[1,{opacity:0}]]);
   cues.push([t,()=>show(L,'focus'+e.p,true)],[end,()=>show(L,'focus'+e.p,false)]);
   if(e.kind==='borrow'){
@@ -84,10 +85,23 @@ function plan(L,s){
    add('landing'+n,[[0,{opacity:0}],[.68,{opacity:0}],[.73,{opacity:1}],[.89,{opacity:1}],[1,{opacity:0}]]);
    cues.push([at(.48),()=>{if(e.oldDonor)show(L,e.oldDonor,false);show(L,'mark'+n+'d',true);show(L,'strike'+e.from,true)}],[at(.94),()=>{if(e.oldReceiver)show(L,e.oldReceiver,false);show(L,'mark'+n+'r',true);show(L,'strike'+e.p,true)}]);
   }else{
-   for(let i=0;i<e.amount;i++){const [sx,sy]=leftSlot(i),[tx,ty]=i<e.take?rightSlot(i):leftSlot(i-e.take),land=shift(tx-sx,ty-sy),origin=shift(d.x(e.p)-sx-piece/2,64-sy-piece/2)+' scale(.5)';
-    add('take'+n+'-'+i,[[0,{opacity:0,transform:origin}],[.05,{opacity:1,transform:origin}],[.25,{opacity:1,transform:'translate(0px,0px)'}],[.44,{opacity:1,transform:'translate(0px,0px)'}],[.76,{opacity:1,transform:land}],[1,{opacity:1,transform:land}]])}
-   add('rest'+n,[[0,{opacity:0}],[.77,{opacity:0}],[.84,{opacity:1}],[1,{opacity:1}]]);
-   if(e.p<=d.first)cues.push([at(.86),()=>{show(L,'result'+e.p,true);if(d.f)show(L,'resultdot',true)}]);
+   const visible=e.p<=d.first;
+   for(let i=0;i<e.amount;i++){const [sx,sy]=leftSlot(i),[tx,ty]=i<e.take?rightSlot(i):leftSlot(i-e.take),land=shift(tx-sx,ty-sy),origin=shift(d.x(e.p)-sx-piece/2,68-sy-piece/2)+' scale(.5)';
+    // Removed pieces stay in the blue tray. Each remaining piece first counts in the left tray,
+    // then settles into its own written answer chip. The chip appears while the pieces arrive.
+    const settle=shift(d.x(e.p)-sx-piece/2,263-sy-piece/2)+' scale(.38)';
+    const tail=i>=e.take&&visible?[[.77,{opacity:1,transform:land}],[.91,{opacity:.9,transform:settle}],[.965,{opacity:0,transform:settle}],[1,{opacity:0,transform:settle}]]:[[1,{opacity:1,transform:land}]];
+    add('take'+n+'-'+i,[[0,{opacity:0,transform:origin}],[.05,{opacity:1,transform:origin}],[.23,{opacity:1,transform:'translate(0px,0px)'}],[.38,{opacity:1,transform:'translate(0px,0px)'}],[.63,{opacity:1,transform:land}],...tail])}
+   add('rest'+n,[[0,{opacity:0}],[.63,{opacity:0}],[.70,{opacity:1}],[.87,{opacity:1}],[.95,{opacity:0}],[1,{opacity:0}]]);
+   // An empty tray is zero, not a fake physical piece. Its numeral moves down instead.
+   if(e.left===0){
+    const settle=shift(d.x(e.p)-154,263-188);
+    add('zero'+n,visible?[[0,{opacity:0,transform:'translate(0px,0px)'}],[.63,{opacity:0,transform:'translate(0px,0px)'}],[.7,{opacity:1,transform:'translate(0px,0px)'}],[.77,{opacity:1,transform:'translate(0px,0px)'}],[.91,{opacity:.9,transform:settle}],[.965,{opacity:0,transform:settle}],[1,{opacity:0,transform:settle}]]:[[0,{opacity:0}],[.63,{opacity:0}],[.7,{opacity:1}],[.97,{opacity:1}],[1,{opacity:0}]]);
+   }
+   if(visible){
+    add('result'+e.p,[[0,{opacity:0}],[.89,{opacity:0}],[.95,{opacity:1}],[1,{opacity:1}]]);
+    cues.push([at(.91),()=>{if(d.f)show(L,'resultdot',true)}],[end,()=>show(L,'result'+e.p,true)]);
+   }
   }
  }
  return {moves,cues:cues.sort((a,b)=>a[0]-b[0])};
@@ -95,6 +109,6 @@ function plan(L,s){
 scene('columns-minus',{
  set:{a:'0.2',b:'0.05'},things:[],draw:(L,s)=>L.full('<g stroke="none">'+art(P,layout(s))+'</g>'),
  states:Object.fromEntries(['lined','filled','done'].map(k=>[k,(L,s)=>reset(L,s,k)])),
- moves:{fill:{from:'lined',to:'filled',ms:2200,play:(L,s)=>pads(L,layout(s),1750)},subtract:{from:'lined',to:'done',ms:MS,play:(L,s)=>plan(L,s).moves,cues:(L,s)=>plan(L,s).cues}},
+ moves:{fill:{from:'lined',to:'filled',ms:2200,play:(L,s)=>pads(L,layout(s),1750),cues:(L,s)=>padCues(L,layout(s),1750)},subtract:{from:'lined',to:'done',ms:MS,play:(L,s)=>plan(L,s).moves,cues:(L,s)=>plan(L,s).cues}},
  cover:s=>K.svg('<g stroke="none">'+art(P+'c-',layout(s))+'</g>')
 });
