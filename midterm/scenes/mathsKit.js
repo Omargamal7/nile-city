@@ -1,5 +1,10 @@
-// Shared pictures of the Maths lessons: number lines, bars, place-value blocks, grids. Used in more than one lesson, so they stand here once.
-// Plain functions that return SVG strings, in the style of pairArt.js. The lessons' own pictures stay in their art.js.
+// Shared place-value material; every tile represents one equally-sized unit within its grid.
 const mathsKit=(()=>{
- return {}
+ const svg=(body,view='0 0 560 300')=>scienceKit.svg(body,view);
+ const {grad,radial,url,group,find,opacity,scale,key}=scienceKit;
+ const type=(x,y,t,size=24,fill='#eef9fa',extra='')=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="700" text-anchor="middle" fill="'+fill+'" '+extra+'>'+t+'</text>';
+ const board=p=>'<defs>'+grad(p+'back',[[0,'#173448'],[55,'#122536'],[100,'#0b1524']],'x2=".6" y2="1"')+grad(p+'panel',[[0,'#3b5363'],[100,'#1e3344']],'x2="0" y2="1"')+grad(p+'blue',[[0,'#bcf3f4'],[32,'#65c7dd'],[100,'#3287b5']],'x2="0" y2="1"')+grad(p+'gold',[[0,'#ffdf9a'],[35,'#f3ae5b'],[100,'#c87a35']],'x2="0" y2="1"')+grad(p+'result',[[0,'#b2f2cc'],[40,'#55bb9e'],[100,'#1d8e79']],'x2="0" y2="1"')+radial(p+'glow',[[0,'#4faab9',.16],[100,'#4faab9',0]])+'</defs>'+scienceKit.plate('math')+'<rect x="10" y="7" width="540" height="286" rx="18" fill="'+url(p+'back')+'" opacity=".89" stroke="#a07a47" stroke-width="1.4"/><ellipse cx="280" cy="60" rx="330" ry="190" fill="'+url(p+'glow')+'"/><rect x="12" y="12" width="536" height="276" rx="17" fill="none" stroke="#84b9ca" stroke-opacity=".19"/><path d="M22 274H538" stroke="#a7d3d6" stroke-opacity=".14"/>';
+ const chip=(p,x,y,w,h,v,color,extra='')=>'<g '+extra+'><rect x="'+(x-w/2)+'" y="'+(y+6)+'" width="'+w+'" height="'+h+'" rx="7" fill="#07131f" opacity=".8"/><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+url(p+color)+'" stroke="#d7f5eb" stroke-opacity=".45"/><path d="M'+(x-w/2+6)+' '+(y+5)+'h'+(w-12)+'" stroke="#fff" stroke-width="1.3" stroke-opacity=".75" stroke-linecap="round"/>'+type(x,y+h*.73,v,Math.min(33,w*.72,w/(String(v).length*.64)),'#112b3c')+'</g>';
+ const tile=(p,x,y,side,color)=>'<rect x="'+x+'" y="'+(y+1.5)+'" width="'+side+'" height="'+side+'" rx="'+side*.13+'" fill="#06131e" opacity=".65"/><rect x="'+x+'" y="'+y+'" width="'+side+'" height="'+side+'" rx="'+side*.13+'" fill="'+url(p+color)+'" stroke="#c8f2ee" stroke-opacity=".35" stroke-width=".65"/>';
+ return {svg,board,type,chip,tile,group,find,opacity,scale,key};
 })();
