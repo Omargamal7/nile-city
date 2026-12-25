@@ -1,0 +1,22 @@
+;(function columns(){
+ const k=mathsKit,{svg,full,r,e,p,g,seq,defs,grad,sty,show,a,bg,txt,tile,data}=k;
+ const geom=s=>{const d=data(s),step=Math.min(66,448/(d.n+.45)),left=280-(d.n-1+.42)*step/2,x=i=>left+(i+(i>d.whole?.42:0))*step,point=(x(d.whole)+x(d.whole+1))/2;const first=d.y.findIndex(c=>c!==' '),last=d.y.findLastIndex(c=>c!==' '),lo=24-Math.min(x(first)-step*.42,point-5),hi=536-Math.max(x(last)+step*.42,point+5),wanted=(d.A.frac.length-d.B.frac.length||1)*step;let shift=Math.max(lo,Math.min(hi,wanted));if(Math.abs(shift)<step*.28)shift=Math.max(lo,Math.min(hi,-wanted));return {...d,step,pos:x,point,w:step*.83,shift}};
+ const nums=(q,ds,y,color,id)=>ds.map((t,i)=>t===' '?'':tile(q.pos(i),y,q.w,46,t,color)).join('')+g(id+'dot',e(q.point,y+40,4.4,4.4,color==='Gold'?'#ffcc6e':'#a0eff2'));
+ const drawB=s=>{const q=geom(s);return svg(defs(grad('tileGold',['#fff0b8','#f5bd63','#c68530']))+g('bDigits',nums(q,q.y,13,'Gold','b')+q.y.map((t,i)=>t===' '&&i>q.whole?g('zB'+i,tile(q.pos(i),13,q.w,46,'0','Gold'),'opacity:0'):'').join('')),'0 0 560 92')};
+ const art=s=>{const q=geom(s);
+ return bg()+seq(q.n,i=>r(q.pos(i)-q.step*.46,32,q.step*.92,217,'url(#well)',7))+p(`M${q.point} 27V259`,'none','#7cdee1',2)+e(q.point,24,5,5,'#80e3e0')+
+ g('rowA',nums(q,q.x,40,'Blue','a')+q.x.map((t,i)=>t===' '&&i>q.whole?g('zA'+i,tile(q.pos(i),40,q.w,46,'0','Blue'),'opacity:0'):'').join(''))+
+ txt(42,137,'+',31,'#ebf5f9')+p('M43 185H517','none','#84a7b9',2.6)+
+ g('resultPoint',e(q.point,239,4.4,4.4,'#f1fbff'),'opacity:0')+
+ q.out.map((t,i)=>g('result'+i,t===' '?'':tile(q.pos(i),199,q.w,46,t,'White'),'opacity:0')).join('')+
+ q.carries.map((c,i)=>g('carry'+i,c?tile(q.pos(i),12,q.w*.48,25,String(c),'Gold'):'','opacity:0')).join('')+
+ q.totals.map((v,i)=>g('bundle'+i,v>=10?`<g transform="translate(${q.pos(i)} 174)">${r(-17,-10,34,20,'#1b5264',3)}${seq(10,j=>r(-14+(j%5)*6,-7+Math.floor(j/5)*7,5,5,'#b5f1ed',1))}</g>`:'','opacity:0')).join('')
+ +q.totals.map((v,i)=>g('flash'+i,`<rect x="${q.pos(i)-q.step*.45}" y="31" width="${q.step*.9}" height="218" rx="8" fill="#99edf0" opacity=".19" stroke="#a6ffff" stroke-width="1.5"/>`,'opacity:0')).join('');
+ };
+ const zero=(L,q,on)=>{for(let i=q.whole+1;i<q.n;i++){if(q.x[i]===' ')show(L,'zA'+i,on);if(q.y[i]===' ')show(L,'zB'+i,on)}};
+ const state=(lined,filled,added)=>(L,s)=>{const q=geom(s);sty(L,'bDigits',{transform:`translateX(${lined?0:q.shift}px)`});zero(L,q,filled||added);show(L,'resultPoint',added);for(let i=0;i<q.n;i++){show(L,'result'+i,added);show(L,'carry'+i,false);show(L,'bundle'+i,false);show(L,'flash'+i,false)}};
+ const line={from:'loose',to:'lined',ms:1650,play:(L,s)=>[a(L,'bDigits',[{transform:`translateX(${geom(s).shift}px)`},{transform:'translateX(0px)',offset:.87},{transform:'translateX(-2px)',offset:.94},{transform:'translateX(0px)'}],0,1450)],cues:(L,s)=>[[1450,()=>sty(L,'bDigits',{transform:'translateX(0px)'})]]};
+ const fill={from:'lined',to:'filled',ms:1500,play:(L,s)=>{const q=geom(s),an=[];for(let i=q.whole+1;i<q.n;i++)for(const [side,val] of [['A',q.x[i]],['B',q.y[i]]])if(val===' ')an.push(a(L,'z'+side+i,[{opacity:0},{opacity:1}],200,1100));return an},cues:(L,s)=>[[1100,()=>zero(L,geom(s),true)]]};
+ const add={from:'lined',to:'added',ms:6500,before:(L,s)=>zero(L,geom(s),true),play:(L,s)=>{const q=geom(s),an=[],dt=5900/q.n;for(let i=q.n-1;i>=0;i--){let t=180+(q.n-1-i)*dt;an.push(a(L,'flash'+i,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],t,t+dt));if(q.totals[i]>=10&&i){an.push(a(L,'bundle'+i,[{opacity:0,transform:'translate(0px,0px)'},{opacity:1,offset:.25},{opacity:1,transform:`translate(${-q.step*.52}px,-36px)`,offset:.62},{opacity:0,transform:`translate(${q.pos(i-1)-q.pos(i)}px,-142px)`}],t+dt*.06,t+dt*.83))}}return an},cues:(L,s)=>{const q=geom(s),dt=5900/q.n,c=[[90,()=>show(L,'resultPoint',true)]];for(let i=q.n-1;i>=0;i--){const t=180+(q.n-1-i)*dt;c.push([t+dt*.64,()=>show(L,'result'+i,true)]);if(i&&q.carries[i-1])c.push([t+dt*.85,()=>show(L,'carry'+(i-1),true)])}return c.sort((a,b)=>a[0]-b[0])}};
+ scene('columns',{set:{a:'12.35',b:'4.8'},things:['b'],draw:(L,s)=>full(L,art(s))+L.piece('b',drawB(s),[280,92,560,92],{tap:'Second number',also:'disabled'}),states:{loose:state(false,false,false),lined:state(true,false,false),filled:state(true,true,false),added:state(true,true,true)},moves:{line,fill,add},cover:s=>svg(art(s)+`<g transform="translate(0 92)">${nums(geom(s),geom(s).y,13,'Gold','cb')}</g>`)});
+})();

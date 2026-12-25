@@ -1,0 +1,9 @@
+;(function hundredSquares(){
+ const k=mathsKit,{svg,full,r,e,p,g,seq,sty,show,a,bg,txt}=k;
+ const qty=n=>Math.max(0,Math.min(100,Math.floor(Number(n)||0)));
+ const totals=s=>[qty(s.a),qty(s.b)];
+ const art=s=>{let [aa,bb]=totals(s);return bg()+[0,1].map(j=>{let x=56+j*264,y=38,sz=19;return r(x-10,y-10,210,210,'#0c2130',11)+r(x-7,y-7,204,204,'#516c7c',9)+seq(100,i=>{let n=j*100+i,c=n<aa?'Blue':'Gold',xx=x+i%10*sz,yy=y+Math.floor(i/10)*sz;return r(xx,yy,17,17,'#233e51',2)+g('sq'+n,n<aa+bb?r(xx,yy+1,17,17,'#102c3d',2)+r(xx,yy,17,15,`url(#tile${c})`,2)+p(`M${xx+2} ${yy+2}h13`,'none','#fff',.65):'','opacity:0')})+g('whole'+j,r(x-8,y-8,206,206,'none',8)+`<rect x="${x-7}" y="${y-7}" width="204" height="204" rx="9" fill="none" stroke="#dff8c4" stroke-width="3"/>`,'opacity:0')}).join('')+g('sumA',e(145,265,6,6,'#64d4d3')+txt(184,272,(aa/100).toFixed(2),22),'opacity:0')+g('sumB',e(276,265,6,6,'#f3b75c')+txt(315,272,(bb/100).toFixed(2),22),'opacity:0')+g('sumTotal',txt(389,272,'=',22)+txt(453,272,((aa+bb)/100).toFixed(2),25),'opacity:0')};
+ const state=fullState=>(L,s)=>{const [aa,bb]=totals(s);for(let i=0;i<200;i++)show(L,'sq'+i,fullState&&i<aa+bb);for(let j=0;j<2;j++)show(L,'whole'+j,fullState&&aa+bb>=(j+1)*100);for(const id of ['sumA','sumB','sumTotal'])show(L,id,fullState)};
+ const color={from:'empty',to:'full',ms:3800,play:()=>[],cues:(L,s)=>{const [aa,bb]=totals(s),c=[];for(let i=0;i<aa+bb;i++){const t=i<aa?100+i*1350/Math.max(1,aa):1500+(i-aa)*1750/Math.max(1,bb);c.push([t,()=>{show(L,'sq'+i,true);if(i===99||i===199)show(L,'whole'+Math.floor(i/100),true)}])}c.push([1450,()=>show(L,'sumA',true)],[3350,()=>show(L,'sumB',true)],[3500,()=>show(L,'sumTotal',true)]);return c.sort((a,b)=>a[0]-b[0])}};
+ scene('hundred-squares',{set:{a:0,b:0},draw:(L,s)=>full(L,art(s)),states:{empty:state(false),full:state(true)},moves:{color},cover:s=>svg(art(s).replaceAll('opacity:0','opacity:1'))});
+})();
