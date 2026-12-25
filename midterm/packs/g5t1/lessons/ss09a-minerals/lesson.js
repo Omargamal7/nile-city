@@ -14,11 +14,11 @@ lesson({id:'ss09a',order:211,subject:'ss',title:'What hides under Egypt’s sand
  cover:()=>box('0 0 560 300',skyBg+pockets+linkLines+products+mineLabels),
  asks:{guess:'Where metals come from',phos:'What phosphate is used for',iron:'Where iron is mined',gold:'Mineral mined at Sukari'},
  names:{trees:'Made in a factory',jewel:'Making jewellery',sukari:'Sukari Mine',iron:'Iron'},
- listen:'Mining digs minerals out from deep underground. Gold makes jewellery, iron builds machines, and phosphate is used to make farm fertilizers.',
+ listen:'Mining gets minerals out from under the ground, or from near its surface. Gold makes jewellery, iron builds machines, and phosphate is used to make farm fertilizers.',
  screens:{
   async see(L){
    L.screen(1,stage(L))
-   await L.choose('guess',L.buttons({ground:'From deep underground',trees:'Made in a factory'}),'ground',{ask:'en-ss09aGuess',free:true})
+   await L.choose('guess',L.buttons({ground:'From under the ground',trees:'Made in a factory'}),'ground',{ask:'en-ss09aGuess',free:true})
    L.next('Look underground '+icon('next',19),()=>L.to('dig'))
   },
   async dig(L){
@@ -27,7 +27,7 @@ lesson({id:'ss09a',order:211,subject:'ss',title:'What hides under Egypt’s sand
    const link=()=>L.play('en-ss09aLink',{before:()=>{L.show('cover',0);L.show('pockets',1);L.show('digTag',0);L.show('links',0);L.show('labs',0)},cues:[[300,()=>{L.show('links',1);L.show('labs',1)}]]})
    L.next('Dig underground',()=>L.run(async()=>{
     L.next();await open()
-    L.lines(L.ar('التعدين')+'<p class="pkEn on">Digging minerals and energy from deep underground.</p>')
+    L.lines(L.ar('التعدين')+'<p class="pkEn on">Getting minerals and energy sources out from under the ground, or from near its surface.</p>')
     await L.play('ar-ss09aMine',{lead:200,tail:200})
     L.next('Match to products',()=>L.run(async()=>{
      L.next();await link()
@@ -61,7 +61,7 @@ lesson({id:'ss09a',order:211,subject:'ss',title:'What hides under Egypt’s sand
   {game:'egypt-treasure-map',items:['m2-5','m3-3','m4-3','m4-4','m5-3','m5-5'],label:'الثروة المعدنية'}],
  school:[
   {page:6,lines:['السؤال السابع : ما المقصود بالمصطلحات التالية :','٢- التعدين .'],hear:'ar-ss09aAsk1',mean:'en-ss09aMeans1',intro:'en-ss09aStrips1',
-   strips:[['استخراج المعادن ومصادر الطاقة','digging out minerals and energy','ar-ss09aA'],['من باطن الأرض','from deep underground','ar-ss09aB']],
+   strips:[['استخراج المعادن ومصادر الطاقة','digging out minerals and energy','ar-ss09aA'],['من باطن الأرض','from under the ground','ar-ss09aB']],
    names:['What is dug out','From where'],source:'The school’s printed key, page 6.'},
   {page:5,lines:['٩- أهمية خام الفوسفات ؟'],hear:'ar-ss09aAsk2',mean:'en-ss09aMeans2',
    strips:[['يدخل في صناعة الأسمدة الزراعية','is used to make farm fertilizers','ar-ss09aC'],['والمبيدات الحشرية','and insect sprays','ar-ss09aD']],

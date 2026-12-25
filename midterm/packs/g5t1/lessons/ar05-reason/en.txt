@@ -2,7 +2,7 @@ ar05Guess|The child eats healthy food. Does the sentence also say why?
 ar05Tap|Ask the sentence two questions. Watch which part answers.
 ar05What|What do I eat? Healthy food.
 ar05Why|Why do I eat it? To protect my health. This one word opens the reason.
-ar05Lines|It gets two small lines on top. Say what question it answers.
+ar05Lines|Its sign is fatha, the line on top. In this word you see two lines. Say what question it answers.
 ar05Tap3|Watch the traffic signals. Why? Tap the word that starts the reason.
 ar05NoDo|That is what you do. Now ask: why do I do it?
 ar05NoWhat|That is what you watch. Now ask: why do I watch it?

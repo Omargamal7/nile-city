@@ -1,6 +1,6 @@
 # The word that says why (المفعول لأجله)
 
-**The idea:** ask the sentence “why?”. One word answers, and it gets two small lines on top.
+**The idea:** ask the sentence “why?”. One word answers. Its sign is fatha, and in the sheet's words you see two lines (tanween). The answer says «منصوب وعلامة نصبه الفتحة».
 **The usual mistake:** mixing it up with the word that answers “what?”.
 
 | Screen | What he does | What he sees |

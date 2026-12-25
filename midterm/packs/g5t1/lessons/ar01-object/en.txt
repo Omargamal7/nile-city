@@ -15,3 +15,9 @@ ar01Means|The two grandchildren wait for the summer. Take out the one word the w
 ar01Means2|The grandmother tells stories. Take out a plural that the telling lands on, and say which kind of plural it is.
 ar01Strips|Three small parts: the word, its job, and its sign.
 ar01Later|He studies his lessons. Explain the underlined word.
+ar01Tidy|The boy tidies his room. The tidying lands on the room, so the room gets the line.
+ar01Swap|Now the room jumps in front of the boy. Who tidies? Still the boy.
+ar01Moved|The room took its line along. So don't look for the last word. Ask what the action lands on.
+ar01News|The presenters read the news. Tap the word the reading lands on.
+ar01NewsNo|Oh no, now the news is reading! Who can read here, and what do they read?
+ar01NewsYes|Yes. The news stands in the middle, and it still gets the line.

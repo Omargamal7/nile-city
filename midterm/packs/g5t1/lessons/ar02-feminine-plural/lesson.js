@@ -14,7 +14,7 @@ const farm=L=>L.full(field)+L.piece('plants',plants,[390,164,300,110])+L.piece('
 lesson({id:'ar02',order:102,subject:'ar',title:'The line that slides down',label:'جَمْعُ الْمُؤَنَّثِ السَّالِمِ',page:'ar16',
  cover:()=>box('0 0 560 300',`<rect width="560" height="300" fill="#e9f2ff" stroke="none"/><rect y="238" width="560" height="62" fill="#d9b98c" stroke="none"/>`+girl(110,166,1.05)+`<g transform="translate(206 22)">${paintings.replace('<svg ','<svg width="330" height="190" ')}</g>`),
  asks:{guess:'What the line will do',plants:'The plants',land:'The land',fresh:'The magazines'},names:{top:'On top',low:'Below',stay:'It stays on top',slide:'It slides down'},
- listen:'“This word ends in two special letters, so the line goes below.”',
+ listen:'“This plural was made by adding two letters, so the line goes below.”',
  screens:{
   async guess(L){
    L.screen(1,girlStage(L),line(drew.map(([a,e,j])=>[a,e,j.split(' ')[0]])));all()

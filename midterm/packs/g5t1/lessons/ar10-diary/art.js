@@ -6,3 +6,4 @@ const street=box('0 0 560 300',sky+`<rect y="206" width="560" height="94" fill="
 const env=box('0 0 90 62',p('M5 5H85V57H5Z','#fffdf4',4)+p('M5 5 45 36 85 5','none',4))
 const post=box('0 0 170 200',g(80,96,pairKit.person(0,0,2,false,'#335c9b','#1f3d6d'),1.05))
 const one=who=>box('0 0 170 200',who(80,96,1.05))
+const pagePart=([k,lines,en])=>`<section class="wlPart ${k}">${lines.map(l=>`<p lang="ar" dir="rtl">${l}</p>`).join('')}<small>${en}</small></section>`

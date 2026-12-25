@@ -14,7 +14,7 @@ midterm/packs/g5t1/lessons/ss01-location/
 
 The id is the folder name up to the first dash. Every voice key starts with the id. **The model to copy is `ss03b-daynight/`.** It is complete and it passes every check. Read all of it first.
 
-**Every new lesson keeps its words apart from its pictures** (owner, 25 December 2026): `lesson.json` holds the words, a scene in `midterm/scenes/` the pictures. Read `midterm/scenes/README.md` first. The rest of this file describes the 37 older lessons, where both stand together in `lesson.js`.
+**Every new lesson keeps its words apart from its pictures** (owner, 25 December 2026): `lesson.json` holds the words, a scene in `midterm/scenes/` the pictures. Read `midterm/scenes/README.md` first. The rest of this file describes the 38 Arabic and Social Studies lessons, where both stand together in `lesson.js` (the map lesson `ss12` was added to them on 25 December).
 
 **Science or Maths?** They are taught in English and have no school question or exam page. Read “Science and Maths: English only” below. Where it differs from the rest of this file, it wins for these two subjects.
 
