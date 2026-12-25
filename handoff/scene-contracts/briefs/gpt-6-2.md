@@ -9,7 +9,7 @@ You draw the moving scenes of Factors, areas and long ways (`areas`) and Bones a
 | Branch for `areas` | `scenes/areas` |
 | Branch for `body` | `scenes/body` |
 | **Draw now, alone** | **`area-cut`** |
-| Reviewed by | Claude and Dot. Both must pass it |
+| Reviewed by | Claude and Duet. Both must pass it |
 
 ## Now: `area-cut`
 
@@ -25,7 +25,7 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 - `whole` must not show where to cut.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-Open a pull request from `scenes/areas` into `main` with a short plan, a silent recording at normal speed and what you tested in Chrome. Then stop until Claude and Dot have both passed it.
+Open a pull request from `scenes/areas` into `main` with a short plan, a silent recording at normal speed and what you tested in Chrome. Then stop until Claude and Duet have both passed it.
 
 ## Read first
 - [scenes.md](https://github.com/Omargamal7/nile-city/blob/92aafb6ce6b3f9738e97ba48848eed2f75b04fab/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid

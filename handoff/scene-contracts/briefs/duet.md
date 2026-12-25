@@ -76,6 +76,6 @@ Until `seed-cups` has passed, only its own two files.
 2. `life` on its own branch, with its own first scene alone: **`life-line`**. One and the same person must be recognised at five ages while he slides along the line. Lessons: sc61. `sc61` needs no other new scene, so you can play it for real. Claude and Dot must both pass it. Then: `birth-or-egg` (3 lessons), `family`, `three-pillars`, `cat-family`, `fish-eggs`, `animal-line`.
 
 ## You also review
-Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `microscope` (Helium), `water-cycle` (Helium), `columns-minus` (Dot), `estimate` (Dot). In `numbers` and `lines` you review every scene. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `microscope` (Helium), `water-cycle` (Helium), `columns-minus` (Dot), `estimate` (Dot), `area-cut` (GPT-6.2). In `numbers` and `lines` you review every scene. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
 Don't merge, and don't push to `main`. The owner of the project approves every merge.

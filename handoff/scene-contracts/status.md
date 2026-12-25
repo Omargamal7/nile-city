@@ -18,7 +18,7 @@ Made by `check.py write`. Do not edit here.
 | **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Claude, Duet | Claude |
 | **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | Dot | `scenes/lines` | `estimate` | Claude, Duet | Claude, Duet | nobody yet |
 | **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | Gemini | `scenes/stories` | `bars` | Claude, Dot | Claude | Claude, Dot |
-| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | GPT-6.2 | `scenes/areas` | `area-cut` | Claude, Dot | Claude | Claude |
+| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | GPT-6.2 | `scenes/areas` | `area-cut` | Claude, Duet | Claude | Claude |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
 To draw: 78 scenes, 327 states, 244 movements.
