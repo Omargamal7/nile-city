@@ -50,7 +50,7 @@ lesson({id:'ss04',order:206,subject:'ss',title:'Who planted the wild reeds?',lab
     L.next();L.lines('');for(const k of ['reeds','paper','scent','need'])L.show(k,0)
     await L.play('en-ss04Reeds',{tail:400,before:()=>L.show('reeds'),cues:[[L.said('en-ss04Reeds','Papyrus'),()=>L.show('paper')]]})
     await L.play('en-ss04Scent',{tail:400,before:()=>L.show('scent')})
-    L.lines(L.ar('نبات البوص')+'<p class="pkEn on">The reed plant: for mats. Papyrus was for paper.</p>');await L.play('ar-ss04Bus',{lead:200,tail:300,say:''})
+    L.lines(L.ar('نبات البوص')+'<p class="pkEn on">The reed plant: for mats. Papyrus was for paper.</p>');await L.wait(1200) // Pronunciation not yet verified; keep the Arabic plant name and the English explanation visible.
     L.next('Pick a plant '+icon('next',19),pick,'Show again',show)
    })
    const pick=async()=>{

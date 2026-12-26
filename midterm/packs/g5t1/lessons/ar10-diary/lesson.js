@@ -84,7 +84,8 @@ lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِ�
     L.next();const rows=L.all('.plRow'),joins=L.one('.plJoin');rows.forEach(r=>r.classList.remove('on'));joins.classList.remove('on')
     await L.play('en-ar10Plan',{tail:300,cues:plan.map(([w],i)=>[L.said('en-ar10Plan',w),()=>rows[i].classList.add('on')])})
     rows.forEach(r=>r.classList.add('on'));joins.classList.add('on')
-    await L.play('en-ar09Join',{tail:200});await L.play('ar-ar09Join',{say:'',tail:300})
+    // Keep the Arabic linking words visible (audio pronunciation is not yet verified).
+    await L.play('en-ar09Join',{tail:200});await L.wait(2500)
     await L.play('en-ar09Tick')
     L.next('The school question '+icon('next',19),()=>L.finish(),'Hear the plan again',say)
    })
