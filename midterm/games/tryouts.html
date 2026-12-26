@@ -21,6 +21,9 @@ h1,h2,h3{margin:0;line-height:1.05}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .newsroom{max-width:760px;margin:auto}.news-paper{background:#fff8e7;color:#182c34;border:1px solid #e8c983;border-radius:14px;padding:10px 12px;box-shadow:0 4px 12px #0003}.news-paper strong,.news-paper small{display:block}.news-paper strong{font-size:20px}.news-paper small{font-size:12px;color:#635c49}.news-paper p{margin:6px 0 0;font-size:14px}.news-options{display:grid;gap:8px}.news-options .opt{min-height:48px;text-align:start;padding:7px 10px;font-size:17px;line-height:1.35}.news-options .opt[lang=ar],.news-quote{font-size:21px;line-height:1.6;font-family:"Noto Naskh Arabic","DejaVu Sans",sans-serif}.news-quote{margin-top:6px;border-block-start:1px solid #d8bc82;padding-top:4px}.news-headline{background:#d9efc9;color:#183d29;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:20px;font-weight:800}.newsroom:has(.published) .news-options,.newsroom:has(.published)>.q{display:none}.news-headline small{color:#276241;font-size:11px;letter-spacing:1px}.published{animation:cbLand .35s ease-out}.newsroom .q{margin:10px 0;font-size:18px}.newsroom .fb{font-size:15px}.newsroom .lab{margin:4px 0 8px}@media(max-width:420px){.news-options .opt[lang=ar],.news-quote{font-size:18px;line-height:1.45}.newsroom .q{font-size:16px;margin:8px 0}.news-paper{padding:7px 9px}.news-options{gap:5px}.news-options .opt{font-size:16px;padding:6px 8px}.newsroom .fb{font-size:14px}}@media(prefers-reduced-motion:reduce){.published{animation:none}}
+
+/* Message Workshop: the paper is the result of the player's choices, not a reward picture. */ 
+.mw{max-width:760px;margin:auto}.mwPaper{background:#fff8e7;color:#202d37;border:1px solid #d5ba8a;border-radius:13px;padding:8px 10px;box-shadow:0 4px 12px #0002}.mwPaper h3{font-size:19px;margin:0}.mwSource{font-size:12px;color:#625b4b;margin:2px 0 6px}.mwBrief{font-size:14px;line-height:1.3;margin:5px 0}.mwProgress{display:flex;gap:4px;margin:6px 0}.mwProgress i{height:6px;flex:1;background:#d7ccba;border-radius:5px}.mwProgress i.done{background:#4c9c77}.mwSlipText,.mwPartText{font-family:"Noto Naskh Arabic","DejaVu Sans",sans-serif;font-size:19px;line-height:1.48;text-align:right;white-space:normal;overflow-wrap:anywhere}.mwPartText p{margin:0 0 5px}.mwRecent{border-inline-start:3px solid #4c9c77;background:#e8f2db;border-radius:6px;padding:4px 6px;margin-top:5px}.mwRecent strong,.mwPlacedLabel{display:block;color:#325445;font-size:12px}.mwDetails{font-size:13px;margin:5px 0 0}.mwDetails summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#375d5b;text-decoration:underline}.mwDraft{max-height:270px;overflow-y:auto;overscroll-behavior:contain;padding:5px 4px 5px 0;scrollbar-gutter:stable}.mwDraft .mwPartText{border-block-end:1px dashed #d3c4a1;padding:5px 0}.mwDraft .mwPartText:last-child{border:0}.mwChoices{display:grid;gap:6px}.mwCard{border:1px solid #d5c6a7;background:#f8f2e8;border-radius:11px;padding:4px 7px}.mwCard .opt{display:block;width:100%;min-height:48px;background:#fffaf0;border:1px solid #cbbd9f;padding:6px 8px;font-size:18px;line-height:1.45;text-align:right;color:#23353b}.mwCard .opt.no{background:#e8cbc6;color:#753a32;border-color:#b86a60}.mwCard .mwDetails{padding:0 5px}.mw .q{font-size:17px;line-height:1.2;margin:8px 0}.mw .fb{font-size:14px;margin-top:5px}.mw .mwSlipText{margin:0}.mwReadNote{font-size:12px;color:#645b48;margin:2px 0 4px}.mwCompleted .mwDraft{max-height:225px}.mwCompleted .mwPartText{font-size:18px}.mwDrop{animation:mwPlace .34s ease-out both}@keyframes mwPlace{from{transform:translateY(-9px);opacity:.25}to{transform:translateY(0);opacity:1}}.mwMode{min-height:48px;display:block;width:100%;margin-top:10px}.mwMode small{display:block;font-weight:500;font-size:13px}.mw .lab{margin:3px 0 6px}@media(max-width:420px){.mwSlipText,.mwPartText,.mwCard .opt{font-size:17px;line-height:1.38}.mwPaper{padding:7px 8px}.mwPaper h3{font-size:17px}.mwBrief{font-size:13px}.mwRecent{padding:3px 5px}.mw .q{font-size:16px}.mwCard{padding:3px 6px}.mwDetails summary{min-height:44px}.mwCompleted .mwDraft{max-height:195px}.mwCompleted .mwPartText{font-size:17px}}@media(prefers-reduced-motion:reduce){.mwDrop{animation:none}}
 </style>
 </head>
 <body>
@@ -285,7 +288,7 @@ const GAMES = [
   { id: 'kit',    title: 'Kit Room',    subject: 'Arabic', sub: 'arabic', mins: 6,
     blurb: 'Every word is a player. Scout it, then give it the right kit.' },
   { id: 'mine',   title: 'Word Mine',   subject: 'Arabic', sub: 'arabic', mins: 5,
-    blurb: 'Mine the grammar, then become a reporter: find evidence and publish a true story.' }
+    blurb: 'Mine the grammar, publish a true story, or make a real letter or diary in Message Workshop.' }
 ];
 
 const MS = {
@@ -312,7 +315,8 @@ const MS = {
     { id: 'm2', t: 'I can find a <span lang="ar">مفعول به</span> in a paragraph' },
     { id: 'm3', t: 'I can find the <span lang="ar">مفعول لأجله</span> (the why-word)' },
     { id: 'm4', t: 'I can tell a pair (<span lang="ar">ـَيْنِ</span>) from a plural (<span lang="ar">ـِينَ</span>)' },
-    { id: 'm5', t: 'I can use the Arabic passage as evidence for a report' }
+    { id: 'm5', t: 'I can use the Arabic passage as evidence for a report' },
+    { id: 'm6', t: 'I can put the parts of a letter or diary in order' }
   ]
 };
 
@@ -620,7 +624,7 @@ function shirt(kind, sport, mark) {
 /* The cards of the Kit Room and the jobs on one wall of the Word Mine come in a new order each round. The eras and the building steps keep theirs. */
 const STEPS = {};
 function stepsOf(id) {
-  const key = id + (S.runs[id] && S.runs[id].seed || '');
+  const key = id + (S.runs[id] && S.runs[id].seed || '') + ':' + (id==='mine' && S.runs[id]?.mode || '');
   if (STEPS.key !== key) { STEPS.key = key; STEPS.list = shuffled(id, partSteps(id)); }
   return STEPS.list;
 }
@@ -636,7 +640,7 @@ function shuffled(id, all) {
 }
 function partSteps(id) {
   const want = club.part && club.part.items;
-  if (!want) return ENGINES[id].steps;
+  if (!want) return id==='mine' ? ENGINES[id].steps.filter(st=>S.runs[id]?.mode==='workshop' ? st.k==='workshop' : st.k!=='workshop') : ENGINES[id].steps;
   const has = x => want.includes(x);
   return ENGINES[id].steps.filter(st => (st.items || []).some(it => has(it.id)) || has(st.k) || id === 'kit' && st.k === 'intro' || st.k === 'mine' && has('map-' + st.m.id));
 }
@@ -673,7 +677,7 @@ function updateBar() {
   const marks = all.map(it => run.items[it.id] ? run.items[it.id].first ? 'yes' : 'no' : null), n = marks.indexOf(null);
   club.status({ level: 1, n: n < 0 ? all.length : n, total: all.length, score: marks.filter(m => m === 'yes').length, marks });
   const word = { new: 'not started', doing: 'in progress', got: 'got it', prac: 'practising' };
-  $('#g-ms').innerHTML = msStats(id).map(m => `<span class="msc ${m.state}" title="${esc(strip(m.t))}"><i></i>${m.s}<span class="sr" style="position:absolute;left:-9999px">: ${word[m.state]}</span></span>`).join('');
+  $('#g-ms').innerHTML = msStats(id).filter(m=>id!=='mine' || m.n).map(m => `<span class="msc ${m.state}" title="${esc(strip(m.t))}"><i></i>${m.s}<span class="sr" style="position:absolute;left:-9999px">: ${word[m.state]}</span></span>`).join('');
 }
 function renderStep() {
   const id = S.cur, run = S.runs[id], st = stepsOf(id);
@@ -775,8 +779,9 @@ function renderEnd(host) {
   const missed = vals.filter(v => !v.first).map(v => v.label).filter(Boolean);
   if (!run.fin) {
     run.fin = true;
-    const old = S.games[id] || {};
-    S.games[id] = { game: id, done: true, first, total: all.length, ms: Object.fromEntries(stats.map(s => [s.id, s.state === 'got' ? 'got' : 'prac'])),
+    const record = id==='mine' && all.length && all.every(x=>x.id.startsWith('message-')) ? 'mineWorkshop' : id;
+    const old = S.games[record] || {};
+    S.games[record] = { game: id, done: true, first, total: all.length, ms: Object.fromEntries(stats.map(s => [s.id, s.state === 'got' ? 'got' : 'prac'])),
       miss: missed, at: Date.now(), plays: (old.plays || 0) + 1 };
     save();
   }
@@ -1364,7 +1369,7 @@ ENGINES.kit = (() => {
 })();
 /* ---------- Word Mine ---------- */
 ENGINES.mine = (() => {
-  const short = ['Find فاعل', 'Find مفعول به', 'Why-word', 'Pair or plural', 'Evidence'];
+  const short = ['Find فاعل', 'Find مفعول به', 'Why-word', 'Pair or plural', 'Evidence', 'Writing'];
   const steps = [{ k: 'intro', items: [] }];
   MINE.levels.forEach((L, li) => L.jobs.forEach((j, ji) => steps.push({ k: 'job', li, ji, items: [{ id: `job-${li}-${ji}`, ms: j.ms }] })));
   // Exact source ranges from the two already approved revision passages.
@@ -1419,6 +1424,215 @@ ENGINES.mine = (() => {
       club.sfx('right');
       if(!stage){sub.phase=1;save();newsroom(st,host,run);return;}
       mark(id,'m5',sub.w===0,L.name+': '+j.q);save();publish();
+    });
+  }
+
+  // Exact Arabic from AR09 / AR10: book pp.19,65 and approved school revision examples pp.7,18.
+  const WORKSHOP = [
+  {
+    "id": "message-letter-book",
+    "title": "Send a letter about the Nile",
+    "source": "Arabic Ministry book, page 19 · full example",
+    "brief": "Arrange the book’s complete letter asking the headteacher to approve a play about the Nile.",
+    "finish": "A formal letter tells the reader who it is for, what is wanted, why it matters, the idea, and a polite ending with a name and date.",
+    "parts": [
+      {
+        "role": "recipient and greeting",
+        "tip": "the recipient and polite greeting",
+        "lines": [
+          "السيد الفاضل/ مُدِير المَدْرَسة",
+          "تحيَّةً طيِّبةً، وبعدُ.."
+        ]
+      },
+      {
+        "role": "request",
+        "tip": "the request, so the reader knows what is wanted",
+        "lines": [
+          "فإنِّي أُرسِلُ إليكم هذه الرسالةَ؛ لطَلَبِ المُوافَقةِ على إقامةِ مسرحيَّةٍ تحكِي قِصَّةَ نَهْرِ النِّيلِ عَبْرَ العُصُورِ."
+        ]
+      },
+      {
+        "role": "reason",
+        "tip": "the reason, explaining why the request matters",
+        "lines": [
+          "أنتم تعلَمونَ أنَّ نَهْرَ النِّيلِ هو سِرُّ الحياةِ لنا جميعًا؛ لأننا منه نشرَبُ، ومنه يروِي الفلَّاحونَ الأرضَ التي نأكُلُ منها، ومنه نصِيدُ السَّمَكَ؛ فهو كَنْزٌ غالٍ بينَ أيدِينا؛ ينبغِي أنْ نُحافِظَ عليه؛"
+        ]
+      },
+      {
+        "role": "proposal",
+        "tip": "the proposed action",
+        "lines": [
+          "لذلك أقترِحُ أنْ نُقِيمَ نشاطًا مسرحيًّا، يُقدِّمُ فيه التلاميذُ مسرحيَّةً تحكِي تاريخَ نَهْرِ النِّيلِ عَبْرَ العُصُورِ؛ كَيْ نتعلَّمَ أهميتَه وكيفيةَ حِمايتِه."
+        ]
+      },
+      {
+        "role": "polite close and signature",
+        "tip": "the request for approval, thanks, name, class and date",
+        "lines": [
+          "إنَّ أهمِّيةَ نَهْرِ النيلِ بالنسبةِ لنا تتطلَّبُ الاهتمامَ ونَشْرَ الوَعْيِ للحِفاظِ عليه؛ لذا أرجُو المُوافَقةَ على طَلَبِي.",
+          "ولكم جزيلُ الشُّكْرِ والاحترامِ",
+          "أمجد محمد",
+          "الصف الخامس ١/٥",
+          "٢٠٢٥/١٠/٢٨م"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "message-letter-plan",
+    "title": "Plan the High Dam letter",
+    "source": "Arabic school revision, page 7 · writing plan",
+    "brief": "Build a plan for a letter asking the headteacher for a school visit to the High Dam. These are example starts, not a complete exam answer.",
+    "finish": "Now add your own reason after the unfinished line, then sign with your name, class and date. There is no printed model answer; this is your plan.",
+    "parts": [
+      {
+        "role": "recipient and greeting",
+        "tip": "a polite greeting to the headteacher",
+        "lines": [
+          "السيد الفاضل/ مدير المدرسة، تحية طيبة، وبعد"
+        ]
+      },
+      {
+        "role": "request",
+        "tip": "the specific request for the school trip",
+        "lines": [
+          "أرسل إليكم هذه الرسالة لطلب إقامة رحلة مدرسية لزيارة منطقة السد العالي"
+        ]
+      },
+      {
+        "role": "reason",
+        "tip": "the reason for the trip, which you complete yourself",
+        "lines": [
+          "أنتم تعلمون أن …"
+        ]
+      },
+      {
+        "role": "polite close",
+        "tip": "the request for approval and thanks",
+        "lines": [
+          "لذا أرجو الموافقة على طلبي، ولكم جزيل الشكر والاحترام"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "message-diary-book",
+    "title": "Keep Adam’s Friday",
+    "source": "Arabic Ministry book, page 65 · full example",
+    "brief": "Rebuild Adam’s complete diary page about his visit to Grandma. Put the day, the opening, the story and the final thought in order.",
+    "finish": "A diary tells when and where, opens the day, tells what happened, and ends with a feeling, a name and date.",
+    "parts": [
+      {
+        "role": "when and where",
+        "tip": "the day and place, to set the scene",
+        "lines": [
+          "يومُ الجُمُعةِ الماضِي كانَ يومًا مُختلِفًا؛ فقد ذهَبْتُ مع أُسْرتي لزيارةِ جَدَّتي في القريةِ."
+        ]
+      },
+      {
+        "role": "opening",
+        "tip": "the opening thought, why this was a special day",
+        "lines": [
+          "هذا اليومُ كان رائعًا؛ لأنني قَضَيْتُ وقتًا مُمتِعًا مع أُسْرتي وجَدَّتي؛ فنحن لم نجتَمِعْ منذُ فترةٍ؛ لأنَّني كُنتُ في فترةِ الامتحاناتِ."
+        ]
+      },
+      {
+        "role": "events",
+        "tip": "the events and feelings of the day, in sequence",
+        "lines": [
+          "عندَما وصَلْتُ استقْبَلَتني جَدَّتي بابتِسامةٍ جميلةٍ وضمَّتْني إليها باشتِياقٍ، لَعِبْتُ في الحقولِ مع أولادِ عمِّي، وكانَ الجوُّ مُعتدِلًا، والطبيعةُ ساحِرةً، وقطَفْنا بعضَ الثِّمارِ المُختلفةِ من الأشجارِ، كانَتْ رائحتُها زكيَّةً وطَعْمُها لذيذًا، ثُمَّ جلَسْنا معَ جَدَّتي، وحكَتْ لنا قِصَصًا عن طُفولتِها، وتناوَلْنا طعامًا لذيذًا جهَّزَتْه بنَفْسِها، شعَرْتُ بالراحةِ والسعادةِ، وأنا في هذا المكانِ المليءِ بالحَنانِ والحُبِّ،"
+        ]
+      },
+      {
+        "role": "closing and signature",
+        "tip": "the final feeling, name and date",
+        "lines": [
+          "كانَتْ زيارةُ جَدَّتي يومًا لا يُنسَى، وأتمنَّى أنْ أُكرِّرَها قريبًا.",
+          "آدم",
+          "٢٠٢٥/١١/٢٠م"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "message-diary-plan",
+    "title": "Plan the postman’s diary",
+    "source": "Arabic school revision, page 18 · writing plan",
+    "brief": "Put the postman’s example diary lines in order. The school asks for about 70 words; this is only the plan.",
+    "finish": "Add more events and your own feelings to turn this plan into a complete diary. End with a name and date. Your own story is welcome.",
+    "parts": [
+      {
+        "role": "when and where",
+        "tip": "the day, time and place",
+        "lines": [
+          "الأحد، الثامنة صباحًا، مكتب البريد."
+        ]
+      },
+      {
+        "role": "opening",
+        "tip": "the opening thought about the day",
+        "lines": [
+          "بدأت يومي سعيدًا."
+        ]
+      },
+      {
+        "role": "events",
+        "tip": "what the postman did",
+        "lines": [
+          "سلمت الرسالة إلى صاحبها."
+        ]
+      },
+      {
+        "role": "closing feeling",
+        "tip": "the final feeling about the day",
+        "lines": [
+          "عدت إلى المكتب وأنا فخور بعملي."
+        ]
+      }
+    ]
+  }
+];
+
+  WORKSHOP.forEach((j,n)=>steps.push({k:'workshop',n,items:[{id:j.id,ms:'m6'}]}));
+  // Each whole writing project is one standard game answer. Every accepted slip becomes real document text.
+  // Only the upcoming two possible parts (or one contrasting example) are offered, and wrong choices never cost coins.
+  function workshop(st,host,run) {
+    const j=WORKSHOP[st.n],id=j.id,round=stepsOf('mine').filter(x=>x.k==='workshop'),paperNo=round.indexOf(st)+1;
+    const sub=run.x.sub||(run.x.sub={placed:0,w:0,wrong:[]});
+    const done=!!run.items[id], at=done?j.parts.length:Math.min(sub.placed||0,j.parts.length-1);
+    const paper=p=>'<div class="mwPartText" lang="ar" dir="rtl">'+p.lines.map(line=>'<p>'+esc(line)+'</p>').join('')+'</div>';
+    const preview=p=>{const words=p.lines.join(' ').split(/\s+/),short=words.length>11;return {t:words.slice(0,11).join(' ')+(short?' …':''),short}};
+    const complete=j.parts.slice(0,at).map(paper).join('');
+    const last=at?j.parts[at-1]:null;
+    // Later parts are plausible alternatives; the final part must be distinguished from another type of writing.
+    const contrast=WORKSHOP[st.n<2?2:0].parts[0];
+    const other=at+1<j.parts.length?j.parts[Math.min(at+2,j.parts.length-1)]:contrast;
+    const order=mix([0,1],id+'-'+at);const options=[j.parts[at],other];
+    const draft=done?'<div class="mwReadNote">Scroll inside the paper to read every part.</div><div class="mwDraft" tabindex="0" aria-label="Completed Arabic writing">'+complete+'</div>':
+      (last?'<div class="mwRecent mwDrop"><strong>Placed: '+esc(last.role)+'</strong><p class="mwSlipText" lang="ar" dir="rtl">'+esc(preview(last).t)+'</p></div>':'<p class="mwBrief">Your paper is blank. Choose the first slip.</p>')+
+      (at?'<details class="mwDetails"><summary>Read your draft ('+at+(at===1?' part':' parts')+')</summary><div class="mwDraft">'+complete+'</div></details>':'');
+    host.innerHTML='<div class="job mw'+(done?' mwCompleted':'')+'"><p class="lab">✉ Message Workshop · '+paperNo+' of '+round.length+'</p>'+
+      '<div class="mwPaper"><h3>'+esc(j.title)+'</h3><div class="mwSource">'+esc(j.source)+'</div>'+
+      '<div class="mwProgress" aria-label="'+at+' of '+j.parts.length+' parts placed">'+j.parts.map((_,i)=>'<i class="'+(i<at?'done':'')+'"></i>').join('')+'</div>'+
+      (at?draft:'<p class="mwBrief">'+esc(j.brief)+'</p>'+draft)+'</div>'+
+      (done?'':'<p class="q">Choose '+(at?'the next':'the first')+' slip to place on the paper. ('+(at+1)+'/'+j.parts.length+')</p><div class="mwChoices">'+
+      order.map(k=>{const p=options[k],v=preview(p),bad=sub.wrong?.includes(k);return '<div class="mwCard"><button type="button" class="opt'+(bad?' no':'')+'" lang="ar" dir="rtl" aria-label="'+esc(p.lines.join(' '))+'" data-k="'+k+'" '+(bad?'disabled':'')+'>'+esc(v.t)+'</button>'+(v.short?'<details class="mwDetails"><summary>Read the full slip</summary>'+paper(p)+'</details>':'')+'</div>'}).join('')+'</div>')+
+      '<div class="fb" role="status" aria-live="polite"></div></div>';
+    const box=$('.mw',host), fb=$('.fb',box);
+    if(done){
+      fb.className='fb good';fb.innerHTML='<b>'+(j.id.endsWith('-plan')?'Plan ready!':'Paper complete!')+'</b> '+esc(j.finish);
+      addNext(box,null,paperNo<round.length?'Next paper':'Finish workshop');return;
+    }
+    const bs=$$('.opt',box), bad=()=>{fb.className='fb hint';fb.textContent='That slip is '+other.tip+'. This place needs '+j.parts[at].tip+'. Read the slips again.'};
+    if(sub.wrong?.length)bad();
+    const probe={right:bs.filter(b=>+b.dataset.k===0),wrong:bs.filter(b=>+b.dataset.k===1&&!b.disabled),see:[$('.mwPaper',box),$('.q',box)]};
+    if(club.probe.id===id)club.step(probe);else club.ask(id,probe);
+    bs.forEach(b=>b.onclick=()=>{
+      if(sub.placed!==at||run.items[id]||b.disabled)return;
+      if(+b.dataset.k===1){sub.w++;sub.wrong=[1];save();miss(b);bad();return;}
+      b.disabled=true;club.sfx('right');sub.placed=at+1;sub.wrong=[];save();
+      if(sub.placed===j.parts.length){mark(id,'m6',sub.w===0,j.title);save();}
+      workshop(st,host,run);
     });
   }
   const gemOf = irab => (irab.startsWith('فاعل') ? 'gem-f' : irab.startsWith('مفعول لأجله') ? 'gem-w' : 'gem-m');
@@ -1490,14 +1704,16 @@ ENGINES.mine = (() => {
       host.innerHTML = `<div class="job"><p class="lab">How to play</p><h3 style="font-size:26px;margin:4px 0">Welcome to the Word Mine</h3>
         <p style="margin:6px 0">Each word of the paragraph is a block in the rock wall. Read the job card, then dig out exactly the word it asks for.</p>
         <p style="margin:6px 0">Every gem you dig shows its <span lang="ar">إعراب</span>, the way the exam wants it written. Then publish five news reports using evidence from the same passages.</p>
-        <p style="margin:6px 0">The paragraphs come from your school’s Arabic revision.</p></div>${legend}`;
+        <p style="margin:6px 0">The paragraphs come from your school’s Arabic revision.</p><button class="solid mwMode" type="button">✉ Message Workshop<small>Build letters and diaries</small></button></div>${legend}`;
+      $('.mwMode',host).onclick=()=>{run.mode='workshop';run.i=0;run.x={};save();renderStep();window.scrollTo(0,0)};
       addNext($('.job', host), null, 'Start digging');
       return;
     }
     if(st.k==='news'){newsroom(st,host,run);return;}
+    if(st.k==='workshop'){workshop(st,host,run);return;}
     job(st, host, run);
   }
-  const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p><p>In Nile Newsroom, first find the Arabic evidence, then choose the headline or meaning it supports. Publish only what the evidence proves.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
+  const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p><p>In Nile Newsroom, first find the Arabic evidence, then choose the headline or meaning it supports. Publish only what the evidence proves.</p><p>In Message Workshop, read a slip before placing it. Build a real letter or diary; plans still need your own words.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
   return { steps, short, render, rules };
 })();
 /* ---------- Start ---------- */

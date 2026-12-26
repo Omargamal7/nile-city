@@ -87,11 +87,12 @@ lesson({id:'ar09',order:109,subject:'ar',title:'A letter that gets a yes',label:
     // Keep the Arabic linking words visible (audio pronunciation is not yet verified).
     await L.play('en-ar09Join',{tail:200});await L.wait(2500)
     await L.play('en-ar09Tick')
-    L.next('The school question '+icon('next',19),()=>L.finish(),'Hear the plan again',say)
+    L.next('Practice in Message Workshop '+icon('next',19),()=>L.finish(),'Hear the plan again',say)
    })
    say()
   }
  },
+ games:[{game:'mine',items:["message-letter-book", "message-letter-plan"],label:"Message Workshop · Letters"}],
  school:[
   {page:7,lines:['اكتب رسالة رسمية توجِّهها إلى مدير المدرسة تطلُب منه إقامة رحلة مدرسية لزيارة منطقة السد العالي.'],mean:'en-ar09Means',intro:'en-ar09Strips',
    strips:[['السيد الفاضل/ مدير المدرسة، تحية طيبة، وبعد','who it is for, and a polite hello','ar-ar09Sa'],['أرسل إليكم هذه الرسالة لطلب إقامة رحلة مدرسية لزيارة منطقة السد العالي','what you want','ar-ar09Sb'],['أنتم تعلمون أن …','why it matters: finish it yourself','ar-ar09Sc'],['لذا أرجو الموافقة على طلبي، ولكم جزيل الشكر والاحترام','please, thank you, then your name and class','ar-ar09Sd']],
