@@ -62,7 +62,9 @@
 - **Go on:**
   1. He lines up a human arm and a dog's front leg. The elbow lights up in both. → “A dog has an elbow too. It is higher up from the ground than you think.”
   2. The muscles light up on all three. One pulls, and the leg moves. → “In every one of them, a muscle gets short and pulls a bone.”
-  3. Extra, from the book's camel pages (M18–19): a camel steps on soft sand, and its toe bones spread wide. → “The camel's toes spread out, so its feet don't sink. And its hump is not water, it is fat: stored energy.”
+  3. Stay with the contracted-muscle comparison; explain why similar anatomy does not mean identical movement (M15; A8–9). → “Look at the child, the dog and the rabbit. They have backbones, limb bones and joints. Their muscles pull bones in the same way, but their bones have different lengths and their muscles attach in different places. That is why they can move in different ways. Long hind legs help a rabbit jump, but bone length alone cannot tell us which of two very different animals jumps better.”
+  4. Extra, from the book's camel pages (M18–19): a camel steps on soft sand, and its toe bones spread wide. → “The camel's toes spread out, so its feet don't sink. And its hump is not water, it is fat: stored energy.”
+  5. Hold the spread-foot and fat-hump picture. Talk through the imagined narrow-contact comparison, then explain energy (M18–19). → “Imagine the same camel with its toes close together. Its weight presses on a small patch of sand. When the toes spread, the same weight is shared over a wider patch, so its feet are less likely to sink. The fat in its hump provides energy for its muscles on long journeys.”
 - **Try:** A cat jumps onto a wall. What moves its legs? → Its muscles. They contract and pull the bones, as in your legs.
 - **Fresh:** Two animals have back legs of the same shape, but one has much longer bones in them. Which one is probably better at jumping? → The one with the longer bones, like the rabbit.
 - **Another day:** What is the same in a dog's leg and in your arm? What is different? → Both have bones, joints and muscles that pull. The shape and the length are different.
