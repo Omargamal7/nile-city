@@ -622,6 +622,7 @@ scene('two-plants',{
 
   // 6. Pale plant is moved from dark hall into sunlight (still stays pale!).
   tolight:move('pale','lit',2800,(W,tr)=>{
+   tr.go('can',250,950,{o:0});
    tr.go(P+'hall',450,1450,{o:0});
    tr.go(P+'litRay',700,1900,{o:1});
    W.plants.forEach(pl=>{
