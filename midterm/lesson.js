@@ -28,6 +28,8 @@ function lesson(o){
   lines(html){pairOne('.pkLines').innerHTML=html},
   run:pairDo,play:pairPlay,wait:pairWait,say:pairSay,next:pairNext,piece:pairPiece,full:pairFull,slide:pairSlide,put:pairPut,show:pairShow,still:pairStill,one:pairOne,all:pairAll,mix:pairMix,
   ar:text=>`<div class="pkLine" lang="ar" dir="rtl">${text}</div>`,
+  // The moment in a line when he hears a word, near enough: said('en-key','word'). For cues.
+  said(key,w){const t=pilotEn[key.slice(3)],i=t.indexOf(w);if(i<0)throw Error(key+': '+w);return Math.round((pairTimes[key]||500+65*t.length)*i/t.length)},
   // Buttons in a new order every time. Gives them back by name, ready for choose().
   buttons(parts,kind=''){
    const names=Object.keys(parts)

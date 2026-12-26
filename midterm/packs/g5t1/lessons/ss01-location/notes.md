@@ -27,3 +27,6 @@
 - Vowel marks were left out where the sheet, key, or book printed none; they were added for the recordings only, and an adult must listen.
 - The globe drawing is simplified and not to scale.
 - Not tested on a real phone or with the child.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+New step 3, the time on another line: the Cairo match is the book's own exercise (page 12: London on line 0, Cairo on line 30, 15 degrees are one hour). Line forty-five is our own new number.

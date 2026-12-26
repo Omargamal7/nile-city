@@ -13,3 +13,8 @@ ss04FreshYes|Right. A farmer planted them, so they are crops. Wild plants grow o
 ss04Means|The school asks what natural wild plants are.
 ss04Strips|Write the answer in two short strips.
 ss04Later|The sheet asks why nature reserves matter. Write what they protect and why.
+ss04Reeds|Reeds become mats. Papyrus became paper.
+ss04Scent|Other wild plants go into medicines and perfumes.
+ss04Mat|You need a mat. Which plant do you cut?
+ss04MatNo|Papyrus was the plant for paper. A mat needs the other one.
+ss04MatYes|Yes. Reeds grow beside the canals, and people weave mats from them.

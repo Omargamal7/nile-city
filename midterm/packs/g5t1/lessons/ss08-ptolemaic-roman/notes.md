@@ -29,3 +29,6 @@
 - Vowel marks are only in the text for the recordings. An adult listens before the child hears them.
 - Not tested on a real phone or with the child.
 - Built by Antigravity. Checked by Claude against the sheet, the key (pages 5 and 6) and the book (printed pp. 58 to 61); new pictures and simpler wording.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+One more part in step 2: Alexander was born in `مقدونيا` (book page 59, sheet page 4, part B, question 5), and the Ptolemies built `منارة الإسكندرية` and `مكتبة الإسكندرية` (book page 60). The map is simple and not to scale.

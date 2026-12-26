@@ -23,3 +23,8 @@
 - The Arabic sheet has no printed answers. The wording of the answer follows the book page named above.
 - I added vowel marks where the sheet or the book prints none. An adult must listen to the recordings before the child does.
 - 22 · 16 leaves the word open. «المهندسين» is one word that fits, and the screen says so.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+Step 3, two and many: `سلَّمَ ساعي البريدِ الرسالتَيْنِ` and `نصَحَ المدرِّبُ اللاعبِينَ قبلَ المباراةِ`, then the question on `كافَأَ المديرُ العامِلِينَ`: all three stand in the book, page 76. Sheet page 33 asks for one of each kind.
+Step 5, which sign: `أكَلَ الطِّفلُ التفَّاحَ` (book page 30, `ar01`), `يسقِي الفلَّاحُ النباتاتِ` (book page 61, `ar02`), and two sentences of page 76. The fourth is the book's sentence without `في المدرسةِ`, so that the word he looks at stands last. `الفتحة`, `الكسرة`, `الياء` are the names of the signs in the book's rules. The voice reads each sentence only after his answer, because it would give the ending away.
+The hints “This word has no extra letters at the end …” and “Look at the letter before the last one …” are new wording.

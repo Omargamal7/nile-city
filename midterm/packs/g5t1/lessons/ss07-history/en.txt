@@ -14,3 +14,20 @@ ss07Means1|The school asks what happened when King Mena unified Egypt in 3200 BC
 ss07Strips1|Write the answer in three short strips.
 ss07Means2|Now write why the Middle Kingdom is called the Age of Economic Prosperity.
 ss07Later|The sheet asks why the Old Kingdom is called the Pyramid Builders age. Write the reason.
+ss07North|The North had the red crown, and its capital was Buto.
+ss07South|The South had the white crown, and its capital was Nekheb.
+ss07Thebes|Thebes, today's Luxor, is in the South.
+ss07First|The North joined the two first, in 4242 BC, with the capital On.
+ss07Broke|It soon broke apart.
+ss07Again|Mena did it again in 3200 BC, and this time it lasted.
+ss07Djoser|Djoser built the first pyramid, the one with steps.
+ss07Khufu|Khufu built the biggest. Khafre built the middle one and the Sphinx.
+ss07Dug|King Senusret the Third dug a canal from the Nile to the Red Sea.
+ss07Sail|Now a boat could sail from one sea to the other, through the Nile.
+ss07Hyksos|The Hyksos invaded Egypt. Queen Ahhotep told her son Ahmose to fight on, and he drove them out.
+ss07Megiddo|Thutmose the Third won the battle of Megiddo.
+ss07Kadesh|Ramses the Second fought at Kadesh and then signed the first written peace treaty.
+ss07Hero|So he is called the hero of war and peace.
+ss07HeroQ|Why war and peace?
+ss07HeroNo|He did fight, at Kadesh. What did he sign after that?
+ss07HeroYes|Yes. First the war, then the treaty.

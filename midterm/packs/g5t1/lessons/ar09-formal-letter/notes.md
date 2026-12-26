@@ -25,3 +25,6 @@
 - The Arabic sheet has no printed answers. I added vowel marks where the sheet or the book prints none. An adult must listen to the recordings before the child does.
 - The second strip joins the opening of the book's letter with the request words of the sheet.
 - «Dear Sir» follows «السيد الفاضل». For a woman the form changes. The sheet writes only this one.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+New step 5, the plan: five questions for his own letter and the book's joining words `في البداية`, `لاحقًا`, `لذلك`, `وأخيرًا` (book page 111). The same five parts are the ticks after he has written.

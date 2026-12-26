@@ -26,3 +26,6 @@
 - Vowel marks are only in the text for the recordings. An adult listens before the child hears them.
 - Not tested on a real phone or with the child.
 - Built by Antigravity. Checked by Claude against the sheet, the key (pages 3, 5 and 7) and the book (printed pp. 71 to 73); simpler wording.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+One more part in step 2: `محطة الزعفرانة` in `محافظة البحر الأحمر` (book page 73, sheet page 4, part B, question 2).

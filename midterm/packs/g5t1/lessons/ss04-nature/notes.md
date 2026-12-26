@@ -28,3 +28,6 @@
 - Note that `key-5.png` prints `بالإنقراض` with hamza under alif. Copied verbatim from the printed key.
 - Vowel marks were left out where sources printed none; they were added for the recordings only, and an adult must listen.
 - Not tested on a real phone or with the child.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+New step 3, what wild plants are good for: `البوص` for mats and `البردي` for paper (book page 31), medicines and perfumes (sheet page 3, question 8). It covers sheet page 4, part B, question 1. The voice says `نبات البوص`, because the single word was hard to understand.

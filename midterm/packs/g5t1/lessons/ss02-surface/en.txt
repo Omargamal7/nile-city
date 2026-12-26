@@ -14,3 +14,7 @@ ss02FreshYes|Yes, Wadi El-Arish flows across Sinai to the sea when rains fall.
 ss02Means|The school asks why the Red Sea Mountains formed.
 ss02Strips|Write the answer in two short strips.
 ss02Later|The sheet asks for the dry valley in Sinai that ends at the Mediterranean Sea. Write its name.
+ss02Low|Siwa and Qattara are both low land.
+ss02People|Many people live in Siwa, and hardly anyone lives in Qattara. Why?
+ss02LowNo|Both are low, so height is not the reason. What do farms need?
+ss02LowYes|Yes. Siwa has water under the ground, so people can farm and live there.

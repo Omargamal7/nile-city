@@ -27,3 +27,6 @@
 - Vowel marks are only in the text for the recordings. An adult listens before the child hears them.
 - Not tested on a real phone or with the child.
 - Built by Antigravity. Checked by Claude against the sheet, the key (pages 3, 5 and 7) and the book (printed pp. 76 to 80); new pictures and simpler wording.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+One more part in step 2: `المياه الجوفية`, the fourth kind of fresh water (book page 77). Its recording is shared with `ss02`.
