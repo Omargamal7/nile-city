@@ -31,7 +31,7 @@
   if(['standing','breath','building','shielded'].includes(k))for(let id of boneIds)put(id);
   if(k==='parts')for(let id of boneIds)put(id,1,parked[id]);
   if(k==='building')for(let i=0;i<7;i++)put('beam'+i);
-  if(s.ball!=='none'&&k==='outline')put('ball',1,T(472,hit(s).y));
+  if(s.ball!=='none')put('ball',1,k==='outline'?T(472,hit(s).y):T(524,262));
   if(k==='shielded'){put('impact',1,s.ball==='head'?T(-11,-89):T());if(s.ball!=='none')put('ball',1,T(473,205))}
   put('tapSkull',1);put('tapRibs',1); // The invisible hit targets track their corresponding visible bones.
   p.tapSkull.transform='translate(0%,0%)';p.tapRibs.transform=k==='standing'?'translate(-165.22%,0%)':'translate(0%,0%)';
@@ -43,7 +43,7 @@
  function easeOffset(t){let lo=0,hi=1;for(let i=0;i<22;i++){let q=(lo+hi)/2,v=1-q;if(3*v*v*q*.4+3*v*q*q*.3+q*q*q<t)lo=q;else hi=q}let q=(lo+hi)/2;return t===0?0:t===1?1:3*(1-q)*q*q+q*q*q}
  const spec={skull:['outline','skull',2200],ribs:['skull','standing',3800],breathe:['standing','breath',3200],join:['parts','standing',3600],frame:['standing','building',3200],shield:['outline','shielded',3400]};
  function motion(L,s,name){let [from,to,ms]=spec[name],a=pose(s,from),b=pose(s,to),frames={};for(let id of ids)frames[id]=[{...a[id],offset:0}];const mark=(id,t,v)=>frames[id].push({...v,offset:easeOffset(t)});const move=(id,start,end)=>{mark(id,start,a[id]);mark(id,end,b[id])};const show=(id,start,end)=>{mark(id,start,a[id]);mark(id,end,b[id])};
-  if(name==='skull'){move('skull',.08,.83);show('ribs',.82,.98)}
+  if(name==='skull'){move('skull',.08,.83);show('ribs',.82,.98);if(s.ball!=='none'){mark('ball',.10,a.ball);mark('ball',.35,{opacity:1,transform:T(524,hit(s).y)});mark('ball',.82,b.ball)}}
   if(name==='ribs'){move('ribs',.05,.42);for(let [i,id] of ['spine','arms','legs'].entries()){let start=.43+i*.08;mark(id,start,{opacity:0,transform:parked[id]});mark(id,start+.06,{opacity:1,transform:parked[id]});mark(id,start+.30,b[id])}move('body',.70,.94)}
   if(name==='breathe'){move('body',.04,.34);for(let id of ['ribs','lungs']){mark(id,.34,a[id]);mark(id,.60,{opacity:1,transform:`translate(${id==='ribs'?-14:-11}px,${id==='ribs'?-7:-4}px) scale(${id==='ribs'?1.05:1.04})`});mark(id,.91,b[id])}}
   if(name==='join'){for(let [i,id] of boneIds.entries())move(id,.05+i*.1,.54+i*.09);for(let id of ['outline','brain','lungs','heart'])show(id,.65,.97)}
