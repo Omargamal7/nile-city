@@ -16,7 +16,7 @@
  const arms=()=>bone([260,101],[234,113],5)+bone([300,101],[326,113],5)+bone([234,113],[219,155],7)+bone([219,155],[200,188],5)+bone([326,113],[341,155],7)+bone([341,155],[360,188],5);
  const legs=()=>path('M253 166Q280 177 307 166L301 190Q280 199 259 190Z',U('bone'),'stroke="#8d7967" stroke-width="1.5"')+bone([263,189],[253,228],9)+bone([253,228],[247,268],7)+bone([297,189],[307,228],9)+bone([307,228],[313,268],7);
  const ball=()=>ellipse(0,0,17,17,'#f9efd8','stroke="#a18b77" stroke-width="1.4"')+path('M0 -7L7 -2L4 6L-4 6L-7 -2Z M0 -7L0 -16M7 -2L15 -5M4 6L9 14M-4 6L-9 14M-7 -2L-15 -5','none','stroke="#263b4a" stroke-width="2" stroke-linejoin="round"');
- const beam=(x,y,xx,yy)=>path(`M${x} ${y}L${xx} ${yy}`,'none',`stroke="${U('wood')}" stroke-width="9" stroke-linecap="square"`);
+ const beam=(x,y,xx,yy)=>{let d=Math.hypot(xx-x,yy-y),a=(yy-y)/d*4.5,b=(xx-x)/d*4.5;return path(`M${N(x+a)} ${N(y-b)}L${N(xx+a)} ${N(yy-b)}L${N(xx-a)} ${N(yy+b)}L${N(x-a)} ${N(y+b)}Z`,U('wood'),'stroke="#866d50" stroke-width=".6"')};
  const house=()=>[beam(388,252,388,114),beam(498,252,498,114),beam(388,114,443,66),beam(443,66,498,114),beam(388,114,498,114),beam(388,180,498,180),beam(388,252,498,252)].map((x,i)=>G('beam'+i,x)).join('');
  function art(s){return bg()+G('body',G('outline',outline())+G('brain',brain())+G('spine',spine())+G('lungs',lungs())+G('heart',heart())+G('skull',skull())+G('ribs',ribs())+G('arms',arms())+G('legs',legs())+G('impact',ellipse(313,139,17,27,'none','stroke="#ffd78b" stroke-width="4"')))+G('ball',ball())+house()}
  const ids=['body','outline','brain','spine','lungs','heart','skull','ribs','arms','legs','impact','ball',...Array.from({length:7},(_,i)=>'beam'+i),'tapSkull','tapRibs'];
