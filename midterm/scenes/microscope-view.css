@@ -1,0 +1,6 @@
+.S-microscope-view svg{display:block;width:100%;height:100%;overflow:hidden}
+.S-microscope-view svg text{stroke:none;stroke-width:0;paint-order:normal;font-family:system-ui,-apple-system,sans-serif}
+.S-microscope-view .mv-lbl{font-weight:800;font-size:21px;letter-spacing:.005em}
+.S-microscope-view .mv-pill{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.S-microscope-view .mv-move{will-change:transform,opacity}
+.S-microscope-view .mv-fx{will-change:opacity}
