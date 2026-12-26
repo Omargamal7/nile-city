@@ -1,0 +1,2 @@
+.S-crates .piece[data-piece="boxes"]{cursor:pointer}
+.S-crates .piece[data-piece="boxes"]:not([disabled]):hover{filter:drop-shadow(0 0 8px rgba(126,244,200,.65))}

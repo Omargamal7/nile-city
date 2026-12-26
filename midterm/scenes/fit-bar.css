@@ -1,0 +1,2 @@
+.S-fit-bar .piece[data-piece="key"]{cursor:pointer}
+.S-fit-bar .piece[data-piece="key"]:not([disabled]):hover{filter:drop-shadow(0 0 8px rgba(126,244,200,.7))}
