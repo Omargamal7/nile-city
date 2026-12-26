@@ -21,8 +21,17 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await c.put(root,page)
  await c.addAll(small.map(x=>root+x))
  // An update brings only the recordings that are new. A first visit gets them afterwards, with a line that counts.
- const missing=await wanted()
- if(missing.length<sounds.length/2)await fetchSounds(missing)
+ let missing=await wanted()
+ if(missing.length<sounds.length/2){
+  // Do not abandon the update's small download on the first lost request.
+  // A longer outage is handled by the open page after activation.
+  for(let attempt=0;missing.length&&attempt<3;attempt++){
+   const problem=await fetchSounds(missing)
+   if(problem!=='net')break
+   missing=await wanted()
+   if(missing.length&&attempt<2)await new Promise(ok=>setTimeout(ok,500*2**attempt))
+  }
+ }
  // A page that is open goes on as it is. The next time he opens the game it is the new one.
  await self.skipWaiting()
 })()))

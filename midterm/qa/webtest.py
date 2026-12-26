@@ -10,9 +10,15 @@ pics = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 port = int(os.environ.get('PORT2', 3178))
 
 lost = set()
+update_losses = 0
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):
+        global update_losses
+        if self.path == '/a/newrecording.mp3' and update_losses < 3:
+            update_losses += 1
+            self.send_error(503, 'temporary loss during update')
+            return
         # A weak Wi-Fi: during the first saving every 200th recording gets no answer the first time.
         if lossy and '/a/' in self.path and int(self.path[-8:-4], 16) % 200 == 0 and self.path not in lost:
             lost.add(self.path); self.close_connection = True; return
@@ -99,9 +105,14 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     s = serve(new)
     g.goto(url)
     g.evaluate("web.touched=true")        # he is already playing: nothing changes under his hands
-    until("navigator.serviceWorker.getRegistration().then(async r=>!r.installing&&!!await caches.match(location.origin+'/a/newrecording.mp3'))", timeout=90000)
+    # Drive Chromium's actual update check now, rather than relying on its background schedule.
+    g.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update())")
+    until("navigator.serviceWorker.getRegistration().then(async r=>!r.installing&&r.active?.state==='activated'&&(await caches.keys()).includes('nile-page-secondversion')&&!!await caches.match(location.origin+'/a/newrecording.mp3'))", timeout=90000)
+    assert update_losses == 3, 'update losses were not exercised'
     assert version() == first
+    assert g.evaluate("u=>caches.match(u).then(r=>!!r)", url + old_name), 'old audio was removed during play'
     sound(pilot[0])
+    print('ok  recovered update after three transient audio failures while old game stayed open')
     g.close(); g = tab()                  # he closes the game and opens it again
     g.goto(url)
     until("document.querySelector('meta[name=nile-version]').content==='secondversion'", timeout=60000)
