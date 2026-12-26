@@ -4,7 +4,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 410 short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.
 
 
-The owner approved these texts on 26 December, with ten changes. A new or changed one needs his yes. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.
+The owner approved these texts on 26 December, with ten changes. New or changed text must be approved by Dot as coordinator in its own validated content PR under the 05:09 Cairo delegation; animators do not perform it. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.
 
 ## ma01 · How small is a thousandth?
 

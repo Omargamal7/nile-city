@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-To draw: 68 scenes, 277 states, 203 movements.
+Outstanding: 64 scenes (6 drawing, 6 in review), 258 states, 188 movements.
 
 ## Lessons
 
@@ -67,13 +67,13 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma35 | Can you write a sentence in maths? | `sum-lines`, `word-blocks` | lines |  |
 | ma36 | What is the rule? | `rule-table`, `tile-arms` | areas, lines |  |
 | sc11 | Why can your arm bend? | none | body | `arm-muscles` |
-| sc12 | How do hard bones bend? | `body-joints`, `joint-closeup`, `skeleton` | body |  |
-| sc13 | What does your skeleton do? | `backbone`, `skeleton` | body |  |
+| sc12 | How do hard bones bend? | `body-joints`, `joint-closeup` | body | `skeleton` |
+| sc13 | What does your skeleton do? | none | body | `backbone`, `skeleton` |
 | sc14 | Do animals move like us? | `camel-foot`, `same-joints` | body |  |
 | sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
 | sc22 | Where did the lizard go? | `fox-ears`, `lizard-year`, `stay-or-go` | weather | `egypt-map` |
-| sc31 | What is inside a seed? | `bean` | seeds |  |
-| sc32 | Does a seed need water? | `unfair-race` | seeds | `seed-cups` |
+| sc31 | What is inside a seed? | none | seeds | `bean` |
+| sc32 | Does a seed need water? | none | seeds | `seed-cups`, `unfair-race` |
 | sc33 | Can a seed have too much water? | none | seeds | `seed-cups` |
 | sc34 | Can a seed sprout in the fridge? | none | seeds | `seed-cups` |
 | sc35 | What does a seed need to start? | `seed-switches`, `tomb-seeds` | seeds |  |
@@ -102,12 +102,12 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 
 | Package | Goes on from | Batches |
 |---|---|---|
-| body | `bc6f66314a042139eee23e01f27fa23e2802487d` | 1. `skeleton`, `backbone`<br>2. `joint-closeup`, `body-joints`<br>3. `same-joints`, `camel-foot` |
-| seeds | `e4ac68293201a36c5ed787e7373588770926903d` | 1. `bean`, `unfair-race`<br>2. `two-plants`, `field`<br>3. `seed-switches`, `tomb-seeds` |
-| weather | `aa57afc59293f01e113d0811a4ba80f081087ff8` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch`, `satellite`<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
-| numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart`, `tenth-bars`<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
-| stories | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays`, `fit-bar`, `crates`<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
-| areas | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `area-divide`, `factor-tree`, `number-lists`<br>2. `long-division`, `written-times`, `tenth-square`<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
+| body | `2082b927330e5dafc2f5f96b42d0423f336e79d3` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup`, `body-joints`<br>3. `same-joints`, `camel-foot` |
+| seeds | `52f63c2c24468c57feafa85f2494fd1042a609dc` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants`, `field`<br>3. `seed-switches`, `tomb-seeds` |
+| weather | `aa57afc59293f01e113d0811a4ba80f081087ff8` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (drawing), `satellite` (drawing)<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
+| numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart` (review), `tenth-bars` (review)<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
+| stories | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (drawing), `fit-bar` (drawing), `crates` (drawing)<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
+| areas | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `area-divide` (review), `factor-tree` (review), `number-lists` (review)<br>2. `long-division`, `written-times`, `tenth-square`<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
 
 | Animator | Packages, in this order | Scenes | Starts with |
 |---|---|---|---|
@@ -140,15 +140,15 @@ It is drawn, sent with a silent recording and reviewed before the package goes o
 
 | Package | First scene | Why this one |
 |---|---|---|
-| body | `arm-muscles` | Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies. |
-| seeds | `seed-cups` | Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly. |
-| flowers | `microscope` | The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree. |
-| life | `life-line` | One and the same person must be recognised at five ages while he slides along the line. |
-| weather | `water-cycle` | Ten states in one landscape. One drop is followed all the way and never gets lost. |
-| numbers | `columns-minus` | Breaking a bigger piece into ten: the same place where the first version of columns lost pieces. |
-| lines | `estimate` | Six lessons and ten settings: numbers of any length, four signs, and the exact answer only at the end. |
-| stories | `bars` | Six lessons and nine settings. Every bar must be to scale with any numbers. |
-| areas | `area-cut` | Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size. |
+| body | `arm-muscles` (done) | Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies. |
+| seeds | `seed-cups` (done) | Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly. |
+| flowers | `microscope` (drawing) | The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree. |
+| life | `life-line` (ready) | One and the same person must be recognised at five ages while he slides along the line. |
+| weather | `water-cycle` (done) | Ten states in one landscape. One drop is followed all the way and never gets lost. |
+| numbers | `columns-minus` (done) | Breaking a bigger piece into ten: the same place where the first version of columns lost pieces. |
+| lines | `estimate` (review) | Six lessons and ten settings: numbers of any length, four signs, and the exact answer only at the end. |
+| stories | `bars` (done) | Six lessons and nine settings. Every bar must be to scale with any numbers. |
+| areas | `area-cut` (done) | Four lessons, seven states and nine settings, with whole numbers and decimals. Every part must have its true size. |
 
 ## Scenes that several lessons share
 
