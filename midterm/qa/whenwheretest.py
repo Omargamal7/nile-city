@@ -16,6 +16,8 @@ def sizeCheck(f):
 def neutral(f,i):
  assert f.evaluate('club.probe.id')==ids[i]
  assert f.locator('.wwWall .gem,.wwWall .action,.wwResult').count()==0
+ expected=['أنتَ','حين','تقِف','حائرًا','أمام','محَلِّ','الزهور'] if i<2 else ['يُسافِرُ','السُّياحُ','إلى','أُسوانَ','شِتاءً.']
+ assert f.locator('.wwWall .blk').all_text_contents()==expected
  dims=sizeCheck(f)
  assert dims['width']<=1 and dims['q']>=.95 and dims['wall']>=.95, dims
  assert all(min(r[:2])>=43.5 and r[2]>=.95 and r[3] for r in dims['buttons']),dims

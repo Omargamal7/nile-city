@@ -1619,18 +1619,18 @@ ENGINES.mine = (() => {
   WORKSHOP.forEach((j,n)=>steps.push({k:'workshop',n,items:[{id:j.id,ms:'m6'}]}));
   // AR06: exact school revision excerpt (PDF pp26 and 28), and Ministry p122 (PDF p123).
   // The excerpt is shortened only at a word boundary. Preserve printed vowel marks.
-  const FLOWER = ['أنتَ','حين','تقف','حائرًا','أمام','محلِّ','الزهور'];
+  const FLOWER = ['أنتَ','حين','تقِف','حائرًا','أمام','محَلِّ','الزهور'];
   const WHENWHERE = [
     {id:'ar06-time', words:FLOWER, at:1, verb:2, kind:'when', source:'School Arabic revision, page 26 · excerpt',
       prompt:'Mine the word that tells WHEN you stand. (متى؟)', answer:'حينَ',
       irab:'ظرف زمان منصوب، وعلامة نصبه الفتحة.',
-      because:'حينَ tells at what time you stand. أمام tells where instead. Both describe the action, تقف.',
+      because:'حينَ tells at what time you stand. أمام tells where instead. Both describe the action, تقِف.',
       hints:{4:'أمام tells where you stand. Here we are looking for when.',3:'حائرًا tells how you feel, not when.'}},
     {id:'ar06-place', words:FLOWER, at:4, verb:2, kind:'where', source:'School Arabic revision, pages 27–28 · excerpt',
       prompt:'Mine the word that tells WHERE you stand. (أين؟)', answer:'أمامَ',
       irab:'ظرف مكان منصوب، وعلامة نصبه الفتحة.',
-      because:'أمامَ tells where you stand in relation to the shop. محلِّ names the shop; الزهورِ names its flowers. They are not the ظرف.',
-      hints:{1:'حين tells when you stand, not where.',5:'محلِّ names the place itself. Find the word that tells where you stand relative to it.',6:'الزهور names the flowers; it is not the place relationship.'}},
+      because:'أمامَ tells where you stand in relation to the shop. محَلِّ names the shop; الزهورِ names its flowers. They are not the ظرف.',
+      hints:{1:'حين tells when you stand, not where.',5:'محَلِّ names the place itself. Find the word that tells where you stand relative to it.',6:'الزهور names the flowers; it is not the place relationship.'}},
     {id:'ar06-winter', words:['يُسافِرُ','السُّياحُ','إلى','أُسوانَ','شِتاءً.'], at:4, verb:0, kind:'when', source:'Arabic Ministry book, printed page 122',
       prompt:'Mine the word that tells WHEN the tourists travel. (متى؟)', answer:'شِتاءً',
       irab:'ظرف زمان منصوب، وعلامة نصبه الفتحة.',
