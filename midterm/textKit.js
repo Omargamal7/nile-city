@@ -78,13 +78,13 @@ const textKit=(()=>{
    const u=o.use;L.screen(3,u.stage(L));u.set?.(L)
    await L.choose('use',L.buttons(u.buttons,u.kind),u.right,{ask:u.ask,wrong:u.wrong,oops:u.oops&&(k=>u.oops(L,k))})
    await L.play(u.yes,{before:()=>u.set?.(L),move:()=>u.move?.(L)||[],cues:(u.cues||[]).map(([ms,f])=>[ms,()=>f(L)])})
-   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+   L.next(L.data.run.wrong?'One more '+icon('next',19):(o.practiceLabel||'The school question')+' '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){
    const f=o.fresh;L.screen(3,f.stage(L))
    await L.choose('fresh',L.buttons(f.buttons,f.kind),f.right,{ask:f.ask,wrong:f.wrong})
    await L.play(f.yes,{cues:(f.cues||[]).map(([ms,c])=>[ms,()=>c(L)])})
-   L.next('The school question '+icon('next',19),()=>L.finish())
+   L.next((o.practiceLabel||'The school question')+' '+icon('next',19),()=>L.finish())
   }
  }})
  return {box,p,g,o,r,flat,edge,text,label,sky,field,pitch,room,river,ball,goal,bottle,wheat,plant,tree,flower,vase,boat,bin,wrapper,loaf,paper,phone,laptop,heart,tick,cross,bubble,house,radio,drop,shirt,sign,pigeon,person,boy,girl,farmer,teacher,layer,at,go,cover,course}
