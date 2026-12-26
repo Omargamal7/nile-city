@@ -75,6 +75,11 @@ with sync_playwright() as pw:
   q.evaluate('transfer(true)');q.fill('#backup',broken(path,v));q.click('#commit')
   if q.inner_text('#commit').startswith('Yes'):q.click('#commit')
   assert 'Nothing was changed' in q.inner_text('#cpmsg'),(path,q.inner_text('#cpmsg'));assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before,path
+ # A current-day record must contain each field the next answer relies on.
+ for field in ('q','games','coins','run'):
+  value=json.loads(json.dumps(good));del value['all']['house']['day'][field]
+  q.evaluate('transfer(true)');q.fill('#backup','NC2-0 '+json.dumps(value));q.click('#commit')
+  assert 'Nothing was changed' in q.inner_text('#cpmsg') and q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before,field
  # Quota/storage failure on the second key must not leave half of a restored profile.
  for absent in (False,True):
   q.evaluate("""absent=>{save();saveClub();if(absent)localStorage.removeItem(key(player))}""",absent)
@@ -89,5 +94,14 @@ with sync_playwright() as pw:
  q.evaluate('transfer(true)');q.set_input_files('#backupFile','/tmp/nile-backup.txt');until(q,"document.querySelector('#commit').textContent.startsWith('Yes')");q.click('#commit')
  assert q.evaluate(same)==expected;q.reload(timeout=60000);assert q.evaluate(same)==expected
  q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==json.loads(text.splitlines()[-1][6:])['all']['house']['coins']
- print('core games, framed game, lesson round and backup: ok')
+ q.context.close()
+ # Standalone Learn Mode shares the backup format, but uses its own persistence key.
+ lite=b.new_context(viewport={'width':360,'height':640},has_touch=True).new_page();lite.goto(URL.replace('index.html','Nile-City-Two-Lessons.html'),timeout=60000)
+ lite.evaluate('saveClub()');lite_before=lite.evaluate('JSON.stringify([shelf(),{...localStorage}])')
+ lite_good=json.loads(lite.evaluate('saveCode()').split(' ',1)[1])
+ for field in ('q','games','coins','run'):
+  value=json.loads(json.dumps(lite_good));del value['all']['house']['day'][field]
+  lite.evaluate('transfer(true)');lite.fill('#backup','NC2-0 '+json.dumps(value));lite.click('#commit')
+  assert 'Nothing was changed' in lite.inner_text('#cpmsg') and lite.evaluate('JSON.stringify([shelf(),{...localStorage}])')==lite_before,field
+ print('core games, framed game, lesson round and full/lite backup: ok')
  b.close()

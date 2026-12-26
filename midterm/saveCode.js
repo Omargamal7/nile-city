@@ -9,9 +9,9 @@ function saveSound(all){
  const box=v=>!!v&&typeof v==='object'&&!Array.isArray(v),boxes=v=>box(v)&&Object.values(v).every(box),count=v=>Number.isInteger(v)&&v>=0&&v<1e9,text=v=>typeof v==='string'&&v.length<200
  const maybe=(v,ok)=>v===undefined||ok(v),each=(v,ok)=>box(v)&&Object.values(v).every(ok)
  if(!box(all))return false
- const flag=v=>typeof v==='boolean',date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)
+ const flag=v=>typeof v==='boolean',date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v&&v<=today()
  const {house,mid,pilots,likes,viewed}=all
- return maybe(house,h=>box(h)&&maybe(h.coins,count)&&maybe(h.own,v=>each(v,count))&&maybe(h.put,v=>each(v,text))&&maybe(h.wear,v=>each(v,text))&&maybe(h.q,v=>each(v,q=>box(q)&&maybe(q.right,date)&&maybe(q.miss,date)))&&maybe(h.m,v=>each(v,m=>box(m)&&maybe(m.n,count)&&maybe(m.ready,flag)&&maybe(m.got,date)&&maybe(m.date,date)))&&maybe(h.day,d=>box(d)&&maybe(d.coins,count)&&maybe(d.run,count)&&maybe(d.q,v=>each(v,n=>n===1))&&maybe(d.games,v=>each(v,count))))
+ return maybe(house,h=>box(h)&&maybe(h.coins,count)&&maybe(h.own,v=>each(v,count))&&maybe(h.put,v=>each(v,text))&&maybe(h.wear,v=>each(v,text))&&maybe(h.q,v=>each(v,q=>box(q)&&maybe(q.right,date)&&maybe(q.miss,date)))&&maybe(h.m,v=>each(v,m=>box(m)&&maybe(m.n,count)&&maybe(m.ready,flag)&&maybe(m.got,date)&&maybe(m.date,date)))&&maybe(h.day,d=>box(d)&&maybe(d.date,date)&&(d.date===today()?count(d.coins)&&count(d.run)&&each(d.q,n=>n===1)&&each(d.games,count):maybe(d.coins,count)&&maybe(d.run,count)&&maybe(d.q,v=>each(v,n=>n===1))&&maybe(d.games,v=>each(v,count)))))
   &&maybe(mid,m=>box(m)&&['marks','later','notes','pages','peek'].every(k=>maybe(m[k],box)))
   &&maybe(pilots,p=>boxes(p)&&Object.values(p).every(d=>maybe(d.at,text)&&['run','school','first','latest','day','games','played'].every(k=>maybe(d[k],box))))
   &&maybe(likes,box)&&maybe(viewed,box)
