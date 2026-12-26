@@ -1210,7 +1210,7 @@ A line of one kind of animal through time, parents to young, and the place where
 
 Sunny ground with rocks, and a cut through the soil below.
 
-**Status:** drawing · **Lessons:** sc22
+**Status:** done · **Lessons:** sc22
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1252,7 +1252,7 @@ Sunny ground with rocks, and a cut through the soil below.
 
 Two pictures side by side in winter: an animal in its hole, and birds.
 
-**Status:** drawing · **Lessons:** sc22
+**Status:** done · **Lessons:** sc22
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1284,7 +1284,7 @@ Two pictures side by side in winter: an animal in its hole, and birds.
 
 A fennec fox in the hot desert.
 
-**Status:** drawing · **Lessons:** sc22
+**Status:** done · **Lessons:** sc22
 
 | State | The complete picture |
 |---|---|
@@ -1502,7 +1502,7 @@ A satellite picture of Egypt from above, west on the left, with a small pitch on
 
 A glass, a window or cans in a room. Drops grow on the outside of what is cold.
 
-**Status:** ready · **Lessons:** sc92
+**Status:** drawing · **Lessons:** sc92
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1550,7 +1550,7 @@ A glass, a window or cans in a room. Drops grow on the outside of what is cold.
 
 A small plant in the desert.
 
-**Status:** ready · **Lessons:** sc92
+**Status:** drawing · **Lessons:** sc92
 
 | State | The complete picture |
 |---|---|
@@ -2049,7 +2049,7 @@ A number line between two ends, and numbers that drop onto it.
 
 A number line with one or two jumpers.
 
-**Status:** drawing · **Lessons:** ma15, ma16, ma25
+**Status:** done · **Lessons:** ma15, ma16, ma25
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2272,7 +2272,7 @@ Written maths, line under line, like on a board.
 
 One line of maths and a fence (parentheses) that goes around a part of it.
 
-**Status:** ready · **Lessons:** ma34
+**Status:** drawing · **Lessons:** ma34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2308,7 +2308,7 @@ One line of maths and a fence (parentheses) that goes around a part of it.
 
 Word blocks above, maths blocks below.
 
-**Status:** drawing · **Lessons:** ma35
+**Status:** done · **Lessons:** ma35
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2405,7 +2405,7 @@ One written equation with an empty box □.
 
 A card with lines and boxes to tick, in the hand of a builder or coach.
 
-**Status:** drawing · **Lessons:** ma12, ma19, ma23
+**Status:** done · **Lessons:** ma12, ma19, ma23
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2439,7 +2439,7 @@ A card with lines and boxes to tick, in the hand of a builder or coach.
 
 Cards with short texts, and two or three boxes with names.
 
-**Status:** ready · **Lessons:** ma10, ma13
+**Status:** drawing · **Lessons:** ma10, ma13
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2475,7 +2475,7 @@ Cards with short texts, and two or three boxes with names.
 
 A table with two columns, in and out, and a rule machine between them.
 
-**Status:** ready · **Lessons:** ma36
+**Status:** drawing · **Lessons:** ma36
 
 | Setting | Usual value | Means |
 |---|---|---|
