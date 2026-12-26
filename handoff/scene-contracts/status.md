@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 37 scenes (22 drawing, 0 in review), 131 states, 93 movements.
+Outstanding: 31 scenes (21 drawing, 0 in review), 114 states, 82 movements.
 
 ## Lessons
 
@@ -40,20 +40,20 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma09 | What does the story want? | none | stories | `bars` |
 | ma10 | What does “=” really mean? | `balance`, `sort-cards` | lines, stories | `bars` |
 | ma11 | What is hiding in the box? | none | lines, stories | `bars`, `equation-line` |
-| ma12 | How do you turn a story into maths? | `checklist` | lines, stories | `bars` |
+| ma12 | How do you turn a story into maths? | none | lines, stories | `bars`, `checklist` |
 | ma13 | What is a number built from? | `sort-cards`, `tile-rectangles` | areas, lines | `factor-tree` |
 | ma14 | What is the biggest group that fits both? | none | areas, stories | `equal-piles`, `factor-tree`, `number-lists` |
-| ma15 | When do they meet again? | `jump-line` | areas, lines | `number-lists` |
-| ma16 | Do I need the GCF or the LCM? | `factors-multiples`, `jump-line` | areas, lines, stories | `equal-piles` |
+| ma15 | When do they meet again? | none | areas, lines | `jump-line`, `number-lists` |
+| ma16 | Do I need the GCF or the LCM? | `factors-multiples` | areas, lines, stories | `equal-piles`, `jump-line` |
 | ma17 | How do you multiply in pieces? | none | areas | `area-cut` |
 | ma18 | Why does the second row end in zero? | `written-times` | areas, lines | `area-cut`, `estimate` |
-| ma19 | Which step comes first? | `checklist`, `story-groups` | lines, stories | `estimate` |
+| ma19 | Which step comes first? | `story-groups` | lines, stories | `checklist`, `estimate` |
 | ma20 | How do you divide in pieces? | none | areas | `area-divide` |
 | ma21 | Is my answer possible? | none | lines | `equation-line`, `estimate` |
 | ma22 | Did I forget a zero? | `long-division` | areas, lines | `equation-line` |
-| ma23 | What do I do with what is left? | `checklist` | lines, stories | `bars`, `trays` |
+| ma23 | What do I do with what is left? | none | lines, stories | `bars`, `checklist`, `trays` |
 | ma24 | Can multiplying make a number smaller? | `pencil-scale` | lines, numbers | `place-chart`, `sum-lines` |
-| ma25 | What is 4 times 0.3? | `jump-line`, `point-places` | areas, lines, numbers | `area-cut` |
+| ma25 | What is 4 times 0.3? | `point-places` | areas, lines, numbers | `area-cut`, `jump-line` |
 | ma26a | Why is tenths times tenths so small? | `tenth-square` | areas, lines | `sum-lines` |
 | ma26b | How big is a floor of 1.3 by 6.8? | none | areas, lines | `area-cut`, `estimate`, `sum-lines` |
 | ma27 | Where does the point go? | `point-places` | lines, numbers | `estimate`, `sum-lines` |
@@ -64,14 +64,14 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma32 | How do you divide by a decimal? | none | lines, stories | `fit-bar`, `sum-lines`, `trays` |
 | ma33 | Which part do you do first? | none | lines, stories | `crates`, `sum-lines` |
 | ma34 | What do parentheses change? | `fence` | lines, stories | `crates`, `sum-lines` |
-| ma35 | Can you write a sentence in maths? | `word-blocks` | lines | `sum-lines` |
+| ma35 | Can you write a sentence in maths? | none | lines | `sum-lines`, `word-blocks` |
 | ma36 | What is the rule? | `rule-table`, `tile-arms` | areas, lines |  |
 | sc11 | Why can your arm bend? | none | body | `arm-muscles` |
 | sc12 | How do hard bones bend? | none | body | `body-joints`, `joint-closeup`, `skeleton` |
 | sc13 | What does your skeleton do? | none | body | `backbone`, `skeleton` |
 | sc14 | Do animals move like us? | none | body | `camel-foot`, `same-joints` |
 | sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
-| sc22 | Where did the lizard go? | `fox-ears`, `lizard-year`, `stay-or-go` | weather | `egypt-map` |
+| sc22 | Where did the lizard go? | none | weather | `egypt-map`, `fox-ears`, `lizard-year`, `stay-or-go` |
 | sc31 | What is inside a seed? | none | seeds | `bean` |
 | sc32 | Does a seed need water? | none | seeds | `seed-cups`, `unfair-race` |
 | sc33 | Can a seed have too much water? | none | seeds | `seed-cups` |
@@ -106,9 +106,9 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | seeds | `3980db11892097cd6d79f1991976cfe1428d4567` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (done), `field` (done)<br>3. `seed-switches` (drawing), `tomb-seeds` (drawing) |
 | flowers | `ceed828470c006b3f69cd69c67b6ee59de99e484` | 1. `slide-prep` (done), `microscope-view` (done)<br>2. `plant-year` (drawing), `luffa-flower` (drawing)<br>3. `bee-visit`, `luffa-bags` |
 | life | `f6fe0afed39e7fa4c5f66a3ca7b5e3184c392367` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (drawing), `fish-eggs` (drawing), `animal-line` (drawing) |
-| weather | `d89036b0fa68c4b241196e3a4686195ff011e10f` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (drawing), `stay-or-go` (drawing), `fox-ears` (drawing)<br>4. `cold-glass`, `desert-night` |
+| weather | `0ece438b05f96a745183739c1c30eb61d3b061b4` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (done), `stay-or-go` (done), `fox-ears` (done)<br>4. `cold-glass` (drawing), `desert-night` (drawing) |
 | numbers | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (drawing), `zoom-blocks` (drawing), `number-parts` (drawing)<br>3. `compare-columns`, `pencil-scale` |
-| lines | `2e7d6539ff06e4dc9afdf199a11c6bc6b8fc7fbc` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (drawing), `jump-line` (drawing), `word-blocks` (drawing)<br>3. `fence`, `sort-cards`, `rule-table` |
+| lines | `43e6381f070f86165f45707868bd92326249402e` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (done), `jump-line` (done), `word-blocks` (done)<br>3. `fence` (drawing), `sort-cards` (drawing), `rule-table` (drawing) |
 | stories | `2e2378d40c5f112eb6da8d7dc57458f44fc1deb3` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (done), `fit-bar` (done), `crates` (done)<br>3. `two-rulers` (drawing), `unit-ladder` (drawing), `balance` (drawing)<br>4. `story-groups`, `cut-pieces`, `wire-share` |
 | areas | `2373d05edd371c1083d2c7bc7a1a5b33da169ab9` | 1. `area-divide` (done), `factor-tree` (done), `number-lists` (done)<br>2. `long-division` (drawing), `written-times` (drawing), `tenth-square` (drawing)<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
 
