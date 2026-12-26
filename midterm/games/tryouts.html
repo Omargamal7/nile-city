@@ -234,6 +234,28 @@ h1,h2,h3{margin:0;line-height:1.05}
 .gemc span{font:700 20px/1.65 var(--arf)}.gemc small{font-size:16px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;font-weight:700;margin-top:8px;color:#d7d9de}
 .legend i{display:inline-block;width:12px;height:12px;transform:rotate(45deg);margin-inline-end:6px;border-radius:2px}
+
+/* AR06: a mined time/place word connects to the action it describes. */
+.wwJob{max-width:720px;margin:auto;position:relative;top:auto;padding:12px 14px}
+.wwJob .lab{display:block!important}.wwJob .q{font-size:18px;line-height:1.35}
+.wwSource{font-size:12px;color:#5f533c;margin:3px 0 8px}
+.wwWall{display:flex;flex-wrap:wrap;gap:7px;direction:rtl;background:#343c46;padding:10px;border-radius:12px;margin:8px 0;box-shadow:inset 0 0 0 2px #25282d}
+.wwWall .blk{font-size:clamp(20px,4vw,26px);min-width:44px;min-height:50px;padding:5px 10px;line-height:1.45}
+.wwWall .blk:disabled{cursor:default;opacity:1}
+.wwWall .blk.no{background:#654348;color:#fff}
+.wwWall .blk.gem-when{background:#704d9e!important;color:#fff}
+.wwWall .blk.gem-where{background:#23776b!important;color:#fff}
+.wwWall .blk.action{outline:2px dashed #fff1a5;outline-offset:-3px}
+.wwResult{border:1px solid #b6c8a9;background:#e5f3dc;border-radius:11px;padding:8px 10px;margin-top:9px;color:#243c32}
+.wwLink{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:5px}
+.wwLink b{padding:2px 8px;border-radius:6px;background:#52616b;color:#fff;font-size:21px}
+.wwLink .wwGem{background:#704d9e}.wwLink .wwGem.where{background:#23776b}
+.wwResult p{margin:4px 0;font-size:14px;line-height:1.4}
+.wwResult .irab{font-size:clamp(18px,4vw,23px);line-height:1.55;margin:4px 0;text-align:right}
+.wwJob .fb{font-size:15px;line-height:1.35;min-height:0;margin:5px 0}
+.wwJob .next{min-height:48px}.wwMode{display:block;width:100%;margin-top:9px;min-height:48px}.wwMode small{display:block;font-weight:500;font-size:13px}
+@media(max-width:420px){.wwJob{padding:9px 10px}.wwJob .q{font-size:16px}.wwWall{gap:5px;padding:7px}.wwWall .blk{font-size:20px;padding:4px 7px;min-height:48px}.wwResult .irab{font-size:18px}.wwResult p{font-size:13px}}
+
 /* One screen: the bar of club.js replaces the old header */
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .solid{background:var(--nile);color:#fff;font-weight:800;padding:10px 20px;border-radius:14px;min-height:48px}
@@ -316,7 +338,8 @@ const MS = {
     { id: 'm3', t: 'I can find the <span lang="ar">مفعول لأجله</span> (the why-word)' },
     { id: 'm4', t: 'I can tell a pair (<span lang="ar">ـَيْنِ</span>) from a plural (<span lang="ar">ـِينَ</span>)' },
     { id: 'm5', t: 'I can use the Arabic passage as evidence for a report' },
-    { id: 'm6', t: 'I can put the parts of a letter or diary in order' }
+    { id: 'm6', t: 'I can put the parts of a letter or diary in order' },
+    { id: 'm7', t: 'I can find and parse a <span lang="ar">ظرف زمان</span> or <span lang="ar">ظرف مكان</span>' }
   ]
 };
 
@@ -640,7 +663,7 @@ function shuffled(id, all) {
 }
 function partSteps(id) {
   const want = club.part && club.part.items;
-  if (!want) return id==='mine' ? ENGINES[id].steps.filter(st=>S.runs[id]?.mode==='workshop' ? st.k==='workshop' : st.k!=='workshop') : ENGINES[id].steps;
+  if (!want) return id==='mine' ? ENGINES[id].steps.filter(st=>S.runs[id]?.mode==='workshop' ? st.k==='workshop' : S.runs[id]?.mode==='whenwhere' ? st.k==='whenwhere' : !['workshop','whenwhere'].includes(st.k)) : ENGINES[id].steps;
   const has = x => want.includes(x);
   return ENGINES[id].steps.filter(st => (st.items || []).some(it => has(it.id)) || has(st.k) || id === 'kit' && st.k === 'intro' || st.k === 'mine' && has('map-' + st.m.id));
 }
@@ -779,7 +802,7 @@ function renderEnd(host) {
   const missed = vals.filter(v => !v.first).map(v => v.label).filter(Boolean);
   if (!run.fin) {
     run.fin = true;
-    const record = id==='mine' && all.length && all.every(x=>x.id.startsWith('message-')) ? 'mineWorkshop' : id;
+    const record = id==='mine' && all.length && all.every(x=>x.id.startsWith('message-')) ? 'mineWorkshop' : id==='mine' && all.length && all.every(x=>x.id.startsWith('ar06-')) ? 'mineWhenWhere' : id;
     const old = S.games[record] || {};
     S.games[record] = { game: id, done: true, first, total: all.length, ms: Object.fromEntries(stats.map(s => [s.id, s.state === 'got' ? 'got' : 'prac'])),
       miss: missed, at: Date.now(), plays: (old.plays || 0) + 1 };
@@ -1369,7 +1392,7 @@ ENGINES.kit = (() => {
 })();
 /* ---------- Word Mine ---------- */
 ENGINES.mine = (() => {
-  const short = ['Find فاعل', 'Find مفعول به', 'Why-word', 'Pair or plural', 'Evidence', 'Writing'];
+  const short = ['Find فاعل', 'Find مفعول به', 'Why-word', 'Pair or plural', 'Evidence', 'Writing', 'When / where'];
   const steps = [{ k: 'intro', items: [] }];
   MINE.levels.forEach((L, li) => L.jobs.forEach((j, ji) => steps.push({ k: 'job', li, ji, items: [{ id: `job-${li}-${ji}`, ms: j.ms }] })));
   // Exact source ranges from the two already approved revision passages.
@@ -1594,6 +1617,57 @@ ENGINES.mine = (() => {
 ];
 
   WORKSHOP.forEach((j,n)=>steps.push({k:'workshop',n,items:[{id:j.id,ms:'m6'}]}));
+  // AR06: exact school revision excerpt (PDF pp26 and 28), and Ministry p122 (PDF p123).
+  // The excerpt is shortened only at a word boundary. Preserve printed vowel marks.
+  const FLOWER = ['أنتَ','حين','تقِف','حائرًا','أمام','محَلِّ','الزهور'];
+  const WHENWHERE = [
+    {id:'ar06-time', words:FLOWER, at:1, verb:2, kind:'when', source:'School Arabic revision, page 26 · excerpt',
+      prompt:'Mine the word that tells WHEN you stand. (متى؟)', answer:'حينَ',
+      irab:'ظرف زمان منصوب، وعلامة نصبه الفتحة.',
+      because:'حينَ tells at what time you stand. أمام tells where instead. Both describe the action, تقِف.',
+      hints:{4:'أمام tells where you stand. Here we are looking for when.',3:'حائرًا tells how you feel, not when.'}},
+    {id:'ar06-place', words:FLOWER, at:4, verb:2, kind:'where', source:'School Arabic revision, pages 27–28 · excerpt',
+      prompt:'Mine the word that tells WHERE you stand. (أين؟)', answer:'أمامَ',
+      irab:'ظرف مكان منصوب، وعلامة نصبه الفتحة.',
+      because:'أمامَ tells where you stand in relation to the shop. محَلِّ names the shop; الزهورِ names its flowers. They are not the ظرف.',
+      hints:{1:'حين tells when you stand, not where.',5:'محَلِّ names the place itself. Find the word that tells where you stand relative to it.',6:'الزهور names the flowers; it is not the place relationship.'}},
+    {id:'ar06-winter', words:['يُسافِرُ','السُّياحُ','إلى','أُسوانَ','شِتاءً.'], at:4, verb:0, kind:'when', source:'Arabic Ministry book, printed page 122',
+      prompt:'Mine the word that tells WHEN the tourists travel. (متى؟)', answer:'شِتاءً',
+      irab:'ظرف زمان منصوب، وعلامة نصبه الفتحة.',
+      because:'شِتاءً tells the time of travel. أُسوانَ comes after إلى; it names a destination, not a ظرف مكان. A place name alone is not a place adverb.',
+      hints:{1:'السُّياحُ tells who travels, not when.',2:'إلى introduces the destination. Ask when.',3:'أُسوانَ is the destination after إلى. Ask when, not where they travel.'}}
+  ];
+  WHENWHERE.forEach((j,n)=>steps.push({k:'whenwhere',n,items:[{id:j.id,ms:'m7'}]}));
+  function whenwhere(st,host,run){
+    const j=WHENWHERE[st.n],sub=run.x.sub||(run.x.sub={wrong:[]}),done=!!run.items[j.id],bad=sub.wrong||[];
+    const src=esc(j.source),verb=esc(j.words[j.verb]),role=j.kind==='when'?'WHEN':'WHERE';
+    const wrongHint=k=>j.hints[k]||'That word does not tell '+role.toLowerCase()+'. Ask the question about the action.';
+    host.innerHTML='<div class="job wwJob"><p class="lab">Word Mine · When &amp; Where · '+(st.n+1)+' of '+WHENWHERE.length+'</p>'+
+      '<div class="wwSource">'+src+'</div><p class="q">'+T(j.prompt)+'</p><div class="wwWall" lang="ar" dir="rtl">'+
+      j.words.map((w,k)=>'<button type="button" class="blk'+(done&&k===j.at?' gem gem-'+j.kind:'')+(done&&k===j.verb?' action':'')+(!done&&bad.includes(k)?' no':'')+'" data-k="'+k+'" '+(done||bad.includes(k)?'disabled':'')+'>'+esc(w)+'</button>').join('')+
+      '</div><div class="fb" role="status" aria-live="polite"></div></div>';
+    const box=$('.wwJob',host),fb=$('.fb',box),bs=$$('.blk',box);
+    if(done){
+      fb.className='fb '+(run.items[j.id].first?'good':'why');
+      fb.innerHTML='<div class="wwResult"><div class="wwLink"><b lang="ar">'+verb+'</b><span aria-hidden="true">→</span><b class="wwGem '+j.kind+'" lang="ar">'+esc(j.answer)+'</b><strong>'+role+'</strong></div>'+
+        '<p class="irab" lang="ar" dir="rtl">'+esc(j.answer)+': '+esc(j.irab)+'</p><p>'+T(j.because)+'</p></div>';
+      addNext(box,null,st.n===WHENWHERE.length-1?'Finish':'Next job');return;
+    }
+    if(bad.length){fb.className='fb hint';fb.innerHTML=T(wrongHint(bad[bad.length-1]));}
+    const probe={right:bs.filter(b=>+b.dataset.k===j.at),wrong:bs.filter(b=>+b.dataset.k!==j.at&&!b.disabled),see:[$('.wwWall',box),$('.q',box)]};
+    if(club.probe.id===j.id)club.step(probe);else club.ask(j.id,probe);
+    bs.forEach(b=>b.onclick=()=>{
+      if(run.items[j.id]||b.disabled)return;
+      const k=+b.dataset.k;
+      if(k!==j.at){
+        bad.push(k);sub.wrong=bad;save();miss(b);fb.className='fb hint';fb.innerHTML=T(wrongHint(k));club.step({...probe,wrong:bs.filter(x=>+x.dataset.k!==j.at&&!x.disabled)});return;
+      }
+      mark(j.id,'m7',!bad.length,'When & Where: '+j.prompt);save();club.sfx('dig');
+      whenwhere(st,host,run);
+      const all=$$('.wwWall .blk',host);all[k].classList.add('mined');club.fly(all[j.verb],all[k],'⛏️',500);
+    });
+  }
+
   // Each whole writing project is one standard game answer. Every accepted slip becomes real document text.
   // Only the upcoming two possible parts (or one contrasting example) are offered, and wrong choices never cost coins.
   function workshop(st,host,run) {
@@ -1704,16 +1778,18 @@ ENGINES.mine = (() => {
       host.innerHTML = `<div class="job"><p class="lab">How to play</p><h3 style="font-size:26px;margin:4px 0">Welcome to the Word Mine</h3>
         <p style="margin:6px 0">Each word of the paragraph is a block in the rock wall. Read the job card, then dig out exactly the word it asks for.</p>
         <p style="margin:6px 0">Every gem you dig shows its <span lang="ar">إعراب</span>, the way the exam wants it written. Then publish five news reports using evidence from the same passages.</p>
-        <p style="margin:6px 0">The paragraphs come from your school’s Arabic revision.</p><button class="solid mwMode" type="button">✉ Message Workshop<small>Build letters and diaries</small></button></div>${legend}`;
+        <p style="margin:6px 0">The paragraphs come from your school’s Arabic revision.</p><button class="solid wwMode" type="button">⌛ When &amp; Where<small>Mine the time and place words</small></button><button class="solid mwMode" type="button">✉ Message Workshop<small>Build letters and diaries</small></button></div>${legend}`;
+      $('.wwMode',host).onclick=()=>{run.mode='whenwhere';run.i=0;run.x={};save();renderStep();window.scrollTo(0,0)};
       $('.mwMode',host).onclick=()=>{run.mode='workshop';run.i=0;run.x={};save();renderStep();window.scrollTo(0,0)};
       addNext($('.job', host), null, 'Start digging');
       return;
     }
     if(st.k==='news'){newsroom(st,host,run);return;}
     if(st.k==='workshop'){workshop(st,host,run);return;}
+    if(st.k==='whenwhere'){whenwhere(st,host,run);return;}
     job(st, host, run);
   }
-  const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p><p>In Nile Newsroom, first find the Arabic evidence, then choose the headline or meaning it supports. Publish only what the evidence proves.</p><p>In Message Workshop, read a slip before placing it. Build a real letter or diary; plans still need your own words.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
+  const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p><p>In Nile Newsroom, first find the Arabic evidence, then choose the headline or meaning it supports. Publish only what the evidence proves.</p><p>In When &amp; Where, find the word that tells when or where the action happens; a place name alone is not a place adverb.</p><p>In Message Workshop, read a slip before placing it. Build a real letter or diary; plans still need your own words.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
   return { steps, short, render, rules };
 })();
 /* ---------- Start ---------- */
