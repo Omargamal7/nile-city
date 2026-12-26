@@ -703,7 +703,7 @@ Two yellow flowers of one plant, large. One is male, one is female.
 
 Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, flower 2 does not.
 
-**Status:** drawing · **Lessons:** sc53
+**Status:** done · **Lessons:** sc53
 
 | State | The complete picture |
 |---|---|
@@ -738,7 +738,7 @@ Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, fl
 
 A luffa garden with a male and several female flowers.
 
-**Status:** drawing · **Lessons:** sc53
+**Status:** done · **Lessons:** sc53
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2272,7 +2272,7 @@ Written maths, line under line, like on a board.
 
 One line of maths and a fence (parentheses) that goes around a part of it.
 
-**Status:** drawing · **Lessons:** ma34
+**Status:** done · **Lessons:** ma34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2439,7 +2439,7 @@ A card with lines and boxes to tick, in the hand of a builder or coach.
 
 Cards with short texts, and two or three boxes with names.
 
-**Status:** drawing · **Lessons:** ma10, ma13
+**Status:** done · **Lessons:** ma10, ma13
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2475,7 +2475,7 @@ Cards with short texts, and two or three boxes with names.
 
 A table with two columns, in and out, and a rule machine between them.
 
-**Status:** drawing · **Lessons:** ma36
+**Status:** done · **Lessons:** ma36
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2598,7 +2598,7 @@ Bar models: one or two long bars, to scale, with small pictures of the story.
 
 A balance with number weights on both sides.
 
-**Status:** drawing · **Lessons:** ma10
+**Status:** done · **Lessons:** ma10
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2705,7 +2705,7 @@ Things with labels on a scale or side by side on a table.
 
 Two or three piles of things. Each thing gets the same amount.
 
-**Status:** ready · **Lessons:** ma19
+**Status:** drawing · **Lessons:** ma19
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2895,7 +2895,7 @@ Loose balls in front of two goals and boxes with balls, and the maths line above
 
 One child (drawn) beside one or two rulers.
 
-**Status:** drawing · **Lessons:** ma28
+**Status:** done · **Lessons:** ma28
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2928,7 +2928,7 @@ One child (drawn) beside one or two rulers.
 
 A ladder of units, the biggest one at the top.
 
-**Status:** drawing · **Lessons:** ma28
+**Status:** done · **Lessons:** ma28
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2971,7 +2971,7 @@ A ladder of units, the biggest one at the top.
 
 Bars of chocolate that are cut into equal pieces.
 
-**Status:** ready · **Lessons:** ma30
+**Status:** drawing · **Lessons:** ma30
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3044,7 +3044,7 @@ A long bar that is filled with equal pieces.
 
 A long wire that is shared into equal parts.
 
-**Status:** ready · **Lessons:** ma31
+**Status:** drawing · **Lessons:** ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3141,7 +3141,7 @@ One or two factor trees made of blocks.
 
 Square tiles that form rectangles.
 
-**Status:** ready · **Lessons:** ma13
+**Status:** drawing · **Lessons:** ma13
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3207,7 +3207,7 @@ Two rows of numbers.
 
 One line for one number: its factors on the left up to it, its multiples on the right from it.
 
-**Status:** ready · **Lessons:** ma16
+**Status:** drawing · **Lessons:** ma16
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3374,7 +3374,7 @@ A long rectangle: its area and one side are known, the other side is looked for.
 
 Long multiplication on paper, two rows and a sum.
 
-**Status:** drawing · **Lessons:** ma18
+**Status:** done · **Lessons:** ma18
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3421,7 +3421,7 @@ Long multiplication on paper, two rows and a sum.
 
 Long division on paper.
 
-**Status:** drawing · **Lessons:** ma22, ma31
+**Status:** done · **Lessons:** ma22, ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3474,7 +3474,7 @@ Long division on paper.
 
 One or two squares of 10 by 10 small boxes. A whole square is 1.
 
-**Status:** drawing · **Lessons:** ma03, ma26a
+**Status:** done · **Lessons:** ma03, ma26a
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3520,7 +3520,7 @@ One or two squares of 10 by 10 small boxes. A whole square is 1.
 
 A plus shape of tiles: one in the middle and four arms.
 
-**Status:** ready · **Lessons:** ma36
+**Status:** drawing · **Lessons:** ma36
 
 | Setting | Usual value | Means |
 |---|---|---|

@@ -87,7 +87,11 @@ def contracts():
         need(USES[n],n,'is used by no lesson')
 
 def reviewers(n):
-    q=REG['packages'][SC[n]['package']];return q['reviewers']['first' if q['first']==n else 'rest']
+    q=REG['packages'][SC[n]['package']]
+    # Preserve the actual two-review gate for the three already-merged #55 scenes only.
+    if SC[n]['status']=='done' and n in HISTORICAL_CONTINUATION:
+        return HISTORICAL_CONTINUATION[n]
+    return q['reviewers']['first' if q['first']==n else 'rest']
 def reviewed(n):
     """Who has not passed this scene yet."""
     return [r for r in reviewers(n) if not REG['reviews'].get(n,{}).get(r)]
@@ -103,6 +107,14 @@ HISTORICAL_FIRST={
     'bars':{'Claude','Dot'},'water-cycle':{'Claude','Duet'},
     'seed-cups':{'Claude','Dot'},'columns-minus':{'Claude','Duet'},
     'area-cut':{'Claude','Duet'},'arm-muscles':{'Claude','Dot'},
+}
+# Exact immutable historical continuation gates: PR #55 merged 2373d05e,
+# before the coordinator's independent reviewer substitution for PR #95.
+# Do not extend this set to new scenes or unmerged work.
+HISTORICAL_CONTINUATION={
+    'area-divide':('Gemini','GPT-6.2'),
+    'factor-tree':('Gemini','GPT-6.2'),
+    'number-lists':('Gemini','GPT-6.2'),
 }
 TWO_REVIEWER_BATCHES={'seeds','life','numbers','areas','lines'}
 def historical(n):

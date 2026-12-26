@@ -1,11 +1,10 @@
 # Go on: Antigravity (Helium)
 
-`seed-cups` and `microscope` have passed both reviews and are in `main`. The outstanding scenes of Seeds and plants (`seeds`) and Flowers and the microscope (`flowers`): 4 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`seed-cups` has passed both reviews and is in `main`. The outstanding scenes of Seeds and plants (`seeds`): 2 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
 | seeds | `scenes/seeds` | `3980db11892097cd6d79f1991976cfe1428d4567` | `seed-switches` and `tomb-seeds` | Dot and Gemini |
-| flowers | `scenes/flowers` | `8ea9d896cb1b34c7f6bfa6c14d8ac5f662141202` | `bee-visit` and `luffa-bags` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
@@ -32,25 +31,6 @@ Wheat seeds in a jar in a dry Egyptian tomb. 2 states, 1 movement, 1 setting in 
 **Must be right:**
 - Never show that these seeds sprout. The book does not say it (M50).
 
-## Assigned/current next batch, `flowers`: `bee-visit` and `luffa-bags`
-Every scene must pass Dot; continue only after Dot's go.
-
-### [`bee-visit`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#bee-visit)
-
-A luffa garden with a male and several female flowers. 3 states, 2 movements, 3 different settings in the lessons.
-
-**Lessons:** sc53. With this batch `sc53` comes into the game, so play it for real.
-
-### [`luffa-bags`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#luffa-bags)
-
-Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, flower 2 does not. 5 states, 4 movements, 1 setting in the lessons.
-
-**Lessons:** sc53. With this batch `sc53` comes into the game, so play it for real.
-
-**Must be right:**
-- Only the pollen is different. This is shown for the luffa only.
-- Seeds are made inside the fruit. Pollen is not a seed.
-
 ## Then
 
 ## How a batch goes
@@ -70,20 +50,8 @@ Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, fl
 - `seed-cups`: The textbook growth comparison takes a week, not twenty-one days. Keep day-one water and fertilizer pours synchronized before the calendar advances; never show a can watering the no-water condition.
 - `seed-cups`: For a fair experiment only the intended variable differs. A dark-grown plant may be taller but pale and weak; moving it into light does not instantly make it green. Fade removed or exchanged props early in the actual motion and keep them gone through the end.
 - `seed-cups`: Nile field channels must connect to the river, and floodwater visibly carries silt. When river is false, do not depict an invented flood; preserve the setting and the source distinction.
-- `microscope`: Show the identical specimen at true magnification. The diameter changes by the actual optical ratio (100× to 400× is four times), and outside companions are cropped, never replaced or invented.
-- `microscope`: Use low power first: side-eye while moving the lens toward the slide, then top-eye while withdrawing and focusing. Unsafe approach and crack are clearly a separate wrong path; reflector gives light without direct sun.
-- `microscope`: Use the correct low-power touch target only during that instruction; high power does not advance. Keep neutral bench states free from revealing colours and products.
-- `microscope`: Measure actual CSS phone labels: the corrected parts list is 12.47px at 360. Give all labels, especially the lens badges and product, at least that readable size and enough contrast.
-- `microscope`: The wet mount must visibly contain every specimen grain in the water, with enough space under the cover glass. During lowering, keep the glass clear of the slide and specimen. Leaders touch the actual material, and are hidden while the moving glass would invalidate them.
-- `microscope`: A microscope image moves opposite to the physical slide and retains inversion. Moving one axis must have zero perpendicular drift; opposing arrow tips must match the actual image motion.
-- `microscope`: Use the true visible contour of the specimen when checking circular aperture containment. Keep every displayed extreme within the rim, not just centre or terminal poses. Preserve the neutral question state without push or flip guidance.
-- `microscope`: Temporary handoff for plant-year and luffa-flower only: Helium retains package ownership but is unavailable during the Antigravity quota pause. Dot cloud worker is the actual animator for this named batch under Omar’s coordination authorization; do not attribute the work to Helium. Dot’s author worker must not sign its own review. Obtain separate independent GPT-6.2/Gemini review and non-author integration QA under the existing review gate; retain truthful actual attribution and all previous review records. Do not start the same batch in Helium.
-- `microscope`: Plant-year #104 actual author was the temporary Dot worker (not Helium). Independent non-author Dot-worker QA and separate Gemini Neon reviewed the exact corrected head 388a0b54; both independently passed plant-year and luffa-flower. Their exact links are retained below, with Dot denoting the independent QA worker required by the nominal Helium package gate, never the author.
-- `microscope`: During plant growth and fruit development, use a canonical pivot for every moving component. The soil-line root stays fixed, leaves stay attached, fruit stays anchored on its branch, and shoots physically emerge from their seeds instead of moving into place. Check visible anchor coordinates at normal-speed intermediate frames as well as settled states.
-- `microscope`: Male and female flower parts are scientific objects, not answer cues: preserve identical neutral closed foliage, anatomical distinction only on the reveal, and pollen grains fall only from a male flower. Swapped, single and absent flower settings must remain truthful.
-- `microscope`: Temporary final Flowers handoff for bee-visit and luffa-bags only: Helium retains package ownership but is unavailable during the Antigravity quota pause (scheduled reset 09:35:48 Cairo). Dot cloud worker begood_ci is the actual animator of this named batch under Omar’s coordination authorization. Do not attribute it to Helium or draw a duplicate in Helium. This author must not approve its own work. Require separate independent non-Dot model review (Gemini or GPT-6.2) and distinct non-author integration QA under the existing reviewer gate before integration. Preserve truthful attribution and every earlier review record.
 
-These are lessons for the next scenes. Leave `seed-cups` and `microscope` as they are, unless the owner asks for a change. Reviews: `seed-cups` by [Claude](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250) and [Dot](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076744620); `microscope` by [Dot](https://github.com/Omargamal7/nile-city/pull/70#issuecomment-6512360614) and [GPT-6.2](https://github.com/Omargamal7/nile-city/pull/70#issuecomment-8084735970).
+These are lessons for the next scenes. Leave `seed-cups` as it is, unless the owner asks for a change. Reviews: `seed-cups` by [Claude](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250) and [Dot](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076744620).
 
 ## Read first
 - [scenes.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
@@ -107,6 +75,6 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 - If a fact is not in the contract or the lesson, ask in the pull request. Don't guess.
 
 ## You also review
-Never your own scenes. Only take reviews that Dot assigns. In `life`, `numbers` and `lines` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. Only take reviews that Dot assigns. In `life`, `numbers`, `lines` and `areas` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
 Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; only Dot as integration coordinator can authorize separate, validated lesson wording, narration or game changes under the 05:09 Cairo delegation. Keep animation branches scene-only. Never claim audio was verified unless it was.

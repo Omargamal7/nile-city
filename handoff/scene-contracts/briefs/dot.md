@@ -1,12 +1,11 @@
 # Go on: Dot
 
-`columns-minus`, `area-cut` and `estimate` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`), Factors, areas and long ways (`areas`) and Number lines and written maths (`lines`): 14 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`columns-minus` and `area-cut` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`) and Factors, areas and long ways (`areas`): 8 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
 | numbers | `scenes/numbers` | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | `point-places`, `zoom-blocks` and `number-parts` | Gemini and Helium |
-| areas | `scenes/areas-dot` | `2373d05edd371c1083d2c7bc7a1a5b33da169ab9` | `long-division`, `written-times` and `tenth-square` | Gemini and GPT-6.2 |
-| lines | `scenes/lines` | `43e6381f070f86165f45707868bd92326249402e` | `fence`, `sort-cards` and `rule-table` | Gemini and Helium |
+| areas | `scenes/areas-dot` | `fb4e6d85dd430efa8c3369dedb33f34e5924959c` | `tile-rectangles`, `factors-multiples` and `tile-arms` | Gemini and Helium |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
@@ -38,71 +37,40 @@ One whole block that can be cut into 10, 100 and 1,000 equal pieces. 3 states, 3
 
 A number like a box that opens into its parts. 3 states, 2 movements, 5 different settings in the lessons.
 
-**Lessons:** ma03. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+**Lessons:** ma03. With this batch `ma03` comes into the game, so play it for real.
 
 **Must be right:**
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-## Assigned/current next batch, `areas`: `long-division`, `written-times` and `tenth-square`
-Every scene must pass Gemini and GPT-6.2; continue only after Dot's go.
-
-### [`long-division`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#long-division)
-
-Long division on paper. 5 states, 4 movements, 7 different settings in the lessons.
-
-**Lessons:** ma22, ma31. With this batch `ma22` comes into the game, so play it for real.
-
-**Must be right:**
-- It must work for 8,858 ÷ 43, 1,376 ÷ 43, 150 ÷ 40, 4.5 ÷ 30, 27 ÷ 12 and 20 ÷ 50.
-- The scene calculates exactly with whole numbers and places.
-
-### [`written-times`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#written-times)
-
-Long multiplication on paper, two rows and a sum. 4 states, 4 movements, 4 different settings in the lessons.
-
-**Lessons:** ma18. With this batch `ma18` comes into the game, so play it for real.
-
-**Must be right:**
-- `start` must not show the value of the digit.
-- The scene calculates exactly with whole numbers.
-
-### [`tenth-square`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tenth-square)
-
-One or two squares of 10 by 10 small boxes. A whole square is 1. 4 states, 3 movements, 5 different settings in the lessons.
-
-**Lessons:** ma03, ma26a. With this batch `ma26a` comes into the game, so play it for real.
-
-**Must be right:**
-- The pilot scene `hundred-squares` adds two amounts. This one crosses and compares. They stay two scenes.
-- `empty` must not show the product.
-
-## Assigned/current next batch, `lines`: `fence`, `sort-cards` and `rule-table`
+## Assigned/current next batch, `areas`: `tile-rectangles`, `factors-multiples` and `tile-arms`
 Every scene must pass Gemini and Helium; continue only after Dot's go.
 
-### [`fence`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#fence)
+### [`tile-rectangles`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tile-rectangles)
 
-One line of maths and a fence (parentheses) that goes around a part of it. 3 states, 2 movements, 3 different settings in the lessons.
+Square tiles that form rectangles. 2 states, 1 movement, 1 setting in the lessons.
 
-**Lessons:** ma34. With this batch `ma34` comes into the game, so play it for real.
-
-### [`sort-cards`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#sort-cards)
-
-Cards with short texts, and two or three boxes with names. 2 states, 1 movement, 4 different settings in the lessons.
-
-**Lessons:** ma10, ma13. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
-
-### [`rule-table`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#rule-table)
-
-A table with two columns, in and out, and a rule machine between them. 3 states, 2 movements, 5 different settings in the lessons.
-
-**Lessons:** ma36. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+**Lessons:** ma13. With this batch `ma13` comes into the game, so play it for real.
 
 **Must be right:**
-- `rows` must not show the rule. The direction in to out is always clear.
+- All tiles of one number have the same size.
+
+### [`factors-multiples`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#factors-multiples)
+
+One line for one number: its factors on the left up to it, its multiples on the right from it. 3 states, 2 movements, 2 different settings in the lessons.
+
+**Lessons:** ma16. With this batch `ma16` comes into the game, so play it for real.
+
+### [`tile-arms`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tile-arms)
+
+A plus shape of tiles: one in the middle and four arms. 4 states, 3 movements, 3 different settings in the lessons.
+
+**Lessons:** ma36. With this batch `ma36` comes into the game, so play it for real.
+
+**Must be right:**
+- `three` must not show the next number or the rule.
 
 ## Then
 - `numbers`: `compare-columns` and `pencil-scale`.
-- `areas`: `tile-rectangles`, `factors-multiples` and `tile-arms`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with odd ones: zero, equal amounts, the longest number, the opposite condition.
@@ -129,19 +97,11 @@ A table with two columns, in and out, and a rule machine between them. 3 states,
 - `area-cut`: Factor trees end at prime leaves, preserve repeated factors and make different valid tree routes yield the same product. One is not prime. Do not reveal common factors before the reveal.
 - `area-cut`: A named factors comparison rings only its greatest common factor, never the greatest shared bus time. In bus look, both common arrivals light equally even when row names are supplied; no greatest ring.
 - `area-cut`: Give longer row identifiers their own wrapping high-contrast bands rather than squeezing them into a label gutter. Measure actual CSS phone sizes (corrected examples 13.2px at 360, 15.24 at 412) and keep all text and number rows separate.
-- `estimate`: Keep every supplied number as text, including commas, trailing decimal zeros and remainder forms. Distinguish the rounded estimate (≈) from the exact answer (=); nothing from the calculation should be visible in the neutral start.
-- `estimate`: Show the original numbers before the friendly pair, then the estimate, then the exact answer or the rejected answer. Hold the final comparison so a child can see why the estimate checks the answer.
-- `estimate`: Try the longest grouped numbers and simultaneous exact, limit and wrong cards at 360 CSS pixels. Wrapping is better than losing digits or covering another label.
-- `estimate`: The zero-cancellation shortcut is for the supplied integer-division case. Do not hide a decimal trailing zero as though it were an integer scaling without checking the intended example.
-- `estimate`: Use exact scaled decimal arithmetic to place points without floating-point drift, including negative ranges and long grouped text. Equal decimals land on one pin; stagger their labels and break an exact rounding tie to the right.
-- `estimate`: For written equation checks, display the supplied text and candidate number without evaluating; stage the insertion before comparing the supplied values. Keep the empty question neutral.
-- `estimate`: Align sum-lines decimal points, hide the results and other lines in the first question state, and reveal one line at a time. Mark changed substrings, visibly pair rows even across columns, and never wrap a long mathematical line.
-- `estimate`: Keep zoomed endpoint labels and top pills within the board, with some breathing room even for longer grouped or decimal labels.
-- `estimate`: For checklist and equation work, separate prompt, calculation, and decision visually; when correction is revealed, preserve the exact supplied numbers and units.
-- `estimate`: Keep number jumps scaled to the true arithmetic; staged hops must remain visible and land on the final point without changing the line geometry.
-- `estimate`: Keep story word blocks readable at phone size, with distinct regions for mathematical text and visual grouping. Leave room around longer labels even when no ink collision occurs.
+- `area-cut`: Coordinator-authorized independent reviewer substitution https://github.com/Omargamal7/nile-city/pull/95#issuecomment-8089274394: GPT review route blocked, Gemini and Helium signed exact #95 PASS. No claim of GPT approval on #95. Gemini and Helium review subsequent Areas batches. Preserve the actual historical Gemini+GPT-6.2 reviews on exact merged #55 area-divide/factor-tree/number-lists, and historical Claude+Duet first pilot.
+- `area-cut`: Maintain place-value columns, including quotient middle zero and decimal placement, with proportional division/remainder artwork and no prematurely revealed answers.
+- `area-cut`: Written multiplication must retain each partial product and its proper place value. Hundredths/tenths square counts and crossed groups must be exact and physically visible; no decorative approximation.
 
-These are lessons for the next scenes. Leave `columns-minus`, `area-cut` and `estimate` as they are, unless the owner asks for a change. Reviews: `columns-minus` by [Claude](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303) and [Duet](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954); `area-cut` by [Claude](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524) and [Duet](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134); `estimate` by [Helium](https://github.com/Omargamal7/nile-city/pull/54#issuecomment-8083612909) and [Gemini](https://github.com/Omargamal7/nile-city/pull/54#issuecomment-8084008817).
+These are lessons for the next scenes. Leave `columns-minus` and `area-cut` as they are, unless the owner asks for a change. Reviews: `columns-minus` by [Claude](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303) and [Duet](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954); `area-cut` by [Claude](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524) and [Duet](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134).
 
 ## Read first
 - [scenes.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
