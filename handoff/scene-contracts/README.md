@@ -7,7 +7,7 @@ The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as 
 | File | What it is for |
 |---|---|
 | [framework.md](framework.md) | **Start here:** how the animators work side by side, the first scene and its review, and the acceptance checklist |
-| [review-checklist.md](review-checklist.md) | the form for the reviewers: Claude for every package, Dot and Duet as second reviewers |
+| [review-checklist.md](review-checklist.md) | the form for the reviewers: Claude as central reviewer (Dot for Stories continuation), Dot and Duet as second reviewers |
 | [briefs/](briefs/) | the text for each animator, with branches and exact files |
 | [status.md](status.md) | the work packages, what each lesson waits for, and which scenes open the most lessons |
 | [scenes.md](scenes.md) | the contract of every scene: settings, states, movements, what he taps, facts, mistakes to avoid |
@@ -21,7 +21,7 @@ The words of the lessons stand in `midterm/packs/g5t1/lessons/<id>-<name>/lesson
 ## For an animator
 **First the hardest scene of your package, alone.** `status.md` names it. Send it for review and stop. The rest begins when Claude and the second reviewer have both passed it, it is merged and the owner sends the text to go on ([framework.md](framework.md)).
 
-1. **Take a whole package,** never single scenes of somebody else's. `registry.json` names the owner of each package. Only Claude changes it, after the owner's word. No scene belongs to two packages.
+1. **Take a whole package,** never single scenes of somebody else's. `registry.json` names the owner of each package. Only the integration owner changes it, after the owner's word. No scene belongs to two packages.
 2. **Your files are only** `midterm/scenes/<scene>.js` and, if you need it, `<scene>.css`, for the scenes of your package. Nothing else: no lesson, no `registry.json`, no engine file.
 3. **Leave `scienceKit.js` and `mathsKit.js` alone.** All pilots changed them, so two animators would collide there. Helpers and pictures of your own go into the scene's own file. The build puts each scene file in its own space, so names cannot clash between files.
 4. **Your own branch,** `scenes/<package>`, from the commit that `base` in `registry.json` names (a package that goes on has a `base` of its own), with a pull request into `main`. Don't merge it yourself.

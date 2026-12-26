@@ -2641,7 +2641,7 @@ A balance with number weights on both sides.
 
 Things with labels on a scale or side by side on a table.
 
-**Status:** review · **Lessons:** ma01, ma28, ma29
+**Status:** done · **Lessons:** ma01, ma28, ma29
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2807,7 +2807,7 @@ Things that are put on trays, into buses, or shared among children.
 
 Two kinds of things that go into equal piles or teams.
 
-**Status:** review · **Lessons:** ma14, ma16
+**Status:** done · **Lessons:** ma14, ma16
 
 | Setting | Usual value | Means |
 |---|---|---|
