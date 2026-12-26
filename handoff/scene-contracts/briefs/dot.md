@@ -1,70 +1,80 @@
 # Go on: Dot
 
-`columns-minus`, `area-cut` and `estimate` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`), Factors, areas and long ways (`areas`) and Number lines and written maths (`lines`): 22 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`columns-minus`, `area-cut` and `estimate` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`), Factors, areas and long ways (`areas`) and Number lines and written maths (`lines`): 17 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| numbers | `scenes/numbers` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | `place-chart` and `tenth-bars` | Gemini and Helium |
-| areas | `scenes/areas-dot` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | `area-divide`, `factor-tree` and `number-lists` | Gemini and GPT-6.2 |
+| numbers | `scenes/numbers` | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | `point-places`, `zoom-blocks` and `number-parts` | Gemini and Helium |
+| areas | `scenes/areas-dot` | `2373d05edd371c1083d2c7bc7a1a5b33da169ab9` | `long-division`, `written-times` and `tenth-square` | Gemini and GPT-6.2 |
 | lines | `scenes/lines` | `2e7d6539ff06e4dc9afdf199a11c6bc6b8fc7fbc` | `checklist`, `jump-line` and `word-blocks` | Gemini and Helium |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `numbers`: `place-chart` and `tenth-bars`
+## Assigned/current next batch, `numbers`: `point-places`, `zoom-blocks` and `number-parts`
 Every scene must pass Gemini and Helium; continue only after Dot's go.
 
-### [`place-chart`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#place-chart)
+### [`point-places`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#point-places)
 
-A place chart with a fixed decimal point and one digit in each column. 5 states, 3 movements, 15 different settings in the lessons.
+A row of digits without a point, and a point that can stand between them. 3 states, 3 movements, 8 different settings in the lessons.
 
-**Lessons:** ma01, ma02, ma24. With this batch `ma02` comes into the game, so play it for real.
+**Lessons:** ma25, ma27. With this batch `ma27` comes into the game, so play it for real.
 
 **Must be right:**
-- The decimal point stands still. The digits move.
-- For × 0.1, × 0.01 and × 0.001 the same steps are used: -1, -2, -3.
+- If the last digit is a zero it stays visible (26.10).
+- `bare` must not show places or the estimate.
+
+### [`zoom-blocks`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#zoom-blocks)
+
+One whole block that can be cut into 10, 100 and 1,000 equal pieces. 3 states, 3 movements, 2 different settings in the lessons.
+
+**Lessons:** ma01. With this batch `ma01` comes into the game, so play it for real.
+
+**Must be right:**
+- True sizes: a tenth is ten times a hundredth.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-### [`tenth-bars`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tenth-bars)
+### [`number-parts`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#number-parts)
 
-Whole blocks, tenth bars and small pieces on a table. 3 states, 3 movements, 7 different settings in the lessons.
+A number like a box that opens into its parts. 3 states, 2 movements, 5 different settings in the lessons.
 
-**Lessons:** ma03, ma08. With this batch `ma08` comes into the game, so play it for real.
+**Lessons:** ma03. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
 
 **Must be right:**
-- True sizes. Breaking changes no area.
+- Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-## Assigned/current next batch, `areas`: `area-divide`, `factor-tree` and `number-lists`
+## Assigned/current next batch, `areas`: `long-division`, `written-times` and `tenth-square`
 Every scene must pass Gemini and GPT-6.2; continue only after Dot's go.
 
-### [`area-divide`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#area-divide)
+### [`long-division`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#long-division)
 
-A long rectangle: its area and one side are known, the other side is looked for. 5 states, 4 movements, 7 different settings in the lessons.
+Long division on paper. 5 states, 4 movements, 7 different settings in the lessons.
 
-**Lessons:** ma20. With this batch `ma20` comes into the game, so play it for real.
-
-**Must be right:**
-- `whole` must not show a first piece.
-- Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
-
-### [`factor-tree`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#factor-tree)
-
-One or two factor trees made of blocks. 5 states, 4 movements, 9 different settings in the lessons.
-
-**Lessons:** ma13, ma14. With this batch `ma14` comes into the game, so play it for real.
+**Lessons:** ma22, ma31. With this batch `ma22` comes into the game, so play it for real.
 
 **Must be right:**
-- The scene splits by itself after the first pair, into primes only.
-- 1 is never a block.
+- It must work for 8,858 ÷ 43, 1,376 ÷ 43, 150 ÷ 40, 4.5 ÷ 30, 27 ÷ 12 and 20 ÷ 50.
+- The scene calculates exactly with whole numbers and places.
 
-### [`number-lists`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#number-lists)
+### [`written-times`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#written-times)
 
-Two rows of numbers. 2 states, 1 movement, 3 different settings in the lessons.
+Long multiplication on paper, two rows and a sum. 4 states, 4 movements, 4 different settings in the lessons.
 
-**Lessons:** ma14, ma15. With this batch `ma14` comes into the game, so play it for real.
+**Lessons:** ma18. With this batch `ma18` comes into the game, so play it for real.
 
 **Must be right:**
-- Bus: the lit numbers are hours at which both buses are there.
+- `start` must not show the value of the digit.
+- The scene calculates exactly with whole numbers.
+
+### [`tenth-square`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tenth-square)
+
+One or two squares of 10 by 10 small boxes. A whole square is 1. 4 states, 3 movements, 5 different settings in the lessons.
+
+**Lessons:** ma03, ma26a. With this batch `ma26a` comes into the game, so play it for real.
+
+**Must be right:**
+- The pilot scene `hundred-squares` adds two amounts. This one crosses and compares. They stay two scenes.
+- `empty` must not show the product.
 
 ## Assigned/current next batch, `lines`: `checklist`, `jump-line` and `word-blocks`
 Every scene must pass Gemini and Helium; continue only after Dot's go.
@@ -73,7 +83,7 @@ Every scene must pass Gemini and Helium; continue only after Dot's go.
 
 A card with lines and boxes to tick, in the hand of a builder or coach. 2 states, 1 movement, 3 different settings in the lessons.
 
-**Lessons:** ma12, ma19, ma23. With this batch `ma12` comes into the game, so play it for real.
+**Lessons:** ma12, ma19, ma23. With this batch `ma12` and `ma23` come into the game, so play them for real.
 
 **Must be right:**
 - The words come only from the settings.
@@ -82,7 +92,7 @@ A card with lines and boxes to tick, in the hand of a builder or coach. 2 states
 
 A number line with one or two jumpers. 2 states, 1 movement, 16 different settings in the lessons.
 
-**Lessons:** ma15, ma16, ma25. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+**Lessons:** ma15, ma16, ma25. With this batch `ma15` comes into the game, so play it for real.
 
 **Must be right:**
 - Always to scale.
@@ -99,8 +109,8 @@ Word blocks above, maths blocks below. 4 states, 3 movements, 6 different settin
 - `words` must not show signs or a fence.
 
 ## Then
-- `numbers`: `point-places`, `zoom-blocks` and `number-parts`; then `compare-columns` and `pencil-scale`.
-- `areas`: `long-division`, `written-times` and `tenth-square`; then `tile-rectangles`, `factors-multiples` and `tile-arms`.
+- `numbers`: `compare-columns` and `pencil-scale`.
+- `areas`: `tile-rectangles`, `factors-multiples` and `tile-arms`.
 - `lines`: `fence`, `sort-cards` and `rule-table`.
 
 ## How a batch goes
@@ -117,9 +127,17 @@ Word blocks above, maths blocks below. 4 states, 3 movements, 6 different settin
 - `columns-minus`: Let the time of a movement grow with the number of steps in the sum. A fixed 12 seconds is calm for 1.4 − 0.56 and too fast for 1000 − 1.
 - `columns-minus`: A label stays as long as the thing that it counts. For a moment, “10” stood over an empty tray.
 - `columns-minus`: Marks and frames need air between them at 360 pixels.
+- `columns-minus`: Keep place-value digits as exact strings and the decimal point fixed. Do not show an unrelated multiply/divide key during a naming move or on a neutral question; hide its art and disable the actual tap target.
+- `columns-minus`: Dense place-name and numeric-value columns have disjoint bounded regions. Measure the actual rendered glyphs with default and fallback fonts; keep the names and values separate and preserve every digit.
+- `columns-minus`: Use a vector history arrow that fits the space between sparse old and new values, not a text arrow which can collide with fallback numerals. Preserve clear, stable settled states and reduced motion.
+- `columns-minus`: In ten-for-one borrowing, the exchanged amount and remaining bars must stay visible until the child can see where the digit came from; never leak a neutral question answer.
 - `area-cut`: Where two parts join and become a sum, show the way there: 3 and 4 travel, meet and become 7. Let the new number come in while the old ones go, so the place is never empty.
 - `area-cut`: Try the longest numbers at 360 pixels. With six parts, the cards became small and an equals sign touched a zero.
 - `area-cut`: If the lesson writes 0.3 × 6, the picture writes it in the same order.
+- `area-cut`: Keep true proportional area slices; the remaining amount is separate from the quotient, and the final multiply-and-add check must match the dividend.
+- `area-cut`: Factor trees end at prime leaves, preserve repeated factors and make different valid tree routes yield the same product. One is not prime. Do not reveal common factors before the reveal.
+- `area-cut`: A named factors comparison rings only its greatest common factor, never the greatest shared bus time. In bus look, both common arrivals light equally even when row names are supplied; no greatest ring.
+- `area-cut`: Give longer row identifiers their own wrapping high-contrast bands rather than squeezing them into a label gutter. Measure actual CSS phone sizes (corrected examples 13.2px at 360, 15.24 at 412) and keep all text and number rows separate.
 - `estimate`: Keep every supplied number as text, including commas, trailing decimal zeros and remainder forms. Distinguish the rounded estimate (≈) from the exact answer (=); nothing from the calculation should be visible in the neutral start.
 - `estimate`: Show the original numbers before the friendly pair, then the estimate, then the exact answer or the rejected answer. Hold the final comparison so a child can see why the estimate checks the answer.
 - `estimate`: Try the longest grouped numbers and simultaneous exact, limit and wrong cards at 360 CSS pixels. Wrapping is better than losing digits or covering another label.

@@ -1,48 +1,43 @@
 # Go on: GPT-6.2
 
-`life-line` has passed both reviews and is in `main`. The outstanding scenes of People and animals (`life`): 6 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`life-line` has passed both reviews and is in `main`. The outstanding scenes of People and animals (`life`): 3 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| life | `scenes/life` | `ced732965595b575ad5f255a6210ef773a3f7687` | `family`, `three-pillars` and `birth-or-egg` | Dot and Helium |
+| life | `scenes/life` | `f6fe0afed39e7fa4c5f66a3ca7b5e3184c392367` | `cat-family`, `fish-eggs` and `animal-line` | Dot and Helium |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `life`: `family`, `three-pillars` and `birth-or-egg`
+## Assigned/current next batch, `life`: `cat-family`, `fish-eggs` and `animal-line`
 Every scene must pass Dot and Helium; continue only after Dot's go.
 
-### [`family`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#family)
+### [`cat-family`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#cat-family)
 
-A drawn family: mother, father, one child, or two pairs. 5 states, 4 movements, 4 different settings in the lessons.
+A mother cat, her place, and her kittens. 5 states, 4 movements, 1 setting in the lessons.
 
-**Lessons:** sc62. With this batch `sc62` comes into the game, so play it for real.
+**Lessons:** sc71. With this batch `sc71` comes into the game, so play it for real.
 
-**Must be right:**
-- Drawn family only, never real people.
-- Every child has features from both parents, never a copy of one. A question may name only the features that it needs.
+### [`fish-eggs`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#fish-eggs)
 
-### [`three-pillars`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#three-pillars)
+Open water with the eggs of a fish. The mother swims away. 5 states, 3 movements, 4 different settings in the lessons.
 
-A building on three pillars: food, sleep, exercise. A player lives in it. 5 states, 5 movements, 4 different settings in the lessons.
-
-**Lessons:** sc63. With this batch `sc63` comes into the game, so play it for real.
+**Lessons:** sc72. With this batch `sc72` comes into the game, so play it for real.
 
 **Must be right:**
-- `covered` must not show which pillar is missing.
+- The numbers of eggs in the picture are not a fact.
+- No blood. Lost ones just disappear behind a bigger fish.
 
-### [`birth-or-egg`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#birth-or-egg)
+### [`animal-line`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#animal-line)
 
-Animals on cards, and two groups: gives birth, lays eggs. 4 states, 3 movements, 7 different settings in the lessons.
+A line of one kind of animal through time, parents to young, and the place where they live. 4 states, 2 movements, 2 different settings in the lessons.
 
-**Lessons:** sc71, sc72, sc73. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+**Lessons:** sc73. With this batch `sc73` comes into the game, so play it for real.
 
 **Must be right:**
-- Birth: cat, dog, camel. Eggs: chicken, duck, fish, frog, snake (M77-79). A dog is like a cat, a duck is like a chicken.
-- `cards` must not hint at the group.
+- A nature reserve is not a zoo: no cages, no visitors.
 
 ## Then
-- `life`: `cat-family`, `fish-eggs` and `animal-line`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.
@@ -59,6 +54,9 @@ Animals on cards, and two groups: gives birth, lays eggs. 4 states, 3 movements,
 - `life-line`: Give stage labels room: stagger long timeline names, measure actual rendered CSS size (the corrected 20 SVG units are 12 CSS px at 360), and keep reference labels readable.
 - `life-line`: Route a branch or connector around its label instead of through it. A visible growth comparison needs separate lanes even after the child or animal grows; measure gaps between silhouettes.
 - `life-line`: Keep names hidden for unlabelled assessment settings, and restore the same settled picture in reduced motion and replay.
+- `life-line`: When an inheritance setting names only one parent, preserve every explicit trait link and show an unspecified trait from the other parent. The portrait illustrates mixed inheritance, not a deterministic rule about real biology. The resolved visual assignments and displayed links must agree.
+- `life-line`: A covered assessment picture must be identical for every concealed condition. The covered pillar challenge hides the target and answer art without changing the neutral picture.
+- `life-line`: For birth and egg comparisons, use source-backed species and correct young forms (frog hatchling is a tadpole; fish eggs are aquatic; cat kittens drink milk; chicks peck food); keep grouping hints absent until the child responds.
 
 These are lessons for the next scenes. Leave `life-line` as it is, unless the owner asks for a change. Reviews: `life-line` by [Dot](https://github.com/Omargamal7/nile-city/pull/62#issuecomment-8083920481) and [Helium](https://github.com/Omargamal7/nile-city/pull/62#issuecomment-8083996832).
 

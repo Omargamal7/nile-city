@@ -1,47 +1,45 @@
 # Go on: Gemini chat
 
-`bars` and `water-cycle` have passed both reviews and are in `main`. The outstanding scenes of Stories, bars and measures (`stories`) and Weather, water and winter (`weather`): 14 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`bars` and `water-cycle` have passed both reviews and are in `main`. The outstanding scenes of Stories, bars and measures (`stories`) and Weather, water and winter (`weather`): 11 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| stories | `scenes/stories` | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | `trays`, `fit-bar` and `crates` | Dot |
+| stories | `scenes/stories` | `2e2378d40c5f112eb6da8d7dc57458f44fc1deb3` | `two-rulers`, `unit-ladder` and `balance` | Dot |
 | weather | `scenes/weather` | `d89036b0fa68c4b241196e3a4686195ff011e10f` | `lizard-year`, `stay-or-go` and `fox-ears` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `stories`: `trays`, `fit-bar` and `crates`
+## Assigned/current next batch, `stories`: `two-rulers`, `unit-ladder` and `balance`
 Every scene must pass Dot; continue only after Dot's go.
 
-### [`trays`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#trays)
+### [`two-rulers`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#two-rulers)
 
-Things that are put on trays, into buses, or shared among children. 5 states, 5 movements, 5 different settings in the lessons.
+One child (drawn) beside one or two rulers. 2 states, 1 movement, 2 different settings in the lessons.
 
-**Lessons:** ma23, ma32. With this batch `ma32` comes into the game, so play it for real.
-
-**Must be right:**
-- It must also work with n 0: an empty table and the children, and at the end everybody has zero.
-- Sweets are not cut here (MA23).
-- `table` must not show how many trays are needed.
-
-### [`fit-bar`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#fit-bar)
-
-A long bar that is filled with equal pieces. 2 states, 1 movement, 3 different settings in the lessons.
-
-**Lessons:** ma32. With this batch `ma32` comes into the game, so play it for real.
+**Lessons:** ma28. With this batch `ma28` comes into the game, so play it for real.
 
 **Must be right:**
-- To scale inside each bar.
+- Both rulers are equally long and to scale.
+
+### [`unit-ladder`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#unit-ladder)
+
+A ladder of units, the biggest one at the top. 3 states, 2 movements, 4 different settings in the lessons.
+
+**Lessons:** ma28. With this batch `ma28` comes into the game, so play it for real.
+
+**Must be right:**
+- 1 km = 1,000 m, 1 m = 100 cm, 1 cm = 10 mm, 1 kg = 1,000 g, 1 L = 1,000 mL.
+- `top` must not show the amount in the other unit.
+
+### [`balance`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#balance)
+
+A balance with number weights on both sides. 5 states, 4 movements, 4 different settings in the lessons.
+
+**Lessons:** ma10. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+
+**Must be right:**
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
-
-### [`crates`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#crates)
-
-Loose balls in front of two goals and boxes with balls, and the maths line above. 3 states, 2 movements, 2 different settings in the lessons.
-
-**Lessons:** ma33, ma34. With this batch `ma33` comes into the game, so play it for real.
-
-**Must be right:**
-- 2 + 3 × 4 is two and three packs of four: 14. (2 + 3) × 4 is four bags with five: 20.
 
 ## Assigned/current next batch, `weather`: `lizard-year`, `stay-or-go` and `fox-ears`
 Every scene must pass Dot; continue only after Dot's go.
@@ -68,7 +66,7 @@ A fennec fox in the hot desert. 2 states, 1 movement, 1 setting in the lessons.
 **Lessons:** sc22. With this batch `sc22` comes into the game, so play it for real.
 
 ## Then
-- `stories`: `two-rulers`, `unit-ladder` and `balance`; then `story-groups`, `cut-pieces` and `wire-share`.
+- `stories`: `story-groups`, `cut-pieces` and `wire-share`.
 - `weather`: `cold-glass` and `desert-night`.
 
 ## How a batch goes
@@ -85,6 +83,10 @@ A fennec fox in the hot desert. 2 states, 1 movement, 1 setting in the lessons.
 - `bars`: Zero is a point or an empty place, never a small amount. Lengths stay true to the numbers, also the very short ones.
 - `bars`: The size of a thing may not contradict its number. The two fish look almost the same size although one is far heavier.
 - `bars`: Try the longest numbers. One label covered the end of a bracket, and small numbers are hard to read on a phone.
+- `bars`: Never write a plus equation between unlike units. Use distinct tray and piece icons, and show the shrinking supply count accurately as each batch leaves.
+- `bars`: Show sharing wave by wave from the supply into initially empty recipients, and reveal the quotient only after all pieces have visibly arrived.
+- `bars`: Keep pieces and bars on one truthful linear scale, including equal pieces and a piece larger than the whole. Large quotients use explicitly labelled proportional grouping bands and the exact fractional tail, never arbitrary fake tiles.
+- `bars`: For multiplication story groups show the difference between one extra amount and an extra amount in every group; all pieces stage and travel before revealing the total.
 - `water-cycle`: Move only what the step is about. In `norain` the cloud also drifts away, which looks like a second cause.
 - `water-cycle`: Rest a moment on each day of a calendar, so that he can see the change step by step.
 - `water-cycle`: Pale vapor signs are easy to miss on a phone. Check every faint thing at 360 pixels.
