@@ -1,0 +1,4 @@
+.S-cold-glass button.pkPiece:disabled { opacity: 0; pointer-events: none; }
+.S-cold-glass .cg-anim { will-change: transform, opacity; }
+.S-cold-glass .cg-lbl { font-family: Fredoka, system-ui, sans-serif; font-weight: 700; letter-spacing: .01em; }
+.S-cold-glass .cg-sub { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; }
