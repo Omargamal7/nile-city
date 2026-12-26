@@ -2,7 +2,8 @@
 .S-satellite svg text{stroke:none;stroke-width:0;paint-order:normal}
 .S-satellite .sat-lbl{font-family:system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:.01em}
 .S-satellite .sat-num{font-family:system-ui,-apple-system,sans-serif;font-weight:900}
-.S-satellite .piece{background:none;border:0;padding:0;touch-action:manipulation;transition:opacity .2s}
-.S-satellite .piece:disabled{opacity:0;cursor:default;pointer-events:none}
-.S-satellite .piece:not(:disabled){opacity:1;cursor:pointer;pointer-events:auto}
+.S-satellite button.pkPiece{background:transparent;border:0;box-shadow:none;padding:0;min-width:0;min-height:0;touch-action:manipulation}
+.S-satellite button.pkPiece:disabled{opacity:0;cursor:default;pointer-events:none}
+.S-satellite button.pkPiece:not(:disabled){opacity:1;cursor:pointer;pointer-events:auto}
+.S-satellite button.pkPiece:focus-visible{outline:3px solid #152b50;outline-offset:2px}
 .S-satellite .sat-anim{will-change:opacity,transform}

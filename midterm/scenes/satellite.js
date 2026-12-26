@@ -25,6 +25,9 @@ const setAttr=(L,n,k,v)=>{const x=K.find(L,n);if(x)x.setAttribute(k,v)};
 const key=(L,n,frames,s,e)=>{const el=K.find(L,n);return el?[el,frames,s,e]:null};
 const filterKeys=arr=>arr.filter(Boolean);
 
+const setRoute=(L,v)=>{const r=K.find(L,'mapView')?.closest('.S-satellite');if(r)r.dataset.satRoute=v||''};
+const getRoute=L=>K.find(L,'mapView')?.closest('.S-satellite')?.dataset.satRoute||'';
+
 const CLOUD_POS=new Set(['west','here','east','none']);
 function normSet(raw){
  const s=raw||{};
@@ -162,8 +165,8 @@ function buildWeatherWindow(p){
  '</g>';
  return '<g data-art="winCard" class="sat-anim">'+
   '<rect x="404" y="12" width="144" height="276" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>'+
-  '<rect x="424" y="20" width="104" height="22" rx="11" fill="#e2e8f0"/>'+
-  '<text class="sat-lbl" x="476" y="36" text-anchor="middle" font-size="13" fill="#0f172a">PITCH</text>'+
+  '<rect x="418" y="16" width="116" height="26" rx="11" fill="#e2e8f0"/>'+
+  '<text class="sat-lbl" x="476" y="36" text-anchor="middle" font-size="18" fill="#0f172a">PITCH</text>'+
   '<g clip-path="url(#'+p+'winClip)">'+
    // Sunny pitch
    '<g data-art="winSunny" class="sat-anim">'+
@@ -194,17 +197,18 @@ function buildWeatherWindow(p){
    '<g data-art="winEmpty" class="sat-anim" style="opacity:0">'+
     '<rect x="414" y="48" width="124" height="176" fill="#f1f5f9"/>'+
     '<rect x="424" y="58" width="104" height="156" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>'+
-    '<text class="sat-num" x="476" y="148" text-anchor="middle" font-size="34" fill="#64748b">?</text>'+
+    '<text class="sat-num" x="476" y="148" text-anchor="middle" font-size="36" fill="#64748b">?</text>'+
    '</g>'+
   '</g>'+
   '<rect x="414" y="48" width="124" height="176" rx="10" fill="none" stroke="#64748b" stroke-width="1.6"/>'+
-  '<rect data-art="winBadgeRect" x="420" y="236" width="112" height="36" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>'+
-  '<text data-art="winBadgeTxt" class="sat-lbl" x="476" y="259" text-anchor="middle" font-size="14" fill="#0f172a">NOW</text>'+
+  '<rect data-art="winBadgeRect" x="414" y="236" width="124" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>'+
+  '<text data-art="winBadgeTxt" class="sat-lbl" x="476" y="262" text-anchor="middle" font-size="20" fill="#0f172a">NOW</text>'+
  '</g>';
 }
 
-function buildSpaceView(p){
+function buildSpaceView(p,clouds){
  const projOrb=makeProj(40,178,480,140,14,44,20,36);
+ const orbCloudX=clouds==='here'?265:(clouds==='east'?325:185);
  return '<g data-art="spaceView" class="sat-anim" style="opacity:0;transform-origin:280px 180px">'+
   '<rect x="0" y="0" width="560" height="300" fill="url(#'+p+'spaceFill)"/>'+
   // Stars
@@ -221,7 +225,7 @@ function buildSpaceView(p){
    '<path d="'+ptsToD(SINAI_LAND,projOrb,true)+'" fill="#d8bd8a"/>'+
    '<path d="'+ptsToD(ARABIA_LAND,projOrb,true)+'" fill="#c7aa76"/>'+
    '<path d="'+ptsToD(NILE_LINE,projOrb,false)+'" fill="none" stroke="#3b7a42" stroke-width="3"/>'+
-   '<g transform="translate(185,222)">'+satCloudArt(0.85,false)+'</g>'+
+   (clouds==='none'?'':'<g transform="translate('+orbCloudX+',222)">'+satCloudArt(0.85,false)+'</g>')+
   '</g>'+
   // Wide viewing cone from satellite
   '<polygon data-art="satCone" class="sat-anim" points="280,96 42,272 518,272" fill="url(#'+p+'coneFill)"/>'+
@@ -241,39 +245,50 @@ function buildSpaceView(p){
    '<circle cx="0" cy="24" r="4" fill="#38bdf8"/>'+
   '</g>'+
   '<g data-art="satBadge" class="sat-anim">'+
-   '<rect x="16" y="14" width="104" height="28" rx="8" fill="#0f172a" fill-opacity=".82" stroke="#38bdf8" stroke-width="1.4"/>'+
-   '<text class="sat-lbl" x="68" y="33" text-anchor="middle" font-size="13" fill="#e0f2fe">SATELLITE</text>'+
+   '<rect x="14" y="12" width="136" height="32" rx="9" fill="#0f172a" fill-opacity=".86" stroke="#38bdf8" stroke-width="1.5"/>'+
+   '<text class="sat-lbl" x="82" y="35" text-anchor="middle" font-size="18" fill="#e0f2fe">SATELLITE</text>'+
   '</g>'+
  '</g>';
 }
 
-function buildPairView(p){
+function buildPairView(p,clouds){
  const projL=makeProj(12,12,262,276,18,40,21.5,35.5);
  const projR=makeProj(286,12,262,276,18,40,21.5,35.5);
+ const isNone=clouds==='none';
+ const pos=clouds==='here'
+  ? {l:114,g:388,c:444,a1:386,a2:432,ah:446,o:500}
+  : (clouds==='east'
+   ? {l:168,g:442,c:492,a1:440,a2:480,ah:494,o:524}
+   : {l:82,g:356,c:416,a1:354,a2:404,ah:418,o:476});
  return '<g data-art="pairView" class="sat-anim" style="opacity:0">'+
   '<rect x="0" y="0" width="560" height="300" fill="#0f172a"/>'+
   // Left frame: EARLIER
   '<g clip-path="url(#'+p+'pLClip)">'+
    satMapArt(p,12,12,262,276,projL,false)+
-   '<g transform="translate(82,122)">'+satCloudArt(0.68,false)+'</g>'+
+   (isNone?'':'<g transform="translate('+pos.l+',122)">'+satCloudArt(0.68,false)+'</g>')+
   '</g>'+
   '<rect x="12" y="12" width="262" height="276" rx="12" fill="none" stroke="#94a3b8" stroke-width="2"/>'+
-  '<rect x="24" y="22" width="90" height="24" rx="8" fill="#0f172a" fill-opacity=".82" stroke="#e2e8f0" stroke-width="1.2"/>'+
-  '<text class="sat-lbl" x="69" y="39" text-anchor="middle" font-size="13" fill="#ffffff">EARLIER</text>'+
-  '<text class="sat-lbl" x="26" y="276" text-anchor="start" font-size="14" fill="#fef3c7">W</text>'+
-  '<text class="sat-lbl" x="260" y="276" text-anchor="end" font-size="14" fill="#fef3c7">E</text>'+
+  '<rect x="20" y="18" width="116" height="30" rx="9" fill="#0f172a" fill-opacity=".86" stroke="#e2e8f0" stroke-width="1.3"/>'+
+  '<text class="sat-lbl" x="78" y="40" text-anchor="middle" font-size="18" fill="#ffffff">EARLIER</text>'+
+  '<rect x="20" y="254" width="32" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+  '<text class="sat-lbl" x="36" y="274" text-anchor="middle" font-size="20" fill="#fef3c7">W</text>'+
+  '<rect x="234" y="254" width="32" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+  '<text class="sat-lbl" x="250" y="274" text-anchor="middle" font-size="20" fill="#fef3c7">E</text>'+
   // Right frame: NOW + arrow + wind + tomorrow outline
   '<g data-art="pairRight" class="sat-anim">'+
    '<g clip-path="url(#'+p+'pRClip)">'+
     satMapArt(p,286,12,262,276,projR,false)+
-    // Old cloud ghost
-    '<g transform="translate(356,122)" opacity=".72">'+satCloudArt(0.64,true)+'</g>'+
-    // New cloud moved east
-    '<g transform="translate(416,122)">'+satCloudArt(0.68,false)+'</g>'+
-    // Movement arrow from old -> new
+    (isNone?'':(
+     '<g transform="translate('+pos.g+',122)" opacity=".72">'+satCloudArt(0.64,true)+'</g>'+
+     '<g transform="translate('+pos.c+',122)">'+satCloudArt(0.68,false)+'</g>'
+    ))+
+    // Movement arrow (or clear-sky badge when clouds:none — never invent clouds!)
     '<g data-art="pairArrow" class="sat-anim" style="opacity:0">'+
-     '<line data-art="pairArrowLine" x1="354" y1="122" x2="404" y2="122" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="60" stroke-dashoffset="0"/>'+
-     '<polygon data-art="pairArrowHead" class="sat-anim" points="418,122 400,113 400,131" fill="#f59e0b"/>'+
+     (isNone
+      ? '<rect x="386" y="106" width="136" height="30" rx="9" fill="#0f172a" fill-opacity=".86" stroke="#7dd3fc" stroke-width="1.5"/>'+
+        '<text class="sat-lbl" x="454" y="128" text-anchor="middle" font-size="18" fill="#e0f2fe">CLEAR SKY</text>'
+      : '<line data-art="pairArrowLine" x1="'+pos.a1+'" y1="122" x2="'+pos.a2+'" y2="122" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="60" stroke-dashoffset="0"/>'+
+        '<polygon data-art="pairArrowHead" class="sat-anim" points="'+pos.ah+',122 '+(pos.ah-18)+',113 '+(pos.ah-18)+',131" fill="#f59e0b"/>')+
     '</g>'+
     // Wind streamlines beside the arrow
     '<g data-art="pairWind" class="sat-anim" style="opacity:0">'+
@@ -281,21 +296,25 @@ function buildPairView(p){
      '<polygon points="478,172 464,165 464,179" fill="#38bdf8"/>'+
      '<path d="M322 192 Q364 184 408 192 T454 190" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round"/>'+
      '<polygon points="464,190 452,184 452,196" fill="#7dd3fc"/>'+
-     '<rect x="314" y="202" width="66" height="22" rx="7" fill="#0369a1" fill-opacity=".92"/>'+
-     '<text class="sat-lbl" x="347" y="218" text-anchor="middle" font-size="12" fill="#e0f2fe">WIND</text>'+
+     '<rect x="304" y="204" width="88" height="28" rx="8" fill="#0369a1" fill-opacity=".95"/>'+
+     '<text class="sat-lbl" x="348" y="225" text-anchor="middle" font-size="18" fill="#e0f2fe">WIND</text>'+
     '</g>'+
-    // Probable tomorrow outline (dashed outline, NOT solid picture!)
+    // Probable tomorrow outline (dashed outline, NOT solid picture; no invented cloud when clouds:none)
     '<g data-art="pairOutline" class="sat-anim" style="opacity:0">'+
-     '<g transform="translate(476,122)">'+satCloudArt(0.68,true)+'</g>'+
-     '<rect x="418" y="64" width="118" height="24" rx="8" fill="#0f172a" fill-opacity=".85" stroke="#fde047" stroke-width="1.4" stroke-dasharray="4 3"/>'+
-     '<text class="sat-lbl" x="477" y="81" text-anchor="middle" font-size="12" fill="#fef08a">TOMORROW?</text>'+
+     (isNone
+      ? '<circle cx="454" cy="121" r="24" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 4"/>'
+      : '<g transform="translate('+pos.o+',122)">'+satCloudArt(0.68,true)+'</g>')+
+     '<rect x="388" y="54" width="154" height="30" rx="9" fill="#0f172a" fill-opacity=".88" stroke="#fde047" stroke-width="1.6" stroke-dasharray="5 3"/>'+
+     '<text class="sat-lbl" x="465" y="76" text-anchor="middle" font-size="18" fill="#fef08a">TOMORROW?</text>'+
     '</g>'+
    '</g>'+
    '<rect x="286" y="12" width="262" height="276" rx="12" fill="none" stroke="#94a3b8" stroke-width="2"/>'+
-   '<rect x="298" y="22" width="76" height="24" rx="8" fill="#0f172a" fill-opacity=".82" stroke="#e2e8f0" stroke-width="1.2"/>'+
-   '<text class="sat-lbl" x="336" y="39" text-anchor="middle" font-size="13" fill="#ffffff">NOW</text>'+
-   '<text class="sat-lbl" x="300" y="276" text-anchor="start" font-size="14" fill="#fef3c7">W</text>'+
-   '<text class="sat-lbl" x="534" y="276" text-anchor="end" font-size="14" fill="#fef3c7">E</text>'+
+   '<rect x="294" y="18" width="86" height="30" rx="9" fill="#0f172a" fill-opacity=".86" stroke="#e2e8f0" stroke-width="1.3"/>'+
+   '<text class="sat-lbl" x="337" y="40" text-anchor="middle" font-size="18" fill="#ffffff">NOW</text>'+
+   '<rect x="294" y="254" width="32" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+   '<text class="sat-lbl" x="310" y="274" text-anchor="middle" font-size="20" fill="#fef3c7">W</text>'+
+   '<rect x="508" y="254" width="32" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+   '<text class="sat-lbl" x="524" y="274" text-anchor="middle" font-size="20" fill="#fef3c7">E</text>'+
   '</g>'+
  '</g>';
 }
@@ -310,20 +329,24 @@ function buildCloserView(p){
    '<g transform="translate(52,122)">'+satCloudArt(0.56,false)+'</g>'+
   '</g>'+
   '<rect x="12" y="12" width="184" height="276" rx="12" fill="none" stroke="#94a3b8" stroke-width="2"/>'+
-  '<rect x="22" y="22" width="96" height="24" rx="8" fill="#0f172a" fill-opacity=".84" stroke="#e2e8f0" stroke-width="1.2"/>'+
-  '<text class="sat-lbl" x="70" y="39" text-anchor="middle" font-size="12" fill="#ffffff">MORNING</text>'+
-  '<text class="sat-lbl" x="24" y="276" text-anchor="start" font-size="13" fill="#fef3c7">W</text>'+
-  '<text class="sat-lbl" x="184" y="276" text-anchor="end" font-size="13" fill="#fef3c7">E</text>'+
+  '<rect x="18" y="18" width="128" height="30" rx="9" fill="#0f172a" fill-opacity=".88" stroke="#e2e8f0" stroke-width="1.3"/>'+
+  '<text class="sat-lbl" x="82" y="40" text-anchor="middle" font-size="18" fill="#ffffff">MORNING</text>'+
+  '<rect x="18" y="254" width="30" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+  '<text class="sat-lbl" x="33" y="274" text-anchor="middle" font-size="19" fill="#fef3c7">W</text>'+
+  '<rect x="160" y="254" width="30" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+  '<text class="sat-lbl" x="175" y="274" text-anchor="middle" font-size="19" fill="#fef3c7">E</text>'+
   // Right mini-map: EVENING (clouds much closer to pitch, still west of it)
   '<g clip-path="url(#'+p+'cRClip)">'+
    satMapArt(p,204,12,188,276,projCR,false)+
    '<g transform="translate(284,122)">'+satCloudArt(0.56,false)+'</g>'+
   '</g>'+
   '<rect x="204" y="12" width="188" height="276" rx="12" fill="none" stroke="#94a3b8" stroke-width="2"/>'+
-  '<rect x="214" y="22" width="96" height="24" rx="8" fill="#0f172a" fill-opacity=".84" stroke="#e2e8f0" stroke-width="1.2"/>'+
-  '<text class="sat-lbl" x="262" y="39" text-anchor="middle" font-size="12" fill="#ffffff">EVENING</text>'+
-  '<text class="sat-lbl" x="216" y="276" text-anchor="start" font-size="13" fill="#fef3c7">W</text>'+
-  '<text class="sat-lbl" x="380" y="276" text-anchor="end" font-size="13" fill="#fef3c7">E</text>'+
+  '<rect x="210" y="18" width="124" height="30" rx="9" fill="#0f172a" fill-opacity=".88" stroke="#e2e8f0" stroke-width="1.3"/>'+
+  '<text class="sat-lbl" x="272" y="40" text-anchor="middle" font-size="18" fill="#ffffff">EVENING</text>'+
+  '<rect x="210" y="254" width="30" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+  '<text class="sat-lbl" x="225" y="274" text-anchor="middle" font-size="19" fill="#fef3c7">W</text>'+
+  '<rect x="356" y="254" width="30" height="26" rx="6" fill="#0f172a" fill-opacity=".82"/>'+
+  '<text class="sat-lbl" x="371" y="274" text-anchor="middle" font-size="19" fill="#fef3c7">E</text>'+
  '</g>';
 }
 
@@ -352,23 +375,26 @@ function buildRadarView(p){
     '<line x1="202" y1="150" x2="202" y2="22" stroke="#4ade80" stroke-width="2.4"/>'+
    '</g>'+
    '<circle cx="202" cy="150" r="4" fill="#4ade80"/>'+
-   '<text class="sat-lbl" x="202" y="34" text-anchor="middle" font-size="12" fill="#86efac">N</text>'+
-   '<text class="sat-lbl" x="26" y="154" text-anchor="start" font-size="12" fill="#86efac">W</text>'+
-   '<text class="sat-lbl" x="378" y="154" text-anchor="end" font-size="12" fill="#86efac">E</text>'+
+   '<rect x="186" y="18" width="32" height="26" rx="6" fill="#091522" fill-opacity=".85"/>'+
+   '<text class="sat-lbl" x="202" y="38" text-anchor="middle" font-size="18" fill="#86efac">N</text>'+
+   '<rect x="18" y="137" width="32" height="26" rx="6" fill="#091522" fill-opacity=".85"/>'+
+   '<text class="sat-lbl" x="34" y="157" text-anchor="middle" font-size="18" fill="#86efac">W</text>'+
+   '<rect x="354" y="137" width="32" height="26" rx="6" fill="#091522" fill-opacity=".85"/>'+
+   '<text class="sat-lbl" x="370" y="157" text-anchor="middle" font-size="18" fill="#86efac">E</text>'+
   '</g>'+
   '<rect x="12" y="12" width="380" height="276" rx="12" fill="none" stroke="#22c55e" stroke-width="2"/>'+
   // Right legend panel
   '<rect x="404" y="12" width="144" height="276" rx="12" fill="#0f2336" stroke="#22c55e" stroke-width="2"/>'+
-  '<rect x="422" y="24" width="108" height="26" rx="8" fill="#14532d"/>'+
-  '<text class="sat-lbl" x="476" y="42" text-anchor="middle" font-size="14" fill="#bbf7d0">RADAR</text>'+
-  '<rect x="422" y="72" width="22" height="22" rx="5" fill="#22c55e"/>'+
-  '<text class="sat-lbl" x="454" y="88" text-anchor="start" font-size="14" fill="#e2e8f0">LIGHT</text>'+
-  '<rect x="422" y="114" width="22" height="22" rx="5" fill="#facc15"/>'+
-  '<text class="sat-lbl" x="454" y="130" text-anchor="start" font-size="14" fill="#e2e8f0">MEDIUM</text>'+
-  '<rect x="422" y="156" width="22" height="22" rx="5" fill="#ef4444"/>'+
-  '<text class="sat-lbl" x="454" y="172" text-anchor="start" font-size="14" fill="#e2e8f0">HEAVY</text>'+
-  '<rect x="422" y="226" width="108" height="36" rx="10" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.4"/>'+
-  '<text class="sat-num" x="476" y="249" text-anchor="middle" font-size="14" fill="#e0f2fe">1-3 HRS</text>'+
+  '<rect x="416" y="20" width="120" height="30" rx="8" fill="#14532d"/>'+
+  '<text class="sat-lbl" x="476" y="42" text-anchor="middle" font-size="19" fill="#bbf7d0">RADAR</text>'+
+  '<rect x="412" y="70" width="18" height="22" rx="4" fill="#22c55e"/>'+
+  '<text class="sat-lbl" x="436" y="88" text-anchor="start" font-size="18" fill="#e2e8f0">LIGHT</text>'+
+  '<rect x="412" y="114" width="18" height="22" rx="4" fill="#facc15"/>'+
+  '<text class="sat-lbl" x="436" y="132" text-anchor="start" font-size="18" fill="#e2e8f0">MEDIUM</text>'+
+  '<rect x="412" y="158" width="18" height="22" rx="4" fill="#ef4444"/>'+
+  '<text class="sat-lbl" x="436" y="176" text-anchor="start" font-size="18" fill="#e2e8f0">HEAVY</text>'+
+  '<rect x="416" y="226" width="120" height="38" rx="10" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.5"/>'+
+  '<text class="sat-num" x="476" y="252" text-anchor="middle" font-size="19" fill="#e0f2fe">1-3 HRS</text>'+
  '</g>';
 }
 
@@ -384,6 +410,7 @@ function laterXY(pos){
 }
 
 function buildScene(p,raw){
+ const {clouds}=normSet(raw);
  const projM=makeProj(12,12,380,276,18,40,21.5,35.5);
  const mapView='<g data-art="mapView" class="sat-anim">'+
   '<g clip-path="url(#'+p+'mapClip)">'+
@@ -393,16 +420,16 @@ function buildScene(p,raw){
     satCloudArt(1.05,false)+
     '<g data-art="spotGlow" class="sat-anim" style="opacity:0">'+
      '<ellipse cx="0" cy="0" rx="58" ry="36" fill="none" stroke="#fde047" stroke-width="3.4" stroke-dasharray="7 5"/>'+
-     '<rect x="-42" y="-58" width="84" height="22" rx="8" fill="#0f172a" fill-opacity=".9" stroke="#fde047" stroke-width="1.5"/>'+
-     '<text class="sat-lbl" x="0" y="-42" text-anchor="middle" font-size="12" fill="#fef08a">CLOUDS</text>'+
+     '<rect x="-53" y="-66" width="106" height="28" rx="9" fill="#0f172a" fill-opacity=".92" stroke="#fde047" stroke-width="1.6"/>'+
+     '<text class="sat-lbl" x="0" y="-46" text-anchor="middle" font-size="18" fill="#fef08a">CLOUDS</text>'+
     '</g>'+
    '</g>'+
   '</g>'+
   '<rect x="12" y="12" width="380" height="276" rx="12" fill="none" stroke="#334155" stroke-width="2"/>'+
-  '<rect x="22" y="22" width="34" height="26" rx="7" fill="#0f172a" fill-opacity=".8" stroke="#fde047" stroke-width="1.4"/>'+
-  '<text class="sat-lbl" x="39" y="40" text-anchor="middle" font-size="15" fill="#fef3c7">W</text>'+
-  '<rect x="348" y="22" width="34" height="26" rx="7" fill="#0f172a" fill-opacity=".8" stroke="#fde047" stroke-width="1.4"/>'+
-  '<text class="sat-lbl" x="365" y="40" text-anchor="middle" font-size="15" fill="#fef3c7">E</text>'+
+  '<rect x="20" y="20" width="42" height="32" rx="8" fill="#0f172a" fill-opacity=".84" stroke="#fde047" stroke-width="1.5"/>'+
+  '<text class="sat-lbl" x="41" y="43" text-anchor="middle" font-size="22" fill="#fef3c7">W</text>'+
+  '<rect x="342" y="20" width="42" height="32" rx="8" fill="#0f172a" fill-opacity=".84" stroke="#fde047" stroke-width="1.5"/>'+
+  '<text class="sat-lbl" x="363" y="43" text-anchor="middle" font-size="22" fill="#fef3c7">E</text>'+
  '</g>';
 
  return svgWrap('0 0 560 300',defs(p)+'<g stroke="none"><g clip-path="url(#'+p+'stage)">'+
@@ -410,8 +437,8 @@ function buildScene(p,raw){
   mapView+
   buildCloserView(p)+
   buildWeatherWindow(p)+
-  buildSpaceView(p)+
-  buildPairView(p)+
+  buildSpaceView(p,clouds)+
+  buildPairView(p,clouds)+
   buildRadarView(p)+
  '</g></g>');
 }
@@ -432,6 +459,11 @@ function applyState(L,st,raw){
  const isPair=st==='arrow'||st==='forecast';
  const isRadar=st==='radar';
 
+ // Track route into `later`: `closer` -> `arrive` -> `later` always ends with clouds over pitch + rain.
+ if(isCloser)setRoute(L,'closer');
+ else if(st!=='later')setRoute(L,'');
+ const fromCloser=st==='later'&&getRoute(L)==='closer';
+
  setOp(L,'mapView',isMap?1:0);
  setOp(L,'closerView',isCloser?1:0);
  setOp(L,'winCard',(isMap||isCloser)?1:0);
@@ -444,7 +476,10 @@ function applyState(L,st,raw){
  // Clouds on mapView
  const [nx,ny]=cloudXY(clouds);
  const [lx,ly]=laterXY(clouds);
- if(st==='blank'||clouds==='none'){
+ if(fromCloser){
+  setOp(L,'satClouds',1);
+  setTf(L,'satClouds','translate(241px,120px)');
+ }else if(st==='blank'||clouds==='none'){
   setOp(L,'satClouds',0);
  }else if(st==='later'){
   setOp(L,'satClouds',clouds==='east'?0.55:1);
@@ -464,7 +499,7 @@ function applyState(L,st,raw){
   if(clouds==='here')setWinMode(L,'cloudy','NOW');
   else setWinMode(L,'sunny','NOW');
  }else if(st==='later'){
-  if(clouds==='west')setWinMode(L,'rain','LATER');
+  if(fromCloser||clouds==='west')setWinMode(L,'rain','LATER');
   else setWinMode(L,'sunny','LATER');
  }
 
@@ -541,19 +576,26 @@ function moveOrbit(L,raw){
 }
 
 function moveArrow(L,raw){
+ const {clouds}=normSet(raw);
  const ms=3400;
  applyState(L,'now',raw);
- setOp(L,'pairArrow',1);
+ setOp(L,'pairArrow',clouds==='none'?0:1);
  setAttr(L,'pairArrowLine','stroke-dashoffset','60');
  setOp(L,'pairArrowHead',0);
  const play=[
   key(L,'mapView',timed([[0,{opacity:1}],[0.18,{opacity:0}],[1,{opacity:0}]]),0,ms),
   key(L,'winCard',timed([[0,{opacity:1}],[0.18,{opacity:0}],[1,{opacity:0}]]),0,ms),
   key(L,'pairView',timed([[0,{opacity:0}],[0.2,{opacity:1}],[1,{opacity:1}]]),0,ms),
-  key(L,'pairRight',timed([[0,{opacity:0}],[0.24,{opacity:0}],[0.42,{opacity:1}],[1,{opacity:1}]]),0,ms),
-  key(L,'pairArrowLine',timed([[0,{strokeDashoffset:60}],[0.48,{strokeDashoffset:60}],[0.86,{strokeDashoffset:0}],[1,{strokeDashoffset:0}]]),0,ms),
-  key(L,'pairArrowHead',timed([[0,{opacity:0}],[0.8,{opacity:0}],[0.92,{opacity:1}],[1,{opacity:1}]]),0,ms)
+  key(L,'pairRight',timed([[0,{opacity:0}],[0.24,{opacity:0}],[0.42,{opacity:1}],[1,{opacity:1}]]),0,ms)
  ];
+ if(clouds==='none'){
+  play.push(key(L,'pairArrow',timed([[0,{opacity:0}],[0.48,{opacity:0}],[0.76,{opacity:1}],[1,{opacity:1}]]),0,ms));
+ }else{
+  play.push(
+   key(L,'pairArrowLine',timed([[0,{strokeDashoffset:60}],[0.48,{strokeDashoffset:60}],[0.86,{strokeDashoffset:0}],[1,{strokeDashoffset:0}]]),0,ms),
+   key(L,'pairArrowHead',timed([[0,{opacity:0}],[0.8,{opacity:0}],[0.92,{opacity:1}],[1,{opacity:1}]]),0,ms)
+  );
+ }
  return {ms,play:filterKeys(play),cues:[]};
 }
 
@@ -630,11 +672,11 @@ scene('satellite',{
  },
  moves:{
   spot:{from:'now',to:'spotted',ms:2400,play:(L,set)=>moveSpot(L,set).play,cues:(L,set)=>moveSpot(L,set).cues},
-  time:{from:'now',to:'later',ms:4600,play:(L,set)=>moveTime(L,set).play,cues:(L,set)=>moveTime(L,set).cues},
+  time:{from:'now',to:'later',ms:4600,before:(L)=>setRoute(L,''),play:(L,set)=>moveTime(L,set).play,cues:(L,set)=>moveTime(L,set).cues},
   orbit:{from:'space',to:'now',ms:4200,play:(L,set)=>moveOrbit(L,set).play,cues:(L,set)=>moveOrbit(L,set).cues},
   arrow:{from:'now',to:'arrow',ms:3400,play:(L,set)=>moveArrow(L,set).play,cues:(L,set)=>moveArrow(L,set).cues},
   wind:{from:'arrow',to:'forecast',ms:3200,play:(L,set)=>moveWind(L,set).play,cues:(L,set)=>moveWind(L,set).cues},
-  arrive:{from:'closer',to:'later',ms:3200,play:(L,set)=>moveArrive(L,set).play,cues:(L,set)=>moveArrive(L,set).cues},
+  arrive:{from:'closer',to:'later',ms:3200,before:(L)=>setRoute(L,'closer'),play:(L,set)=>moveArrive(L,set).play,cues:(L,set)=>moveArrive(L,set).cues},
   radar:{from:'now',to:'radar',ms:3400,play:(L,set)=>moveRadar(L,set).play,cues:(L,set)=>moveRadar(L,set).cues}
  },
  cover:set=>{
@@ -649,10 +691,10 @@ scene('satellite',{
     (clouds==='none'?'':'<g transform="translate('+cx+','+cy+')">'+satCloudArt(1.05,false)+'</g>')+
    '</g>'+
    '<rect x="12" y="12" width="380" height="276" rx="12" fill="none" stroke="#334155" stroke-width="2"/>'+
-   '<rect x="22" y="22" width="34" height="26" rx="7" fill="#0f172a" fill-opacity=".8" stroke="#fde047" stroke-width="1.4"/>'+
-   '<text class="sat-lbl" x="39" y="40" text-anchor="middle" font-size="15" fill="#fef3c7">W</text>'+
-   '<rect x="348" y="22" width="34" height="26" rx="7" fill="#0f172a" fill-opacity=".8" stroke="#fde047" stroke-width="1.4"/>'+
-   '<text class="sat-lbl" x="365" y="40" text-anchor="middle" font-size="15" fill="#fef3c7">E</text>'+
+   '<rect x="20" y="20" width="42" height="32" rx="8" fill="#0f172a" fill-opacity=".84" stroke="#fde047" stroke-width="1.5"/>'+
+   '<text class="sat-lbl" x="41" y="43" text-anchor="middle" font-size="22" fill="#fef3c7">W</text>'+
+   '<rect x="342" y="20" width="42" height="32" rx="8" fill="#0f172a" fill-opacity=".84" stroke="#fde047" stroke-width="1.5"/>'+
+   '<text class="sat-lbl" x="363" y="43" text-anchor="middle" font-size="22" fill="#fef3c7">E</text>'+
    buildWeatherWindow(p)+
   '</g></g>');
  }
