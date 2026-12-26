@@ -57,6 +57,23 @@ with sync_playwright() as pw:
  ev('home()')
  # Notes have the backup in Learn Mode and in Exam Mode
  ev('notebook()');assert p.locator('#modal,dialog[open]').locator('text=Back up everything').count()==1;ev('modal.close()');ev('examHome()');ev('notebook()');assert p.locator('dialog[open]').locator('text=Back up everything').count()==1;ev('modal.close()');ev('home()')
+ # Subject browser: School sheet must open the original first page, not a malformed inline handler.
+ p.get_by_role('button',name='Exam Mode',exact=True).click()
+ for subject,code in [('Arabic','ar'),('Social Studies','ss')]:
+  p.locator('.port').filter(has_text=subject).click()
+  p.get_by_role('button',name='School sheet',exact=True).click()
+  assert p.locator('dialog[open] img').count()==1,(subject,'school sheet did not open')
+  until(p,"document.querySelector('dialog[open] img')?.complete && document.querySelector('dialog[open] img').naturalWidth>0")
+  assert ev("document.querySelector('dialog[open] img').src===revSheets['"+code+"1']"),subject
+  ev('modal.close()')
+  p.locator('.pageTile').first.click()
+  p.get_by_role('button',name='Sheet',exact=False).first.click()
+  assert p.locator('dialog[open] img').count()==1,(subject,'existing page sheet did not open')
+  until(p,"document.querySelector('dialog[open] img')?.complete && document.querySelector('dialog[open] img').naturalWidth>0")
+  assert ev("document.querySelector('dialog[open] img').src===revSheets[rid]"),subject
+  ev('modal.close()');p.locator('.learnnav button').first.click();p.get_by_role('button',name='Exam Mode',exact=True).click()
+ p.get_by_role('button',name='Learn Mode',exact=True).click()
+ print('school sheets: Arabic and Social Studies subject and per-page routes ok')
  # One backup for everything
  ev('notebook()');ev('transfer(false)');text=p.input_value('#backup');shot('backup');assert text.splitlines()[-1].startswith('NC2-0 ')
  with p.expect_download() as d:p.click('#commit')
