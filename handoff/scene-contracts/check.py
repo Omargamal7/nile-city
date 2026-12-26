@@ -290,10 +290,13 @@ def write():
     for i,(d,o) in LES.items():
         if i in PILOT:continue
         e=EX[text(o)];pics={'guess':'(the situation of the question)','use':'(the new case)','fresh':'(one other case, only after a wrong answer)','talk':'(no question is marked)'}
+        # words() checks the same ordered Go on list. Step names are stable narration keys, not guaranteed consecutive numbers (e.g. an inserted go0).
+        go_by_name=dict(zip((s['name'] for s in o['steps'] if s['name'].startswith('go')),e['go']))
         out+=[f"## {i} · {o['title']}",'',f"Text {text(o)} · {o['source'].split('.md. ',1)[1]} · `{d.name}/lesson.json` · scenes: {', '.join('`'+n+'`' for n in live(i))}",'','**Show:** '+e['Show'],'','| Step | Picture | Scene and settings | Tap | Start → end | Movement |','|---|---|---|---|---|---|']
         for s in o['steps']:
             n=s.get('scene',o['scene']);st={**o.get('set',{}).get(n,{}),**s.get('set',{})};m=s.get('do') or s.get('then',{}).get('do');v=SC[n]['moves'].get(m)
-            g=e['go'][int(s['name'][2:])-1] if s['name'].startswith('go') else None
+            g=go_by_name.get(s['name'])
+            if s['name'].startswith('go'):assert g is not None and g['say']==s['say'], (i,s['name'],'Go on picture must describe this step')
             pic=(g['picture']+(' '+g['after'] if g['after'] else '') or '(goes with the words)') if g else pics.get(s['name'],'see Show')
             out.append(f"| {s['name']} | {cell(pic)} | `{n}`"+(f' `{cell(j(st))}`' if st else '')+f" | {'`'+s['tap']['thing']+'`' if 'tap' in s else ''} | "+(f"`{v['from']}` → `{v['to']}`"+(' after the right answer' if s.get('right') else '') if v else f"`{s['at']}`")+f" | {'`'+m+'`' if m else ''} |")
         out.append('')

@@ -9,6 +9,7 @@
   {"name": "guess", "at": "closed", "ask": "We split a bean in half. What do you think is inside?", "choices": {"plant": "A tiny plant and its food", "same": "The same all the way through", "empty": "Nothing, it is empty"}, "free": true, "next": "Let me see"},
   {"name": "show1", "tap": {"thing": "bean", "ask": "Tap the bean to open it."}, "do": "open", "say": "The embryo becomes the new plant."},
   {"name": "show2", "tap": {"thing": "drop", "ask": "Tap the drop of iodine."}, "do": "iodine", "say": "The cotyledons are full of starch, its food."},
+  {"name": "go0", "at": "starch", "say": "Iodine turns blue-black when starch is present. This color is a test for starch, not for every kind of food."},
   {"name": "go1", "tap": {"thing": "water", "ask": "Tap the water."}, "do": "soak", "say": "First we soak it, so the coat gets soft. Then we can open it."},
   {"name": "go2", "do": "grow", "say": "This tiny part becomes the roots, the stem and the leaves."},
   {"name": "go3", "do": "feed", "say": "The new plant has no leaves to make food yet. So it eats the starch first."},
