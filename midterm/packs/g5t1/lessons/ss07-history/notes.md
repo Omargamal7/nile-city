@@ -27,3 +27,7 @@
 - Printed key uses `الإستقرار`, `لإهتمام`, `الإقتصادية`, dotless `فى`, and joined `ماشيده` (for `ما شيّده`). Copied verbatim from the printed key.
 - Vowel marks were added for the recordings only (the sources print none there). An adult listens before the child hears them.
 - Not tested on a real phone or with the child.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+Steps 2 and 4 to 6. Two kingdoms with crowns and capitals, and the first union of 4242 BC (`أون`): book page 49, sheet page 3 (question 5) and page 7 (questions 6 and 8). Djoser, Khufu, Khafre: page 53. The canal `قناة سيزوستريس` of Senusret the Third: page 54, sheet page 4, question 2. Hyksos, `إياح حتب`, Ahmose, Megiddo, Kadesh and the treaty: pages 54 and 55, sheet pages 3 and 4.
+This answers what stood under “Left to revision pages” above. The Arabic names are shown without a recording, because the book prints them without vowel marks. The line about Buto is recorded as “Booto”, or the voice says “Byoo-to”.

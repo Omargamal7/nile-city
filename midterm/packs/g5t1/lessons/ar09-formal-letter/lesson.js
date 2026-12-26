@@ -19,7 +19,7 @@ const whole=[
 const stage=L=>L.full(office)+L.piece('kid',one(boy),[96,74,180,212])+L.piece('head',one(teacher,0),[424,38,152,179])+L.piece('desk',desk,[280,0,560,300])+L.piece('env',env,[214,140,104,72])+L.piece('smile',smile,[330,16,92,82],{shown:false})+L.piece('huh',huh,[330,16,92,82],{shown:false})
 const face=(L,k)=>{L.show('smile',+(k==='smile'));L.show('huh',+(k==='huh'))}
 
-lesson({id:'ar09',order:109,subject:'ar',title:'A letter that gets a yes',label:'الرِّسَالَةُ الرَّسْمِيَّةُ',page:'ar7',steps:4,
+lesson({id:'ar09',order:109,subject:'ar',title:'A letter that gets a yes',label:'الرِّسَالَةُ الرَّسْمِيَّةُ',page:'ar7',steps:5,
  cover:()=>box('0 0 560 300',office.replace('<svg ','<svg width="560" height="300" ')+boy(96,170,1.05)+teacher(430,124,.9,0)+p('M316 176H524V262H316Z','#b5764a',4)+p('M300 168H540V190H300Z','#a9683f',4)+g(210,120,p('M6 6H104V70H6Z','#fffdf4',4)+p('M6 6 55 44 104 6','none',4))),
  asks:{guess:'A better way to begin',first:'What comes first',where:'Where the reason goes',fresh:'What is missing',idea:'The words that open his idea'},names:{know:'You know that …',please:'Please say yes',hey:'Hey!',sir:'Dear Sir',hello:'The hello',thanks:'The thank you',start:'The start',mid:'The middle',last:'The end',name:'The name'},
  listen:'“Start: who it is for, a polite hello, what I want. Middle: why. End: please, thank you, my name.”',
@@ -69,18 +69,33 @@ lesson({id:'ar09',order:109,subject:'ar',title:'A letter that gets a yes',label:
    await L.play('en-ar09FirstYes',{before:()=>face(L)})
    await L.choose('where',L.buttons({start:'The start',mid:'The middle',last:'The end'},'three'),'mid',{ask:'en-ar09Where',wrong:'en-ar09WhereNo',oops:()=>face(L,'huh')})
    await L.play('en-ar09Done',{before:()=>{face(L);L.put('env',330)},move:()=>L.still()?[]:[L.slide('env',214,330,0,1200)],cues:[[1300,()=>face(L,'smile')]]})
-   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+   L.next(L.data.run.wrong?'One more '+icon('next',19):'Plan your own '+icon('next',19),()=>L.to(L.data.run.wrong?'fresh':'plan'))
   },
   async fresh(L){
    L.screen(4,'',paper(rows,Object.keys(rows).filter(k=>k!=='name')));L.one('[data-row=name]').classList.add('ask')
    await L.choose('fresh',L.buttons({name:'Your name and class',hello:'A polite hello'}),'name',{ask:'en-ar09Fresh',wrong:'en-ar09FreshNo'})
    row('name');await L.play('en-ar09FreshYes')
-   L.next('The school question '+icon('next',19),()=>L.finish())
+   L.next('Plan your own '+icon('next',19),()=>L.to('plan'))
+  },
+  // From the example to his own words: a small plan, and the joining words of book page 111.
+  async plan(L){
+   L.screen(5,'',planCard)
+   const say=()=>L.run(async()=>{
+    L.next();const rows=L.all('.plRow'),joins=L.one('.plJoin');rows.forEach(r=>r.classList.remove('on'));joins.classList.remove('on')
+    await L.play('en-ar09Plan',{tail:300,cues:plan.map(([w],i)=>[L.said('en-ar09Plan',w),()=>rows[i].classList.add('on')])})
+    rows.forEach(r=>r.classList.add('on'));joins.classList.add('on')
+    // Keep the Arabic linking words visible (audio pronunciation is not yet verified).
+    await L.play('en-ar09Join',{tail:200});await L.wait(2500)
+    await L.play('en-ar09Tick')
+    L.next('The school question '+icon('next',19),()=>L.finish(),'Hear the plan again',say)
+   })
+   say()
   }
  },
  school:[
   {page:7,lines:['اكتب رسالة رسمية توجِّهها إلى مدير المدرسة تطلُب منه إقامة رحلة مدرسية لزيارة منطقة السد العالي.'],mean:'en-ar09Means',intro:'en-ar09Strips',
    strips:[['السيد الفاضل/ مدير المدرسة، تحية طيبة، وبعد','who it is for, and a polite hello','ar-ar09Sa'],['أرسل إليكم هذه الرسالة لطلب إقامة رحلة مدرسية لزيارة منطقة السد العالي','what you want','ar-ar09Sb'],['أنتم تعلمون أن …','why it matters: finish it yourself','ar-ar09Sc'],['لذا أرجو الموافقة على طلبي، ولكم جزيل الشكر والاحترام','please, thank you, then your name and class','ar-ar09Sd']],
+   ticks:['Who it is for','What I want','Why','My idea','Please, thank you, my name and the date'],
    names:['Start: who','Start: what you want','Middle: why','End'],source:'The parts and the polite words: the letter in your Arabic book, page 19. There is no printed answer. Your own reason is the best one.'}
  ],
  later:{page:31,lines:['اكتب رسالة رسمية توجِّهها إلى المشرِف الطلابي، تشرح له مشكلة تواجه الطلاب بالفِناء المدرسي …'],mean:'en-ar09Later',

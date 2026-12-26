@@ -13,3 +13,11 @@ ss01FreshYes|Right, the Tropic of Cancer crosses south Egypt.
 ss01Means|The school asks what latitude circles are.
 ss01Strips|Write the answer in three short strips.
 ss01Later|The sheet asks for the biggest main latitude circle. Write its name.
+ss01Hour|The Earth turns fifteen degrees in one hour.
+ss01Match|A match starts at six in London, on line zero.
+ss01Thirty|Cairo is on line thirty.
+ss01Eight|That is two hours, so it is eight in Cairo.
+ss01City|A city is on line forty-five, east.
+ss01CityQ|London has six o'clock. What time is it there?
+ss01CityNo|Seven is only one step of fifteen. How many steps are there to forty-five?
+ss01CityYes|Yes. Three steps of fifteen, so it is three hours later: nine.

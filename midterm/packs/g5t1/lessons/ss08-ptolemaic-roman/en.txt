@@ -14,3 +14,5 @@ ss08Means1|The school asks what happened because of the battle of Actium.
 ss08Strips1|Two short strips. What ended, and what did Egypt become?
 ss08Means2|Now write why the Egyptians welcomed Alexander the Great.
 ss08Later|The Romans treated the Egyptians badly. What was the result?
+ss08Born|Alexander was born in Macedonia.
+ss08Built|After him, the Ptolemies built the lighthouse and the library of Alexandria.

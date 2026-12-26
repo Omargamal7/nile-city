@@ -8,7 +8,9 @@ const stage=L=>L.full(skyBg)+
  L.piece('lab1',box('0 0 560 300',lab1),[280,0,560,300],{shown:false})+
  L.piece('labs',box('0 0 560 300',timeLabels),[280,0,560,300],{shown:false})+
  L.piece('actium',box('0 0 560 300',actiumScene),[280,0,560,300],{shown:false})+
- L.piece('revolt',box('0 0 560 300',revoltScene),[280,0,560,300],{shown:false})
+ L.piece('revolt',box('0 0 560 300',revoltScene),[280,0,560,300],{shown:false})+
+ L.piece('born',box('0 0 560 300',bornScene),[280,0,560,300],{shown:false})+
+ L.piece('builtBy',box('0 0 560 300',builtScene),[280,0,560,300],{shown:false})
 
 lesson({id:'ss08',order:210,subject:'ss',title:'Why did rulers keep changing?',label:'مصر في عصري البطالمة والرومان',page:'ss6',
  cover:()=>box('0 0 560 300',skyBg+t1+t2+timeLine+t3+t4+lab1+timeLabels),
@@ -29,14 +31,23 @@ lesson({id:'ss08',order:210,subject:'ss',title:'Why did rulers keep changing?',l
     L.next();await ptolemies()
     L.lines(L.ar('بطليموس الأول')+'<p class="pkEn on">After Alexander died, Ptolemy I ruled Egypt.</p>')
     await L.play('ar-ss08Pt',{lead:200,tail:200})
+    L.next('What did they build?',built)
+   }))
+   // Book pages 59 and 60. The sheet asks where Alexander was born, page 4.
+   const built=()=>L.run(async()=>{
+    L.next();L.lines(L.ar('مقدونيا')+'<p class="pkEn on">Macedonia</p>');L.show('builtBy',0);L.show('born')
+    await L.play('en-ss08Born',{tail:200});await L.play('ar-ss08Mac',{say:'',tail:300})
+    L.lines(chips([['منارة الإسكندرية','the lighthouse of Alexandria'],['مكتبة الإسكندرية','the library of Alexandria']]));L.show('born',0);L.show('builtBy')
+    await L.play('en-ss08Built',{tail:300})
     L.next('Actium and the Romans',()=>L.run(async()=>{
+     L.show('builtBy',0)
      L.next();await romans()
      L.lines(L.ar('معركة أكتيوم البحرية')+'<p class="pkEn on">In 31 BC, Rome took over until 641 AD.</p>')
      await L.play('ar-ss08Act',{lead:200,tail:200})
      L.say('<b>Unfair rule brought change, again and again.</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await ptolemies();await romans()}))
     }))
-   }))
+   })
    L.say('Four pictures are missing. Who came first?')
   },
   async use(L){

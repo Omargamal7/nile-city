@@ -13,3 +13,12 @@ ar04Means|The headteacher honoured the teachers. Explain the underlined word.
 ar04Means2|The teachers read what the two letters said. Explain the underlined word.
 ar04Strips|Three small parts: its job, its sign, and why.
 ar04Later|I saw some people at the building site. Write a plural that fits, and say why it ends that way.
+ar04Two2|Exactly two letters: the word ends with the sound ayni.
+ar04Many|Three players or more: the word ends with the sound eena.
+ar04BothYaa|Both have the letter yaa.
+ar04Workers|How many workers got a reward?
+ar04WorkersNo|Listen to the end of the word. Ayni means two. Eena means many.
+ar04SignAll|Something is done to the last word in each sentence.
+ar04Sign|Which sign does it get?
+ar04SignTop|This word has no extra letters at the end. So the small line stays on top.
+ar04SignYaa|Look at the letter before the last one. It is a yaa, and here the yaa is the sign.

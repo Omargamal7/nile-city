@@ -29,3 +29,6 @@
 - Ministry book p. 17 calls the Eastern Desert peak `جبل شايب البنات`, while the printed key p. 7 calls it `جبل الشايب`.
 - All Arabic words lack vowel marks in their sources. They were added for the recordings; an adult must listen.
 - Block cross-section is simplified and not to scale. Not tested on a real phone or with the child.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+New step 3, low land: the book asks why people live in Siwa and not in Qattara (page 17); the reason, water under the ground and farming, stands on page 16. `المياه الجوفية` (no vowel marks) is the book's word.

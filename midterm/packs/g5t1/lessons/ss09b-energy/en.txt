@@ -13,3 +13,5 @@ ss09bFreshYes|Yes. Oil and natural gas are non-renewable.
 ss09bMeans|The school asks why energy from the sun and the wind is important.
 ss09bStrips|Three short strips. Think of the smoke, and of what runs out.
 ss09bLater|Write one example of renewable energy, and one example of non-renewable energy.
+ss09bZaf|The Zaafarana station makes electricity from wind.
+ss09bGov|It is in the Red Sea governorate.

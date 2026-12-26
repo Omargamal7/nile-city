@@ -131,7 +131,7 @@ A whole player, front view, with the joints as points: shoulders, elbows, wrists
 
 A body outline with brain, heart and lungs, and the bones that cover them.
 
-**Status:** ready · **Lessons:** sc12, sc13
+**Status:** done · **Lessons:** sc12, sc13
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -179,7 +179,7 @@ A body outline with brain, heart and lungs, and the bones that cover them.
 
 A player from the side with the backbone visible.
 
-**Status:** ready · **Lessons:** sc13
+**Status:** done · **Lessons:** sc13
 
 | State | The complete picture |
 |---|---|
@@ -288,7 +288,7 @@ A camel on soft desert sand, with a close view of one foot and of the hump.
 
 A bean seed, large, and the young plant that comes out of it.
 
-**Status:** ready · **Lessons:** sc31
+**Status:** done · **Lessons:** sc31
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -406,7 +406,7 @@ One or two cups with seeds on cotton, seen from the side so that water, seeds an
 
 Two players in a running race on a pitch.
 
-**Status:** ready · **Lessons:** sc32
+**Status:** done · **Lessons:** sc32
 
 | State | The complete picture |
 |---|---|
@@ -799,7 +799,7 @@ A glass slide on a table, from the side.
 
 A school microscope from the side, and beside it the round view through it.
 
-**Status:** ready · **Lessons:** sc52a
+**Status:** drawing · **Lessons:** sc52a
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1307,7 +1307,7 @@ A fennec fox in the hot desert.
 
 A simple map of Egypt and what lies around it.
 
-**Status:** ready · **Lessons:** sc22, sc73, sc93
+**Status:** done · **Lessons:** sc22, sc73, sc93
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1345,7 +1345,7 @@ A simple map of Egypt and what lies around it.
 
 One or two skies over a pitch. A grid divides each sky into 8 equal parts.
 
-**Status:** ready · **Lessons:** sc81
+**Status:** done · **Lessons:** sc81
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1391,7 +1391,7 @@ One or two skies over a pitch. A grid divides each sky into 8 equal parts.
 
 A pitch with a wide sky. A cloud moves from west (left) to east (right), with W and E at the edges.
 
-**Status:** ready · **Lessons:** sc82
+**Status:** drawing · **Lessons:** sc82
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1450,7 +1450,7 @@ A pitch with a wide sky. A cloud moves from west (left) to east (right), with W 
 
 A satellite picture of Egypt from above, west on the left, with a small pitch on it. A small window shows the weather on the pitch.
 
-**Status:** ready · **Lessons:** sc83
+**Status:** drawing · **Lessons:** sc83
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1622,7 +1622,7 @@ One landscape: sea on one side, sky, mountains and land, a river back to the sea
 
 A place chart with a fixed decimal point and one digit in each column.
 
-**Status:** ready · **Lessons:** ma01, ma02, ma24
+**Status:** review · **Lessons:** ma01, ma02, ma24
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1726,7 +1726,7 @@ One whole block that can be cut into 10, 100 and 1,000 equal pieces.
 
 Whole blocks, tenth bars and small pieces on a table.
 
-**Status:** ready · **Lessons:** ma03, ma08
+**Status:** review · **Lessons:** ma03, ma08
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2110,7 +2110,7 @@ A number line with one or two jumpers.
 
 Two numbers that slide to friendly numbers near them, and the quick answer.
 
-**Status:** ready · **Lessons:** ma06, ma18, ma19, ma21, ma26b, ma27
+**Status:** review · **Lessons:** ma06, ma18, ma19, ma21, ma26b, ma27
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2753,7 +2753,7 @@ Two or three piles of things. Each thing gets the same amount.
 
 Things that are put on trays, into buses, or shared among children.
 
-**Status:** ready · **Lessons:** ma23, ma32
+**Status:** drawing · **Lessons:** ma23, ma32
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2852,7 +2852,7 @@ Two kinds of things that go into equal piles or teams.
 
 Loose balls in front of two goals and boxes with balls, and the maths line above.
 
-**Status:** ready · **Lessons:** ma33, ma34
+**Status:** drawing · **Lessons:** ma33, ma34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2999,7 +2999,7 @@ Bars of chocolate that are cut into equal pieces.
 
 A long bar that is filled with equal pieces.
 
-**Status:** ready · **Lessons:** ma32
+**Status:** drawing · **Lessons:** ma32
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3083,7 +3083,7 @@ A long wire that is shared into equal parts.
 
 One or two factor trees made of blocks.
 
-**Status:** ready · **Lessons:** ma13, ma14
+**Status:** review · **Lessons:** ma13, ma14
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3167,7 +3167,7 @@ Square tiles that form rectangles.
 
 Two rows of numbers.
 
-**Status:** ready · **Lessons:** ma14, ma15
+**Status:** review · **Lessons:** ma14, ma15
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3314,7 +3314,7 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 
 A long rectangle: its area and one side are known, the other side is looked for.
 
-**Status:** ready · **Lessons:** ma20
+**Status:** review · **Lessons:** ma20
 
 | Setting | Usual value | Means |
 |---|---|---|

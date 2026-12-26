@@ -1,70 +1,60 @@
 # Go on: Antigravity (Helium)
 
-`water-cycle` has passed both reviews and is in `main`. Now draw the rest of Weather, water and winter (`weather`): 9 scenes, in small batches. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`seed-cups` has passed both reviews and is in `main`. The outstanding scenes of Seeds and plants (`seeds`): 4 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
-| | |
-|---|---|
-| Repository | https://github.com/Omargamal7/nile-city |
-| Start from the updated `main` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` |
-| Branch for `weather` | `scenes/weather`, begun again from that commit |
-| **Draw now** | **`egypt-map` and `sky-eight`** (`weather`) |
-| Reviewed by | Claude. Every scene must pass |
+| Package | Branch | Minimum main base | Current/next batch | Reviewers |
+|---|---|---|---|---|
+| seeds | `scenes/seeds` | `52f63c2c24468c57feafa85f2494fd1042a609dc` | `two-plants` and `field` | Dot and Gemini |
 
-Your old branch is merged. Begin the same name again:
-```sh
-git fetch origin
-git checkout -B scenes/weather 8494ed8301f46ce90664dd0ceb2fe66e246d3470
-```
+Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
+Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Now, `weather`: `egypt-map` and `sky-eight`
+## Assigned/current next batch, `seeds`: `two-plants` and `field`
+Every scene must pass Dot and Gemini; continue only after Dot's go.
 
-### [`egypt-map`](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md#egypt-map)
+### [`two-plants`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#two-plants)
 
-A simple map of Egypt and what lies around it. 2 states, 3 movements, 3 different settings in the lessons.
+One or two young bean plants in pots on a sunny window or yard, with a ruler behind each. 10 states, 8 movements, 5 different settings in the lessons.
 
-**Lessons:** sc22, sc73, sc93. With this batch `sc93` comes into the game, so play it for real.
+**Lessons:** sc41, sc42. With this batch `sc41` and `sc42` come into the game, so play them for real.
 
 **Must be right:**
-- Ras Mohammed: south tip of Sinai. White Desert: Western Desert. Take the places from a real map.
-- The nile layer needs a view that reaches to Ethiopia.
+- Taller is not always healthier: the plant without sun is longer but thin and yellowish.
+- Do not show a pale plant getting green again. The book does not say how fast it does.
 
-### [`sky-eight`](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md#sky-eight)
+### [`field`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#field)
 
-One or two skies over a pitch. A grid divides each sky into 8 equal parts. 5 states, 4 movements, 7 different settings in the lessons.
+A field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients. 4 states, 2 movements, 2 different settings in the lessons.
 
-**Lessons:** sc81. With this batch `sc81` comes into the game, so play it for real.
-
-**Must be right:**
-- Only the rule of page M81. Rain or snow comes before any count.
-- `sky` never shows a number: nothing about cloud numbers is asked or marked.
+**Lessons:** sc42. With this batch `sc42` comes into the game, so play it for real.
 
 ## Then
-- `weather`: `cloud-watch` and `satellite`; then `lizard-year`, `stay-or-go` and `fox-ears`; then `cold-glass` and `desert-night`.
+- `seeds`: `seed-switches` and `tomb-seeds`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.
 2. Open one pull request into `main` for the batch, with a short plan, a silent recording of each scene at normal speed and what you tested in Chrome.
-3. Stop there. Claude reviews the exact commit. A new commit needs a new look.
-4. The owner of the project approves the merge. Then begin the branch again from the newest `main` and draw the next batch. No new brief is needed.
+3. Stop there. Every reviewer named for that package independently reviews the exact commit. A new commit needs a new look.
+4. Dot as integration coordinator can merge independently passed, conflict-free animation/registry batches with green checks under the owner's standing roadmap approval and verifies main after the merge. Animators never merge their own PRs. Start the next batch from newest main only on Dot's go.
 
 ## What the first reviews showed
 - **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.
 - **The last moment of a movement and the end state are the same picture.** With movement switched off, he sees only the first and the last one.
 - **The engine eases every list of frames once more,** over its whole time. A list with its own slow start and end runs through its middle much faster than planned: one swing of 2.6 s was over in 0.9 s. Measure what he really sees.
 - **Look at the middle of a movement too.** Nothing may leave the picture on the way, with every setting.
-- `water-cycle`: Move only what the step is about. In `norain` the cloud also drifts away, which looks like a second cause.
-- `water-cycle`: Rest a moment on each day of a calendar, so that he can see the change step by step.
-- `water-cycle`: Pale vapor signs are easy to miss on a phone. Check every faint thing at 360 pixels.
+- `seed-cups`: What he compares stays free in every setting. A box covered the lower corner of the list in just one of them, so look at all of them.
+- `seed-cups`: Draw what he compares large. At 360 pixels the first signs were about 10 wide; now they are about 17. What is equal is quiet, but still readable.
+- `seed-cups`: In a fair test everything is equal except one thing. Water means present or absent there, not how deep it stands.
 
-These are lessons for the next scenes. Leave `water-cycle` as it is, unless the owner asks for a change. Reviews: `water-cycle` by [Claude](https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624) and [Duet](https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905).
+These are lessons for the next scenes. Leave `seed-cups` as it is, unless the owner asks for a change. Reviews: `seed-cups` by [Claude](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250) and [Dot](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076744620).
 
 ## Read first
-- [scenes.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
-- [lessons.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
-- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/midterm/scenes/README.md): how a scene file works
-- [framework.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
+- [scenes.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
+- [lessons.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
+- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/main/midterm/scenes/README.md): how a scene file works
+- [framework.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
 
-The same files are in your branch. Where they speak of status or of a start that waits, this text is newer and right.
+Read current main for allocation and contracts; an active branch may contain an older registry snapshot. Preserve the branch work and recorded base.
 
 ## Your files, and no others
 For each scene of the batch one `.js` file and, if you need it, one `.css` file: `midterm/scenes/<scene>.js` and `midterm/scenes/<scene>.css`.
@@ -79,7 +69,11 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 - It works offline, by touch and by mouse, with every setting in the contract and with reduced motion.
 - If a fact is not in the contract or the lesson, ask in the pull request. Don't guess.
 
-## Not yet
-`flowers`: wait until the owner sends you the start for it. It begins with its own first scene, alone (`microscope`).
+## Separate first-scene assignments
+These packages still need their own pilot. Start only if Dot gives the go; never skip two independent passes and its merge.
+- `flowers`: `scenes/flowers`, minimum base `92aafb6ce6b3f9738e97ba48848eed2f75b04fab`; first scene `microscope`, reviewers Dot and GPT-6.2. Continuations: Dot.
 
-Don't merge, and don't push to `main`. The owner of the project approves every merge.
+## You also review
+Never your own scenes. Only take reviews that Dot assigns. You are one of the two independent reviewers of these first scenes: `life-line` (GPT-6.2), `estimate` (Dot). In `life`, `numbers` and `lines` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+
+Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; only Dot as integration coordinator can authorize separate, validated lesson wording, narration or game changes under the 05:09 Cairo delegation. Keep animation branches scene-only. Never claim audio was verified unless it was.

@@ -2,7 +2,7 @@
 
 The owner's production framework of 25 December 2026, complete, with its acceptance checklist. The owner decided the same day (18:11 Cairo) that the packages made of **scenes** and [`registry.json`](registry.json) are the only allocation. The framework first grouped lessons (S-A to S-D, M-A to M-E). Those groups are replaced and must not be used: 28 scenes serve more than one lesson, and some would have had two animators.
 
-**Nothing here starts any work.** An animator starts when the owner sends the brief. The owner gave out all nine packages on 25 December (19:18 Cairo). The first scenes of numbers, areas, stories, weather, seeds and body are merged since that night, so these six packages go on in batches. [status.md](status.md) shows who has which one.
+**Nothing here starts any work.** An animator starts when Dot assigns a package or next batch under the approved roadmap (26 December, 05:07 Cairo); no duplicate assignments. The owner gave out all nine packages on 25 December (19:18 Cairo). The first scenes of numbers, areas, stories, weather, seeds and body are merged since that night, so these six packages go on in batches. [status.md](status.md) shows who has which one.
 
 | Question | The one place that answers it |
 |---|---|
@@ -15,20 +15,20 @@ The owner's production framework of 25 December 2026, complete, with its accepta
 ## The rules that nobody skips
 `check.py` refuses a registry that breaks the first three.
 
-1. **One owner for each package, and nobody approves their own work.** Claude reviews every package except Stories continuation, for which the owner authorized Dot as central reviewer on 26 December 2026. Historical first-scene reviews remain unchanged. The first scene of each package has a second reviewer, Dot or Duet, never its own animator. Dot and Duet review every scene of each other, and may review others too. The owner's own report is not a review.
-2. **The hardest scene comes first, alone.** Each package names it (`first` in the registry, the reason in status.md). The owner draws that one scene and stops. Both reviewers check it ([review-checklist.md](review-checklist.md)). Only when both have passed it, and the links to both reviews stand under `reviews` in the registry, does the rest of the package begin. This holds for each package by itself: a pass for `water-cycle` opens weather, not flowers.
-3. **One base for a first scene:** the commit in `base`. A package whose first scene is merged goes on from the newer commit that its own entry in the registry names.
+1. **One owner for each package, and nobody approves their own work.** Two distinct independent reviewers must pass each first scene, and both must pass every subsequent scene in packages that have two continuation reviewers (seeds, life, numbers, areas, lines); other batches have one designated independent reviewer. The registry is authoritative. Historical first-scene reviews remain unchanged, but Claude and Duet receive no new assignments under this roadmap. The animator's own report is not a review.
+2. **The hardest scene comes first, alone.** Each package names it (`first` in the registry, the reason in status.md). The owner draws that one scene and stops. Both reviewers check it ([review-checklist.md](review-checklist.md)). Only after both pass, their links stand under `reviews`, the pilot has merged, and Dot assigns the next batch does the rest begin. This holds for each package by itself: a pass for `water-cycle` opens weather, not flowers.
+3. **Separate package bases:** each branch must contain the package's recorded minimum `base`. Advance the base only after a verified merged batch. Working packages may have different bases; preserve in-progress branch work.
 4. **Only your own files:** `midterm/scenes/<scene>.js` and `<scene>.css` of your package. No lesson, shared kit, engine, sound, built page or registry.
-5. **Nobody merges their own work, and nobody pushes to `main`.** The integration owner joins, the owner of the project decides.
+5. **Animators do not merge their PRs or push to `main`.** Under the 05:07 Cairo approved roadmap, only Dot acting as integration coordinator may merge independently passed, conflict-free animation/registry batches with green checks and verified post-merge tests. For Dot-authored animations, the two other designated reviewers must pass; Dot cannot count its own review. The owner's later delegation (26 December 05:09 Cairo) authorizes Dot alone as integration coordinator to approve and integrate separately scoped, validated lesson wording, narration and game improvements without routine approval waits. Those changes require their own PR and relevant independent/repository tests; never claim unverified audio, and escalate consequential uncertainty. Animator branches remain scene-only.
 
 ## Who does what
 | Role | Who | Does |
 |---|---|---|
-| Owner of the project | the owner | gives the go, chooses who draws, approves what is published |
-| Integration owner | Claude | keeps lessons, contracts, registry, shared kits, engine and build; gives out packages after the go; joins the pull requests |
+| Owner of the project | the owner | approves the roadmap and delegates routine validated integration decisions to Dot; final escalation for unclear or consequential changes |
+| Integration coordinator | Dot | assigns work, keeps contracts and registry current, checks independent passes, integrates validated green animation/registry PRs and separately scoped validated content, narration and game PRs, verifies post-merge builds |
 | Package owner | one tool or person for each package. It can change after a clean handover, never while two hold the same file | draws the scenes |
-| Central reviewer | Claude; Dot for Stories continuation | goes through every gate, with real browser tests |
-| Second reviewer | Dot or Duet, as the registry says | a look of their own at every gate, before reading the other review |
+| Designated independent reviewers | Dot, Gemini, Helium or GPT-6.2 as named in the registry | each independently checks every gate, on the exact commit, with real browser tests |
+| Second reviewer (where required) | a different named reviewer, never the animator | a look of their own at every gate, before reading the other review |
 
 Nobody starts because a proposal names him. Styles may differ from package to package.
 
@@ -40,13 +40,13 @@ Don't judge the size of a package by the number of lessons. Bodies, the microsco
 If a package seems to need something from another one, or a change in a shared file, write it in the pull request. Don't guess, and don't push a second helper of the same name: the build loads only `scienceKit.js`, `mathsKit.js` and the scene files.
 
 ## The way of one package
-1. **Claim.** The registry names owner, branch and base. Branch: `scenes/<package>`, from that commit (`areas` keeps `scenes/areas-dot`). When its pull request is merged, the branch begins again under the same name from the newest `main`.
+1. **Claim.** The registry names owner, branch and base. Branch: `scenes/<package>`, from that commit (`areas` keeps `scenes/areas-dot`). If the PR is still open, continue it; never reset or force-push unmerged work. After its pull request is merged, start the next assigned batch under the same package branch name from newest main containing its minimum base.
 2. **Plan the first scene.** A short plan or key pictures before any code: before, his tap, what causes what, after, and the case that must not happen. Say what a child understands with the sound off. Check the facts against the page that the contract names, above all anatomy and apparatus.
 3. **Build it.** Any technique: SVG, canvas, WebGL, rendered backgrounds. Everything offline, your own or allowed material, no brands, no names of children or schools.
 4. **Test it yourself and record it** (below). Open the pull request with the evidence.
-5. **First review, twice.** Claude and the second reviewer each post their own form in the pull request. What fails goes back with the steps to see it again, and both look at the changed commit. The integration owner enters both links in the registry.
-6. **The rest, in small batches** of two to four scenes: `batches` in the registry, readable in status.md. One pull request for each batch, with the same evidence and the reviewers in the registry. The next batch of a package begins after the merge of the one before. Scenes that complete a lesson or that several lessons share come early. No stop is needed for another setting of a scene that has passed.
-7. **Joining.** The integration owner checks that only allowed files changed, plays every lesson that is now complete, runs the whole test and merges only what the owner of the project has approved. Nothing merges by itself, also not after two passes. Then the scene is `done`.
+5. **First review, twice.** The two named independent reviewers each post their own form in the pull request. What fails goes back with the steps to see it again, and both look at the changed commit. The integration owner enters both links in the registry.
+6. **The rest, in small batches** of two to four scenes: `batches` in the registry, readable in status.md. One pull request for each batch, with the same evidence and the reviewers in the registry. The next batch of a package begins only after the merge of the one before and Dot's assignment. Scenes that complete a lesson or that several lessons share come early. No stop is needed for another setting of a scene that has passed.
+7. **Joining.** Dot checks the exact head's independent review evidence, allowed-file diff, conflict-free status and green checks, plays every newly complete lesson and runs the whole test. The approved roadmap authorizes Dot to merge qualifying animation/registry batches; no animator merges their own PR, and a pass alone does not merge. Verify main after each merge, then record the completed scenes as `done` and the next package base. Separate content, narration and game changes may be authorized only by Dot as coordinator under the 05:09 delegation; run relevant tests, verify the post-merge result and accurately report audio verification limitations.
 8. **The 410 short texts (`new-words.md`, approved on 26 December), the sound and the doors to the games** are separate work. No animator and no scene waits for them.
 
 ## Quality: the recipe, not a look
@@ -102,4 +102,4 @@ python3 midterm/qa/lessontest.py sc31 pictures          # plays it: right, wrong
 A green build is not a pass: a lesson whose scene is missing stays out without an error. If other scenes of the lesson are missing, play yours with a small lesson of your own that you don't commit. Don't commit built pages, `MANIFEST.csv` or pictures.
 
 ## What each animator gets
-A brief of its own in [briefs/](briefs/), made from the registry, with the base, the branch, the exact files and the first scene. The integration owner makes them; the owner of the project sends them. If a brief and the registry differ, the registry on `main` is right.
+A brief of its own in [briefs/](briefs/), made from the registry, with the base, the branch, the exact files and the first scene. Dot makes and sends them to the correct existing conversation or workspace. If a brief and the registry differ, the registry on `main` is right.

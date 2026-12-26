@@ -16,3 +16,7 @@ ss03dFreshNo|The sea is far away from Aswan.
 ss03dMeans|Look at the map. Number six is a climate region. Which one?
 ss03dStrips|One word is enough here.
 ss03dLater|Almost no rain. Which climate region is that?
+ss03dSnow|Snow falls on the top of Saint Catherine in winter, not in summer.
+ss03dHigh|Height makes it cool, but in summer it is still too warm for snow.
+ss03dRain|In the desert it can suddenly rain so hard that water rushes down the valleys.
+ss03dFlood|That is called a flood.

@@ -10,11 +10,11 @@ const stage=L=>L.full(space+earthBase)+
  L.piece('greenGlow',box('0 0 560 300',greenGlow),[280,0,560,300],{shown:false})+
  L.piece('cancerGlow',box('0 0 560 300',cancerGlow),[280,0,560,300],{shown:false})
 
-lesson({id:'ss01',order:201,subject:'ss',title:'Where is Egypt on the ball?',label:'موقع مصر الفلكي',page:'ss6',
+lesson({id:'ss01',order:201,subject:'ss',title:'Where is Egypt on the ball?',label:'موقع مصر الفلكي',page:'ss6',steps:4,
  cover:()=>box('0 0 560 300',space+earthBase+latLines+lonLines+pin),
- asks:{guess:'How to find a spot on the globe',big:'Biggest flat circle',stand:'Main standing line',south:'Ring across south Egypt'},
- names:{one:'Only flat lines',cancer:'Tropic of Cancer',eq:'Equator'},
- listen:'Flat rings shrink away from the Equator; standing lines run pole to pole from Greenwich.',
+ asks:{guess:'How to find a spot on the globe',big:'Biggest flat circle',stand:'Main standing line',south:'Ring across south Egypt',clock:'The time on line forty-five'},
+ names:{seven:'Seven',one:'Only flat lines',cancer:'Tropic of Cancer',eq:'Equator'},
+ listen:'Flat rings shrink away from the Equator; standing lines run pole to pole from Greenwich. Fifteen degrees to the east is one hour later.',
  screens:{
   async see(L){
    L.screen(1,stage(L));L.show('pin',1)
@@ -34,13 +34,32 @@ lesson({id:'ss01',order:201,subject:'ss',title:'Where is Egypt on the ball?',lab
      L.lines(L.ar('خطوط الطول')+'<p class="pkEn on">Standing lines from pole to pole. Main line: Greenwich.</p>')
      await L.play('ar-ss01Lon',{lead:200,tail:200})
      L.say('<b>Now you have a map grid!</b>')
-     L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await addLat();await addLon()}))
+     L.next('What are the lines good for? '+icon('next',19),()=>L.to('clock'),'Show again',()=>L.run(async()=>{await addLat();await addLon()}))
     }))
    }))
    L.say('Start with the flat rings across the ball.')
   },
+  // The match of book page 12, then a line of our own.
+  async clock(L){
+   L.screen(3,L.full(clockBase)+Object.entries(clocks).map(([k,v])=>L.piece(k,box('0 0 560 300',v),[280,0,560,300],{shown:false})).join(''))
+   const cairo=()=>L.run(async()=>{
+    L.next();for(const k in clocks)L.show(k,0)
+    await L.play('en-ss01Hour',{tail:300})
+    await L.play('en-ss01Match',{tail:300,before:()=>L.show('london')})
+    await L.play('en-ss01Thirty',{tail:300,before:()=>L.show('cairo')})
+    await L.play('en-ss01Eight',{tail:300,before:()=>L.show('seven'),cues:[[L.said('en-ss01Eight','eight'),()=>L.show('eight')]]})
+    L.next('Try another city '+icon('next',19),city,'Hear it again',cairo)
+   })
+   const city=async()=>{
+    L.next();for(const k of ['cairo','seven','eight'])L.show(k,0);L.show('city')
+    await L.choose('clock',L.buttons({nine:'Nine o’clock',seven:'Seven o’clock'}),'nine',{ask:['en-ss01City','en-ss01CityQ'],wrong:'en-ss01CityNo'})
+    for(const k of ['seven','eight','nine'])L.show(k);await L.play('en-ss01CityYes')
+    L.next('Use it '+icon('next',19),()=>L.to('use'))
+   }
+   cairo()
+  },
   async use(L){
-   L.screen(3,stage(L));L.show('lats',1);L.show('lons',1)
+   L.screen(4,stage(L));L.show('lats',1);L.show('lons',1)
    await L.choose('big',L.buttons({eq:'Equator <span lang="ar" dir="rtl">الاستواء</span>',cancer:'Cancer <span lang="ar" dir="rtl">السرطان</span>'}),'eq',{ask:'en-ss01Big',wrong:'en-ss01BigNo'})
    L.show('eqGlow',1);await L.play('en-ss01BigYes');L.show('eqGlow',0)
    await L.choose('stand',L.buttons({green:'Greenwich <span lang="ar" dir="rtl">جرينتش</span>',eq:'Equator <span lang="ar" dir="rtl">الاستواء</span>'}),'green',{ask:'en-ss01Stand',wrong:'en-ss01StandNo'})
@@ -48,7 +67,7 @@ lesson({id:'ss01',order:201,subject:'ss',title:'Where is Egypt on the ball?',lab
    L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){
-   L.screen(3,stage(L));L.show('lats',1);L.show('pin',1);L.show('cancerGlow',1)
+   L.screen(4,stage(L));L.show('lats',1);L.show('pin',1);L.show('cancerGlow',1)
    await L.choose('south',L.buttons({cancer:'<span lang="ar" dir="rtl">مدار السرطان</span>',green:'<span lang="ar" dir="rtl">جرينتش</span>'}),'cancer',{ask:'en-ss01Fresh',wrong:'en-ss01FreshNo'})
    await L.play('en-ss01FreshYes')
    L.next('The school question '+icon('next',19),()=>L.finish())

@@ -24,3 +24,6 @@
 - The map is simplified. The thermometers show warmer or cooler only, no degrees.
 - The sheet prints «اقليم مناخى» without hamza and dots. It is copied as printed.
 - I added the vowel marks for the recordings. An adult must listen.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+New step 3, two surprises. Snow on Saint Catherine in winter: book pages 22 and 25, sheet page 3, question 7 (`شتاءً`, not `صيفًا`). Sudden rain that comes as a flood: book page 27, `سيول`; `سيول غزيرة` stands in an exercise on page 28.

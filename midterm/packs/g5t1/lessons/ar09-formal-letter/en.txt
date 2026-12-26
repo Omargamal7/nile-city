@@ -20,3 +20,6 @@ ar09Wc|And the end. Please, thank you, his name, his class and the date.
 ar09Idea|You can borrow his words for your own letter. Which words open his idea?
 ar09IdeaNo|Those words are not for the idea. Look for the word that means “I suggest”. It comes after his reasons.
 ar09IdeaYes|Yes. After these words, you can write any idea of your own.
+ar09Plan|Now plan your own. Who is it for? What do you want? Why? What is your idea? Please, thank you, your name and the date.
+ar09Join|These words join your sentences.
+ar09Tick|Tick each part when you have written it.

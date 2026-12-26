@@ -7,6 +7,13 @@ U=os.getenv('NILE_URL','http://127.0.0.1:3000/');pics=sys.argv[1] if len(sys.arg
 def check(name,ok,more=''):
  global bad
  print('ok ' if ok else 'BAD',name,'' if ok else more,flush=True);bad+=not ok
+def wait_for_probe(frame,ms=5000):
+ # Sandboxed game frames disallow eval in their CSP. Poll direct CDP evaluation,
+ # like coretest.py, rather than Playwright's string-evaluating wait_for_function.
+ end=time.monotonic()+ms/1000
+ while not frame.evaluate("typeof club !== 'undefined' && !!club.probe?.id"):
+  if time.monotonic()>=end:raise AssertionError('waited too long for the game question')
+  frame.wait_for_timeout(100)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--disable-features=IsolateSandboxedIframes'])
  p=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce').new_page();p.set_default_timeout(5000);errors=[];ev=p.evaluate
@@ -21,11 +28,11 @@ with sync_playwright() as pw:
  ev("[...document.querySelectorAll('.ans')].find(b=>b.textContent==='11').click()");check('exam answer is marked',ev("revData().marks['sc1-0']")==1)
  ev('originalCity()');check('one subject in the games menu',p.locator('.port').count()==1);look('games')
  ev('showClub(3)');check('the game stands under Science',p.locator('.clubCard').count()==1 and 'المفعول' not in p.inner_text('.clubPage'));look('subject')
- p.click('.goStory');p.wait_for_selector('iframe');f=p.frames[-1];f.wait_for_function('club.probe.id');p.wait_for_timeout(1400)
+ p.click('.goStory');p.wait_for_selector('iframe');f=p.frames[-1];wait_for_probe(f);p.wait_for_timeout(1400)
  check('the game asks a question of the pack',f.evaluate('club.probe.id').startswith('sample-'));look('game')
  f.evaluate('club.probe.right[0].click()');p.wait_for_timeout(200)
  check('the first answer pays 5 coins',ev('clubBank.coins')==5,ev('clubBank.coins'));look('answer')
- ev("clearRoom();lessonStart('sc01','door')");p.click('.pkMenu button');p.wait_for_selector('.pkRoom iframe');f=p.frames[-1];f.wait_for_function('club.probe.id')
+ ev("clearRoom();lessonStart('sc01','door')");p.click('.pkMenu button');p.wait_for_selector('.pkRoom iframe');f=p.frames[-1];wait_for_probe(f)
  check('the lesson opens the game at its own questions',f.evaluate('club.part.items')==['sample-3','sample-1'] or f.evaluate('club.part.items')==['sample-1','sample-3'],f.evaluate('club.part.items'))
  for at in ('q1','day','menu'):ev(f"lessonStart('sc01','{at}')");look('lesson-'+at)
  # The English lesson without a school question: all its steps, one fresh case after a wrong tap, and the question for another day.

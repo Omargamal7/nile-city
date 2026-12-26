@@ -10,3 +10,5 @@ const plants=box('0 0 300 110',[40,110,180,250].map((x,i)=>plant(x,52+(i%2)*10,1
 const can=box('-6 -30 100 80',p('M0 0H44V38H0Z','#8a70ef')+p('M44 14 76-8M70-16 84 0','none',7)+p('M4 0Q22-26 40 0','none',5))
 const magazine=(x,y,c)=>g(x,y,p('M-30-22Q-14-30 0-20 14-30 30-22V20Q14 12 0 22-14 12-30 20Z','#fffdf4')+p('M0-20V22')+p('M-24-12-8-14M-24-2-8-4M8-14 24-12M8-4 24-2','none',3,c))
 const readers=box('0 0 420 220',girl(80,96,1.05)+girl(214,96,1.05)+girl(348,96,1.05)+magazine(80,132,'#fa684e')+magazine(214,132,'#28b9ab')+magazine(348,132,'#7552db'))
+const sheet=x=>g(x,150,p('M-26-20H26V18H-26Z','#fffdf4')+p('M-18-10H18M-18-1H18M-18 8H6','none',3,'#7a89a5'))
+const presenters=box('0 0 420 230',girl(110,96,1.05)+girl(310,96,1.05)+sheet(110)+sheet(310)+p('M10 172H410V224H10Z','#335c9b',4)+p('M0 162H420V180H0Z','#7fa6e8',4))
