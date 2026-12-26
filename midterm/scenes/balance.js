@@ -24,19 +24,38 @@ function blNum(tok){
  return Number.isFinite(v)?v:0;
 }
 
+const BL_EPS=1e-6;
+function blPositiveTrial(maxN){
+ const base=Math.max(1,maxN);
+ const v=base>=500?100:(base>=50?20:(base>=10?5:1));
+ return v>=1000?v.toLocaleString('en-US'):String(v);
+}
+function blTotalsWithBox(leftKnown,rightKnown,boxSide,val){
+ return {
+  L:leftKnown+(boxSide==='left'?val:0),
+  R:rightKnown+(boxSide==='right'?val:0)
+ };
+}
+function blTorque(leftTot,rightTot,mag){
+ const diff=rightTot-leftTot;
+ if(Math.abs(diff)<=BL_EPS)return 0;
+ return diff>0?mag:-mag;
+}
 function blNiceTrial(target,factor){
- if(target<=0)return factor<1?'0':String(factor>1?5:0);
+ if(target<=BL_EPS)return factor>1?'5':'';
  const raw=target*factor;
  if(target>=20){
   const step=target>=100?10:5;
   let v=Math.round(raw/step)*step;
-  if(Math.abs(v-target)<1e-6)v=factor<1?Math.max(0,target-step):target+step;
+  if(factor<1&&v>=target-BL_EPS)v=Math.max(0,target-step);
+  if(factor>1&&v<=target+BL_EPS)v=target+step;
   return v>=1000?v.toLocaleString('en-US'):String(v);
  }
  const dec=target<1?2:1;
  const p=Math.pow(10,dec);
  let v=Math.round(raw*p)/p;
- if(Math.abs(v-target)<1e-6)v=factor<1?Math.max(0,Math.round((target-1/p)*p)/p):Math.round((target+1/p)*p)/p;
+ if(factor<1&&v>=target-BL_EPS)v=Math.max(0,Math.round((target-1/p)*p)/p);
+ if(factor>1&&v<=target+BL_EPS)v=Math.round((target+1/p)*p)/p;
  return String(v);
 }
 
@@ -79,37 +98,36 @@ function blLayout(set){
  right.forEach((t,i)=>{if(!blIsNum(t)&&boxSide===null){boxSide='right';boxIdx=i;if(!names.length)boxName1=t;}});
  const boxName2=names[1]||boxName1;
 
- // Compute known sums and true tilt direction when box is empty
+ // Proportional weight sizing across all numeric values present
+ const allNums=[...left,...right].filter(blIsNum).map(blNum);
+ if(xVal&&blIsNum(xVal))allNums.push(blNum(xVal));
+ const maxN=Math.max(1,...allNums);
+
+ // Compute known sums and signed torque directly from actual visible left/right totals
  const sumKnown=arr=>arr.reduce((acc,t)=>acc+(blIsNum(t)?blNum(t):0),0);
  const leftKnown=sumKnown(left);
  const rightKnown=sumKnown(right);
  const xNum=xVal&&blIsNum(xVal)?blNum(xVal):Math.abs(rightKnown-leftKnown);
 
  // Positive angle = right side heavier (right pan down); Negative angle = left side heavier (left pan down)
- let tiltDeg=10;
- if(boxSide==='left'){
-  tiltDeg=rightKnown>=leftKnown?10:-10;
- }else if(boxSide==='right'){
-  tiltDeg=leftKnown>=rightKnown?-10:10;
- }else{
-  const diff=rightKnown-leftKnown;
-  tiltDeg=Math.abs(diff)<1e-6?0:(diff>0?10:-10);
- }
- // For fill animation trials
- const smallStr=xVal?blNiceTrial(xNum,0.52):'';
- const bigStr=xVal?blNiceTrial(xNum,1.48):'';
- const smallDeg=tiltDeg===0?5:(tiltDeg>0?4.5:-4.5);
- const bigDeg=tiltDeg===0?-5:(tiltDeg>0?-5.5:5.5);
+ const tInit=blTotalsWithBox(leftKnown,rightKnown,boxSide,0);
+ const tiltDeg=blTorque(tInit.L,tInit.R,10);
+ const tFinal=blTotalsWithBox(leftKnown,rightKnown,boxSide,xNum);
+ const finalDeg=blTorque(tFinal.L,tFinal.R,10);
 
- // Proportional weight sizing across all numeric values present
- const allNums=[...left,...right].filter(blIsNum).map(blNum);
- if(xVal&&blIsNum(xVal))allNums.push(blNum(xVal));
- const maxN=Math.max(1,...allNums);
+ // Fill animation trials: skip impossible smaller/negative trial when x === 0
+ const hasSmallTrial=xNum>BL_EPS;
+ const smallStr=hasSmallTrial&&xVal?blNiceTrial(xNum,0.52):'';
+ const bigStr=hasSmallTrial?(xVal?blNiceTrial(xNum,1.48):''):blPositiveTrial(maxN);
+ const tSmall=blTotalsWithBox(leftKnown,rightKnown,boxSide,smallStr?blNum(smallStr):0);
+ const tBig=blTotalsWithBox(leftKnown,rightKnown,boxSide,bigStr?blNum(bigStr):0);
+ const smallDeg=hasSmallTrial?blTorque(tSmall.L,tSmall.R,4.5):tiltDeg;
+ const bigDeg=blTorque(tBig.L,tBig.R,hasSmallTrial?5.5:6.5);
 
  const R=140,pivotX=280,pivotY=132,panY=196;
  return {
   left,right,hasRight,xVal,names,boxSide,boxIdx,boxName1,boxName2,
-  xNum,tiltDeg,smallStr,bigStr,smallDeg,bigDeg,maxN,
+  xNum,tiltDeg,finalDeg,hasSmallTrial,smallStr,bigStr,smallDeg,bigDeg,maxN,
   R,pivotX,pivotY,panY,leftX:pivotX-R,rightX:pivotX+R
  };
 }
@@ -225,7 +243,7 @@ function blStatic(set,mode,p){
   const eq=blDrawEqPill(blExprText(d.left),280,268,{stroke:'#63c4db',color:'#e7fbff'});
   return blDefs(p)+bg+line+wts.svg+eq;
  }
- const deg=(mode==='tilted')?d.tiltDeg:0;
+ const deg=(mode==='tilted')?d.tiltDeg:(mode==='level'?d.finalDeg:0);
  const sh=blPanShift(deg,d.R);
  const bm=mode==='renamed'?'name2':(mode==='tilted'?'name1':'val');
  const leftW=blDrawPanWeights(d.leftX,d.panY,d.left,'left',d,p,{boxMode:bm});
@@ -233,7 +251,7 @@ function blStatic(set,mode,p){
  const ped=
   '<rect x="218" y="220" width="124" height="14" rx="6" fill="url(#'+p+'post)" stroke="#10222f" stroke-width="2"/>'+
   '<rect x="272" y="132" width="16" height="90" rx="5" fill="url(#'+p+'post)" stroke="#10222f" stroke-width="2"/>'+
-  '<circle cx="280" cy="84" r="6" fill="'+(deg===0&&mode!=='covered'?'#7ef4c8':'#456478')+'" stroke="#0d202d" stroke-width="2"/>';
+  '<circle cx="280" cy="84" r="6" fill="'+(deg===0&&mode!=='covered'&&mode!=='tilted'?'#7ef4c8':'#456478')+'" stroke="#0d202d" stroke-width="2"/>';
  const beam=
   '<g transform="translate('+d.pivotX+','+d.pivotY+') rotate('+deg+')">'+
    '<rect x="'+(-d.R-6)+'" y="-6" width="'+(2*d.R+12)+'" height="12" rx="6" fill="url(#'+p+'beam)" stroke="#10222f" stroke-width="2"/>'+
@@ -456,7 +474,110 @@ scene('balance',{
     const s0=blPanShift(d.tiltDeg,d.R);
     const s1=blPanShift(d.smallDeg,d.R);
     const s2=blPanShift(d.bigDeg,d.R);
-    const s3=blPanShift(0,d.R);
+    const s3=blPanShift(d.finalDeg,d.R);
+    if(!d.hasSmallTrial){
+     // Zero solution: already level at outset; show one above-zero wrong trial tipping the box pan, then restore 0 to exact level.
+     const anims=[
+      [_q(L,'#balBeam'),blTimed([
+       [0,{transform:'rotate('+d.tiltDeg+'deg)'}],
+       [0.20,{transform:'rotate('+d.tiltDeg+'deg)'}],
+       [0.34,{transform:'rotate('+d.bigDeg+'deg)'}],
+       [0.50,{transform:'rotate('+d.bigDeg+'deg)'}],
+       [0.62,{transform:'rotate('+d.tiltDeg+'deg)'}],
+       [0.80,{transform:'rotate('+d.finalDeg+'deg)'}],
+       [1,{transform:'rotate('+d.finalDeg+'deg)'}]
+      ]),0,4800],
+      [_q(L,'#balPanL'),blTimed([
+       [0,{transform:s0.L}],
+       [0.20,{transform:s0.L}],
+       [0.34,{transform:s2.L}],
+       [0.50,{transform:s2.L}],
+       [0.62,{transform:s0.L}],
+       [0.80,{transform:s3.L}],
+       [1,{transform:s3.L}]
+      ]),0,4800],
+      [_q(L,'#balPanR'),blTimed([
+       [0,{transform:s0.R}],
+       [0.20,{transform:s0.R}],
+       [0.34,{transform:s2.R}],
+       [0.50,{transform:s2.R}],
+       [0.62,{transform:s0.R}],
+       [0.80,{transform:s3.R}],
+       [1,{transform:s3.R}]
+      ]),0,4800],
+      [_q(L,'#balDropSmall'),blTimed([
+       [0,{opacity:0,transform:'translate(0px,-16px)'}],
+       [1,{opacity:0,transform:'translate(0px,-16px)'}]
+      ]),0,4800],
+      [_q(L,'#balDropBig'),blTimed([
+       [0,{opacity:0,transform:'translate(0px,-16px)'}],
+       [0.08,{opacity:0,transform:'translate(0px,-16px)'}],
+       [0.12,{opacity:1,transform:'translate(0px,-10px)'}],
+       [0.22,{opacity:1,transform:'translate(0px,56px)'}],
+       [0.26,{opacity:0,transform:'translate(0px,74px)'}],
+       [1,{opacity:0,transform:'translate(0px,74px)'}]
+      ]),0,4800],
+      [_q(L,'#balDropRight'),blTimed([
+       [0,{opacity:0,transform:'translate(0px,-16px)'}],
+       [0.62,{opacity:0,transform:'translate(0px,-16px)'}],
+       [0.66,{opacity:1,transform:'translate(0px,-10px)'}],
+       [0.76,{opacity:1,transform:'translate(0px,56px)'}],
+       [0.80,{opacity:0,transform:'translate(0px,74px)'}],
+       [1,{opacity:0,transform:'translate(0px,74px)'}]
+      ]),0,4800],
+      [_q(L,'#balLevelDot'),blTimed([
+       [0,{opacity:0}],
+       [0.80,{opacity:0}],
+       [0.90,{opacity:1}],
+       [1,{opacity:1}]
+      ]),0,4800],
+      [_q(L,'#balEqTilted'),blTimed([
+       [0,{opacity:1}],
+       [0.78,{opacity:1}],
+       [0.86,{opacity:0}],
+       [1,{opacity:0}]
+      ]),0,4800],
+      [_q(L,'#balEqLevel'),blTimed([
+       [0,{opacity:0}],
+       [0.78,{opacity:0}],
+       [0.86,{opacity:1}],
+       [1,{opacity:1}]
+      ]),0,4800]
+     ];
+     if(_q(L,'#balBoxLblName1')){
+      anims.push(
+       [_q(L,'#balBoxLblName1'),blTimed([
+        [0,{opacity:1}],
+        [0.20,{opacity:1}],
+        [0.24,{opacity:0}],
+        [0.50,{opacity:0}],
+        [0.54,{opacity:1}],
+        [0.74,{opacity:1}],
+        [0.80,{opacity:d.xVal?0:1}],
+        [1,{opacity:d.xVal?0:1}]
+       ]),0,4800],
+       [_q(L,'#balBoxLblSmall'),blTimed([
+        [0,{opacity:0}],
+        [1,{opacity:0}]
+       ]),0,4800],
+       [_q(L,'#balBoxLblBig'),blTimed([
+        [0,{opacity:0}],
+        [0.20,{opacity:0}],
+        [0.24,{opacity:1}],
+        [0.50,{opacity:1}],
+        [0.54,{opacity:0}],
+        [1,{opacity:0}]
+       ]),0,4800],
+       [_q(L,'#balBoxLblVal'),blTimed([
+        [0,{opacity:0}],
+        [0.74,{opacity:0}],
+        [0.80,{opacity:d.xVal?1:0}],
+        [1,{opacity:d.xVal?1:0}]
+       ]),0,4800]
+      );
+     }
+     return anims;
+    }
     const anims=[
      // Beam swings: tilted -> small trial (not enough) -> big trial (too much) -> level
      [_q(L,'#balBeam'),blTimed([
@@ -468,8 +589,8 @@ scene('balance',{
       [0.56,{transform:'rotate('+d.bigDeg+'deg)'}],
       [0.66,{transform:'rotate('+d.bigDeg+'deg)'}],
       [0.74,{transform:'rotate('+d.tiltDeg+'deg)'}],
-      [0.86,{transform:'rotate(0deg)'}],
-      [1,{transform:'rotate(0deg)'}]
+      [0.86,{transform:'rotate('+d.finalDeg+'deg)'}],
+      [1,{transform:'rotate('+d.finalDeg+'deg)'}]
      ]),0,4800],
      [_q(L,'#balPanL'),blTimed([
       [0,{transform:s0.L}],
