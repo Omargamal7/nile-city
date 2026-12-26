@@ -7,7 +7,7 @@
  "scene": "life-line",
  "steps": [
   {"name": "guess", "at": "mixed", "ask": "Which photo comes first: a school child, a baby or a grandfather?", "choices": {"baby": "The baby", "child": "The school child", "grand": "The grandfather"}, "free": true, "next": "Let me see"},
-  {"name": "show", "tap": {"thing": "baby", "ask": "Tap the first picture."}, "do": "order", "say": "A baby needs its mother for everything. In childhood you walk, talk and go to school, and your bones and muscles get stronger."},
+  {"name": "show", "tap": {"thing": "baby", "ask": "Tap the baby."}, "do": "order", "say": "A baby needs its mother for everything. In childhood you walk, talk and go to school, and your bones and muscles get stronger."},
   {"name": "go1", "set": {"stage": "infancy"}, "do": "visit", "say": "Infancy starts at birth. Before that, the baby spent about nine months inside its mother."},
   {"name": "go2", "set": {"stage": "childhood"}, "do": "visit", "say": "Childhood is where you are now. You walk, you talk, you go to school."},
   {"name": "go3", "set": {"stage": "later"}, "do": "visit", "say": "After that come youth, adulthood and old age."},

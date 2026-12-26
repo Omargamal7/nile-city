@@ -7,7 +7,7 @@
  "scene": "luffa-bags",
  "steps": [
   {"name": "guess", "at": "bagged", "ask": "Two female flowers, both inside bags. We put pollen on one. Which one grows a fruit?", "choices": {"pollen": "The one with pollen", "without": "The one without pollen", "bothg": "Both"}, "free": true, "next": "Let me see"},
-  {"name": "show1", "tap": {"thing": "brush", "ask": "Tap the pollen to bring it."}, "do": "pollen", "say": "Pollen on the pistil is called pollination."},
+  {"name": "show1", "tap": {"thing": "brush", "ask": "Tap the brush to move the pollen."}, "do": "pollen", "say": "Pollen on the pistil is called pollination."},
   {"name": "show2", "do": "days", "say": "In the luffa, the base then becomes a fruit with seeds inside."},
   {"name": "go1", "tap": {"thing": "bag", "ask": "Tap the bag to put it on."}, "do": "bag", "say": "The bag keeps the bees out. So we decide which flower gets pollen."},
   {"name": "go2", "tap": {"thing": "bag", "ask": "Tap the bag to close it."}, "do": "close", "say": "Both flowers have a bag again. Only the pollen was different."},
