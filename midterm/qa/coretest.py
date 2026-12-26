@@ -62,6 +62,7 @@ with sync_playwright() as pw:
  with p.expect_download() as d:p.click('#commit')
  assert Path(d.value.path()).read_text()==text
  old='NC1-0 '+json.dumps(ev('data()'));Path('/tmp/nile-backup.txt').write_text(text)
+ same="()=>JSON.stringify([data(),shelf()])";expected=ev(same);p.context.close()
  q=fresh(1024,768);q.evaluate('transfer(true)');q.fill('#backup',text[:-9]);q.click('#commit');assert 'Nothing was changed' in q.inner_text('#cpmsg'),q.inner_text('#cpmsg')
  q.set_input_files('#backupFile','/tmp/nile-backup.txt');until(q,"document.querySelector('#commit').textContent.startsWith('Yes')");print(q.inner_text('#cpmsg'))
  good=json.loads(text.splitlines()[-1][6:])
@@ -86,7 +87,7 @@ with sync_playwright() as pw:
   assert 'Nothing was changed' in q.inner_text('#cpmsg'),q.inner_text('#cpmsg')
   assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before
  q.evaluate('transfer(true)');q.set_input_files('#backupFile','/tmp/nile-backup.txt');until(q,"document.querySelector('#commit').textContent.startsWith('Yes')");q.click('#commit')
- same="()=>JSON.stringify([data(),shelf()])";assert q.evaluate(same)==ev(same);q.reload(timeout=60000);assert q.evaluate(same)==ev(same)
+ assert q.evaluate(same)==expected;q.reload(timeout=60000);assert q.evaluate(same)==expected
  q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==json.loads(text.splitlines()[-1][6:])['all']['house']['coins']
  print('core games, framed game, lesson round and backup: ok')
  b.close()
