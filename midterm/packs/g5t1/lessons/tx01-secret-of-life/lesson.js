@@ -18,6 +18,9 @@ course({id:'tx01',order:111,title:'What does the river ask us?',label:'سِرُ�
   ask:'en-tx01Use',buttons:{bin:'Put it in the bin',shout:'Leave it, the Nile is big'},right:'bin',wrong:'en-tx01UseNo',yes:'en-tx01UseYes',oops:L=>at(L,'wrap',150,44),
   move:L=>[go(L,'wrap',[0,0],[-172,-52],200,1300)],cues:[[1300,L=>at(L,'wrap',-172,-52)]]},
  fresh:{stage:L=>L.full(tap(false))+layer(L,'run',tap(true)),ask:'en-tx01Fresh',buttons:{off:'Turn off the tap',big:'Let it run, there is a whole river'},right:'off',wrong:'en-tx01FreshNo',yes:'en-tx01FreshYes',cues:[[300,L=>L.show('run',0)]]},
+ // Source-anchored Nile Newsroom evidence practice; school prompts and voice remain unchanged.
+ practiceLabel:'Practice in Nile Newsroom',
+ games:[{game:'mine',items:["tx01-nile-both","tx01-nile-pollution"],label:'Nile Newsroom'}],
  school:[
   {page:13,lines:['ما أهمية نهر النيل للمِصريِّين؟'],hear:'ar-tx01Q1',mean:'en-tx01Means1',intro:'en-tx01Strips',strips:[['نشرب من مائه،','we drink its water','ar-tx01A'],['ونسقي به الزرع الذي نأكل منه.','and with it we water the plants that we eat','ar-tx01B']],names:['To drink','To eat'],source:'There is no printed answer. This is one good answer, from the text in your Arabic book, page 146.'},
   {page:2,lines:['ما التهديد الذي يواجه نهر النيل؟'],hear:'ar-tx01Q2',mean:'en-tx01Means2',strips:[['يُهَدِّدُ نهرَ النيل التلوّثُ','pollution threatens the Nile','ar-tx01C'],['بسبب المخلّفات التي يُلقيها بعض الناس في مياهه.','because of the waste that some people throw into its water','ar-tx01D']],names:['The danger','Its cause'],source:'There is no printed answer. This is one good answer, from the text in your Arabic book, page 146.'}

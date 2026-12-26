@@ -663,7 +663,7 @@ function shuffled(id, all) {
 }
 function partSteps(id) {
   const want = club.part && club.part.items;
-  if (!want) return id==='mine' ? ENGINES[id].steps.filter(st=>S.runs[id]?.mode==='workshop' ? st.k==='workshop' : S.runs[id]?.mode==='whenwhere' ? st.k==='whenwhere' : !['workshop','whenwhere'].includes(st.k)) : ENGINES[id].steps;
+  if (!want) return id==='mine' ? ENGINES[id].steps.filter(st=>!st.lessonOnly&&(S.runs[id]?.mode==='workshop' ? st.k==='workshop' : S.runs[id]?.mode==='whenwhere' ? st.k==='whenwhere' : !['workshop','whenwhere'].includes(st.k))) : ENGINES[id].steps;
   const has = x => want.includes(x);
   return ENGINES[id].steps.filter(st => (st.items || []).some(it => has(it.id)) || has(st.k) || id === 'kit' && st.k === 'intro' || st.k === 'mine' && has('map-' + st.m.id));
 }
@@ -802,7 +802,7 @@ function renderEnd(host) {
   const missed = vals.filter(v => !v.first).map(v => v.label).filter(Boolean);
   if (!run.fin) {
     run.fin = true;
-    const record = id==='mine' && all.length && all.every(x=>x.id.startsWith('message-')) ? 'mineWorkshop' : id==='mine' && all.length && all.every(x=>x.id.startsWith('ar06-')) ? 'mineWhenWhere' : id;
+    const record = id==='mine' && all.length && all.every(x=>x.id.startsWith('message-')) ? 'mineWorkshop' : id==='mine' && all.length && all.every(x=>x.id.startsWith('ar06-')) ? 'mineWhenWhere' : id==='mine' && all.length && all.every(x=>/^tx0[12]-/.test(x.id)) ? 'mineReading' : id;
     const old = S.games[record] || {};
     S.games[record] = { game: id, done: true, first, total: all.length, ms: Object.fromEntries(stats.map(s => [s.id, s.state === 'got' ? 'got' : 'prac'])),
       miss: missed, at: Date.now(), plays: (old.plays || 0) + 1 };
@@ -1414,16 +1414,99 @@ ENGINES.mine = (() => {
       prompt:'What does the word محتواهما refer to in this clue?', claims:['The content of the two letters','The names of two farmers','The manager’s two gifts'], right:0,
       why:'قرأ المعلِّمون محتواهما بعناية، the teachers read their content carefully. هما refers back to the two letters.'}
   ];
-  NEWS.forEach((j,n)=>steps.push({k:'news',li:j.li,n,items:[{id:'news-'+n,ms:'m5'}]}));
+  // Lesson-only, exact Arabic excerpts copied from TX01/TX02 approved ar.txt (S1–S3); no new Arabic wording.
+  NEWS.push(...[
+  {
+    "name": "What does the river ask us?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 146 (PDF p. 147)",
+    "clues": [
+      "يَسْقِي الْمِصْرِيِّينَ، وَيَرْوِي حُقُولَهُمْ.",
+      "بِالتَّلَوُّثِ مِنَ الْمُخَلَّفَاتِ.",
+      "أَصْدِقَاءَ لِلنِّيلِ."
+    ],
+    "id": "tx01-nile-both",
+    "q": "Find the clue that tells us who benefits from the Nile.",
+    "evidence": 0,
+    "prompt": "Publish only what this evidence tells you.",
+    "claims": [
+      "The Nile supplies drinking water and waters the fields",
+      "Only farmers need water from the Nile",
+      "The Nile supplies drinking water but not crops"
+    ],
+    "right": 0,
+    "why": "Read both parts: the first says the Nile gives Egyptians water to drink; the second says it waters their fields. Both matter."
+  },
+  {
+    "name": "What does the river ask us?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 146 (PDF p. 147)",
+    "clues": [
+      "يَسْقِي الْمِصْرِيِّينَ، وَيَرْوِي حُقُولَهُمْ.",
+      "بِالتَّلَوُّثِ مِنَ الْمُخَلَّفَاتِ.",
+      "أَصْدِقَاءَ لِلنِّيلِ."
+    ],
+    "id": "tx01-nile-pollution",
+    "q": "Find the clue naming the danger that threatens the Nile.",
+    "evidence": 1,
+    "prompt": "Which headline is supported by this evidence?",
+    "claims": [
+      "The river is threatened by pollution from waste",
+      "Watering fields is the danger named here",
+      "People drinking water are the danger named here"
+    ],
+    "right": 0,
+    "why": "The clue names pollution from waste. Water for drinking and fields is a benefit, not the danger named in this line."
+  },
+  {
+    "name": "I kept the river clean",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 10 (PDF p. 11)",
+    "clues": [
+      "لَمْ أُلَوِّثْ مَاءَ النَّهْرِ.",
+      "لَمْ أَمْنَعِ الْفَيَضَانَ فِي مَوْسِمِهِ.",
+      "أَعْطَيْتُ الْخُبْزَ لِلْجَوْعَى، وَأَعْطَيْتُ الْمَاءَ لِلْعَطْشَى."
+    ],
+    "id": "tx02-nile-negation",
+    "q": "Find the clue about whether the ancient Egyptian polluted the river.",
+    "evidence": 0,
+    "prompt": "Read the small word carefully. What can we report?",
+    "claims": [
+      "He says he did not pollute the river",
+      "He admits that he polluted the river",
+      "He says that he stopped the flood"
+    ],
+    "right": 0,
+    "why": "The negative word at the beginning says what he did not do. It changes the whole meaning: he says he did not make the water dirty."
+  },
+  {
+    "name": "I kept the river clean",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 10 (PDF p. 11)",
+    "clues": [
+      "لَمْ أُلَوِّثْ مَاءَ النَّهْرِ.",
+      "لَمْ أَمْنَعِ الْفَيَضَانَ فِي مَوْسِمِهِ.",
+      "أَعْطَيْتُ الْخُبْزَ لِلْجَوْعَى، وَأَعْطَيْتُ الْمَاءَ لِلْعَطْشَى."
+    ],
+    "id": "tx02-nile-kindness",
+    "q": "Find the strongest evidence that he helped people in need.",
+    "evidence": 2,
+    "prompt": "Publish the report that the two parts of this clue support.",
+    "claims": [
+      "He helped both hungry and thirsty people",
+      "He helped thirsty people but gave no food",
+      "He asked other people to give him bread"
+    ],
+    "right": 0,
+    "why": "He gives bread to hungry people and water to thirsty people. Both actions support the idea that he was generous and kind."
+  }
+]);
+  NEWS.forEach((j,n)=>steps.push({k:'news',li:j.li,n,lessonOnly:!!j.id,items:[{id:j.id||'news-'+n,ms:'m5'}]}));
   function newsroom(st,host,run) {
-    const n=st.n,j=NEWS[n],L=MINE.levels[j.li],id='news-'+n;
+    const n=st.n,j=NEWS[n],L=j.clues?j:MINE.levels[j.li],id=j.id||'news-'+n,round=stepsOf('mine').filter(x=>x.k==='news'),storyNo=round.findIndex(x=>x.n===n)+1;
     const sub=run.x.sub||(run.x.sub={phase:0,w:0}), done=!!run.items[id];
-    const quote=k=>L.words.slice(j.ranges[k][0],j.ranges[k][1]+1).join(' ');
+    const quote=k=>j.clues?j.clues[k]:L.words.slice(j.ranges[k][0],j.ranges[k][1]+1).join(' ');
     const picked=sub.phase||done, stage=picked?1:0;
-    const order=mix((stage?j.claims:j.ranges).map((_,k)=>k),'news-'+n+'-'+stage);
-    host.innerHTML='<div class="job newsroom"><p class="lab">📰 Nile Newsroom · Story '+(n+1)+' of '+NEWS.length+'</p>'+
+    const order=mix((stage?j.claims:j.clues||j.ranges).map((_,k)=>k),id+'-'+stage);
+    host.innerHTML='<div class="job newsroom"><p class="lab">📰 Nile Newsroom · Story '+storyNo+' of '+round.length+'</p>'+
       '<div class="news-paper"><strong>'+esc(L.name)+'</strong><small>'+esc(L.src)+'</small>'+
-      (picked?'<div class="news-quote" lang="ar" dir="rtl">'+esc(quote(j.evidence))+'</div>':'<p>Read the three clues from the original passage.</p>')+'</div>'+
+      (picked?'<div class="news-quote" lang="ar" dir="rtl">'+esc(quote(j.evidence))+'</div>':'<p>Read the three clues from '+(j.clues?'this lesson’s excerpt.':'the original passage.')+'</p>')+'</div>'+
       '<p class="q">'+esc(stage?j.prompt:j.q)+'</p><div class="news-options">'+
       order.map(k=>'<button class="opt" type="button" data-k="'+k+'"'+(!stage?' lang="ar" dir="rtl"':'')+'>'+esc(stage?j.claims[k]:quote(k))+'</button>').join('')+
       '</div><div class="fb" role="status" aria-live="polite"></div></div>';
@@ -1433,7 +1516,7 @@ ENGINES.mine = (() => {
       $('.news-paper',box).classList.add('published');
       $('.news-paper',box).insertAdjacentHTML('beforeend','<div class="news-headline"><small>VERIFIED REPORT</small>'+esc(j.claims[j.right])+'</div>');
       fb.className='fb good';fb.innerHTML='<b>Published!</b> '+T(j.why);
-      addNext(box,null,n===NEWS.length-1?'Finish':'Next story');
+      addNext(box,null,storyNo===round.length?'Finish':'Next story');
     };
     if(done){publish();return;}
     const probe={right:bs.filter(good),wrong:bs.filter(b=>!good(b)),see:[$('.news-paper',box),$('.q',box)]};
