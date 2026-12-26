@@ -2,7 +2,7 @@
 
 The owner's production framework of 25 December 2026, complete, with its acceptance checklist. The owner decided the same day (18:11 Cairo) that the packages made of **scenes** and [`registry.json`](registry.json) are the only allocation. The framework first grouped lessons (S-A to S-D, M-A to M-E). Those groups are replaced and must not be used: 28 scenes serve more than one lesson, and some would have had two animators.
 
-**Nothing here starts any work.** An animator starts when the owner sends the brief. The owner gave out all nine packages on 25 December (19:18 Cairo). The first scenes of numbers, areas, stories, weather and seeds are merged since that night, so these five packages go on in batches. [status.md](status.md) shows who has which one.
+**Nothing here starts any work.** An animator starts when the owner sends the brief. The owner gave out all nine packages on 25 December (19:18 Cairo). The first scenes of numbers, areas, stories, weather, seeds and body are merged since that night, so these six packages go on in batches. [status.md](status.md) shows who has which one.
 
 | Question | The one place that answers it |
 |---|---|

@@ -8,7 +8,7 @@ Made by `check.py write` from `registry.json`. Do not edit here. How to work wit
 
 A bare arm from the side with bones, elbow and two muscles: the inner one (front of the upper arm) and the outer one (back).
 
-**Status:** review · **Lessons:** sc11
+**Status:** done · **Lessons:** sc11
 
 | Setting | Usual value | Means |
 |---|---|---|
