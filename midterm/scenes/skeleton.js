@@ -22,9 +22,9 @@
  const ids=['body','outline','brain','spine','lungs','heart','skull','ribs','arms','legs','impact','ball',...Array.from({length:7},(_,i)=>'beam'+i),'tapSkull','tapRibs'];
  const boneIds=['skull','ribs','spine','arms','legs'];
  const parked={skull:T(-156,15),ribs:T(152,3),spine:T(-130,10),arms:T(0,-24),legs:T(0,0)};
- const hit=(s)=>s.ball==='head'?{x:334,y:52}:{x:330,y:139};
+ const hit=(s)=>s.ball==='head'?{x:334,y:52}:{x:338,y:139};
  function pose(s,k){let p=Object.fromEntries(ids.map(id=>[id,{opacity:0,transform:T()}]));let put=(id,o=1,transform=T())=>p[id]={opacity:o,transform};
-  put('body',1,k==='breath'?T(-165,-102,1.6):k==='building'?T(-130,4,.96):T());
+  put('body',1,k==='breath'?T(-165,-102,1.6):k==='building'?T(-130,4,.96):['outline','skull'].includes(k)?'translate(280px,190px) rotate(-6deg) translate(-280px,-190px)':T());
   if(k!=='parts'){for(let id of ['outline','brain','lungs','heart'])put(id);}
   if(k==='outline'&&s.ball==='none')put('skull',1,parked.skull);
   if(k==='skull'){put('skull');put('ribs',1,parked.ribs)}
@@ -44,11 +44,11 @@
  const spec={skull:['outline','skull',2200],ribs:['skull','standing',3800],breathe:['standing','breath',3200],join:['parts','standing',3600],frame:['standing','building',3200],shield:['outline','shielded',3400]};
  function motion(L,s,name){let [from,to,ms]=spec[name],a=pose(s,from),b=pose(s,to),frames={};for(let id of ids)frames[id]=[{...a[id],offset:0}];const mark=(id,t,v)=>frames[id].push({...v,offset:easeOffset(t)});const move=(id,start,end)=>{mark(id,start,a[id]);mark(id,end,b[id])};const show=(id,start,end)=>{mark(id,start,a[id]);mark(id,end,b[id])};
   if(name==='skull'){move('skull',.08,.83);show('ribs',.82,.98)}
-  if(name==='ribs'){move('ribs',.05,.44);for(let [i,id] of ['spine','arms','legs'].entries())show(id,.45+i*.12,.64+i*.12)}
+  if(name==='ribs'){move('ribs',.05,.42);for(let [i,id] of ['spine','arms','legs'].entries()){let start=.43+i*.08;mark(id,start,{opacity:0,transform:parked[id]});mark(id,start+.06,{opacity:1,transform:parked[id]});mark(id,start+.30,b[id])}move('body',.70,.94)}
   if(name==='breathe'){move('body',.04,.34);for(let id of ['ribs','lungs']){mark(id,.34,a[id]);mark(id,.60,{opacity:1,transform:`translate(${id==='ribs'?-14:-11}px,${id==='ribs'?-7:-4}px) scale(${id==='ribs'?1.05:1.04})`});mark(id,.91,b[id])}}
   if(name==='join'){for(let [i,id] of boneIds.entries())move(id,.05+i*.1,.54+i*.09);for(let id of ['outline','brain','lungs','heart'])show(id,.65,.97)}
   if(name==='frame'){move('body',.03,.29);for(let i=0;i<7;i++)show('beam'+i,.30+i*.083,.38+i*.083)}
-  if(name==='shield'){for(let id of boneIds)show(id,.04,.32);if(s.ball!=='none'){let h=hit(s);mark('ball',.34,a.ball);mark('ball',.58,{opacity:1,transform:T(h.x,h.y)});mark('ball',.92,b.ball)}show('impact',.58,.68)}
+  if(name==='shield'){move('body',.04,.32);for(let id of boneIds)show(id,.04,.32);if(s.ball!=='none'){let h=hit(s);mark('ball',.34,a.ball);mark('ball',.58,{opacity:1,transform:T(h.x,h.y)});mark('ball',.92,b.ball)}show('impact',.58,.68)}
   for(let id of ids){frames[id].push({...b[id],offset:1});frames[id].sort((x,y)=>x.offset-y.offset)}return ids.map(id=>[el(L,id),frames[id],0,ms]);}
  const svg=(s)=>`<svg viewBox="0 0 560 300" aria-hidden="true"><g stroke="none">${art(s)}</g></svg>`;
  const button='<svg viewBox="0 0 92 92" aria-hidden="true"><rect width="92" height="92" fill="transparent" stroke="none"/></svg>';
