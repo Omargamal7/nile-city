@@ -25,7 +25,7 @@ function pcTitle(d,p){
  // spoken place names are shown at readable size in the matching value cards.
  if(d.dense){const unit=p>=3?pcVal('1',p-3)+'k':pcVal('1',p);
   const fit=unit.length*13>d.step*.86?`textLength="${d.step*.86}" lengthAdjust="spacingAndGlyphs"`:'';
-  return '<title>'+pcEsc(d.head(p))+'</title>'+pcLabel(d.x(p),49,unit,21,'#d0e8f0',fit);
+  return '<title>'+pcEsc(d.head(p))+'</title>'+pcLabel(d.x(p),49,unit,21,'#d0e8f0',fit+' data-fit="'+d.step*.86+'"');
  }
  const name=d.head(p).split(' '),lines=name.length>1?name:[name[0]],size=Math.min(19,d.step/(Math.max(...lines.map(w=>w.length))*0.57+1.0));
  return lines.map((w,i)=>pcLabel(d.x(p),name.length>1?37+i*18:47,w,size,'#b8dbe8')).join('');
@@ -42,8 +42,8 @@ const pcDenseNameSize=(title,numeric)=>Math.min(21,(232-numeric.length*12)/(titl
 function pcDenseCard(i,title,numeric,attrs={}){
  const c=pcCard(i),size=pcDenseNameSize(title,numeric);
  return pcBox(c.x,c.y,c.w,c.h,'#17394a','#58909f',6)+
- pcCardText(c.x+8,c.y+21,title,size,'start','#bfe7e7',attrs.name||'')+
- pcCardText(c.x+c.w-8,c.y+21,numeric,20,'end','#fcf4de',attrs.value||'');
+ pcCardText(c.x+8,c.y+21,title,size,'start','#bfe7e7',(attrs.name||'')+' data-fit="148"')+
+ pcCardText(c.x+c.w-8,c.y+21,numeric,20,'end','#fcf4de',(attrs.value||'')+' data-fit="78"');
 }
 function pcArt(p,d,s,cover=false){
  const chip=(x,n,zero=false)=>PC.chip(p,x,d.dense?76:82,d.step-9,64,n,zero?'blue':'gold');
@@ -66,9 +66,9 @@ function pcArt(p,d,s,cover=false){
   const x=d.x(t.p+d.by),old=pcVal(t.d,t.p),now=pcVal(t.d,t.p+d.by);
   const sz=Math.min(17,d.step/(Math.max(old.length,now.length)*.66+1));
   if(d.dense){const c=pcCard(cardPlaces.indexOf(t.p));return pcGroup('history'+t.i,pcBox(c.x,c.y,c.w,c.h,'#193b43','#64bda9',6)+
-    pcCardText(c.x+10,c.y+21,old,20,'start','#9bc8ce')+pcLabel(c.x+c.w/2,c.y+21,'→',19,'#c4e8d6')+pcCardText(c.x+c.w-10,c.y+21,now,20,'end','#b6ffd1'))}
-  return pcGroup('history'+t.i,pcBox(x-d.step*.44,154,d.step*.88,46,'#193b43','#64bda9',7)+pcLabel(x,170,old,sz,'#9bc8ce')+
-    pcLabel(x,185,'↓',12,'#c4e8d6')+pcLabel(x,197,now,sz,'#b6ffd1'));
+    pcCardText(c.x+10,c.y+21,old,20,'start','#9bc8ce','data-fit="100"')+pcLabel(c.x+c.w/2,c.y+21,'→',19,'#c4e8d6')+pcCardText(c.x+c.w-10,c.y+21,now,20,'end','#b6ffd1','data-fit="100"'))}
+  return pcGroup('history'+t.i,pcBox(x-d.step*.44,147,d.step*.88,60,'#193b43','#64bda9',7)+pcLabel(x,166,old,17,'#9bc8ce',`data-history-old="" data-fit="${d.step*.82}"`)+
+    `<path data-history-arrow="" d="M${x} 174v6m-3 -3 3 3 3 -3" fill="none" stroke="#c4e8d6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`+pcLabel(x,201,now,17,'#b6ffd1',`data-history-new="" data-fit="${d.step*.82}"`));
  }).join('');
  const pointer=d.dense?pcGroup('count',pcBox(421,272,108,19,'#0e2636','#76bbcd',6)+
   `<text data-count x="475" y="286" font-family="system-ui,sans-serif" font-size="17" font-weight="800" text-anchor="middle" stroke="none" fill="#d5f5ff">0 / ${d.n}</text>`):pcGroup('count',pcBox(423,216,100,65,'#0e2636','#76bbcd',12)+
@@ -78,12 +78,34 @@ function pcArt(p,d,s,cover=false){
   pcLabel(280,252,s.key,Math.min(29,100/(String(s.key).length*.6+.5)),'#ffffff'));
  return '<g stroke="none">'+PC.board(p)+headers+track+prompts+zeros+worth+pointer+key+'</g>';
 }
+// Each dense card has an independent name column and numeric column with
+// a reserved gap. Measure the browser's actual glyph widths (including
+// different system fonts), and only compress horizontally when necessary.
+function pcFitText(e){
+ if(!e||!e.hasAttribute('data-fit'))return;
+ const max=Number(e.getAttribute('data-fit'));
+ e.removeAttribute('textLength');e.removeAttribute('lengthAdjust');
+ const measured=Math.max(e.getComputedTextLength(),e.getBBox().width);
+ if(measured>max){e.setAttribute('textLength',max);e.setAttribute('lengthAdjust','spacingAndGlyphs')}
+}
+function pcFitGroup(L,id){const g=L.one('[data-art="'+id+'"]');if(g)g.querySelectorAll('text[data-fit]').forEach(pcFitText)}
+// The sparse history arrow is vector art, not a font glyph whose ascenders
+// and descenders can obscure numeric values. Fit it in the actual gap.
+function pcFitHistory(L,id){
+ const g=L.one('[data-art="'+id+'"]'),old=g?.querySelector('[data-history-old]'),now=g?.querySelector('[data-history-new]'),arrow=g?.querySelector('[data-history-arrow]');
+ if(!old||!now||!arrow)return;
+ pcFitText(old);pcFitText(now);
+ const a=old.getBBox(),b=now.getBBox(),x=Number(old.getAttribute('x')),top=a.y+a.height+1.5,bottom=b.y-1.5;
+ const y1=(top+bottom)/2-Math.min(4,Math.max(1,(bottom-top)/2)),y2=(top+bottom)/2+Math.min(4,Math.max(1,(bottom-top)/2)),arm=Math.min(3,(y2-y1)/2);
+ arrow.setAttribute('d',`M${x} ${y1}V${y2}M${x-arm} ${y2-arm}L${x} ${y2}L${x+arm} ${y2-arm}`);
+}
 const pcSetOpacity=(L,id,n)=>PC.opacity(L,id,n);
 const pcSetXY=(L,id,dx)=>PC.scale(L,id,`translate(${dx}px,0px)`);
 function pcUpdateValues(L,d,t,k,visible){
  const text=L.one('[data-value="'+t.i+'"]'),name=L.one('[data-name="'+t.i+'"]'),v=pcValText(d,t.d,t.p+k);
  text.textContent=v.numeric;text.setAttribute('font-size',d.dense?20:Math.min(19,d.step/(v.numeric.length*.66+1)));
  name.textContent=v.title;name.setAttribute('font-size',d.dense?pcDenseNameSize(v.title,v.numeric):Math.min(17,d.step/(v.title.length*.59+.7)));
+ if(d.dense){pcFitText(name);pcFitText(text)}
  pcSetOpacity(L,'value'+t.i,visible?1:0);
 }
 function pcState(L,s,state){
@@ -92,8 +114,8 @@ function pcState(L,s,state){
  let key=L.one('#key');key.style.visibility=showKey?'visible':'hidden';key.style.pointerEvents=showKey?'':'none';key.disabled=true;
  if(showKey)key.removeAttribute('aria-hidden');else key.setAttribute('aria-hidden','true');
  pcSetOpacity(L,'key-art',showKey?1:0);
- for(const q of d.places){pcSetOpacity(L,'head'+q,state==='bare'?0:1);pcSetOpacity(L,'zero'+q,d.current(k).blanks.includes(q)?1:0);pcSetOpacity(L,'zero-value'+q,named?1:0)}
- for(const t of d.tiles){pcSetXY(L,'digit'+t.i,d.x(t.p+k)-d.x(t.p));pcSetOpacity(L,'digit'+t.i,1);pcUpdateValues(L,d,t,k,named);pcSetOpacity(L,'history'+t.i,history?1:0)}
+ for(const q of d.places){pcSetOpacity(L,'head'+q,state==='bare'?0:1);pcSetOpacity(L,'zero'+q,d.current(k).blanks.includes(q)?1:0);pcSetOpacity(L,'zero-value'+q,named?1:0);if(d.dense){pcFitGroup(L,'head'+q);pcFitGroup(L,'zero-value'+q)}}
+ for(const t of d.tiles){pcSetXY(L,'digit'+t.i,d.x(t.p+k)-d.x(t.p));pcSetOpacity(L,'digit'+t.i,1);pcUpdateValues(L,d,t,k,named);pcSetOpacity(L,'history'+t.i,history?1:0);d.dense?pcFitGroup(L,'history'+t.i):pcFitHistory(L,'history'+t.i)}
  pcSetOpacity(L,'count',s.count&&state!=='bare'?1:0);L.one('[data-count]').textContent=(end?d.n:0)+' / '+d.n;
 }
 // Invert the engine's outer cubic-bezier easing, so our offsets match real lesson time.
