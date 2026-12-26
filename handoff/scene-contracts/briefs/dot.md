@@ -58,7 +58,7 @@ A long rectangle: its area and one side are known, the other side is looked for.
 
 One or two factor trees made of blocks. 5 states, 4 movements, 9 different settings in the lessons.
 
-**Lessons:** ma13, ma14. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+**Lessons:** ma13, ma14. With this batch `ma14` comes into the game, so play it for real.
 
 **Must be right:**
 - The scene splits by itself after the first pair, into primes only.
@@ -68,7 +68,7 @@ One or two factor trees made of blocks. 5 states, 4 movements, 9 different setti
 
 Two rows of numbers. 2 states, 1 movement, 3 different settings in the lessons.
 
-**Lessons:** ma14, ma15. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+**Lessons:** ma14, ma15. With this batch `ma14` comes into the game, so play it for real.
 
 **Must be right:**
 - Bus: the lit numbers are hours at which both buses are there.
@@ -108,7 +108,7 @@ The same files are in your branch. Where they speak of status or of a start that
 ## Your files, and no others
 For each scene of the batch one `.js` file and, if you need it, one `.css` file: `midterm/scenes/<scene>.js` and `midterm/scenes/<scene>.css`.
 
-**Not yours:** every `lesson.json`, the short texts, narration and sounds, `scienceKit.js`, `mathsKit.js`, the engine, `registry.json`, built pages, `MANIFEST.csv` and all other scenes. Put helpers into your own scene file. If something there must change, write it in the pull request; Claude does it.
+**Not yours:** every `lesson.json`, the short texts, narration and sounds, `scienceKit.js`, `mathsKit.js`, the engine, `registry.json`, built pages, `MANIFEST.csv` and all other scenes. Put helpers into your own scene file. If something there must change, write it in the pull request; the integration owner does it.
 
 ## What the game needs
 - Keep every name in the contract: settings, states, movements and things. You may add more.
@@ -122,6 +122,6 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 `lines`: wait until the owner sends you the start for it. It begins with its own first scene, alone (`estimate`).
 
 ## You also review
-Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `life-line` (Duet). In `seeds` and `life` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `life-line` (Duet). In `seeds`, `life` and `stories` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
 Don't merge, and don't push to `main`. The owner of the project approves every merge.

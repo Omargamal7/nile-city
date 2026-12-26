@@ -15,7 +15,7 @@ The owner's production framework of 25 December 2026, complete, with its accepta
 ## The rules that nobody skips
 `check.py` refuses a registry that breaks the first three.
 
-1. **One owner for each package, and nobody approves their own work.** Claude reviews every package. The first scene of each package has a second reviewer, Dot or Duet, never its own animator. Dot and Duet review every scene of each other, and may review others too. The owner's own report is not a review.
+1. **One owner for each package, and nobody approves their own work.** Claude reviews every package except Stories continuation, for which the owner authorized Dot as central reviewer on 26 December 2026. Historical first-scene reviews remain unchanged. The first scene of each package has a second reviewer, Dot or Duet, never its own animator. Dot and Duet review every scene of each other, and may review others too. The owner's own report is not a review.
 2. **The hardest scene comes first, alone.** Each package names it (`first` in the registry, the reason in status.md). The owner draws that one scene and stops. Both reviewers check it ([review-checklist.md](review-checklist.md)). Only when both have passed it, and the links to both reviews stand under `reviews` in the registry, does the rest of the package begin. This holds for each package by itself: a pass for `water-cycle` opens weather, not flowers.
 3. **One base for a first scene:** the commit in `base`. A package whose first scene is merged goes on from the newer commit that its own entry in the registry names.
 4. **Only your own files:** `midterm/scenes/<scene>.js` and `<scene>.css` of your package. No lesson, shared kit, engine, sound, built page or registry.
@@ -27,7 +27,7 @@ The owner's production framework of 25 December 2026, complete, with its accepta
 | Owner of the project | the owner | gives the go, chooses who draws, approves what is published |
 | Integration owner | Claude | keeps lessons, contracts, registry, shared kits, engine and build; gives out packages after the go; joins the pull requests |
 | Package owner | one tool or person for each package. It can change after a clean handover, never while two hold the same file | draws the scenes |
-| Central reviewer | Claude, all nine packages | goes through every gate, with real browser tests |
+| Central reviewer | Claude; Dot for Stories continuation | goes through every gate, with real browser tests |
 | Second reviewer | Dot or Duet, as the registry says | a look of their own at every gate, before reading the other review |
 
 Nobody starts because a proposal names him. Styles may differ from package to package.

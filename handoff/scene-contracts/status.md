@@ -4,7 +4,7 @@ Made by `check.py write`. Do not edit here.
 
 **The common base for a first scene:** commit `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` on `main`. A package whose first scene is merged goes on from a later commit, see “The next batches”.
 
-**Claude reviews every package.** Dot and Duet review each other, and the first scene of every package has one of them as its second reviewer. Nobody approves their own work.
+**Central reviewer:** Claude, except Dot for Stories continuation by the owner’s authorization. The first scene of every package retains its two reviewers. Nobody approves their own work.
 
 ## Work packages
 
@@ -17,11 +17,11 @@ Made by `check.py write`. Do not edit here.
 | **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Helium | `scenes/weather` | `water-cycle` | Claude, Duet | Claude | Claude, Duet |
 | **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Claude, Duet | Claude, Duet |
 | **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | Dot | `scenes/lines` | `estimate` | Claude, Duet | Claude, Duet | nobody yet |
-| **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | Gemini | `scenes/stories` | `bars` | Claude, Dot | Claude | Claude, Dot |
+| **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | Gemini | `scenes/stories` | `bars` | Claude, Dot | Dot | Claude, Dot |
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Claude, Duet | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-To draw: 72 scenes, 291 states, 216 movements.
+To draw: 70 scenes, 284 states, 210 movements.
 
 ## Lessons
 
@@ -29,7 +29,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 
 | Lesson | Title | Scenes to draw | Packages | Already there |
 |---|---|---|---|---|
-| ma01 | How small is a thousandth? | `label-scale`, `place-chart`, `zoom-blocks` | numbers, stories |  |
+| ma01 | How small is a thousandth? | `place-chart`, `zoom-blocks` | numbers, stories | `label-scale` |
 | ma02 | What does × 10 really do? | `place-chart` | numbers |  |
 | ma03 | Can one number have two names? | `number-parts`, `tenth-bars`, `tenth-square` | areas, numbers |  |
 | ma04 | Which decimal is bigger? | `compare-columns`, `number-line` | lines, numbers |  |
@@ -42,9 +42,9 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma11 | What is hiding in the box? | `equation-line` | lines, stories | `bars` |
 | ma12 | How do you turn a story into maths? | `checklist` | lines, stories | `bars` |
 | ma13 | What is a number built from? | `factor-tree`, `sort-cards`, `tile-rectangles` | areas, lines |  |
-| ma14 | What is the biggest group that fits both? | `equal-piles`, `factor-tree`, `number-lists` | areas, stories |  |
+| ma14 | What is the biggest group that fits both? | `factor-tree`, `number-lists` | areas, stories | `equal-piles` |
 | ma15 | When do they meet again? | `jump-line`, `number-lists` | areas, lines |  |
-| ma16 | Do I need the GCF or the LCM? | `equal-piles`, `factors-multiples`, `jump-line` | areas, lines, stories |  |
+| ma16 | Do I need the GCF or the LCM? | `factors-multiples`, `jump-line` | areas, lines, stories | `equal-piles` |
 | ma17 | How do you multiply in pieces? | none | areas | `area-cut` |
 | ma18 | Why does the second row end in zero? | `estimate`, `written-times` | areas, lines | `area-cut` |
 | ma19 | Which step comes first? | `checklist`, `estimate`, `story-groups` | lines, stories |  |
@@ -57,8 +57,8 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma26a | Why is tenths times tenths so small? | `sum-lines`, `tenth-square` | areas, lines |  |
 | ma26b | How big is a floor of 1.3 by 6.8? | `estimate`, `sum-lines` | areas, lines | `area-cut` |
 | ma27 | Where does the point go? | `estimate`, `point-places`, `sum-lines` | lines, numbers |  |
-| ma28 | Same thing, other number? | `label-scale`, `sum-lines`, `two-rulers`, `unit-ladder` | lines, stories |  |
-| ma29 | Can you add grams and kilograms? | `label-scale` | stories | `bars` |
+| ma28 | Same thing, other number? | `sum-lines`, `two-rulers`, `unit-ladder` | lines, stories | `label-scale` |
+| ma29 | Can you add grams and kilograms? | none | stories | `bars`, `label-scale` |
 | ma30 | Can dividing make a number bigger? | `cut-pieces`, `sum-lines` | lines, stories |  |
 | ma31 | Can you share what is left over? | `equation-line`, `long-division`, `wire-share` | areas, lines, stories |  |
 | ma32 | How do you divide by a decimal? | `fit-bar`, `sum-lines`, `trays` | lines, stories |  |
@@ -106,7 +106,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | seeds | `e4ac68293201a36c5ed787e7373588770926903d` | 1. `bean`, `unfair-race`<br>2. `two-plants`, `field`<br>3. `seed-switches`, `tomb-seeds` |
 | weather | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `egypt-map`, `sky-eight`<br>2. `cloud-watch`, `satellite`<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
 | numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart`, `tenth-bars`<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
-| stories | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `label-scale`, `equal-piles`<br>2. `trays`, `fit-bar`, `crates`<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
+| stories | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays`, `fit-bar`, `crates`<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
 | areas | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `area-divide`, `factor-tree`, `number-lists`<br>2. `long-division`, `written-times`, `tenth-square`<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
 
 | Animator | Packages, in this order | Scenes | Starts with |
