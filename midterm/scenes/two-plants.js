@@ -47,10 +47,11 @@ function world(s){
  const hasDark=darkPlants.length>0;
  const bothDark=darkPlants.length===count;
  const hasFert=fertPlants.length>0;
+ const hasWater=plants.some(p=>p.c.water);
  const boxHome=count===1?{x:402,y:TABLE_Y-BOX_H}:{x:280,y:TABLE_Y-BOX_H};
  const spoonHome=count===1?{x:486,y:154}:{x:512,y:154};
  const canHome={x:52,y:152};
- return {count,keys,plants,diff,darkPlants,fertPlants,hasDark,bothDark,hasFert,boxHome,spoonHome,canHome};
+ return {count,keys,plants,diff,darkPlants,fertPlants,hasDark,bothDark,hasFert,hasWater,boxHome,spoonHome,canHome};
 }
 
 // ---------- SVG defs & reusable icons
@@ -169,8 +170,9 @@ function plantAssembly(W,ps,p,pl){
  const weak=G(ps,P+'weak-'+k,'<g transform="translate(0 -48)">'+drawPlantCrown(weakSpec,false)+'</g>');
  // Measure pointer triangle on the ruler side
  const meas=G(ps,P+'meas-'+k,side<0?'<path d="M-30 0L-39 -5V5Z" fill="#e04f32" stroke="#852613" stroke-width="1"/>':'<path d="M30 0L39 -5V5Z" fill="#e04f32" stroke="#852613" stroke-width="1"/>');
- // Large crisp height pill shown in measured state (readable on 360px!)
- const cmRead=G(ps,P+'cmread-'+k,'<rect x="'+(side<0?-26:-26)+'" y="-22" width="52" height="22" rx="6" fill="#fffaf0" stroke="'+(k==='a'?'#df6236':'#2f78db')+'" stroke-width="2"/><text x="0" y="-6.5" text-anchor="middle" font-size="13" font-weight="800" font-family="system-ui,sans-serif" fill="#2b2114">'+Math.round(sp.cm)+' cm</text>');
+ // Large crisp height pill shown in measured state (readable on 360px; uses ≈ when rounded!)
+ const cmLabel=Number.isInteger(sp.cm)?sp.cm+' cm':'≈'+Math.round(sp.cm)+' cm';
+ const cmRead=G(ps,P+'cmread-'+k,'<rect x="-29" y="-22" width="58" height="22" rx="6" fill="#fffaf0" stroke="'+(k==='a'?'#df6236':'#2f78db')+'" stroke-width="2"/><text x="0" y="-6.5" text-anchor="middle" font-size="13" font-weight="800" font-family="system-ui,sans-serif" fill="#2b2114">'+cmLabel+'</text>');
  const badge=letterBadge(0,-20,k);
  // Water stream & fertilizer droplets for pouring into this pot
  const stream=G(ps,P+'stream-'+k,'<path d="M-4 -108Q-2 -78 -1 -50" stroke="#5cc4ec" stroke-width="3.6" fill="none" stroke-linecap="round"/>');
@@ -413,7 +415,7 @@ function pose(W,name){
  pc.spoon={x:W.spoonHome.x,y:W.spoonHome.y,r:0,o:spoonO};
  put('spoon',PT({x:W.spoonHome.x,y:W.spoonHome.y,w:SPOON_BASE.w,h:SPOON_BASE.h},pc.spoon),spoonO);
 
- const canO=(isPale||isYoung)?1:0;
+ const canO=(name==='pale'||name==='watered'||(isYoung&&W.hasWater))?1:0;
  pc.can={x:W.canHome.x,y:W.canHome.y,r:0,o:canO};
  put('can',PT({x:W.canHome.x,y:W.canHome.y,w:CAN_BASE.w,h:CAN_BASE.h},pc.can),canO);
 
@@ -491,49 +493,64 @@ scene('two-plants',{
     tr.go('box',100,450,{t:PT(bBase,{x:W.boxHome.x,y:W.boxHome.y-42})});
     tr.go('box',450,900,{t:PT(bBase,{x:over.x,y:over.y-28})});
     tr.go('box',900,1200,{t:PT(bBase,over)});
-    tr.go('box',5150,5500,{t:PT(bBase,{x:over.x,y:over.y-46})});
-    tr.go('box',5500,6050,{t:PT(bBase,W.boxHome)});
+    tr.go('box',5300,5650,{t:PT(bBase,{x:over.x,y:over.y-46})});
+    tr.go('box',5650,6150,{t:PT(bBase,W.boxHome)});
    }
    if(W.bothDark&&W.count===2){
     tr.go(P+'box2',700,1200,{t:T(),o:1});
-    tr.go(P+'box2',5150,5650,{t:T({y:-40}),o:0});
+    tr.go(P+'box2',5300,5800,{t:T({y:-40}),o:0});
    }
-   let ft=200;
+   // 1. Sequential fertilizer spoon visits (every drop falls ONLY while spoon is tilted directly above that pot!)
+   const sBase={x:W.spoonHome.x,y:W.spoonHome.y,w:SPOON_BASE.w,h:SPOON_BASE.h};
+   let ft=150;
    W.fertPlants.forEach(fertPl=>{
-    const sBase={x:W.spoonHome.x,y:W.spoonHome.y,w:SPOON_BASE.w,h:SPOON_BASE.h};
     const over={x:fertPl.x+24,y:TABLE_Y-140};
-    tr.go('spoon',ft,ft+380,{t:PT(sBase,{...over,r:0})});
-    tr.go('spoon',ft+380,ft+560,{t:PT(sBase,{...over,r:-28})});
-    tr.go(P+'fdrop-'+fertPl.k,ft+500,ft+920,{t:T({y:28}),o:1});
-    tr.go(P+'fdrop-'+fertPl.k,ft+920,ft+1100,{o:0});
-    tr.go(P+'fertdots-'+fertPl.k,ft+760,ft+1120,{o:1});
-    ft+=680;
+    tr.go('spoon',ft,ft+300,{t:PT(sBase,{...over,r:0})});
+    tr.go('spoon',ft+300,ft+460,{t:PT(sBase,{...over,r:-28})});
+    tr.go(P+'fdrop-'+fertPl.k,ft+420,ft+780,{t:T({y:28}),o:1});
+    tr.go(P+'fertdots-'+fertPl.k,ft+640,ft+880,{o:1});
+    tr.go(P+'fdrop-'+fertPl.k,ft+780,ft+900,{o:0});
+    tr.go('spoon',ft+840,ft+980,{t:PT(sBase,{...over,r:0})});
+    ft+=1020;
    });
+   let spoonDone=0;
    if(W.fertPlants.length){
-    const sBase={x:W.spoonHome.x,y:W.spoonHome.y,w:SPOON_BASE.w,h:SPOON_BASE.h};
-    tr.go('spoon',ft+260,ft+720,{t:PT(sBase,{...W.spoonHome,r:0})});
+    tr.go('spoon',ft,ft+360,{t:PT(sBase,{...W.spoonHome,r:0})});
+    spoonDone=ft+360;
    }
-   let wt=W.fertPlants.length?Math.min(ft+300,1900):400;
-   W.plants.filter(p=>p.c.water).forEach(pl=>{
+   // 2. Sequential watering-can pours strictly AFTER spoon finishes returning (NO clamping, NO overlap!).
+   const watered=W.plants.filter(p=>p.c.water);
+   let wt=spoonDone?spoonDone+60:300;
+   if(watered.length){
     const cBase={x:W.canHome.x,y:W.canHome.y,w:CAN_BASE.w,h:CAN_BASE.h};
-    const pAt={x:pl.x-38,y:TABLE_Y-158};
-    tr.go('can',wt,wt+300,{t:PT(cBase,{...pAt,r:0})});
-    tr.go('can',wt+300,wt+440,{t:PT(cBase,{...pAt,r:34})});
-    tr.go(P+'stream-'+pl.k,wt+380,wt+540,{t:T(),o:1});
-    tr.go(P+'wetsoil-'+pl.k,wt+480,wt+800,{o:1});
-    tr.go(P+'stream-'+pl.k,wt+700,wt+840,{o:0});
-    tr.go('can',wt+760,wt+900,{t:PT(cBase,{...pAt,r:0})});
-    wt+=560;
-   });
-   tr.go('can',Math.min(wt+80,2750),Math.min(wt+440,3100),{t:PT({x:W.canHome.x,y:W.canHome.y,w:CAN_BASE.w,h:CAN_BASE.h},{...W.canHome,r:0}),o:0});
-   // Growth over ~1 week: days 1 -> 3 -> 5 -> 7
-   if(!W.bothDark)dayCycles(tr,2300,5200,3);
+    watered.forEach(pl=>{
+     const pAt={x:pl.x-38,y:TABLE_Y-158};
+     tr.go('can',wt,wt+260,{t:PT(cBase,{...pAt,r:0}),o:1});
+     tr.go('can',wt+260,wt+380,{t:PT(cBase,{...pAt,r:34}),o:1});
+     tr.go(P+'stream-'+pl.k,wt+340,wt+460,{t:T(),o:1});
+     tr.go(P+'wetsoil-'+pl.k,wt+420,wt+680,{o:1});
+     tr.go(P+'stream-'+pl.k,wt+640,wt+740,{o:0});
+     tr.go('can',wt+700,wt+820,{t:PT(cBase,{...pAt,r:0}),o:1});
+     wt+=860;
+    });
+    // Can returns upright to home BEFORE fading out cleanly (well before 6400 ms!).
+    tr.go('can',wt,wt+360,{t:PT(cBase,{...W.canHome,r:0}),o:1});
+    tr.go('can',wt+360,wt+660,{t:PT(cBase,{...W.canHome,r:0}),o:0});
+   }
+   // 3. Growth over ~1 week: days 1 -> 3 -> 5 -> 7
+   const gStart=(W.fertPlants.length===2&&watered.length===2)?3200:2500;
+   const gEnd=5500;
+   if(!W.bothDark)dayCycles(tr,gStart,gEnd,3);
    W.plants.forEach(pl=>{
-    tr.go(P+'young-'+pl.k,2500,3100,{o:0});
-    tr.go(P+'grown-'+pl.k,2500,2700,{t:T({sx:.75,sy:.45,oy:-48}),o:1});
-    tr.go(P+'grown-'+pl.k,2700,5100,{t:T(),o:1});
+    tr.go(P+'young-'+pl.k,gStart,gStart+600,{o:0});
+    tr.go(P+'grown-'+pl.k,gStart,gStart+220,{t:T({sx:.75,sy:.45,oy:-48}),o:1});
+    tr.go(P+'grown-'+pl.k,gStart+220,gEnd,{t:T(),o:1});
    });
-  },(L)=>calCues(L,2300,5200,[3,5,7])),
+  },(L,W)=>{
+   const watered=W.plants.filter(p=>p.c.water);
+   const gStart=(W.fertPlants.length===2&&watered.length===2)?3200:2500;
+   return calCues(L,gStart,5500,[3,5,7]);
+  }),
 
   // 2. Compare leaves side-by-side first, then stems side-by-side (clear box & spoon first).
   look:move('grown','looked',3600,(W,tr)=>{
