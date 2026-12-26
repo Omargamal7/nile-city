@@ -1,0 +1,6 @@
+.S-two-rulers svg{display:block;width:100%;height:100%}
+.S-two-rulers svg text{stroke:none;stroke-width:0;paint-order:normal}
+.S-two-rulers button.pkPiece#ruler{cursor:pointer;background:transparent;border:none;padding:0}
+.S-two-rulers button.pkPiece#ruler:disabled{opacity:0!important;pointer-events:none!important}
+.S-two-rulers button.pkPiece#ruler:not(:disabled){opacity:1;filter:drop-shadow(0 0 8px rgba(126,244,200,.72))}
+.S-two-rulers button.pkPiece#ruler:not(:disabled):hover{filter:drop-shadow(0 0 12px rgba(126,244,200,.95))}
