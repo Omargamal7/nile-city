@@ -1,51 +1,71 @@
-# Brief for GPT-6.2
+# Go on: GPT-6.2
 
-You draw the moving scenes of Bones and muscles (`body`) for Nile City: 7 scenes. Nile City is a learning game for a child of ten. It works offline in Chrome on phones, tablets and laptops. Make the scenes beautiful, and make each idea clear by movement alone. Style and technique are yours. Work in your cloud workspace, not on the owner's laptop.
+`arm-muscles` has passed both reviews and is in `main`. Now draw the rest of Bones and muscles (`body`): 6 scenes, in small batches. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | | |
 |---|---|
 | Repository | https://github.com/Omargamal7/nile-city |
-| Start every branch from | `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` |
-| Branch for `body` | `scenes/body` |
-| **Drawn, in review** | **`arm-muscles`** |
-| Reviewed by | Claude and Dot. Both must pass it |
+| Start from the updated `main` | `bc6f66314a042139eee23e01f27fa23e2802487d` |
+| Branch for `body` | `scenes/body`, begun again from that commit |
+| **Draw now** | **`skeleton` and `backbone`** (`body`) |
+| Reviewed by | Claude. Every scene must pass |
 
-## Now: `arm-muscles`
+Your old branch is merged. Begin the same name again:
+```sh
+git fetch origin
+git checkout -B scenes/body bc6f66314a042139eee23e01f27fa23e2802487d
+```
 
-A bare arm from the side with bones, elbow and two muscles: the inner one (front of the upper arm) and the outer one (back).
+## Now, `body`: `skeleton` and `backbone`
 
-**Why this one first:** Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies.
+### [`skeleton`](https://github.com/Omargamal7/nile-city/blob/bc6f66314a042139eee23e01f27fa23e2802487d/handoff/scene-contracts/scenes.md#skeleton)
 
-**Lessons that use it:** sc11. `sc11` needs no other new scene, so you can play it for real.
+A body outline with brain, heart and lungs, and the bones that cover them. 7 states, 6 movements, 3 different settings in the lessons.
+
+**Lessons:** sc12, sc13. With this batch `sc13` comes into the game, so play it for real.
 
 **Must be right:**
-- A muscle only pulls. Nothing may look as if a muscle pushes a bone.
+- Ribs protect heart and lungs, the skull protects the brain.
 
-Open a pull request from `scenes/body` into `main` with a short plan, a silent recording at normal speed and what you tested in Chrome. Then stop until Claude and Dot have both passed it.
+### [`backbone`](https://github.com/Omargamal7/nile-city/blob/bc6f66314a042139eee23e01f27fa23e2802487d/handoff/scene-contracts/scenes.md#backbone)
+
+A player from the side with the backbone visible. 4 states, 2 movements, 1 setting in the lessons.
+
+**Lessons:** sc13. With this batch `sc13` comes into the game, so play it for real.
+
+**Must be right:**
+- Each small bone stays hard. Only the joints between them turn.
+
+## Then
+- `body`: `joint-closeup` and `body-joints`; then `same-joints` and `camel-foot`.
+
+## How a batch goes
+1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.
+2. Open one pull request into `main` for the batch, with a short plan, a silent recording of each scene at normal speed and what you tested in Chrome.
+3. Stop there. Claude reviews the exact commit. A new commit needs a new look.
+4. The owner of the project approves the merge. Then begin the branch again from the newest `main` and draw the next batch. No new brief is needed.
+
+## What the first reviews showed
+- **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.
+- **The last moment of a movement and the end state are the same picture.** With movement switched off, he sees only the first and the last one.
+- **The engine eases every list of frames once more,** over its whole time. A list with its own slow start and end runs through its middle much faster than planned: one swing of 2.6 s was over in 0.9 s. Measure what he really sees.
+- **Look at the middle of a movement too.** Nothing may leave the picture on the way, with every setting.
+- `arm-muscles`: Measure the whole path of a movement, not only its two ends. The hand and the load left the picture at the top in the middle of the swing.
+- `arm-muscles`: What is taken off keeps its size and gets a place in the picture. The muscle that was removed still stretched along with the arm.
+- `arm-muscles`: Use the whole time for the movement. At first the swing was over in 0.9 of its 2.6 seconds, too fast to watch two muscles.
+
+These are lessons for the next scenes. Leave `arm-muscles` as it is, unless the owner asks for a change. Reviews: `arm-muscles` by [Claude](https://github.com/Omargamal7/nile-city/pull/39#issuecomment-8080309064) and [Dot](https://github.com/Omargamal7/nile-city/pull/39#issuecomment-8076920806).
 
 ## Read first
-- [scenes.md](https://github.com/Omargamal7/nile-city/blob/92aafb6ce6b3f9738e97ba48848eed2f75b04fab/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
-- [lessons.md](https://github.com/Omargamal7/nile-city/blob/92aafb6ce6b3f9738e97ba48848eed2f75b04fab/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
-- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/92aafb6ce6b3f9738e97ba48848eed2f75b04fab/midterm/scenes/README.md): how a scene file works. [columns.js](https://github.com/Omargamal7/nile-city/blob/92aafb6ce6b3f9738e97ba48848eed2f75b04fab/midterm/scenes/columns.js) and [beakers.js](https://github.com/Omargamal7/nile-city/blob/92aafb6ce6b3f9738e97ba48848eed2f75b04fab/midterm/scenes/beakers.js) are examples
-- [framework.md](https://github.com/Omargamal7/nile-city/blob/92aafb6ce6b3f9738e97ba48848eed2f75b04fab/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
+- [scenes.md](https://github.com/Omargamal7/nile-city/blob/bc6f66314a042139eee23e01f27fa23e2802487d/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
+- [lessons.md](https://github.com/Omargamal7/nile-city/blob/bc6f66314a042139eee23e01f27fa23e2802487d/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
+- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/bc6f66314a042139eee23e01f27fa23e2802487d/midterm/scenes/README.md): how a scene file works
+- [framework.md](https://github.com/Omargamal7/nile-city/blob/bc6f66314a042139eee23e01f27fa23e2802487d/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
 
-The same files are in your branch. Where they speak of owners, reviewers or a start that waits, this brief is newer and right.
+The same files are in your branch. Where they speak of status or of a start that waits, this text is newer and right.
 
 ## Your files, and no others
-Each scene has one `.js` file and, if you need it, one `.css` file.
-
-`scenes/body`, 7 scenes:
-```
-midterm/scenes/arm-muscles.js   midterm/scenes/arm-muscles.css
-midterm/scenes/joint-closeup.js   midterm/scenes/joint-closeup.css
-midterm/scenes/body-joints.js   midterm/scenes/body-joints.css
-midterm/scenes/skeleton.js   midterm/scenes/skeleton.css
-midterm/scenes/backbone.js   midterm/scenes/backbone.css
-midterm/scenes/same-joints.js   midterm/scenes/same-joints.css
-midterm/scenes/camel-foot.js   midterm/scenes/camel-foot.css
-```
-
-In each package only the two files of its first scene, until that scene has passed both reviews.
+For each scene of the batch one `.js` file and, if you need it, one `.css` file: `midterm/scenes/<scene>.js` and `midterm/scenes/<scene>.css`.
 
 **Not yours:** every `lesson.json`, the short texts, narration and sounds, `scienceKit.js`, `mathsKit.js`, the engine, `registry.json`, built pages, `MANIFEST.csv` and all other scenes. Put helpers into your own scene file. If something there must change, write it in the pull request; Claude does it.
 
@@ -56,8 +76,5 @@ In each package only the two files of its first scene, until that scene has pass
 - One piece gets one list of frames in one movement. A second list on the same piece shows its end too early.
 - It works offline, by touch and by mouse, with every setting in the contract and with reduced motion.
 - If a fact is not in the contract or the lesson, ask in the pull request. Don't guess.
-
-## After it has passed
-The rest of `body`, in batches of two to four, with the same evidence: `skeleton` (2 lessons), `joint-closeup`, `body-joints`, `backbone`, `same-joints`, `camel-foot`. Claude must pass each scene.
 
 Don't merge, and don't push to `main`. The owner of the project approves every merge.
