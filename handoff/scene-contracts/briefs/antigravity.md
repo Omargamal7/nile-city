@@ -1,10 +1,11 @@
 # Go on: Antigravity (Helium)
 
-`seed-cups` has passed both reviews and is in `main`. The outstanding scenes of Seeds and plants (`seeds`): 4 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`seed-cups` and `microscope` have passed both reviews and are in `main`. The outstanding scenes of Seeds and plants (`seeds`) and Flowers and the microscope (`flowers`): 10 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
 | seeds | `scenes/seeds` | `52f63c2c24468c57feafa85f2494fd1042a609dc` | `two-plants` and `field` | Dot and Gemini |
+| flowers | `scenes/flowers` | `0acdde9d4952fc9b6e884e74079155006a8352ba` | `slide-prep` and `microscope-view` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
@@ -28,8 +29,28 @@ A field in the Nile valley, seen from the side with a cut through the soil. Dots
 
 **Lessons:** sc42. With this batch `sc42` comes into the game, so play it for real.
 
+## Assigned/current next batch, `flowers`: `slide-prep` and `microscope-view`
+Every scene must pass Dot; continue only after Dot's go.
+
+### [`slide-prep`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#slide-prep)
+
+A glass slide on a table, from the side. 2 states, 1 movement, 1 setting in the lessons.
+
+**Lessons:** sc52a. With this batch `sc52a` comes into the game, so play it for real.
+
+### [`microscope-view`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#microscope-view)
+
+Left: the slide on the stage with two fingers on it. Right: the round view through the microscope. 3 states, 2 movements, 6 different settings in the lessons.
+
+**Lessons:** sc52b. With this batch `sc52b` comes into the game, so play it for real.
+
+**Must be right:**
+- Turning by 180 degrees: up is down and left is right (M57).
+- `start` must not show the push direction. It gives the answer away.
+
 ## Then
 - `seeds`: `seed-switches` and `tomb-seeds`.
+- `flowers`: `plant-year` and `luffa-flower`; then `bee-visit` and `luffa-bags`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.
@@ -45,8 +66,12 @@ A field in the Nile valley, seen from the side with a cut through the soil. Dots
 - `seed-cups`: What he compares stays free in every setting. A box covered the lower corner of the list in just one of them, so look at all of them.
 - `seed-cups`: Draw what he compares large. At 360 pixels the first signs were about 10 wide; now they are about 17. What is equal is quiet, but still readable.
 - `seed-cups`: In a fair test everything is equal except one thing. Water means present or absent there, not how deep it stands.
+- `microscope`: Show the identical specimen at true magnification. The diameter changes by the actual optical ratio (100× to 400× is four times), and outside companions are cropped, never replaced or invented.
+- `microscope`: Use low power first: side-eye while moving the lens toward the slide, then top-eye while withdrawing and focusing. Unsafe approach and crack are clearly a separate wrong path; reflector gives light without direct sun.
+- `microscope`: Use the correct low-power touch target only during that instruction; high power does not advance. Keep neutral bench states free from revealing colours and products.
+- `microscope`: Measure actual CSS phone labels: the corrected parts list is 12.47px at 360. Give all labels, especially the lens badges and product, at least that readable size and enough contrast.
 
-These are lessons for the next scenes. Leave `seed-cups` as it is, unless the owner asks for a change. Reviews: `seed-cups` by [Claude](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250) and [Dot](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076744620).
+These are lessons for the next scenes. Leave `seed-cups` and `microscope` as they are, unless the owner asks for a change. Reviews: `seed-cups` by [Claude](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250) and [Dot](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076744620); `microscope` by [Dot](https://github.com/Omargamal7/nile-city/pull/70#issuecomment-6512360614) and [GPT-6.2](https://github.com/Omargamal7/nile-city/pull/70#issuecomment-8084735970).
 
 ## Read first
 - [scenes.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
@@ -68,10 +93,6 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 - One piece gets one list of frames in one movement. A second list on the same piece shows its end too early.
 - It works offline, by touch and by mouse, with every setting in the contract and with reduced motion.
 - If a fact is not in the contract or the lesson, ask in the pull request. Don't guess.
-
-## Separate first-scene assignments
-These packages still need their own pilot. Start only if Dot gives the go; never skip two independent passes and its merge.
-- `flowers`: `scenes/flowers`, minimum base `92aafb6ce6b3f9738e97ba48848eed2f75b04fab`; first scene `microscope`, reviewers Dot and GPT-6.2. Continuations: Dot.
 
 ## You also review
 Never your own scenes. Only take reviews that Dot assigns. In `life`, `numbers` and `lines` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.

@@ -1,12 +1,12 @@
 # Go on: Dot
 
-`columns-minus`, `area-cut` and `estimate` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`), Factors, areas and long ways (`areas`) and Number lines and written maths (`lines`): 25 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`columns-minus`, `area-cut` and `estimate` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`), Factors, areas and long ways (`areas`) and Number lines and written maths (`lines`): 22 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
 | numbers | `scenes/numbers` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | `place-chart` and `tenth-bars` | Gemini and Helium |
 | areas | `scenes/areas-dot` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | `area-divide`, `factor-tree` and `number-lists` | Gemini and GPT-6.2 |
-| lines | `scenes/lines` | `bd2c55012a4d7f3907544d94a90d9819521d9761` | `number-line`, `equation-line` and `sum-lines` | Gemini and Helium |
+| lines | `scenes/lines` | `2e7d6539ff06e4dc9afdf199a11c6bc6b8fc7fbc` | `checklist`, `jump-line` and `word-blocks` | Gemini and Helium |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
@@ -66,45 +66,42 @@ Two rows of numbers. 2 states, 1 movement, 3 different settings in the lessons.
 **Must be right:**
 - Bus: the lit numbers are hours at which both buses are there.
 
-## Assigned/current next batch, `lines`: `number-line`, `equation-line` and `sum-lines`
+## Assigned/current next batch, `lines`: `checklist`, `jump-line` and `word-blocks`
 Every scene must pass Gemini and Helium; continue only after Dot's go.
 
-### [`number-line`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#number-line)
+### [`checklist`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#checklist)
 
-A number line between two ends, and numbers that drop onto it. 5 states, 4 movements, 11 different settings in the lessons.
+A card with lines and boxes to tick, in the hand of a builder or coach. 2 states, 1 movement, 3 different settings in the lessons.
 
-**Lessons:** ma04, ma05, ma06. With this batch `ma05` and `ma06` come into the game, so play them for real.
+**Lessons:** ma12, ma19, ma23. With this batch `ma12` comes into the game, so play it for real.
+
+**Must be right:**
+- The words come only from the settings.
+
+### [`jump-line`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#jump-line)
+
+A number line with one or two jumpers. 2 states, 1 movement, 16 different settings in the lessons.
+
+**Lessons:** ma15, ma16, ma25. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
 
 **Must be right:**
 - Always to scale.
-- Equal numbers (34.5 and 34.500) land on one point.
+- `start` must not show the meeting point.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-### [`equation-line`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#equation-line)
+### [`word-blocks`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#word-blocks)
 
-One written equation with an empty box □. 2 states, 1 movement, 7 different settings in the lessons.
+Word blocks above, maths blocks below. 4 states, 3 movements, 6 different settings in the lessons.
 
-**Lessons:** ma05, ma11, ma21, ma22, ma31. With this batch `ma05`, `ma11` and `ma21` come into the game, so play them for real.
-
-**Must be right:**
-- The scene compares the texts. It never calculates.
-- `open` shows the number x beside the box, so that he can check it himself.
-
-### [`sum-lines`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#sum-lines)
-
-Written maths, line under line, like on a board. 3 states, 2 movements, 24 different settings in the lessons.
-
-**Lessons:** ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35. With this batch `ma26b` comes into the game, so play it for real.
+**Lessons:** ma35. With this batch `ma35` comes into the game, so play it for real.
 
 **Must be right:**
-- Used by the most lessons, so draw it first in this package.
-- A question uses only `first`, which never shows a result.
-- A long line gets smaller letters, never two rows. It must be readable at 360 px.
+- `words` must not show signs or a fence.
 
 ## Then
 - `numbers`: `point-places`, `zoom-blocks` and `number-parts`; then `compare-columns` and `pencil-scale`.
 - `areas`: `long-division`, `written-times` and `tenth-square`; then `tile-rectangles`, `factors-multiples` and `tile-arms`.
-- `lines`: `checklist`, `jump-line` and `word-blocks`; then `fence`, `sort-cards` and `rule-table`.
+- `lines`: `fence`, `sort-cards` and `rule-table`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with odd ones: zero, equal amounts, the longest number, the opposite condition.
@@ -127,6 +124,10 @@ Written maths, line under line, like on a board. 3 states, 2 movements, 24 diffe
 - `estimate`: Show the original numbers before the friendly pair, then the estimate, then the exact answer or the rejected answer. Hold the final comparison so a child can see why the estimate checks the answer.
 - `estimate`: Try the longest grouped numbers and simultaneous exact, limit and wrong cards at 360 CSS pixels. Wrapping is better than losing digits or covering another label.
 - `estimate`: The zero-cancellation shortcut is for the supplied integer-division case. Do not hide a decimal trailing zero as though it were an integer scaling without checking the intended example.
+- `estimate`: Use exact scaled decimal arithmetic to place points without floating-point drift, including negative ranges and long grouped text. Equal decimals land on one pin; stagger their labels and break an exact rounding tie to the right.
+- `estimate`: For written equation checks, display the supplied text and candidate number without evaluating; stage the insertion before comparing the supplied values. Keep the empty question neutral.
+- `estimate`: Align sum-lines decimal points, hide the results and other lines in the first question state, and reveal one line at a time. Mark changed substrings, visibly pair rows even across columns, and never wrap a long mathematical line.
+- `estimate`: Keep zoomed endpoint labels and top pills within the board, with some breathing room even for longer grouped or decimal labels.
 
 These are lessons for the next scenes. Leave `columns-minus`, `area-cut` and `estimate` as they are, unless the owner asks for a change. Reviews: `columns-minus` by [Claude](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303) and [Duet](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954); `area-cut` by [Claude](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524) and [Duet](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134); `estimate` by [Helium](https://github.com/Omargamal7/nile-city/pull/54#issuecomment-8083612909) and [Gemini](https://github.com/Omargamal7/nile-city/pull/54#issuecomment-8084008817).
 
@@ -152,6 +153,6 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 - If a fact is not in the contract or the lesson, ask in the pull request. Don't guess.
 
 ## You also review
-Never your own scenes. Only take reviews that Dot assigns. You are one of the two independent reviewers of these first scenes: `microscope` (Helium). In `body`, `seeds`, `flowers`, `life`, `weather` and `stories` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. Only take reviews that Dot assigns. In `body`, `seeds`, `flowers`, `life`, `weather` and `stories` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
 Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; only Dot as integration coordinator can authorize separate, validated lesson wording, narration or game changes under the 05:09 Cairo delegation. Keep animation branches scene-only. Never claim audio was verified unless it was.

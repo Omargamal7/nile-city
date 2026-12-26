@@ -12,7 +12,7 @@ Made by `check.py write`. Do not edit here.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Dot | Claude, Dot |
 | **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Helium | `scenes/seeds` | `seed-cups` | Claude, Dot | Dot, Gemini | Claude, Dot |
-| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Dot, GPT-6.2 | Dot | nobody yet |
+| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Dot, GPT-6.2 | Dot | Dot, GPT-6.2 |
 | **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | GPT-6.2 | `scenes/life` | `life-line` | Dot, Helium | Dot, Helium | Dot, Helium |
 | **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Gemini | `scenes/weather` | `water-cycle` | Claude, Duet | Dot | Claude, Duet |
 | **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Gemini, Helium | Claude, Duet |
@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 60 scenes (8 drawing, 13 in review), 239 states, 174 movements.
+Outstanding: 52 scenes (11 drawing, 10 in review), 194 states, 141 movements.
 
 ## Lessons
 
@@ -32,14 +32,14 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma01 | How small is a thousandth? | `place-chart`, `zoom-blocks` | numbers, stories | `label-scale` |
 | ma02 | What does × 10 really do? | `place-chart` | numbers |  |
 | ma03 | Can one number have two names? | `number-parts`, `tenth-bars`, `tenth-square` | areas, numbers |  |
-| ma04 | Which decimal is bigger? | `compare-columns`, `number-line` | lines, numbers |  |
-| ma05 | Which side is closer? | `equation-line`, `number-line` | lines |  |
-| ma06 | Can you guess before you count? | `number-line` | lines | `estimate` |
+| ma04 | Which decimal is bigger? | `compare-columns` | lines, numbers | `number-line` |
+| ma05 | Which side is closer? | none | lines | `equation-line`, `number-line` |
+| ma06 | Can you guess before you count? | none | lines | `estimate`, `number-line` |
 | ma07 | How do you add decimals? | none | pilot | `columns`, `hundred-squares` |
 | ma08 | What if there is not enough to take away? | `tenth-bars` | numbers | `columns`, `columns-minus` |
 | ma09 | What does the story want? | none | stories | `bars` |
 | ma10 | What does “=” really mean? | `balance`, `sort-cards` | lines, stories | `bars` |
-| ma11 | What is hiding in the box? | `equation-line` | lines, stories | `bars` |
+| ma11 | What is hiding in the box? | none | lines, stories | `bars`, `equation-line` |
 | ma12 | How do you turn a story into maths? | `checklist` | lines, stories | `bars` |
 | ma13 | What is a number built from? | `factor-tree`, `sort-cards`, `tile-rectangles` | areas, lines |  |
 | ma14 | What is the biggest group that fits both? | `factor-tree`, `number-lists` | areas, stories | `equal-piles` |
@@ -49,27 +49,27 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma18 | Why does the second row end in zero? | `written-times` | areas, lines | `area-cut`, `estimate` |
 | ma19 | Which step comes first? | `checklist`, `story-groups` | lines, stories | `estimate` |
 | ma20 | How do you divide in pieces? | `area-divide` | areas |  |
-| ma21 | Is my answer possible? | `equation-line` | lines | `estimate` |
-| ma22 | Did I forget a zero? | `equation-line`, `long-division` | areas, lines |  |
+| ma21 | Is my answer possible? | none | lines | `equation-line`, `estimate` |
+| ma22 | Did I forget a zero? | `long-division` | areas, lines | `equation-line` |
 | ma23 | What do I do with what is left? | `checklist`, `trays` | lines, stories | `bars` |
-| ma24 | Can multiplying make a number smaller? | `pencil-scale`, `place-chart`, `sum-lines` | lines, numbers |  |
+| ma24 | Can multiplying make a number smaller? | `pencil-scale`, `place-chart` | lines, numbers | `sum-lines` |
 | ma25 | What is 4 times 0.3? | `jump-line`, `point-places` | areas, lines, numbers | `area-cut` |
-| ma26a | Why is tenths times tenths so small? | `sum-lines`, `tenth-square` | areas, lines |  |
-| ma26b | How big is a floor of 1.3 by 6.8? | `sum-lines` | areas, lines | `area-cut`, `estimate` |
-| ma27 | Where does the point go? | `point-places`, `sum-lines` | lines, numbers | `estimate` |
-| ma28 | Same thing, other number? | `sum-lines`, `two-rulers`, `unit-ladder` | lines, stories | `label-scale` |
+| ma26a | Why is tenths times tenths so small? | `tenth-square` | areas, lines | `sum-lines` |
+| ma26b | How big is a floor of 1.3 by 6.8? | none | areas, lines | `area-cut`, `estimate`, `sum-lines` |
+| ma27 | Where does the point go? | `point-places` | lines, numbers | `estimate`, `sum-lines` |
+| ma28 | Same thing, other number? | `two-rulers`, `unit-ladder` | lines, stories | `label-scale`, `sum-lines` |
 | ma29 | Can you add grams and kilograms? | none | stories | `bars`, `label-scale` |
-| ma30 | Can dividing make a number bigger? | `cut-pieces`, `sum-lines` | lines, stories |  |
-| ma31 | Can you share what is left over? | `equation-line`, `long-division`, `wire-share` | areas, lines, stories |  |
-| ma32 | How do you divide by a decimal? | `fit-bar`, `sum-lines`, `trays` | lines, stories |  |
-| ma33 | Which part do you do first? | `crates`, `sum-lines` | lines, stories |  |
-| ma34 | What do parentheses change? | `crates`, `fence`, `sum-lines` | lines, stories |  |
-| ma35 | Can you write a sentence in maths? | `sum-lines`, `word-blocks` | lines |  |
+| ma30 | Can dividing make a number bigger? | `cut-pieces` | lines, stories | `sum-lines` |
+| ma31 | Can you share what is left over? | `long-division`, `wire-share` | areas, lines, stories | `equation-line` |
+| ma32 | How do you divide by a decimal? | `fit-bar`, `trays` | lines, stories | `sum-lines` |
+| ma33 | Which part do you do first? | `crates` | lines, stories | `sum-lines` |
+| ma34 | What do parentheses change? | `crates`, `fence` | lines, stories | `sum-lines` |
+| ma35 | Can you write a sentence in maths? | `word-blocks` | lines | `sum-lines` |
 | ma36 | What is the rule? | `rule-table`, `tile-arms` | areas, lines |  |
 | sc11 | Why can your arm bend? | none | body | `arm-muscles` |
 | sc12 | How do hard bones bend? | none | body | `body-joints`, `joint-closeup`, `skeleton` |
 | sc13 | What does your skeleton do? | none | body | `backbone`, `skeleton` |
-| sc14 | Do animals move like us? | `camel-foot`, `same-joints` | body |  |
+| sc14 | Do animals move like us? | none | body | `camel-foot`, `same-joints` |
 | sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
 | sc22 | Where did the lizard go? | `fox-ears`, `lizard-year`, `stay-or-go` | weather | `egypt-map` |
 | sc31 | What is inside a seed? | none | seeds | `bean` |
@@ -80,7 +80,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc41 | What does sunlight do for a plant? | `two-plants` | seeds |  |
 | sc42 | What does fertilizer add? | `field`, `two-plants` | seeds |  |
 | sc51 | Which flower will become a fruit? | `luffa-flower` | flowers |  |
-| sc52a | How do you focus a microscope safely? | `microscope`, `slide-prep` | flowers |  |
+| sc52a | How do you focus a microscope safely? | `slide-prep` | flowers | `microscope` |
 | sc52b | Why does it move the wrong way? | `microscope-view` | flowers |  |
 | sc53 | Why does a fruit grow? | `bee-visit`, `luffa-bags`, `plant-year` | flowers |  |
 | sc61 | How does a person grow up? | none | life | `life-line` |
@@ -90,8 +90,8 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc72 | Why does a fish lay so many eggs? | `birth-or-egg`, `fish-eggs` | life |  |
 | sc73 | How do we stop animals from disappearing? | `animal-line`, `birth-or-egg` | life, weather | `egypt-map` |
 | sc81 | Is it sunny or cloudy? | none | weather | `sky-eight` |
-| sc82 | Which way are the clouds going? | `cloud-watch` | weather |  |
-| sc83 | How do we know tomorrow's weather? | `satellite` | weather |  |
+| sc82 | Which way are the clouds going? | none | weather | `cloud-watch` |
+| sc83 | How do we know tomorrow's weather? | none | weather | `satellite` |
 | sc91 | Where did the puddle go? | none | pilot | `beakers`, `puddle`, `towels` |
 | sc92 | Why is a cold glass wet outside? | `cold-glass`, `desert-night` | weather |  |
 | sc93 | Where does water travel? | none | weather | `egypt-map`, `puddle`, `water-cycle` |
@@ -102,12 +102,13 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 
 | Package | Goes on from | Batches |
 |---|---|---|
-| body | `ce7771930d74a506033461d680291a5eed2d0510` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (drawing), `camel-foot` (drawing) |
+| body | `bf292f92d30b8abe8c87b2c4bdadd1b4f23ea098` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (done), `camel-foot` (done) |
 | seeds | `52f63c2c24468c57feafa85f2494fd1042a609dc` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (review), `field` (review)<br>3. `seed-switches`, `tomb-seeds` |
+| flowers | `0acdde9d4952fc9b6e884e74079155006a8352ba` | 1. `slide-prep` (drawing), `microscope-view` (drawing)<br>2. `plant-year`, `luffa-flower`<br>3. `bee-visit`, `luffa-bags` |
 | life | `ced732965595b575ad5f255a6210ef773a3f7687` | 1. `family` (drawing), `three-pillars` (drawing), `birth-or-egg` (drawing)<br>2. `cat-family`, `fish-eggs`, `animal-line` |
-| weather | `aa57afc59293f01e113d0811a4ba80f081087ff8` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (review), `satellite` (review)<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
+| weather | `d89036b0fa68c4b241196e3a4686195ff011e10f` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (drawing), `stay-or-go` (drawing), `fox-ears` (drawing)<br>4. `cold-glass`, `desert-night` |
 | numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart` (review), `tenth-bars` (review)<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
-| lines | `bd2c55012a4d7f3907544d94a90d9819521d9761` | 1. `number-line` (drawing), `equation-line` (drawing), `sum-lines` (drawing)<br>2. `checklist`, `jump-line`, `word-blocks`<br>3. `fence`, `sort-cards`, `rule-table` |
+| lines | `2e7d6539ff06e4dc9afdf199a11c6bc6b8fc7fbc` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (drawing), `jump-line` (drawing), `word-blocks` (drawing)<br>3. `fence`, `sort-cards`, `rule-table` |
 | stories | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (review), `fit-bar` (review), `crates` (review)<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
 | areas | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `area-divide` (review), `factor-tree` (review), `number-lists` (review)<br>2. `long-division`, `written-times`, `tenth-square`<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
 
@@ -144,7 +145,7 @@ It is drawn, sent with a silent recording and reviewed before the package goes o
 |---|---|---|
 | body | `arm-muscles` (done) | Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies. |
 | seeds | `seed-cups` (done) | Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly. |
-| flowers | `microscope` (review) | The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree. |
+| flowers | `microscope` (done) | The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree. |
 | life | `life-line` (done) | One and the same person must be recognised at five ages while he slides along the line. |
 | weather | `water-cycle` (done) | Ten states in one landscape. One drop is followed all the way and never gets lost. |
 | numbers | `columns-minus` (done) | Breaking a bigger piece into ten: the same place where the first version of columns lost pieces. |
