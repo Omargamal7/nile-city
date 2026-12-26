@@ -1,0 +1,6 @@
+.S-balance svg{display:block;width:100%;height:100%}
+.S-balance svg text{stroke:none;stroke-width:0;paint-order:normal}
+.S-balance button.pkPiece#box{cursor:pointer;background:transparent;border:none;padding:0}
+.S-balance button.pkPiece#box:disabled{opacity:0!important;pointer-events:none!important}
+.S-balance button.pkPiece#box:not(:disabled){opacity:1;filter:drop-shadow(0 0 8px rgba(126,244,200,.78))}
+.S-balance button.pkPiece#box:not(:disabled):hover{filter:drop-shadow(0 0 12px rgba(126,244,200,.98))}
