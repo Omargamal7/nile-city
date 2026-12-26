@@ -22,14 +22,23 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await c.addAll(small.map(x=>root+x))
  // An update brings only the recordings that are new. A first visit gets them afterwards, with a line that counts.
  let missing=await wanted()
+ const previous=(await caches.keys()).some(k=>k.startsWith('@OWN@page-')&&k!==pageStore)
  if(missing.length<sounds.length/2){
   // Do not abandon the update's small download on the first lost request.
-  // A longer outage is handled by the open page after activation.
-  for(let attempt=0;missing.length&&attempt<3;attempt++){
+  // Keep a previous working page if the small update cannot finish. A first
+  // visit or a large download can still be completed later by the open page.
+  for(let attempt=0;missing.length&&attempt<4;attempt++){
    const problem=await fetchSounds(missing)
    if(problem!=='net')break
    missing=await wanted()
-   if(missing.length&&attempt<2)await new Promise(ok=>setTimeout(ok,500*2**attempt))
+   if(missing.length&&attempt<3)await new Promise(ok=>setTimeout(ok,500*2**attempt))
+  }
+  // The already-deployed page may not know how to resume a failed update.
+  // Never replace it with a partly saved small update. The next update check
+  // retries; already fetched audio remains available, and the old page stays.
+  if(previous&&(await wanted()).length){
+   await caches.delete(pageStore)
+   throw Error('The new recordings are not saved yet')
   }
  }
  // A page that is open goes on as it is. The next time he opens the game it is the new one.
