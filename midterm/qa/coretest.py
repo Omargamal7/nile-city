@@ -74,6 +74,23 @@ with sync_playwright() as pw:
   ev('modal.close()');p.locator('.learnnav button').first.click();p.get_by_role('button',name='Exam Mode',exact=True).click()
  p.get_by_role('button',name='Learn Mode',exact=True).click()
  print('school sheets: Arabic and Social Studies subject and per-page routes ok')
+ # Full game: the catalog contains the actual locker bench, and its saved placement travels in NC2.
+ ev("""() => { for(let i=0;clubBank.coins<50 && i<20;i++) clubBank.answer({game:'kit',id:'bench-test-'+i,right:true,ms:2000}) }""")
+ assert coins()>=50,'bench test earnings'
+ beforeBench=coins();ev('home()');p.click('.pHouse')
+ p.get_by_role('button',name='Shop',exact=True).click()
+ p.get_by_role('button',name='Rooms',exact=True).click()
+ bench=p.locator('.hTile').filter(has_text='Locker bench')
+ bench.get_by_role('button',name='Get · 50',exact=True).click()
+ assert coins()==beforeBench-50 and ev("clubBank.own['locker-bench']")==1
+ p.get_by_role('button',name='House',exact=True).click()
+ p.locator('.hRoomRow .hRoomBtn').filter(has_text='Pitch').click()
+ p.get_by_role('button',name='Bench, empty',exact=True).click()
+ p.locator('.hPicker').get_by_role('button',name='Locker bench',exact=True).click()
+ assert p.get_by_role('button',name='Bench: Locker bench',exact=True).locator('svg').is_visible()
+ assert ev("clubBank.put['pitch:6']")=='locker-bench'
+ ev('home()')
+ print('Full game: locker bench purchase and placement ok')
  # One backup for everything
  ev('notebook()');ev('transfer(false)');text=p.input_value('#backup');shot('backup');assert text.splitlines()[-1].startswith('NC2-0 ')
  with p.expect_download() as d:p.click('#commit')
@@ -110,6 +127,8 @@ with sync_playwright() as pw:
   assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before
  q.evaluate('transfer(true)');q.set_input_files('#backupFile','/tmp/nile-backup.txt');until(q,"document.querySelector('#commit').textContent.startsWith('Yes')");q.click('#commit')
  assert q.evaluate(same)==expected;q.reload(timeout=60000);assert q.evaluate(same)==expected
+ assert q.evaluate("clubBank.put['pitch:6']")== 'locker-bench' and q.evaluate("clubBank.own['locker-bench']")==1
+ print('Full game backup: locker bench restored and persisted')
  q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==json.loads(text.splitlines()[-1][6:])['all']['house']['coins']
  q.context.close()
  # Standalone Learn Mode shares the backup format, but uses its own persistence key.
