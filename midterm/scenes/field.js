@@ -1,19 +1,23 @@
 // field: a field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients.
 // Contract: handoff/scene-contracts/scenes.md. The scene knows no lesson and no right answer.
 // States: before, mud, poor, fed. Movements: flood (before -> mud), feed (poor -> fed).
+// Continuous Nile flood water rises straight up from the channel with NO dry gap, spills across the field,
+// deposits dark silt on both the bank and field, and recedes. When river:false, flood does NOT conjure water or silt.
 const P='field-';
 const f2=v=>Math.round(v*100)/100;
 const ease=u=>{if(u<=0)return 0;if(u>=1)return 1;let a=0,b=1,t=.5;for(let i=0;i<28;i++){t=(a+b)/2;const x=3*(1-t)*(1-t)*t*.4+3*(1-t)*t*t*.3+t*t*t;if(x<u)a=t;else b=t}return 3*(1-t)*t*t+t*t*t};
 const T=({x=0,y=0,r=0,sx=1,sy=1,ox=0,oy=0}={})=>'translate('+f2(x+ox)+'px,'+f2(y+oy)+'px) rotate('+f2(r)+'deg) scale('+f2(sx)+','+f2(sy)+') translate('+f2(-ox)+'px,'+f2(-oy)+'px)';
 
 const GROUND_Y=186;
+const LOW_WATER_Y=218;
+const FLOOD_WATER_Y=148;
 const lg=(p,id,stops,a='x1="0" y1="0" x2="0" y2="1"')=>'<linearGradient id="'+p+id+'" '+a+'>'+stops.map(([o,c,op=1])=>'<stop offset="'+o+'%" stop-color="'+c+'" stop-opacity="'+op+'"/>').join('')+'</linearGradient>';
 const rg=(p,id,stops)=>'<radialGradient id="'+p+id+'">'+stops.map(([o,c,op=1])=>'<stop offset="'+o+'%" stop-color="'+c+'" stop-opacity="'+op+'"/>').join('')+'</radialGradient>';
 const U=(p,id)=>'url(#'+p+id+')';
 const defs=p=>'<defs>'+
  lg(p,'sky',[[0,'#69bff0'],[65,'#c7ecff'],[100,'#f5ebd2']])+
  lg(p,'river',[[0,'#459fd4',.94],[100,'#1e6496',.96]])+
- lg(p,'flood',[[0,'#5d8ca8',.86],[60,'#4d6870',.84],[100,'#3e3a2e',.82]])+
+ lg(p,'floodGrad',[[0,'#4c96c2',.88],[52,'#3d6f85',.88],[100,'#2c4e66',.92]])+
  lg(p,'gsoilOld',[[0,'#a67b52'],[50,'#8c623d'],[100,'#68462a']])+
  lg(p,'gsoilPoor',[[0,'#c9ae86'],[50,'#b39770'],[100,'#927855']])+
  lg(p,'gmud',[[0,'#3c281a'],[100,'#26180f']])+
@@ -22,7 +26,6 @@ const defs=p=>'<defs>'+
 
 const G=(ps,id,inner,extra='')=>{const v=ps.m[id]||{};return '<g id="'+id+'" style="transform-origin:0 0;transform:'+(v.t||'none')+';opacity:'+(v.o??1)+'"'+extra+'>'+inner+'</g>'};
 
-// Deterministic dot sets for soil nutrients
 const SPARSE_DOTS=[[190,214],[270,248],[370,224],[456,258],[518,218]];
 const POOR_DOTS=[[218,236],[394,256],[502,228]];
 const RICH_DOTS=[];
@@ -40,7 +43,6 @@ for(let c=0;c<18;c++){
  MUD_DOTS.push([x,y,2.4+(c%2)*.9]);
 }
 
-// Crop plant with roots below GROUND_Y and leafy stalk above GROUND_Y
 function cropSvg(x,hScale,col,stroke,rootScale=1){
  const h=42*hScale,rw=16*rootScale,rd=46*rootScale;
  const roots='<path d="M0 2C-3 '+f2(rd*.35)+' 4 '+f2(rd*.65)+' -1 '+f2(rd)+
@@ -55,7 +57,6 @@ function cropSvg(x,hScale,col,stroke,rootScale=1){
   leaf(h*.9,-1,10*hScale)+leaf(h*.92,1,10*hScale)+grain+'</g>';
 }
 
-// Palm tree silhouettes on distant horizon
 function palmSvg(x,y,s){
  return '<g transform="translate('+x+' '+y+') scale('+s+')">'+
   '<path d="M0 0Q-4 -26 2 -52" stroke="#7a5434" stroke-width="5" fill="none" stroke-linecap="round"/>'+
@@ -65,7 +66,6 @@ function palmSvg(x,y,s){
 function scenery(river,ps,p){
  const fx=river?144:0;
  const fw=560-fx;
- // Sky, sun, distant hills & palms
  const sky='<rect width="560" height="190" fill="'+U(p,'sky')+'"/>'+
   '<circle cx="486" cy="48" r="38" fill="'+U(p,'sunGlow')+'"/>'+
   '<circle cx="486" cy="48" r="18" fill="#ffd54a" stroke="#d99a16" stroke-width="1.5"/>'+
@@ -73,45 +73,51 @@ function scenery(river,ps,p){
   '<path d="M0 168Q140 150 290 166T560 160V190H0Z" fill="#c7b27f"/>'+
   palmSvg(220,164,.55)+palmSvg(254,162,.42)+palmSvg(422,160,.52);
 
- // Soil cutaway layers (old soil, poor soil, dark Nile mud)
  const oldSoil=G(ps,P+'soilOld','<rect x="'+fx+'" y="'+GROUND_Y+'" width="'+fw+'" height="114" fill="'+U(p,'gsoilOld')+'"/>'+
   '<rect x="'+fx+'" y="'+GROUND_Y+'" width="'+fw+'" height="6" fill="#6f4d30"/>');
  const poorSoil=G(ps,P+'soilPoor','<rect x="'+fx+'" y="'+GROUND_Y+'" width="'+fw+'" height="114" fill="'+U(p,'gsoilPoor')+'"/>'+
   '<rect x="'+fx+'" y="'+GROUND_Y+'" width="'+fw+'" height="6" fill="#9a7d58"/>'+
-  // Subtle moist band near top showing field has water
   '<rect x="'+fx+'" y="'+GROUND_Y+'" width="'+fw+'" height="12" fill="#2c6f94" opacity=".24"/>'+
   '<path d="M'+(fx+18)+' '+(GROUND_Y+1)+'H542" stroke="#5bb0d6" stroke-width="2" stroke-dasharray="10 12" opacity=".55"/>');
- const mudLayer=G(ps,P+'mudLayer','<rect x="'+fx+'" y="'+(GROUND_Y-2)+'" width="'+fw+'" height="28" rx="2" fill="'+U(p,'gmud')+'"/>'+
+ // Mud layer covers both field top AND sloped river bank when river:true
+ const bankMud=river?'<path d="M126 186H150V220L128 220Z" fill="#2e1e14"/>':'';
+ const mudLayer=G(ps,P+'mudLayer',bankMud+'<rect x="'+fx+'" y="'+(GROUND_Y-2)+'" width="'+fw+'" height="28" rx="2" fill="'+U(p,'gmud')+'"/>'+
   '<path d="M'+fx+' '+(GROUND_Y+25)+'Q240 '+(GROUND_Y+32)+' 360 '+(GROUND_Y+24)+'T560 '+(GROUND_Y+27)+'" fill="#26180f"/>');
 
- // Nutrient dots
  const sparseDots=G(ps,P+'dotsSparse',SPARSE_DOTS.map(([x,y])=>'<circle cx="'+(river?x:x-80)+'" cy="'+y+'" r="2.2" fill="#ffd97a" stroke="#9e6d10" stroke-width=".7"/>').join(''));
  const poorDots=G(ps,P+'dotsPoor',POOR_DOTS.map(([x,y])=>'<circle cx="'+(river?x:x-90)+'" cy="'+y+'" r="1.9" fill="#e8d08e" stroke="#9e8240" stroke-width=".6" opacity=".8"/>').join(''));
  const mudDots=G(ps,P+'dotsMud',MUD_DOTS.map(([x,y,r])=>'<circle cx="'+(river?x:x-100)+'" cy="'+y+'" r="'+r+'" fill="#5ce0b0" stroke="#186b4e" stroke-width=".8"/>').join(''));
  const richDots=G(ps,P+'dotsRich',RICH_DOTS.map(([x,y,r])=>'<circle cx="'+(river?x:x-70)+'" cy="'+y+'" r="'+r+'" fill="#5ce0b0" stroke="#186b4e" stroke-width=".8"/>').join(''));
 
- // Nile river bank & low water (only when river: true)
+ // Low Nile channel bank (visible beneath water when river is low)
  const bank=river
-  ?'<path d="M0 186H122L152 '+GROUND_Y+'V300H0Z" fill="#7d5938"/>'+
-   '<path d="M0 222H128L152 '+GROUND_Y+'V236H0Z" fill="#5e4128"/>'+
-   '<rect x="0" y="216" width="142" height="84" fill="'+U(p,'river')+'"/>'+
-   '<path d="M0 216Q35 212 70 216T142 216" stroke="#b8e8ff" stroke-width="2.5" fill="none"/>'
+  ?'<path d="M0 186H122L144 '+GROUND_Y+'V300H0Z" fill="#7d5938"/>'+
+   '<path d="M0 220H144V300H0Z" fill="'+U(p,'river')+'"/>'+
+   '<path d="M0 220Q36 216 72 220T144 220" stroke="#b8e8ff" stroke-width="2.4" fill="none"/>'
   :'';
- // Flood water wave rising over the field
- const floodWave=G(ps,P+'floodWave',
-  '<rect x="0" y="138" width="560" height="54" fill="'+U(p,'flood')+'"/>'+
-  '<path d="M0 140Q50 132 100 140T200 140T300 140T400 140T500 140T560 140" stroke="#cceeff" stroke-width="2.6" fill="none"/>'+
-  // Suspended silt particles in the flood water
-  Array.from({length:16},(_,i)=>'<circle cx="'+(26+i*33)+'" cy="'+(156+(i*13)%26)+'" r="2.2" fill="#5c3e26" opacity=".85"/>').join(''));
 
- // Crops: small/poor, medium/before, lush/fed
+ // CONTINUOUS unified floodwater body (river channel + bank + field surface, zero dry gap!).
+ // Rendered at base y = FLOOD_WATER_Y (148) down to 300, clipped to ONLY cover:
+ //   - left river channel (x=0..144, y=0..300) AND
+ //   - above the field surface (x=144..560, y=0..GROUND_Y+2)
+ // So when translated vertically from y=+70 (surface at 218 = low river!) -> y=0 (surface at 148 = flooded!),
+ // the water rises continuously straight up from the Nile channel, over the bank, and across the field!
+ const floodBody=river
+  ?'<clipPath id="'+p+'floodClip"><path d="M0 0H560V'+(GROUND_Y+2)+'H144V300H0Z"/></clipPath>'+
+   '<g clip-path="url(#'+p+'floodClip)">'+
+   G(ps,P+'floodWave',
+    '<rect x="0" y="'+FLOOD_WATER_Y+'" width="560" height="'+(300-FLOOD_WATER_Y)+'" fill="'+U(p,'floodGrad')+'"/>'+
+    '<path d="M0 '+(FLOOD_WATER_Y+1)+'Q50 '+(FLOOD_WATER_Y-6)+' 100 '+(FLOOD_WATER_Y+1)+'T200 '+(FLOOD_WATER_Y+1)+'T300 '+(FLOOD_WATER_Y+1)+'T400 '+(FLOOD_WATER_Y+1)+'T500 '+(FLOOD_WATER_Y+1)+'T560 '+(FLOOD_WATER_Y+1)+'" stroke="#ccf0ff" stroke-width="2.8" fill="none"/>'+
+    Array.from({length:18},(_,i)=>'<circle cx="'+(20+i*31)+'" cy="'+(FLOOD_WATER_Y+16+(i*11)%24)+'" r="2.2" fill="#5c3e26" opacity=".82"/>').join(''))+
+   '</g>'
+  :G(ps,P+'floodWave','');
+
  const xs=river?[205,275,345,415,485]:[95,185,275,365,455];
  const cropsBefore=G(ps,P+'cropsBefore',xs.map(x=>cropSvg(x,.76,'#5c9e44','#346326',.85)).join(''));
  const cropsMud=G(ps,P+'cropsMud',xs.map(x=>cropSvg(x,1.14,'#3da13d','#1f6120',1.12)).join(''));
  const cropsPoor=G(ps,P+'cropsPoor',xs.map(x=>cropSvg(x,.5,'#98a65a','#5e6b32',.65)).join(''));
  const cropsFed=G(ps,P+'cropsFed',xs.map(x=>cropSvg(x,1.16,'#36a83c','#1d5e21',1.18)).join(''));
 
- // Falling fertilizer granules & farmer's scoop (used only in "feed" movement and settled in "fed")
  const fertBag=G(ps,P+'fertBag',
   '<g transform="translate(80 96)">'+
   '<path d="M0 10L12 0H48L60 10L56 58H4Z" fill="#2d7a9e" stroke="#184a61" stroke-width="2" stroke-linejoin="round"/>'+
@@ -121,33 +127,35 @@ function scenery(river,ps,p){
   Array.from({length:14},(_,i)=>'<circle cx="'+((river?175:55)+i*26)+'" cy="'+(148+(i*9)%30)+'" r="2.5" fill="#7be8c4" stroke="#1c7055" stroke-width=".8"/>').join(''));
  const fertTop=G(ps,P+'fertTop',
   Array.from({length:16},(_,i)=>'<circle cx="'+((river?168:40)+i*24)+'" cy="'+(GROUND_Y-1)+'" r="2.1" fill="#7be8c4" stroke="#1c7055" stroke-width=".6"/>').join(''));
-
- // Upward root pulse arrows (appear during "feed" movement)
  const rootPulses=G(ps,P+'rootPulse',xs.map(x=>
   '<path d="M'+x+' '+(GROUND_Y+36)+'V'+(GROUND_Y+8)+'M'+(x-5)+' '+(GROUND_Y+14)+'L'+x+' '+(GROUND_Y+8)+'L'+(x+5)+' '+(GROUND_Y+14)+'" stroke="#5ce0b0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
  ).join(''));
 
- return defs(p)+sky+oldSoil+poorSoil+mudLayer+sparseDots+poorDots+mudDots+richDots+
-  fertTop+cropsBefore+cropsMud+cropsPoor+cropsFed+rootPulses+fertFall+fertBag+bank+floodWave;
+ return defs(p)+sky+bank+oldSoil+poorSoil+mudLayer+sparseDots+poorDots+mudDots+richDots+
+  fertTop+cropsBefore+cropsMud+cropsPoor+cropsFed+rootPulses+fertFall+fertBag+floodBody;
 }
 
 const STATES=['before','mud','poor','fed'];
 function pose(s,name){
+ const river=s.river!==false;
  const m={};
  const put=(id,t,o=1)=>{m[id]={t,o}};
  const isBefore=name==='before';
- const isMud=name==='mud';
+ // When river:false, there is NO river source to flood the field — mud safely stays equal to before!
+ const isMud=name==='mud'&&river;
+ const stayBeforeNoRiver=name==='mud'&&!river;
  const isPoor=name==='poor';
  const isFed=name==='fed';
- put(P+'soilOld','none',isBefore||isMud?1:0);
+ put(P+'soilOld','none',isBefore||isMud||stayBeforeNoRiver?1:0);
  put(P+'soilPoor','none',isPoor||isFed?1:0);
  put(P+'mudLayer',T({sy:isMud?1:.01,oy:GROUND_Y}),isMud?1:0);
- put(P+'dotsSparse','none',isBefore?1:0);
+ put(P+'dotsSparse','none',isBefore||stayBeforeNoRiver?1:0);
  put(P+'dotsPoor','none',isPoor?1:0);
  put(P+'dotsMud',T(),isMud?1:0);
  put(P+'dotsRich',T(),isFed?1:0);
- put(P+'floodWave',T({y:50}),0);
- put(P+'cropsBefore',T(),isBefore?1:0);
+ // Flood wave rests at y = +(LOW_WATER_Y - FLOOD_WATER_Y) = +70 (exact low river level!)
+ put(P+'floodWave',T({y:LOW_WATER_Y-FLOOD_WATER_Y}),river&&(isBefore||isMud)?1:0);
+ put(P+'cropsBefore',T(),isBefore||stayBeforeNoRiver?1:0);
  put(P+'cropsMud',T(),isMud?1:0);
  put(P+'cropsPoor',T(),isPoor?1:0);
  put(P+'cropsFed',T(),isFed?1:0);
@@ -188,17 +196,18 @@ scene('field',{
  },
  states,
  moves:{
-  // The Nile rises over the field, settles dark mud full of nutrients, then recedes back into its bank.
+  // The Nile rises continuously up from its channel, spills over the bank across the field,
+  // settles dark silt full of nutrients, and recedes smoothly back down.
+  // When river:false, there is no river to flood — nothing conjured out of nowhere!
   flood:move('before','mud',5200,(s,tr)=>{
-   tr.go(P+'floodWave',150,1450,{t:T({y:0}),o:1});
-   tr.go(P+'floodWave',1450,2850,{t:T({y:4}),o:1});
-   // Mud settles underneath while water covers field
-   tr.go(P+'mudLayer',1600,3200,{t:T({oy:GROUND_Y}),o:1});
+   if(s.river===false)return;
+   const lowY=LOW_WATER_Y-FLOOD_WATER_Y;
+   tr.go(P+'floodWave',150,1550,{t:T({y:0}),o:1});
+   tr.go(P+'floodWave',1550,2850,{t:T({y:4}),o:1});
+   tr.go(P+'mudLayer',1650,3200,{t:T({oy:GROUND_Y}),o:1});
    tr.go(P+'dotsMud',2200,3600,{t:T(),o:1});
    tr.go(P+'dotsSparse',2200,3400,{o:0});
-   // Flood water pulls back down
-   tr.go(P+'floodWave',2900,4200,{t:T({y:50}),o:0});
-   // Crops flourish on nutrient-rich mud
+   tr.go(P+'floodWave',2850,4250,{t:T({y:lowY}),o:1});
    tr.go(P+'cropsBefore',3500,4400,{o:0});
    tr.go(P+'cropsMud',3500,4900,{t:T(),o:1});
   }),
@@ -210,13 +219,10 @@ scene('field',{
    tr.go(P+'fertFall',1400,1900,{o:0});
    tr.go(P+'fertTop',1100,1800,{o:1});
    tr.go(P+'fertBag',1900,2350,{t:T({x:520,y:-10,r:0}),o:0});
-   // Nutrients seep into soil
    tr.go(P+'dotsRich',1400,2550,{t:T(),o:1});
    tr.go(P+'dotsPoor',1400,2200,{o:0});
-   // Roots absorb nutrients upward
    tr.go(P+'rootPulse',2100,2750,{t:T({y:0}),o:1});
    tr.go(P+'rootPulse',2750,3350,{t:T({y:-10}),o:0});
-   // Plants grow bigger and lusher
    tr.go(P+'cropsPoor',2450,3300,{o:0});
    tr.go(P+'cropsFed',2450,3950,{t:T(),o:1});
   })
