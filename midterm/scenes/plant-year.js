@@ -1,7 +1,16 @@
 // Plant annual cycle, Ministry M21/M25 and M61-63. A seed generation, not a revived dead plant.
 const PY='plant-year-';
 const Pround=n=>Math.round(n*1000)/1000;
-const PT=(x=0,y=0,sx=1,sy=sx,r=0,ox=0,oy=0)=>`translate(${Pround(x+ox)}px,${Pround(y+oy)}px) rotate(${r}deg) scale(${Pround(sx)},${Pround(sy)}) translate(${-ox}px,${-oy}px)`;
+// Canonical per-object pivot; every WA key has an identical transform function list and anchor.
+// In particular a stem's soil-line point and each germinating seed remain fixed even between keys.
+// A pose expressed at another pivot is rebased mathematically, without moving its static artwork.
+const PT=(x=0,y=0,sx=1,sy=sx,r=0,ox=0,oy=0)=>[x,y,sx,sy,r,ox,oy];
+const pivots={hand:[105,139],stem:[329,239],leaf0:[326,213],leaf1:[338,151],leaf2:[343,126],leaf3:[351,80],male:[291,126],female:[375,138],ovary:[375,105],fruit:[375,105],cut:[375,105],shellL:[375,105],shellR:[375,105],sprout0:[305,252],sprout1:[338,254],sprout2:[369,251],mercury:[514,195]};
+function pyTransform(k,t){
+ const [x,y,sx,sy,r,ox,oy]=t,[cx,cy]=pivots[k]||[0,0],a=r*Math.PI/180,dx=cx-ox,dy=cy-oy;
+ const tx=x-dx+Math.cos(a)*sx*dx-Math.sin(a)*sy*dy,ty=y-dy+Math.sin(a)*sx*dx+Math.cos(a)*sy*dy;
+ return `translate(${Pround(tx+cx)}px,${Pround(ty+cy)}px) rotate(${r}deg) scale(${Pround(sx)},${Pround(sy)}) translate(${-cx}px,${-cy}px)`;
+}
 const pg=(k,body)=>`<g data-art="${k}" style="transform-origin:0 0">${body}</g>`;
 const season=(s)=>({plant:['luffa','tomato','pumpkin'].includes(s.plant)?s.plant:'luffa',wheel:s.wheel!==false,thermometer:s.thermometer===true});
 const pdefs=()=>`<defs>
@@ -55,7 +64,7 @@ const pkeys=['frost','wheelFace','hand','roots','seed0','stem','leaf0','leaf1','
 function pyPose(name){let a=Object.fromEntries(pkeys.map(k=>[k,{t:PT(),o:0}])),put=(k,o=1,t=PT())=>a[k]={t,o},wheel=n=>put('hand',1,PT(0,0,1,1,n,105,139)),growing=(h=1)=>{put('roots');put('stem',1,PT(0,0,1,h,0,329,239));['leaf0','leaf1','leaf2','leaf3'].forEach((k,i)=>put(k,h===1?1:0,PT(0,0,h,h,0,[326,338,343,351][i],[213,151,126,80][i])));},dry=()=>{put('dryStem');put('dryLeaves');};
 put('wheelFace');wheel(0);put('mercury',1,PT(0,0,1,.28,0,514,195));put('seed0');
 switch(name){
-case 'seed':break;
+case 'seed':put('sprout0',0,PT(24,0,.04,.04,0,305,252));break;
 case 'sprouting':put('seed0',0);put('roots');put('sprout0',1,PT(24,0));wheel(60);put('mercury',1,PT(0,0,1,.9,0,514,195));break;
 case 'leafy':put('seed0',0);growing();wheel(120);put('mercury',1,PT(0,0,1,.9,0,514,195));break;
 case 'flower':put('seed0',0);growing();put('male');put('ovary');put('female');wheel(180);put('mercury',1,PT(0,0,1,.9,0,514,195));break;
@@ -66,12 +75,12 @@ case 'seeds':put('seed0',0);put('frost');dry();put('shellL',1,PT(-13,0,1,1,-14,3
 case 'soil':put('seed0',0);put('frost');['seed1','seed2','seed3'].forEach(k=>put(k));wheel(360);break;
 case 'new':put('seed0',0);['seed1','seed2','seed3'].forEach(k=>put(k));['sprout0','sprout1','sprout2'].forEach(k=>put(k));wheel(360);put('mercury',1,PT(0,0,1,.9,0,514,195));break;
 }return a;}
-function pyApply(L,p){for(let [k,v] of Object.entries(p)){let e=L.one('[data-art="'+k+'"]');if(e){e.style.transform=v.t;e.style.opacity=v.o;}}}
+function pyApply(L,p){for(let [k,v] of Object.entries(p)){let e=L.one('[data-art="'+k+'"]');if(e){e.style.transform=pyTransform(k,v.t);e.style.opacity=v.o;}}}
 const pb=(s,p)=>Object.fromEntries(Object.entries(s).map(([k,v])=>[k,p[k]??v]));
 // Every element has one track for the entire move. Key times converted through engine's cubic clock.
 const pyB=(s,p,q)=>3*(1-s)**2*s*p+3*(1-s)*s*s*q+s*s*s;
 function pyEase(u){if(u<=0||u>=1)return Math.min(1,Math.max(0,u));let a=0,b=1;for(let i=0;i<22;i++){let c=(a+b)/2;pyB(c,.4,.3)<u?a=c:b=c;}return pyB((a+b)/2,0,1);}
-function pyTracks(L,ms,from,to,frames){let base=pyPose(from),end=pyPose(to),last=base,poses=[[0,base]];for(let [t,patch] of frames){last=pb(last,patch);poses.push([t,last]);}poses.push([ms,end]);return pkeys.map(k=>{let el=L.one('[data-art="'+k+'"]');return el?[el,poses.map(([t,p])=>({offset:pyEase(t/ms),transform:p[k].t,opacity:p[k].o,easing:'linear'})),0,ms]:null}).filter(Boolean);}
+function pyTracks(L,ms,from,to,frames){let base=pyPose(from),end=pyPose(to),last=base,poses=[[0,base]];for(let [t,patch] of frames){last=pb(last,patch);poses.push([t,last]);}poses.push([ms,end]);return pkeys.map(k=>{let el=L.one('[data-art="'+k+'"]');return el?[el,poses.map(([t,p])=>({offset:pyEase(t/ms),transform:pyTransform(k,p[k].t),opacity:p[k].o,easing:'linear'})),0,ms]:null}).filter(Boolean);}
 const show=(t=PT(),o=1)=>({t,o}),hide=(t=PT())=>show(t,0);
 function pyGrow(){let p=pyPose('leafy');return {...p,hand:pyPose('sprouting').hand,stem:show(PT(0,0,1,.02,0,329,239)),leaf0:hide(PT(0,0,.03,.03,0,326,213)),leaf1:hide(PT(0,0,.03,.03,0,338,151)),leaf2:hide(PT(0,0,.03,.03,0,343,126)),leaf3:hide(PT(0,0,.03,.03,0,351,80))};}
 function flowerTiny(){return {ovary:hide(PT(0,0,.05,.05,0,375,105)),male:hide(PT(0,0,.05,.05,0,291,126)),female:hide(PT(0,0,.05,.05,0,375,105))};}
@@ -81,13 +90,13 @@ function splitClosed(){let p=pyPose('dry');return {...p,dryFruit:hide(),shellL:s
 function fallingSeeds(){let p=pyPose('seeds'),patch={};soilSeeds.forEach(([x,y],i)=>patch['seed'+(i+1)]=show(PT(375-x,160-y),.85));return {...p,...patch};}
 function sproutsTiny(){let p=pyPose('new');soilSeeds.forEach(([x,y],i)=>p['sprout'+i]=hide(PT(0,0,.05,.05,0,x,y)));return p;}
 const pyMoves={
-year:{from:'seed',to:'seeds',ms:8400,frames:()=>[[650,pyPose('seed')],[1500,pyPose('sprouting')],[1501,{...pyGrow(),sprout0:show(PT(24,0))}],[2130,{stem:show(),leaf0:hide(PT(0,0,.03,.03,0,326,213)),leaf1:hide(PT(0,0,.03,.03,0,338,151)),leaf2:hide(PT(0,0,.03,.03,0,343,126)),leaf3:hide(PT(0,0,.03,.03,0,351,80)),sprout0:hide()}],[2850,{...pyPose('leafy'),...flowerTiny()}],[3650,pyPose('flower')],...fruitSteps(3700),[6100,pyPose('dry')],[6710,pyPose('dry')],[6711,splitClosed()],[7000,fallingSeeds()],[7680,pyPose('seeds')]]},
-weather:{from:'seed',to:'cold',ms:6400,frames:()=>[[550,pyPose('seed')],[1450,pyPose('sprouting')],[1451,{...pyGrow(),sprout0:show(PT(24,0))}],[2150,{stem:show(),leaf0:hide(PT(0,0,.03,.03,0,326,213)),leaf1:hide(PT(0,0,.03,.03,0,338,151)),leaf2:hide(PT(0,0,.03,.03,0,343,126)),leaf3:hide(PT(0,0,.03,.03,0,351,80)),sprout0:hide()}],[2950,{...pyPose('leafy'),...flowerTiny()}],[4000,pyPose('flower')],[4650,{...pyPose('flower'),frost:show(PT(),.52),mercury:show(PT(0,0,1,.55,0,514,195))}],[5700,pyPose('cold')]]},
+year:{from:'seed',to:'seeds',ms:8400,frames:()=>[[650,pyPose('seed')],[1500,pyPose('sprouting')],[1501,{...pyGrow(),sprout0:show(PT(24,0))}],[2130,{stem:show(),leaf0:hide(PT(0,0,.03,.03,0,326,213)),leaf1:hide(PT(0,0,.03,.03,0,338,151)),leaf2:hide(PT(0,0,.03,.03,0,343,126)),leaf3:hide(PT(0,0,.03,.03,0,351,80)),sprout0:hide(PT(24,0))}],[2850,{...pyPose('leafy'),...flowerTiny()}],[3650,pyPose('flower')],...fruitSteps(3700),[6100,pyPose('dry')],[6710,pyPose('dry')],[6711,splitClosed()],[7000,fallingSeeds()],[7680,pyPose('seeds')]]},
+weather:{from:'seed',to:'cold',ms:6400,frames:()=>[[550,pyPose('seed')],[1450,pyPose('sprouting')],[1451,{...pyGrow(),sprout0:show(PT(24,0))}],[2150,{stem:show(),leaf0:hide(PT(0,0,.03,.03,0,326,213)),leaf1:hide(PT(0,0,.03,.03,0,338,151)),leaf2:hide(PT(0,0,.03,.03,0,343,126)),leaf3:hide(PT(0,0,.03,.03,0,351,80)),sprout0:hide(PT(24,0))}],[2950,{...pyPose('leafy'),...flowerTiny()}],[4000,pyPose('flower')],[4650,{...pyPose('flower'),frost:show(PT(),.52),mercury:show(PT(0,0,1,.55,0,514,195))}],[5700,pyPose('cold')]]},
 open:{from:'dry',to:'new',ms:4800,frames:()=>[[500,pyPose('dry')],[501,splitClosed()],[950,fallingSeeds()],[1850,pyPose('seeds')],[2300,pyPose('soil')],[2800,sproutsTiny()],[4200,pyPose('new')]]},
 sprout:{from:'soil',to:'new',ms:3800,frames:()=>[[350,pyPose('soil')],[1000,sproutsTiny()],[3000,pyPose('new')]]},
 fruit:{from:'flower',to:'fruit',ms:3600,frames:()=>[...fruitSteps(350),[2950,pyPose('fruit')]]}
 };
-function pyCover(s){let p=pyPose('flower'),art=pArtwork(season(s)).replace(/data-art="([^"]+)" style="transform-origin:0 0"/g,(_,k)=>'style="transform-origin:0 0;transform:'+p[k].t+';opacity:'+p[k].o+'"').replaceAll(PY,PY+'cover-');return '<svg viewBox="0 0 560 300"><g stroke="none">'+art+'</g></svg>';}
+function pyCover(s){let p=pyPose('flower'),art=pArtwork(season(s)).replace(/data-art="([^"]+)" style="transform-origin:0 0"/g,(_,k)=>'style="transform-origin:0 0;transform:'+pyTransform(k,p[k].t)+';opacity:'+p[k].o+'"').replaceAll(PY,PY+'cover-');return '<svg viewBox="0 0 560 300"><g stroke="none">'+art+'</g></svg>';}
 scene('plant-year',{cover:pyCover,set:{plant:'luffa',wheel:true,thermometer:false},things:['wheel','fruit'],
  draw:(L,s)=>{let c=season(s),tr=c.wheel?0:-45;return L.full('<g stroke="none">'+pArtwork(c)+'</g>')+L.piece('wheel','',[105,40,190,194],{tap:'The year wheel',also:'disabled'})+L.piece('fruit','',[375+tr,97,104,112],{tap:'The dry fruit',also:'disabled'});},
  states:Object.fromEntries(['seed','flower','fruit','dry','seeds','soil','new','cold'].map(n=>[n,L=>pyApply(L,pyPose(n))])),
