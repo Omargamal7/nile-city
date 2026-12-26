@@ -36,6 +36,7 @@
 {"id": "boots-shelf", "name": "Boots shelf", "kind": "place", "room": "pitch", "price": 50, "once": true},
 {"id": "corner-flag", "name": "Corner flag", "kind": "place", "room": "pitch", "price": 50, "once": true},
 {"id": "scoreboard", "name": "Scoreboard", "kind": "place", "room": "pitch", "price": 50, "once": true},
+{"id": "locker-bench", "name": "Locker bench", "kind": "place", "room": "pitch", "price": 50, "once": true},
 {"id": "trophy-cabinet", "name": "Trophy cabinet", "kind": "place", "room": "pitch", "price": 150, "once": true},
 {"id": "tactics-board", "name": "Tactics board", "kind": "place", "room": "pitch", "price": 150, "once": true},
 {"id": "clay-pot", "name": "Clay pot", "kind": "place", "room": "museum", "price": 50, "once": true},
