@@ -213,7 +213,7 @@ A player from the side with the backbone visible.
 
 Bodies or limbs side by side, each with bones, joints and muscles that can light up.
 
-**Status:** drawing · **Lessons:** sc14
+**Status:** done · **Lessons:** sc14
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -260,7 +260,7 @@ Bodies or limbs side by side, each with bones, joints and muscles that can light
 
 A camel on soft desert sand, with a close view of one foot and of the hump.
 
-**Status:** drawing · **Lessons:** sc14
+**Status:** done · **Lessons:** sc14
 
 | State | The complete picture |
 |---|---|
@@ -774,7 +774,7 @@ A luffa garden with a male and several female flowers.
 
 A glass slide on a table, from the side.
 
-**Status:** ready · **Lessons:** sc52a
+**Status:** drawing · **Lessons:** sc52a
 
 | State | The complete picture |
 |---|---|
@@ -799,7 +799,7 @@ A glass slide on a table, from the side.
 
 A school microscope from the side, and beside it the round view through it.
 
-**Status:** review · **Lessons:** sc52a
+**Status:** done · **Lessons:** sc52a
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -852,7 +852,7 @@ A school microscope from the side, and beside it the round view through it.
 
 Left: the slide on the stage with two fingers on it. Right: the round view through the microscope.
 
-**Status:** ready · **Lessons:** sc52b
+**Status:** drawing · **Lessons:** sc52b
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1210,7 +1210,7 @@ A line of one kind of animal through time, parents to young, and the place where
 
 Sunny ground with rocks, and a cut through the soil below.
 
-**Status:** ready · **Lessons:** sc22
+**Status:** drawing · **Lessons:** sc22
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1252,7 +1252,7 @@ Sunny ground with rocks, and a cut through the soil below.
 
 Two pictures side by side in winter: an animal in its hole, and birds.
 
-**Status:** ready · **Lessons:** sc22
+**Status:** drawing · **Lessons:** sc22
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1284,7 +1284,7 @@ Two pictures side by side in winter: an animal in its hole, and birds.
 
 A fennec fox in the hot desert.
 
-**Status:** ready · **Lessons:** sc22
+**Status:** drawing · **Lessons:** sc22
 
 | State | The complete picture |
 |---|---|
@@ -1391,7 +1391,7 @@ One or two skies over a pitch. A grid divides each sky into 8 equal parts.
 
 A pitch with a wide sky. A cloud moves from west (left) to east (right), with W and E at the edges.
 
-**Status:** review · **Lessons:** sc82
+**Status:** done · **Lessons:** sc82
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1450,7 +1450,7 @@ A pitch with a wide sky. A cloud moves from west (left) to east (right), with W 
 
 A satellite picture of Egypt from above, west on the left, with a small pitch on it. A small window shows the weather on the pitch.
 
-**Status:** review · **Lessons:** sc83
+**Status:** done · **Lessons:** sc83
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1988,7 +1988,7 @@ A row of digits without a point, and a point that can stand between them.
 
 A number line between two ends, and numbers that drop onto it.
 
-**Status:** drawing · **Lessons:** ma04, ma05, ma06
+**Status:** done · **Lessons:** ma04, ma05, ma06
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2048,7 +2048,7 @@ A number line between two ends, and numbers that drop onto it.
 
 A number line with one or two jumpers.
 
-**Status:** ready · **Lessons:** ma15, ma16, ma25
+**Status:** drawing · **Lessons:** ma15, ma16, ma25
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2191,7 +2191,7 @@ Two numbers that slide to friendly numbers near them, and the quick answer.
 
 Written maths, line under line, like on a board.
 
-**Status:** drawing · **Lessons:** ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35
+**Status:** done · **Lessons:** ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2306,7 +2306,7 @@ One line of maths and a fence (parentheses) that goes around a part of it.
 
 Word blocks above, maths blocks below.
 
-**Status:** ready · **Lessons:** ma35
+**Status:** drawing · **Lessons:** ma35
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2355,7 +2355,7 @@ Word blocks above, maths blocks below.
 
 One written equation with an empty box □.
 
-**Status:** drawing · **Lessons:** ma05, ma11, ma21, ma22, ma31
+**Status:** done · **Lessons:** ma05, ma11, ma21, ma22, ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2402,7 +2402,7 @@ One written equation with an empty box □.
 
 A card with lines and boxes to tick, in the hand of a builder or coach.
 
-**Status:** ready · **Lessons:** ma12, ma19, ma23
+**Status:** drawing · **Lessons:** ma12, ma19, ma23
 
 | Setting | Usual value | Means |
 |---|---|---|
