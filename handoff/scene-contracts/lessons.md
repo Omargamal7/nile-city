@@ -141,6 +141,7 @@ Text MA09 · Lesson 1.11 · P48–49 (Book: the bridges and the fish) · A19 · 
 | go1 | Three small stories with bars. Together: two bars join. How much more: one bar lies on the other, and the gap lights up. What is left: a piece goes away. | `bars` `{"stories": ["join", "compare", "left"]}` |  | `story` → `kinds` | `kinds` |
 | go2 | The word “more” in two stories. “He got 3 more” joins. “How many more” compares. | `bars` `{"stories": ["join", "compare"]}` |  | `story` → `kinds` | `kinds` |
 | go3 | A story with two steps: a bridge is 16.7 km long, Salem rode 3.25 km, then his tire went flat. | `bars` `{"kind": "left", "whole": "16.7", "parts": ["3.25"], "result": "13.45", "look": "bridge"}` |  | `story` → `solved` | `run` |
+| go4 | Our own recipe practice: a whole bar of 2.50 liters, remove 1.38 liters; the remaining amount is 1.12 liters. | `bars` `{"kind": "left", "whole": "2.50", "parts": ["1.38"], "result": "1.12", "look": "plain", "line": "2.50 − 1.38 = 1.12 L"}` |  | `story` → `solved` | `run` |
 | use | (the new case) | `bars` `{"kind": "join", "parts": ["53.25", "46.8"], "result": "100.05", "look": "fish"}` |  | `story` → `solved` after the right answer | `run` |
 | fresh | (one other case, only after a wrong answer) | `bars` `{"kind": "compare", "parts": ["201.168", "30.2"], "result": "170.968", "look": "fish"}` |  | `story` → `solved` after the right answer | `run` |
 
@@ -281,6 +282,7 @@ Text MA17 · Lessons 3.1 and 3.2 · P73–79 (Book: 206 × 45) · A32 · steps 4
 | go3 | Badir's mistake: his rectangle is 260 long, much longer than 206. | `area-cut` `{"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"], "wrongW": "260"}` |  | `whole` → `overlay` | `overlay` |
 | go4 | Two rectangles, 3 by 52 and 4 by 52, slide together into one of 7 by 52. | `area-cut` `{"w": "52", "h": "7", "cutW": ["52"], "cutH": ["3", "4"], "total": "364"}` |  | `apart` → `merged` | `merge` |
 | go5 | Four pieces, 60 × 20, 60 × 4, 3 × 20 and 3 × 4, slide together into 63 by 24. | `area-cut` `{"w": "63", "h": "24", "cutW": ["60", "3"], "cutH": ["20", "4"], "total": "1,512"}` |  | `apart` → `merged` | `merge` |
+| go6 | Extra worked practice: 18 × 7 + 18 × 3. Two rectangles share the side 18; combine the other sides into ten. | `area-cut` `{"w": "18", "h": "10", "cutW": ["18"], "cutH": ["7", "3"], "total": "180"}` |  | `apart` → `merged` | `merge` |
 | use | (the new case) | `area-cut` `{"w": "104", "h": "23", "cutW": ["100", "4"], "cutH": ["20", "3"], "total": "2,392"}` |  | `whole` → `joined` after the right answer | `run` |
 | fresh | (one other case, only after a wrong answer) | `area-cut` `{"w": "36", "h": "12", "cutW": ["30", "6"], "cutH": ["10", "2"], "total": "432"}` |  | `whole` → `joined` after the right answer | `run` |
 

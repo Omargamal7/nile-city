@@ -12,7 +12,8 @@
   {"name": "dots", "do": "rise", "say": "It leaves from the surface, bit by bit. You can't see water vapor."},
   {"name": "lid", "scene": "beakers", "do": "trapped", "say": "The lid keeps the vapor in. So there is more water left.", "next": "Make it faster"},
   {"name": "faster", "set": {"sun": true, "wind": true}, "tap": {"thing": "sun", "ask": "Tap the sun."}, "do": "dry", "say": "Heat, sun and wind make it faster. Now you know why shirts dry fast on a hot, windy day.", "next": "And on a cool day?"},
-  {"name": "cool", "do": "slow", "say": "No sun, and it still dries. It doesn't need to boil. It just takes longer.", "next": "Use it"},
+  {"name": "cool", "do": "slow", "say": "No sun, and it still dries. It doesn't need to boil. It just takes longer."},
+  {"name": "humidityWind", "scene": "towels", "set": {"left": "still", "right": "wind"}, "do": "dry", "say": "The towel in moving air dries faster because wind carries water vapor away. On a very humid day, the air already contains a lot of water vapor, so evaporation is slower.", "next": "Use it"},
   {"name": "use", "scene": "towels", "at": "wet", "ask": "Two wet towels hang in the shade. One place is windy, the other is still. Which towel dries first?", "choices": {"wind": "The one in the wind", "still": "The one in still air"}, "right": "wind", "wrong": "Think of the puddle. What made it faster?", "then": {"do": "dry", "say": "The one in the wind. Wind makes evaporation faster."}},
   {"name": "fresh", "scene": "beakers", "set": {"count": 1, "lid": false}, "at": "lower", "ask": "A cup of water stands in a cool room for a week, with no sun on it. Now there is less water. Where did it go?", "choices": {"air": "Into the air", "gone": "Gone for ever"}, "right": "air", "wrong": "It is not gone. It only changed. What can water turn into?"}
  ],

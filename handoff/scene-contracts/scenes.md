@@ -2570,6 +2570,7 @@ Bar models: one or two long bars, to scale, with small pictures of the story.
 - `{"stories": ["join", "compare", "left"]}`
 - `{"stories": ["join", "compare"]}`
 - `{"kind": "left", "whole": "16.7", "parts": ["3.25"], "result": "13.45", "look": "bridge"}`
+- `{"kind": "left", "whole": "2.50", "parts": ["1.38"], "result": "1.12", "look": "plain", "line": "2.50 − 1.38 = 1.12 L"}`
 - `{"kind": "join", "parts": ["53.25", "46.8"], "result": "100.05", "look": "fish"}`
 - `{"kind": "compare", "parts": ["201.168", "30.2"], "result": "170.968", "look": "fish"}`
 - `{"kind": "compare", "parts": ["275", "180"], "hidden": "x", "look": "gulf"}`
@@ -3297,6 +3298,7 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 - `{"w": "206", "h": "45", "cutW": ["200", "6"], "cutH": ["40", "5"], "wrongW": "260"}`
 - `{"w": "52", "h": "7", "cutW": ["52"], "cutH": ["3", "4"], "total": "364"}`
 - `{"w": "63", "h": "24", "cutW": ["60", "3"], "cutH": ["20", "4"], "total": "1,512"}`
+- `{"w": "18", "h": "10", "cutW": ["18"], "cutH": ["7", "3"], "total": "180"}`
 - `{"w": "104", "h": "23", "cutW": ["100", "4"], "cutH": ["20", "3"], "total": "2,392"}`
 - `{"w": "36", "h": "12", "cutW": ["30", "6"], "cutH": ["10", "2"], "total": "432"}`
 - `{"w": "45", "h": "37", "cutW": ["40", "5"], "cutH": ["30", "7"], "total": "1,665"}`
@@ -3653,6 +3655,7 @@ Two wet towels in the shade.
 - sc91: The water is gone for ever, or it must boil first.
 
 **Settings to try (all that the lessons use):**
+- `{"left": "still", "right": "wind"}`
 - `{}`
 
 **Pages to look at first:** Text S9-1 in handoff/explanations/science-grade-5-term-1.md. Science book pages M93 and M97, assessment book A54-55
@@ -3697,6 +3700,7 @@ Adding two decimals in columns.
 
 **Settings to try (all that the lessons use):**
 - `{"a": "113.39", "b": "38.1"}`
+- `{"a": "4.76", "b": "2.58"}`
 - `{"a": "2.58", "b": "1.67"}`
 - `{"a": "6.7", "b": "0.85"}`
 - `{"a": "0.026", "b": "0.024"}`
