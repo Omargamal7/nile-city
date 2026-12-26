@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 29 scenes (21 drawing, 0 in review), 100 states, 73 movements.
+Outstanding: 26 scenes (18 drawing, 0 in review), 86 states, 64 movements.
 
 ## Lessons
 
@@ -86,9 +86,9 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc61 | How does a person grow up? | none | life | `life-line` |
 | sc62 | Why do children look like their parents? | none | life | `family` |
 | sc63 | What makes a body strong? | none | life | `three-pillars` |
-| sc71 | How does a kitten start its life? | `cat-family` | life | `birth-or-egg` |
-| sc72 | Why does a fish lay so many eggs? | `fish-eggs` | life | `birth-or-egg` |
-| sc73 | How do we stop animals from disappearing? | `animal-line` | life, weather | `birth-or-egg`, `egypt-map` |
+| sc71 | How does a kitten start its life? | none | life | `birth-or-egg`, `cat-family` |
+| sc72 | Why does a fish lay so many eggs? | none | life | `birth-or-egg`, `fish-eggs` |
+| sc73 | How do we stop animals from disappearing? | none | life, weather | `animal-line`, `birth-or-egg`, `egypt-map` |
 | sc81 | Is it sunny or cloudy? | none | weather | `sky-eight` |
 | sc82 | Which way are the clouds going? | none | weather | `cloud-watch` |
 | sc83 | How do we know tomorrow's weather? | none | weather | `satellite` |
@@ -105,7 +105,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | body | `bf292f92d30b8abe8c87b2c4bdadd1b4f23ea098` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (done), `camel-foot` (done) |
 | seeds | `3980db11892097cd6d79f1991976cfe1428d4567` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (done), `field` (done)<br>3. `seed-switches` (drawing), `tomb-seeds` (drawing) |
 | flowers | `8ea9d896cb1b34c7f6bfa6c14d8ac5f662141202` | 1. `slide-prep` (done), `microscope-view` (done)<br>2. `plant-year` (done), `luffa-flower` (done)<br>3. `bee-visit` (drawing), `luffa-bags` (drawing) |
-| life | `f6fe0afed39e7fa4c5f66a3ca7b5e3184c392367` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (drawing), `fish-eggs` (drawing), `animal-line` (drawing) |
+| life | `854e3912619c390d00e13a517b6fb4c6dfa24034` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (done), `fish-eggs` (done), `animal-line` (done) |
 | weather | `0ece438b05f96a745183739c1c30eb61d3b061b4` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (done), `stay-or-go` (done), `fox-ears` (done)<br>4. `cold-glass` (drawing), `desert-night` (drawing) |
 | numbers | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (drawing), `zoom-blocks` (drawing), `number-parts` (drawing)<br>3. `compare-columns`, `pencil-scale` |
 | lines | `43e6381f070f86165f45707868bd92326249402e` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (done), `jump-line` (done), `word-blocks` (done)<br>3. `fence` (drawing), `sort-cards` (drawing), `rule-table` (drawing) |
