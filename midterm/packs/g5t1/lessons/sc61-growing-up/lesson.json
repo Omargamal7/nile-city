@@ -12,7 +12,9 @@
   {"name": "go2", "set": {"stage": "childhood"}, "do": "visit", "say": "Childhood is where you are now. You walk, you talk, you go to school."},
   {"name": "go3", "set": {"stage": "later"}, "do": "visit", "say": "After that come youth, adulthood and old age."},
   {"name": "go4", "do": "next", "say": "Parents have children, and life goes on. That is called reproduction."},
-  {"name": "go5", "do": "others", "say": "All living things grow. They get bigger, stronger and more complex.", "next": "Use it"},
+  {"name": "go5", "do": "others", "say": "All living things grow. They get bigger, stronger and more complex."},
+  {"name": "go6", "set": {"stage": "childhood"}, "do": "visit", "say": "Think about a baby and a child. A child can walk and run because bones and muscles have grown stronger. Without stronger bones and muscles, standing, walking and running would be difficult. Growth is more than getting taller."},
+  {"name": "go7", "at": "newline", "say": "A child becoming an adult is growth, because the same person changes. When an adult has a baby, a new life begins. That is reproduction. Reproduction helps a species continue.", "next": "Use it"},
   {"name": "use", "set": {"stage": "infancy", "words": false}, "at": "one", "ask": "Someone is very small and needs help with food, care and everything else. Which stage is it?", "choices": {"infancy": "Infancy", "childhood": "Childhood", "youth": "Youth"}, "look": "three", "right": "infancy", "wrong": "A baby needs its mother for everything.", "then": {"do": "visit", "say": "Infancy."}},
   {"name": "fresh", "set": {"stage": "childhood", "words": false}, "at": "one", "ask": "A baby has grown. Now it walks, talks and will soon go to school. Which stage is it in?", "choices": {"childhoodf": "Childhood", "infancyf": "Infancy", "old": "Old age"}, "look": "three", "right": "childhoodf", "wrong": "Childhood is where you are now. You walk, you talk, you go to school.", "then": {"do": "visit", "say": "Childhood."}}
  ],

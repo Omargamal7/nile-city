@@ -30,6 +30,7 @@
   1. He tries the joints of a player one by one. Elbow: one direction. Shoulder: around. → “Look where you can bend: shoulders, elbows, wrists, fingers, waist, knees and ankles. Not every joint moves the same way.”
   2. The cushion fades away: the two bones touch and wear out. It comes back: they slide smoothly. → “Without cartilage, the bones would rub and wear out.”
   3. The body as a building: the bones are its frame. → “Bones hold you up. They also protect soft parts, like your brain and your heart.”
+  4. Compare the flat elbow arc and round shoulder arc. He gently compares his own movements; knee and skull contrast from M9–10 and A4–5. → “Try gently moving your elbow and shoulder. Your elbow bends mainly in one direction, while your shoulder can move around. Your knee also bends mainly one way. The skull bones join firmly instead of moving like the elbow.”
 - **Try:** You wave, and only your hand moves. Where do the bones meet there, and what lies between them? → At the wrist, a joint. Cartilage lies between them.
 - **Fresh:** You type on a keyboard. Which joints bend the most? → The joints in your fingers.
 - **Another day:** What is a joint, and what does cartilage do? → A joint is where two bones meet. Cartilage is a cushion, so they don't rub.
@@ -306,6 +307,8 @@
   3. → “After that come youth, adulthood and old age.”
   4. The line of one life ends in a new baby, and a second line starts. → “Parents have children, and life goes on. That is called reproduction.”
   5. A baby plant and a kitten join the line. → “All living things grow. They get bigger, stronger and more complex.”
+  6. Revisit the walking child; compare with infancy and reason about why stronger bones and muscles matter (M65, assessment A37–38). → “Think about a baby and a child. A child can walk and run because bones and muscles have grown stronger. Without stronger bones and muscles, standing, walking and running would be difficult. Growth is more than getting taller.”
+  7. The second life line starts beside the adults. Compare growth of one person with reproduction starting a new life (M65). → “A child becoming an adult is growth, because the same person changes. When an adult has a baby, a new life begins. That is reproduction. Reproduction helps a species continue.”
 - **Try:** Someone is very small and needs help with food, care and everything else. Which stage is it? → Infancy.
 - **Fresh:** A baby has grown. Now it walks, talks and will soon go to school. Which stage is it in? → Childhood.
 - **Another day:** Name the five stages in order. → Infancy, childhood, youth, adulthood, old age.
