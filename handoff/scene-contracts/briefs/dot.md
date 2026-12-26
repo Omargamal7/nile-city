@@ -1,11 +1,10 @@
 # Go on: Dot
 
-`columns-minus` and `area-cut` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`) and Factors, areas and long ways (`areas`): 5 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`columns-minus` has passed both reviews and is in `main`. The outstanding scenes of Digits, places and pieces (`numbers`): 2 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
 | numbers | `scenes/numbers` | `9cc74c9b3f7e12db50218fb83d61290b80fa45cd` | `compare-columns` and `pencil-scale` | Gemini and Helium |
-| areas | `scenes/areas-dot` | `fb4e6d85dd430efa8c3369dedb33f34e5924959c` | `tile-rectangles`, `factors-multiples` and `tile-arms` | Gemini and Helium |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
@@ -33,33 +32,6 @@ A pencil with a ruler, and copies of it that are longer or shorter. 2 states, 1 
 - True proportions inside one camera position. When the camera moves, the first pencil stays visible for comparison.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-## Assigned/current next batch, `areas`: `tile-rectangles`, `factors-multiples` and `tile-arms`
-Every scene must pass Gemini and Helium; continue only after Dot's go.
-
-### [`tile-rectangles`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tile-rectangles)
-
-Square tiles that form rectangles. 2 states, 1 movement, 1 setting in the lessons.
-
-**Lessons:** ma13. With this batch `ma13` comes into the game, so play it for real.
-
-**Must be right:**
-- All tiles of one number have the same size.
-
-### [`factors-multiples`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#factors-multiples)
-
-One line for one number: its factors on the left up to it, its multiples on the right from it. 3 states, 2 movements, 2 different settings in the lessons.
-
-**Lessons:** ma16. With this batch `ma16` comes into the game, so play it for real.
-
-### [`tile-arms`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tile-arms)
-
-A plus shape of tiles: one in the middle and four arms. 4 states, 3 movements, 3 different settings in the lessons.
-
-**Lessons:** ma36. With this batch `ma36` comes into the game, so play it for real.
-
-**Must be right:**
-- `three` must not show the next number or the rule.
-
 ## Then
 
 ## How a batch goes
@@ -80,18 +52,8 @@ A plus shape of tiles: one in the middle and four arms. 4 states, 3 movements, 3
 - `columns-minus`: Dense place-name and numeric-value columns have disjoint bounded regions. Measure the actual rendered glyphs with default and fallback fonts; keep the names and values separate and preserve every digit.
 - `columns-minus`: Use a vector history arrow that fits the space between sparse old and new values, not a text arrow which can collide with fallback numerals. Preserve clear, stable settled states and reduced motion.
 - `columns-minus`: In ten-for-one borrowing, the exchanged amount and remaining bars must stay visible until the child can see where the digit came from; never leak a neutral question answer.
-- `area-cut`: Where two parts join and become a sum, show the way there: 3 and 4 travel, meet and become 7. Let the new number come in while the old ones go, so the place is never empty.
-- `area-cut`: Try the longest numbers at 360 pixels. With six parts, the cards became small and an equals sign touched a zero.
-- `area-cut`: If the lesson writes 0.3 × 6, the picture writes it in the same order.
-- `area-cut`: Keep true proportional area slices; the remaining amount is separate from the quotient, and the final multiply-and-add check must match the dividend.
-- `area-cut`: Factor trees end at prime leaves, preserve repeated factors and make different valid tree routes yield the same product. One is not prime. Do not reveal common factors before the reveal.
-- `area-cut`: A named factors comparison rings only its greatest common factor, never the greatest shared bus time. In bus look, both common arrivals light equally even when row names are supplied; no greatest ring.
-- `area-cut`: Give longer row identifiers their own wrapping high-contrast bands rather than squeezing them into a label gutter. Measure actual CSS phone sizes (corrected examples 13.2px at 360, 15.24 at 412) and keep all text and number rows separate.
-- `area-cut`: Coordinator-authorized independent reviewer substitution https://github.com/Omargamal7/nile-city/pull/95#issuecomment-8089274394: GPT review route blocked, Gemini and Helium signed exact #95 PASS. No claim of GPT approval on #95. Gemini and Helium review subsequent Areas batches. Preserve the actual historical Gemini+GPT-6.2 reviews on exact merged #55 area-divide/factor-tree/number-lists, and historical Claude+Duet first pilot.
-- `area-cut`: Maintain place-value columns, including quotient middle zero and decimal placement, with proportional division/remainder artwork and no prematurely revealed answers.
-- `area-cut`: Written multiplication must retain each partial product and its proper place value. Hundredths/tenths square counts and crossed groups must be exact and physically visible; no decorative approximation.
 
-These are lessons for the next scenes. Leave `columns-minus` and `area-cut` as they are, unless the owner asks for a change. Reviews: `columns-minus` by [Claude](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303) and [Duet](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954); `area-cut` by [Claude](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524) and [Duet](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134).
+These are lessons for the next scenes. Leave `columns-minus` as it is, unless the owner asks for a change. Reviews: `columns-minus` by [Claude](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303) and [Duet](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954).
 
 ## Read first
 - [scenes.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid

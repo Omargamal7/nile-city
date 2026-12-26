@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, Helium | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 8 scenes (8 drawing, 0 in review), 24 states, 17 movements.
+Outstanding: 5 scenes (5 drawing, 0 in review), 15 states, 11 movements.
 
 ## Lessons
 
@@ -41,10 +41,10 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma10 | What does “=” really mean? | none | lines, stories | `balance`, `bars`, `sort-cards` |
 | ma11 | What is hiding in the box? | none | lines, stories | `bars`, `equation-line` |
 | ma12 | How do you turn a story into maths? | none | lines, stories | `bars`, `checklist` |
-| ma13 | What is a number built from? | `tile-rectangles` | areas, lines | `factor-tree`, `sort-cards` |
+| ma13 | What is a number built from? | none | areas, lines | `factor-tree`, `sort-cards`, `tile-rectangles` |
 | ma14 | What is the biggest group that fits both? | none | areas, stories | `equal-piles`, `factor-tree`, `number-lists` |
 | ma15 | When do they meet again? | none | areas, lines | `jump-line`, `number-lists` |
-| ma16 | Do I need the GCF or the LCM? | `factors-multiples` | areas, lines, stories | `equal-piles`, `jump-line` |
+| ma16 | Do I need the GCF or the LCM? | none | areas, lines, stories | `equal-piles`, `factors-multiples`, `jump-line` |
 | ma17 | How do you multiply in pieces? | none | areas | `area-cut` |
 | ma18 | Why does the second row end in zero? | none | areas, lines | `area-cut`, `estimate`, `written-times` |
 | ma19 | Which step comes first? | `story-groups` | lines, stories | `checklist`, `estimate` |
@@ -65,7 +65,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma33 | Which part do you do first? | none | lines, stories | `crates`, `sum-lines` |
 | ma34 | What do parentheses change? | none | lines, stories | `crates`, `fence`, `sum-lines` |
 | ma35 | Can you write a sentence in maths? | none | lines | `sum-lines`, `word-blocks` |
-| ma36 | What is the rule? | `tile-arms` | areas, lines | `rule-table` |
+| ma36 | What is the rule? | none | areas, lines | `rule-table`, `tile-arms` |
 | sc11 | Why can your arm bend? | none | body | `arm-muscles` |
 | sc12 | How do hard bones bend? | none | body | `body-joints`, `joint-closeup`, `skeleton` |
 | sc13 | What does your skeleton do? | none | body | `backbone`, `skeleton` |
@@ -110,7 +110,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | numbers | `9cc74c9b3f7e12db50218fb83d61290b80fa45cd` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (done), `zoom-blocks` (done), `number-parts` (done)<br>3. `compare-columns` (drawing), `pencil-scale` (drawing) |
 | lines | `673c095d787e56c29b43b3cb63758bc6b900cbe9` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (done), `jump-line` (done), `word-blocks` (done)<br>3. `fence` (done), `sort-cards` (done), `rule-table` (done) |
 | stories | `52cfe128cc01cabb7670dbc703d8b9d619774bd1` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (done), `fit-bar` (done), `crates` (done)<br>3. `two-rulers` (done), `unit-ladder` (done), `balance` (done)<br>4. `story-groups` (drawing), `cut-pieces` (drawing), `wire-share` (drawing) |
-| areas | `fb4e6d85dd430efa8c3369dedb33f34e5924959c` | 1. `area-divide` (done), `factor-tree` (done), `number-lists` (done)<br>2. `long-division` (done), `written-times` (done), `tenth-square` (done)<br>3. `tile-rectangles` (drawing), `factors-multiples` (drawing), `tile-arms` (drawing) |
+| areas | `f51841af6784538c2fa9e8492f9a3c2c1d574bdf` | 1. `area-divide` (done), `factor-tree` (done), `number-lists` (done)<br>2. `long-division` (done), `written-times` (done), `tenth-square` (done)<br>3. `tile-rectangles` (done), `factors-multiples` (done), `tile-arms` (done) |
 
 | Animator | Packages, in this order | Scenes | Starts with |
 |---|---|---|---|
