@@ -82,7 +82,7 @@ with sync_playwright() as pw:
   q.evaluate("""()=>{window.originalSetItem=Storage.prototype.setItem;
    Storage.prototype.setItem=function(k,v){if(k==='nileClub.extra.'+player)throw new DOMException('Test quota error','QuotaExceededError');return originalSetItem.call(this,k,v)}}""")
   try:q.click('#commit')
-  finally:q.evaluate('Storage.prototype.setItem=window.originalSetItem')
+  finally:q.evaluate('()=>{Storage.prototype.setItem=window.originalSetItem}')
   assert 'Nothing was changed' in q.inner_text('#cpmsg'),q.inner_text('#cpmsg')
   assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before
  q.evaluate('transfer(true)');q.set_input_files('#backupFile','/tmp/nile-backup.txt');until(q,"document.querySelector('#commit').textContent.startsWith('Yes')");q.click('#commit')
