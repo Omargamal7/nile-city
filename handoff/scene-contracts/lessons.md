@@ -694,7 +694,9 @@ Text S1-4 · M15 · A7–10 · `sc14-animals-move/lesson.json` · scenes: `camel
 | show2 | see Show | `same-joints` | `rabbit` | `plain` → `jumped` | `jump` |
 | go1 | He lines up a human arm and a dog's front leg. The elbow lights up in both. | `same-joints` `{"bodies": ["arm", "dog"]}` |  | `plain` → `elbow` | `elbow` |
 | go2 | The muscles light up on all three. One pulls, and the leg moves. | `same-joints` |  | `plain` → `pulled` | `pull` |
+| go2a | Stay with the contracted-muscle comparison; explain why similar anatomy does not mean identical movement (M15; A8–9). | `same-joints` |  | `pulled` |  |
 | go3 | Extra, from the book's camel pages (M18–19): a camel steps on soft sand, and its toe bones spread wide. | `camel-foot` |  | `lifted` → `spread` | `sink` |
+| go4 | Hold the spread-foot and fat-hump picture. Talk through the imagined narrow-contact comparison, then explain energy (M18–19). | `camel-foot` |  | `spread` |  |
 | use | (the new case) | `same-joints` `{"bodies": ["cat"]}` |  | `plain` → `pulled` after the right answer | `pull` |
 | fresh | (one other case, only after a wrong answer) | `same-joints` `{"bodies": ["short-leg", "long-leg"]}` |  | `plain` → `jumped` after the right answer | `jump` |
 
