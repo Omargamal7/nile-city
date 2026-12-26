@@ -347,7 +347,7 @@
 - **Say:** “We know the area and one side. Three hundred, ten and five make 315, and two are left.”
 - **Go on:**
   1. What we look for: a rectangle with area 2,207 and one side 7. → “Multiplying finds the area. Dividing finds the missing side.”
-  2. 1,625 ÷ 13: he takes 1,300, then 260, then 65. On top stand 100, 20 and 5. → “One hundred thirteens, twenty thirteens, five thirteens. Together 125.”
+  2. 1,625 ÷ 13: he takes 1,300, then 260, then 65. On top stand 100, 20 and 5. → “One hundred groups of thirteen, twenty groups of thirteen, five groups of thirteen. Together 125.”
   3. He checks: 7 × 315 = 2,205, and 2 more is 2,207. → “Multiply back and add what is left over.”
   4. Another child takes smaller pieces: 700, 700, 700, 70, 35. The answer is the same. → “Smaller steps are fine. They only take longer.”
   5. 2,207 ÷ 7 again. Four name tags land on 2,207, 7, 315 and 2. → “The number you share is the dividend. The divisor is what you divide by. The answer is the quotient, and what is left is the remainder.”
