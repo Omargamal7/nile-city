@@ -1,0 +1,9 @@
+.S-cloud-watch svg{display:block;width:100%;height:100%;overflow:hidden}
+.S-cloud-watch svg text{stroke:none;stroke-width:0;paint-order:normal}
+.S-cloud-watch .cw-lbl{font-family:system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:.01em}
+.S-cloud-watch .cw-num{font-family:system-ui,-apple-system,sans-serif;font-weight:900}
+.S-cloud-watch button.pkPiece{background:transparent;border:0;box-shadow:none;padding:0;min-width:0;min-height:0;touch-action:manipulation}
+.S-cloud-watch button.pkPiece:disabled{opacity:0;cursor:default;pointer-events:none}
+.S-cloud-watch button.pkPiece:not(:disabled){opacity:1;cursor:pointer;pointer-events:auto}
+.S-cloud-watch button.pkPiece:focus-visible{outline:3px solid #152b50;outline-offset:2px}
+.S-cloud-watch .cw-anim{will-change:opacity,transform}
