@@ -14,3 +14,5 @@ ss10Means1|The school asks why fresh water is important in our lives.
 ss10Strips1|Three short strips. Where do we use fresh water?
 ss10Means2|Now write one idea to keep the water clean. One is enough.
 ss10Later|Write one example of fresh water in Egypt, and one example of salty water.
+ss10Under|Under the desert there is fresh water too.
+ss10Ground|It is called groundwater, and the oases live from it.

@@ -7,3 +7,7 @@ const smile=box('0 0 90 80',p('M10 8H80Q86 8 86 14V48Q86 54 80 54H44L30 72V54H10
 const huh=box('0 0 90 80',p('M10 8H80Q86 8 86 14V48Q86 54 80 54H44L30 72V54H10Q4 54 4 48V14Q4 8 10 8Z','#fff',4)+`<text x="45" y="46" text-anchor="middle" stroke="none" fill="#152b50" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="40">?</text>`)
 const one=(who,...a)=>box('0 0 170 200',who(80,96,1.05,...a))
 const letterPart=([k,lines,en])=>`<section class="wlPart ${k}">${lines.map(l=>`<p lang="ar" dir="rtl">${l}</p>`).join('')}<small>${en}</small></section>`
+// The plan before he writes: [the word he hears, what stands on the card].
+const plan=[['Who','Who is it for?'],['What do','What do you want?'],['Why','Why?'],['What is','What is your idea?'],['Please','Please, thank you, your name and the date']]
+const joinWords=[['في البداية','at first'],['لاحقًا','later'],['لذلك','so'],['وأخيرًا','and at last']]
+const planCard=`<ol class="plCard">${plan.map(([,t])=>`<li class="plRow"><i></i>${t}</li>`).join('')}</ol><div class="plJoin">${joinWords.map(([a,e])=>`<div><b lang="ar" dir="rtl">${a}</b><small>${e}</small></div>`).join('')}</div>`

@@ -8,13 +8,15 @@ const stage=L=>L.full(skyBg)+
  L.piece('sTag',box('0 0 560 300',saltyTag),[280,0,560,300],{shown:false})+
  L.piece('shield',box('0 0 560 300',keepClean),[280,0,560,300],{shown:false})+
  L.piece('plant',box('0 0 560 300',skyBg+plantScene),[280,0,560,300],{shown:false})+
- L.piece('nile',box('0 0 560 300',skyBg+nileScene),[280,0,560,300],{shown:false})
+ L.piece('nile',box('0 0 560 300',skyBg+nileScene),[280,0,560,300],{shown:false})+
+ L.piece('oasis',box('0 0 560 300',oasisScene),[280,0,560,300],{shown:false})+
+ L.piece('below',box('0 0 560 300',belowWater),[280,0,560,300],{shown:false})
 
 lesson({id:'ss10',order:212,subject:'ss',title:'Why can’t we drink the sea?',label:'موارد المياه',page:'ss5',
  cover:()=>box('0 0 560 300',skyBg+splitLine+freshSide+saltySide+freshTag+saltyTag),
  asks:{guess:'Can you water crops from the sea',med:'Is the Mediterranean fresh or salty',desal:'Which station takes the salt out',main:'Main source of fresh water in Egypt'},
  names:{no:'No, it is too salty',yes:'Yes, any water works',fresh:'Fresh water',baqar:'Bahr El-Baqar',sea:'Red Sea'},
- listen:'Fresh water (Nile, Lake Nasser, rain) is for drinking and farming; sea water is salty and needs desalination at Ain Sokhna.',
+ listen:'Fresh water (Nile, Lake Nasser, rain, groundwater) is for drinking and farming; sea water is salty and needs desalination at Ain Sokhna.',
  screens:{
   async see(L){
    L.screen(1,stage(L));L.show('line',1);L.show('fresh',1);L.show('salty',1)
@@ -29,14 +31,23 @@ lesson({id:'ss10',order:212,subject:'ss',title:'Why can’t we drink the sea?',l
     L.next();await types()
     L.lines(L.ar('المياه العذبة')+'<p class="pkEn on">For drinking, farming, industry, homes and fishing.</p>')
     await L.play('ar-ss10Fresh',{lead:200,tail:200})
+    L.next('Is there more?',ground)
+   }))
+   // The fourth kind of fresh water in the book, page 77.
+   const ground=()=>L.run(async()=>{
+    L.next();L.show('oasis');L.show('below',0)
+    await L.play('en-ss10Under',{tail:300,cues:[[L.said('en-ss10Under','fresh'),()=>L.show('below')]]})
+    L.lines(L.ar('المياه الجوفية')+'<p class="pkEn on">groundwater</p>')
+    await L.play('en-ss10Ground',{tail:300,before:()=>L.show('below')});await L.play('ar-ss02Ground',{say:'',tail:300})
     L.next('Protect the water',()=>L.run(async()=>{
+     L.show('oasis',0);L.show('below',0)
      L.next();await keep()
      L.lines(L.ar('تحلية مياه البحر')+'<p class="pkEn on">Taking the salt out of sea water.</p>')
      await L.play('ar-ss10Desal',{lead:200,tail:200})
      L.say('<b>Fresh water is precious. Keep it clean!</b>')
      L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await types();await keep()}))
     }))
-   }))
+   })
    L.say('A river and a sea. What is different?')
   },
   async use(L){

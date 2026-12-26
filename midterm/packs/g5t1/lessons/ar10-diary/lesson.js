@@ -19,7 +19,7 @@ const whole=[
 const day=L=>L.full(village)+L.piece('fog',fog,[280,0,560,300],{shown:false})+L.piece('kid',one(boy),[120,78,180,212])
 const mailman=L=>L.full(street)+L.piece('post',post,[110,72,186,219])+L.piece('env',env,[210,150,84,58])
 
-lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِتَابَةُ الْيَوْمِيَّاتِ',page:'ar18',steps:4,
+lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِتَابَةُ الْيَوْمِيَّاتِ',page:'ar18',steps:5,
  cover:()=>box('0 0 560 300',village.replace('<svg ','<svg width="560" height="300" ')+boy(120,178,1.05)),
  asks:{guess:'Is one line enough?',missing:'What the page needs',last:'A good last line',fresh:'What is missing',felt:'The words that say how he felt'},names:{felt:'I felt …',play:'I played …',sat:'We sat …',yes:'Yes',no:'No',feel:'The feeling',where:'The place',when:'The day',story:'The story',name:'The name'},
  listen:'“When, where, what happened, how it felt, and my name.”',
@@ -69,18 +69,33 @@ lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِ�
    await L.choose('last',L.buttons({feel:`<span lang="ar">${mail.feel[0]}</span><small>${mail.feel[1]}</small>`,where:`<span lang="ar">${mail.where[0]}</span><small>${mail.where[1]}</small>`},'one'),'feel',{ask:'en-ar10End',wrong:'en-ar10EndNo'})
    L.one('[data-row=feel]').classList.remove('ask');row('feel')
    await L.play('en-ar10Done',{before:()=>L.put('env',330),move:()=>L.still()?[]:[L.slide('env',210,330,0,1200)]})
-   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+   L.next(L.data.run.wrong?'One more '+icon('next',19):'Plan your own '+icon('next',19),()=>L.to(L.data.run.wrong?'fresh':'plan'))
   },
   async fresh(L){
    L.screen(4,'',paper(rows,Object.keys(rows).filter(k=>k!=='when')));L.one('[data-row=when]').classList.add('ask')
    await L.choose('fresh',L.buttons({when:'When it happened',name:'Who wrote it'}),'when',{ask:'en-ar10Fresh',wrong:'en-ar10FreshNo'})
    L.one('[data-row=when]').classList.remove('ask');row('when');await L.play('en-ar10FreshYes')
-   L.next('The school question '+icon('next',19),()=>L.finish())
+   L.next('Plan your own '+icon('next',19),()=>L.to('plan'))
+  },
+  // From the example to his own words: a small plan, and the joining words of book page 111.
+  async plan(L){
+   L.screen(5,'',planCard)
+   const say=()=>L.run(async()=>{
+    L.next();const rows=L.all('.plRow'),joins=L.one('.plJoin');rows.forEach(r=>r.classList.remove('on'));joins.classList.remove('on')
+    await L.play('en-ar10Plan',{tail:300,cues:plan.map(([w],i)=>[L.said('en-ar10Plan',w),()=>rows[i].classList.add('on')])})
+    rows.forEach(r=>r.classList.add('on'));joins.classList.add('on')
+    // Keep the Arabic linking words visible (audio pronunciation is not yet verified).
+    await L.play('en-ar09Join',{tail:200});await L.wait(2500)
+    await L.play('en-ar09Tick')
+    L.next('The school question '+icon('next',19),()=>L.finish(),'Hear the plan again',say)
+   })
+   say()
   }
  },
  school:[
   {page:18,lines:['اكتب يوميات ساعي البريد في توصيل الرسالة إلى أصحابها في حدود ٧٠ كلمة مراعيًا عناصر كتابة اليوميات …'],mean:'en-ar10Means',intro:'en-ar10Strips',
    strips:[['الأحد، الثامنة صباحًا، مكتب البريد.','when and where','ar-ar10Sa'],['بدأت يومي سعيدًا.','the first line','ar-ar10Sb'],['سلمت الرسالة إلى صاحبها.','the story: add more of your own','ar-ar10Sc'],['عدت إلى المكتب وأنا فخور بعملي.','the last line: how it felt, then a name','ar-ar10Sd']],
+   ticks:['When and where','What came first','What came next','How I felt','My name and the date'],
    names:['When and where','First line','Story','Last line and name'],source:'The parts: your Arabic book, page 65. There is no printed answer. These lines are one example. Your own are better.'}
  ],
  later:{page:23,lines:['… اختر يومًا مميَّزًا في حياتك واكتب أحداث هذا اليوم في حدود ٥٠ كلمة …'],mean:'en-ar10Later',

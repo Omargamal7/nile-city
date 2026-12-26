@@ -7,3 +7,7 @@ const env=box('0 0 90 62',p('M5 5H85V57H5Z','#fffdf4',4)+p('M5 5 45 36 85 5','no
 const post=box('0 0 170 200',g(80,96,pairKit.person(0,0,2,false,'#335c9b','#1f3d6d'),1.05))
 const one=who=>box('0 0 170 200',who(80,96,1.05))
 const pagePart=([k,lines,en])=>`<section class="wlPart ${k}">${lines.map(l=>`<p lang="ar" dir="rtl">${l}</p>`).join('')}<small>${en}</small></section>`
+// The plan before he writes: [the word he hears, what stands on the card].
+const plan=[['When','When and where?'],['What came first','What came first?'],['What came next','What came next?'],['How','How did you feel?'],['Your name','Your name and the date']]
+const joinWords=[['في البداية','at first'],['لاحقًا','later'],['لذلك','so'],['وأخيرًا','and at last']]
+const planCard=`<ol class="plCard">${plan.map(([,t])=>`<li class="plRow"><i></i>${t}</li>`).join('')}</ol><div class="plJoin">${joinWords.map(([a,e])=>`<div><b lang="ar" dir="rtl">${a}</b><small>${e}</small></div>`).join('')}</div>`

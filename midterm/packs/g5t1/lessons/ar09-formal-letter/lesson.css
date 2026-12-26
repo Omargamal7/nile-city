@@ -5,3 +5,12 @@
 .L-ar09 .wlPart small{font:600 16px/1.3 var(--big);color:#40506e;display:block}
 .L-ar09 .wlPart.mid{border-color:#2f7fd0;color:#17508f}
 .L-ar09 .wlPart.last{border-color:#2f9e44;color:#1c6b2e}
+/* The plan and the joining words. */
+.L-ar09 .plCard{list-style:none;margin:0;padding:8px 12px;background:#fffdf4;border:var(--line);border-radius:14px;display:grid;gap:4px}
+.L-ar09 .plRow{display:flex;gap:10px;align-items:center;font:600 19px/1.3 var(--big);min-height:36px;opacity:.2}
+.L-ar09 .plRow i{flex:none;width:22px;height:22px;border:3px solid var(--ink);border-radius:6px;background:#fff}
+.L-ar09 .plJoin{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;direction:rtl;margin-top:8px;visibility:hidden}
+.L-ar09 .plJoin.on{visibility:visible}.L-ar09 .plRow.on{opacity:1}
+.L-ar09 .plJoin div{background:#fff3c4;border:var(--line);border-radius:12px;display:grid;justify-items:center;padding:0 6px 4px}
+.L-ar09 .plJoin b{font:700 22px/1.6 var(--ar)}.L-ar09 .plJoin small{font:600 15px/1.2 var(--big);direction:ltr}
+@media(min-width:900px){.L-ar09 .plJoin{grid-template-columns:repeat(4,1fr)}}

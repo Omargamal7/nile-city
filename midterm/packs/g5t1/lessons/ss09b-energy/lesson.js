@@ -7,7 +7,8 @@ const stage=L=>L.full(skyBg)+
  L.piece('clean',box('0 0 560 300',cleanSide),[280,0,560,300],{shown:false})+
  L.piece('cleanTag',box('0 0 560 300',cleanTag),[280,0,560,300],{shown:false})+
  L.piece('benban',box('0 0 560 300',benban),[280,0,560,300],{shown:false})+
- L.piece('oil',box('0 0 560 300',oilDrum),[280,0,560,300],{shown:false})
+ L.piece('oil',box('0 0 560 300',oilDrum),[280,0,560,300],{shown:false})+
+ L.piece('wind',box('0 0 560 300',windFarm),[280,0,560,300],{shown:false})
 
 lesson({id:'ss09b',order:211.5,subject:'ss',title:'Which power never runs out?',label:'مصادر الطاقة',page:'ss5',
  cover:()=>box('0 0 560 300',skyBg+splitLine+dirtySide+cleanSide+dirtyTag+cleanTag),
@@ -24,6 +25,15 @@ lesson({id:'ss09b',order:211.5,subject:'ss',title:'Which power never runs out?',
    L.screen(2,stage(L));for(const k of ['line','dirty','clean'])L.show(k,1)
    const showDirty=()=>L.play('en-ss09bDirty',{before:()=>{L.show('dirty',0);L.show('dirtyTag',0);L.show('clean',0);L.show('cleanTag',0)},cues:[[300,()=>{L.show('dirty',1);L.show('dirtyTag',1)}]]})
    const showClean=()=>L.play('en-ss09bClean',{before:()=>{L.show('dirty',1);L.show('dirtyTag',1);L.show('clean',0);L.show('cleanTag',0)},cues:[[300,()=>{L.show('clean',1);L.show('cleanTag',1)}]]})
+   // Book page 73. The sheet asks for the governorate, page 4.
+   const station=()=>L.run(async()=>{
+    L.next();for(const k of ['line','dirty','dirtyTag','clean','cleanTag'])L.show(k,0);L.show('wind')
+    L.lines(L.ar('محطة الزعفرانة')+'<p class="pkEn on">Zaafarana: electricity from wind</p>')
+    await L.play('en-ss09bZaf',{tail:300})
+    L.lines(L.ar('محافظة البحر الأحمر')+'<p class="pkEn on">the Red Sea governorate</p>')
+    await L.play('en-ss09bGov',{tail:300});await L.play('ar-ss09bGov',{say:'',tail:300})
+    L.next('Use it '+icon('next',19),()=>L.to('use'),'Hear it again',station)
+   })
    L.next('Look at coal and oil',()=>L.run(async()=>{
     L.next();await showDirty()
     L.lines(L.ar('الطاقة غير المتجددة')+'<p class="pkEn on">Coal, oil and gas pollute the air, and they run out.</p>')
@@ -33,7 +43,7 @@ lesson({id:'ss09b',order:211.5,subject:'ss',title:'Which power never runs out?',
      L.lines(L.ar('الطاقة المتجددة')+'<p class="pkEn on">Clean, and there is always more.</p>')
      await L.play('ar-ss09bRen',{lead:200,tail:200})
      L.say('<b>It is clean, and it never runs out!</b>')
-     L.next('Use it '+icon('next',19),()=>L.to('use'),'Show again',()=>L.run(async()=>{await showDirty();await showClean()}))
+     L.next('See a wind station '+icon('next',19),station,'Show again',()=>L.run(async()=>{await showDirty();await showClean()}))
     }))
    }))
    L.say('Two ways to make electricity. What is different?')

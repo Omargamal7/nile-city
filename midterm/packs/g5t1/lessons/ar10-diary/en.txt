@@ -21,3 +21,4 @@ ar10Wd|And the last line. After it stand his name and the date.
 ar10Felt|A good diary also tells us a feeling. Which words say how Adam felt?
 ar10FeltNo|That tells us what he did. What did he feel inside?
 ar10FeltYes|Yes. He felt calm and happy. Put one feeling into your own page too.
+ar10Plan|Now plan your own. When and where? What came first? What came next? How did you feel? Your name and the date.

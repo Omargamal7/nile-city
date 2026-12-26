@@ -23,3 +23,8 @@
 - The Arabic sheet has no printed answers. The wording of the answer follows the book page named above.
 - I added vowel marks where the sheet or the book prints none. An adult must listen to the recordings before the child does.
 - The sheet itself says «يتحدَّث المثقَّف لغات مختلفة». It is copied as printed.
+
+## Added on 26 December 2026 (owner's yes, 26 December, 02:45 Cairo)
+New step 3, “When they do it”: `تَقْرَأُ الْأَخْبَارَ الْمُذِيعَاتُ` (the school's October worksheet, as in `ar01`; its recording is used again). The same plural does the action here, so it gets the damma. No question: he says it aloud.
+
+Scope correction: the object form of this plural takes kasra, and the subject form here takes damma. This contrast is about the object and subject in these sentences; it does not imply that kasra can occur only on objects (a genitive sound feminine plural also takes kasra).
