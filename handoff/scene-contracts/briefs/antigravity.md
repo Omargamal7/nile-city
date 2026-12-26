@@ -1,33 +1,36 @@
 # Go on: Antigravity (Helium)
 
-`seed-cups` and `microscope` have passed both reviews and are in `main`. The outstanding scenes of Seeds and plants (`seeds`) and Flowers and the microscope (`flowers`): 10 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`seed-cups` and `microscope` have passed both reviews and are in `main`. The outstanding scenes of Seeds and plants (`seeds`) and Flowers and the microscope (`flowers`): 8 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| seeds | `scenes/seeds` | `52f63c2c24468c57feafa85f2494fd1042a609dc` | `two-plants` and `field` | Dot and Gemini |
+| seeds | `scenes/seeds` | `3980db11892097cd6d79f1991976cfe1428d4567` | `seed-switches` and `tomb-seeds` | Dot and Gemini |
 | flowers | `scenes/flowers` | `0acdde9d4952fc9b6e884e74079155006a8352ba` | `slide-prep` and `microscope-view` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `seeds`: `two-plants` and `field`
+## Assigned/current next batch, `seeds`: `seed-switches` and `tomb-seeds`
 Every scene must pass Dot and Gemini; continue only after Dot's go.
 
-### [`two-plants`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#two-plants)
+### [`seed-switches`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#seed-switches)
 
-One or two young bean plants in pots on a sunny window or yard, with a ruler behind each. 10 states, 8 movements, 5 different settings in the lessons.
+One seed and four switches: water, air, warmth, sunlight. 5 states, 4 movements, 4 different settings in the lessons.
 
-**Lessons:** sc41, sc42. With this batch `sc41` and `sc42` come into the game, so play them for real.
+**Lessons:** sc35. With this batch `sc35` comes into the game, so play it for real.
 
 **Must be right:**
-- Taller is not always healthier: the plant without sun is longer but thin and yellowish.
-- Do not show a pale plant getting green again. The book does not say how fast it does.
+- Sunlight and fertilizer are for later growth, never for the start.
+- `ready` in a question must not show whether it will sprout.
 
-### [`field`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#field)
+### [`tomb-seeds`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tomb-seeds)
 
-A field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients. 4 states, 2 movements, 2 different settings in the lessons.
+Wheat seeds in a jar in a dry Egyptian tomb. 2 states, 1 movement, 1 setting in the lessons.
 
-**Lessons:** sc42. With this batch `sc42` comes into the game, so play it for real.
+**Lessons:** sc35. With this batch `sc35` comes into the game, so play it for real.
+
+**Must be right:**
+- Never show that these seeds sprout. The book does not say it (M50).
 
 ## Assigned/current next batch, `flowers`: `slide-prep` and `microscope-view`
 Every scene must pass Dot; continue only after Dot's go.
@@ -49,7 +52,6 @@ Left: the slide on the stage with two fingers on it. Right: the round view throu
 - `start` must not show the push direction. It gives the answer away.
 
 ## Then
-- `seeds`: `seed-switches` and `tomb-seeds`.
 - `flowers`: `plant-year` and `luffa-flower`; then `bee-visit` and `luffa-bags`.
 
 ## How a batch goes
@@ -66,6 +68,9 @@ Left: the slide on the stage with two fingers on it. Right: the round view throu
 - `seed-cups`: What he compares stays free in every setting. A box covered the lower corner of the list in just one of them, so look at all of them.
 - `seed-cups`: Draw what he compares large. At 360 pixels the first signs were about 10 wide; now they are about 17. What is equal is quiet, but still readable.
 - `seed-cups`: In a fair test everything is equal except one thing. Water means present or absent there, not how deep it stands.
+- `seed-cups`: The textbook growth comparison takes a week, not twenty-one days. Keep day-one water and fertilizer pours synchronized before the calendar advances; never show a can watering the no-water condition.
+- `seed-cups`: For a fair experiment only the intended variable differs. A dark-grown plant may be taller but pale and weak; moving it into light does not instantly make it green. Fade removed or exchanged props early in the actual motion and keep them gone through the end.
+- `seed-cups`: Nile field channels must connect to the river, and floodwater visibly carries silt. When river is false, do not depict an invented flood; preserve the setting and the source distinction.
 - `microscope`: Show the identical specimen at true magnification. The diameter changes by the actual optical ratio (100× to 400× is four times), and outside companions are cropped, never replaced or invented.
 - `microscope`: Use low power first: side-eye while moving the lens toward the slide, then top-eye while withdrawing and focusing. Unsafe approach and crack are clearly a separate wrong path; reflector gives light without direct sun.
 - `microscope`: Use the correct low-power touch target only during that instruction; high power does not advance. Keep neutral bench states free from revealing colours and products.

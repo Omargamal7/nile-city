@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 41 scenes (20 drawing, 2 in review), 150 states, 106 movements.
+Outstanding: 39 scenes (22 drawing, 0 in review), 136 states, 96 movements.
 
 ## Lessons
 
@@ -77,8 +77,8 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc33 | Can a seed have too much water? | none | seeds | `seed-cups` |
 | sc34 | Can a seed sprout in the fridge? | none | seeds | `seed-cups` |
 | sc35 | What does a seed need to start? | `seed-switches`, `tomb-seeds` | seeds |  |
-| sc41 | What does sunlight do for a plant? | `two-plants` | seeds |  |
-| sc42 | What does fertilizer add? | `field`, `two-plants` | seeds |  |
+| sc41 | What does sunlight do for a plant? | none | seeds | `two-plants` |
+| sc42 | What does fertilizer add? | none | seeds | `field`, `two-plants` |
 | sc51 | Which flower will become a fruit? | `luffa-flower` | flowers |  |
 | sc52a | How do you focus a microscope safely? | `slide-prep` | flowers | `microscope` |
 | sc52b | Why does it move the wrong way? | `microscope-view` | flowers |  |
@@ -103,7 +103,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | Package | Goes on from | Batches |
 |---|---|---|
 | body | `bf292f92d30b8abe8c87b2c4bdadd1b4f23ea098` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (done), `camel-foot` (done) |
-| seeds | `52f63c2c24468c57feafa85f2494fd1042a609dc` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (review), `field` (review)<br>3. `seed-switches`, `tomb-seeds` |
+| seeds | `3980db11892097cd6d79f1991976cfe1428d4567` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (done), `field` (done)<br>3. `seed-switches` (drawing), `tomb-seeds` (drawing) |
 | flowers | `0acdde9d4952fc9b6e884e74079155006a8352ba` | 1. `slide-prep` (drawing), `microscope-view` (drawing)<br>2. `plant-year`, `luffa-flower`<br>3. `bee-visit`, `luffa-bags` |
 | life | `f6fe0afed39e7fa4c5f66a3ca7b5e3184c392367` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (drawing), `fish-eggs` (drawing), `animal-line` (drawing) |
 | weather | `d89036b0fa68c4b241196e3a4686195ff011e10f` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (drawing), `stay-or-go` (drawing), `fox-ears` (drawing)<br>4. `cold-glass`, `desert-night` |
