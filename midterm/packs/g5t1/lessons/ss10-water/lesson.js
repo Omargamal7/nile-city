@@ -56,15 +56,18 @@ lesson({id:'ss10',order:212,subject:'ss',title:'Why can’t we drink the sea?',l
    await L.play('en-ss10MedYes');L.show('salty',0);L.show('fresh',0);L.show('line',0);L.show('plant',1)
    await L.choose('desal',L.buttons({sokhna:'<span lang="ar" dir="rtl">العين السخنة</span>',baqar:'<span lang="ar" dir="rtl">بحر البقر</span>'}),'sokhna',{ask:'en-ss10DesQ',wrong:'en-ss10DesNo'})
    await L.play('en-ss10Done')
-   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+   L.next(L.data.run.wrong?'One more '+icon('next',19):'Practice on the map '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){
    L.screen(3,stage(L));L.show('nile',1)
    await L.choose('main',L.buttons({nile:'<span lang="ar" dir="rtl">نهر النيل</span>',sea:'<span lang="ar" dir="rtl">البحر الأحمر</span>'}),'nile',{ask:'en-ss10FreshQ',wrong:'en-ss10FreshNo'})
    await L.play('en-ss10FreshYes')
-   L.next('The school question '+icon('next',19),()=>L.finish())
+   L.next('Practice on the map '+icon('next',19),()=>L.finish())
   }
  },
+ // Book printed pp. 76–78 (PDF pp. 77–79); revision sheet maps, p. 1, nos. 3 and 16.
+ // Freshwater: Lake Nasser and Nile; salty water: Mediterranean and Lake Bardawil.
+ games:[{game:'egypt-treasure-map',items:['m1-3','m2-6','m1-4','m3-4'],label:'Fresh and salty water'}],
  school:[
   {page:5,lines:['٣- أهمية المياه العذبة في حياتنا ؟'],hear:'ar-ss10Ask1',mean:'en-ss10Means1',intro:'en-ss10Strips1',
    strips:[['تستخدم في الشرب والزراعة','for drinking and farming','ar-ss10A'],['والصناعة والأغراض المنزلية','industry and home uses','ar-ss10B'],['وصيد الأسماك','and fishing','ar-ss10C']],

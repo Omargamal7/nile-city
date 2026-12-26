@@ -47,16 +47,18 @@ lesson({id:'ss03b',order:204,subject:'ss',title:'Who switched off the sun?',labe
    await L.play('en-ss03bYes')
    await L.choose('long',L.buttons({day:'24 hours',year:'One year'}),'day',{ask:'en-ss03bLong',wrong:'en-ss03bYear'})
    await L.play('en-ss03bDone')
-   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+   L.next(L.data.run.wrong?'One more '+icon('next',19):'Try it in Match Weather '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   // Only after a wrong tap: the same idea in a new picture. Never a third task.
   async fresh(L){
    L.screen(3,stage(L));turn(L,-180);see(L,true);L.show('seeNight',0)
    await L.choose('fresh',L.buttons({day:'Bright',night:'Dark'}),'night',{ask:'en-ss03bFresh',wrong:'en-ss03bLook'})
    see(L,true);await L.play('en-ss03bShade')
-   L.next('The school question '+icon('next',19),()=>L.finish())
+   L.next('Try it in Match Weather '+icon('next',19),()=>L.finish())
   }
  },
+ // Book printed p. 29 (PDF p. 30, Q4أ-2), sheet pp. 3 and 5: spin vs orbit.
+ games:[{game:'match-weather-report',items:['mwr-t3-08'],label:'The Earth turns and travels'}],
  school:[
   {page:5,lines:['السؤال السادس : ما النتائج المترتبة على ؟','٣- دوران الأرض حول نفسها أمام الشمس كل ٢٤ ساعة.'],hear:'ar-ss03bAsk',mean:'en-ss03bMeans',intro:'en-ss03bStrips',
    strips:[['تعاقب','taking turns, one after the other','ar-ss03bA'],['الليل والنهار','night and day','ar-ss03bB']],names:['What happens','To what'],source:'The school’s printed key, page 5.'}
