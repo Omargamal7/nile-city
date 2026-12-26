@@ -52,15 +52,18 @@ lesson({id:'ar06',order:106,subject:'ar',title:'When? Where?',label:'ظَرْف�
    L.screen(3,L.full(square)+L.piece('bus',bus,[170,140,230,125]),line(stop,{tap:true}))
    await L.choose('where',{stop:word(0),where:word(1),square:word(2)},'where',{ask:[['ar-ar06Stop',{lead:300,tail:300,say:''}],'en-ar06TapWhere'],wrong:{stop:'en-ar06Ask2',square:'en-ar06Square'}})
    light(1);await L.play('en-ar06Done')
-   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+   L.next(L.data.run.wrong?'One more '+icon('next',19):'Practice in Word Mine '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){
    L.screen(3,L.full(home)+L.piece('dad',box('0 0 170 200',pairKit.person(80,96,2,false,'#335c9b','#1f3d6d')),[210,74,180,212]),line(back,{tap:true}))
    await L.choose('fresh',{act:word(0),dad:word(1),work:word(2),when:word(3)},'when',{ask:[['ar-ar06Back',{lead:300,tail:300,say:''}],'en-ar06Fresh'],wrong:'en-ar06Ask1'})
    light(3);await L.play('en-ar06Done')
-   L.next('The school question '+icon('next',19),()=>L.finish())
+   L.next('Practice in Word Mine '+icon('next',19),()=>L.finish())
   }
  },
+ // When & Where: the exact flower-shop passage (book printed p. 118, school sheet pp. 26/28)
+ // and winter travel example from the grammar rule (book printed p. 122).
+ games:[{game:'mine',items:['ar06-time','ar06-place','ar06-winter'],label:'When & Where'}],
  school:[
   {page:26,lines:['أنتَ حين تقِف حائرًا أمام محَلِّ الزهور …','من خلال الفقرة السابقة استخرج:','١ ظرف زمان، وأعربه:'],mean:'en-ar06Means',intro:'en-ar06Strips',
    strips:[['حينَ','when, at the time','ar-ar06Sa'],['ظرف زمان منصوب','the word for when, with its ending','ar-ar06Sb'],['وعلامة نصبه الفتحة','its sign is the line on top','ar-ar06Sc']],names:['The word','Its job','Its sign'],source:'The rule: your Arabic book, page 122. The word itself stands in the reading text, page 118. This sheet has no printed answers.'},
