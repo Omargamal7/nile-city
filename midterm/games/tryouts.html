@@ -19,6 +19,8 @@ h1,h2,h3{margin:0;line-height:1.05}
 .scr{display:none;min-height:100vh}
 .scr.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.newsroom{max-width:760px;margin:auto}.news-paper{background:#fff8e7;color:#182c34;border:1px solid #e8c983;border-radius:14px;padding:10px 12px;box-shadow:0 4px 12px #0003}.news-paper strong,.news-paper small{display:block}.news-paper strong{font-size:20px}.news-paper small{font-size:12px;color:#635c49}.news-paper p{margin:6px 0 0;font-size:14px}.news-options{display:grid;gap:8px}.news-options .opt{min-height:48px;text-align:start;padding:7px 10px;font-size:17px;line-height:1.35}.news-options .opt[lang=ar],.news-quote{font-size:21px;line-height:1.6;font-family:"Noto Naskh Arabic","DejaVu Sans",sans-serif}.news-quote{margin-top:6px;border-block-start:1px solid #d8bc82;padding-top:4px}.news-headline{background:#d9efc9;color:#183d29;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:20px;font-weight:800}.newsroom:has(.published) .news-options,.newsroom:has(.published)>.q{display:none}.news-headline small{color:#276241;font-size:11px;letter-spacing:1px}.published{animation:cbLand .35s ease-out}.newsroom .q{margin:10px 0;font-size:18px}.newsroom .fb{font-size:15px}.newsroom .lab{margin:4px 0 8px}@media(max-width:420px){.news-options .opt[lang=ar],.news-quote{font-size:18px;line-height:1.45}.newsroom .q{font-size:16px;margin:8px 0}.news-paper{padding:7px 9px}.news-options{gap:5px}.news-options .opt{font-size:16px;padding:6px 8px}.newsroom .fb{font-size:14px}}@media(prefers-reduced-motion:reduce){.published{animation:none}}
 </style>
 </head>
 <body>
@@ -283,7 +285,7 @@ const GAMES = [
   { id: 'kit',    title: 'Kit Room',    subject: 'Arabic', sub: 'arabic', mins: 6,
     blurb: 'Every word is a player. Scout it, then give it the right kit.' },
   { id: 'mine',   title: 'Word Mine',   subject: 'Arabic', sub: 'arabic', mins: 5,
-    blurb: 'The paragraph is a rock wall. Dig out exactly the word each job asks for.' }
+    blurb: 'Mine the grammar, then become a reporter: find evidence and publish a true story.' }
 ];
 
 const MS = {
@@ -309,7 +311,8 @@ const MS = {
     { id: 'm1', t: 'I can find a <span lang="ar">فاعل</span> in a paragraph' },
     { id: 'm2', t: 'I can find a <span lang="ar">مفعول به</span> in a paragraph' },
     { id: 'm3', t: 'I can find the <span lang="ar">مفعول لأجله</span> (the why-word)' },
-    { id: 'm4', t: 'I can tell a pair (<span lang="ar">ـَيْنِ</span>) from a plural (<span lang="ar">ـِينَ</span>)' }
+    { id: 'm4', t: 'I can tell a pair (<span lang="ar">ـَيْنِ</span>) from a plural (<span lang="ar">ـِينَ</span>)' },
+    { id: 'm5', t: 'I can use the Arabic passage as evidence for a report' }
   ]
 };
 
@@ -1361,9 +1364,63 @@ ENGINES.kit = (() => {
 })();
 /* ---------- Word Mine ---------- */
 ENGINES.mine = (() => {
-  const short = ['Find فاعل', 'Find مفعول به', 'Why-word', 'Pair or plural'];
+  const short = ['Find فاعل', 'Find مفعول به', 'Why-word', 'Pair or plural', 'Evidence'];
   const steps = [{ k: 'intro', items: [] }];
   MINE.levels.forEach((L, li) => L.jobs.forEach((j, ji) => steps.push({ k: 'job', li, ji, items: [{ id: `job-${li}-${ji}`, ms: j.ms }] })));
+  // Exact source ranges from the two already approved revision passages.
+  // Headline choices in English are reading practice, not extra Arabic school answers.
+  const NEWS = [
+    {li:0, q:'What evidence shows that the teachers were appreciated?', ranges:[[0,8],[9,12],[22,31]], evidence:0,
+      prompt:'Publish the headline supported by your evidence.', claims:['Students wrote letters of thanks','The teachers sent the letters','The letters were about the weather'], right:0,
+      why:'تقديرهما وحُبِّهما tells us the students expressed appreciation and love for their teachers.'},
+    {li:0, q:'Find the clue that tells us the manager rewarded the students.', ranges:[[0,8],[18,21],[22,31]], evidence:2,
+      prompt:'Does the passage say exactly why they received gifts?', claims:['The manager sent gifts to the two students who helped write the letters','The students won a football match','The gifts were sent to the teachers'], right:0,
+      why:'الهديتين is the two gifts; للطالبَين tells us who received them. The passage links them to writing the letters, not a football result.'},
+    {li:1, q:'Find the evidence that explains why people visit the countryside.', ranges:[[3,7],[8,15],[16,28]], evidence:2,
+      prompt:'Write an evidence-based report, not a guess.', claims:['People seek peace of mind in the countryside','Everyone goes there to buy food','People visit only after dark'], right:0,
+      why:'حصولًا على الصفاء الذهني؛ gives the reason: people seek peace of mind. That does not prove everybody has the same reason.'},
+    {li:1, q:'Locate the clue about farmers and what they do.', ranges:[[8,15],[16,22],[29,37]], evidence:0,
+      prompt:'What can you infer from this clue?', claims:['Farmers head out early to work the land','Farmers are preparing to swim','The birds are working on the farm'], right:0,
+      why:'مستيقظين مبكِّرًا describes the farmers awake early, and لزراعتها explains they go to cultivate the land.'},
+    {li:0, q:'Which clue tells you what the teachers read?', ranges:[[0,8],[14,17],[18,21]], evidence:1,
+      prompt:'What does the word محتواهما refer to in this clue?', claims:['The content of the two letters','The names of two farmers','The manager’s two gifts'], right:0,
+      why:'قرأ المعلِّمون محتواهما بعناية، the teachers read their content carefully. هما refers back to the two letters.'}
+  ];
+  NEWS.forEach((j,n)=>steps.push({k:'news',li:j.li,n,items:[{id:'news-'+n,ms:'m5'}]}));
+  function newsroom(st,host,run) {
+    const n=st.n,j=NEWS[n],L=MINE.levels[j.li],id='news-'+n;
+    const sub=run.x.sub||(run.x.sub={phase:0,w:0}), done=!!run.items[id];
+    const quote=k=>L.words.slice(j.ranges[k][0],j.ranges[k][1]+1).join(' ');
+    const picked=sub.phase||done, stage=picked?1:0;
+    const order=mix((stage?j.claims:j.ranges).map((_,k)=>k),'news-'+n+'-'+stage);
+    host.innerHTML='<div class="job newsroom"><p class="lab">📰 Nile Newsroom · Story '+(n+1)+' of '+NEWS.length+'</p>'+
+      '<div class="news-paper"><strong>'+esc(L.name)+'</strong><small>'+esc(L.src)+'</small>'+
+      (picked?'<div class="news-quote" lang="ar" dir="rtl">'+esc(quote(j.evidence))+'</div>':'<p>Read the three clues from the original passage.</p>')+'</div>'+
+      '<p class="q">'+esc(stage?j.prompt:j.q)+'</p><div class="news-options">'+
+      order.map(k=>'<button class="opt" type="button" data-k="'+k+'"'+(!stage?' lang="ar" dir="rtl"':'')+'>'+esc(stage?j.claims[k]:quote(k))+'</button>').join('')+
+      '</div><div class="fb" role="status" aria-live="polite"></div></div>';
+    const box=$('.newsroom',host),fb=$('.fb',box),bs=$$('.opt',box),right=stage?j.right:j.evidence,good=b=>+b.dataset.k===right;
+    const publish=()=>{
+      bs.forEach(b=>{b.disabled=true;if(good(b))b.classList.add('ok')});
+      $('.news-paper',box).classList.add('published');
+      $('.news-paper',box).insertAdjacentHTML('beforeend','<div class="news-headline"><small>VERIFIED REPORT</small>'+esc(j.claims[j.right])+'</div>');
+      fb.className='fb good';fb.innerHTML='<b>Published!</b> '+T(j.why);
+      addNext(box,null,'Next story');
+    };
+    if(done){publish();return;}
+    const probe={right:bs.filter(good),wrong:bs.filter(b=>!good(b)),see:[$('.news-paper',box),$('.q',box)]};
+    if(club.probe.id===id)club.step(probe);else club.ask(id,probe);
+    bs.forEach(b=>b.onclick=()=>{
+      if(!good(b)){
+        sub.w++;save();miss(b);
+        fb.className='fb hint';fb.textContent=stage?'This headline goes beyond, or changes, what the clue says. Check the evidence above.':'This clue does not answer the reporter’s question. Read the whole phrase and try another.';
+        return;
+      }
+      club.sfx('right');
+      if(!stage){sub.phase=1;save();newsroom(st,host,run);return;}
+      mark(id,'m5',sub.w===0,L.name+': '+j.q);save();publish();
+    });
+  }
   const gemOf = irab => (irab.startsWith('فاعل') ? 'gem-f' : irab.startsWith('مفعول لأجله') ? 'gem-w' : 'gem-m');
   const ROLE = { 'gem-f': 'فاعل', 'gem-m': 'مفعول به', 'gem-w': 'مفعول لأجله' };
   const legend = `<div class="legend"><span><i style="background:#c7354b"></i>Ruby: <span lang="ar">فاعل</span></span><span><i style="background:#2f6fd6"></i>Sapphire: <span lang="ar">مفعول به</span></span><span><i style="background:#c98a12"></i>Topaz: <span lang="ar">مفعول لأجله</span></span></div>`;
@@ -1432,11 +1489,12 @@ ENGINES.mine = (() => {
     if (st.k === 'intro') {
       host.innerHTML = `<div class="job"><p class="lab">How to play</p><h3 style="font-size:26px;margin:4px 0">Welcome to the Word Mine</h3>
         <p style="margin:6px 0">Each word of the paragraph is a block in the rock wall. Read the job card, then dig out exactly the word it asks for.</p>
-        <p style="margin:6px 0">Every gem you dig shows its <span lang="ar">إعراب</span>, the way the exam wants it written.</p>
+        <p style="margin:6px 0">Every gem you dig shows its <span lang="ar">إعراب</span>, the way the exam wants it written. Then publish five news reports using evidence from the same passages.</p>
         <p style="margin:6px 0">The paragraphs come from your school’s Arabic revision.</p></div>${legend}`;
       addNext($('.job', host), null, 'Start digging');
       return;
     }
+    if(st.k==='news'){newsroom(st,host,run);return;}
     job(st, host, run);
   }
   const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
