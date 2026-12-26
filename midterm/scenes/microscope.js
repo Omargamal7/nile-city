@@ -2,8 +2,10 @@
 // Contract: handoff/scene-contracts/scenes.md. Knows no lesson, no sentence, and no right answer.
 // Safe focusing sequence: lowest power first -> bring lens close watching from the side -> look in and move lens away.
 // Lighting: bright cloudy window ONLY (never direct sunlight, per M56-59).
+// Magnification: strictly linear relative diameter in both `times` and `both` views.
  const P='microscope-';
  const f2=v=>Math.round(v*100)/100;
+ const f3=v=>Math.round(v*1000)/1000;
  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  // Inverse of pairRoll()'s cubic-bezier(.4,0,.3,1) so keyframes hit exact ms cues.
  const bez=(s,p,q)=>3*(1-s)*(1-s)*s*p+3*(1-s)*s*s*q+s*s*s;
@@ -15,25 +17,25 @@
  }
  // Uniform transform string so any two poses interpolate smoothly.
  const T=({x=0,y=0,r=0,sx=1,sy=1,ox=0,oy=0}={})=>
-  'translate('+f2(x+ox)+'px,'+f2(y+oy)+'px) rotate('+f2(r)+'deg) scale('+f2(sx)+','+f2(sy)+') translate('+f2(-ox)+'px,'+f2(-oy)+'px)';
+  'translate('+f2(x+ox)+'px,'+f2(y+oy)+'px) rotate('+f2(r)+'deg) scale('+f3(sx)+','+f3(sy)+') translate('+f2(-ox)+'px,'+f2(-oy)+'px)';
 
  // ---------- Layout constants in 560 x 300 stage space
- const OX=148;                   // optical axis x of eyepiece, objective, slide, condenser, mirror
+ const OX=156;                   // optical axis x of eyepiece, objective, slide, condenser, mirror
  const TUR_Y=112;                // revolving nosepiece pivot y (moves down by dy)
  const GLASS_Y=186;              // top surface of cover slip
  const STAGE_Y=194;              // top surface of stage
- const KNOB={x:218,y:146};       // coarse/fine adjustment knob center
+ const KNOB={x:240,y:114};       // coarse/fine adjustment knob center (clear above high badge)
  const MIR={x:OX,y:240};         // reflector mirror gimbal center
- const VP={cx:442,cy:142,r:88};  // single round eyepiece viewport
- const BL={cx:358,cy:144,r:53};  // low-power comparison viewport (wide, bright)
- const BH={cx:492,cy:144,r:53};  // high-power comparison viewport (narrow, darker)
+ const VP={cx:444,cy:130,r:80};  // single round eyepiece viewport (room above/below for 22px chips)
+ const BL={cx:364,cy:134,r:53};  // low-power comparison viewport (wide, bright)
+ const BH={cx:492,cy:134,r:53};  // high-power comparison viewport (narrow, darker)
 
  // Body tube vertical offsets (low barrel bottom is TUR_Y + 40 = 152 at dy=0):
  // bench=0 (gap 34), wide=6 (gap 28), close=30.5 (gap 3.5), sharp=18 (gap 16), crash=35 (hits glass at 187).
  const DY={bench:0,wide:6,close:30.5,sharp:18,crash:35,times:6};
- // Turret angles: low sits at local 0 deg, high sits at local -58 deg.
- // +29 deg parks both symmetrically (-29/+29) in bench with zero hint toward either lens.
- const ANG={park:29,low:0,high:58};
+ // Turret angles: low sits at local 0 deg, high sits at local -68 deg.
+ // +34 deg parks both symmetrically (+34/-34) in bench with wide separation and zero hint toward either lens.
+ const ANG={park:34,low:0,high:68};
  // Mirror tilt: -10 deg tilted away (dark), +34 deg angled toward bright window (lit).
  const MTILT={off:-10,on:34};
 
@@ -47,20 +49,42 @@
   const mag=eye*obj;
   const rawNames=Array.isArray(s.names)&&s.names.length>=5?s.names:DEFAULT_NAMES;
   const names=DEFAULT_NAMES.map((d,i)=>String(rawNames[i]??d));
-  // Visual pollen scale for magnification readout (keeps 40x, 100x, 400x clearly distinct and framed).
-  const magScale=Math.min(2.3,Math.max(.55,.42*Math.pow(mag/10,.44)));
+  // Strictly linear magnification scale in `times`: 400x -> 3.16 (spike radius ~50 in r=80 viewport),
+  // 100x -> 0.79 (1/4 diameter of 400x), 40x -> 0.316 (1/10 diameter of 400x).
+  const magScale=3.16*(mag/400);
   const lowLabel=low+'×',highLabel=high+'×',eyeLabel=eye+'×',objLabel=obj+'×',magLabel=mag+'×';
-  // High-vs-low zoom ratio inside `both` view (capped cleanly so grain stays readable).
-  const bothZoom=Math.min(3.5,Math.max(1.9,Math.sqrt(high/Math.max(1,low))));
-  return {eye,obj,low,high,mag,names,magScale,lowLabel,highLabel,eyeLabel,objLabel,magLabel,bothZoom,useHighInTimes:obj>10};
+  // Strictly linear diameter ratio in `both`: highScale / lowScale === high / low.
+  const bothRatio=high/Math.max(1,low);
+  const lowScale=bothRatio<=4.5?.42:Math.min(.42,3.0/bothRatio);
+  const highScale=lowScale*bothRatio;
+  // Exact cropped radius inside low-power circle corresponding 1:1 to high-power circle BH.r.
+  const cropR=BL.r/Math.max(1,bothRatio);
+  // Fit equation chip positions cleanly for 2- to 5-character numbers inside x: 272..552.
+  const bw=t=>Math.max(54,Math.round(t.length*12.5+16));
+  const eqEw=bw(eyeLabel),eqOw=bw(objLabel),eqMw=Math.max(70,bw(magLabel));
+  const eqGap=22,eqTotal=eqEw+eqGap+eqOw+eqGap+eqMw;
+  const eqLeft=Math.min(286,548-eqTotal);
+  const eqEx=eqLeft+eqEw/2,eqX1=eqLeft+eqEw+eqGap/2,eqOx=eqLeft+eqEw+eqGap+eqOw/2,eqX2=eqLeft+eqEw+eqGap+eqOw+eqGap/2,eqMx=eqLeft+eqEw+eqGap+eqOw+eqGap+eqMw/2;
+  return {eye,obj,low,high,mag,names,magScale,lowLabel,highLabel,eyeLabel,objLabel,magLabel,bothRatio,lowScale,highScale,cropR,useHighInTimes:obj>10,
+   eq:{ew:eqEw,ow:eqOw,mw:eqMw,ex:eqEx,x1:eqX1,ox:eqOx,x2:eqX2,mx:eqMx}};
+ }
+
+ // ---------- Objective badge positions: low always left of OX (inside lens hitbox), high always well right (outside lens hitbox)
+ function lowTagXY(ang,dy){
+  if(Math.abs(ang-ANG.park)<1)return {x:98,y:138+dy};   // bench: strictly inside button#lens [63..145, 102..182]
+  if(Math.abs(ang-ANG.high)<1)return {x:80,y:126+dy};
+  return {x:108,y:136+dy};
+ }
+ function highTagXY(ang,dy){
+  if(Math.abs(ang-ANG.park)<1)return {x:196,y:172+dy}; // bench: strictly outside button#lens (dead zone >=22 units) & below knob
+  if(Math.abs(ang-ANG.high)<1)return {x:198,y:146+dy};
+  return {x:206,y:156+dy};
  }
 
  // ---------- Single pose builder: every state sets every animated piece completely
- const M={};
  function pose(C,name){
   const m={},put=(k,t,o=1)=>{m[k]={t,o}};
   const lit=['wide','sharp','bright','cracked','times','both'].includes(name);
-  const showSpec=['wide','sharp','cracked','times','both'].includes(name);
   const isSharp=['sharp','times','both'].includes(name);
   const isBlur=['wide','cracked'].includes(name);
   const isCrack=name==='cracked';
@@ -71,16 +95,12 @@
   const turAng=isTimes?(C.useHighInTimes?ANG.high:ANG.low):(['wide','sharp','cracked','both'].includes(name)?ANG.low:ANG.park);
   const knobAng=name==='wide'?0:name==='sharp'||name==='both'?62:name==='cracked'?170:0;
   const mirAng=lit?MTILT.on:MTILT.off;
-  // Counter-rotate numeric barrel tags so they stay horizontal and upright at every turret angle.
-  const rad=a=>a*Math.PI/180;
-  const lowR=26,highR=33;
-  const lPos={x:OX-lowR*Math.sin(rad(turAng)),y:TUR_Y+dy+lowR*Math.cos(rad(turAng))};
-  const hPos={x:OX-highR*Math.sin(rad(turAng-58)),y:TUR_Y+dy+highR*Math.cos(rad(turAng-58))};
+  const lp=lowTagXY(turAng,dy),hp=highTagXY(turAng,dy);
 
   put('tube',T({y:dy}),1);
   put('turret',T({r:turAng,ox:OX,oy:TUR_Y}),1);
-  put('tagLow',T({x:lPos.x,y:lPos.y}),1);
-  put('tagHigh',T({x:hPos.x,y:hPos.y}),1);
+  put('tagLow',T(lp),1);
+  put('tagHigh',T(hp),1);
   put('knobWheel',T({r:knobAng,ox:KNOB.x,oy:KNOB.y}),1);
   put('mirrorGlass',T({r:mirAng,ox:MIR.x,oy:MIR.y}),1);
   put('winRay',T(),lit?1:0);
@@ -100,14 +120,14 @@
   put('mirSpot',T(),0);
   put('eyeSpot',T(),0);
 
-  // Single round eyepiece view
-  put('vpSingle',T(),isBoth?0:1);
+  // Single round eyepiece view (hidden during `named` so dedicated parts panel owns right space cleanly)
+  put('vpSingle',T(),isBoth||isNamed?0:1);
   put('vpBright',T(),lit?1:0);
-  put('pollenBlur',T({x:VP.cx,y:VP.cy,sx:isCrack?.62:.54,sy:isCrack?.62:.54}),isBlur?1:0);
-  put('pollenSharp',T({x:VP.cx,y:VP.cy,sx:isTimes?C.magScale:.54,sy:isTimes?C.magScale:.54}),isSharp&&!isTimes?1:0);
-  put('pollenTimes',T({x:VP.cx,y:VP.cy-6,sx:C.magScale,sy:C.magScale}),isTimes?1:0);
+  put('pollenBlur',T({x:VP.cx,y:VP.cy,sx:isCrack?.58:.48,sy:isCrack?.58:.48}),isBlur?1:0);
+  put('pollenSharp',T({x:VP.cx,y:VP.cy,sx:.48,sy:.48}),isSharp&&!isTimes?1:0);
+  put('pollenTimes',T({x:VP.cx,y:VP.cy,sx:C.magScale,sy:C.magScale}),isTimes?1:0);
   put('vpCrack',T(),isCrack?1:0);
-  put('zoomBox',T(),0);
+  put('zoomRing',T(),0);
 
   // Dual comparison views (`both`)
   put('vpDual',T(),isBoth?1:0);
@@ -116,9 +136,12 @@
   put('dualTags',T(),isBoth?1:0);
   put('dualLinks',T(),isBoth?1:0);
 
-  // Five part labels + highlight rings (`named`)
+  // Dedicated readable parts panel + numbered microscope badges (`named`)
+  put('partsPanel',T(),isNamed?1:0);
   for(let i=0;i<5;i++){
-   put('lbl'+i,T(),isNamed?1:0);
+   put('pin'+i,T(),isNamed?1:0);
+   put('row'+i,T(),isNamed?1:0);
+   put('rowHi'+i,T(),0);
    put('hl'+i,T(),0);
   }
 
@@ -126,7 +149,7 @@
   put('flyEye',T({x:0,y:0}),0);
   put('flyObj',T({x:0,y:0}),0);
   put('eqRow',T(),isTimes?1:0);
-  put('eqProd',T({sx:1,sy:1,ox:504,oy:258}),isTimes?1:0);
+  put('eqProd',T({sx:1,sy:1,ox:C.eq.mx,oy:242}),isTimes?1:0);
   put('timesTag',T(),isTimes?1:0);
   return {m};
  }
@@ -169,12 +192,6 @@
   };
  }
 
- // Helper for upright barrel tag positions matching turret angle + body tube dy.
- function tagXY(turAng,dy,isHigh){
-  const r=(turAng-(isHigh?58:0))*Math.PI/180,len=isHigh?33:26;
-  return {x:OX-len*Math.sin(r),y:TUR_Y+dy+len*Math.cos(r)};
- }
-
  // ---------- SVG Defs (prefixed with microscope- so stage and cover never collide)
  function defs(p){
   const lg=(id,stops,a='x1="0" y1="0" x2="0" y2="1"')=>'<linearGradient id="'+p+id+'" '+a+'>'+stops.map(([o,c,op=1])=>'<stop offset="'+o+'%" stop-color="'+c+'" stop-opacity="'+op+'"/>').join('')+'</linearGradient>';
@@ -203,8 +220,8 @@
  }
 
  // ---------- Reusable drawings
- // Spiky luffa-style golden pollen grain centered at (0,0), radius ~14 including spikes.
- function pollenGrain(p,r=11){
+ // Spiky luffa-style golden pollen grain centered at (0,0), outer spike radius ~1.32*r.
+ function pollenGrain(p,r=12){
   const spikes=12;let pts='';
   for(let i=0;i<spikes*2;i++){
    const a=i*Math.PI/spikes,rr=i%2?r*.92:r*1.32;
@@ -218,71 +235,72 @@
  }
  // Five pollen grains arranged around (0,0): center hero + 4 companions for wide vs narrow clarity.
  function pollenField(p){
-  const grains=[[0,0,12],[-46,-30,8.5],[48,-36,7.5],[-42,40,8],[52,32,9]];
+  const grains=[[0,0,12],[-56,-34,8.5],[58,-42,7.5],[-52,46,8],[62,38,9]];
   return grains.map(([x,y,r])=>'<g transform="translate('+x+' '+y+')">'+pollenGrain(p,r)+'</g>').join('');
  }
- // Crack lines shared across side glass slip and eyepiece view (no sentences!).
- const crackLines='<path d="M398 92L426 124L448 118L478 144L514 134M426 124L412 162L388 188M448 118L456 76M448 118L462 158L496 196M462 158L438 178M412 162L438 178" fill="none" stroke="#1b2632" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
-  '<path d="M398 92L426 124L448 118L478 144L514 134M426 124L412 162L388 188M448 118L456 76M448 118L462 158L496 196" fill="none" stroke="#ffffff" stroke-width=".9" opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>';
+ // Crack lines shared across eyepiece view (no sentences!).
+ const crackLines='<path d="M402 88L428 118L450 112L476 136L508 128M428 118L416 154L394 176M450 112L458 72M450 112L464 148L494 182M464 148L440 166M416 154L440 166" fill="none" stroke="#1b2632" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<path d="M402 88L428 118L450 112L476 136L508 128M428 118L416 154L394 176M450 112L458 72M450 112L464 148L494 182" fill="none" stroke="#ffffff" stroke-width=".9" opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>';
  // Watching-eye icon (neutral crisp graphic: tells child WHERE to look with sound off).
  const eyeIcon='<ellipse cx="0" cy="0" rx="13" ry="7.8" fill="#ffffff" stroke="#1f3b52" stroke-width="2"/><circle cx="0" cy="0" r="4.4" fill="#2c7bb6"/><circle cx="0" cy="0" r="2.2" fill="#102030"/><circle cx="-1.6" cy="-1.6" r="1.2" fill="#fff"/>';
- // Label pill centered at (x, y) pointing to (tx, ty).
- function partLabel(i,x,y,w,tx,ty,text){
-  const rx=x-w/2,ry=y-11,ex=tx<x?rx+2:rx+w-2;
-  const lineStart=Math.abs(tx-x)<w/2?x:(tx<x?rx:rx+w);
-  return '<g data-art="lbl'+i+'" class="ms-fx">'+
-   '<line x1="'+lineStart+'" y1="'+y+'" x2="'+tx+'" y2="'+ty+'" stroke="#1d3557" stroke-width="1.6" stroke-linecap="round"/>'+
-   '<circle cx="'+tx+'" cy="'+ty+'" r="2.8" fill="#f59e0b" stroke="#1d3557" stroke-width="1.1"/>'+
-   '<rect x="'+rx+'" y="'+ry+'" width="'+w+'" height="22" rx="11" fill="#ffffff" stroke="#1d3557" stroke-width="1.6"/>'+
-   '<text x="'+x+'" y="'+(y+3.8)+'" text-anchor="middle" fill="#10233b" class="ms-lbl">'+esc(text)+'</text></g>';
+ // Large readable pill chip (22px SVG -> ~13.2 CSS px at 360px wide).
+ function numChip(text,x,y,w,h,bg,fg,bd,cls='ms-pill'){
+  return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'" fill="'+bg+'" stroke="'+bd+'" stroke-width="1.8"/>'+
+   '<text x="'+x+'" y="'+(y+7.2)+'" text-anchor="middle" fill="'+fg+'" class="'+cls+'">'+esc(text)+'</text>';
+ }
+ // Large lens badge centered at (0,0) for objective tags (20px SVG -> ~12 CSS px at 360px wide).
+ function lensBadge(text,bg,fg,bd){
+  const w=Math.max(48,Math.round(text.length*11.6+16)),h=28;
+  return '<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="10" fill="'+bg+'" stroke="'+bd+'" stroke-width="1.8"/>'+
+   '<text x="0" y="6.8" text-anchor="middle" fill="'+fg+'" class="ms-badge">'+esc(text)+'</text>';
  }
  // Highlight ring for parts tour / tap guidance.
- const ring=(k,cx,cy,rx,ry)=>'<ellipse data-art="'+k+'" class="ms-fx" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="#f59e0b" stroke-width="3.6" opacity="0"/>';
- // Small numeric badge pill.
- function numChip(text,x,y,w,bg,fg,bd){
-  return '<rect x="'+(x-w/2)+'" y="'+(y-10)+'" width="'+w+'" height="20" rx="10" fill="'+bg+'" stroke="'+bd+'" stroke-width="1.5"/>'+
-   '<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+fg+'" class="ms-pill">'+esc(text)+'</text>';
+ const ring=(k,cx,cy,rx,ry)=>'<ellipse data-art="'+k+'" class="ms-fx" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0"/>';
+ // Numbered part marker dot on microscope (matches rows 1..5 in parts panel).
+ function pinDot(i,cx,cy){
+  return '<g data-art="pin'+i+'" class="ms-fx" opacity="0">'+
+   '<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#1d3557" stroke="#ffffff" stroke-width="2"/>'+
+   '<text x="'+cx+'" y="'+(cy+6.2)+'" text-anchor="middle" fill="#ffffff" font-size="18" class="ms-num">'+(i+1)+'</text></g>';
  }
 
  // ---------- Background: lab room wall, bright cloudy window (NO SUN!), wooden bench
  function roomArt(p){
   return '<rect width="560" height="268" fill="url(#'+p+'wall)"/>'+
-   // Subtle tile/panel seam on lab wall
    '<path d="M0 220H560" stroke="#c3d0da" stroke-width="1.2"/>'+
-   // Bright cloudy daylight window (explicitly NO sun, per M56-59)
-   '<g><rect x="6" y="18" width="58" height="134" rx="4" fill="url(#'+p+'winSky)" stroke="#92a8ba" stroke-width="2"/>'+
-   '<path d="M12 60Q20 48 32 54Q42 46 54 56Q58 60 54 66H14Q10 64 12 60Z" fill="#ffffff" opacity=".92"/>'+
-   '<path d="M22 106Q30 96 42 101Q52 94 60 104Q62 110 56 112H22Z" fill="#ffffff" opacity=".82"/>'+
-   '<path d="M35 18V152M6 85H64" stroke="#92a8ba" stroke-width="2.2"/>'+
-   '<rect x="3" y="150" width="64" height="6" rx="2" fill="#e8eef3" stroke="#92a8ba" stroke-width="1.2"/></g>'+
-   // Soft daylight wash rays from window (drawn behind bench & microscope, controlled by winRay opacity)
+   // Bright cloudy daylight window (kept above low-lens badge zone; explicitly NO sun, per M56-59)
+   '<g><rect x="6" y="16" width="52" height="104" rx="4" fill="url(#'+p+'winSky)" stroke="#92a8ba" stroke-width="2"/>'+
+   '<path d="M11 48Q18 38 28 43Q37 36 47 45Q52 49 48 54H13Q9 52 11 48Z" fill="#ffffff" opacity=".92"/>'+
+   '<path d="M20 84Q27 76 37 80Q46 74 52 82Q54 88 49 90H20Z" fill="#ffffff" opacity=".84"/>'+
+   '<path d="M32 16V120M6 68H58" stroke="#92a8ba" stroke-width="2"/>'+
+   '<rect x="3" y="118" width="58" height="5" rx="2" fill="#e8eef3" stroke="#92a8ba" stroke-width="1.2"/></g>'+
+   // Soft daylight wash rays from window to mirror (controlled by winRay opacity)
    '<g data-art="winRay" class="ms-fx" opacity="0">'+
-   '<polygon points="62,24 62,148 164,250 132,232" fill="url(#'+p+'winRay)"/>'+
-   '<path d="M64 62L144 236M64 98L148 240M64 128L142 246" stroke="#ffffff" stroke-width="1.6" opacity=".45" stroke-dasharray="5 5"/>'+
+   '<polygon points="56,22 56,116 172,248 136,232" fill="url(#'+p+'winRay)"/>'+
+   '<path d="M58 46L150 236M58 78L154 240M58 106L148 246" stroke="#ffffff" stroke-width="1.6" opacity=".48" stroke-dasharray="5 5"/>'+
    '</g>'+
    // Lab bench
    '<rect y="266" width="560" height="34" fill="url(#'+p+'bench)"/>'+
    '<path d="M0 266H560" stroke="#e9c190" stroke-width="1.6"/>'+
    '<path d="M0 281H560M40 292H220M310 289H510" stroke="#6f4624" stroke-width="1" opacity=".32"/>'+
    // Soft contact shadow under microscope base
-   '<ellipse cx="164" cy="272" rx="84" ry="6" fill="url(#'+p+'shadow)"/>';
+   '<ellipse cx="174" cy="272" rx="88" ry="6" fill="url(#'+p+'shadow)"/>';
  }
 
  // ---------- Microscope side view
  function scopeArt(p,C){
   // Low & high objective barrels in local turret space (pivot at OX, TUR_Y)
   const lowBar='<g transform="translate('+OX+' '+TUR_Y+')">'+
-   '<rect x="-8" y="4" width="16" height="32" rx="3" fill="url(#'+p+'metal)" stroke="#4a5b6b" stroke-width="1.2"/>'+
-   '<rect x="-8" y="24" width="16" height="5" fill="#e5534b"/>'+
-   '<rect x="-6.2" y="36" width="12.4" height="4" rx="1.2" fill="#2f3b48"/>'+
-   '<ellipse cx="0" cy="40" rx="5" ry="1.6" fill="#7ecdf0"/></g>';
-  const highBar='<g transform="translate('+OX+' '+TUR_Y+') rotate(-58)">'+
-   '<rect x="-8" y="4" width="16" height="44" rx="3" fill="url(#'+p+'metal)" stroke="#4a5b6b" stroke-width="1.2"/>'+
-   '<rect x="-8" y="34" width="16" height="5" fill="#2b7ec9"/>'+
-   '<rect x="-6.2" y="48" width="12.4" height="4" rx="1.2" fill="#2f3b48"/>'+
-   '<ellipse cx="0" cy="52" rx="5" ry="1.6" fill="#7ecdf0"/></g>';
+   '<rect x="-8.5" y="4" width="17" height="32" rx="3" fill="url(#'+p+'metal)" stroke="#4a5b6b" stroke-width="1.2"/>'+
+   '<rect x="-8.5" y="24" width="17" height="5" fill="#e5534b"/>'+
+   '<rect x="-6.5" y="36" width="13" height="4" rx="1.2" fill="#2f3b48"/>'+
+   '<ellipse cx="0" cy="40" rx="5.2" ry="1.6" fill="#7ecdf0"/></g>';
+  const highBar='<g transform="translate('+OX+' '+TUR_Y+') rotate(-68)">'+
+   '<rect x="-8.5" y="4" width="17" height="44" rx="3" fill="url(#'+p+'metal)" stroke="#4a5b6b" stroke-width="1.2"/>'+
+   '<rect x="-8.5" y="34" width="17" height="5" fill="#2b7ec9"/>'+
+   '<rect x="-6.5" y="48" width="13" height="4" rx="1.2" fill="#2f3b48"/>'+
+   '<ellipse cx="0" cy="52" rx="5.2" ry="1.6" fill="#7ecdf0"/></g>';
 
-  // Knurled adjustment knob centered at KNOB
+  // Knurled adjustment knob centered at KNOB (x=240, y=114)
   const teeth=Array.from({length:12},(_,i)=>'<line x1="0" y1="-21" x2="0" y2="-16.5" transform="rotate('+(i*30)+')" stroke="#1d2732" stroke-width="2.2" stroke-linecap="round"/>').join('');
   const knobWheel='<g data-art="knobWheel" class="ms-move" style="transform-origin:0 0">'+
    '<g transform="translate('+KNOB.x+' '+KNOB.y+')">'+
@@ -293,90 +311,80 @@
    '</g></g>';
 
   // Curved C-arm + vertical rack rail behind body tube
-  const arm='<path d="M164 76H202Q229 76 232 108V192Q232 232 198 256H172V238H190Q210 222 210 190V116Q210 96 192 96H164Z" fill="url(#'+p+'arm)" stroke="#4c5c6d" stroke-width="1.5" stroke-linejoin="round"/>'+
-   // Rack track so moving tube visibly rides along the arm at every dy
-   '<rect x="163" y="68" width="12" height="90" rx="2" fill="#3b4958" stroke="#222d38" stroke-width="1"/>'+
-   Array.from({length:11},(_,i)=>'<line x1="164" y1="'+(74+i*7.6)+'" x2="174" y2="'+(74+i*7.6)+'" stroke="#7a8c9e" stroke-width="1"/>').join('');
+  const arm='<path d="M172 74H218Q246 74 248 106V192Q248 232 212 256H180V238H202Q224 222 224 190V114Q224 94 206 94H172Z" fill="url(#'+p+'arm)" stroke="#4c5c6d" stroke-width="1.5" stroke-linejoin="round"/>'+
+   '<rect x="171" y="68" width="12" height="90" rx="2" fill="#3b4958" stroke="#222d38" stroke-width="1"/>'+
+   Array.from({length:11},(_,i)=>'<line x1="172" y1="'+(74+i*7.6)+'" x2="182" y2="'+(74+i*7.6)+'" stroke="#7a8c9e" stroke-width="1"/>').join('');
 
   // Reflector light cone passing up through condenser & slide
   const stageRay='<g data-art="stageRay" class="ms-fx" opacity="0">'+
-   '<polygon points="134,240 162,240 156,194 140,194" fill="url(#'+p+'stageBeam)"/>'+
-   '<polygon points="140,188 156,188 160,152 136,152" fill="url(#'+p+'stageBeam)" opacity=".7"/>'+
+   '<polygon points="'+(OX-14)+',240 '+(OX+14)+',240 '+(OX+8)+',194 '+(OX-8)+',194" fill="url(#'+p+'stageBeam)"/>'+
+   '<polygon points="'+(OX-8)+',188 '+(OX+8)+',188 '+(OX+12)+',152 '+(OX-12)+',152" fill="url(#'+p+'stageBeam)" opacity=".7"/>'+
    '</g>';
 
   // Base, gimbal & reflector mirror
-  const base='<path d="M92 268Q94 252 114 252H220Q238 252 242 268V272H92Z" fill="url(#'+p+'metalDark)" stroke="#1f2833" stroke-width="1.5" stroke-linejoin="round"/>'+
-   '<rect x="108" y="256" width="118" height="4" rx="2" fill="#708294" opacity=".45"/>'+
-   // Gimbal yoke
-   '<path d="M135 252V244M161 252V244M135 244Q148 258 161 244" fill="none" stroke="#627385" stroke-width="3" stroke-linecap="round"/>'+
+  const base='<path d="M98 268Q100 252 120 252H232Q250 252 254 268V272H98Z" fill="url(#'+p+'metalDark)" stroke="#1f2833" stroke-width="1.5" stroke-linejoin="round"/>'+
+   '<rect x="114" y="256" width="124" height="4" rx="2" fill="#708294" opacity=".45"/>'+
+   '<path d="M'+(OX-13)+' 252V244M'+(OX+13)+' 252V244M'+(OX-13)+' 244Q'+OX+' 258 '+(OX+13)+' 244" fill="none" stroke="#627385" stroke-width="3" stroke-linecap="round"/>'+
    '<g data-art="mirrorGlass" class="ms-move" style="transform-origin:0 0">'+
    '<ellipse cx="'+MIR.x+'" cy="'+MIR.y+'" rx="25" ry="6.8" fill="#526273" stroke="#2c3846" stroke-width="1.3"/>'+
    '<ellipse cx="'+MIR.x+'" cy="'+(MIR.y-1.6)+'" rx="22" ry="4.6" fill="url(#'+p+'mirrorFace)" stroke="#8eb6cc" stroke-width=".9"/>'+
    '</g>';
 
   // Stage, condenser hole, clips, glass slide, cover slip, tiny pollen, and slide crack overlay
-  const stage='<rect x="98" y="'+STAGE_Y+'" width="118" height="10" rx="2.5" fill="url(#'+p+'metalDark)" stroke="#1d2630" stroke-width="1.4"/>'+
-   '<rect x="139" y="'+STAGE_Y+'" width="18" height="10" fill="#202a36"/>'+
+  const stage='<rect x="104" y="'+STAGE_Y+'" width="120" height="10" rx="2.5" fill="url(#'+p+'metalDark)" stroke="#1d2630" stroke-width="1.4"/>'+
+   '<rect x="'+(OX-9)+'" y="'+STAGE_Y+'" width="18" height="10" fill="#202a36"/>'+
    '<ellipse cx="'+OX+'" cy="'+(STAGE_Y+1.5)+'" rx="9" ry="2.2" fill="#9bc7dc" opacity=".55"/>'+
-   // Stage clips
-   '<path d="M108 '+STAGE_Y+'V187H124M188 '+STAGE_Y+'V187H172" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
-   // Glass slide + thin cover slip + tiny speck of pollen
-   '<rect x="114" y="188" width="68" height="5.5" rx="1" fill="url(#'+p+'glass)" stroke="#6a9db5" stroke-width="1.1"/>'+
-   '<rect x="136" y="'+GLASS_Y+'" width="24" height="2.4" rx=".6" fill="#d9f4ff" stroke="#5c93ad" stroke-width=".8"/>'+
+   '<path d="M114 '+STAGE_Y+'V187H130M196 '+STAGE_Y+'V187H180" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<rect x="120" y="188" width="72" height="5.5" rx="1" fill="url(#'+p+'glass)" stroke="#6a9db5" stroke-width="1.1"/>'+
+   '<rect x="'+(OX-12)+'" y="'+GLASS_Y+'" width="24" height="2.4" rx=".6" fill="#d9f4ff" stroke="#5c93ad" stroke-width=".8"/>'+
    '<circle cx="'+OX+'" cy="188.6" r="1.8" fill="#e6a622"/>'+
    '<g data-art="slideCrack" class="ms-fx" opacity="0">'+
-   '<path d="M137 186.5L145 190L148 186.5L154 191.5L159 187" fill="none" stroke="#1d2630" stroke-width="1.7" stroke-linecap="round"/>'+
-   '<path d="M148 186.5L143 193M148 186.5L152 193" fill="none" stroke="#1d2630" stroke-width="1.2"/>'+
-   '<path d="M137 186.5L145 190L148 186.5L154 191.5L159 187" fill="none" stroke="#ffffff" stroke-width=".6" opacity=".85"/>'+
+   '<path d="M'+(OX-11)+' 186.5L'+(OX-3)+' 190L'+OX+' 186.5L'+(OX+6)+' 191.5L'+(OX+11)+' 187" fill="none" stroke="#1d2630" stroke-width="1.7" stroke-linecap="round"/>'+
+   '<path d="M'+OX+' 186.5L'+(OX-5)+' 193M'+OX+' 186.5L'+(OX+4)+' 193" fill="none" stroke="#1d2630" stroke-width="1.2"/>'+
+   '<path d="M'+(OX-11)+' 186.5L'+(OX-3)+' 190L'+OX+' 186.5L'+(OX+6)+' 191.5L'+(OX+11)+' 187" fill="none" stroke="#ffffff" stroke-width=".6" opacity=".85"/>'+
    '</g>'+
-   // Impact starburst flash (only briefly during `crash`)
    '<g data-art="spark" class="ms-move" style="transform-origin:0 0" opacity="0">'+
-   '<path d="M148 176L151 183L159 181L153 186L160 192L151 189L148 197L145 189L136 192L143 186L137 181L145 183Z" fill="#ffd23f" stroke="#d93829" stroke-width="1.1"/>'+
+   '<path d="M'+OX+' 176L'+(OX+3)+' 183L'+(OX+11)+' 181L'+(OX+5)+' 186L'+(OX+12)+' 192L'+(OX+3)+' 189L'+OX+' 197L'+(OX-3)+' 189L'+(OX-12)+' 192L'+(OX-5)+' 186L'+(OX-11)+' 181L'+(OX-3)+' 183Z" fill="#ffd23f" stroke="#d93829" stroke-width="1.1"/>'+
    '</g>';
 
   // Moving body tube + eyepiece + revolving turret
+  const eyeChipW=Math.max(54,Math.round(C.eyeLabel.length*11.8+16));
   const tube='<g data-art="tube" class="ms-move" style="transform-origin:0 0">'+
-   // Eyepiece
-   '<rect x="132" y="24" width="32" height="9" rx="3" fill="url(#'+p+'metalDark)" stroke="#1b242e" stroke-width="1.3"/>'+
-   '<ellipse cx="'+OX+'" cy="24.5" rx="14" ry="2.6" fill="#4f6375"/>'+
-   '<rect x="137" y="33" width="22" height="25" fill="url(#'+p+'metalDark)" stroke="#1f2833" stroke-width="1.2"/>'+
-   numChip(C.eyeLabel,OX,45,30,'#fff8e1','#10233b','#b58318')+
-   // Body tube barrel
-   '<rect x="134" y="58" width="28" height="50" rx="2" fill="url(#'+p+'metal)" stroke="#4c5c6d" stroke-width="1.3"/>'+
-   '<rect x="130" y="102" width="36" height="8" rx="3" fill="url(#'+p+'metalDark)" stroke="#1f2833" stroke-width="1.2"/>'+
-   // Revolving nosepiece turret + both objective barrels
+   '<rect x="'+(OX-16)+'" y="22" width="32" height="9" rx="3" fill="url(#'+p+'metalDark)" stroke="#1b242e" stroke-width="1.3"/>'+
+   '<ellipse cx="'+OX+'" cy="22.5" rx="14" ry="2.6" fill="#4f6375"/>'+
+   '<rect x="'+(OX-11)+'" y="31" width="22" height="27" fill="url(#'+p+'metalDark)" stroke="#1f2833" stroke-width="1.2"/>'+
+   numChip(C.eyeLabel,OX,45,eyeChipW,28,'#fff8e1','#10233b','#b58318','ms-badge')+
+   '<rect x="'+(OX-14)+'" y="58" width="28" height="50" rx="2" fill="url(#'+p+'metal)" stroke="#4c5c6d" stroke-width="1.3"/>'+
+   '<rect x="'+(OX-18)+'" y="102" width="36" height="8" rx="3" fill="url(#'+p+'metalDark)" stroke="#1f2833" stroke-width="1.2"/>'+
    '<g data-art="turret" class="ms-move" style="transform-origin:0 0">'+
    lowBar+highBar+
-   '<path d="M126 110Q148 122 170 110L166 105H130Z" fill="#3a4756" stroke="#1f2833" stroke-width="1.2"/>'+
-   '</g>'+
-   '</g>'+
-   // Upright objective tags that follow turret rotation cleanly
+   '<path d="M'+(OX-22)+' 110Q'+OX+' 122 '+(OX+22)+' 110L'+(OX+18)+' 105H'+(OX-18)+'Z" fill="#3a4756" stroke="#1f2833" stroke-width="1.2"/>'+
+   '</g></g>'+
+   // Large upright objective tags kept well apart (low strictly inside lens hitbox, high strictly outside)
    '<g data-art="tagLow" class="ms-move" style="transform-origin:0 0">'+
-   '<rect x="-13" y="-7.5" width="26" height="15" rx="5" fill="#fff4f2" stroke="#c83d36" stroke-width="1.2"/>'+
-   '<text x="0" y="3.5" text-anchor="middle" fill="#8b1d18" font-size="9.2" class="ms-num">'+esc(C.lowLabel)+'</text></g>'+
+   lensBadge(C.lowLabel,'#fff4f2','#8b1d18','#c83d36')+'</g>'+
    '<g data-art="tagHigh" class="ms-move" style="transform-origin:0 0">'+
-   '<rect x="-14" y="-7.5" width="28" height="15" rx="5" fill="#eef6ff" stroke="#2268ad" stroke-width="1.2"/>'+
-   '<text x="0" y="3.5" text-anchor="middle" fill="#123d69" font-size="9.2" class="ms-num">'+esc(C.highLabel)+'</text></g>';
+   lensBadge(C.highLabel,'#eef6ff','#123d69','#2268ad')+'</g>';
 
   // Pedagogical cues: side-watching eye, top-eyepiece eye, safe gap bracket, up/down arrows
   const cues='<g data-art="eyeSide" class="ms-fx" opacity="0">'+
-   '<line x1="92" y1="184" x2="132" y2="184" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 3"/>'+
-   '<g transform="translate(80 184)">'+eyeIcon+'</g></g>'+
+   '<line x1="94" y1="184" x2="'+(OX-16)+'" y2="184" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="3 3"/>'+
+   '<g transform="translate(82 184)">'+eyeIcon+'</g></g>'+
    '<g data-art="eyeTop" class="ms-fx" opacity="0">'+
-   '<line x1="148" y1="10" x2="148" y2="26" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3 3"/>'+
-   '<g transform="translate(148 13) scale(.86)">'+eyeIcon+'</g></g>'+
+   '<line x1="'+OX+'" y1="10" x2="'+OX+'" y2="23" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 3"/>'+
+   '<g transform="translate('+OX+' 12) scale(.86)">'+eyeIcon+'</g></g>'+
    '<g data-art="gapMark" class="ms-fx" opacity="0">'+
-   '<path d="M126 181H121V186H126" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>'+
-   '<circle cx="121" cy="183.5" r="2.2" fill="#14b8a6"/></g>'+
+   '<path d="M'+(OX-22)+' 181H'+(OX-27)+'V186H'+(OX-22)+'" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>'+
+   '<circle cx="'+(OX-27)+'" cy="183.5" r="2.4" fill="#14b8a6"/></g>'+
    '<g data-art="arrowUp" class="ms-fx" opacity="0">'+
-   '<path d="M258 162V124M249 134L258 122L267 134" fill="none" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>'+
+   '<path d="M276 142V100M267 110L276 98L285 110" fill="none" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></g>'+
    '<g data-art="arrowDown" class="ms-fx" opacity="0">'+
-   '<path d="M258 122V160M249 150L258 162L267 150" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>';
+   '<path d="M276 100V142M267 132L276 144L285 132" fill="none" stroke="#dc2626" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></g>';
 
   return '<g>'+stageRay+base+arm+stage+tube+knobWheel+cues+'</g>';
  }
 
- // ---------- Right side: eyepiece viewport(s), magnification chips, and part labels
+ // ---------- Right side: eyepiece viewport(s), equation strip, and dedicated large parts panel
  function viewArt(p,C){
   const single='<g data-art="vpSingle" class="ms-move" style="transform-origin:0 0">'+
    '<circle cx="'+VP.cx+'" cy="'+VP.cy+'" r="'+(VP.r+8)+'" fill="#23303d" stroke="#131b24" stroke-width="2"/>'+
@@ -384,78 +392,81 @@
    '<g clip-path="url(#'+p+'clipVP)">'+
    '<circle cx="'+VP.cx+'" cy="'+VP.cy+'" r="'+VP.r+'" fill="url(#'+p+'vpDark)"/>'+
    '<circle data-art="vpBright" class="ms-fx" cx="'+VP.cx+'" cy="'+VP.cy+'" r="'+VP.r+'" fill="url(#'+p+'vpLight)" opacity="0"/>'+
-   // Blurry wide field (used in `wide` and `cracked`)
    '<g data-art="pollenBlur" class="ms-move" style="transform-origin:0 0" filter="url(#'+p+'blur)" opacity="0">'+pollenField(p)+'</g>'+
-   // Sharp wide field (used in `sharp`)
    '<g data-art="pollenSharp" class="ms-move" style="transform-origin:0 0" opacity="0">'+pollenField(p)+'</g>'+
-   // Single magnified pollen grain (used in `times`)
+   // Linear-scaled hero pollen grain (exact relative diameter across 40x / 100x / 400x!)
    '<g data-art="pollenTimes" class="ms-move" style="transform-origin:0 0" opacity="0">'+pollenGrain(p,12)+'</g>'+
-   // Center dashed zoom region marker (shown briefly as `both` divides)
-   '<rect data-art="zoomBox" class="ms-fx" x="'+(VP.cx-24)+'" y="'+(VP.cy-24)+'" width="48" height="48" rx="6" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>'+
-   // Eyepiece crack overlay (`cracked`)
+   // Exact cropped circular ring marking the high-power field inside the low-power view
+   '<circle data-art="zoomRing" class="ms-fx" cx="'+VP.cx+'" cy="'+VP.cy+'" r="'+f2(VP.r/Math.max(1,C.bothRatio))+'" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4 3" opacity="0"/>'+
    '<g data-art="vpCrack" class="ms-fx" opacity="0">'+crackLines+'</g>'+
    '</g>'+
-   // Subtle glass lens sheen
-   '<path d="M'+(VP.cx-60)+' '+(VP.cy-42)+'A74 74 0 0 1 '+(VP.cx+16)+' '+(VP.cy-68)+'" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".28"/>'+
-   // Red warning rim + triangle badge (`cracked`)
+   '<path d="M'+(VP.cx-54)+' '+(VP.cy-38)+'A68 68 0 0 1 '+(VP.cx+16)+' '+(VP.cy-62)+'" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".28"/>'+
    '<circle data-art="warnRim" class="ms-fx" cx="'+VP.cx+'" cy="'+VP.cy+'" r="'+(VP.r+7)+'" fill="none" stroke="#dc2626" stroke-width="5" opacity="0"/>'+
-   '<g data-art="warnTri" class="ms-fx" opacity="0"><g transform="translate('+(VP.cx+66)+' '+(VP.cy-68)+')">'+
+   '<g data-art="warnTri" class="ms-fx" opacity="0"><g transform="translate('+(VP.cx+62)+' '+(VP.cy-62)+')">'+
    '<path d="M0 -14L14 10H-14Z" fill="#ffd23f" stroke="#b91c1c" stroke-width="2.2" stroke-linejoin="round"/>'+
    '<path d="M0 -6V2" stroke="#7f1d1d" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="6" r="1.6" fill="#7f1d1d"/></g></g>'+
    '</g>';
 
-  // Dual comparison views (`both`): left low-power wide & bright, right high-power narrow & darker
+  // Dual comparison views (`both`): exact linear ratio (`highScale / lowScale === high / low`)!
   const dual='<g data-art="vpDual" class="ms-fx" opacity="0">'+
-   // Connector dashed lines linking zoom region to high-power rim
    '<g data-art="dualLinks" class="ms-fx" opacity="0">'+
-   '<line x1="'+(BL.cx+16)+'" y1="'+(BL.cy-16)+'" x2="'+(BH.cx-24)+'" y2="'+(BH.cy-50)+'" stroke="#3b6e9c" stroke-width="1.4" stroke-dasharray="4 3"/>'+
-   '<line x1="'+(BL.cx+16)+'" y1="'+(BL.cy+16)+'" x2="'+(BH.cx-24)+'" y2="'+(BH.cy+50)+'" stroke="#3b6e9c" stroke-width="1.4" stroke-dasharray="4 3"/>'+
+   '<line x1="'+(BL.cx+f2(C.cropR*.7))+'" y1="'+(BL.cy-f2(C.cropR*.7))+'" x2="'+(BH.cx-24)+'" y2="'+(BH.cy-48)+'" stroke="#3b6e9c" stroke-width="1.5" stroke-dasharray="4 3"/>'+
+   '<line x1="'+(BL.cx+f2(C.cropR*.7))+'" y1="'+(BL.cy+f2(C.cropR*.7))+'" x2="'+(BH.cx-24)+'" y2="'+(BH.cy+48)+'" stroke="#3b6e9c" stroke-width="1.5" stroke-dasharray="4 3"/>'+
    '</g>'+
    '<g data-art="vpLowG" class="ms-move" style="transform-origin:0 0">'+
    '<circle cx="'+BL.cx+'" cy="'+BL.cy+'" r="'+(BL.r+6)+'" fill="#23303d" stroke="#131b24" stroke-width="1.8"/>'+
    '<g clip-path="url(#'+p+'clipBL)">'+
    '<circle cx="'+BL.cx+'" cy="'+BL.cy+'" r="'+BL.r+'" fill="url(#'+p+'vpLight)"/>'+
-   '<g transform="translate('+BL.cx+' '+BL.cy+') scale(.58)">'+pollenField(p)+'</g>'+
-   '<rect x="'+(BL.cx-16)+'" y="'+(BL.cy-16)+'" width="32" height="32" rx="3" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>'+
+   '<g transform="translate('+BL.cx+' '+BL.cy+') scale('+f2(C.lowScale)+')">'+pollenField(p)+'</g>'+
+   '<circle cx="'+BL.cx+'" cy="'+BL.cy+'" r="'+f2(C.cropR)+'" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2"/>'+
    '</g></g>'+
    '<g data-art="vpHighG" class="ms-move" style="transform-origin:0 0">'+
    '<circle cx="'+BH.cx+'" cy="'+BH.cy+'" r="'+(BH.r+6)+'" fill="#1a2430" stroke="#0d131a" stroke-width="1.8"/>'+
    '<g clip-path="url(#'+p+'clipBH)">'+
    '<circle cx="'+BH.cx+'" cy="'+BH.cy+'" r="'+BH.r+'" fill="url(#'+p+'vpDim)"/>'+
-   '<g transform="translate('+BH.cx+' '+BH.cy+') scale('+f2(.58*C.bothZoom)+')">'+pollenField(p)+'</g>'+
+   '<g transform="translate('+BH.cx+' '+BH.cy+') scale('+f2(C.highScale)+')">'+pollenField(p)+'</g>'+
    '</g></g>'+
    '<g data-art="dualTags" class="ms-fx" opacity="0">'+
-   numChip(C.lowLabel,BL.cx,222,48,'#fff8e1','#10233b','#c83d36')+
-   numChip(C.highLabel,BH.cx,222,48,'#e2ebf3','#10233b','#2268ad')+
+   numChip(C.lowLabel,BL.cx,222,Math.max(66,Math.round(C.lowLabel.length*13+20)),34,'#fff8e1','#10233b','#c83d36')+
+   numChip(C.highLabel,BH.cx,222,Math.max(66,Math.round(C.highLabel.length*13+20)),34,'#e2ebf3','#10233b','#2268ad')+
    '</g></g>';
 
-  // Magnification equation row + flying chips (`times` / `multiply`)
+  // Spacious readable equation bar (`22px` SVG -> ~13.2 CSS px at 360px wide!)
+  const E=C.eq;
   const eq='<g data-art="eqRow" class="ms-fx" opacity="0">'+
-   numChip(C.eyeLabel,378,258,44,'#fff8e1','#10233b','#b58318')+
-   '<text x="408" y="263" text-anchor="middle" fill="#10233b" font-size="16" class="ms-num">×</text>'+
-   numChip(C.objLabel,436,258,44,'#eef6ff','#10233b','#2268ad')+
-   '<text x="466" y="263" text-anchor="middle" fill="#10233b" font-size="16" class="ms-num">=</text>'+
+   numChip(C.eyeLabel,E.ex,242,E.ew,34,'#fff8e1','#10233b','#b58318')+
+   '<text x="'+E.x1+'" y="249" text-anchor="middle" fill="#10233b" font-size="22" class="ms-num">×</text>'+
+   numChip(C.objLabel,E.ox,242,E.ow,34,'#eef6ff','#10233b','#2268ad')+
+   '<text x="'+E.x2+'" y="249" text-anchor="middle" fill="#10233b" font-size="22" class="ms-num">=</text>'+
    '<g data-art="eqProd" class="ms-move" style="transform-origin:0 0">'+
-   numChip(C.magLabel,504,258,62,'#14532d','#ffffff','#0a361d')+'</g></g>'+
+   numChip(C.magLabel,E.mx,242,E.mw,36,'#14532d','#ffffff','#0a361d')+'</g></g>'+
    '<g data-art="timesTag" class="ms-fx" opacity="0">'+
-   numChip(C.magLabel,VP.cx,36,64,'#14532d','#ffffff','#0a361d')+'</g>'+
+   numChip(C.magLabel,VP.cx,24,Math.max(82,E.mw),34,'#14532d','#ffffff','#0a361d')+'</g>'+
    '<g data-art="flyEye" class="ms-move" style="transform-origin:0 0" opacity="0">'+
-   numChip(C.eyeLabel,OX,45,44,'#fff8e1','#10233b','#b58318')+'</g>'+
+   numChip(C.eyeLabel,OX,45,E.ew,34,'#fff8e1','#10233b','#b58318')+'</g>'+
    '<g data-art="flyObj" class="ms-move" style="transform-origin:0 0" opacity="0">'+
-   numChip(C.objLabel,OX,138,44,'#eef6ff','#10233b','#2268ad')+'</g>';
+   numChip(C.objLabel,OX,138,E.ow,34,'#eef6ff','#10233b','#2268ad')+'</g>';
 
-  // Five part labels + highlight rings (`named` / `parts`)
-  const highlights=ring('hl0',OX,36,24,18)+ring('hl1',OX,134,36,24)+ring('hl2',156,196,64,12)+ring('hl3',KNOB.x,KNOB.y,26,26)+ring('hl4',MIR.x,MIR.y,30,13)+
-   ring('lensSpot',OX,136,36,24)+ring('mirSpot',MIR.x,MIR.y,30,14)+ring('eyeSpot',OX,44,24,18);
-  // Fit label widths gently to supplied text so custom names never clip or collide.
-  const pw=s=>Math.min(110,Math.max(56,Math.round(esc(s).length*5.7+16)));
-  const labels=partLabel(0,256,36,pw(C.names[0]),166,36,C.names[0])+
-   partLabel(1,60,168,pw(C.names[1]),126,142,C.names[1])+
-   partLabel(2,56,208,pw(C.names[2]),100,198,C.names[2])+
-   partLabel(3,292,146,pw(C.names[3]),242,146,C.names[3])+
-   partLabel(4,282,240,pw(C.names[4]),172,240,C.names[4]);
+  // Dedicated right-pane readable parts panel (`21px` SVG -> ~12.6 CSS px at 360px wide!) + matching 1..5 dots on microscope
+  const highlights=ring('hl0',OX,38,24,18)+ring('hl1',130,136,28,24)+ring('hl2',162,196,64,12)+ring('hl3',KNOB.x,KNOB.y,26,26)+ring('hl4',MIR.x,MIR.y,30,13)+
+   ring('lensSpot',106,138,34,26)+ring('mirSpot',MIR.x,MIR.y,30,14)+ring('eyeSpot',OX,44,26,18);
+  const pins=pinDot(0,192,38)+pinDot(1,100,106)+pinDot(2,88,196)+pinDot(3,274,114)+pinDot(4,198,240);
+  const rows=C.names.map((nm,i)=>{
+   const y=22+i*48;
+   // Scale gently only if an unusually long custom string would exceed the 206px text column.
+   const fs=nm.length>18?Math.max(15,Math.round(21*18/nm.length)):21;
+   return '<g data-art="row'+i+'" class="ms-fx" opacity="0">'+
+    '<rect x="294" y="'+y+'" width="256" height="40" rx="10" fill="#ffffff" stroke="#b9c9d8" stroke-width="1.6"/>'+
+    '<rect data-art="rowHi'+i+'" class="ms-fx" x="294" y="'+y+'" width="256" height="40" rx="10" fill="#fff3c4" stroke="#f59e0b" stroke-width="2.6" opacity="0"/>'+
+    '<circle cx="316" cy="'+(y+20)+'" r="13" fill="#1d3557"/>'+
+    '<text x="316" y="'+(y+26.5)+'" text-anchor="middle" fill="#ffffff" font-size="18" class="ms-num">'+(i+1)+'</text>'+
+    '<text x="336" y="'+(y+27)+'" fill="#10233b" class="ms-lbl"'+(fs<21?' style="font-size:'+fs+'px"':'')+'>'+esc(nm)+'</text></g>';
+  }).join('');
+  const partsPanel='<g data-art="partsPanel" class="ms-fx" opacity="0">'+
+   '<rect x="288" y="14" width="268" height="248" rx="14" fill="#f5f9fc" stroke="#8aa1b5" stroke-width="1.8"/>'+
+   rows+'</g>';
 
-  return highlights+single+dual+eq+labels;
+  return highlights+single+dual+eq+partsPanel+pins;
  }
 
  function buildSVG(p,C){
@@ -479,8 +490,10 @@
   draw:(L,s)=>{
    const C=cfg(s);
    return L.full('<g stroke="none">'+buildSVG(P,C)+'</g>')+
-    L.piece('lens','',[OX,95,86,82],{tap:'The lowest lens',also:'disabled'})+
-    L.piece('knob','',[234,106,80,80],{tap:'The knob',also:'disabled'})+
+    // Separate hitboxes: lens strictly wraps the shorter low-power barrel & its badge [63..145, 102..182],
+    // leaving a >=22 SVG unit dead zone before high-power 40x barrel & badge [167..225, 160..188].
+    L.piece('lens','',[104,102,82,80],{tap:'The lowest lens',also:'disabled'})+
+    L.piece('knob','',[248,74,80,80],{tap:'The knob',also:'disabled'})+
     L.piece('mirror','',[OX,200,88,80],{tap:'The reflector',also:'disabled'});
   },
   states,
@@ -490,8 +503,8 @@
     tr.go('lensSpot',0,450,{o:1});
     tr.go('turret',350,1350,{t:T({r:ANG.low,ox:OX,oy:TUR_Y})});
     tr.go('tube',350,1350,{t:T({y:DY.wide})});
-    const lp=tagXY(ANG.low,DY.wide,false),hp=tagXY(ANG.low,DY.wide,true);
-    tr.go('tagLow',350,1350,{t:T(lp)});tr.go('tagHigh',350,1350,{t:T(hp)});
+    tr.go('tagLow',350,1350,{t:T(lowTagXY(ANG.low,DY.wide))});
+    tr.go('tagHigh',350,1350,{t:T(highTagXY(ANG.low,DY.wide))});
     tr.go('lensSpot',1200,1650,{o:0});
     tr.go('mirrorGlass',1150,1850,{t:T({r:MTILT.on,ox:MIR.x,oy:MIR.y})});
     tr.go('winRay',1450,2050,{o:1});
@@ -501,12 +514,11 @@
    }),
    // Safe focus: side eye watches lens come very close to cover glass, then eyepiece eye watches lens move AWAY to sharp.
    focus:mkMove('wide','sharp',5200,(C,tr)=>{
-    const lpClose=tagXY(ANG.low,DY.close,false),hpClose=tagXY(ANG.low,DY.close,true);
-    const lpSharp=tagXY(ANG.low,DY.sharp,false),hpSharp=tagXY(ANG.low,DY.sharp,true);
     // Phase 1: watch from the side, bring lens close (safe thin gap left)
     tr.go('eyeSide',150,650,{o:1});
     tr.go('tube',650,2150,{t:T({y:DY.close})});
-    tr.go('tagLow',650,2150,{t:T(lpClose)});tr.go('tagHigh',650,2150,{t:T(hpClose)});
+    tr.go('tagLow',650,2150,{t:T(lowTagXY(ANG.low,DY.close))});
+    tr.go('tagHigh',650,2150,{t:T(highTagXY(ANG.low,DY.close))});
     tr.go('knobWheel',650,2150,{t:T({r:128,ox:KNOB.x,oy:KNOB.y})});
     tr.go('gapMark',1850,2250,{o:1});
     // Phase 2: switch eye to eyepiece, turn knob back, move lens AWAY while image sharpens
@@ -515,20 +527,26 @@
     tr.go('eyeTop',2450,2900,{o:1});
     tr.go('arrowUp',2750,3100,{o:1});
     tr.go('tube',2850,4500,{t:T({y:DY.sharp})});
-    tr.go('tagLow',2850,4500,{t:T(lpSharp)});tr.go('tagHigh',2850,4500,{t:T(hpSharp)});
+    tr.go('tagLow',2850,4500,{t:T(lowTagXY(ANG.low,DY.sharp))});
+    tr.go('tagHigh',2850,4500,{t:T(highTagXY(ANG.low,DY.sharp))});
     tr.go('knobWheel',2850,4500,{t:T({r:62,ox:KNOB.x,oy:KNOB.y})});
     tr.go('pollenBlur',3050,4550,{o:0});
     tr.go('pollenSharp',3050,4550,{o:1});
     tr.go('arrowUp',4550,5050,{o:0});
     tr.go('eyeTop',4600,5080,{o:0});
    }),
-   // Parts light up sequentially in usage order with labels from set.names.
+   // Dedicated readable parts panel opens on the right; each part lights up in usage order.
    parts:mkMove('bench','named',5000,(C,tr)=>{
+    tr.go('vpSingle',0,280,{o:0});
+    tr.go('partsPanel',100,360,{o:1});
     for(let i=0;i<5;i++){
-     const a=220+i*860;
-     tr.go('hl'+i,a,a+220,{o:1});
-     tr.go('lbl'+i,a+60,a+360,{o:1});
-     tr.go('hl'+i,a+640,a+860,{o:0});
+     const a=240+i*850;
+     tr.go('hl'+i,a,a+200,{o:1});
+     tr.go('pin'+i,a,a+240,{o:1});
+     tr.go('row'+i,a+40,a+300,{o:1});
+     tr.go('rowHi'+i,a+40,a+240,{o:1});
+     tr.go('hl'+i,a+640,a+850,{o:0});
+     tr.go('rowHi'+i,a+640,a+850,{o:0});
     }
    }),
    // Reflector turns toward the bright cloudy window (no sun), lighting the dark view.
@@ -542,14 +560,13 @@
    }),
    // Wrong way: looking through eyepiece while cranking lens DOWN hits cover glass and cracks it.
    crash:mkMove('wide','cracked',3000,(C,tr)=>{
-    const lpHit=tagXY(ANG.low,DY.crash,false),hpHit=tagXY(ANG.low,DY.crash,true);
     tr.go('eyeTop',0,420,{o:1});
     tr.go('arrowDown',250,600,{o:1});
     tr.go('tube',400,1750,{t:T({y:DY.crash})});
-    tr.go('tagLow',400,1750,{t:T(lpHit)});tr.go('tagHigh',400,1750,{t:T(hpHit)});
+    tr.go('tagLow',400,1750,{t:T(lowTagXY(ANG.low,DY.crash))});
+    tr.go('tagHigh',400,1750,{t:T(highTagXY(ANG.low,DY.crash))});
     tr.go('knobWheel',400,1750,{t:T({r:170,ox:KNOB.x,oy:KNOB.y})});
-    tr.go('pollenBlur',450,1750,{t:T({x:VP.cx,y:VP.cy,sx:.62,sy:.62})});
-    // Impact spark & cracks
+    tr.go('pollenBlur',450,1750,{t:T({x:VP.cx,y:VP.cy,sx:.58,sy:.58})});
     tr.go('spark',1750,1850,{o:1,t:T({sx:1.25,sy:1.25,ox:OX,oy:GLASS_Y})});
     tr.go('spark',1850,2180,{o:0,t:T({sx:.2,sy:.2,ox:OX,oy:GLASS_Y})});
     tr.go('slideCrack',1780,1960,{o:1});
@@ -561,39 +578,39 @@
    }),
    // Eyepiece and objective numbers glide together and multiply into total magnification.
    multiply:mkMove('bench','times',3000,(C,tr)=>{
-    const tAng=C.useHighInTimes?ANG.high:ANG.low;
-    const lp=tagXY(tAng,DY.times,false),hp=tagXY(tAng,DY.times,true);
+    const tAng=C.useHighInTimes?ANG.high:ANG.low,E=C.eq;
     tr.go('eyeSpot',0,350,{o:1});tr.go('lensSpot',0,350,{o:1});
     tr.go('turret',150,900,{t:T({r:tAng,ox:OX,oy:TUR_Y})});
     tr.go('tube',150,900,{t:T({y:DY.times})});
-    tr.go('tagLow',150,900,{t:T(lp)});tr.go('tagHigh',150,900,{t:T(hp)});
+    tr.go('tagLow',150,900,{t:T(lowTagXY(tAng,DY.times))});
+    tr.go('tagHigh',150,900,{t:T(highTagXY(tAng,DY.times))});
     tr.go('mirrorGlass',200,900,{t:T({r:MTILT.on,ox:MIR.x,oy:MIR.y})});
     tr.go('winRay',650,1150,{o:1});tr.go('stageRay',750,1200,{o:1});
     tr.go('vpBright',850,1350,{o:1});
-    // Flying chips from eyepiece (148,45) -> (378,258) and objective (148,138) -> (436,258)
+    // Flying chips from eyepiece (OX,45) -> (E.ex,242) and objective (OX,138) -> (E.ox,242)
     tr.go('flyEye',300,450,{o:1});
-    tr.go('flyEye',450,1320,{t:T({x:378-OX,y:258-45})});
+    tr.go('flyEye',450,1320,{t:T({x:E.ex-OX,y:242-45})});
     tr.go('flyObj',560,710,{o:1});
-    tr.go('flyObj',710,1520,{t:T({x:436-OX,y:258-138})});
+    tr.go('flyObj',710,1520,{t:T({x:E.ox-OX,y:242-138})});
     tr.go('eyeSpot',900,1250,{o:0});tr.go('lensSpot',900,1250,{o:0});
     tr.go('eqRow',1500,1750,{o:1});
     tr.go('flyEye',1550,1750,{o:0});tr.go('flyObj',1600,1800,{o:0});
-    tr.go('eqProd',1750,2050,{o:1,t:T({sx:1.18,sy:1.18,ox:504,oy:258})});
-    tr.go('eqProd',2050,2350,{t:T({sx:1,sy:1,ox:504,oy:258})});
+    tr.go('eqProd',1750,2050,{o:1,t:T({sx:1.15,sy:1.15,ox:E.mx,oy:242})});
+    tr.go('eqProd',2050,2350,{t:T({sx:1,sy:1,ox:E.mx,oy:242})});
     tr.go('pollenTimes',1650,2350,{o:1});
     tr.go('timesTag',1900,2350,{o:1});
    }),
-   // Single sharp view divides into side-by-side low power (wide/bright) and high power (narrow/darker).
+   // Single sharp view divides into side-by-side low power (wide/bright) and high power (narrow/darker) at exact ratio.
    both:mkMove('sharp','both',3600,(C,tr)=>{
     const lowStart={x:VP.cx-BL.cx,y:VP.cy-BL.cy,sx:1.25,sy:1.25,ox:BL.cx,oy:BL.cy};
     const lowMid={x:(VP.cx-BL.cx)*.65,y:(VP.cy-BL.cy)*.65,sx:1.16,sy:1.16,ox:BL.cx,oy:BL.cy};
     const highStart={x:VP.cx-BH.cx,y:VP.cy-BH.cy,sx:.28,sy:.28,ox:BH.cx,oy:BH.cy};
     const highMid={x:(VP.cx-BH.cx)*.72,y:(VP.cy-BH.cy)*.72,sx:.52,sy:.52,ox:BH.cx,oy:BH.cy};
-    tr.go('zoomBox',150,550,{o:1});
+    tr.go('zoomRing',150,550,{o:1});
     tr.set('vpLowG',620,{o:0,t:T(lowStart)});
     tr.set('vpHighG',620,{o:0,t:T(highStart)});
     tr.go('vpSingle',650,1500,{o:0});
-    tr.go('zoomBox',650,1150,{o:0});
+    tr.go('zoomRing',650,1150,{o:0});
     tr.go('vpDual',650,900,{o:1});
     tr.go('vpLowG',650,1050,{o:1,t:T(lowMid)});
     tr.go('vpLowG',1050,1950,{t:T({x:0,y:0,sx:1,sy:1,ox:BL.cx,oy:BL.cy})});
@@ -605,7 +622,6 @@
   },
   cover:s=>{
    const C=cfg(s),ps=pose(C,'sharp');
-   // Inline pose values cleanly into the cover SVG, renaming microscope- IDs so stage & cover never collide.
    let svg=buildSVG(P,C);
    for(const [k,v] of Object.entries(ps.m)){
     const re=new RegExp('data-art="'+k+'"([^>]*)style="([^"]*)"');
