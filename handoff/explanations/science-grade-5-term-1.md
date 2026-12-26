@@ -253,7 +253,7 @@
   3. He turns the reflector: the dark view gets bright. → “Put it in a bright place, but never in direct sunlight.”
   4. The wrong way: he looks in and turns the lens down. It hits the glass and cracks it. → “If you move it down while you look in, you can't see the glass. So move it away.”
   5. Two numbers stand on the lenses, 10× and 10×. They multiply: 100. → “Eyepiece times objective. So it looks a hundred times bigger.”
-  6. Low and high side by side: a wide, bright picture and a narrow, darker one. → “First find it with low power. Then change to high power to see more.”
+  6. Low and high side by side: a wide, bright picture and a narrow, darker one. → “First find it with low power. Then change to high power to see more detail.”
 - **Try:** The eyepiece is 10× and the objective is 40×. How many times bigger does it look? → 10 × 40 = 400 times.
 - **Fresh:** You can choose a 4× or a 40× objective. Which one first, and why? → 4×. The view is wide and bright, so you find things easily.
 - **Another day:** Why do you move the lens away while you look in? → So it can't hit the glass and break it.
