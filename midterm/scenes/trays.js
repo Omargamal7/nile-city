@@ -39,7 +39,7 @@ function trNorm(s){
  return {n,per,mode,look,full,rem,totalTrays,hasSec,secN,secPer,secEach,factor};
 }
 
-// Large, crisp pills (>= 21-24 SVG px -> >= 12.6-14.4 CSS px on 360px phone!)
+// Large, crisp pills (>= 20-24 SVG px -> >= 12.0-14.4 CSS px on 360px phone!)
 function trPill(cx,cy,text,opts={}){
  const raw=String(text??'');
  if(!raw)return '';
@@ -53,9 +53,43 @@ function trPill(cx,cy,text,opts={}){
  const fill=opts.rem?'#361918':opts.lit?'#0f352f':'#0c2233';
  const stroke=opts.rem?'#ff927a':opts.lit?'#7ef4c8':opts.accent||'#8cc8dc';
  const ink=opts.rem?'#ffd7ce':opts.lit?'#dcfff2':'#eef9fa';
- const fitFs=raw.length*fs*0.56+16>w?Math.max(15,(w-16)/(raw.length*0.56)):fs;
+ const fitFs=raw.length*fs*0.56+16>w?Math.max(20,(w-16)/(raw.length*0.56)):fs;
  return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h+'" rx="9" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(opts.lit||opts.rem?2:1.5)+'"/>'+
   TB.type(x+w/2,y+h*.70,tEsc(raw),fitFs,ink);
+}
+
+// Icon + number pill so trays/buses and loose pieces NEVER mix units!
+function trIconPill(p,cx,cy,kind,text,opts={}){
+ const raw=String(text??'');
+ if(!raw)return '';
+ const fs=opts.fs||22;
+ const minW=opts.minW||84;
+ const maxW=opts.maxW||170;
+ const w=Math.max(minW,Math.min(maxW,raw.length*fs*0.56+48));
+ const h=opts.h||34;
+ const x=Math.max(8,Math.min(552-w,cx-w/2));
+ const y=Math.max(4,Math.min(296-h,cy-h/2));
+ const fill=opts.rem?'#361918':opts.lit?'#0f352f':'#0c2233';
+ const stroke=opts.rem?'#ff927a':opts.lit?'#7ef4c8':opts.accent||'#8cc8dc';
+ const ink=opts.rem?'#ffd7ce':opts.lit?'#dcfff2':'#eef9fa';
+ const ix=x+17,iy=y+h/2;
+ let icon='';
+ if(kind==='tray'){
+  icon='<rect x="'+(ix-10).toFixed(1)+'" y="'+(iy-7).toFixed(1)+'" width="20" height="14" rx="3" fill="'+TS.url(p+'tray')+'" stroke="'+stroke+'" stroke-width="1.2"/>'+
+   '<rect x="'+(ix-7).toFixed(1)+'" y="'+(iy-4).toFixed(1)+'" width="14" height="8" rx="1.5" fill="'+TS.url(p+'bak')+'" opacity=".85"/>';
+ }else if(kind==='bus'){
+  icon='<rect x="'+(ix-10).toFixed(1)+'" y="'+(iy-7).toFixed(1)+'" width="20" height="12" rx="3" fill="'+TS.url(p+'bus')+'" stroke="#fff1c2" stroke-width="1"/>'+
+   '<circle cx="'+(ix-5).toFixed(1)+'" cy="'+(iy+6).toFixed(1)+'" r="2.2" fill="#9ec4d4"/>'+
+   '<circle cx="'+(ix+5).toFixed(1)+'" cy="'+(iy+6).toFixed(1)+'" r="2.2" fill="#9ec4d4"/>';
+ }else if(kind==='person'){
+  icon='<circle cx="'+ix.toFixed(1)+'" cy="'+(iy-4.5).toFixed(1)+'" r="3.6" fill="#f4c493"/>'+
+   '<path d="M'+(ix-5.5).toFixed(1)+' '+(iy+6.5)+'L'+(ix-4).toFixed(1)+' '+(iy-.5)+'H'+(ix+4).toFixed(1)+'L'+(ix+5.5).toFixed(1)+' '+(iy+6.5)+'Z" fill="#5ec1da"/>';
+ }else{
+  icon=baklavaIcon(p,ix,iy,1.1);
+ }
+ return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h+'" rx="9" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(opts.lit||opts.rem?2:1.5)+'"/>'+
+  icon+
+  TB.type(x+28+(w-28)/2,y+h*.70,tEsc(raw),fs,ink);
 }
 
 function baklavaIcon(p,cx,cy,s=1){
@@ -142,8 +176,8 @@ function drawContainerItems(p,look,x,y,w,h,count,cap){
 
 // ==================== MODE A: FILL (baklava / bus) ====================
 // Unified persistent layout:
-// Left source pile zone: x=14..158, y=56..254 (stays visible and visibly depletes batch by batch!)
-// Right trays/buses grid: x=174..546, y=50..286
+// Left source pile zone: x=14..158, y=54..280 (stays visible and visibly depletes batch by batch, with live countdown!)
+// Right trays/buses grid: x=174..544, y=54..280
 function fillLayout(d){
  const slots=Math.max(1,d.totalTrays);
  const cols=slots<=2?slots:slots<=4?2:slots<=6?3:4;
@@ -167,31 +201,50 @@ function fillLayout(d){
  for(let i=0;i<totalGroups;i++){
   const f=totalGroups<=1?0:Math.sqrt((i+0.4)/totalGroups);
   const thA=i*ga+0.4;
-  const jx=d.look==='bus'?8:22;srcPts.push({x:srcCx+Math.cos(thA)*jx*f,y:srcCy+Math.sin(thA)*46*f});
+  const jx=d.look==='bus'?8:22;
+  srcPts.push({x:srcCx+Math.cos(thA)*jx*f,y:srcCy+Math.sin(thA)*46*f});
  }
- return {trayRects,tw,th,srcCx,srcCy,srcPts};
+ const liveSteps=d.full<=16;
+ return {trayRects,tw,th,srcCx,srcCy,srcPts,liveSteps};
 }
 
 function drawFillBack(p,d){
  const fl=fillLayout(d);
+ const itemKind=d.look==='bus'?'person':'baklava';
+ const contKind=d.look==='bus'?'bus':'tray';
 
- // Persistent Left Source Zone (never vanishes — depletes batch by batch down to the actual remainder!)
+ // Persistent Left Source Zone (depletes batch by batch while its count pill ticks down accurately!)
  const srcZone='<rect x="14" y="54" width="144" height="226" rx="14" fill="#0d2233" fill-opacity=".62" stroke="#85bcd0" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="5 4"/>';
  const srcZero=d.n===0?'<circle cx="86" cy="158" r="8" fill="none" stroke="#85c4d6" stroke-width="1.6" stroke-dasharray="3 2"/>':'';
 
- // Neutral `table` state shows ONLY source total `n` (top left) + ONE empty container on the right with `per`!
- const srcTotalPill=TS.group('srcTotalPill',trPill(86,26,d.n,{fs:23,h:34,minW:72,accent:'#f3ae5b'}),'style="opacity:1"');
- const srcRemPill=d.rem>0
-  ?TS.group('srcRemPill',trPill(86,26,d.rem,{fs:23,h:34,minW:64,rem:true}),'style="opacity:0"')
-  :TS.group('srcRemPill',trPill(86,26,'0',{fs:22,h:34,minW:56,accent:'#85c8e0'}),'style="opacity:0"');
- const srcDonePill=TS.group('srcDonePill',trPill(86,26,'0',{fs:22,h:34,minW:56,lit:true}),'style="opacity:0"');
+ // Live remaining-in-pile badges so the shrinking pile is NEVER mislabeled as the initial total (e.g. 140 -> 128 -> ... -> 8)!
+ let srcStepPills='';
+ if(fl.liveSteps&&d.full>0){
+  for(let k=0;k<=d.full;k++){
+   const leftVal=d.n-k*d.per;
+   const isEndRem=k===d.full&&d.rem>0;
+   srcStepPills+=TS.group('srcStep'+k,
+    trIconPill(p,86,26,itemKind,leftVal,{fs:22,h:34,minW:86,rem:isEndRem,accent:k===0?'#f3ae5b':'#85c8e0'}),
+    'style="opacity:'+(k===0?1:0)+'"');
+  }
+ }else{
+  srcStepPills+=TS.group('srcStep0',
+   trIconPill(p,86,26,itemKind,d.n,{fs:22,h:34,minW:86,accent:'#f3ae5b'}),
+   'style="opacity:1"');
+  srcStepPills+=TS.group('srcStepEnd',
+   trIconPill(p,86,26,itemKind,d.rem,{fs:22,h:34,minW:86,rem:d.rem>0,accent:'#85c8e0'}),
+   'style="opacity:0"');
+ }
+ const srcDonePill=TS.group('srcDonePill',
+  trIconPill(p,86,26,itemKind,'0',{fs:22,h:34,minW:80,lit:true}),
+  'style="opacity:0"');
 
  const singleEmpty=TS.group('singleEmpty',
   drawContainerShell(p,d.look,290,104,152,92,d.per,{empty:d.look!=='bus'})+
-  trPill(366,226,d.per,{fs:22,h:34,minW:64,accent:'#7ef4c8'}),
+  trIconPill(p,366,226,itemKind,d.per,{fs:22,h:34,minW:86,accent:'#7ef4c8'}),
   'style="opacity:1"');
 
- // Full trays/buses: shells appear cleanly, and each batch of items physically transfers from its pile position into tray[i]!
+ // Full trays/buses: shells appear cleanly, and each batch physically transfers from left pile into tray[i]!
  const fullShells=Array.from({length:d.full},(_,i)=>{
   const r=fl.trayRects[i];
   return TS.group('fullShell'+i,drawContainerShell(p,d.look,r.x,r.y,r.w,r.h,d.per,{}),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
@@ -199,12 +252,10 @@ function drawFillBack(p,d){
 
  const fullBatches=Array.from({length:d.full},(_,i)=>{
   const r=fl.trayRects[i];
-  // Items drawn in tray[i]'s coordinate space; in `table` state translated back to left pile (srcPts[i])!
   return TS.group('fullBatch'+i,drawContainerItems(p,d.look,r.x,r.y,r.w,r.h,d.per,d.per),'style="opacity:1;transform-box:fill-box;transform-origin:center"');
  }).join('');
 
- // Remainder batch: drawn in the final extra tray slot (extraSlot) so in `table` & `filled` it sits in the left source zone,
- // and in `more` / `run` it visibly slides from the left source zone straight into the waiting extra tray!
+ // Remainder batch: sits in left source zone during `table` & `filled`, then visibly slides into waiting extra tray in `more`/`run`!
  const extraSlot=d.rem>0?fl.trayRects[d.full]:null;
  const remEmptyShell=extraSlot
   ?TS.group('extraEmptyShell',drawContainerShell(p,d.look,extraSlot.x,extraSlot.y,extraSlot.w,extraSlot.h,d.per,{empty:true,lit:true}),'style="opacity:0"')
@@ -216,16 +267,20 @@ function drawFillBack(p,d){
   ?TS.group('remBatch',drawContainerItems(p,d.look,extraSlot.x,extraSlot.y,extraSlot.w,extraSlot.h,d.rem,d.per),'style="opacity:1;transform-box:fill-box;transform-origin:center"')
   :'';
 
- // Top right count pills (large 23 SVG px -> 13.8 CSS px at 360)
+ // Top right count pills: SEPARATE icon-labeled badges (NO false "11 + 8" arithmetic across unlike units!)
  const filledCountPill=TS.group('filledCount',
-  trPill(360,26,d.full+(d.rem>0?'  +  '+d.rem:''),{fs:23,h:34,minW:108,accent:'#8cc8dc'}),
+  d.rem>0
+   ?(trIconPill(p,298,26,contKind,d.full,{fs:22,h:34,minW:92,accent:'#8cc8dc'})+
+     trIconPill(p,432,26,itemKind,d.rem,{fs:22,h:34,minW:88,rem:true}))
+   :trIconPill(p,360,26,contKind,d.full,{fs:22,h:34,minW:96,accent:'#8cc8dc'}),
   'style="opacity:0"');
+
  const doneCountPill=TS.group('doneCount',
-  trPill(360,26,d.totalTrays,{fs:24,h:36,minW:76,lit:true}),
+  trIconPill(p,360,26,contKind,d.totalTrays,{fs:23,h:36,minW:100,lit:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  const mainFillLayer=TS.group('mainFillLayer',
-  srcZone+srcZero+srcTotalPill+srcRemPill+srcDonePill+singleEmpty+fullShells+remEmptyShell+remFullShell+fullBatches+remBatch+filledCountPill+doneCountPill,
+  srcZone+srcZero+srcStepPills+srcDonePill+singleEmpty+fullShells+remEmptyShell+remFullShell+fullBatches+remBatch+filledCountPill+doneCountPill,
   'style="opacity:1"');
 
  // THREE-CARDS LAYER (`three` state: all trays / full trays only / rest only) — TRUE remainder fill fraction!
@@ -250,13 +305,13 @@ function drawFillBack(p,d){
  const c1=TS.group('threeCard0',
   '<rect x="16" y="34" width="168" height="232" rx="14" fill="#0d2233" fill-opacity=".82" stroke="#7ef4c8" stroke-width="2"/>'+
   miniGrid(d.full,d.rem>0,30,58,140,116)+
-  trPill(100,224,d.totalTrays,{fs:24,h:40,minW:80,lit:true}),
+  trIconPill(p,100,224,contKind,d.totalTrays,{fs:23,h:38,minW:96,lit:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  const c2=TS.group('threeCard1',
   '<rect x="196" y="34" width="168" height="232" rx="14" fill="#0d2233" fill-opacity=".82" stroke="#85c8e0" stroke-width="1.8"/>'+
   miniGrid(d.full,false,210,58,140,116)+
-  trPill(280,224,d.full,{fs:24,h:40,minW:80,accent:'#85c8e0'}),
+  trIconPill(p,280,224,contKind,d.full,{fs:23,h:38,minW:96,accent:'#85c8e0'}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  let remCardArts='';
@@ -270,7 +325,7 @@ function drawFillBack(p,d){
  const c3=TS.group('threeCard2',
   '<rect x="376" y="34" width="168" height="232" rx="14" fill="#0d2233" fill-opacity=".82" stroke="#ff927a" stroke-width="1.8"/>'+
   remCardArts+
-  trPill(460,224,d.rem,{fs:24,h:40,minW:80,rem:true}),
+  trIconPill(p,460,224,itemKind,d.rem,{fs:23,h:38,minW:96,rem:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  const threeLayer=TS.group('threeLayer',c1+c2+c3,'style="opacity:0"');
@@ -286,9 +341,6 @@ function shareLayout(d){
  const slotW=areaW/Math.max(1,kidsShow);
  const kidsX=Array.from({length:kidsShow},(_,i)=>areaX+slotW*(i+.5));
 
- // Items drawn:
- // - Exact mode: all `n` items (`full * per` dealt + `rem` uncut on table)
- // - Grouped mode: `kidsShow * Math.min(6, full)` dealt onto representative plates + `Math.min(8, rem)` uncut on table (0 when rem===0!)
  const perPlateDraw=grouped?Math.min(6,d.full):d.full;
  const dealtCount=kidsShow*perPlateDraw;
  const remDraw=grouped?Math.min(8,d.rem):d.rem;
@@ -316,7 +368,23 @@ function shareLayout(d){
    endPts.push({x:280+(ri-(remDraw-1)/2)*sp,y:62});
   }
  }
- return {grouped,kidsShow,kidsX,slotW,perPlateDraw,dealtCount,remDraw,itemsShow,tblPts,endPts};
+
+ // Twins layout metadata (shared between drawShareBack, applyTrState, and playTrTwice)
+ const lKids=Math.min(4,d.per);
+ const lWaves=Math.min(6,d.full);
+ const lSupplyY=73;
+ const lEndY=136; // center of left plates (y=108..164)
+
+ const rKidsShow=Math.min(20,d.secPer);
+ const rCols=rKidsShow<=4?rKidsShow:rKidsShow<=12?4:5;
+ const rRows=Math.ceil(rKidsShow/rCols);
+ const rWaves=Math.min(6,d.secEach);
+ const rSupplyY=73;
+ const gx=322,gy=92,gw=218,gh=136;
+ const cw=gw/rCols,ch=gh/rRows;
+
+ return {grouped,kidsShow,kidsX,slotW,perPlateDraw,dealtCount,remDraw,itemsShow,tblPts,endPts,
+  lKids,lWaves,lSupplyY,lEndY,rKidsShow,rCols,rRows,rWaves,rSupplyY,gx,gy,gw,gh,cw,ch};
 }
 
 function drawShareBack(p,d){
@@ -338,7 +406,6 @@ function drawShareBack(p,d){
    TS.group('kidCount'+i,trPill(kx,268,d.full,{fs:22,h:34,minW:54,lit:true}),'style="opacity:0"');
  }).join('');
 
- // When grouped (per > 6), show honest explicit child count card `… × per` on the right!
  const groupBadge=sl.grouped
   ?'<rect x="444" y="146" width="102" height="106" rx="12" fill="#0d2233" fill-opacity=".75" stroke="#7ef4c8" stroke-opacity=".55" stroke-dasharray="4 3"/>'+
    TB.type(495,180,'…',24,'#8cc8dc')+
@@ -353,25 +420,35 @@ function drawShareBack(p,d){
  const singleShare=TS.group('shareSingle',tblMat+tblCount+remBadge+zeroMark+kidsSvg+groupBadge+itemsSvg,'style="opacity:1"');
 
  // ==================== TWINS LAYER (`twice` & `twins`: e.g. 6 ÷ 2 = 3 beside 60 ÷ 20 = 3) ====================
- // Left panel (x: 12..246): first story (exact plates)
- const lKids=Math.min(4,d.per);
- let lArt='';
- for(let k=0;k<lKids;k++){
-  const kx=64+k*(130/Math.max(1,lKids-1||1));
-  const cx=lKids===1?129:kx;
-  lArt+='<rect x="'+(cx-38).toFixed(1)+'" y="84" width="76" height="64" rx="10" fill="#0a1c2a" stroke="#85c8e0" stroke-opacity=".55"/>';
-  const showE=Math.min(6,d.full);
-  for(let j=0;j<showE;j++){
-   const bx=cx+(j%3-Math.min(2,showE-1)/2)*20,by=106+Math.floor(j/3)*20;
-   lArt+=d.look==='balls'?ballIcon(p,bx,by,7.5):sweetIcon(p,bx,by,0.9,j%2);
-  }
-  lArt+=childIcon(cx,176,1.1);
+ // BOTH sides show empty recipient plates + top supply tray, visibly distribute balls wave by wave from supply to plates,
+ // and ONLY reveal `= 3` AFTER all waves have landed!
+ const lCenters=[];
+ for(let k=0;k<sl.lKids;k++){
+  lCenters.push(sl.lKids===1?129:68+k*(122/Math.max(1,sl.lKids-1)));
  }
+ const lEmptyPlates=lCenters.map(cx=>
+  '<rect x="'+(cx-38).toFixed(1)+'" y="106" width="76" height="60" rx="10" fill="#0a1c2a" stroke="#85c8e0" stroke-opacity=".6"/>'+
+  childIcon(cx,194,1.1)
+ ).join('');
+ const lSupplyBox='<rect x="24" y="61" width="210" height="24" rx="8" fill="#0a1c2a" fill-opacity=".7" stroke="#85c8e0" stroke-opacity=".4" stroke-dasharray="4 3"/>';
+ // Left wave groups: wave `r` holds the r-th ball for every left child, drawn at its final plate coordinates;
+ // during `twice`, each wave starts translated up in the top supply box and slides straight onto the plates!
+ const lWaveGroups=[];
+ for(let r=0;r<sl.lWaves;r++){
+  let wSvg='';
+  for(let k=0;k<sl.lKids;k++){
+   const cx=lCenters[k];
+   const bx=cx+(r%3-Math.min(2,sl.lWaves-1)/2)*20;
+   const by=126+Math.floor(r/3)*20;
+   wSvg+=d.look==='balls'?ballIcon(p,bx,by,7.2):sweetIcon(p,bx,by,0.9,r%2);
+  }
+  lWaveGroups.push(TS.group('twinLWave'+r,wSvg,'style="opacity:1;transform-box:fill-box;transform-origin:center"'));
+ }
+ const twinLeftEq=TS.group('twinLeftEq',trPill(129,258,'= '+d.full,{fs:23,h:36,minW:86,lit:true}),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
  const twinLeft=TS.group('twinLeft',
   '<rect x="12" y="14" width="234" height="272" rx="14" fill="#0d2233" fill-opacity=".72" stroke="#85c8e0" stroke-width="1.6"/>'+
-  trPill(129,44,d.n+' ÷ '+d.per,{fs:21,h:34,minW:110,maxW:216,accent:'#85c8e0'})+
-  lArt+
-  trPill(129,254,'= '+d.full,{fs:23,h:36,minW:86,lit:true}),
+  trPill(129,39,d.n+' ÷ '+d.per,{fs:21,h:32,minW:110,maxW:216,accent:'#85c8e0'})+
+  lSupplyBox+lEmptyPlates+lWaveGroups.join('')+twinLeftEq,
   'style="opacity:0"');
 
  // Center × factor connector (large 20 SVG px pill -> 12 CSS px at 360)
@@ -380,40 +457,52 @@ function drawShareBack(p,d){
   trPill(280,118,'× '+d.factor,{fs:20,h:32,minW:64,lit:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
- // Right panel (x: 314..548): ACTUALLY DISTRIBUTE `secN` balls into `secPer` children (e.g. 20 children × 3 balls each = 60!)
- // Arrange up to 20 mini child-plates in a clean 5×4 grid where EVERY child visibly holds `secEach` balls on their plate!
- const rKidsShow=Math.min(20,d.secPer);
- const rCols=rKidsShow<=4?rKidsShow:rKidsShow<=12?4:5;
- const rRows=Math.ceil(rKidsShow/rCols);
- const gx=322,gy=76,gw=218,gh=148;
- const cw=gw/rCols,ch=gh/rRows;
- const perMiniDraw=Math.min(6,d.secEach);
- const rRowGroups=[];
- for(let row=0;row<rRows;row++){
-  let rowSvg='';
-  for(let col=0;col<rCols;col++){
-   const idx=row*rCols+col;
-   if(idx>=rKidsShow)break;
-   const x0=gx+col*cw+2,y0=gy+row*ch+2,w0=cw-4,h0=ch-4;
-   // Mini plate + exact `secEach` balls distributed right onto this child's plate + mini child below!
-   rowSvg+='<rect x="'+x0.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+w0.toFixed(1)+'" height="'+(h0*.52).toFixed(1)+'" rx="5" fill="#0a1c2a" stroke="#7ef4c8" stroke-opacity=".5" stroke-width=".8"/>';
-   for(let b=0;b<perMiniDraw;b++){
-    const bx=x0+(b+.5)*(w0/Math.max(1,perMiniDraw));
-    const by=y0+h0*.26;
-    rowSvg+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="3.1" fill="'+TS.url(p+'ball')+'" stroke="#e4fbff" stroke-width=".45"/>';
-   }
-   const cx=x0+w0/2,cy=y0+h0*.76;
-   rowSvg+='<circle cx="'+cx.toFixed(1)+'" cy="'+(cy-3).toFixed(1)+'" r="2.8" fill="#f4c493"/>'+
-    '<path d="M'+(cx-4.2).toFixed(1)+' '+(cy+4.2)+'L'+(cx-3).toFixed(1)+' '+(cy-.5)+'H'+(cx+3).toFixed(1)+'L'+(cx+4.2).toFixed(1)+' '+(cy+4.2)+'Z" fill="#5ec1da"/>';
-  }
-  rRowGroups.push(TS.group('twinRow'+row,rowSvg,'style="opacity:0;transform-box:fill-box;transform-origin:center"'));
+ // Right panel (x=314..548): ALL 20 empty child plates visible first + top supply tray;
+ // waves of 20 balls visibly travel down from top supply into each child's plate one ball per wave,
+ // and `= 3` (`twinRightEq`) appears ONLY AFTER the final wave lands!
+ const rSupplyBox='<rect x="326" y="61" width="210" height="24" rx="8" fill="#0a1c2a" fill-opacity=".7" stroke="#7ef4c8" stroke-opacity=".45" stroke-dasharray="4 3"/>';
+ let rEmptySvg='';
+ for(let idx=0;idx<sl.rKidsShow;idx++){
+  const col=idx%sl.rCols,row=Math.floor(idx/sl.rCols);
+  const x0=sl.gx+col*sl.cw+2,y0=sl.gy+row*sl.ch+2,w0=sl.cw-4,h0=sl.ch-4;
+  rEmptySvg+='<rect x="'+x0.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+w0.toFixed(1)+'" height="'+(h0*.52).toFixed(1)+'" rx="5" fill="#0a1c2a" stroke="#7ef4c8" stroke-opacity=".55" stroke-width=".85"/>';
+  const cx=x0+w0/2,cy=y0+h0*.77;
+  rEmptySvg+='<circle cx="'+cx.toFixed(1)+'" cy="'+(cy-2.8).toFixed(1)+'" r="2.6" fill="#f4c493"/>'+
+   '<path d="M'+(cx-4).toFixed(1)+' '+(cy+4)+'L'+(cx-2.8).toFixed(1)+' '+(cy-.5)+'H'+(cx+2.8).toFixed(1)+'L'+(cx+4).toFixed(1)+' '+(cy+4)+'Z" fill="#5ec1da"/>';
  }
 
+ // Supply balls waiting in top tray (one sub-row per wave; depletes as each wave is dealt!)
+ const rSupplyWaves=[];
+ const rDealWaves=[];
+ for(let wv=0;wv<sl.rWaves;wv++){
+  let supSvg='';
+  for(let idx=0;idx<sl.rKidsShow;idx++){
+   const sx=333+(idx+.5)*(196/Math.max(1,sl.rKidsShow));
+   const sy=66+wv*(14/Math.max(1,sl.rWaves));
+   supSvg+='<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="2.6" fill="'+TS.url(p+'ball')+'" stroke="#e4fbff" stroke-width=".35"/>';
+  }
+  rSupplyWaves.push(TS.group('twinRSup'+wv,supSvg,'style="opacity:0"'));
+
+  // Dealt wave `wv`, split per row so every row starts strictly inside the top supply box (never overlapping header!)
+  for(let row=0;row<sl.rRows;row++){
+   let dealSvg='';
+   for(let col=0;col<sl.rCols;col++){
+    const idx=row*sl.rCols+col;
+    if(idx>=sl.rKidsShow)break;
+    const x0=sl.gx+col*sl.cw+2,y0=sl.gy+row*sl.ch+2,w0=sl.cw-4,h0=sl.ch-4;
+    const bx=x0+(wv+.5)*(w0/Math.max(1,sl.rWaves));
+    const by=y0+h0*.26;
+    dealSvg+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="3.0" fill="'+TS.url(p+'ball')+'" stroke="#e4fbff" stroke-width=".45"/>';
+   }
+   rDealWaves.push(TS.group('twinRWave'+wv+'r'+row,dealSvg,'style="opacity:0;transform-box:fill-box;transform-origin:center"'));
+  }
+ }
+
+ const twinRightEq=TS.group('twinRightEq',trPill(431,258,'= '+d.secEach,{fs:23,h:36,minW:86,lit:true}),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
  const twinRight=TS.group('twinRight',
   '<rect x="314" y="14" width="234" height="272" rx="14" fill="#0d2233" fill-opacity=".72" stroke="#7ef4c8" stroke-width="1.8"/>'+
-  trPill(431,44,d.secN+' ÷ '+d.secPer,{fs:21,h:34,minW:124,maxW:218,lit:true})+
-  rRowGroups.join('')+
-  trPill(431,254,'= '+d.secEach,{fs:23,h:36,minW:86,lit:true}),
+  trPill(431,39,d.secN+' ÷ '+d.secPer,{fs:21,h:32,minW:124,maxW:218,lit:true})+
+  rSupplyBox+rEmptySvg+rSupplyWaves.join('')+rDealWaves.join('')+twinRightEq,
   'style="opacity:0"');
 
  return TB.board(p)+trDefs(p)+singleShare+twinLeft+twinMid+twinRight;
@@ -430,8 +519,15 @@ function applyTrState(L,s,stateName){
   const isThree=stateName==='three';
   TS.opacity(L,'mainFillLayer',isThree?0:1);
   TS.opacity(L,'threeLayer',isThree?1:0);
-  TS.opacity(L,'srcTotalPill',isTbl?1:0);
-  TS.opacity(L,'srcRemPill',isFilled?1:0);
+  if(fl.liveSteps&&d.full>0){
+   for(let k=0;k<=d.full;k++){
+    const show=(isTbl&&k===0)||(isFilled&&k===d.full);
+    if(TS.find(L,'srcStep'+k))TS.opacity(L,'srcStep'+k,show?1:0);
+   }
+  }else{
+   if(TS.find(L,'srcStep0'))TS.opacity(L,'srcStep0',isTbl?1:0);
+   if(TS.find(L,'srcStepEnd'))TS.opacity(L,'srcStepEnd',isFilled?1:0);
+  }
   TS.opacity(L,'srcDonePill',isDone?1:0);
   TS.opacity(L,'singleEmpty',isTbl?1:0);
   TS.opacity(L,'filledCount',isFilled?1:0);
@@ -443,7 +539,8 @@ function applyTrState(L,s,stateName){
    TS.opacity(L,'fullShell'+i,isFilled||isDone?1:0);
    TS.scale(L,'fullShell'+i,'scale(1)');
    TS.opacity(L,'fullBatch'+i,isThree?0:1);
-   const sc0=d.look==='bus'?' scale(0.72)':'';TS.scale(L,'fullBatch'+i,isTbl?'translate('+dx+'px,'+dy+'px)'+sc0:'translate(0px,0px)');
+   const sc0=d.look==='bus'?' scale(0.72)':'';
+   TS.scale(L,'fullBatch'+i,isTbl?'translate('+dx+'px,'+dy+'px)'+sc0:'translate(0px,0px)');
   }
   if(d.rem>0&&fl.trayRects[d.full]){
    const r=fl.trayRects[d.full],sp=fl.srcPts[d.full]||{x:fl.srcCx,y:fl.srcCy};
@@ -452,7 +549,8 @@ function applyTrState(L,s,stateName){
    if(TS.find(L,'extraFullShell'))TS.opacity(L,'extraFullShell',isDone?1:0);
    if(TS.find(L,'remBatch')){
     TS.opacity(L,'remBatch',isThree?0:1);
-    const sc0=d.look==='bus'?' scale(0.72)':'';TS.scale(L,'remBatch',isDone?'translate(0px,0px)':'translate('+dx+'px,'+dy+'px)'+sc0);
+    const sc0=d.look==='bus'?' scale(0.72)':'';
+    TS.scale(L,'remBatch',isDone?'translate(0px,0px)':'translate('+dx+'px,'+dy+'px)'+sc0);
    }
   }
   for(let i=0;i<3;i++){TS.opacity(L,'threeCard'+i,isThree?1:0);TS.scale(L,'threeCard'+i,'scale(1)')}
@@ -473,20 +571,60 @@ function applyTrState(L,s,stateName){
   TS.scale(L,'shItem'+i,'translate('+pt.x.toFixed(1)+'px,'+pt.y.toFixed(1)+'px)');
  }
  TS.opacity(L,'twinLeft',isTwins?1:0);
+ TS.opacity(L,'twinLeftEq',isTwins?1:0);TS.scale(L,'twinLeftEq','scale(1)');
+ for(let r=0;r<sl.lWaves;r++){
+  if(TS.find(L,'twinLWave'+r)){TS.opacity(L,'twinLWave'+r,isTwins?1:0);TS.scale(L,'twinLWave'+r,'translate(0px,0px)')}
+ }
  TS.opacity(L,'twinMid',isTwins?1:0);TS.scale(L,'twinMid','scale(1)');
  TS.opacity(L,'twinRight',isTwins?1:0);
- for(let row=0;row<4;row++){
-  if(TS.find(L,'twinRow'+row)){TS.opacity(L,'twinRow'+row,isTwins?1:0);TS.scale(L,'twinRow'+row,'translate(0px,0px)')}
+ TS.opacity(L,'twinRightEq',isTwins?1:0);TS.scale(L,'twinRightEq','scale(1)');
+ for(let wv=0;wv<sl.rWaves;wv++){
+  if(TS.find(L,'twinRSup'+wv))TS.opacity(L,'twinRSup'+wv,0);
+  for(let row=0;row<sl.rRows;row++){
+   const id='twinRWave'+wv+'r'+row;
+   if(TS.find(L,id)){TS.opacity(L,id,isTwins?1:0);TS.scale(L,id,'translate(0px,0px)')}
+  }
  }
 }
 
 // ==================== MOVEMENTS (continuous visible transfer, held to 1.0) ====================
+function addLiveStepMoves(L,d,fl,moves,startT,spanT,ms,fadeFinalAt){
+ if(fl.liveSteps&&d.full>0){
+  for(let k=0;k<=d.full;k++){
+   const el='srcStep'+k;
+   if(!TS.find(L,el))continue;
+   const tIn=k===0?0:(startT+((k-1)/Math.max(1,d.full))*spanT);
+   const tOut=k<d.full?(startT+(k/Math.max(1,d.full))*spanT):fadeFinalAt;
+   const frames=[];
+   if(k===0){
+    frames.push([0,{opacity:1}],[Math.max(0.01,tOut-0.01),{opacity:1}],[Math.min(0.99,tOut+0.015),{opacity:0}],[1,{opacity:0}]);
+   }else if(tOut===null){
+    frames.push([0,{opacity:0}],[Math.max(0.01,tIn-0.01),{opacity:0}],[Math.min(0.99,tIn+0.015),{opacity:1}],[1,{opacity:1}]);
+   }else{
+    frames.push([0,{opacity:0}],[Math.max(0.01,tIn-0.01),{opacity:0}],[Math.min(0.98,tIn+0.015),{opacity:1}],[Math.max(tIn+0.02,tOut-0.01),{opacity:1}],[Math.min(0.99,tOut+0.02),{opacity:0}],[1,{opacity:0}]);
+   }
+   moves.push(TS.key(L,el,tTimed(frames),0,ms));
+  }
+ }else{
+  const tSwitch=startT+spanT;
+  if(TS.find(L,'srcStep0')){
+   moves.push(TS.key(L,'srcStep0',tTimed([[0,{opacity:1}],[Math.max(0.05,tSwitch-0.04),{opacity:1}],[Math.min(0.95,tSwitch+0.04),{opacity:0}],[1,{opacity:0}]]),0,ms));
+  }
+  if(TS.find(L,'srcStepEnd')){
+   const endFrames=fadeFinalAt===null
+    ?[[0,{opacity:0}],[Math.max(0.05,tSwitch-0.02),{opacity:0}],[Math.min(0.95,tSwitch+0.06),{opacity:1}],[1,{opacity:1}]]
+    :[[0,{opacity:0}],[Math.max(0.05,tSwitch-0.02),{opacity:0}],[Math.min(0.90,tSwitch+0.04),{opacity:1}],[Math.max(tSwitch+0.05,fadeFinalAt-0.02),{opacity:1}],[Math.min(0.98,fadeFinalAt+0.04),{opacity:0}],[1,{opacity:0}]];
+   moves.push(TS.key(L,'srcStepEnd',tTimed(endFrames),0,ms));
+  }
+ }
+}
+
 function playTrFill(L,s,ms){
  const d=trNorm(s),moves=[];
  if(d.mode==='fill'){
   const fl=fillLayout(d);
   moves.push(TS.key(L,'singleEmpty',tTimed([[0,{opacity:1}],[.05,{opacity:1}],[.12,{opacity:0}],[1,{opacity:0}]]),0,ms));
-  // Source pile stays visible; each batch physically transfers from left pile into tray[i]!
+  // Source pile stays visible; each batch physically transfers from left pile into tray[i] as source count ticks down!
   for(let i=0;i<d.full;i++){
    const r=fl.trayRects[i],sp=fl.srcPts[i]||{x:fl.srcCx,y:fl.srcCy};
    const dx=(sp.x-(r.x+r.w/2)).toFixed(1),dy=(sp.y-(r.y+r.h/2)).toFixed(1);
@@ -505,9 +643,7 @@ function playTrFill(L,s,ms){
     [1,{transform:'translate(0px,0px)'}]
    ]),0,ms));
   }
-  // Remainder stays visible in the left pile the whole time; counter switches from `n` -> `rem` once full trays finish!
-  moves.push(TS.key(L,'srcTotalPill',tTimed([[0,{opacity:1}],[.74,{opacity:1}],[.82,{opacity:0}],[1,{opacity:0}]]),0,ms));
-  moves.push(TS.key(L,'srcRemPill',tTimed([[0,{opacity:0}],[.76,{opacity:0}],[.84,{opacity:1}],[1,{opacity:1}]]),0,ms));
+  addLiveStepMoves(L,d,fl,moves,0.08,0.62,ms,null);
   if(TS.find(L,'extraEmptyShell')){
    moves.push(TS.key(L,'extraEmptyShell',tTimed([[0,{opacity:0}],[.80,{opacity:0}],[.90,{opacity:1}],[1,{opacity:1}]]),0,ms));
   }
@@ -560,7 +696,10 @@ function playTrMore(L,s,ms){
    moves.push(TS.key(L,'extraFullShell',tTimed([[0,{opacity:0}],[.50,{opacity:0}],[.68,{opacity:1}],[1,{opacity:1}]]),0,ms));
   }
  }
- moves.push(TS.key(L,'srcRemPill',tTimed([[0,{opacity:1}],[.56,{opacity:1}],[.68,{opacity:0}],[1,{opacity:0}]]),0,ms));
+ const remKey=fl.liveSteps&&d.full>0?'srcStep'+d.full:'srcStepEnd';
+ if(TS.find(L,remKey)){
+  moves.push(TS.key(L,remKey,tTimed([[0,{opacity:1}],[.56,{opacity:1}],[.68,{opacity:0}],[1,{opacity:0}]]),0,ms));
+ }
  moves.push(TS.key(L,'srcDonePill',tTimed([[0,{opacity:0}],[.62,{opacity:0}],[.74,{opacity:1}],[1,{opacity:1}]]),0,ms));
  moves.push(TS.key(L,'filledCount',tTimed([[0,{opacity:1}],[.64,{opacity:1}],[.74,{opacity:0}],[1,{opacity:0}]]),0,ms));
  moves.push(TS.key(L,'doneCount',tTimed([
@@ -595,11 +734,10 @@ function playTrRun(L,s,ms){
    [1,{transform:'translate(0px,0px)'}]
   ]),0,ms));
  }
- moves.push(TS.key(L,'srcTotalPill',tTimed([[0,{opacity:1}],[.52,{opacity:1}],[.58,{opacity:0}],[1,{opacity:0}]]),0,ms));
+ addLiveStepMoves(L,d,fl,moves,0.08,0.38,ms,0.78);
  if(d.rem>0&&fl.trayRects[d.full]){
   const r=fl.trayRects[d.full],sp=fl.srcPts[d.full]||{x:fl.srcCx,y:fl.srcCy};
   const dx=(sp.x-(r.x+r.w/2)).toFixed(1),dy=(sp.y-(r.y+r.h/2)).toFixed(1);
-  moves.push(TS.key(L,'srcRemPill',tTimed([[0,{opacity:0}],[.54,{opacity:0}],[.60,{opacity:1}],[.74,{opacity:1}],[.80,{opacity:0}],[1,{opacity:0}]]),0,ms));
   if(TS.find(L,'extraEmptyShell')){
    moves.push(TS.key(L,'extraEmptyShell',tTimed([[0,{opacity:0}],[.58,{opacity:0}],[.64,{opacity:1}],[.78,{opacity:1}],[.86,{opacity:0}],[1,{opacity:0}]]),0,ms));
   }
@@ -645,28 +783,75 @@ function playTrThree(L,s,ms){
 function playTrTwice(L,s,ms){
  const d=trNorm(s),moves=[];
  if(d.mode!=='share')return moves;
- moves.push(TS.key(L,'shareSingle',tTimed([[0,{opacity:1}],[.08,{opacity:1}],[.18,{opacity:0}],[1,{opacity:0}]]),0,ms));
- moves.push(TS.key(L,'twinLeft',tTimed([[0,{opacity:0}],[.14,{opacity:0}],[.30,{opacity:1}],[1,{opacity:1}]]),0,ms));
- moves.push(TS.key(L,'twinMid',tTimed([
-  [0,{opacity:0,transform:'scale(0.82)'}],
-  [.34,{opacity:0,transform:'scale(0.82)'}],
-  [.44,{opacity:1,transform:'scale(1.08)'}],
-  [.50,{opacity:1,transform:'scale(1)'}],
+ const sl=shareLayout(d);
+ moves.push(TS.key(L,'shareSingle',tTimed([[0,{opacity:1}],[.05,{opacity:1}],[.12,{opacity:0}],[1,{opacity:0}]]),0,ms));
+
+ // 1) Left panel appears with empty plates, then deals balls wave by wave from top supply -> plates, THEN shows `= 3`!
+ moves.push(TS.key(L,'twinLeft',tTimed([[0,{opacity:0}],[.10,{opacity:0}],[.16,{opacity:1}],[1,{opacity:1}]]),0,ms));
+ const lDy=(sl.lSupplyY-sl.lEndY).toFixed(1);
+ for(let r=0;r<sl.lWaves;r++){
+  const t0=0.17+(r/Math.max(1,sl.lWaves))*0.18;
+  const t1=Math.min(0.38,t0+0.09);
+  moves.push(TS.key(L,'twinLWave'+r,tTimed([
+   [0,{opacity:1,transform:'translate(0px,'+lDy+'px)'}],
+   [t0,{opacity:1,transform:'translate(0px,'+lDy+'px)'}],
+   [t1,{opacity:1,transform:'translate(0px,0px)'}],
+   [1,{opacity:1,transform:'translate(0px,0px)'}]
+  ]),0,ms));
+ }
+ moves.push(TS.key(L,'twinLeftEq',tTimed([
+  [0,{opacity:0,transform:'scale(0.85)'}],
+  [.38,{opacity:0,transform:'scale(0.85)'}],
+  [.44,{opacity:1,transform:'scale(1)'}],
   [1,{opacity:1,transform:'scale(1)'}]
  ]),0,ms));
- moves.push(TS.key(L,'twinRight',tTimed([[0,{opacity:0}],[.46,{opacity:0}],[.56,{opacity:1}],[1,{opacity:1}]]),0,ms));
- // Visibly distribute the 20 mini child-plates (3 balls on each plate) row by row!
- for(let row=0;row<4;row++){
-  if(TS.find(L,'twinRow'+row)){
-   const t0=0.54+row*0.09,t1=Math.min(0.92,t0+0.12);
-   moves.push(TS.key(L,'twinRow'+row,tTimed([
-    [0,{opacity:0,transform:'translate(0px,-14px)'}],
-    [t0,{opacity:0,transform:'translate(0px,-14px)'}],
-    [t1,{opacity:1,transform:'translate(0px,0px)'}],
+
+ // 2) Center × factor connector
+ moves.push(TS.key(L,'twinMid',tTimed([
+  [0,{opacity:0,transform:'scale(0.82)'}],
+  [.44,{opacity:0,transform:'scale(0.82)'}],
+  [.50,{opacity:1,transform:'scale(1.08)'}],
+  [.54,{opacity:1,transform:'scale(1)'}],
+  [1,{opacity:1,transform:'scale(1)'}]
+ ]),0,ms));
+
+ // 3) Right panel appears with ALL 20 empty plates + full top supply; NO `= 3` yet!
+ moves.push(TS.key(L,'twinRight',tTimed([[0,{opacity:0}],[.50,{opacity:0}],[.56,{opacity:1}],[1,{opacity:1}]]),0,ms));
+ for(let wv=0;wv<sl.rWaves;wv++){
+  const t0=0.58+(wv/Math.max(1,sl.rWaves))*0.26;
+  const t1=Math.min(0.88,t0+0.11);
+  // Supply wave sits in top tray until t0, then depletes as each row travels from the supply box onto its plates!
+  if(TS.find(L,'twinRSup'+wv)){
+   moves.push(TS.key(L,'twinRSup'+wv,tTimed([
+    [0,{opacity:1}],
+    [t0,{opacity:1}],
+    [Math.min(0.90,t0+0.04),{opacity:0}],
+    [1,{opacity:0}]
+   ]),0,ms));
+  }
+  for(let row=0;row<sl.rRows;row++){
+   const id='twinRWave'+wv+'r'+row;
+   if(!TS.find(L,id))continue;
+   const rowBallY=sl.gy+row*sl.ch+2+(sl.ch-4)*0.26;
+   const rowDy=(sl.rSupplyY-rowBallY).toFixed(1);
+   const rt0=Math.min(0.84,t0+row*0.008);
+   const rt1=Math.min(0.88,t1+row*0.006);
+   moves.push(TS.key(L,id,tTimed([
+    [0,{opacity:0,transform:'translate(0px,'+rowDy+'px)'}],
+    [Math.max(0.54,rt0-0.008),{opacity:0,transform:'translate(0px,'+rowDy+'px)'}],
+    [rt0+0.006,{opacity:1,transform:'translate(0px,'+rowDy+'px)'}],
+    [rt1,{opacity:1,transform:'translate(0px,0px)'}],
     [1,{opacity:1,transform:'translate(0px,0px)'}]
    ]),0,ms));
   }
  }
+ // 4) ONLY AFTER all waves have visibly landed on the 20 plates does `= 3` appear!
+ moves.push(TS.key(L,'twinRightEq',tTimed([
+  [0,{opacity:0,transform:'scale(0.85)'}],
+  [.89,{opacity:0,transform:'scale(0.85)'}],
+  [.95,{opacity:1,transform:'scale(1)'}],
+  [1,{opacity:1,transform:'scale(1)'}]
+ ]),0,ms));
  return moves;
 }
 
@@ -692,7 +877,7 @@ scene('trays',{
   more:{from:'filled',to:'done',ms:3000,play:(L,s)=>playTrMore(L,s,3000)},
   run:{from:'table',to:'done',ms:6000,play:(L,s)=>playTrRun(L,s,6000)},
   three:{from:'filled',to:'three',ms:4200,play:(L,s)=>playTrThree(L,s,4200)},
-  twice:{from:'table',to:'twins',ms:5400,play:(L,s)=>playTrTwice(L,s,5400)}
+  twice:{from:'table',to:'twins',ms:6600,play:(L,s)=>playTrTwice(L,s,6600)}
  },
  cover:s=>drawTrCover(s)
 });

@@ -77,7 +77,7 @@ function fbPill(cx,cy,text,opts={}){
  const raw=String(text??'');
  if(!raw)return '';
  const fs=opts.fs||21;
- const maxW=opts.maxW||180;
+ const maxW=opts.maxW||184;
  const minW=opts.minW||64;
  const w=Math.max(minW,Math.min(maxW,raw.length*fs*0.58+22));
  const h=opts.h||34;
@@ -86,7 +86,7 @@ function fbPill(cx,cy,text,opts={}){
  const fill=opts.bad?'#3a1919':opts.lit?'#0f352f':'#0c2233';
  const stroke=opts.bad?'#ff8673':opts.lit?'#7ef4c8':opts.accent||'#8cc8dc';
  const ink=opts.bad?'#ffd4cc':opts.lit?'#dcfff2':'#eef9fa';
- const fitFs=raw.length*fs*0.58+16>w?Math.max(14,(w-16)/(raw.length*0.58)):fs;
+ const fitFs=raw.length*fs*0.58+16>w?Math.max(20,(w-16)/(raw.length*0.58)):fs;
  return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h+'" rx="9" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(opts.lit||opts.bad?2:1.5)+'"/>'+
   FB.type(x+w/2,y+h*.69,fEsc(raw),fitFs,ink);
 }
@@ -106,66 +106,152 @@ function fbLayout(s){
  const scaledWhole=fScaleText(wholeTxt,times);
  const scaledPiece=fScaleText(pieceTxt,times);
 
- // Bar geometry: x=24..424 (width=400, height=38), leaving x=440..548 for large right-side quotient pills
+ // Bar geometry: x=24..424 (max width=400, height=38), leaving x=440..548 for right-side quotient pills.
+ // True shared linear scale:
+ // - When pieceVal <= wholeVal (q >= 1): whole maps to 400px, piece maps to 400*(piece/whole).
+ // - When pieceVal > wholeVal (0 < q < 1, e.g. 0.4 / 0.8 = 0.5): piece maps to 400px, whole maps to 400*(whole/piece)!
  const barX=24,barW=400,barH=38;
  const topY=50,botY=208;
- const pieceW=(validDiv&&wholeVal>0)?Math.min(barW,barW*(pieceVal/wholeVal)):0;
- const fullTiles=(validDiv&&wholeVal>0&&pieceW>0)?Math.floor(qVal+1e-9):0;
- const fracPart=(validDiv&&wholeVal>0&&pieceW>0)?Math.max(0,qVal-fullTiles):0;
+ const isSubUnit=validDiv&&wholeVal>0&&pieceVal>wholeVal;
+ const wholeBarW=isSubUnit?Math.max(6,barW*(wholeVal/pieceVal)):barW;
+ const sampleW=validDiv
+  ?(wholeVal===0?Math.min(barW*0.25,84):(isSubUnit?barW:barW*(pieceVal/wholeVal)))
+  :0;
+
+ const fullTiles=(validDiv&&wholeVal>0&&!isSubUnit)?Math.floor(qVal+1e-9):0;
+ const fracPart=(validDiv&&wholeVal>0)?Math.max(0,qVal-fullTiles):0;
  const hasFrac=fracPart>1e-6;
- const drawFull=Math.min(fullTiles,48);
- const drawFrac=hasFrac&&drawFull<48?fracPart:0;
  const tileSpecs=[];
- if(pieceW>0&&drawFull>0){
-  // If fullTiles <= 48, every tile has exact proportional width pieceW
-  // If fullTiles > 48, show 48 equal proportional bands filling the bar cleanly
-  const stepW=fullTiles<=48?pieceW:barW/48;
-  for(let i=0;i<drawFull;i++){
-   tileSpecs.push({x:barX+i*stepW,w:stepW,partial:false});
+ let groupedMode=false;
+ let tailCallout=null;
+
+ if(validDiv&&wholeVal>0){
+  if(isSubUnit){
+   // whole < piece: wholeBarW is exact fraction of 1 full piece (barW); dashed ghost completes 1 full piece.
+   tileSpecs.push({x:barX,w:wholeBarW,partial:true,label:'',subTicks:0});
+  }else if(fullTiles<=30){
+   // Exact 1-to-1 proportional piece tiling (covers 12, 24, 5, 1, 2.5, etc. completely unchanged!)
+   const pieceW=barW*(pieceVal/wholeVal);
+   for(let i=0;i<fullTiles;i++){
+    tileSpecs.push({x:barX+i*pieceW,w:pieceW,partial:false,label:'',subTicks:0});
+   }
+   if(hasFrac){
+    tileSpecs.push({x:barX+fullTiles*pieceW,w:pieceW*fracPart,partial:true,label:'',subTicks:0});
+   }
+  }else{
+   // Large quotient (>30, e.g. 77.43 / 0.3 = 258.1): exact proportional place-value grouped bands!
+   // Every band's pixel width is strictly barW * (bandCount / qVal), summing identically to barW.
+   groupedMode=true;
+   let unit=Math.pow(10,Math.floor(Math.log10(qVal)));
+   if(qVal/unit<2&&unit>=10)unit/=10;
+   const majorCount=Math.floor(qVal/unit+1e-9);
+   let rem=qVal-majorCount*unit;
+   if(rem<1e-9)rem=0;
+   let curX=barX;
+   for(let i=0;i<majorCount;i++){
+    const w=barW*(unit/qVal);
+    tileSpecs.push({x:curX,w,partial:false,label:fFormatQuotient(unit),subTicks:0});
+    curX+=w;
+   }
+   const subUnit=unit>=10?unit/10:1;
+   const subCount=subUnit>0?Math.floor(rem/subUnit+1e-9):0;
+   if(subCount>0){
+    const subTotal=subCount*subUnit;
+    const subW=barW*(subTotal/qVal);
+    rem-=subTotal;
+    if(rem<1e-9)rem=0;
+    if(subCount>1&&subW/subCount>=28){
+     for(let j=0;j<subCount;j++){
+      const w=barW*(subUnit/qVal);
+      tileSpecs.push({x:curX,w,partial:false,label:fFormatQuotient(subUnit),subTicks:0});
+      curX+=w;
+     }
+    }else{
+     tileSpecs.push({x:curX,w:subW,partial:false,label:fFormatQuotient(subTotal),subTicks:subCount>1&&subCount<=9?subCount:0});
+     curX+=subW;
+    }
+   }
+   if(rem>1e-6){
+    const tailW=Math.max(4,barX+barW-curX);
+    const tailLbl=fFormatQuotient(rem);
+    const fitsInside=tailW>=tailLbl.length*12+10;
+    tileSpecs.push({x:curX,w:tailW,partial:true,label:fitsInside?tailLbl:'',subTicks:0});
+    if(!fitsInside){
+     tailCallout={cx:curX+tailW/2,label:tailLbl};
+    }
+   }
   }
-  if(drawFrac>0&&fullTiles<48){
-   tileSpecs.push({x:barX+drawFull*stepW,w:stepW*drawFrac,partial:true});
-  }
- }else if(validDiv&&wholeVal>0&&fullTiles===0&&hasFrac){
-  // whole < piece: show one partial piece scaled cleanly inside bar
-  tileSpecs.push({x:barX,w:barW,partial:true});
  }
- return {wholeTxt,pieceTxt,times,wholeVal,pieceVal,validDiv,qVal,fitsText,scaledWhole,scaledPiece,barX,barW,barH,topY,botY,pieceW,tileSpecs};
+ return {wholeTxt,pieceTxt,times,wholeVal,pieceVal,validDiv,isSubUnit,qVal,fitsText,scaledWhole,scaledPiece,barX,barW,wholeBarW,barH,topY,botY,sampleW,tileSpecs,groupedMode,tailCallout};
+}
+
+function drawBandSvg(p,t,i,y,barH,isBot){
+ const fill=t.partial
+  ?(isBot?FS.url(p+'mintB'):FS.url(p+'goldB'))
+  :(i%2===0?(isBot?FS.url(p+'mintA'):FS.url(p+'goldA')):(isBot?FS.url(p+'mintB'):FS.url(p+'goldB')));
+ const stroke=isBot?'#e4fff4':'#fff4d6';
+ const w=Math.max(1.5,t.w-1.2);
+ const x=t.x+0.6;
+ let ticks='';
+ if(t.subTicks>1){
+  for(let k=1;k<t.subTicks;k++){
+   const tx=x+w*(k/t.subTicks);
+   ticks+='<line x1="'+tx.toFixed(1)+'" y1="'+(y+5)+'" x2="'+tx.toFixed(1)+'" y2="'+(y+barH-5)+'" stroke="#0c2233" stroke-opacity=".35" stroke-width="1"/>';
+  }
+ }
+ let lbl='';
+ if(t.label&&w>=t.label.length*12+8){
+  lbl=FB.type(x+w/2,y+barH*.66,fEsc(t.label),20,'#091a26');
+ }
+ return '<rect x="'+x.toFixed(2)+'" y="'+(y+3)+'" width="'+w.toFixed(2)+'" height="'+(barH-6)+'" rx="'+Math.min(5,w/2.5).toFixed(1)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-opacity=".7" stroke-width=".95"'+(t.partial?' stroke-dasharray="3 2"':'')+'/>'+ticks+lbl;
 }
 
 function drawFbBack(p,s){
  const d=fbLayout(s);
- const {barX,barW,barH,topY,botY,pieceW,tileSpecs}=d;
- const barMid=barX+barW/2;
+ const {barX,barW,wholeBarW,barH,topY,botY,sampleW,tileSpecs,isSubUnit,tailCallout}=d;
+ const wholeMid=barX+wholeBarW/2;
 
  // Top bar frame & large whole label (always visible, fs=22 -> 13.2 CSS px at 360)
- const topWholeLbl=fbPill(barMid,22,d.wholeTxt,{fs:22,h:34,minW:74,accent:'#f3ae5b'});
- const topBracket='<path d="M'+barX+' 47Q'+barX+' 41 '+(barX+8)+' 41H'+(barMid-44)+'M'+(barMid+44)+' 41H'+(barX+barW-8)+'Q'+(barX+barW)+' 41 '+(barX+barW)+' 47" fill="none" stroke="#f3ae5b" stroke-opacity=".55" stroke-width="1.5"/>';
- const topTrack='<rect x="'+barX+'" y="'+topY+'" width="'+barW+'" height="'+barH+'" rx="8" fill="'+FS.url(p+'bar')+'" stroke="#8ec8db" stroke-width="1.8"/>';
+ const topWholeLbl=fbPill(wholeMid,22,d.wholeTxt,{fs:22,h:34,minW:74,accent:'#f3ae5b'});
+ const brHalf=Math.min(44,Math.max(18,wholeBarW/2-12));
+ const topBracket=wholeBarW>=40
+  ?'<path d="M'+barX+' 47Q'+barX+' 41 '+(barX+8)+' 41H'+(wholeMid-brHalf).toFixed(1)+'M'+(wholeMid+brHalf).toFixed(1)+' 41H'+(barX+wholeBarW-8).toFixed(1)+'Q'+(barX+wholeBarW).toFixed(1)+' 41 '+(barX+wholeBarW).toFixed(1)+' 47" fill="none" stroke="#f3ae5b" stroke-opacity=".6" stroke-width="1.5"/>'
+  :'';
+ // When whole < piece (isSubUnit), show dashed outline of 1 full piece (barW) so the half/fraction is unmistakable!
+ const topGhost=isSubUnit
+  ?'<rect x="'+barX+'" y="'+topY+'" width="'+barW+'" height="'+barH+'" rx="8" fill="#091a27" fill-opacity=".45" stroke="#f3ae5b" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 4"/>'
+  :'';
+ const topTrack=topGhost+'<rect x="'+barX+'" y="'+topY+'" width="'+wholeBarW.toFixed(2)+'" height="'+barH+'" rx="8" fill="'+FS.url(p+'bar')+'" stroke="#8ec8db" stroke-width="1.8"/>';
 
- // Sample strip below top bar in empty state (exact proportional width, or clean 0-marker when empty/zero)
- const sampleStripW=pieceW>0?Math.max(6,Math.min(barW*0.35,pieceW)):0;
- const sampleStrip=sampleStripW>0
+ // Sample strip below top bar in empty state: TRUE proportional length (NO artificial 35% cap!).
+ // For tiny ratios (e.g. 0.3 / 77.43 -> 1.55px), draw a crisp 2px hairline + tiny marker tick so true scale is preserved.
+ const sampleVisW=sampleW>0?Math.max(2.5,Math.min(barW,sampleW)):0;
+ const sampleStrip=sampleVisW>0
   ?FS.group('sampleStrip',
-    '<rect x="'+barX+'" y="'+(topY+barH+8)+'" width="'+sampleStripW.toFixed(2)+'" height="16" rx="'+Math.min(5,sampleStripW/2).toFixed(1)+'" fill="'+FS.url(p+'goldA')+'" stroke="#fff1cc" stroke-width="1.1"/>',
+    '<rect x="'+barX+'" y="'+(topY+barH+8)+'" width="'+sampleVisW.toFixed(2)+'" height="16" rx="'+Math.min(5,sampleVisW/2).toFixed(1)+'" fill="'+FS.url(p+'goldA')+'" stroke="#fff1cc" stroke-width="1.1"/>'+
+    (sampleW<6?'<path d="M'+(barX+1.2)+' '+(topY+barH+26)+'v4" stroke="#f3ae5b" stroke-width="1.6"/>':''),
     'style="opacity:1"')
   :'';
 
  // Separate, large contrasting piece label on left below top bar — ALWAYS visible (including whole=0 or narrow tiles!)
- const topPieceLbl=fbPill(68,122,d.pieceTxt,{fs:21,h:32,minW:66,maxW:106,accent:'#f3ae5b'});
+ const topPieceLbl=fbPill(68,124,d.pieceTxt,{fs:21,h:32,minW:66,maxW:106,accent:'#f3ae5b'});
 
- // Top bar tiling strips (pure proportional geometry, no tiny text crammed inside!)
- const topTiles=tileSpecs.map((t,i)=>{
-  const fill=t.partial?FS.url(p+'goldB'):(i%2===0?FS.url(p+'goldA'):FS.url(p+'goldB'));
-  const w=Math.max(1.5,t.w-1.2);
-  return FS.group('topTile'+i,
-   '<rect x="'+(t.x+0.6).toFixed(2)+'" y="'+(topY+3)+'" width="'+w.toFixed(2)+'" height="'+(barH-6)+'" rx="'+Math.min(5,w/2.5).toFixed(1)+'" fill="'+fill+'" stroke="#fff4d6" stroke-opacity=".65" stroke-width=".9"'+(t.partial?' stroke-dasharray="3 2"':'')+'/>',
-   'style="opacity:0;transform-box:fill-box;transform-origin:left center"');
- }).join('');
+ // Top bar tiling strips (exact proportional widths; grouped bands carry readable internal numbers!)
+ const topTiles=tileSpecs.map((t,i)=>FS.group('topTile'+i,
+  drawBandSvg(p,t,i,topY,barH,false),
+  'style="opacity:0;transform-box:fill-box;transform-origin:left center"')).join('');
+
+ // Optional callout for a narrow exact fractional/remainder tail on large quotients (e.g. 8.1 on 258.1)
+ const topTailCallout=tailCallout
+  ?FS.group('topTailCallout',
+    '<path d="M'+tailCallout.cx.toFixed(1)+' '+(topY-2)+'V38" stroke="#ffe8a6" stroke-width="1.6"/>'+
+    fbPill(Math.min(410,tailCallout.cx),22,tailCallout.label,{fs:20,h:32,minW:58,maxW:90,accent:'#ffe8a6'}),
+    'style="opacity:0"')
+  :'';
 
  // Top quotient badge on right (cx: 492, fs=22 -> 13.2 CSS px at 360)
  const topCount=FS.group('topCount',
-  fbPill(492,topY+barH/2,'= '+d.fitsText,{fs:22,h:38,minW:94,maxW:114,lit:d.validDiv,bad:!d.validDiv}),
+  fbPill(492,topY+barH/2,'= '+d.fitsText,{fs:22,h:38,minW:94,maxW:118,lit:d.validDiv,bad:!d.validDiv}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  // Center × times key (generous tap target + large 23 SVG px label)
@@ -177,45 +263,51 @@ function drawFbBack(p,s){
 
  // Dual scaling arrows showing BOTH piece and whole multiply by times (large 20 SVG px pills -> 12 CSS px at 360)
  const scaleArrows=FS.group('scaleArrows',
-  // Small connector arrow directly between top piece label and bottom piece label
-  '<path d="M68 140v18M63 153l5 6 5-6" fill="none" stroke="#7ef4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
-  // Left × times arrow
+  '<path d="M68 142v16M63 153l5 6 5-6" fill="none" stroke="#7ef4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
   '<path d="M164 108v78M158 179l6 7 6-7" fill="none" stroke="#7ef4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
   fbPill(164,148,'× '+d.times,{fs:20,h:32,minW:68,maxW:92,lit:true})+
-  // Right × times arrow
   '<path d="M378 108v78M372 179l6 7 6-7" fill="none" stroke="#7ef4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
   fbPill(378,148,'× '+d.times,{fs:20,h:32,minW:68,maxW:92,lit:true}),
   'style="opacity:0"');
 
- // Bottom scaled bar + BOTH scaled labels (scaledWhole below bar, scaledPiece above left of bar — always readable even when whole=0!)
+ // Bottom scaled bar + BOTH scaled labels (same true scale as top bar!)
+ const botGhost=isSubUnit
+  ?'<rect x="'+barX+'" y="'+botY+'" width="'+barW+'" height="'+barH+'" rx="8" fill="#091a27" fill-opacity=".45" stroke="#7ef4c8" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 4"/>'
+  :'';
  const botTrack=FS.group('botBar',
   fbPill(68,180,d.scaledPiece,{fs:21,h:32,minW:66,maxW:106,lit:true})+
-  '<rect x="'+barX+'" y="'+botY+'" width="'+barW+'" height="'+barH+'" rx="8" fill="'+FS.url(p+'bar')+'" stroke="#7ef4c8" stroke-width="1.8"/>'+
-  fbPill(barMid,botY+barH+28,d.scaledWhole,{fs:22,h:34,minW:74,lit:true}),
+  botGhost+
+  '<rect x="'+barX+'" y="'+botY+'" width="'+wholeBarW.toFixed(2)+'" height="'+barH+'" rx="8" fill="'+FS.url(p+'bar')+'" stroke="#7ef4c8" stroke-width="1.8"/>'+
+  fbPill(wholeMid,botY+barH+28,d.scaledWhole,{fs:22,h:34,minW:74,lit:true}),
   'style="opacity:0"');
 
- const botTiles=tileSpecs.map((t,i)=>{
-  const fill=t.partial?FS.url(p+'mintB'):(i%2===0?FS.url(p+'mintA'):FS.url(p+'mintB'));
-  const w=Math.max(1.5,t.w-1.2);
-  return FS.group('botTile'+i,
-   '<rect x="'+(t.x+0.6).toFixed(2)+'" y="'+(botY+3)+'" width="'+w.toFixed(2)+'" height="'+(barH-6)+'" rx="'+Math.min(5,w/2.5).toFixed(1)+'" fill="'+fill+'" stroke="#e4fff4" stroke-opacity=".65" stroke-width=".9"'+(t.partial?' stroke-dasharray="3 2"':'')+'/>',
-   'style="opacity:0;transform-box:fill-box;transform-origin:left center"');
- }).join('');
+ const botTiles=tileSpecs.map((t,i)=>FS.group('botTile'+i,
+  drawBandSvg(p,t,i,botY,barH,true),
+  'style="opacity:0;transform-box:fill-box;transform-origin:left center"')).join('');
+
+ const botTailCallout=tailCallout
+  ?FS.group('botTailCallout',
+    '<path d="M'+tailCallout.cx.toFixed(1)+' '+(botY+barH+2)+'V'+(botY+barH+12)+'" stroke="#7ef4c8" stroke-width="1.6"/>'+
+    fbPill(Math.min(410,tailCallout.cx),botY+barH+28,tailCallout.label,{fs:20,h:32,minW:58,maxW:90,lit:true}),
+    'style="opacity:0"')
+  :'';
 
  const botCount=FS.group('botCount',
-  fbPill(492,botY+barH/2,'= '+d.fitsText,{fs:22,h:38,minW:94,maxW:114,lit:d.validDiv,bad:!d.validDiv})+
+  fbPill(492,botY+barH/2,'= '+d.fitsText,{fs:22,h:38,minW:94,maxW:118,lit:d.validDiv,bad:!d.validDiv})+
   '<path d="M492 '+(topY+barH+4)+'V'+(botY-4)+'" stroke="#7ef4c8" stroke-width="2" stroke-dasharray="4 3" opacity=".75"/>'+
   '<circle cx="492" cy="'+((topY+barH+botY)/2)+'" r="14" fill="#0f352f" stroke="#7ef4c8" stroke-width="1.8"/>'+
   FB.type(492,(topY+barH+botY)/2+7,'=',21,'#e2fff4'),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
- return FB.board(p)+fbDefs(p)+topWholeLbl+topBracket+topTrack+sampleStrip+topPieceLbl+topTiles+topCount+scaleArrows+keyVisual+botTrack+botTiles+botCount;
+ return FB.board(p)+fbDefs(p)+topWholeLbl+topBracket+topTrack+sampleStrip+topPieceLbl+topTiles+topTailCallout+topCount+scaleArrows+keyVisual+botTrack+botTiles+botTailCallout+botCount;
 }
 
 function applyFbState(L,s,stateName){
  const d=fbLayout(s);
  const grown=stateName==='grown';
  if(FS.find(L,'sampleStrip'))FS.opacity(L,'sampleStrip',grown?0:1);
+ if(FS.find(L,'topTailCallout'))FS.opacity(L,'topTailCallout',grown?1:0);
+ if(FS.find(L,'botTailCallout'))FS.opacity(L,'botTailCallout',grown?1:0);
  FS.opacity(L,'topCount',grown?1:0);FS.scale(L,'topCount','scale(1)');
  FS.opacity(L,'scaleArrows',grown?1:0);
  FS.scale(L,'keyBtn','scale(1)');
@@ -244,6 +336,9 @@ function playGrow(L,s){
    [1,{opacity:1,transform:'scaleX(1)'}]
   ]),0,FB_MS));
  }
+ if(FS.find(L,'topTailCallout')){
+  moves.push(FS.key(L,'topTailCallout',fTimed([[0,{opacity:0}],[.34,{opacity:0}],[.42,{opacity:1}],[1,{opacity:1}]]),0,FB_MS));
+ }
  moves.push(FS.key(L,'topCount',fTimed([
   [0,{opacity:0,transform:'scale(0.85)'}],
   [.38,{opacity:0,transform:'scale(0.85)'}],
@@ -270,6 +365,9 @@ function playGrow(L,s){
    [t1,{opacity:1,transform:'scaleX(1)'}],
    [1,{opacity:1,transform:'scaleX(1)'}]
   ]),0,FB_MS));
+ }
+ if(FS.find(L,'botTailCallout')){
+  moves.push(FS.key(L,'botTailCallout',fTimed([[0,{opacity:0}],[.84,{opacity:0}],[.91,{opacity:1}],[1,{opacity:1}]]),0,FB_MS));
  }
  moves.push(FS.key(L,'botCount',fTimed([
   [0,{opacity:0,transform:'scale(0.85)'}],
