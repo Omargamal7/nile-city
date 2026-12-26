@@ -486,6 +486,14 @@ scene('two-plants',{
   // 1. Apply treatments for EVERY plant (both boxes if bothDark, spoon visits every fertPlant, can waters every watered plant),
   //    then run ~1 week (days 1 -> 3 -> 5 -> 7), then lift boxes off to reveal result.
   weeks:move('young','grown',6400,(W,tr)=>{
+   const fertN=W.fertPlants.length;
+   const watered=W.plants.filter(p=>p.c.water);
+   const spoonDone=fertN?150+fertN*1020+360:0;
+   const wtStart=spoonDone?spoonDone+60:300;
+   const canEnd=watered.length?wtStart+watered.length*860+660:0;
+   const gStart=Math.max(2500,spoonDone,canEnd);
+   const gEnd=Math.max(5500,Math.min(6150,gStart+1080));
+   const lift0=Math.max(5300,gEnd-220);
    const firstDark=W.darkPlants[0];
    if(firstDark){
     const bBase={x:W.boxHome.x,y:W.boxHome.y,w:BOX_W,h:BOX_H};
@@ -493,12 +501,12 @@ scene('two-plants',{
     tr.go('box',100,450,{t:PT(bBase,{x:W.boxHome.x,y:W.boxHome.y-42})});
     tr.go('box',450,900,{t:PT(bBase,{x:over.x,y:over.y-28})});
     tr.go('box',900,1200,{t:PT(bBase,over)});
-    tr.go('box',5300,5650,{t:PT(bBase,{x:over.x,y:over.y-46})});
-    tr.go('box',5650,6150,{t:PT(bBase,W.boxHome)});
+    tr.go('box',lift0,lift0+240,{t:PT(bBase,{x:over.x,y:over.y-46})});
+    tr.go('box',lift0+240,Math.min(6320,lift0+540),{t:PT(bBase,W.boxHome)});
    }
    if(W.bothDark&&W.count===2){
     tr.go(P+'box2',700,1200,{t:T(),o:1});
-    tr.go(P+'box2',5300,5800,{t:T({y:-40}),o:0});
+    tr.go(P+'box2',lift0,Math.min(6320,lift0+450),{t:T({y:-40}),o:0});
    }
    // 1. Sequential fertilizer spoon visits (every drop falls ONLY while spoon is tilted directly above that pot!)
    const sBase={x:W.spoonHome.x,y:W.spoonHome.y,w:SPOON_BASE.w,h:SPOON_BASE.h};
@@ -513,14 +521,11 @@ scene('two-plants',{
     tr.go('spoon',ft+840,ft+980,{t:PT(sBase,{...over,r:0})});
     ft+=1020;
    });
-   let spoonDone=0;
-   if(W.fertPlants.length){
+   if(fertN){
     tr.go('spoon',ft,ft+360,{t:PT(sBase,{...W.spoonHome,r:0})});
-    spoonDone=ft+360;
    }
    // 2. Sequential watering-can pours strictly AFTER spoon finishes returning (NO clamping, NO overlap!).
-   const watered=W.plants.filter(p=>p.c.water);
-   let wt=spoonDone?spoonDone+60:300;
+   let wt=wtStart;
    if(watered.length){
     const cBase={x:W.canHome.x,y:W.canHome.y,w:CAN_BASE.w,h:CAN_BASE.h};
     watered.forEach(pl=>{
@@ -533,23 +538,26 @@ scene('two-plants',{
      tr.go('can',wt+700,wt+820,{t:PT(cBase,{...pAt,r:0}),o:1});
      wt+=860;
     });
-    // Can returns upright to home BEFORE fading out cleanly (well before 6400 ms!).
+    // Can returns upright to home BEFORE fading out cleanly (well before growth starts!).
     tr.go('can',wt,wt+360,{t:PT(cBase,{...W.canHome,r:0}),o:1});
     tr.go('can',wt+360,wt+660,{t:PT(cBase,{...W.canHome,r:0}),o:0});
    }
-   // 3. Growth over ~1 week: days 1 -> 3 -> 5 -> 7
-   const gStart=(W.fertPlants.length===2&&watered.length===2)?3200:2500;
-   const gEnd=5500;
+   // 3. Growth over ~1 week: hold day 1 and young plants until ALL pours & return/fade finish, then days 1 -> 3 -> 5 -> 7
    if(!W.bothDark)dayCycles(tr,gStart,gEnd,3);
    W.plants.forEach(pl=>{
-    tr.go(P+'young-'+pl.k,gStart,gStart+600,{o:0});
-    tr.go(P+'grown-'+pl.k,gStart,gStart+220,{t:T({sx:.75,sy:.45,oy:-48}),o:1});
-    tr.go(P+'grown-'+pl.k,gStart+220,gEnd,{t:T(),o:1});
+    tr.go(P+'young-'+pl.k,gStart,Math.min(gEnd,gStart+360),{o:0});
+    tr.go(P+'grown-'+pl.k,gStart,Math.min(gEnd,gStart+220),{t:T({sx:.75,sy:.45,oy:-48}),o:1});
+    tr.go(P+'grown-'+pl.k,Math.min(gEnd,gStart+220),gEnd,{t:T(),o:1});
    });
   },(L,W)=>{
+   const fertN=W.fertPlants.length;
    const watered=W.plants.filter(p=>p.c.water);
-   const gStart=(W.fertPlants.length===2&&watered.length===2)?3200:2500;
-   return calCues(L,gStart,5500,[3,5,7]);
+   const spoonDone=fertN?150+fertN*1020+360:0;
+   const wtStart=spoonDone?spoonDone+60:300;
+   const canEnd=watered.length?wtStart+watered.length*860+660:0;
+   const gStart=Math.max(2500,spoonDone,canEnd);
+   const gEnd=Math.max(5500,Math.min(6150,gStart+1080));
+   return calCues(L,gStart,gEnd,[3,5,7]);
   }),
 
   // 2. Compare leaves side-by-side first, then stems side-by-side (clear box & spoon first).
