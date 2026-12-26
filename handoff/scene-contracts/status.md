@@ -10,7 +10,7 @@ Made by `check.py write`. Do not edit here.
 
 | Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Branch | First scene | Its reviewers | Other scenes | First scene passed by |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Claude | nobody yet |
+| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Claude | Claude, Dot |
 | **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Duet | `scenes/seeds` | `seed-cups` | Claude, Dot | Claude, Dot | Claude, Dot |
 | **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Claude, Duet | Claude | nobody yet |
 | **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | Duet | `scenes/life` | `life-line` | Claude, Dot | Claude, Dot | nobody yet |
