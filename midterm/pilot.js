@@ -16,6 +16,7 @@ function home(){
  revMain('learn',`<div class="city pHome"><div class="sun"></div>${sky()}<div class="headline"><h1>Nile City</h1></div>
  <div class="pModes"><span>Learn Mode</span>${pilotSmall||!Object.keys(revBank).length?'':revBtn('Exam Mode','examHome()','link')}</div>
  ${courseSwitch()}
+ ${pilotSmall||!openPack.games.length?'':`<div class="row center">${revBtn(icon('die')+' Practice · '+gamesLabel(),'originalCity()','pill')}</div>`}
  ${pilotHouse()}
  <div class="pJump">${subjects.filter(s=>Object.values(all).some(o=>o.subject===s)).map(s=>`<button onclick="document.getElementById('pS-${s}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${names[s]}</button>`).join('')}</div>
  ${subjects.map(s=>{
