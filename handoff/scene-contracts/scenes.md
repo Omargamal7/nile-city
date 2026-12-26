@@ -950,7 +950,7 @@ Five drawn pictures of one person: infancy, childhood, youth, adulthood, old age
 
 A drawn family: mother, father, one child, or two pairs.
 
-**Status:** drawing · **Lessons:** sc62
+**Status:** done · **Lessons:** sc62
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -997,7 +997,7 @@ A drawn family: mother, father, one child, or two pairs.
 
 A building on three pillars: food, sleep, exercise. A player lives in it.
 
-**Status:** drawing · **Lessons:** sc63
+**Status:** done · **Lessons:** sc63
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1043,7 +1043,7 @@ A building on three pillars: food, sleep, exercise. A player lives in it.
 
 A mother cat, her place, and her kittens.
 
-**Status:** ready · **Lessons:** sc71
+**Status:** drawing · **Lessons:** sc71
 
 | State | The complete picture |
 |---|---|
@@ -1074,7 +1074,7 @@ A mother cat, her place, and her kittens.
 
 Animals on cards, and two groups: gives birth, lays eggs.
 
-**Status:** drawing · **Lessons:** sc71, sc72, sc73
+**Status:** done · **Lessons:** sc71, sc72, sc73
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1125,7 +1125,7 @@ Animals on cards, and two groups: gives birth, lays eggs.
 
 Open water with the eggs of a fish. The mother swims away.
 
-**Status:** ready · **Lessons:** sc72
+**Status:** drawing · **Lessons:** sc72
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1169,7 +1169,7 @@ Open water with the eggs of a fish. The mother swims away.
 
 A line of one kind of animal through time, parents to young, and the place where they live.
 
-**Status:** ready · **Lessons:** sc73
+**Status:** drawing · **Lessons:** sc73
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1622,7 +1622,7 @@ One landscape: sea on one side, sky, mountains and land, a river back to the sea
 
 A place chart with a fixed decimal point and one digit in each column.
 
-**Status:** review · **Lessons:** ma01, ma02, ma24
+**Status:** done · **Lessons:** ma01, ma02, ma24
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1689,7 +1689,7 @@ A place chart with a fixed decimal point and one digit in each column.
 
 One whole block that can be cut into 10, 100 and 1,000 equal pieces.
 
-**Status:** ready · **Lessons:** ma01
+**Status:** drawing · **Lessons:** ma01
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1726,7 +1726,7 @@ One whole block that can be cut into 10, 100 and 1,000 equal pieces.
 
 Whole blocks, tenth bars and small pieces on a table.
 
-**Status:** review · **Lessons:** ma03, ma08
+**Status:** done · **Lessons:** ma03, ma08
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1772,7 +1772,7 @@ Whole blocks, tenth bars and small pieces on a table.
 
 A number like a box that opens into its parts.
 
-**Status:** ready · **Lessons:** ma03
+**Status:** drawing · **Lessons:** ma03
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1936,7 +1936,7 @@ A pencil with a ruler, and copies of it that are longer or shorter.
 
 A row of digits without a point, and a point that can stand between them.
 
-**Status:** ready · **Lessons:** ma25, ma27
+**Status:** drawing · **Lessons:** ma25, ma27
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2598,7 +2598,7 @@ Bar models: one or two long bars, to scale, with small pictures of the story.
 
 A balance with number weights on both sides.
 
-**Status:** ready · **Lessons:** ma10
+**Status:** drawing · **Lessons:** ma10
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2757,7 +2757,7 @@ Two or three piles of things. Each thing gets the same amount.
 
 Things that are put on trays, into buses, or shared among children.
 
-**Status:** review · **Lessons:** ma23, ma32
+**Status:** done · **Lessons:** ma23, ma32
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2856,7 +2856,7 @@ Two kinds of things that go into equal piles or teams.
 
 Loose balls in front of two goals and boxes with balls, and the maths line above.
 
-**Status:** review · **Lessons:** ma33, ma34
+**Status:** done · **Lessons:** ma33, ma34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2895,7 +2895,7 @@ Loose balls in front of two goals and boxes with balls, and the maths line above
 
 One child (drawn) beside one or two rulers.
 
-**Status:** ready · **Lessons:** ma28
+**Status:** drawing · **Lessons:** ma28
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2928,7 +2928,7 @@ One child (drawn) beside one or two rulers.
 
 A ladder of units, the biggest one at the top.
 
-**Status:** ready · **Lessons:** ma28
+**Status:** drawing · **Lessons:** ma28
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3003,7 +3003,7 @@ Bars of chocolate that are cut into equal pieces.
 
 A long bar that is filled with equal pieces.
 
-**Status:** review · **Lessons:** ma32
+**Status:** done · **Lessons:** ma32
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3087,7 +3087,7 @@ A long wire that is shared into equal parts.
 
 One or two factor trees made of blocks.
 
-**Status:** review · **Lessons:** ma13, ma14
+**Status:** done · **Lessons:** ma13, ma14
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3171,7 +3171,7 @@ Square tiles that form rectangles.
 
 Two rows of numbers.
 
-**Status:** review · **Lessons:** ma14, ma15
+**Status:** done · **Lessons:** ma14, ma15
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3320,7 +3320,7 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 
 A long rectangle: its area and one side are known, the other side is looked for.
 
-**Status:** review · **Lessons:** ma20
+**Status:** done · **Lessons:** ma20
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3374,7 +3374,7 @@ A long rectangle: its area and one side are known, the other side is looked for.
 
 Long multiplication on paper, two rows and a sum.
 
-**Status:** ready · **Lessons:** ma18
+**Status:** drawing · **Lessons:** ma18
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3421,7 +3421,7 @@ Long multiplication on paper, two rows and a sum.
 
 Long division on paper.
 
-**Status:** ready · **Lessons:** ma22, ma31
+**Status:** drawing · **Lessons:** ma22, ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3474,7 +3474,7 @@ Long division on paper.
 
 One or two squares of 10 by 10 small boxes. A whole square is 1.
 
-**Status:** ready · **Lessons:** ma03, ma26a
+**Status:** drawing · **Lessons:** ma03, ma26a
 
 | Setting | Usual value | Means |
 |---|---|---|
