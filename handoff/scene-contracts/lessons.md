@@ -660,6 +660,7 @@ Text S1-2 · M9, M10 · A4–5 · `sc12-joints/lesson.json` · scenes: `body-joi
 | go1 | He tries the joints of a player one by one. Elbow: one direction. Shoulder: around. | `body-joints` | `elbow` | `plain` → `toured` | `tour` |
 | go2 | The cushion fades away: the two bones touch and wear out. It comes back: they slide smoothly. | `joint-closeup` `{"joint": "knee"}` |  | `close` → `compared` | `wear` |
 | go3 | The body as a building: the bones are its frame. | `skeleton` |  | `standing` → `building` | `frame` |
+| go4 | Compare the flat elbow arc and round shoulder arc. He gently compares his own movements; knee and skull contrast from M9–10 and A4–5. | `body-joints` |  | `toured` |  |
 | use | (the new case) | `joint-closeup` `{"joint": "wrist"}` |  | `bent` → `close` after the right answer | `zoom` |
 | fresh | (one other case, only after a wrong answer) | `body-joints` `{"task": "keyboard"}` |  | `plain` → `used` after the right answer | `use` |
 
@@ -934,6 +935,8 @@ Text S6-1 · M65 · A37–38 · `sc61-growing-up/lesson.json` · scenes: `life-l
 | go3 | (goes with the words) | `life-line` `{"stage": "later"}` |  | `one` → `visited` | `visit` |
 | go4 | The line of one life ends in a new baby, and a second line starts. | `life-line` |  | `ordered` → `newline` | `next` |
 | go5 | A baby plant and a kitten join the line. | `life-line` |  | `ordered` → `three` | `others` |
+| go6 | Revisit the walking child; compare with infancy and reason about why stronger bones and muscles matter (M65, assessment A37–38). | `life-line` `{"stage": "childhood"}` |  | `one` → `visited` | `visit` |
+| go7 | The second life line starts beside the adults. Compare growth of one person with reproduction starting a new life (M65). | `life-line` |  | `newline` |  |
 | use | (the new case) | `life-line` `{"stage": "infancy", "words": false}` |  | `one` → `visited` after the right answer | `visit` |
 | fresh | (one other case, only after a wrong answer) | `life-line` `{"stage": "childhood", "words": false}` |  | `one` → `visited` after the right answer | `visit` |
 

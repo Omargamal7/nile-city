@@ -1,7 +1,7 @@
 # Words that the approved text does not have
 
 Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, which the explanations do not contain. Everything else in the lessons is the approved text, letter by letter.
-410 short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.
+411 short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.
 
 
 The owner approved these texts on 26 December, with ten changes. New or changed text must be approved by Dot as coordinator in its own validated content PR under the 05:09 Cairo delegation; animators do not perform it. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.
@@ -584,6 +584,7 @@ The owner approved these texts on 26 December, with ten changes. New or changed 
 | go3 | tap | Tap the reflector to turn it. |
 | use | wrong choice | 50 times |
 | use | wrong choice | 40 times |
+| use | hint | Multiply the eyepiece magnification by the objective magnification. |
 | fresh | right | 4×, the view is wide and bright |
 | fresh | wrong choice | 40×, everything looks bigger |
 

@@ -53,7 +53,7 @@ A bare arm from the side with bones, elbow and two muscles: the inner one (front
 
 One limb of a player, and a zoom into its joint: two bones and the cartilage between them.
 
-**Status:** ready · **Lessons:** sc12
+**Status:** done · **Lessons:** sc12
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -93,7 +93,7 @@ One limb of a player, and a zoom into its joint: two bones and the cartilage bet
 
 A whole player, front view, with the joints as points: shoulders, elbows, wrists, fingers, waist, knees, ankles.
 
-**Status:** ready · **Lessons:** sc12
+**Status:** done · **Lessons:** sc12
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -213,7 +213,7 @@ A player from the side with the backbone visible.
 
 Bodies or limbs side by side, each with bones, joints and muscles that can light up.
 
-**Status:** ready · **Lessons:** sc14
+**Status:** drawing · **Lessons:** sc14
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -260,7 +260,7 @@ Bodies or limbs side by side, each with bones, joints and muscles that can light
 
 A camel on soft desert sand, with a close view of one foot and of the hump.
 
-**Status:** ready · **Lessons:** sc14
+**Status:** drawing · **Lessons:** sc14
 
 | State | The complete picture |
 |---|---|
@@ -504,7 +504,7 @@ Wheat seeds in a jar in a dry Egyptian tomb.
 
 One or two young bean plants in pots on a sunny window or yard, with a ruler behind each.
 
-**Status:** ready · **Lessons:** sc41, sc42
+**Status:** review · **Lessons:** sc41, sc42
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -564,7 +564,7 @@ One or two young bean plants in pots on a sunny window or yard, with a ruler beh
 
 A field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients.
 
-**Status:** ready · **Lessons:** sc42
+**Status:** review · **Lessons:** sc42
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -799,7 +799,7 @@ A glass slide on a table, from the side.
 
 A school microscope from the side, and beside it the round view through it.
 
-**Status:** drawing · **Lessons:** sc52a
+**Status:** review · **Lessons:** sc52a
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -900,7 +900,7 @@ Left: the slide on the stage with two fingers on it. Right: the round view throu
 
 Five drawn pictures of one person: infancy, childhood, youth, adulthood, old age.
 
-**Status:** ready · **Lessons:** sc61
+**Status:** done · **Lessons:** sc61
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -950,7 +950,7 @@ Five drawn pictures of one person: infancy, childhood, youth, adulthood, old age
 
 A drawn family: mother, father, one child, or two pairs.
 
-**Status:** ready · **Lessons:** sc62
+**Status:** drawing · **Lessons:** sc62
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -997,7 +997,7 @@ A drawn family: mother, father, one child, or two pairs.
 
 A building on three pillars: food, sleep, exercise. A player lives in it.
 
-**Status:** ready · **Lessons:** sc63
+**Status:** drawing · **Lessons:** sc63
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1074,7 +1074,7 @@ A mother cat, her place, and her kittens.
 
 Animals on cards, and two groups: gives birth, lays eggs.
 
-**Status:** ready · **Lessons:** sc71, sc72, sc73
+**Status:** drawing · **Lessons:** sc71, sc72, sc73
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1391,7 +1391,7 @@ One or two skies over a pitch. A grid divides each sky into 8 equal parts.
 
 A pitch with a wide sky. A cloud moves from west (left) to east (right), with W and E at the edges.
 
-**Status:** drawing · **Lessons:** sc82
+**Status:** review · **Lessons:** sc82
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1450,7 +1450,7 @@ A pitch with a wide sky. A cloud moves from west (left) to east (right), with W 
 
 A satellite picture of Egypt from above, west on the left, with a small pitch on it. A small window shows the weather on the pitch.
 
-**Status:** drawing · **Lessons:** sc83
+**Status:** review · **Lessons:** sc83
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1988,7 +1988,7 @@ A row of digits without a point, and a point that can stand between them.
 
 A number line between two ends, and numbers that drop onto it.
 
-**Status:** ready · **Lessons:** ma04, ma05, ma06
+**Status:** drawing · **Lessons:** ma04, ma05, ma06
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2110,7 +2110,7 @@ A number line with one or two jumpers.
 
 Two numbers that slide to friendly numbers near them, and the quick answer.
 
-**Status:** review · **Lessons:** ma06, ma18, ma19, ma21, ma26b, ma27
+**Status:** done · **Lessons:** ma06, ma18, ma19, ma21, ma26b, ma27
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2191,7 +2191,7 @@ Two numbers that slide to friendly numbers near them, and the quick answer.
 
 Written maths, line under line, like on a board.
 
-**Status:** ready · **Lessons:** ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35
+**Status:** drawing · **Lessons:** ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2355,7 +2355,7 @@ Word blocks above, maths blocks below.
 
 One written equation with an empty box □.
 
-**Status:** ready · **Lessons:** ma05, ma11, ma21, ma22, ma31
+**Status:** drawing · **Lessons:** ma05, ma11, ma21, ma22, ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2754,7 +2754,7 @@ Two or three piles of things. Each thing gets the same amount.
 
 Things that are put on trays, into buses, or shared among children.
 
-**Status:** drawing · **Lessons:** ma23, ma32
+**Status:** review · **Lessons:** ma23, ma32
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2853,7 +2853,7 @@ Two kinds of things that go into equal piles or teams.
 
 Loose balls in front of two goals and boxes with balls, and the maths line above.
 
-**Status:** drawing · **Lessons:** ma33, ma34
+**Status:** review · **Lessons:** ma33, ma34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3000,7 +3000,7 @@ Bars of chocolate that are cut into equal pieces.
 
 A long bar that is filled with equal pieces.
 
-**Status:** drawing · **Lessons:** ma32
+**Status:** review · **Lessons:** ma32
 
 | Setting | Usual value | Means |
 |---|---|---|

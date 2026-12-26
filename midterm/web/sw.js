@@ -15,14 +15,34 @@ async function rightPage(cache){
  return head.includes('content="'+version+'"')?new Response(b,{headers:{'Content-Type':'text/html; charset=utf-8'}}):null
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- const page=await rightPage('default')||await rightPage('reload')
+ // The cached response can have good headers but an unreadable body after
+ // an offline interval. Retry from the server in that case as well.
+ const page=await rightPage('default').catch(()=>null)||await rightPage('reload')
  if(!page)throw Error('The new page is not there yet')
  const c=await caches.open(pageStore)
  await c.put(root,page)
  await c.addAll(small.map(x=>root+x))
  // An update brings only the recordings that are new. A first visit gets them afterwards, with a line that counts.
- const missing=await wanted()
- if(missing.length<sounds.length/2)await fetchSounds(missing)
+ let missing=await wanted()
+ const previous=(await caches.keys()).some(k=>k.startsWith('@OWN@page-')&&k!==pageStore)
+ if(missing.length<sounds.length/2){
+  // Do not abandon the update's small download on the first lost request.
+  // Keep a previous working page if the small update cannot finish. A first
+  // visit or a large download can still be completed later by the open page.
+  for(let attempt=0;missing.length&&attempt<4;attempt++){
+   const problem=await fetchSounds(missing)
+   if(problem!=='net')break
+   missing=await wanted()
+   if(missing.length&&attempt<3)await new Promise(ok=>setTimeout(ok,500*2**attempt))
+  }
+  // The already-deployed page may not know how to resume a failed update.
+  // Never replace it with a partly saved small update. The next update check
+  // retries; already fetched audio remains available, and the old page stays.
+  if(previous&&(await wanted()).length){
+   await caches.delete(pageStore)
+   throw Error('The new recordings are not saved yet')
+  }
+ }
  // A page that is open goes on as it is. The next time he opens the game it is the new one.
  await self.skipWaiting()
 })()))

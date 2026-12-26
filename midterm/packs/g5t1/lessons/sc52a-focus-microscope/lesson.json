@@ -14,9 +14,9 @@
   {"name": "go3", "tap": {"thing": "mirror", "ask": "Tap the reflector to turn it."}, "do": "light", "say": "Put it in a bright place, but never in direct sunlight."},
   {"name": "go4", "do": "crash", "say": "If you move it down while you look in, you can't see the glass. So move it away."},
   {"name": "go5", "do": "multiply", "say": "Eyepiece times objective. So it looks a hundred times bigger."},
-  {"name": "go6", "do": "both", "say": "First find it with low power. Then change to high power to see more.", "next": "Use it"},
-  {"name": "use", "set": {"objective": 40}, "at": "bench", "ask": "The eyepiece is 10× and the objective is 40×. How many times bigger does it look?", "choices": {"x400": "400 times", "x50": "50 times", "x40": "40 times"}, "look": "three", "right": "x400", "wrong": "Eyepiece times objective. So it looks a hundred times bigger.", "then": {"do": "multiply", "say": "10 × 40 = 400 times."}},
-  {"name": "fresh", "set": {"objective": 4}, "at": "bench", "ask": "You can choose a 4× or a 40× objective. Which one first, and why?", "choices": {"four": "4×, the view is wide and bright", "forty": "40×, everything looks bigger"}, "right": "four", "wrong": "First find it with low power. Then change to high power to see more.", "then": {"do": "low", "say": "4×. The view is wide and bright, so you find things easily."}}
+  {"name": "go6", "do": "both", "say": "First find it with low power. Then change to high power to see more detail.", "next": "Use it"},
+  {"name": "use", "set": {"objective": 40}, "at": "bench", "ask": "The eyepiece is 10× and the objective is 40×. How many times bigger does it look?", "choices": {"x400": "400 times", "x50": "50 times", "x40": "40 times"}, "look": "three", "right": "x400", "wrong": "Multiply the eyepiece magnification by the objective magnification.", "then": {"do": "multiply", "say": "10 × 40 = 400 times."}},
+  {"name": "fresh", "set": {"objective": 4}, "at": "bench", "ask": "You can choose a 4× or a 40× objective. Which one first, and why?", "choices": {"four": "4×, the view is wide and bright", "forty": "40×, everything looks bigger"}, "right": "four", "wrong": "First find it with low power. Then change to high power to see more detail.", "then": {"do": "low", "say": "4×. The view is wide and bright, so you find things easily."}}
  ],
  "later": {
   "ask": "Why do you move the lens away while you look in?",
