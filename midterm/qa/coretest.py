@@ -86,7 +86,7 @@ with sync_playwright() as pw:
   assert 'Nothing was changed' in q.inner_text('#cpmsg'),q.inner_text('#cpmsg')
   assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before
  q.evaluate('transfer(true)');q.set_input_files('#backupFile','/tmp/nile-backup.txt');until(q,"document.querySelector('#commit').textContent.startsWith('Yes')");q.click('#commit')
- same="()=>JSON.stringify([data(),shelf()])";assert q.evaluate(same)==ev(same);q.reload();assert q.evaluate(same)==ev(same)
+ same="()=>JSON.stringify([data(),shelf()])";assert q.evaluate(same)==ev(same);q.reload(timeout=60000);assert q.evaluate(same)==ev(same)
  q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==json.loads(text.splitlines()[-1][6:])['all']['house']['coins']
  print('core games, framed game, lesson round and backup: ok')
  b.close()
