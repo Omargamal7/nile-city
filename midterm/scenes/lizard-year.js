@@ -240,7 +240,7 @@ function thermometerArt(p){
 
 function dialBtnArt(){
  return '<g stroke="none">'+
-  '<rect x="4" y="4" width="84" height="160" rx="24" fill="#fef9c3" fill-opacity=".30" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="7 5"/>'+
+  '<rect x="4" y="4" width="84" height="166" rx="24" fill="#fef9c3" fill-opacity=".30" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="7 5"/>'+
  '</g>';
 }
 
@@ -574,7 +574,7 @@ scene('lizard-year',{
  set:{animal:'lizard'},
  things:['dial'],
  draw:(L,set)=>L.full(buildScene(P,set))+
-  L.piece('dial',svgWrap('0 0 92 168',dialBtnArt()),[502,145,92,168],{tap:'The thermometer',also:'disabled'}),
+  L.piece('dial',svgWrap('0 0 92 174',dialBtnArt()),[502,58,92,174],{tap:'The thermometer',also:'disabled'}),
  states:{
   empty:(L)=>applyState(L,'empty'),
   hot:(L)=>applyState(L,'hot'),
