@@ -742,10 +742,11 @@ Text S3-1 · M29, M33 · A17 · `sc31-inside-seed/lesson.json` · scenes: `bean`
 | guess | (the situation of the question) | `bean` |  | `closed` |  |
 | show1 | see Show | `bean` | `bean` | `closed` → `split` | `open` |
 | show2 | see Show | `bean` | `drop` | `split` → `starch` | `iodine` |
-| go1 | The bean sits in water overnight. The coat gets soft and comes off. | `bean` | `water` | `closed` → `soaked` | `soak` |
-| go2 | The embryo grows: one part goes down as a root, another goes up as a stem with leaves. | `bean` |  | `split` → `young` | `grow` |
-| go3 | The cotyledons get smaller while the plant gets bigger. | `bean` |  | `young` → `bigger` | `feed` |
-| go4 | (goes with the words) | `bean` |  | `closed` → `young` | `sprout` |
+| go0 | (goes with the words) | `bean` |  | `starch` |  |
+| go1 | Revisit the blue-black cotyledons after the test (Ministry M29; school Chapter 3 model answers). | `bean` | `water` | `closed` → `soaked` | `soak` |
+| go2 | The bean sits in water overnight. The coat gets soft and comes off. | `bean` |  | `split` → `young` | `grow` |
+| go3 | The embryo grows: one part goes down as a root, another goes up as a stem with leaves. | `bean` |  | `young` → `bigger` | `feed` |
+| go4 | The cotyledons get smaller while the plant gets bigger. | `bean` |  | `closed` → `young` | `sprout` |
 | use | (the new case) | `bean` `{"embryo": false}` |  | `split` → `young` after the right answer | `grow` |
 | fresh | (one other case, only after a wrong answer) | `bean` `{"on": "food"}` |  | `starch` |  |
 

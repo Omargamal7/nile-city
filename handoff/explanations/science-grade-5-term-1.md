@@ -113,10 +113,11 @@
 - **Show:** He opens a soaked bean. A tiny plant lights up: the embryo. The two big halves light up: the cotyledons. A drop of iodine turns them blue-black.
 - **Say:** “The embryo becomes the new plant. The cotyledons are full of starch, its food.”
 - **Go on:**
-  1. The bean sits in water overnight. The coat gets soft and comes off. → “First we soak it, so the coat gets soft. Then we can open it.”
-  2. The embryo grows: one part goes down as a root, another goes up as a stem with leaves. → “This tiny part becomes the roots, the stem and the leaves.”
-  3. The cotyledons get smaller while the plant gets bigger. → “The new plant has no leaves to make food yet. So it eats the starch first.”
-  4. → “When a seed sprouts, we call it germination.”
+  1. Revisit the blue-black cotyledons after the test (Ministry M29; school Chapter 3 model answers). → “Iodine turns blue-black when starch is present. This color is a test for starch, not for every kind of food.”
+  2. The bean sits in water overnight. The coat gets soft and comes off. → “First we soak it, so the coat gets soft. Then we can open it.”
+  3. The embryo grows: one part goes down as a root, another goes up as a stem with leaves. → “This tiny part becomes the roots, the stem and the leaves.”
+  4. The cotyledons get smaller while the plant gets bigger. → “The new plant has no leaves to make food yet. So it eats the starch first.”
+  5. → “When a seed sprouts, we call it germination.”
 - **Try:** A worm has eaten the tiny plant inside a bean. The two big halves are still there. Can it still become a plant? → No. The embryo is the part that becomes the new plant. The rest is only its food.
 - **Fresh:** You put iodine on a piece of food, and it turns blue-black. What is in the food? → Starch.
 - **Another day:** Name the two important parts inside a bean, and the job of each. → The embryo becomes the new plant. The cotyledons store its food.
