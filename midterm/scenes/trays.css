@@ -1,0 +1,2 @@
+.S-trays .piece[data-piece="tray"]{cursor:pointer}
+.S-trays .piece[data-piece="tray"]:not([disabled]):hover{filter:drop-shadow(0 0 8px rgba(126,244,200,.65))}
