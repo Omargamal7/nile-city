@@ -1,0 +1,7 @@
+.S-sky-eight svg{display:block;width:100%;height:100%;overflow:hidden}
+.S-sky-eight svg text{stroke:none;stroke-width:0;paint-order:normal}
+.S-sky-eight .s8-lbl{font-family:system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:.01em}
+.S-sky-eight .s8-num{font-family:system-ui,-apple-system,sans-serif;font-weight:900}
+.S-sky-eight .s8-piece-cloud{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;will-change:transform,opacity}
+.S-sky-eight .s8-piece-cloud:disabled{cursor:default;pointer-events:none}
+.S-sky-eight .s8-anim{will-change:opacity,transform}
