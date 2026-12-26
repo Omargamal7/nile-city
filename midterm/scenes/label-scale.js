@@ -47,12 +47,18 @@ function lsDefs(p){
  '</defs>';
 }
 
+function pillWidth(text,opts={}){
+ const raw=String(text??'');
+ const fs=opts.fs||14.5;
+ return Math.max(opts.minW||58,Math.min(opts.maxW||186,raw.length*fs*0.58+22));
+}
+
 // Pill label that sizes cleanly to any verbatim string (including long numbers) without clipping.
 function labelPill(cx,cy,text,opts={}){
  const raw=String(text??'');
  if(!raw)return '';
  const fs=opts.fs||14.5;
- const w=Math.max(opts.minW||58,Math.min(opts.maxW||186,raw.length*fs*0.58+22));
+ const w=pillWidth(raw,opts);
  const h=opts.h||26;
  const x=Math.max(12,Math.min(548-w,cx-w/2));
  const y=cy-h/2;
@@ -75,11 +81,11 @@ function lsMode(s){
 function itemGlyph(p,cx,baseY,w,h,color,look,idx){
  if(w<=0||h<=0){
   // Zero quantity: crisp dashed empty marker at baseY
-  return '<circle cx="'+cx+'" cy="'+(baseY-10)+'" r="5" fill="none" stroke="#85c4d6" stroke-width="1.6" stroke-dasharray="3 2"/>';
+  return '<circle cx="'+cx.toFixed(1)+'" cy="'+(baseY-10)+'" r="5" fill="none" stroke="#85c4d6" stroke-width="1.6" stroke-dasharray="3 2"/>';
  }
  if(look==='heron'){
   const sc=Math.max(.65,Math.min(1.15,h/56));
-  return '<g transform="translate('+cx+' '+(baseY-4)+') scale('+sc.toFixed(3)+')">'+
+  return '<g transform="translate('+cx.toFixed(1)+' '+(baseY-4)+') scale('+sc.toFixed(3)+')">'+
    '<path d="M-10 0L-6-18M6 0L4-18" stroke="#f0b76a" stroke-width="2.2" stroke-linecap="round"/>'+
    '<ellipse cx="-2" cy="-28" rx="20" ry="11" fill="#d9edf4" stroke="#7aa8ba" stroke-width="1.4"/>'+
    '<path d="M-18-30Q-26-26-22-22Q-12-22-4-26Z" fill="#9bc2d1"/>'+
@@ -89,12 +95,15 @@ function itemGlyph(p,cx,baseY,w,h,color,look,idx){
   '</g>';
  }
  if(look==='bandage'){
-  const bw=Math.max(26,w),bh=26,x=cx-bw/2,y=baseY-bh;
-  return '<rect x="'+x.toFixed(1)+'" y="'+(y+3)+'" width="'+bw.toFixed(1)+'" height="'+bh+'" rx="6" fill="#06121d" opacity=".45"/>'+
-   '<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+bw.toFixed(1)+'" height="'+bh+'" rx="6" fill="'+LS.url(p+'cloth')+'" stroke="#fff7eb" stroke-width="1.3"/>'+
-   '<ellipse cx="'+(x+8).toFixed(1)+'" cy="'+(y+bh/2)+'" rx="6" ry="'+(bh/2-1)+'" fill="#d5c6ac" stroke="#9e8c6e" stroke-width="1.1"/>'+
-   '<ellipse cx="'+(x+8).toFixed(1)+'" cy="'+(y+bh/2)+'" rx="2.4" ry="5" fill="#5e4f3c" opacity=".55"/>'+
-   '<path d="M'+(x+18).toFixed(1)+' '+(y+bh/2)+'H'+(x+bw-8).toFixed(1)+'" stroke="#e48772" stroke-width="1.6" stroke-dasharray="5 5" opacity=".75"/>';
+  // Strictly proportional length: zero additive floor so eye comparison is truthful.
+  const bw=w,bh=26,x=cx-bw/2,y=baseY-bh;
+  const rx=Math.min(6,bw*0.24),cxRoll=x+Math.min(8,bw*0.32);
+  const stitch=bw>22?'<path d="M'+(x+Math.min(18,bw*0.42)).toFixed(1)+' '+(y+bh/2)+'H'+(x+bw-Math.min(8,bw*0.18)).toFixed(1)+'" stroke="#e48772" stroke-width="1.6" stroke-dasharray="5 5" opacity=".75"/>':'';
+  return '<rect x="'+x.toFixed(1)+'" y="'+(y+3)+'" width="'+bw.toFixed(1)+'" height="'+bh+'" rx="'+Math.min(6,bw/2).toFixed(1)+'" fill="#06121d" opacity=".45"/>'+
+   '<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+bw.toFixed(1)+'" height="'+bh+'" rx="'+Math.min(6,bw/2).toFixed(1)+'" fill="'+LS.url(p+'cloth')+'" stroke="#fff7eb" stroke-width="1.3"/>'+
+   (bw>=12?'<ellipse cx="'+cxRoll.toFixed(1)+'" cy="'+(y+bh/2)+'" rx="'+rx.toFixed(1)+'" ry="'+(bh/2-1)+'" fill="#d5c6ac" stroke="#9e8c6e" stroke-width="1.1"/>'+
+    '<ellipse cx="'+cxRoll.toFixed(1)+'" cy="'+(y+bh/2)+'" rx="'+(rx*0.4).toFixed(1)+'" ry="5" fill="#5e4f3c" opacity=".55"/>':'')+
+   stitch;
  }
  // Default physical block / computer part / weight block
  const bw=Math.max(18,w),bh=Math.max(16,h),x=cx-bw/2,y=baseY-bh;
@@ -123,18 +132,25 @@ function scaleLayout(s){
  const angOf=b=>-125+Math.min(1,Math.max(0,b/scaleMax))*250;
  const limAng=lim?angOf(lim.base):null;
  const above=qtys.map(q=>lim?q.base>lim.base:false);
+ // Winner index: heaviest item exceeding limit (or -1 if none exceed limit -> pan empty & needle at zero)
+ let winIdx=-1,winBase=-1;
+ above.forEach((isAb,i)=>{if(isAb&&qtys[i].base>winBase){winBase=qtys[i].base;winIdx=i}});
  const slots=items.map((_,i)=>{
   const n=items.length;
   const sy=n<=3?58+i*76:42+i*56;
   return {x:428,y:sy};
  });
- return {items,to,qtys,lim,maxQ,scaleMax,multi,cx,dialY,r,panY,angOf,limAng,above,slots};
+ return {items,to,qtys,lim,maxQ,scaleMax,multi,cx,dialY,r,panY,angOf,limAng,above,winIdx,slots};
+}
+
+function panOffset(d,i){
+ const sl=d.slots[i];
+ return {dx:(d.cx-(sl.x-54)).toFixed(1)+'px',dy:(d.panY+2-(sl.y+18)).toFixed(1)+'px'};
 }
 
 function drawScaleBack(p,s){
  const d=scaleLayout(s);
  const {cx,dialY,r,panY}=d;
- // Scale base, stem, pan, and circular dial
  const ticks=Array.from({length:11},(_,i)=>{
   const deg=-125+i*25,rad=(deg-90)*Math.PI/180;
   const r1=r-10,r2=r-(i%5===0?20:15);
@@ -168,7 +184,6 @@ function drawScaleBack(p,s){
 
  const colors=['blue','gold','coral','mint'];
  if(!d.multi){
-  // Single item on the pan (e.g. 0.875 kg heron or 3.648 kg -> 3,648 g)
   const q=d.qtys[0],hasVal=q.base>0;
   const look=s.look==='heron'||s.items[0]==='0.875 kg'?'heron':s.look;
   const glyph=itemGlyph(p,cx,panY+2,hasVal?68:0,hasVal?54:0,'gold',look,0);
@@ -177,7 +192,6 @@ function drawScaleBack(p,s){
   return LB.board(p)+lsDefs(p)+scaleBody+LS.group('item0',glyph)+oldLbl+newLbl;
  }
 
- // Multi-item comparison against limit
  const cards=d.items.map((txt,i)=>{
   const sl=d.slots[i],q=d.qtys[i];
   const frac=d.maxQ>0?q.base/d.maxQ:0;
@@ -194,7 +208,7 @@ function drawScaleBack(p,s){
  return LB.board(p)+lsDefs(p)+scaleBody+cards;
 }
 
-// ==================== MODE B: REMOVE (whole container - items = rest) ====================
+// ==================== MODE B: REMOVE (whole container - items = rest, 1:1 area conservation) ====================
 function removeLayout(s){
  const wholeQ=parseQty(s.whole);
  const items=s.items.length?s.items:['320 mL','0.25 L'];
@@ -204,50 +218,71 @@ function removeLayout(s){
  const fracs=qtys.map(q=>Math.min(1,q.base/wBase));
  const takenSum=Math.min(1,fracs.reduce((a,b)=>a+b,0));
  const remFrac=Math.max(0,1-takenSum);
- return {wholeQ,items,to,qtys,wBase,fracs,takenSum,remFrac};
+ // Exact same inner width (104px) & vertical scale (inH=148px per whole) for big vessel and every poured-out cup.
+ const inX=56,inY=74,inW=104,inH=148;
+ const n=items.length;
+ const gap=n<=2?18:10;
+ const fillHs=fracs.map(f=>f*inH);
+ const cupHs=fillHs.map(fh=>fh>0?Math.max(14,fh+8):22);
+ const totalCupsH=cupHs.reduce((a,h)=>a+h,0)+gap*Math.max(0,n-1);
+ // Scale down slightly only if sum of items + gaps would exceed vertical bounds (keeps 1:1 scale between jar and cups).
+ const scaleFit=totalCupsH>188?188/totalCupsH:1;
+ const effInH=inH*scaleFit;
+ const effFillHs=fracs.map(f=>f*effInH);
+ const effCupHs=effFillHs.map(fh=>fh>0?Math.max(12,fh+8):22);
+ const effTotalH=effCupHs.reduce((a,h)=>a+h,0)+gap*Math.max(0,n-1);
+ let curY=Math.max(58,150-effTotalH/2);
+ const cups=items.map((_,i)=>{
+  const ch=effCupHs[i],fh=effFillHs[i],y=curY;
+  curY+=ch+gap;
+  return {x:232,y,w:inW+8,h:ch,inW,fillH:fh,ry:y+ch/2};
+ });
+ return {wholeQ,items,to,qtys,wBase,fracs,takenSum,remFrac,inX,inY:74+(inH-effInH),inW,inH:effInH,cups};
 }
 
 function drawRemoveBack(p,s){
  const d=removeLayout(s);
  const isRice=s.look==='rice';
  const fillGrad=isRice?LS.url(p+'rice'):LS.url(p+'juice');
- // Whole container at x:66..206, y:74..224 (inner fill height = 136px from y=82..218)
- const cx=136,inX=74,inY=82,inW=124,inH=136;
- const ticks=Array.from({length:5},(_,i)=>'<path d="M'+(inX+inW-16)+' '+(inY+i*(inH/4))+'h12" stroke="#d8f0f7" stroke-width="1.3" opacity=".5"/>').join('');
- const wholeLabel=labelPill(cx,48,s.whole,{fs:15,h:26,minW:74,accent:'#f3ae5b'});
+ const {inX,inY,inW,inH}=d;
+ const cx=inX+inW/2;
+ const ticks=Array.from({length:5},(_,i)=>'<path d="M'+(inX+inW-16)+' '+(inY+i*(inH/4)).toFixed(1)+'h12" stroke="#d8f0f7" stroke-width="1.3" opacity=".5"/>').join('');
+ const wholeLabel=labelPill(cx,44,s.whole,{fs:15,h:26,minW:74,accent:'#f3ae5b'});
  const vessel=
-  '<rect x="'+(inX-6)+'" y="'+(inY-8)+'" width="'+(inW+12)+'" height="'+(inH+16)+'" rx="14" fill="#0d2233" fill-opacity=".8" stroke="#9ad5e6" stroke-width="2"/>'+
+  '<rect x="'+(inX-6)+'" y="'+(inY-8).toFixed(1)+'" width="'+(inW+12)+'" height="'+(inH+16).toFixed(1)+'" rx="14" fill="#0d2233" fill-opacity=".8" stroke="#9ad5e6" stroke-width="2"/>'+
   LS.group('wholeFill',
-   '<rect x="'+inX+'" y="'+inY+'" width="'+inW+'" height="'+inH+'" rx="8" fill="'+fillGrad+'"/>',
-   'style="transform-origin:'+inX+'px '+(inY+inH)+'px"')+
+   '<rect x="'+inX+'" y="'+inY.toFixed(1)+'" width="'+inW+'" height="'+inH.toFixed(1)+'" rx="6" fill="'+fillGrad+'"/>',
+   'style="transform-origin:'+inX+'px '+(inY+inH).toFixed(1)+'px"')+
   ticks+
-  '<path d="M'+(inX+8)+' '+(inY+6)+'v'+(inH-12)+'" stroke="#fff" stroke-width="2.2" stroke-opacity=".22" stroke-linecap="round"/>';
+  '<path d="M'+(inX+8)+' '+(inY+6).toFixed(1)+'v'+(inH-12).toFixed(1)+'" stroke="#fff" stroke-width="2.2" stroke-opacity=".22" stroke-linecap="round"/>';
 
+ const restY=d.remFrac<0.2?inY+inH+28:Math.min(inY+inH-18,Math.max(inY+18,inY+inH-d.remFrac*inH/2));
  const restLabel=LS.group('totalPill',
-  labelPill(cx,inY+inH-Math.max(22,d.remFrac*inH/2),s.total,{fs:15,h:26,minW:78,lit:true}),
+  labelPill(cx,restY,s.total,{fs:15,h:26,minW:78,lit:true}),
   'style="opacity:0"');
 
- // Taken-out item cups/scoops on the right (x: 274..524)
- const n=d.items.length;
- const cups=d.items.map((txt,i)=>{
-  const ry=n<=2?102+i*98:74+i*68;
-  const cupW=62,cupH=Math.max(22,Math.min(54,18+d.fracs[i]*78));
-  const cupX=318,cupY=ry-cupH/2+6;
+ const cupsSvg=d.items.map((txt,i)=>{
+  const c=d.cups[i];
   const arrow=LS.group('takeArrow'+i,
-   '<path d="M222 '+ry+'h48M264 '+(ry-5)+'l6 5-6 5" fill="none" stroke="#85e7f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+   '<path d="M174 '+c.ry.toFixed(1)+'h46M214 '+(c.ry-5).toFixed(1)+'l6 5-6 5" fill="none" stroke="#85e7f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
    'style="opacity:0"');
-  const cupFill=LS.group('cupFill'+i,
-   '<rect x="'+(cupX+4)+'" y="'+(cupY+4)+'" width="'+(cupW-8)+'" height="'+(cupH-8)+'" rx="5" fill="'+fillGrad+'"/>',
-   'style="opacity:0;transform-origin:'+(cupX+cupW/2)+'px '+(cupY+cupH-4)+'px"');
+  const fillY=c.y+c.h-4-c.fillH;
+  const cupFill=c.fillH>0
+   ?LS.group('cupFill'+i,
+     '<rect x="'+(c.x+4)+'" y="'+fillY.toFixed(1)+'" width="'+c.inW+'" height="'+c.fillH.toFixed(1)+'" rx="4" fill="'+fillGrad+'"/>',
+     'style="opacity:0;transform-origin:'+(c.x+c.w/2)+'px '+(c.y+c.h-4).toFixed(1)+'px"')
+   :LS.group('cupFill'+i,
+     '<circle cx="'+(c.x+c.w/2)+'" cy="'+c.ry.toFixed(1)+'" r="4.5" fill="none" stroke="#85c4d6" stroke-width="1.4" stroke-dasharray="3 2"/>',
+     'style="opacity:0;transform-origin:'+(c.x+c.w/2)+'px '+c.ry.toFixed(1)+'px"');
   const cupBody=LS.group('cup'+i,
-   '<rect x="'+cupX+'" y="'+cupY+'" width="'+cupW+'" height="'+cupH+'" rx="8" fill="#0d2233" fill-opacity=".72" stroke="#9ad5e6" stroke-width="1.6"/>'+cupFill,
+   '<rect x="'+c.x+'" y="'+c.y.toFixed(1)+'" width="'+c.w+'" height="'+c.h.toFixed(1)+'" rx="8" fill="#0d2233" fill-opacity=".72" stroke="#9ad5e6" stroke-width="1.6"/>'+cupFill,
    'style="transform-box:fill-box;transform-origin:center"');
-  const lblOld=LS.group('lblOld'+i,labelPill(452,ry,txt,{fs:14,h:26,minW:82}),'style="transform-box:fill-box;transform-origin:center"');
-  const lblNew=LS.group('lblNew'+i,labelPill(452,ry,d.to[i]||txt,{fs:14,h:26,minW:82,lit:true}),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
+  const lblOld=LS.group('lblOld'+i,labelPill(452,c.ry,txt,{fs:14,h:26,minW:82}),'style="transform-box:fill-box;transform-origin:center"');
+  const lblNew=LS.group('lblNew'+i,labelPill(452,c.ry,d.to[i]||txt,{fs:14,h:26,minW:82,lit:true}),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
   return arrow+cupBody+lblOld+lblNew;
  }).join('');
 
- return LB.board(p)+lsDefs(p)+wholeLabel+vessel+restLabel+cups;
+ return LB.board(p)+lsDefs(p)+wholeLabel+vessel+restLabel+cupsSvg;
 }
 
 // ==================== MODE C: TABLE / STACK (multi-item relabel & stack) ====================
@@ -257,29 +292,42 @@ function tableLayout(s){
  const qtys=items.map(parseQty);
  const n=items.length;
  const maxQ=Math.max(...qtys.map(q=>q.base),1);
+ const sumQ=qtys.reduce((a,q)=>a+q.base,0)||1;
  const isBandage=s.look==='bandage';
- // Spread X positions across table (x: 42..518)
  const spanW=460,slotW=spanW/n;
  const spreadX=items.map((_,i)=>50+slotW*(i+.5));
- // Physical widths & heights strictly monotonic with true base-unit value
+ const gap=6;
+ // For lengths (bandage), width is strictly proportional to base value (0 additive constant).
+ const maxLenW=Math.max(24,Math.min(slotW-18,(460-gap*(n-1))*(maxQ/Math.max(sumQ,maxQ))));
  const dims=qtys.map(q=>{
   if(q.base<=0)return {w:0,h:0};
   const r=q.base/maxQ;
-  if(isBandage)return {w:Math.round(52+r*112),h:26};
+  if(isBandage)return {w:+(r*maxLenW).toFixed(1),h:26};
   const maxW=Math.min(84,slotW-20);
   return {w:Math.round(22+Math.pow(r,.55)*(maxW-22)),h:Math.round(20+Math.pow(r,.55)*58)};
  });
  // Stacked target X positions (docked neatly side-by-side centered at 280)
- const gap=6;
- const totalDockW=dims.reduce((a,d)=>a+Math.max(18,d.w),0)+gap*(n-1);
+ const totalDockW=dims.reduce((a,d)=>a+(isBandage?Math.max(6,d.w):Math.max(18,d.w)),0)+gap*(n-1);
  let curX=280-totalDockW/2;
  const stackX=dims.map(d=>{
-  const bw=Math.max(18,d.w);
+  const bw=isBandage?Math.max(6,d.w):Math.max(18,d.w);
   const cx=curX+bw/2;
   curX+=bw+gap;
   return cx;
  });
- return {items,to,qtys,n,dims,spreadX,stackX,dockLeft:280-totalDockW/2,dockRight:280+totalDockW/2};
+ // Label positions travel WITH each object; stagger Y slightly only if adjacent pills would overlap when stacked.
+ const pillOpts={fs:n>=4?13:14.5,h:26,minW:n>=4?64:78,maxW:n>=4?106:160};
+ const pillWs=items.map((txt,i)=>Math.max(pillWidth(txt,pillOpts),pillWidth(to[i]||txt,pillOpts)));
+ const spreadY=232;
+ let needStagger=false;
+ for(let i=1;i<n;i++){
+  if(stackX[i]-stackX[i-1]<(pillWs[i-1]+pillWs[i])/2+6){needStagger=true;break}
+ }
+ const stackLblX=stackX.map((sx,i)=>Math.max(12+pillWs[i]/2,Math.min(548-pillWs[i]/2,sx)));
+ const stackLblY=items.map((_,i)=>needStagger?(i%2===0?224:258):spreadY);
+ const lblDx=stackLblX.map((lx,i)=>lx-spreadX[i]);
+ const lblDy=stackLblY.map(ly=>ly-spreadY);
+ return {items,to,qtys,n,dims,spreadX,stackX,spreadY,lblDx,lblDy,pillOpts,dockLeft:280-totalDockW/2,dockRight:280+totalDockW/2};
 }
 
 function drawTableBack(p,s){
@@ -294,8 +342,8 @@ function drawTableBack(p,s){
  const objs=d.items.map((txt,i)=>{
   const cx=d.spreadX[i],dim=d.dims[i];
   const glyph=itemGlyph(p,cx,tableY,dim.w,dim.h,colors[i%4],s.look,i);
-  const lblOld=LS.group('lblOld'+i,labelPill(cx,236,txt,{fs:d.n>=4?13:14.5,h:26,minW:d.n>=4?64:78,maxW:d.n>=4?106:160}),'style="transform-box:fill-box;transform-origin:center"');
-  const lblNew=LS.group('lblNew'+i,labelPill(cx,236,d.to[i]||txt,{fs:d.n>=4?13:14.5,h:26,minW:d.n>=4?64:78,maxW:d.n>=4?106:160,lit:true}),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
+  const lblOld=LS.group('lblOld'+i,labelPill(cx,d.spreadY,txt,d.pillOpts),'style="transform-box:fill-box;transform-origin:center"');
+  const lblNew=LS.group('lblNew'+i,labelPill(cx,d.spreadY,d.to[i]||txt,{...d.pillOpts,lit:true}),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
   return LS.group('item'+i,glyph,'style="transform-box:fill-box;transform-origin:center"')+
    LS.group('lblWrap'+i,lblOld+lblNew,'style="transform-box:fill-box;transform-origin:center"');
  }).join('');
@@ -327,16 +375,17 @@ function applyLsState(L,s,stateName){
    LS.opacity(L,'lblNew0',isRel?1:0);LS.scale(L,'lblNew0','scaleY(1)');
    return;
   }
-  // Multi-item comparison
-  let endAng=-125;
-  if(isComp){
-   const litIdx=d.above.findIndex(Boolean);
-   const idx=litIdx>=0?litIdx:d.items.length-1;
-   endAng=d.angOf(d.qtys[idx].base);
-  }
+  // Multi-item comparison: needle shows a weight ONLY when that exact item lies on the pan.
+  const onPanIdx=isComp?d.winIdx:-1;
+  const endAng=onPanIdx>=0?d.angOf(d.qtys[onPanIdx].base):-125;
   LS.scale(L,'needle','rotate('+endAng.toFixed(1)+'deg)');
   d.items.forEach((_,i)=>{
-   LS.scale(L,'item'+i,'translate(0px,0px)');
+   if(i===onPanIdx){
+    const off=panOffset(d,i);
+    LS.scale(L,'item'+i,'translate('+off.dx+','+off.dy+')');
+   }else{
+    LS.scale(L,'item'+i,'translate(0px,0px)');
+   }
    LS.opacity(L,'lit'+i,isComp&&d.above[i]?1:0);
    LS.opacity(L,'lblOld'+i,isRel?0:1);LS.scale(L,'lblOld'+i,'scaleY(1)');
    LS.opacity(L,'lblNew'+i,isRel?1:0);LS.scale(L,'lblNew'+i,'scaleY(1)');
@@ -359,13 +408,14 @@ function applyLsState(L,s,stateName){
   return;
  }
 
- // table / stack
+ // table / stack: labels travel with their objects
  const d=tableLayout(s);
  LS.opacity(L,'totalPill',isStacked&&s.total?1:0);
  d.items.forEach((_,i)=>{
   const dx=isStacked?(d.stackX[i]-d.spreadX[i]):0;
+  const ldx=isStacked?d.lblDx[i]:0,ldy=isStacked?d.lblDy[i]:0;
   LS.scale(L,'item'+i,'translate('+dx.toFixed(1)+'px,0px)');
-  LS.scale(L,'lblWrap'+i,'translate(0px,0px)');
+  LS.scale(L,'lblWrap'+i,'translate('+ldx.toFixed(1)+'px,'+ldy.toFixed(1)+'px)');
   LS.opacity(L,'lblOld'+i,isRel?0:1);LS.scale(L,'lblOld'+i,'scaleY(1)');
   LS.opacity(L,'lblNew'+i,isRel?1:0);LS.scale(L,'lblNew'+i,'scaleY(1)');
  });
@@ -376,38 +426,68 @@ function playWeigh(L,s,ms){
  const mode=lsMode(s),moves=[];
  if(mode!=='scale')return moves;
  const d=scaleLayout(s);
- if(LS.find(L,'limMark'))moves.push(LS.key(L,'limMark',lTimed([[0,{opacity:0}],[.04,{opacity:0}],[.12,{opacity:1}],[1,{opacity:1}]]),0,ms));
+ if(LS.find(L,'limMark'))moves.push(LS.key(L,'limMark',lTimed([[0,{opacity:0}],[.03,{opacity:0}],[.08,{opacity:1}],[1,{opacity:1}]]),0,ms));
  if(!d.multi){
   const ang=d.angOf(d.qtys[0].base).toFixed(1)+'deg';
-  moves.push(LS.key(L,'needle',lTimed([[0,{transform:'rotate(-125deg)'}],[.45,{transform:'rotate('+ang+')'}],[1,{transform:'rotate('+ang+')'}]]),0,ms));
+  moves.push(LS.key(L,'needle',lTimed([[0,{transform:'rotate(-125deg)'}],[.1,{transform:'rotate(-125deg)'}],[.45,{transform:'rotate('+ang+')'}],[1,{transform:'rotate('+ang+')'}]]),0,ms));
   return moves;
  }
- const n=d.items.length,slot=0.76/n;
- const needleF=[[0,{transform:'rotate(-125deg)'}],[.08,{transform:'rotate(-125deg)'}]];
+ const n=d.items.length;
+ const needReturn=d.winIdx>=0&&d.winIdx!==n-1;
+ const span=needReturn?0.72:0.86;
+ const slot=span/n;
+ const needleF=[[0,{transform:'rotate(-125deg)'}],[.06,{transform:'rotate(-125deg)'}]];
+
  d.items.forEach((_,i)=>{
-  const t0=0.10+i*slot,tIn=t0+slot*.28,tHold=t0+slot*.64,tOut=t0+slot*.92;
-  const sl=d.slots[i];
-  const dx=(d.cx-(sl.x-54)).toFixed(1)+'px',dy=(d.panY+2-(sl.y+18)).toFixed(1)+'px';
-  moves.push(LS.key(L,'item'+i,lTimed([
-   [0,{transform:'translate(0px,0px)'}],
-   [t0,{transform:'translate(0px,0px)'}],
-   [tIn,{transform:'translate('+dx+','+dy+')'}],
-   [tHold,{transform:'translate('+dx+','+dy+')'}],
-   [tOut,{transform:'translate(0px,0px)'}],
-   [1,{transform:'translate(0px,0px)'}]
-  ]),0,ms));
+  const t0=0.06+i*slot;
+  const tLand=t0+slot*.20;
+  const tNeedleUp=t0+slot*.30;
+  const stayAtEnd=i===n-1&&d.winIdx===n-1;
+  const tHoldEnd=stayAtEnd?0.98:t0+slot*.78;
+  const tNeedleZero=t0+slot*.82;
+  const tBack=t0+slot*.95;
+  const off=panOffset(d,i);
+  const onPan='translate('+off.dx+','+off.dy+')';
+  const atHome='translate(0px,0px)';
+
+  const itemF=[[0,{transform:atHome}],[t0,{transform:atHome}],[tLand,{transform:onPan}],[tHoldEnd,{transform:onPan}]];
+  if(stayAtEnd){
+   itemF.push([1,{transform:onPan}]);
+  }else{
+   itemF.push([tBack,{transform:atHome}]);
+   if(needReturn&&i===d.winIdx){
+    itemF.push([0.81,{transform:atHome}]);
+    itemF.push([0.88,{transform:onPan}]);
+    itemF.push([1,{transform:onPan}]);
+   }else{
+    itemF.push([1,{transform:atHome}]);
+   }
+  }
+  moves.push(LS.key(L,'item'+i,lTimed(itemF),0,ms));
+
   const ang=d.angOf(d.qtys[i].base).toFixed(1)+'deg';
-  needleF.push([t0+slot*.12,{transform:'rotate(-125deg)'}]);
-  needleF.push([tIn+slot*.1,{transform:'rotate('+ang+')'}]);
-  needleF.push([tHold,{transform:'rotate('+ang+')'}]);
+  needleF.push([tLand,{transform:'rotate(-125deg)'}]);
+  needleF.push([tNeedleUp,{transform:'rotate('+ang+')'}]);
+  needleF.push([tHoldEnd,{transform:'rotate('+ang+')'}]);
+  if(!stayAtEnd){
+   needleF.push([tNeedleZero,{transform:'rotate(-125deg)'}]);
+  }
   if(d.above[i]){
-   moves.push(LS.key(L,'lit'+i,lTimed([[0,{opacity:0}],[tIn+slot*.08,{opacity:0}],[tIn+slot*.22,{opacity:1}],[1,{opacity:1}]]),0,ms));
+   moves.push(LS.key(L,'lit'+i,lTimed([[0,{opacity:0}],[tNeedleUp,{opacity:0}],[tNeedleUp+.04,{opacity:1}],[1,{opacity:1}]]),0,ms));
   }
  });
- const litIdx=d.above.findIndex(Boolean);
- const endAng=d.angOf(d.qtys[litIdx>=0?litIdx:n-1].base).toFixed(1)+'deg';
- needleF.push([.92,{transform:'rotate('+endAng+')'}]);
- needleF.push([1,{transform:'rotate('+endAng+')'}]);
+
+ if(needReturn){
+  const winAng=d.angOf(d.qtys[d.winIdx].base).toFixed(1)+'deg';
+  needleF.push([0.88,{transform:'rotate(-125deg)'}]);
+  needleF.push([0.93,{transform:'rotate('+winAng+')'}]);
+  needleF.push([1,{transform:'rotate('+winAng+')'}]);
+ }else if(d.winIdx>=0){
+  const winAng=d.angOf(d.qtys[d.winIdx].base).toFixed(1)+'deg';
+  needleF.push([1,{transform:'rotate('+winAng+')'}]);
+ }else{
+  needleF.push([1,{transform:'rotate(-125deg)'}]);
+ }
  moves.push(LS.key(L,'needle',lTimed(needleF),0,ms));
  return moves;
 }
@@ -443,11 +523,18 @@ function playStack(L,s,ms){
  const d=tableLayout(s);
  d.items.forEach((_,i)=>{
   const dx=(d.stackX[i]-d.spreadX[i]).toFixed(1)+'px';
+  const ldx=d.lblDx[i].toFixed(1)+'px',ldy=d.lblDy[i].toFixed(1)+'px';
   moves.push(LS.key(L,'item'+i,lTimed([
    [0,{transform:'translate(0px,0px)'}],
    [.12,{transform:'translate(0px,0px)'}],
    [.68,{transform:'translate('+dx+',0px)'}],
    [1,{transform:'translate('+dx+',0px)'}]
+  ]),0,ms));
+  moves.push(LS.key(L,'lblWrap'+i,lTimed([
+   [0,{transform:'translate(0px,0px)'}],
+   [.12,{transform:'translate(0px,0px)'}],
+   [.68,{transform:'translate('+ldx+','+ldy+')'}],
+   [1,{transform:'translate('+ldx+','+ldy+')'}]
   ]),0,ms));
  });
  if(s.total){
@@ -464,11 +551,18 @@ function playRun(L,s,ms){
   const d=tableLayout(s);
   d.items.forEach((_,i)=>{
    const dx=(d.stackX[i]-d.spreadX[i]).toFixed(1)+'px';
+   const ldx=d.lblDx[i].toFixed(1)+'px',ldy=d.lblDy[i].toFixed(1)+'px';
    moves.push(LS.key(L,'item'+i,lTimed([
     [0,{transform:'translate(0px,0px)'}],
     [.50,{transform:'translate(0px,0px)'}],
     [.78,{transform:'translate('+dx+',0px)'}],
     [1,{transform:'translate('+dx+',0px)'}]
+   ]),0,ms));
+   moves.push(LS.key(L,'lblWrap'+i,lTimed([
+    [0,{transform:'translate(0px,0px)'}],
+    [.50,{transform:'translate(0px,0px)'}],
+    [.78,{transform:'translate('+ldx+','+ldy+')'}],
+    [1,{transform:'translate('+ldx+','+ldy+')'}]
    ]),0,ms));
   });
   if(s.total){
@@ -528,14 +622,13 @@ scene('label-scale',{
  draw:(L,s)=>{
   const mode=lsMode(s);
   const back=mode==='remove'?drawRemoveBack(LP,s):mode==='scale'?drawScaleBack(LP,s):drawTableBack(LP,s);
-  // Generous tap hit-box aligned to where the labels sit in each layout
   const box=mode==='remove'?[452,64,156,190]:mode==='scale'&&s.items.length>1?[466,26,132,204]:[280,206,480,86];
   return L.full('<g stroke="none">'+back+'</g>')+
    L.piece('labels',LB.svg('<rect width="'+box[2]+'" height="'+box[3]+'" fill="none"/>','0 0 '+box[2]+' '+box[3]),box,{tap:'The labels',also:'disabled'});
  },
  states:Object.fromEntries(['weighed','compared','relabelled','stacked','rest'].map(k=>[k,(L,s)=>applyLsState(L,s,k)])),
  moves:{
-  weigh:{from:'weighed',to:'compared',ms:4200,play:(L,s)=>playWeigh(L,s,4200)},
+  weigh:{from:'weighed',to:'compared',ms:6400,play:(L,s)=>playWeigh(L,s,6400)},
   relabel:{from:'weighed',to:'relabelled',ms:3800,play:(L,s)=>playRelabel(L,s,3800)},
   stack:{from:'relabelled',to:'stacked',ms:3000,play:(L,s)=>playStack(L,s,3000)},
   run:{from:'weighed',to:'stacked',ms:5600,play:(L,s)=>playRun(L,s,5600)},
