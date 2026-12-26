@@ -11,10 +11,30 @@ port = int(os.environ.get('PORT2', 3178))
 
 lost = set()
 update_losses = {}
+page_losses = 0
 update_failures = {'/a/newrecording.mp3': 3, '/a/edge-retry.mp3': 4, '/a/edge-fresh-a.mp3': 1}
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def end_headers(self):
+        # Only the tiny regression fixture needs deterministic networking
+        # for the default page request; the full website uses normal caching.
+        if Path(self.directory).name.startswith('edge-') and self.path=='/':
+            self.send_header('Cache-Control','no-store')
+        super().end_headers()
     def do_GET(self):
+        global page_losses
+        if self.path=='/' and Path(self.directory).name=='edge-two' and not page_losses and self.headers.get('Sec-Fetch-Mode')!='navigate':
+            # HTTP headers succeed, but the page body is interrupted. The
+            # default rightPage attempt must fall back to a real reload.
+            page_losses += 1
+            data=(Path(self.directory)/'index.html').read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type','text/html')
+            self.send_header('Content-Length',str(len(data)))
+            self.end_headers()
+            self.wfile.write(data[:100])
+            self.close_connection=True
+            return
         if update_losses.get(self.path, 0) < update_failures.get(self.path, 0):
             update_losses[self.path] = update_losses.get(self.path, 0) + 1
             self.send_error(503, 'temporary loss during update')
@@ -166,6 +186,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     g.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update()).catch(()=>{})")
     end=time.time()+20000/1000
     while update_losses.get('/a/edge-retry.mp3',0)<4 and time.time()<end: time.sleep(.1)
+    assert page_losses==1, 'page-body interruption was not exercised'
     assert update_losses.get('/a/edge-retry.mp3')==4
     until("navigator.serviceWorker.getRegistration().then(async r=>!r.installing&&!r.waiting&&(await caches.keys()).includes('nile-page-edge-one')&&!(await caches.keys()).includes('nile-page-edge-two'))",20000)
     assert version()=='edge-one'
@@ -183,7 +204,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     until("webVersion==='edge-two'&&web.left===0",20000)
     stop(s);g.goto(url)
     assert version()=='edge-two'
-    print('ok  failed small update kept old offline version; later update recovered')
+    print('ok  interrupted page body retried; failed small audio update kept old offline version; later update recovered')
     # Two thirds of the sounds are new, so install doesn't prefetch them.
     # The fixed old page must refill under the new worker without reloading.
     edge(e3,'edge-three',['edge-fresh-a','edge-fresh-b',names[2]])

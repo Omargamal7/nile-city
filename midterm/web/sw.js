@@ -15,7 +15,9 @@ async function rightPage(cache){
  return head.includes('content="'+version+'"')?new Response(b,{headers:{'Content-Type':'text/html; charset=utf-8'}}):null
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- const page=await rightPage('default')||await rightPage('reload')
+ // The cached response can have good headers but an unreadable body after
+ // an offline interval. Retry from the server in that case as well.
+ const page=await rightPage('default').catch(()=>null)||await rightPage('reload')
  if(!page)throw Error('The new page is not there yet')
  const c=await caches.open(pageStore)
  await c.put(root,page)
