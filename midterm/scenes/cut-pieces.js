@@ -34,23 +34,45 @@ function cpLayout(set){
  else if(into===1000)divLine=bars+' ÷ 0.001 = '+cpFmt(total);
  else divLine=bars+' × '+cpFmt(into)+' = '+cpFmt(total);
 
- const barX=30,barW=320;
+ // Bars fit strictly below the header (y=12..46) inside y=[56..286] (230px height),
+ // with count pills placed to the right of the bars so no piece is covered.
+ const barX=24,barW=284;
  const countForLayout=Math.max(1,bars);
- const gap=bars>=4?14:22;
- const barH=bars<=1?78:(bars===2?72:(bars===3?56:40));
+ const gap=bars<=2?20:(bars===3?14:(bars===4?10:8));
+ const availH=226;
+ const maxBarH=Math.floor((availH-gap*(countForLayout-1))/countForLayout);
+ const prefH=bars<=1?78:(bars===2?72:(bars===3?56:44));
+ const barH=Math.max(28,Math.min(prefH,maxBarH));
  const stackH=countForLayout*barH+(countForLayout-1)*gap;
- const startY=Math.round(162-stackH/2);
+ const startY=Math.max(56,Math.round(172-stackH/2));
 
  const barList=[];
  for(let b=0;b<bars;b++){
   barList.push({b,x:barX,y:startY+b*(barH+gap),w:barW,h:barH});
  }
 
- const drawCols=into<=20?into:10;
- const perCol=into<=20?1:(into/10);
- const isGrouped=into>20;
+ // Draw exact equal divisions up to 25; above 25, use truthful factor grouping (never wrong sub-tick count).
+ let drawCols=into,subTicks=0,isGrouped=false,groupLabel='';
+ if(into>25){
+  isGrouped=true;
+  if(into%10===0){
+   drawCols=10;
+   const per=into/10;
+   subTicks=per<=10?per:0;
+   groupLabel='10 × '+cpFmt(per);
+  }else if(into%5===0){
+   drawCols=5;
+   const per=into/5;
+   subTicks=per<=10?per:0;
+   groupLabel='5 × '+cpFmt(per);
+  }else{
+   drawCols=10;
+   subTicks=0;
+   groupLabel=cpFmt(into)+' equal';
+  }
+ }
 
- return {bars,into,total,twinStr,divLine,barX,barW,barH,barList,drawCols,perCol,isGrouped};
+ return {bars,into,total,twinStr,divLine,barX,barW,barH,barList,drawCols,subTicks,isGrouped,groupLabel};
 }
 
 function cpDefs(p){
@@ -71,42 +93,54 @@ function cpMarkup(set,p,state){
  const hdrText=d.bars===1?'1 bar':(d.bars+' bars');
  let out=cpDefs(p)+
   '<rect x="0" y="0" width="560" height="300" fill="url(#'+p+'bg)"/>'+
-  '<rect x="30" y="14" width="136" height="34" rx="17" fill="#163549" stroke="#5ea7c9" stroke-width="1.6"/>'+
-  '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="98" y="38" text-anchor="middle" font-size="21" fill="#e9f7ff">'+cpEsc(hdrText)+'</text>';
+  '<rect x="24" y="12" width="136" height="34" rx="17" fill="#163549" stroke="#5ea7c9" stroke-width="1.6"/>'+
+  '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="92" y="36" text-anchor="middle" font-size="21" fill="#e9f7ff">'+cpEsc(hdrText)+'</text>';
+
+ if(d.isGrouped){
+  out+='<g id="cpGroupNote" style="opacity:'+(isPieces?1:0)+'">'+
+   '<rect x="172" y="12" width="136" height="34" rx="17" fill="#17384d" stroke="#ffd98a" stroke-width="1.5"/>'+
+   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="240" y="36" text-anchor="middle" font-size="21" fill="#ffe7a6">'+cpEsc(d.groupLabel)+'</text>'+
+  '</g>';
+ }
 
  if(d.bars===0){
-  out+='<rect x="30" y="114" width="320" height="72" rx="12" fill="#102534" stroke="#537c94" stroke-width="2" stroke-dasharray="8 5"/>'+
-   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="190" y="158" text-anchor="middle" font-size="22" fill="#9bc2d6">0 bars</text>';
+  out+='<rect x="24" y="118" width="284" height="72" rx="12" fill="#102534" stroke="#537c94" stroke-width="2" stroke-dasharray="8 5"/>'+
+   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="166" y="162" text-anchor="middle" font-size="22" fill="#9bc2d6">0 bars</text>';
  }else{
   let wholeSvg='';
   d.barList.forEach(br=>{
+   const wFs=br.h<=36?21:22;
    wholeSvg+='<g id="cpWhole'+br.b+'" style="opacity:'+(isPieces?0:1)+'">'+
-    '<rect x="'+br.x+'" y="'+br.y+'" width="'+br.w+'" height="'+br.h+'" rx="10" fill="url(#'+p+'choc)" stroke="#f0c592" stroke-width="2.2"/>'+
-    '<rect x="'+(br.x+8)+'" y="'+(br.y+8)+'" width="'+(br.w-16)+'" height="'+(br.h-16)+'" rx="6" fill="none" stroke="#c78a57" stroke-width="1.4" opacity="0.55"/>'+
-    '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(br.x+br.w/2)+'" y="'+(br.y+br.h/2+8)+'" text-anchor="middle" font-size="22" fill="#fff2de">1 whole</text>'+
+    '<rect x="'+br.x+'" y="'+br.y+'" width="'+br.w+'" height="'+br.h+'" rx="9" fill="url(#'+p+'choc)" stroke="#f0c592" stroke-width="2"/>'+
+    (br.h>=42?'<rect x="'+(br.x+7)+'" y="'+(br.y+7)+'" width="'+(br.w-14)+'" height="'+(br.h-14)+'" rx="5" fill="none" stroke="#c78a57" stroke-width="1.3" opacity="0.55"/>':'')+
+    '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(br.x+br.w/2)+'" y="'+(br.y+br.h/2+7)+'" text-anchor="middle" font-size="'+wFs+'" fill="#fff2de">1 whole</text>'+
    '</g>';
   });
 
   let piecesSvg='';
-  const pieceGap=d.drawCols<=12?3:2;
+  const pieceGap=d.drawCols<=12?3:(d.drawCols<=20?2:1.2);
   const segW=(d.barW-pieceGap*(d.drawCols-1))/d.drawCols;
+  const rx=segW>=8?3:1.5;
   d.barList.forEach(br=>{
    let segs='';
    for(let c=0;c<d.drawCols;c++){
     const sx=br.x+c*(segW+pieceGap);
-    segs+='<rect x="'+sx.toFixed(1)+'" y="'+br.y+'" width="'+segW.toFixed(1)+'" height="'+br.h+'" rx="3" fill="url(#'+p+'piece)" stroke="#f7d5a8" stroke-width="1.3"/>';
-    if(d.isGrouped){
-     for(let sub=1;sub<10;sub++){
-      const tx=sx+(segW*sub)/10;
-      segs+='<line x1="'+tx.toFixed(1)+'" y1="'+(br.y+4)+'" x2="'+tx.toFixed(1)+'" y2="'+(br.y+br.h-4)+'" stroke="#3d1f0a" stroke-width="0.6" opacity="0.55"/>';
+    segs+='<rect x="'+sx.toFixed(2)+'" y="'+br.y+'" width="'+segW.toFixed(2)+'" height="'+br.h+'" rx="'+rx+'" fill="url(#'+p+'piece)" stroke="#f7d5a8" stroke-width="'+(segW>=10?1.3:0.9)+'"/>';
+    if(d.subTicks>1){
+     for(let sub=1;sub<d.subTicks;sub++){
+      const tx=sx+(segW*sub)/d.subTicks;
+      segs+='<line x1="'+tx.toFixed(2)+'" y1="'+(br.y+3)+'" x2="'+tx.toFixed(2)+'" y2="'+(br.y+br.h-3)+'" stroke="#3d1f0a" stroke-width="0.6" opacity="0.55"/>';
      }
     }
    }
-   const barSubLbl=d.isGrouped?(cpFmt(d.into)+' pcs'):(cpFmt(d.into));
+   // Place per-bar count badge cleanly outside the bar to the right (x=313..357) so no piece is covered.
+   const barSubLbl=cpFmt(d.into);
+   const badgeH=Math.min(32,br.h);
+   const badgeY=br.y+(br.h-badgeH)/2;
    piecesSvg+='<g id="cpCutBar'+br.b+'" style="opacity:'+(isPieces?1:0)+'">'+
     segs+
-    '<rect x="'+(br.x+br.w-78)+'" y="'+(br.y+br.h/2-16)+'" width="72" height="32" rx="8" fill="#0d2230" opacity="0.92" stroke="#ffd98a" stroke-width="1.4"/>'+
-    '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(br.x+br.w-42)+'" y="'+(br.y+br.h/2+7)+'" text-anchor="middle" font-size="21" fill="#ffe7a6">'+cpEsc(barSubLbl)+'</text>'+
+    '<rect x="313" y="'+badgeY.toFixed(1)+'" width="46" height="'+badgeH.toFixed(1)+'" rx="8" fill="#0d2230" stroke="#ffd98a" stroke-width="1.4"/>'+
+    '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="336" y="'+(br.y+br.h/2+7).toFixed(1)+'" text-anchor="middle" font-size="21" fill="#ffe7a6">'+cpEsc(barSubLbl)+'</text>'+
    '</g>';
   });
 
@@ -115,16 +149,16 @@ function cpMarkup(set,p,state){
    const lx=d.barX+c*(segW+pieceGap)-pieceGap/2;
    let colLines='';
    d.barList.forEach(br=>{
-    colLines+='<line x1="'+lx.toFixed(1)+'" y1="'+(br.y-2)+'" x2="'+lx.toFixed(1)+'" y2="'+(br.y+br.h+2)+'" stroke="#ffe394" stroke-width="2.4" stroke-linecap="round"/>';
+    colLines+='<line x1="'+lx.toFixed(2)+'" y1="'+(br.y-2)+'" x2="'+lx.toFixed(2)+'" y2="'+(br.y+br.h+2)+'" stroke="#ffe394" stroke-width="2" stroke-linecap="round"/>';
    });
    linesSvg+='<g id="cpCutLine'+c+'" style="opacity:0">'+colLines+'</g>';
   }
 
-  const topY=d.barList[0].y-12;
-  const botY=d.barList[d.barList.length-1].y+d.barH+12;
+  const topY=d.barList[0].y-8;
+  const botY=d.barList[d.barList.length-1].y+d.barH+8;
   const bladeSvg='<g id="cpBlade" style="opacity:0">'+
    '<line x1="'+d.barX+'" y1="'+topY+'" x2="'+d.barX+'" y2="'+botY+'" stroke="url(#'+p+'blade)" stroke-width="4" stroke-linecap="round"/>'+
-   '<polygon points="'+(d.barX-8)+','+(topY-10)+' '+(d.barX+8)+','+(topY-10)+' '+d.barX+','+(topY+2)+'" fill="#ffe599"/>'+
+   '<polygon points="'+(d.barX-8)+','+(topY-8)+' '+(d.barX+8)+','+(topY-8)+' '+d.barX+','+(topY+2)+'" fill="#ffe599"/>'+
   '</g>';
 
   out+=wholeSvg+piecesSvg+linesSvg+bladeSvg;
@@ -132,20 +166,20 @@ function cpMarkup(set,p,state){
 
  const cntTxt=cpFmt(d.total)+' pieces';
  const cntFs=cntTxt.length>=11?21:23;
- const divFs=d.divLine.length>=14?20:21;
+ const divFs=21;
  const twinFs=d.twinStr.length>=13?21:22;
 
  out+='<g id="cpResultPanel" style="opacity:'+(isPieces?1:0)+'">'+
-  '<rect x="370" y="54" width="172" height="62" rx="14" fill="url(#'+p+'count)" stroke="#fff2cc" stroke-width="2"/>'+
-  '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="456" y="93" text-anchor="middle" font-size="'+cntFs+'" fill="#241604">'+cpEsc(cntTxt)+'</text>'+
-  '<rect x="370" y="130" width="172" height="48" rx="12" fill="#143245" stroke="#7dd0ef" stroke-width="1.8"/>'+
-  '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="456" y="162" text-anchor="middle" font-size="'+divFs+'" fill="#eefaff">'+cpEsc(d.divLine)+'</text>'+
+  '<rect x="366" y="56" width="180" height="62" rx="14" fill="url(#'+p+'count)" stroke="#fff2cc" stroke-width="2"/>'+
+  '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="456" y="95" text-anchor="middle" font-size="'+cntFs+'" fill="#241604">'+cpEsc(cntTxt)+'</text>'+
+  '<rect x="366" y="132" width="180" height="48" rx="12" fill="#143245" stroke="#7dd0ef" stroke-width="1.8"/>'+
+  '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="456" y="164" text-anchor="middle" font-size="'+divFs+'" fill="#eefaff">'+cpEsc(d.divLine)+'</text>'+
  '</g>';
 
  if(d.twinStr){
   out+='<g id="cpTwinCard" style="opacity:'+(isPieces?1:0)+'">'+
-   '<rect x="370" y="194" width="172" height="66" rx="14" fill="url(#'+p+'twin)" stroke="#d9fff0" stroke-width="2"/>'+
-   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="456" y="236" text-anchor="middle" font-size="'+twinFs+'" fill="#062118">'+cpEsc(d.twinStr)+'</text>'+
+   '<rect x="366" y="196" width="180" height="66" rx="14" fill="url(#'+p+'twin)" stroke="#d9fff0" stroke-width="2"/>'+
+   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="456" y="238" text-anchor="middle" font-size="'+twinFs+'" fill="#062118">'+cpEsc(d.twinStr)+'</text>'+
   '</g>';
  }
 
@@ -156,7 +190,7 @@ scene('cut-pieces',{
  set:{bars:2,into:10,twin:''},
  things:['bar'],
  draw:(L,set)=>{
-  const tapX=190,tapY=56,tapW=336,tapH=210;
+  const tapX=166,tapY=54,tapW=300,tapH=222;
   const tapSvg=CPB.svg(
    '<rect x="6" y="6" width="'+(tapW-12)+'" height="'+(tapH-12)+'" rx="16" fill="none" stroke="#7ef4c8" stroke-width="3" stroke-dasharray="8 6"/>',
    '0 0 '+tapW+' '+tapH
@@ -173,6 +207,7 @@ scene('cut-pieces',{
    });
    for(let c=1;c<d.drawCols;c++)_cpp(L,'#cpCutLine'+c,{opacity:'0'});
    _cpp(L,'#cpBlade',{opacity:'0',transform:'translate(0px,0px)'});
+   _cpp(L,'#cpGroupNote',{opacity:'0'});
    _cpp(L,'#cpResultPanel',{opacity:'0',transform:'translate(0px,0px)'});
    _cpp(L,'#cpTwinCard',{opacity:'0',transform:'translate(0px,0px)'});
   },
@@ -184,6 +219,7 @@ scene('cut-pieces',{
    });
    for(let c=1;c<d.drawCols;c++)_cpp(L,'#cpCutLine'+c,{opacity:'0'});
    _cpp(L,'#cpBlade',{opacity:'0',transform:'translate(0px,0px)'});
+   _cpp(L,'#cpGroupNote',{opacity:'1'});
    _cpp(L,'#cpResultPanel',{opacity:'1',transform:'translate(0px,0px)'});
    _cpp(L,'#cpTwinCard',{opacity:'1',transform:'translate(0px,0px)'});
   }
@@ -232,6 +268,12 @@ scene('cut-pieces',{
        ]),0,4200]
       );
      });
+    }
+
+    if(_cpq(L,'#cpGroupNote')){
+     anims.push([_cpq(L,'#cpGroupNote'),cpTimed([
+      [0,{opacity:0}],[0.54,{opacity:0}],[0.70,{opacity:1}],[1,{opacity:1}]
+     ]),0,4200]);
     }
 
     const rStart=d.bars>0?0.64:0.22,rEnd=d.bars>0?0.82:0.52;

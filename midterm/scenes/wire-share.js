@@ -45,11 +45,33 @@ function wsFmtDec(obj){
  return (neg?'-':'')+s.replace(/\B(?=(\d{3})+(?!\d))/g,',');
 }
 
+// Derive exact wholes/tenths/hundredths rounds when caller provides custom length/parts without explicit arrays.
+function wsDeriveRounds(lenStr,partsStr){
+ const L=wsParseDec(lenStr),P=wsParseDec(partsStr);
+ if(P.v<=0n)return {each:['0','0','0'],rest:['0','0','0']};
+ const d=Math.max(L.d,P.d);
+ const Lv=L.v*(10n**BigInt(d-L.d));
+ const Pv=P.v*(10n**BigInt(d-P.d));
+ const q0=Lv/Pv;
+ const r0=Lv%Pv;
+ const q1=(r0*10n)/Pv;
+ const r1=(r0*10n)%Pv;
+ const q2=(r1*10n)/Pv;
+ const r2=(r1*10n)%Pv;
+ return {
+  each:[wsFmtDec({v:q0,d:0}),wsFmtDec({v:q1,d:1}),wsFmtDec({v:q2,d:2})],
+  rest:[wsFmtDec({v:r0,d}),wsFmtDec({v:r1,d:d+1}),wsFmtDec({v:r2,d:d+2})]
+ };
+}
+
 function wsLayout(set){
  const lengthStr=String(set.length??'150').trim()||'150';
  const partsStr=String(set.parts??'40').trim()||'40';
- const eachArr=Array.isArray(set.each)&&set.each.length?set.each.map(String):['3','0.7','0.05'];
- const restArr=Array.isArray(set.rest)&&set.rest.length?set.rest.map(String):['30','2','0'];
+ const derived=wsDeriveRounds(lengthStr,partsStr);
+ const hasExplicitEach=Array.isArray(set.each)&&set.each.length>0;
+ const hasExplicitRest=Array.isArray(set.rest)&&set.rest.length>0;
+ const eachArr=hasExplicitEach?set.each.map(String):derived.each;
+ const restArr=hasExplicitRest?set.rest.map(String):derived.rest;
 
  const e0=eachArr[0]||'0';
  const e1=eachArr[1]||'0';
@@ -63,27 +85,41 @@ function wsLayout(set){
  const cum1=wsFmtDec(wsAddDec(d0,d1));
  const cum2=wsFmtDec(wsAddDec(wsAddDec(d0,d1),d2));
 
- const totEach=Math.max(1e-9,d0.num+d1.num+d2.num);
+ // Strictly linear proportional recipient bar widths (no nonlinear inflation of tiny segments).
+ const totEach=Math.max(0,d0.num+d1.num+d2.num);
  const barMaxW=250;
- let w0=d0.num>0?Math.max(22,Math.round(barMaxW*(d0.num/totEach))):0;
- let w1=d1.num>0?Math.max(14,Math.round(barMaxW*(d1.num/totEach))):0;
- let w2=d2.num>0?Math.max(10,Math.round(barMaxW*(d2.num/totEach))):0;
- const sumW=w0+w1+w2;
- if(sumW>barMaxW){
-  const sc=barMaxW/sumW;
-  w0=Math.round(w0*sc);w1=Math.round(w1*sc);w2=Math.max(d2.num>0?8:0,barMaxW-w0-w1);
- }
+ const w0=totEach>0&&d0.num>0?(barMaxW*(d0.num/totEach)):0;
+ const w1=totEach>0&&d1.num>0?(barMaxW*(d1.num/totEach)):0;
+ const w2=totEach>0&&d2.num>0?(barMaxW*(d2.num/totEach)):0;
 
+ // Strictly linear proportional remainder bar widths (e.g. 2/30 = 6.67% of rw0, never sqrt).
  const r0n=Math.max(0,wsParseDec(r0).num);
  const r1n=Math.max(0,wsParseDec(r1).num);
  const r2n=Math.max(0,wsParseDec(r2).num);
+ const rBase=Math.max(r0n,r1n,r2n);
  const restMaxW=136;
- const rw0=r0n>0?restMaxW:0;
- const rw1=r1n>0?(r0n>0?Math.max(26,Math.round(restMaxW*Math.sqrt(r1n/r0n))):restMaxW*0.4):0;
- const rw2=r2n>0?(r0n>0?Math.max(14,Math.round(restMaxW*Math.sqrt(r2n/r0n))):restMaxW*0.2):0;
+ const rw0=rBase>0&&r0n>0?(restMaxW*(r0n/rBase)):0;
+ const rw1=rBase>0&&r1n>0?(restMaxW*(r1n/rBase)):0;
+ const rw2=rBase>0&&r2n>0?(restMaxW*(r2n/rBase)):0;
+
+ // Render min(actual parts, 4) recipient rows; show ellipsis ONLY when actual parts > 4.
+ const partsNum=Math.max(1,Math.round(wsParseDec(partsStr).num||1));
+ const hasEllipsis=partsNum>4;
+ const rows=[];
+ if(!hasEllipsis){
+  const ysMap={1:[128],2:[104,158],3:[84,128,172],4:[74,108,142,176]};
+  const ys=ysMap[partsNum]||[128];
+  for(let i=0;i<partsNum;i++){
+   rows.push({idx:i,y:ys[i],label:'#'+(i+1)});
+  }
+ }else{
+  const ys=[74,108,142,190];
+  ys.forEach((y,i)=>rows.push({idx:i,y,label:i<3?('#'+(i+1)):('#'+partsStr)}));
+ }
 
  return {
-  lengthStr,partsStr,e0,e1,e2,r0,r1,r2,
+  lengthStr,partsStr,partsNum,hasEllipsis,rows,
+  e0,e1,e2,r0,r1,r2,
   cum0,cum1,cum2,
   w0,w1,w2,rw0,rw1,rw2,r0n,r1n,r2n,
   hasTenth:d1.num>0,hasHund:d2.num>0
@@ -109,30 +145,38 @@ function wsMarkup(set,p,state){
  const showTenth=st==='tenths'||st==='hundredths';
  const showHund=st==='hundredths';
 
- const rowYs=[74,108,142,190];
  const barX=70;
  let rowsSvg='';
- rowYs.forEach((ry,idx)=>{
-  const label=idx<3?('#'+(idx+1)):('#'+d.partsStr);
-  rowsSvg+='<text font-family="Nunito,system-ui,sans-serif" font-weight="800" x="46" y="'+(ry+18)+'" text-anchor="middle" font-size="21" fill="#9bc2d6">'+wsEsc(label)+'</text>';
+ d.rows.forEach(row=>{
+  const ry=row.y,idx=row.idx;
+  rowsSvg+='<text font-family="Nunito,system-ui,sans-serif" font-weight="800" x="46" y="'+(ry+18)+'" text-anchor="middle" font-size="21" fill="#9bc2d6">'+wsEsc(row.label)+'</text>';
   if(d.w0>0){
-   rowsSvg+='<rect x="'+barX+'" y="'+ry+'" width="'+d.w0+'" height="22" rx="5" fill="url(#'+p+'w0)" stroke="#c7f5ff" stroke-width="1.3"/>';
+   rowsSvg+='<rect x="'+barX+'" y="'+ry+'" width="'+d.w0.toFixed(2)+'" height="22" rx="'+(d.w0>=8?4:1.5)+'" fill="url(#'+p+'w0)" stroke="#c7f5ff" stroke-width="1.2"/>';
   }
   if(d.w1>0){
-   rowsSvg+='<rect id="wsSeg1_'+idx+'" x="'+(barX+d.w0+2)+'" y="'+ry+'" width="'+d.w1+'" height="22" rx="4" fill="url(#'+p+'w1)" stroke="#fff1c2" stroke-width="1.3" style="opacity:'+(showTenth?1:0)+'"/>';
+   rowsSvg+='<rect id="wsSeg1_'+idx+'" x="'+(barX+d.w0).toFixed(2)+'" y="'+ry+'" width="'+d.w1.toFixed(2)+'" height="22" rx="'+(d.w1>=8?3:1)+'" fill="url(#'+p+'w1)" stroke="#fff1c2" stroke-width="'+(d.w1>=6?1.2:0.7)+'" style="opacity:'+(showTenth?1:0)+'"/>';
   }
   if(d.w2>0){
-   rowsSvg+='<rect id="wsSeg2_'+idx+'" x="'+(barX+d.w0+d.w1+4)+'" y="'+ry+'" width="'+d.w2+'" height="22" rx="3" fill="url(#'+p+'w2)" stroke="#dcfff0" stroke-width="1.2" style="opacity:'+(showHund?1:0)+'"/>';
+   rowsSvg+='<rect id="wsSeg2_'+idx+'" x="'+(barX+d.w0+d.w1).toFixed(2)+'" y="'+ry+'" width="'+d.w2.toFixed(2)+'" height="22" rx="'+(d.w2>=8?2.5:0.8)+'" fill="url(#'+p+'w2)" stroke="#dcfff0" stroke-width="'+(d.w2>=6?1.1:0.6)+'" style="opacity:'+(showHund?1:0)+'"/>';
   }
  });
- rowsSvg+='<circle cx="136" cy="176" r="2.8" fill="#89b5cc"/><circle cx="152" cy="176" r="2.8" fill="#89b5cc"/><circle cx="168" cy="176" r="2.8" fill="#89b5cc"/>';
+ if(d.hasEllipsis){
+  rowsSvg+='<circle cx="136" cy="176" r="2.8" fill="#89b5cc"/><circle cx="152" cy="176" r="2.8" fill="#89b5cc"/><circle cx="168" cy="176" r="2.8" fill="#89b5cc"/>';
+ }
 
+ // Only emit flying strips when that round actually distributes a nonzero quantity.
  let fly1Svg='';
  let fly2Svg='';
- rowYs.forEach((ry,idx)=>{
-  fly1Svg+='<rect id="wsFly1_'+idx+'" x="410" y="132" width="'+Math.max(14,d.w1)+'" height="18" rx="4" fill="url(#'+p+'w1)" stroke="#fff3c7" stroke-width="1.2" style="opacity:0"/>';
-  fly2Svg+='<rect id="wsFly2_'+idx+'" x="410" y="132" width="'+Math.max(10,d.w2)+'" height="18" rx="3" fill="url(#'+p+'w2)" stroke="#dcfff0" stroke-width="1.2" style="opacity:0"/>';
- });
+ if(d.hasTenth&&d.w1>0){
+  d.rows.forEach(row=>{
+   fly1Svg+='<rect id="wsFly1_'+row.idx+'" x="410" y="132" width="'+d.w1.toFixed(2)+'" height="18" rx="'+(d.w1>=8?3:1)+'" fill="url(#'+p+'w1)" stroke="#fff3c7" stroke-width="'+(d.w1>=6?1.2:0.7)+'" style="opacity:0"/>';
+  });
+ }
+ if(d.hasHund&&d.w2>0){
+  d.rows.forEach(row=>{
+   fly2Svg+='<rect id="wsFly2_'+row.idx+'" x="410" y="132" width="'+d.w2.toFixed(2)+'" height="18" rx="'+(d.w2>=8?2.5:0.8)+'" fill="url(#'+p+'w2)" stroke="#dcfff0" stroke-width="'+(d.w2>=6?1.1:0.6)+'" style="opacity:0"/>';
+  });
+ }
 
  const restBoxX=362,restBoxW=180;
  const restBarX=384;
@@ -141,24 +185,26 @@ function wsMarkup(set,p,state){
  const r2Label=d.r2n>0?(d.r2+' m left'):'0 left';
 
  let ticksSvg='';
- for(let t=1;t<10;t++){
-  const tx=restBarX+(d.rw0*t)/10;
-  ticksSvg+='<line x1="'+tx.toFixed(1)+'" y1="122" x2="'+tx.toFixed(1)+'" y2="156" stroke="#fff0b8" stroke-width="2"/>';
+ if(d.rw0>0){
+  for(let t=1;t<10;t++){
+   const tx=restBarX+(d.rw0*t)/10;
+   ticksSvg+='<line x1="'+tx.toFixed(1)+'" y1="122" x2="'+tx.toFixed(1)+'" y2="156" stroke="#fff0b8" stroke-width="2"/>';
+  }
  }
 
  const restZoneSvg='<g id="wsRestZone">'+
   '<rect x="'+restBoxX+'" y="62" width="'+restBoxW+'" height="158" rx="14" fill="url(#'+p+'card)" stroke="#e6895e" stroke-width="2"/>'+
   '<text font-family="Nunito,system-ui,sans-serif" font-weight="800" x="'+(restBoxX+restBoxW/2)+'" y="88" text-anchor="middle" font-size="21" fill="#ffd2bc">Rest</text>'+
   '<g id="wsRest0" style="opacity:'+(st==='wholes'?1:0)+'">'+
-   (d.rw0>0?'<rect x="'+restBarX+'" y="124" width="'+d.rw0+'" height="28" rx="6" fill="url(#'+p+'rest)" stroke="#ffd6c2" stroke-width="1.6"/>':'')+
+   (d.rw0>0?'<rect x="'+restBarX+'" y="124" width="'+d.rw0.toFixed(2)+'" height="28" rx="'+(d.rw0>=10?6:2)+'" fill="url(#'+p+'rest)" stroke="#ffd6c2" stroke-width="1.5"/>':'')+
    '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(restBoxX+restBoxW/2)+'" y="192" text-anchor="middle" font-size="22" fill="#ffd9c2">'+wsEsc(r0Label)+'</text>'+
   '</g>'+
   '<g id="wsRest1" style="opacity:'+(st==='tenths'?1:0)+'">'+
-   (d.rw1>0?'<rect x="'+restBarX+'" y="124" width="'+d.rw1+'" height="28" rx="6" fill="url(#'+p+'rest)" stroke="#ffd6c2" stroke-width="1.6"/>':'')+
+   (d.rw1>0?'<rect x="'+restBarX+'" y="124" width="'+d.rw1.toFixed(2)+'" height="28" rx="'+(d.rw1>=10?5:1.5)+'" fill="url(#'+p+'rest)" stroke="#ffd6c2" stroke-width="'+(d.rw1>=8?1.4:0.9)+'"/>':'')+
    '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(restBoxX+restBoxW/2)+'" y="192" text-anchor="middle" font-size="22" fill="#ffe194">'+wsEsc(r1Label)+'</text>'+
   '</g>'+
   '<g id="wsRest2" style="opacity:'+(st==='hundredths'?1:0)+'">'+
-   (d.rw2>0?'<rect x="'+restBarX+'" y="124" width="'+d.rw2+'" height="28" rx="6" fill="url(#'+p+'rest)" stroke="#ffd6c2" stroke-width="1.6"/>':'')+
+   (d.rw2>0?'<rect x="'+restBarX+'" y="124" width="'+d.rw2.toFixed(2)+'" height="28" rx="'+(d.rw2>=10?5:1.5)+'" fill="url(#'+p+'rest)" stroke="#ffd6c2" stroke-width="'+(d.rw2>=8?1.4:0.9)+'"/>':'')+
    '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(restBoxX+restBoxW/2)+'" y="192" text-anchor="middle" font-size="23" fill="#7ef2c4">'+wsEsc(r2Label)+'</text>'+
   '</g>'+
   '<g id="wsCutTicks" style="opacity:0">'+ticksSvg+'</g>'+
@@ -167,6 +213,7 @@ function wsMarkup(set,p,state){
   '</g>'+
  '</g>';
 
+ const read1Txt=d.hasTenth?('Each: '+d.cum0+' + '+d.e1+' = '+d.cum1+' m'):('Each: '+d.cum1+' m');
  const eachReadoutSvg=
   '<g id="wsRead0" style="opacity:'+(st==='wholes'?1:0)+'">'+
    '<rect x="20" y="234" width="328" height="48" rx="12" fill="#132e40" stroke="#62c4e8" stroke-width="1.8"/>'+
@@ -174,7 +221,7 @@ function wsMarkup(set,p,state){
   '</g>'+
   '<g id="wsRead1" style="opacity:'+(st==='tenths'?1:0)+'">'+
    '<rect x="20" y="234" width="328" height="48" rx="12" fill="#173444" stroke="#f5c25b" stroke-width="2"/>'+
-   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="184" y="266" text-anchor="middle" font-size="22" fill="#ffe7a6">Each: '+wsEsc(d.cum0)+' + '+wsEsc(d.e1)+' = '+wsEsc(d.cum1)+' m</text>'+
+   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="184" y="266" text-anchor="middle" font-size="22" fill="#ffe7a6">'+wsEsc(read1Txt)+'</text>'+
   '</g>'+
   '<g id="wsRead2" style="opacity:'+(st==='hundredths'?1:0)+'">'+
    '<rect x="20" y="234" width="328" height="48" rx="12" fill="#123836" stroke="#53d9a8" stroke-width="2.2"/>'+
@@ -283,19 +330,7 @@ scene('wire-share',{
    from:'wholes',to:'tenths',ms:5200,
    play:(L,set)=>{
     const d=wsLayout(set);
-    const rowYs=[74,108,142,190];
-    const targetX=70+d.w0+2;
     const anims=[
-     [_wsq(L,'#wsRestBlade'),wsTimed([
-      [0,{opacity:0,transform:'translate(0px,0px)'}],
-      [0.06,{opacity:1,transform:'translate(0px,0px)'}],
-      [0.30,{opacity:1,transform:'translate('+d.rw0+'px,0px)'}],
-      [0.36,{opacity:0,transform:'translate('+d.rw0+'px,0px)'}],
-      [1,{opacity:0,transform:'translate('+d.rw0+'px,0px)'}]
-     ]),0,5200],
-     [_wsq(L,'#wsCutTicks'),wsTimed([
-      [0,{opacity:0}],[0.12,{opacity:1}],[0.42,{opacity:1}],[0.54,{opacity:0}],[1,{opacity:0}]
-     ]),0,5200],
      [_wsq(L,'#wsRest0'),wsTimed([
       [0,{opacity:1}],[0.52,{opacity:1}],[0.68,{opacity:0}],[1,{opacity:0}]
      ]),0,5200],
@@ -309,26 +344,44 @@ scene('wire-share',{
       [0,{opacity:0}],[0.70,{opacity:0}],[0.88,{opacity:1}],[1,{opacity:1}]
      ]),0,5200]
     ];
-    rowYs.forEach((ry,i)=>{
-     const dx=targetX-410;
-     const dy=ry-132;
-     const t0=0.32+i*0.06;
-     const tArr=t0+0.22;
+    // Never cut empty space or fly phantom strips on a zero round.
+    if(d.hasTenth&&d.w1>0&&d.r0n>0){
+     const targetX=70+d.w0;
      anims.push(
-      [_wsq(L,'#wsFly1_'+i),wsTimed([
+      [_wsq(L,'#wsRestBlade'),wsTimed([
        [0,{opacity:0,transform:'translate(0px,0px)'}],
-       [t0,{opacity:1,transform:'translate(0px,0px)'}],
-       [tArr,{opacity:1,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
-       [Math.min(0.95,tArr+0.05),{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
-       [1,{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}]
+       [0.06,{opacity:1,transform:'translate(0px,0px)'}],
+       [0.30,{opacity:1,transform:'translate('+d.rw0.toFixed(1)+'px,0px)'}],
+       [0.36,{opacity:0,transform:'translate('+d.rw0.toFixed(1)+'px,0px)'}],
+       [1,{opacity:0,transform:'translate('+d.rw0.toFixed(1)+'px,0px)'}]
+      ]),0,5200],
+      [_wsq(L,'#wsCutTicks'),wsTimed([
+       [0,{opacity:0}],[0.12,{opacity:1}],[0.42,{opacity:1}],[0.54,{opacity:0}],[1,{opacity:0}]
       ]),0,5200]
      );
-     if(_wsq(L,'#wsSeg1_'+i)){
-      anims.push([_wsq(L,'#wsSeg1_'+i),wsTimed([
-       [0,{opacity:0}],[tArr-0.02,{opacity:0}],[tArr+0.04,{opacity:1}],[1,{opacity:1}]
-      ]),0,5200]);
-     }
-    });
+     d.rows.forEach((row,i)=>{
+      const dx=targetX-410;
+      const dy=row.y-132;
+      const t0=0.32+i*0.06;
+      const tArr=t0+0.22;
+      const flyEl=_wsq(L,'#wsFly1_'+row.idx);
+      if(flyEl){
+       anims.push([flyEl,wsTimed([
+        [0,{opacity:0,transform:'translate(0px,0px)'}],
+        [t0,{opacity:1,transform:'translate(0px,0px)'}],
+        [tArr,{opacity:1,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
+        [Math.min(0.95,tArr+0.05),{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
+        [1,{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}]
+       ]),0,5200]);
+      }
+      const segEl=_wsq(L,'#wsSeg1_'+row.idx);
+      if(segEl){
+       anims.push([segEl,wsTimed([
+        [0,{opacity:0}],[tArr-0.02,{opacity:0}],[tArr+0.04,{opacity:1}],[1,{opacity:1}]
+       ]),0,5200]);
+      }
+     });
+    }
     return anims;
    }
   },
@@ -336,16 +389,7 @@ scene('wire-share',{
    from:'tenths',to:'hundredths',ms:5200,
    play:(L,set)=>{
     const d=wsLayout(set);
-    const rowYs=[74,108,142,190];
-    const targetX=70+d.w0+d.w1+4;
     const anims=[
-     [_wsq(L,'#wsRestBlade'),wsTimed([
-      [0,{opacity:0,transform:'translate(0px,0px)'}],
-      [0.06,{opacity:1,transform:'translate(0px,0px)'}],
-      [0.30,{opacity:1,transform:'translate('+Math.max(30,d.rw1)+'px,0px)'}],
-      [0.36,{opacity:0,transform:'translate('+Math.max(30,d.rw1)+'px,0px)'}],
-      [1,{opacity:0,transform:'translate('+Math.max(30,d.rw1)+'px,0px)'}]
-     ]),0,5200],
      [_wsq(L,'#wsRest1'),wsTimed([
       [0,{opacity:1}],[0.52,{opacity:1}],[0.68,{opacity:0}],[1,{opacity:0}]
      ]),0,5200],
@@ -359,26 +403,41 @@ scene('wire-share',{
       [0,{opacity:0}],[0.70,{opacity:0}],[0.88,{opacity:1}],[1,{opacity:1}]
      ]),0,5200]
     ];
-    rowYs.forEach((ry,i)=>{
-     const dx=targetX-410;
-     const dy=ry-132;
-     const t0=0.32+i*0.06;
-     const tArr=t0+0.22;
+    // Never cut empty space or fly phantom strips on a zero round.
+    if(d.hasHund&&d.w2>0&&d.r1n>0){
+     const targetX=70+d.w0+d.w1;
      anims.push(
-      [_wsq(L,'#wsFly2_'+i),wsTimed([
+      [_wsq(L,'#wsRestBlade'),wsTimed([
        [0,{opacity:0,transform:'translate(0px,0px)'}],
-       [t0,{opacity:1,transform:'translate(0px,0px)'}],
-       [tArr,{opacity:1,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
-       [Math.min(0.95,tArr+0.05),{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
-       [1,{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}]
+       [0.06,{opacity:1,transform:'translate(0px,0px)'}],
+       [0.30,{opacity:1,transform:'translate('+d.rw1.toFixed(1)+'px,0px)'}],
+       [0.36,{opacity:0,transform:'translate('+d.rw1.toFixed(1)+'px,0px)'}],
+       [1,{opacity:0,transform:'translate('+d.rw1.toFixed(1)+'px,0px)'}]
       ]),0,5200]
      );
-     if(_wsq(L,'#wsSeg2_'+i)){
-      anims.push([_wsq(L,'#wsSeg2_'+i),wsTimed([
-       [0,{opacity:0}],[tArr-0.02,{opacity:0}],[tArr+0.04,{opacity:1}],[1,{opacity:1}]
-      ]),0,5200]);
-     }
-    });
+     d.rows.forEach((row,i)=>{
+      const dx=targetX-410;
+      const dy=row.y-132;
+      const t0=0.32+i*0.06;
+      const tArr=t0+0.22;
+      const flyEl=_wsq(L,'#wsFly2_'+row.idx);
+      if(flyEl){
+       anims.push([flyEl,wsTimed([
+        [0,{opacity:0,transform:'translate(0px,0px)'}],
+        [t0,{opacity:1,transform:'translate(0px,0px)'}],
+        [tArr,{opacity:1,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
+        [Math.min(0.95,tArr+0.05),{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}],
+        [1,{opacity:0,transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}]
+       ]),0,5200]);
+      }
+      const segEl=_wsq(L,'#wsSeg2_'+row.idx);
+      if(segEl){
+       anims.push([segEl,wsTimed([
+        [0,{opacity:0}],[tArr-0.02,{opacity:0}],[tArr+0.04,{opacity:1}],[1,{opacity:1}]
+       ]),0,5200]);
+      }
+     });
+    }
     return anims;
    }
   },
