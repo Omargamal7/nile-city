@@ -4,7 +4,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 410 short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.
 
 
-**For the owner:** these are the only new words. Say which to change. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.
+The owner approved these texts on 26 December, with ten changes. A new or changed one needs his yes. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.
 
 ## ma01 · How small is a thousandth?
 
@@ -94,7 +94,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 |---|---|---|
 | guess | choice | Take away |
 | guess | choice | Add |
-| show | tap | Tap the second bar to cut it. |
+| show | tap | Tap 11.7 to take it away. |
 | use | right | Add: 100.05 kg |
 | use | wrong choice | Take away: 6.45 kg |
 | fresh | right | Take away: 170.968 cm |
@@ -125,7 +125,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 |---|---|---|
 | guess | choice | How much wood is missing? |
 | guess | choice | How much wood is that together? |
-| show | tap | Tap the wood to lay it down. |
+| show | tap | Tap 3.5 to lay it under the 10. |
 | use | wrong choice | 30.25 + 45.5 = x |
 | fresh | wrong choice | 27.5 cm |
 
@@ -498,8 +498,8 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 |---|---|---|
 | guess | choice | The one on wet cotton |
 | guess | choice | The one deep under water |
-| show | tap | Tap the second bean to lower it. |
-| go2 | tap | Tap the bean under the water. |
+| show | tap | Tap cup B to fill it with water. |
+| go2 | tap | Tap cup B to pour off the extra water. |
 | use | wrong choice | They have no food |
 | use | wrong choice | They are too cold |
 | fresh | wrong choice | Add more water |
@@ -576,9 +576,9 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 
 | Step | What | Words |
 |---|---|---|
-| guess | choice | With the small lens |
+| guess | choice | With the lowest-power lens |
 | guess | choice | With the strong one |
-| show1 | tap | Tap the lowest lens. |
+| show1 | tap | Tap the lowest-power lens. |
 | show2 | tap | Tap the knob. |
 | go1 | tap | Tap the thin glass to lower it. |
 | go3 | tap | Tap the reflector to turn it. |
@@ -604,7 +604,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 |---|---|---|
 | guess | choice | The one with pollen |
 | guess | choice | The one without pollen |
-| show1 | tap | Tap the pollen to bring it. |
+| show1 | tap | Tap the brush to move the pollen. |
 | go1 | tap | Tap the bag to put it on. |
 | go2 | tap | Tap the bag to close it. |
 | use | wrong choice | They all grow luffas |
@@ -617,7 +617,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 | guess | choice | The baby |
 | guess | choice | The school child |
 | guess | choice | The grandfather |
-| show | tap | Tap the first picture. |
+| show | tap | Tap the baby. |
 | use | wrong choice | Youth |
 | fresh | wrong choice | Old age |
 
@@ -662,7 +662,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 |---|---|---|
 | guess | choice | Many of them get lost |
 | guess | choice | The water is safe |
-| show2 | tap | Tap the eggs to add many more. |
+| show2 | tap | Tap the eggs to see what happens. |
 | use | wrong choice | Giving birth |
 | use | wrong choice | Migration |
 | fresh | wrong choice | Nothing, three is enough |
@@ -730,7 +730,7 @@ Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, w
 | guess | choice | New water is made every day |
 | show | tap | Tap the drop to follow it. |
 | go1 | tap | Tap the sun to turn it down. |
-| go5 | tap | Tap the rain to take it out. |
+| go5 | tap | Tap the rain to stop it. |
 | use | wrong choice | Nowhere, a cloud makes new water |
 | use | wrong choice | In space |
 | fresh | wrong choice | A cloud, then the sea |

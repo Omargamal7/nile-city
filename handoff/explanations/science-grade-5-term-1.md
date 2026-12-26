@@ -243,7 +243,7 @@
 
 ### S5-2a · How do you focus a microscope safely?
 - **Idea:** Start low. Bring the lens close while you look from the side. Then move it away while you look through it.
-- **Guess:** “You want to see tiny pollen. Do you start with the small lens or the strong one?”
+- **Guess:** “You want to see tiny pollen. Do you start with the lowest-power lens or the strong one?”
 - **Show:** He picks the lowest lens: a wide, bright view, and the pollen is easy to find. Watching from the side, he brings the glass close. Then he looks in and moves the lens away until it is sharp.
 - **Say:** “Start with the lowest power, because you see more. Focus by moving the lens away, so it never hits the glass.”
 - **Go on:**

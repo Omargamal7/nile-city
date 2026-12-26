@@ -47,7 +47,7 @@ If a package seems to need something from another one, or a change in a shared f
 5. **First review, twice.** Claude and the second reviewer each post their own form in the pull request. What fails goes back with the steps to see it again, and both look at the changed commit. The integration owner enters both links in the registry.
 6. **The rest, in small batches** of two to four scenes: `batches` in the registry, readable in status.md. One pull request for each batch, with the same evidence and the reviewers in the registry. The next batch of a package begins after the merge of the one before. Scenes that complete a lesson or that several lessons share come early. No stop is needed for another setting of a scene that has passed.
 7. **Joining.** The integration owner checks that only allowed files changed, plays every lesson that is now complete, runs the whole test and merges only what the owner of the project has approved. Nothing merges by itself, also not after two passes. Then the scene is `done`.
-8. **The 411 short texts (`new-words.md`), the sound and the doors to the games** are separate work with their own yes. No animator and no scene waits for them.
+8. **The 410 short texts (`new-words.md`, approved on 26 December), the sound and the doors to the games** are separate work. No animator and no scene waits for them.
 
 ## Quality: the recipe, not a look
 Pull request 26 (Dot v2) is the reference for quality, not a style to copy.

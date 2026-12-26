@@ -7,7 +7,7 @@
  "scene": "bars",
  "steps": [
   {"name": "guess", "set": {"kind": "left", "whole": "10", "parts": ["3.5"], "look": "wood"}, "at": "story", "ask": "You build a garden bed. You need 10 meters of wood and you have 3.5. What is the question?", "choices": {"missing": "How much wood is missing?", "all": "How much wood is that together?"}, "free": true, "next": "Let me see"},
-  {"name": "show", "set": {"kind": "left", "whole": "10", "parts": ["3.5"], "hidden": "x", "line": "3.5 + x = 10", "look": "wood"}, "tap": {"thing": "piece", "ask": "Tap the wood to lay it down."}, "do": "run", "say": "We call the missing wood x. What you have plus what is missing makes ten."},
+  {"name": "show", "set": {"kind": "left", "whole": "10", "parts": ["3.5"], "hidden": "x", "line": "3.5 + x = 10", "look": "wood"}, "tap": {"thing": "piece", "ask": "Tap 3.5 to lay it under the 10."}, "do": "run", "say": "We call the missing wood x. What you have plus what is missing makes ten."},
   {"name": "go1", "scene": "checklist", "set": {"lines": ["What do I know?", "What don't I know?", "What happens?", "Write it."]}, "do": "tick", "say": "Give the missing thing a letter. Then tell the story with numbers."},
   {"name": "go2", "set": {"kind": "compare", "parts": ["12.5", "9.17"], "hidden": "x", "result": "3.33", "look": "rain"}, "do": "run", "say": "Difference means the gap. Here the gap is 3.33."},
   {"name": "go3", "set": {"kind": "join", "parts": ["2.8", "1.5"], "hidden": "C", "line": "2.8 + 1.5 = C", "look": "walk"}, "do": "run", "say": "You walk 2.8 kilometers, then 1.5 more. C is the whole way.", "next": "Use it"},

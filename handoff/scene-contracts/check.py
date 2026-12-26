@@ -279,7 +279,7 @@ def write():
             out.append(f"| {s['name']} | {cell(pic)} | `{n}`"+(f' `{cell(j(st))}`' if st else '')+f" | {'`'+s['tap']['thing']+'`' if 'tap' in s else ''} | "+(f"`{v['from']}` → `{v['to']}`"+(' after the right answer' if s.get('right') else '') if v else f"`{s['at']}`")+f" | {'`'+m+'`' if m else ''} |")
         out.append('')
     (here/'lessons.md').write_text('\n'.join(out))
-    out=['# Words that the approved text does not have','','Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, which the explanations do not contain. Everything else in the lessons is the approved text, letter by letter.','','**For the owner:** these are the only new words. Say which to change. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.','']
+    out=['# Words that the approved text does not have','','Made by `check.py write`. A lesson needs buttons, wrong choices and tap lines, which the explanations do not contain. Everything else in the lessons is the approved text, letter by letter.','','The owner approved these texts on 26 December, with ten changes. A new or changed one needs his yes. “right” is the right answer in a short form for a button; the approved answer is spoken in full after it.','']
     total=0
     for i,(d,o) in LES.items():
         if i in PILOT:continue
