@@ -3141,7 +3141,7 @@ One or two factor trees made of blocks.
 
 Square tiles that form rectangles.
 
-**Status:** drawing · **Lessons:** ma13
+**Status:** done · **Lessons:** ma13
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3207,7 +3207,7 @@ Two rows of numbers.
 
 One line for one number: its factors on the left up to it, its multiples on the right from it.
 
-**Status:** drawing · **Lessons:** ma16
+**Status:** done · **Lessons:** ma16
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3520,7 +3520,7 @@ One or two squares of 10 by 10 small boxes. A whole square is 1.
 
 A plus shape of tiles: one in the middle and four arms.
 
-**Status:** drawing · **Lessons:** ma36
+**Status:** done · **Lessons:** ma36
 
 | Setting | Usual value | Means |
 |---|---|---|
