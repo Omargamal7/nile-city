@@ -18,6 +18,11 @@ function art(s){
 }
 const clamp=t=>Math.min(1,Math.max(0,t)),E=t=>{t=clamp(t);return t*t*(3-2*t)},node=(L,id)=>L.one('[data-cl="'+id+'"]'),pth=(L,i)=>L.one('[data-cl-path="'+i+'"]');
 function set(L,s,k){lines(s).forEach((_,i)=>{node(L,'glow'+i).style.opacity=k==='ticked'?'1':'0';node(L,'tick'+i).style.opacity=k==='ticked'?'1':'0';pth(L,i).style.strokeDashoffset=k==='ticked'?'0':'1'})}
-function play(L,s){let n=Math.max(1,lines(s).length),d=3650/n,out=[];lines(s).forEach((_,i)=>{let start=150+i*d;out.push([node(L,'glow'+i),[{opacity:0},{opacity:1}],start,d*.25]);out.push([node(L,'tick'+i),[{opacity:0},{opacity:1}],start+d*.21,d*.22]);out.push([pth(L,i),[{strokeDashoffset:1},{strokeDashoffset:0}],start+d*.24,d*.52])});return out}
+function play(L,s){let n=Math.max(1,lines(s).length),d=3650/n,out=[],end=4200;
+ // pairRoll interprets the fourth tuple entry as an absolute endpoint and
+ // holds the first frame before playback. Every row therefore uses the whole
+ // movement timeline, holding its revealed state until terminal state applies.
+ const step=(el,key,a,b,start,finish)=>[el,[{[key]:a,offset:0},{[key]:a,offset:start/end},{[key]:b,offset:finish/end},{[key]:b,offset:1}],0,end];
+ lines(s).forEach((_,i)=>{let start=150+i*d;out.push(step(node(L,'glow'+i),'opacity',0,1,start,start+d*.25));out.push(step(node(L,'tick'+i),'opacity',0,1,start+d*.21,start+d*.43));out.push(step(pth(L,i),'strokeDashoffset',1,0,start+d*.24,start+d*.76))});return out}
 scene('checklist',{set:D,things:[],draw:(L,s)=>L.full(art(s)),states:{empty:(L,s)=>set(L,s,'empty'),ticked:(L,s)=>set(L,s,'ticked')},moves:{tick:{from:'empty',to:'ticked',ms:4200,play}},cover:s=>`<svg viewBox="0 0 560 300" aria-hidden="true">${art(s)}</svg>`});
 })();
