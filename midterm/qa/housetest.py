@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     page.goto(url)
     page.wait_for_timeout(200)
 
-    # 1. Verify all 66 items have inline SVG art
+    # 1. Verify every catalog item has inline SVG art
     missing = page.evaluate("""(ids) => ids.filter(id => !(houseArt[id] && houseArt[id].includes('<svg')))""", [t['id'] for t in THINGS])
     if missing:
       note(size_name, f'missing houseArt: {missing}')
@@ -157,6 +157,71 @@ with sync_playwright() as pw:
       after = page.evaluate("() => ({ coins: clubBank.coins, own: clubBank.own, put: clubBank.put, wear: clubBank.wear })")
       if before != after:
         note(size_name, f'reload lost data: before={before} after={after}')
+
+    # 7. Clubhouse bench (an existing room slot was never backed by a furnishing).
+    # A synthetic pre-bench save has the match ball in the Bench slot and keeps all other progress.
+    # Nothing is granted to a new player, and every change below goes through real shop/room controls.
+    page.evaluate("""() => {
+      store.house = {coins: 0, own: {chicken:1, sunflower:1, grass:4}, put:{}, wear:{}, q:{}, m:{}, day:{}};
+      saveClub();
+    }""")
+    page.reload()
+    page.get_by_role('button', name='Shop', exact=True).click()
+    page.get_by_role('button', name='Rooms', exact=True).click()
+    bench = page.locator('.hTile').filter(has_text='Locker bench')
+    if bench.count() != 1 or bench.locator('.hPic svg').count() != 1 or not bench.get_by_text('50 more coins', exact=True).is_visible():
+      note(size_name, 'fresh bench is missing its art / insufficient coins message')
+    if page.evaluate("() => clubBank.buy('locker-bench') || clubBank.coins !== 0 || !!clubBank.own['locker-bench']"):
+      note(size_name, 'fresh player can buy bench with no coins')
+    check_layout(page, size_name, 'fresh bench shop')
+
+    legacy = {'coins': 120, 'own': {'match-ball': 1, 'red-kit': 1, 'chicken':1, 'sunflower':1, 'grass':4},
+              'put': {'pitch:6':'match-ball', 'garden:2,2,0':'grass'}, 'wear': {'kit':'red-kit'}}
+    page.evaluate("""(s) => { store.house = {...s, q:{}, m:{}, day:{}}; saveClub(); }""", legacy)
+    page.reload()
+    snapshot = lambda: page.evaluate("() => ({ coins: clubBank.coins, own: clubBank.own, put: clubBank.put, wear: clubBank.wear })")
+    if snapshot() != legacy:
+      note(size_name, 'existing player save changed before a bench purchase')
+    page.get_by_role('button', name='Shop', exact=True).click()
+    page.get_by_role('button', name='Rooms', exact=True).click()
+    bench.get_by_role('button', name='Get · 50', exact=True).click()
+    after_buy = {**legacy, 'coins': 70, 'own': {**legacy['own'], 'locker-bench':1}}
+    if snapshot() != after_buy or not bench.get_by_text('Owned', exact=True).is_visible():
+      note(size_name, 'bench purchase failed, deducted wrong coins, or changed existing progress')
+    if page.evaluate("() => clubBank.buy('locker-bench')") or snapshot() != after_buy:
+      note(size_name, 'bench should be a one-time furnishing')
+
+    page.get_by_role('button', name='House', exact=True).click()
+    page.locator('.hRoomRow .hRoomBtn').filter(has_text='Pitch').click()
+    page.get_by_role('button', name='Bench: Match ball', exact=True).click()
+    page.locator('.hPicker').get_by_role('button', name='Locker bench', exact=True).click()
+    filled = page.get_by_role('button', name='Bench: Locker bench', exact=True)
+    if not filled.is_visible() or filled.locator('svg').count() != 1:
+      note(size_name, 'purchased bench is not visibly drawn in the Bench slot')
+    if page.evaluate("() => clubBank.put['pitch:6'] !== 'locker-bench' || clubBank.left('match-ball') !== 1"):
+      note(size_name, 'replacing old item with bench failed to return old item to inventory')
+    check_layout(page, size_name, 'bench room')
+    filled.click()
+    page.get_by_role('button', name='Pick up', exact=True).click()
+    page.get_by_role('button', name='Shelf left, empty', exact=True).click()
+    page.locator('.hPicker').get_by_role('button', name='Locker bench', exact=True).click()
+    if not page.get_by_role('button', name='Shelf left: Locker bench', exact=True).is_visible():
+      note(size_name, 'moving bench to another slot failed')
+    page.get_by_role('button', name='Shelf left: Locker bench', exact=True).click()
+    page.get_by_role('button', name='Pick up', exact=True).click()
+    page.get_by_role('button', name='Bench, empty', exact=True).click()
+    page.locator('.hPicker').get_by_role('button', name='Locker bench', exact=True).click()
+    final = {**after_buy, 'put': {**legacy['put'], 'pitch:6':'locker-bench'}}
+    if snapshot() != final:
+      note(size_name, 'bench movement changed other progress or another room')
+    page.reload()
+    if snapshot() != final:
+      note(size_name, 'bench / prior progress lost after reload')
+    page.locator('.hRoomRow .hRoomBtn').filter(has_text='Pitch').click()
+    if not page.get_by_role('button', name='Bench: Locker bench', exact=True).is_visible():
+      note(size_name, 'bench not visible after reload')
+    check_layout(page, size_name, 'bench after reload')
+    print(size_name, 'locker bench fresh / legacy / buy / move / reload checked', flush=True)
 
     print(size_name, 'checked', flush=True)
     ctx.close()
