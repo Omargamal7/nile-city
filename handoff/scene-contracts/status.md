@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 62 scenes (9 drawing, 10 in review), 246 states, 179 movements.
+Outstanding: 60 scenes (8 drawing, 13 in review), 239 states, 174 movements.
 
 ## Lessons
 
@@ -67,7 +67,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma35 | Can you write a sentence in maths? | `sum-lines`, `word-blocks` | lines |  |
 | ma36 | What is the rule? | `rule-table`, `tile-arms` | areas, lines |  |
 | sc11 | Why can your arm bend? | none | body | `arm-muscles` |
-| sc12 | How do hard bones bend? | `body-joints`, `joint-closeup` | body | `skeleton` |
+| sc12 | How do hard bones bend? | none | body | `body-joints`, `joint-closeup`, `skeleton` |
 | sc13 | What does your skeleton do? | none | body | `backbone`, `skeleton` |
 | sc14 | Do animals move like us? | `camel-foot`, `same-joints` | body |  |
 | sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
@@ -102,13 +102,13 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 
 | Package | Goes on from | Batches |
 |---|---|---|
-| body | `2082b927330e5dafc2f5f96b42d0423f336e79d3` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (review), `body-joints` (review)<br>3. `same-joints`, `camel-foot` |
-| seeds | `52f63c2c24468c57feafa85f2494fd1042a609dc` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants`, `field`<br>3. `seed-switches`, `tomb-seeds` |
+| body | `ce7771930d74a506033461d680291a5eed2d0510` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (drawing), `camel-foot` (drawing) |
+| seeds | `52f63c2c24468c57feafa85f2494fd1042a609dc` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (review), `field` (review)<br>3. `seed-switches`, `tomb-seeds` |
 | life | `ced732965595b575ad5f255a6210ef773a3f7687` | 1. `family` (drawing), `three-pillars` (drawing), `birth-or-egg` (drawing)<br>2. `cat-family`, `fish-eggs`, `animal-line` |
 | weather | `aa57afc59293f01e113d0811a4ba80f081087ff8` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (review), `satellite` (review)<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
 | numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart` (review), `tenth-bars` (review)<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
 | lines | `bd2c55012a4d7f3907544d94a90d9819521d9761` | 1. `number-line` (drawing), `equation-line` (drawing), `sum-lines` (drawing)<br>2. `checklist`, `jump-line`, `word-blocks`<br>3. `fence`, `sort-cards`, `rule-table` |
-| stories | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (drawing), `fit-bar` (drawing), `crates` (drawing)<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
+| stories | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (review), `fit-bar` (review), `crates` (review)<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
 | areas | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `area-divide` (review), `factor-tree` (review), `number-lists` (review)<br>2. `long-division`, `written-times`, `tenth-square`<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
 
 | Animator | Packages, in this order | Scenes | Starts with |

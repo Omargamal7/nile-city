@@ -53,7 +53,7 @@ A bare arm from the side with bones, elbow and two muscles: the inner one (front
 
 One limb of a player, and a zoom into its joint: two bones and the cartilage between them.
 
-**Status:** review · **Lessons:** sc12
+**Status:** done · **Lessons:** sc12
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -93,7 +93,7 @@ One limb of a player, and a zoom into its joint: two bones and the cartilage bet
 
 A whole player, front view, with the joints as points: shoulders, elbows, wrists, fingers, waist, knees, ankles.
 
-**Status:** review · **Lessons:** sc12
+**Status:** done · **Lessons:** sc12
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -213,7 +213,7 @@ A player from the side with the backbone visible.
 
 Bodies or limbs side by side, each with bones, joints and muscles that can light up.
 
-**Status:** ready · **Lessons:** sc14
+**Status:** drawing · **Lessons:** sc14
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -260,7 +260,7 @@ Bodies or limbs side by side, each with bones, joints and muscles that can light
 
 A camel on soft desert sand, with a close view of one foot and of the hump.
 
-**Status:** ready · **Lessons:** sc14
+**Status:** drawing · **Lessons:** sc14
 
 | State | The complete picture |
 |---|---|
@@ -504,7 +504,7 @@ Wheat seeds in a jar in a dry Egyptian tomb.
 
 One or two young bean plants in pots on a sunny window or yard, with a ruler behind each.
 
-**Status:** ready · **Lessons:** sc41, sc42
+**Status:** review · **Lessons:** sc41, sc42
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -564,7 +564,7 @@ One or two young bean plants in pots on a sunny window or yard, with a ruler beh
 
 A field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients.
 
-**Status:** ready · **Lessons:** sc42
+**Status:** review · **Lessons:** sc42
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2754,7 +2754,7 @@ Two or three piles of things. Each thing gets the same amount.
 
 Things that are put on trays, into buses, or shared among children.
 
-**Status:** drawing · **Lessons:** ma23, ma32
+**Status:** review · **Lessons:** ma23, ma32
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2853,7 +2853,7 @@ Two kinds of things that go into equal piles or teams.
 
 Loose balls in front of two goals and boxes with balls, and the maths line above.
 
-**Status:** drawing · **Lessons:** ma33, ma34
+**Status:** review · **Lessons:** ma33, ma34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3000,7 +3000,7 @@ Bars of chocolate that are cut into equal pieces.
 
 A long bar that is filled with equal pieces.
 
-**Status:** drawing · **Lessons:** ma32
+**Status:** review · **Lessons:** ma32
 
 | Setting | Usual value | Means |
 |---|---|---|
