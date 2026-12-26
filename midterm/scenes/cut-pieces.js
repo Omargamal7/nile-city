@@ -51,28 +51,50 @@ function cpLayout(set){
   barList.push({b,x:barX,y:startY+b*(barH+gap),w:barW,h:barH});
  }
 
- // Draw exact equal divisions up to 25; above 25, use truthful factor grouping (never wrong sub-tick count).
- let drawCols=into,subTicks=0,isGrouped=false,groupLabel='';
- if(into>25){
+ // Draw exact equal divisions up to 25; above 25, use truthful factor grouping when divisible by 10 or 5,
+ // or strictly proportional exact-sum group blocks (e.g. 26 = 10+10+6, 41 = 4×10+1) for non-divisible counts.
+ let isGrouped=false,isMixedGroups=false,groupLabel='';
+ let groupCounts=[];
+ if(into<=25){
+  for(let i=0;i<into;i++)groupCounts.push(1);
+ }else if(into%10===0){
   isGrouped=true;
-  if(into%10===0){
-   drawCols=10;
-   const per=into/10;
-   subTicks=per<=10?per:0;
-   groupLabel='10 × '+cpFmt(per);
-  }else if(into%5===0){
-   drawCols=5;
-   const per=into/5;
-   subTicks=per<=10?per:0;
-   groupLabel='5 × '+cpFmt(per);
-  }else{
-   drawCols=10;
-   subTicks=0;
-   groupLabel=cpFmt(into)+' equal';
-  }
+  const per=into/10;
+  for(let i=0;i<10;i++)groupCounts.push(per);
+  groupLabel='10 × '+cpFmt(per);
+ }else if(into%5===0){
+  isGrouped=true;
+  const per=into/5;
+  for(let i=0;i<5;i++)groupCounts.push(per);
+  groupLabel='5 × '+cpFmt(per);
+ }else{
+  isGrouped=true;
+  isMixedGroups=true;
+  const chunk=into<=99?10:Math.pow(10,Math.floor(Math.log10(into)));
+  const q=Math.floor(into/chunk);
+  const rem=into%chunk;
+  for(let i=0;i<q;i++)groupCounts.push(chunk);
+  if(rem>0)groupCounts.push(rem);
+  groupLabel=(q>1?(q+'×'+cpFmt(chunk)):cpFmt(chunk))+' + '+cpFmt(rem);
  }
 
- return {bars,into,total,twinStr,divLine,barX,barW,barH,barList,drawCols,subTicks,isGrouped,groupLabel};
+ const drawCols=groupCounts.length;
+ const pieceGap=drawCols<=12?3:(drawCols<=20?2:1.2);
+ const usableW=Math.max(1,barW-pieceGap*(drawCols-1));
+ const colSpecs=[];
+ let curX=barX;
+ for(let c=0;c<drawCols;c++){
+  const cnt=groupCounts[c];
+  const w=usableW*(cnt/into);
+  const subTicks=isGrouped?(cnt<=10?cnt:0):0;
+  colSpecs.push({c,x:curX,w,count:cnt,subTicks});
+  curX+=w+pieceGap;
+ }
+
+ return {
+  bars,into,total,twinStr,divLine,barX,barW,barH,barList,
+  drawCols,pieceGap,colSpecs,isGrouped,isMixedGroups,groupLabel
+ };
 }
 
 function cpDefs(p){
@@ -97,9 +119,11 @@ function cpMarkup(set,p,state){
   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="92" y="36" text-anchor="middle" font-size="21" fill="#e9f7ff">'+cpEsc(hdrText)+'</text>';
 
  if(d.isGrouped){
+  const gNoteW=Math.max(136,Math.min(184,d.groupLabel.length*13+28));
+  const gNoteX=170;
   out+='<g id="cpGroupNote" style="opacity:'+(isPieces?1:0)+'">'+
-   '<rect x="172" y="12" width="136" height="34" rx="17" fill="#17384d" stroke="#ffd98a" stroke-width="1.5"/>'+
-   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="240" y="36" text-anchor="middle" font-size="21" fill="#ffe7a6">'+cpEsc(d.groupLabel)+'</text>'+
+   '<rect x="'+gNoteX+'" y="12" width="'+gNoteW+'" height="34" rx="17" fill="#17384d" stroke="#ffd98a" stroke-width="1.5"/>'+
+   '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(gNoteX+gNoteW/2).toFixed(1)+'" y="36" text-anchor="middle" font-size="21" fill="#ffe7a6">'+cpEsc(d.groupLabel)+'</text>'+
   '</g>';
  }
 
@@ -118,22 +142,29 @@ function cpMarkup(set,p,state){
   });
 
   let piecesSvg='';
-  const pieceGap=d.drawCols<=12?3:(d.drawCols<=20?2:1.2);
-  const segW=(d.barW-pieceGap*(d.drawCols-1))/d.drawCols;
-  const rx=segW>=8?3:1.5;
   d.barList.forEach(br=>{
    let segs='';
-   for(let c=0;c<d.drawCols;c++){
-    const sx=br.x+c*(segW+pieceGap);
-    segs+='<rect x="'+sx.toFixed(2)+'" y="'+br.y+'" width="'+segW.toFixed(2)+'" height="'+br.h+'" rx="'+rx+'" fill="url(#'+p+'piece)" stroke="#f7d5a8" stroke-width="'+(segW>=10?1.3:0.9)+'"/>';
-    if(d.subTicks>1){
-     for(let sub=1;sub<d.subTicks;sub++){
-      const tx=sx+(segW*sub)/d.subTicks;
+   d.colSpecs.forEach(col=>{
+    const rx=col.w>=8?3:1.5;
+    segs+='<rect x="'+col.x.toFixed(2)+'" y="'+br.y+'" width="'+col.w.toFixed(2)+'" height="'+br.h+'" rx="'+rx+'" fill="url(#'+p+'piece)" stroke="#f7d5a8" stroke-width="'+(col.w>=10?1.3:0.9)+'"/>';
+    if(col.subTicks>1){
+     for(let sub=1;sub<col.subTicks;sub++){
+      const tx=col.x+(col.w*sub)/col.subTicks;
       segs+='<line x1="'+tx.toFixed(2)+'" y1="'+(br.y+3)+'" x2="'+tx.toFixed(2)+'" y2="'+(br.y+br.h-3)+'" stroke="#3d1f0a" stroke-width="0.6" opacity="0.55"/>';
      }
     }
-   }
-   // Place per-bar count badge cleanly outside the bar to the right (x=313..357) so no piece is covered.
+    // For mixed proportional groups (e.g. 26 = 10+10+6, 41 = 4×10+1), show each group's exact count when readable.
+    if(d.isMixedGroups&&col.w>=36&&br.h>=32){
+     const gTxt=cpFmt(col.count);
+     const pw=Math.min(col.w-6,Math.max(30,gTxt.length*13+12));
+     const ph=Math.min(26,br.h-6);
+     const px=col.x+(col.w-pw)/2;
+     const py=br.y+(br.h-ph)/2;
+     segs+='<rect x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" width="'+pw.toFixed(1)+'" height="'+ph.toFixed(1)+'" rx="6" fill="#0d2230" fill-opacity="0.86" stroke="#ffe194" stroke-width="1"/>'+
+      '<text font-family="Fredoka,system-ui,sans-serif" font-weight="700" x="'+(col.x+col.w/2).toFixed(1)+'" y="'+(br.y+br.h/2+7).toFixed(1)+'" text-anchor="middle" font-size="21" fill="#fff4cf">'+cpEsc(gTxt)+'</text>';
+    }
+   });
+   // Place per-bar count badge cleanly outside the bar to the right (x=313..359) so no piece is covered.
    const barSubLbl=cpFmt(d.into);
    const badgeH=Math.min(32,br.h);
    const badgeY=br.y+(br.h-badgeH)/2;
@@ -146,7 +177,7 @@ function cpMarkup(set,p,state){
 
   let linesSvg='';
   for(let c=1;c<d.drawCols;c++){
-   const lx=d.barX+c*(segW+pieceGap)-pieceGap/2;
+   const lx=d.colSpecs[c].x-d.pieceGap/2;
    let colLines='';
    d.barList.forEach(br=>{
     colLines+='<line x1="'+lx.toFixed(2)+'" y1="'+(br.y-2)+'" x2="'+lx.toFixed(2)+'" y2="'+(br.y+br.h+2)+'" stroke="#ffe394" stroke-width="2" stroke-linecap="round"/>';
@@ -240,7 +271,8 @@ scene('cut-pieces',{
      ]),0,4200]);
 
      for(let c=1;c<d.drawCols;c++){
-      const frac=c/d.drawCols;
+      const lx=d.colSpecs[c].x-d.pieceGap/2;
+      const frac=Math.max(0.01,Math.min(0.99,(lx-d.barX)/d.barW));
       const tHit=0.06+frac*0.42;
       anims.push([_cpq(L,'#cpCutLine'+c),cpTimed([
        [0,{opacity:0}],
