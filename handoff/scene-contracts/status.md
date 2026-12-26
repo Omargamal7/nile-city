@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, Helium | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 13 scenes (11 drawing, 0 in review), 40 states, 30 movements.
+Outstanding: 8 scenes (8 drawing, 0 in review), 24 states, 17 movements.
 
 ## Lessons
 
@@ -29,9 +29,9 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 
 | Lesson | Title | Scenes to draw | Packages | Already there |
 |---|---|---|---|---|
-| ma01 | How small is a thousandth? | `zoom-blocks` | numbers, stories | `label-scale`, `place-chart` |
+| ma01 | How small is a thousandth? | none | numbers, stories | `label-scale`, `place-chart`, `zoom-blocks` |
 | ma02 | What does × 10 really do? | none | numbers | `place-chart` |
-| ma03 | Can one number have two names? | `number-parts` | areas, numbers | `tenth-bars`, `tenth-square` |
+| ma03 | Can one number have two names? | none | areas, numbers | `number-parts`, `tenth-bars`, `tenth-square` |
 | ma04 | Which decimal is bigger? | `compare-columns` | lines, numbers | `number-line` |
 | ma05 | Which side is closer? | none | lines | `equation-line`, `number-line` |
 | ma06 | Can you guess before you count? | none | lines | `estimate`, `number-line` |
@@ -53,10 +53,10 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma22 | Did I forget a zero? | none | areas, lines | `equation-line`, `long-division` |
 | ma23 | What do I do with what is left? | none | lines, stories | `bars`, `checklist`, `trays` |
 | ma24 | Can multiplying make a number smaller? | `pencil-scale` | lines, numbers | `place-chart`, `sum-lines` |
-| ma25 | What is 4 times 0.3? | `point-places` | areas, lines, numbers | `area-cut`, `jump-line` |
+| ma25 | What is 4 times 0.3? | none | areas, lines, numbers | `area-cut`, `jump-line`, `point-places` |
 | ma26a | Why is tenths times tenths so small? | none | areas, lines | `sum-lines`, `tenth-square` |
 | ma26b | How big is a floor of 1.3 by 6.8? | none | areas, lines | `area-cut`, `estimate`, `sum-lines` |
-| ma27 | Where does the point go? | `point-places` | lines, numbers | `estimate`, `sum-lines` |
+| ma27 | Where does the point go? | none | lines, numbers | `estimate`, `point-places`, `sum-lines` |
 | ma28 | Same thing, other number? | none | lines, stories | `label-scale`, `sum-lines`, `two-rulers`, `unit-ladder` |
 | ma29 | Can you add grams and kilograms? | none | stories | `bars`, `label-scale` |
 | ma30 | Can dividing make a number bigger? | `cut-pieces` | lines, stories | `sum-lines` |
@@ -76,7 +76,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc32 | Does a seed need water? | none | seeds | `seed-cups`, `unfair-race` |
 | sc33 | Can a seed have too much water? | none | seeds | `seed-cups` |
 | sc34 | Can a seed sprout in the fridge? | none | seeds | `seed-cups` |
-| sc35 | What does a seed need to start? | `seed-switches`, `tomb-seeds` | seeds |  |
+| sc35 | What does a seed need to start? | none | seeds | `seed-switches`, `tomb-seeds` |
 | sc41 | What does sunlight do for a plant? | none | seeds | `two-plants` |
 | sc42 | What does fertilizer add? | none | seeds | `field`, `two-plants` |
 | sc51 | Which flower will become a fruit? | none | flowers | `luffa-flower` |
@@ -103,11 +103,11 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | Package | Goes on from | Batches |
 |---|---|---|
 | body | `bf292f92d30b8abe8c87b2c4bdadd1b4f23ea098` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (done), `camel-foot` (done) |
-| seeds | `3980db11892097cd6d79f1991976cfe1428d4567` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (done), `field` (done)<br>3. `seed-switches` (drawing), `tomb-seeds` (drawing) |
+| seeds | `3b49adf5efe4ae1248cd1c3f34b4c70e2228da2d` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (done), `field` (done)<br>3. `seed-switches` (done), `tomb-seeds` (done) |
 | flowers | `fd20f642e3799a1de9c86fdc739c56c5b70adadf` | 1. `slide-prep` (done), `microscope-view` (done)<br>2. `plant-year` (done), `luffa-flower` (done)<br>3. `bee-visit` (done), `luffa-bags` (done) |
 | life | `854e3912619c390d00e13a517b6fb4c6dfa24034` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (done), `fish-eggs` (done), `animal-line` (done) |
 | weather | `258f9b210b0472d3efbfa0dfe9aa1445d1f8676f` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (done), `stay-or-go` (done), `fox-ears` (done)<br>4. `cold-glass` (done), `desert-night` (done) |
-| numbers | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (drawing), `zoom-blocks` (drawing), `number-parts` (drawing)<br>3. `compare-columns`, `pencil-scale` |
+| numbers | `9cc74c9b3f7e12db50218fb83d61290b80fa45cd` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (done), `zoom-blocks` (done), `number-parts` (done)<br>3. `compare-columns` (drawing), `pencil-scale` (drawing) |
 | lines | `673c095d787e56c29b43b3cb63758bc6b900cbe9` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (done), `jump-line` (done), `word-blocks` (done)<br>3. `fence` (done), `sort-cards` (done), `rule-table` (done) |
 | stories | `52cfe128cc01cabb7670dbc703d8b9d619774bd1` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (done), `fit-bar` (done), `crates` (done)<br>3. `two-rulers` (done), `unit-ladder` (done), `balance` (done)<br>4. `story-groups` (drawing), `cut-pieces` (drawing), `wire-share` (drawing) |
 | areas | `fb4e6d85dd430efa8c3369dedb33f34e5924959c` | 1. `area-divide` (done), `factor-tree` (done), `number-lists` (done)<br>2. `long-division` (done), `written-times` (done), `tenth-square` (done)<br>3. `tile-rectangles` (drawing), `factors-multiples` (drawing), `tile-arms` (drawing) |
