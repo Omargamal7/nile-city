@@ -1,47 +1,44 @@
 # Go on: Gemini chat
 
-`bars` has passed both reviews and is in `main`. The outstanding scenes of Stories, bars and measures (`stories`): 6 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`bars` has passed both reviews and is in `main`. The outstanding scenes of Stories, bars and measures (`stories`): 3 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| stories | `scenes/stories` | `2e2378d40c5f112eb6da8d7dc57458f44fc1deb3` | `two-rulers`, `unit-ladder` and `balance` | Dot |
+| stories | `scenes/stories` | `52cfe128cc01cabb7670dbc703d8b9d619774bd1` | `story-groups`, `cut-pieces` and `wire-share` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `stories`: `two-rulers`, `unit-ladder` and `balance`
+## Assigned/current next batch, `stories`: `story-groups`, `cut-pieces` and `wire-share`
 Every scene must pass Dot; continue only after Dot's go.
 
-### [`two-rulers`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#two-rulers)
+### [`story-groups`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#story-groups)
 
-One child (drawn) beside one or two rulers. 2 states, 1 movement, 2 different settings in the lessons.
+Two or three piles of things. Each thing gets the same amount. 4 states, 4 movements, 6 different settings in the lessons.
 
-**Lessons:** ma28. With this batch `ma28` comes into the game, so play it for real.
-
-**Must be right:**
-- Both rulers are equally long and to scale.
-
-### [`unit-ladder`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#unit-ladder)
-
-A ladder of units, the biggest one at the top. 3 states, 2 movements, 4 different settings in the lessons.
-
-**Lessons:** ma28. With this batch `ma28` comes into the game, so play it for real.
+**Lessons:** ma19. With this batch `ma19` comes into the game, so play it for real.
 
 **Must be right:**
-- 1 km = 1,000 m, 1 m = 100 cm, 1 cm = 10 mm, 1 kg = 1,000 g, 1 L = 1,000 mL.
-- `top` must not show the amount in the other unit.
+- Nuts: three kinds of nuts of the same weight are the piles, 18 recipes are the amount.
+- Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-### [`balance`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#balance)
+### [`cut-pieces`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#cut-pieces)
 
-A balance with number weights on both sides. 5 states, 4 movements, 4 different settings in the lessons.
+Bars of chocolate that are cut into equal pieces. 2 states, 1 movement, 2 different settings in the lessons.
 
-**Lessons:** ma10. They still wait for other scenes, so play yours with a small lesson of your own, and don't commit that lesson.
+**Lessons:** ma30. With this batch `ma30` comes into the game, so play it for real.
+
+### [`wire-share`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#wire-share)
+
+A long wire that is shared into equal parts. 4 states, 3 movements, 2 different settings in the lessons.
+
+**Lessons:** ma31. With this batch `ma31` comes into the game, so play it for real.
 
 **Must be right:**
+- Not all 40 parts must be drawn one by one, but the number must be right.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
 ## Then
-- `stories`: `story-groups`, `cut-pieces` and `wire-share`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with odd ones: zero, equal amounts, the longest number, the opposite condition.
@@ -61,6 +58,8 @@ A balance with number weights on both sides. 5 states, 4 movements, 4 different 
 - `bars`: Show sharing wave by wave from the supply into initially empty recipients, and reveal the quotient only after all pieces have visibly arrived.
 - `bars`: Keep pieces and bars on one truthful linear scale, including equal pieces and a piece larger than the whole. Large quotients use explicitly labelled proportional grouping bands and the exact fractional tail, never arbitrary fake tiles.
 - `bars`: For multiplication story groups show the difference between one extra amount and an extra amount in every group; all pieces stage and travel before revealing the total.
+- `bars`: Keep ruler scales physically identical in both units; crown and guides coincide without changing the drawn child, and neutral questions hide the second result. Convert by exact decimal string shifts in unit ladders with sequential directional movement.
+- `bars`: A zero-value unknown can already have equal known weights. Calculate signed torque from actual totals; do not mark zero as too small or invent a negative trial. Show one positive wrong trial only, correct tilt and exact zero at true level. Keep unknown labels neutral until the response.
 
 These are lessons for the next scenes. Leave `bars` as it is, unless the owner asks for a change. Reviews: `bars` by [Claude](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443) and [Dot](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320).
 
