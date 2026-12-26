@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 39 scenes (22 drawing, 0 in review), 136 states, 96 movements.
+Outstanding: 37 scenes (22 drawing, 0 in review), 131 states, 93 movements.
 
 ## Lessons
 
@@ -80,8 +80,8 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc41 | What does sunlight do for a plant? | none | seeds | `two-plants` |
 | sc42 | What does fertilizer add? | none | seeds | `field`, `two-plants` |
 | sc51 | Which flower will become a fruit? | `luffa-flower` | flowers |  |
-| sc52a | How do you focus a microscope safely? | `slide-prep` | flowers | `microscope` |
-| sc52b | Why does it move the wrong way? | `microscope-view` | flowers |  |
+| sc52a | How do you focus a microscope safely? | none | flowers | `microscope`, `slide-prep` |
+| sc52b | Why does it move the wrong way? | none | flowers | `microscope-view` |
 | sc53 | Why does a fruit grow? | `bee-visit`, `luffa-bags`, `plant-year` | flowers |  |
 | sc61 | How does a person grow up? | none | life | `life-line` |
 | sc62 | Why do children look like their parents? | none | life | `family` |
@@ -104,7 +104,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 |---|---|---|
 | body | `bf292f92d30b8abe8c87b2c4bdadd1b4f23ea098` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (done), `camel-foot` (done) |
 | seeds | `3980db11892097cd6d79f1991976cfe1428d4567` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (done), `field` (done)<br>3. `seed-switches` (drawing), `tomb-seeds` (drawing) |
-| flowers | `0acdde9d4952fc9b6e884e74079155006a8352ba` | 1. `slide-prep` (drawing), `microscope-view` (drawing)<br>2. `plant-year`, `luffa-flower`<br>3. `bee-visit`, `luffa-bags` |
+| flowers | `ceed828470c006b3f69cd69c67b6ee59de99e484` | 1. `slide-prep` (done), `microscope-view` (done)<br>2. `plant-year` (drawing), `luffa-flower` (drawing)<br>3. `bee-visit`, `luffa-bags` |
 | life | `f6fe0afed39e7fa4c5f66a3ca7b5e3184c392367` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (drawing), `fish-eggs` (drawing), `animal-line` (drawing) |
 | weather | `d89036b0fa68c4b241196e3a4686195ff011e10f` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (drawing), `stay-or-go` (drawing), `fox-ears` (drawing)<br>4. `cold-glass`, `desert-night` |
 | numbers | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (drawing), `zoom-blocks` (drawing), `number-parts` (drawing)<br>3. `compare-columns`, `pencil-scale` |
