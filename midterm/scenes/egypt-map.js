@@ -249,24 +249,24 @@ const BIRD_START={
  f1:'translate(120px,26px) rotate(48deg)',
  f2:'translate(92px,46px) rotate(44deg)',
  f3:'translate(148px,42px) rotate(52deg)',
- d1:'translate(302px,24px) rotate(62deg)',
- d2:'translate(328px,40px) rotate(58deg)',
- d3:'translate(274px,38px) rotate(66deg)'
+ d1:'translate(296px,18px) rotate(60deg)',
+ d2:'translate(318px,22px) rotate(71deg)',
+ d3:'translate(278px,28px) rotate(44deg)'
 };
 const BIRD_END={
  f1:'translate(206px,120px) rotate(48deg)',
  f2:'translate(178px,138px) rotate(44deg)',
  f3:'translate(230px,106px) rotate(52deg)',
- d1:'translate(392px,136px) rotate(62deg)',
- d2:'translate(416px,154px) rotate(58deg)',
- d3:'translate(366px,122px) rotate(66deg)'
+ d1:'translate(336px,86px) rotate(60deg)',
+ d2:'translate(346px,104px) rotate(71deg)',
+ d3:'translate(324px,68px) rotate(44deg)'
 };
 
 function drawBirdsOverlay(){
  const routes=
   '<g data-art="birdRoutes" style="opacity:0">'+
   '<path d="M122 36 Q162 80 202 122" fill="none" stroke="#db2777" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" opacity=".72"/>'+
-  '<path d="M302 32 Q348 82 390 138" fill="none" stroke="#15803d" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" opacity=".72"/>'+
+  '<path d="M296 24 Q316 56 336 86" fill="none" stroke="#15803d" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" opacity=".72"/>'+
   '</g>';
  const flamingos=
   '<g class="em-bird" data-art="f1" style="opacity:1;transform:'+BIRD_START.f1+'">'+flamingoSvg(1.12)+'</g>'+

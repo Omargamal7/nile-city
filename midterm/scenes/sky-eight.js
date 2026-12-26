@@ -358,7 +358,7 @@ function moveWeather(L,rawSet){
  return {ms,play:filterKeys(play),cues};
 }
 
-// count: sky -> counted (4200 ms). Sign shows together with counting — never an empty badge waiting at the end.
+// count: sky -> counted (4200 ms). Sign & dry numeric badge show together with counting; cues sorted across panels.
 function moveCount(L,rawSet){
  const ms=4200;
  const {skies,signs}=normSet(rawSet);
@@ -369,19 +369,22 @@ function moveCount(L,rawSet){
    [0,{opacity:0,transform:'translateY(-12px)'}],[.20,{opacity:1,transform:'translateY(0)'}],[1,{opacity:1,transform:'translateY(0)'}]
   ]),0,ms));
   if(sk.fall==='none'){
-   // Seed sign at 0 before first highlight, then count up with each covered cloud part!
-   cues.push([Math.round(0.18*ms),()=>{
+   // Seed sign at 0 before sign fades in at 0.18, and make numeric badge visible with the sign.
+   cues.push([Math.round(0.10*ms),()=>{
     setTxt(L,'s'+i+'num','0');
     setTxt(L,'s'+i+'word',ruleWord(0,'none',signs));
     setSignColor(L,i,0,'none');
    }]);
+   play.push(key(L,'s'+i+'numBadge',timed([
+    [0,{opacity:0}],[.18,{opacity:0}],[.28,{opacity:1}],[1,{opacity:1}]
+   ]),0,ms));
    for(let c=0;c<sk.covered;c++){
     const t0=0.26+(c/Math.max(1,sk.covered))*0.52;
     const t1=Math.min(.92,t0+0.08);
     play.push(key(L,'s'+i+'hi'+c,timed([
      [0,{opacity:0}],[t0,{opacity:0}],[t1,{opacity:1}],[1,{opacity:1}]
     ]),0,ms));
-    cues.push([Math.round(t0*ms),()=>{
+    cues.push([Math.round((t0+0.04)*ms),()=>{
      const n=c+1;
      setTxt(L,'s'+i+'num',String(n));
      setTxt(L,'s'+i+'word',ruleWord(n,'none',signs));
@@ -399,6 +402,7 @@ function moveCount(L,rawSet){
    [0,{opacity:0}],[.18,{opacity:0}],[.28,{opacity:1}],[1,{opacity:1}]
   ]),0,ms));
  });
+ cues.sort((a,b)=>a[0]-b[0]);
  return {ms,play:filterKeys(play),cues};
 }
 
