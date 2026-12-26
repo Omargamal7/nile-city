@@ -12,7 +12,7 @@
   {"name": "go2", "scene": "puddle", "do": "rise", "say": "Water turns into vapor at the surface. This is evaporation."},
   {"name": "go3", "do": "cool", "say": "High up it is cold. The vapor turns back into water and makes clouds. This is condensation."},
   {"name": "go4", "do": "rain", "say": "Rain falls on the land, and the river takes it home."},
-  {"name": "go5", "tap": {"thing": "rain", "ask": "Tap the rain to take it out."}, "do": "norain", "say": "Every step needs the one before it."},
+  {"name": "go5", "tap": {"thing": "rain", "ask": "Tap the rain to stop it."}, "do": "norain", "say": "Every step needs the one before it."},
   {"name": "go6", "scene": "egypt-map", "set": {"layer": "nile"}, "do": "flow", "say": "The water of the Nile comes from far away. It is part of the same journey.", "next": "Use it"},
   {"name": "use", "at": "cloud", "ask": "You are at the beach and see a cloud. Where could its water have been before?", "choices": {"sea": "In the sea", "newc": "Nowhere, a cloud makes new water", "space": "In space"}, "right": "sea", "wrong": "Water turns into vapor at the surface. This is evaporation.", "then": {"do": "back", "say": "In the sea. It evaporated and cooled into a cloud."}},
   {"name": "fresh", "at": "river", "ask": "A drop is in a river now. What are its next two stops?", "choices": {"seaair": "The sea, then up into the air as vapor", "cloudsea": "A cloud, then the sea", "ground": "It stays in the river"}, "right": "seaair", "wrong": "Rain falls on the land, and the river takes it home.", "then": {"do": "home", "say": "The sea, then up into the air as vapor."}}

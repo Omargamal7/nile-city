@@ -12,7 +12,7 @@ The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as 
 | [status.md](status.md) | the work packages, what each lesson waits for, and which scenes open the most lessons |
 | [scenes.md](scenes.md) | the contract of every scene: settings, states, movements, what he taps, facts, mistakes to avoid |
 | [lessons.md](lessons.md) | every step of the 64 lessons: the picture that the text asks for, scene, settings, tap, start, end and movement |
-| [new-words.md](new-words.md) | the short texts that the explanations did not have (buttons, wrong choices, tap lines). **They wait for the owner's yes** |
+| [new-words.md](new-words.md) | the short texts that the explanations did not have (buttons, wrong choices, tap lines). The owner approved them on 26 December |
 | `registry.json` | the source of the contracts, and the only allocation: owner, branch, first scene, reviews, base and status |
 | `check.py` | all checks, also of the allocation, and it makes the four lists above and the briefs again |
 
@@ -57,8 +57,7 @@ Don't commit `Nile-City-Two-Lessons.html`, `MANIFEST.csv`, `midterm/build/` or t
 | All new scenes, 78 in the beginning | nothing in the code. They work with the engine that is on `main` |
 | `ma08` in the game | `tenth-bars`, in the package numbers. `columns` and `columns-minus` are there |
 | `sc93` in the game | `egypt-map`, in the package weather. `puddle` and `water-cycle` are there |
-| The new short texts | the owner's yes to `new-words.md` |
-| Recordings | the words above, then one round at the end. About 150 lines have signs or short units (×, ÷, =, kg), so they need a spoken form first. Until then a line runs in silence |
+| Recordings | the words are approved. One round at the end. Only sentences are spoken, never the words on buttons. A tap line is recorded after its scene is finished and its words fit what he really taps. About 150 lines have signs or short units (×, ÷, =, kg), so they need a spoken form first. Until then a line runs in silence |
 | A lesson from two or three packages | all of them. `status.md` lists it. That holds nobody up: each scene is checked by itself |
 
 ## Why packages are made of scenes

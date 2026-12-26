@@ -8,7 +8,7 @@
  "steps": [
   {"name": "guess", "set": {"eggs": "many"}, "at": "laid", "ask": "A cat has a few babies. A fish lays countless eggs. Why?", "choices": {"danger": "Many of them get lost", "safe": "The water is safe"}, "free": true, "next": "Let me see"},
   {"name": "show1", "set": {"eggs": "few"}, "do": "dangers", "say": "Baby fish come out of the eggs. That is called hatching."},
-  {"name": "show2", "set": {"eggs": "many"}, "tap": {"thing": "eggs", "ask": "Tap the eggs to add many more."}, "do": "dangers", "say": "With many eggs, many small fish can survive."},
+  {"name": "show2", "set": {"eggs": "many"}, "tap": {"thing": "eggs", "ask": "Tap the eggs to see what happens."}, "do": "dangers", "say": "With many eggs, many small fish can survive."},
   {"name": "go1", "do": "hatch", "say": "The baby comes out of the egg by itself. That is hatching."},
   {"name": "go2", "do": "sides", "say": "The cat keeps her babies inside her body until they are born. The fish leaves its eggs in the water."},
   {"name": "go3", "set": {"eggs": "many"}, "do": "dangers", "say": "So it needs many eggs. Then enough of them grow up.", "next": "Use it"},
