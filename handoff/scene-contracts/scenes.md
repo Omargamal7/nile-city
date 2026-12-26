@@ -1043,7 +1043,7 @@ A building on three pillars: food, sleep, exercise. A player lives in it.
 
 A mother cat, her place, and her kittens.
 
-**Status:** drawing · **Lessons:** sc71
+**Status:** done · **Lessons:** sc71
 
 | State | The complete picture |
 |---|---|
@@ -1125,7 +1125,7 @@ Animals on cards, and two groups: gives birth, lays eggs.
 
 Open water with the eggs of a fish. The mother swims away.
 
-**Status:** drawing · **Lessons:** sc72
+**Status:** done · **Lessons:** sc72
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1169,7 +1169,7 @@ Open water with the eggs of a fish. The mother swims away.
 
 A line of one kind of animal through time, parents to young, and the place where they live.
 
-**Status:** drawing · **Lessons:** sc73
+**Status:** done · **Lessons:** sc73
 
 | Setting | Usual value | Means |
 |---|---|---|
