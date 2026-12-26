@@ -600,7 +600,7 @@ A field in the Nile valley, seen from the side with a cut through the soil. Dots
 
 A year wheel with the plant in the middle: seed, sprout, leaves, flower, fruit, dry plant.
 
-**Status:** drawing · **Lessons:** sc21, sc53
+**Status:** done · **Lessons:** sc21, sc53
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -654,7 +654,7 @@ A year wheel with the plant in the middle: seed, sprout, leaves, flower, fruit, 
 
 Two yellow flowers of one plant, large. One is male, one is female.
 
-**Status:** drawing · **Lessons:** sc51
+**Status:** done · **Lessons:** sc51
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -703,7 +703,7 @@ Two yellow flowers of one plant, large. One is male, one is female.
 
 Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, flower 2 does not.
 
-**Status:** ready · **Lessons:** sc53
+**Status:** drawing · **Lessons:** sc53
 
 | State | The complete picture |
 |---|---|
@@ -738,7 +738,7 @@ Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, fl
 
 A luffa garden with a male and several female flowers.
 
-**Status:** ready · **Lessons:** sc53
+**Status:** drawing · **Lessons:** sc53
 
 | Setting | Usual value | Means |
 |---|---|---|

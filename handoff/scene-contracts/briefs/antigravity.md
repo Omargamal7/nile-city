@@ -1,11 +1,11 @@
 # Go on: Antigravity (Helium)
 
-`seed-cups` and `microscope` have passed both reviews and are in `main`. The outstanding scenes of Seeds and plants (`seeds`) and Flowers and the microscope (`flowers`): 6 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`seed-cups` and `microscope` have passed both reviews and are in `main`. The outstanding scenes of Seeds and plants (`seeds`) and Flowers and the microscope (`flowers`): 4 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
 | seeds | `scenes/seeds` | `3980db11892097cd6d79f1991976cfe1428d4567` | `seed-switches` and `tomb-seeds` | Dot and Gemini |
-| flowers | `scenes/flowers` | `ceed828470c006b3f69cd69c67b6ee59de99e484` | `plant-year` and `luffa-flower` | Dot |
+| flowers | `scenes/flowers` | `8ea9d896cb1b34c7f6bfa6c14d8ac5f662141202` | `bee-visit` and `luffa-bags` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
@@ -32,31 +32,26 @@ Wheat seeds in a jar in a dry Egyptian tomb. 2 states, 1 movement, 1 setting in 
 **Must be right:**
 - Never show that these seeds sprout. The book does not say it (M50).
 
-## Assigned/current next batch, `flowers`: `plant-year` and `luffa-flower`
+## Assigned/current next batch, `flowers`: `bee-visit` and `luffa-bags`
 Every scene must pass Dot; continue only after Dot's go.
 
-### [`plant-year`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#plant-year)
+### [`bee-visit`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#bee-visit)
 
-A year wheel with the plant in the middle: seed, sprout, leaves, flower, fruit, dry plant. 8 states, 5 movements, 5 different settings in the lessons.
+A luffa garden with a male and several female flowers. 3 states, 2 movements, 3 different settings in the lessons.
 
-**Lessons:** sc21, sc53. With this batch `sc21` comes into the game, so play it for real.
+**Lessons:** sc53. With this batch `sc53` comes into the game, so play it for real.
 
-**Must be right:**
-- Luffa and pumpkin have yellow flowers.
-- The fruit grows from a female flower (luffa-flower, luffa-bags).
+### [`luffa-bags`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#luffa-bags)
 
-### [`luffa-flower`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#luffa-flower)
+Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, flower 2 does not. 5 states, 4 movements, 1 setting in the lessons.
 
-Two yellow flowers of one plant, large. One is male, one is female. 6 states, 4 movements, 4 different settings in the lessons.
-
-**Lessons:** sc51. With this batch `sc51` comes into the game, so play it for real.
+**Lessons:** sc53. With this batch `sc53` comes into the game, so play it for real.
 
 **Must be right:**
-- Both flowers are yellow. He tells them apart by shape, never by colour or side.
-- Male: stamen with pollen. Female: pistil, swelling at the base (M53-54, M63).
+- Only the pollen is different. This is shown for the luffa only.
+- Seeds are made inside the fruit. Pollen is not a seed.
 
 ## Then
-- `flowers`: `bee-visit` and `luffa-bags`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.
@@ -83,6 +78,10 @@ Two yellow flowers of one plant, large. One is male, one is female. 6 states, 4 
 - `microscope`: A microscope image moves opposite to the physical slide and retains inversion. Moving one axis must have zero perpendicular drift; opposing arrow tips must match the actual image motion.
 - `microscope`: Use the true visible contour of the specimen when checking circular aperture containment. Keep every displayed extreme within the rim, not just centre or terminal poses. Preserve the neutral question state without push or flip guidance.
 - `microscope`: Temporary handoff for plant-year and luffa-flower only: Helium retains package ownership but is unavailable during the Antigravity quota pause. Dot cloud worker is the actual animator for this named batch under Omar’s coordination authorization; do not attribute the work to Helium. Dot’s author worker must not sign its own review. Obtain separate independent GPT-6.2/Gemini review and non-author integration QA under the existing review gate; retain truthful actual attribution and all previous review records. Do not start the same batch in Helium.
+- `microscope`: Plant-year #104 actual author was the temporary Dot worker (not Helium). Independent non-author Dot-worker QA and separate Gemini Neon reviewed the exact corrected head 388a0b54; both independently passed plant-year and luffa-flower. Their exact links are retained below, with Dot denoting the independent QA worker required by the nominal Helium package gate, never the author.
+- `microscope`: During plant growth and fruit development, use a canonical pivot for every moving component. The soil-line root stays fixed, leaves stay attached, fruit stays anchored on its branch, and shoots physically emerge from their seeds instead of moving into place. Check visible anchor coordinates at normal-speed intermediate frames as well as settled states.
+- `microscope`: Male and female flower parts are scientific objects, not answer cues: preserve identical neutral closed foliage, anatomical distinction only on the reveal, and pollen grains fall only from a male flower. Swapped, single and absent flower settings must remain truthful.
+- `microscope`: Temporary final Flowers handoff for bee-visit and luffa-bags only: Helium retains package ownership but is unavailable during the Antigravity quota pause (scheduled reset 09:35:48 Cairo). Dot cloud worker begood_ci is the actual animator of this named batch under Omar’s coordination authorization. Do not attribute it to Helium or draw a duplicate in Helium. This author must not approve its own work. Require separate independent non-Dot model review (Gemini or GPT-6.2) and distinct non-author integration QA under the existing reviewer gate before integration. Preserve truthful attribution and every earlier review record.
 
 These are lessons for the next scenes. Leave `seed-cups` and `microscope` as they are, unless the owner asks for a change. Reviews: `seed-cups` by [Claude](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250) and [Dot](https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076744620); `microscope` by [Dot](https://github.com/Omargamal7/nile-city/pull/70#issuecomment-6512360614) and [GPT-6.2](https://github.com/Omargamal7/nile-city/pull/70#issuecomment-8084735970).
 
