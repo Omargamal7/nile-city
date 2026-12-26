@@ -1,35 +1,36 @@
 # Go on: GPT-6.2
 
-`arm-muscles` and `life-line` have passed both reviews and are in `main`. The outstanding scenes of Bones and muscles (`body`) and People and animals (`life`): 10 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`arm-muscles` and `life-line` have passed both reviews and are in `main`. The outstanding scenes of Bones and muscles (`body`) and People and animals (`life`): 8 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| body | `scenes/body` | `2082b927330e5dafc2f5f96b42d0423f336e79d3` | `joint-closeup` and `body-joints` | Dot |
+| body | `scenes/body` | `ce7771930d74a506033461d680291a5eed2d0510` | `same-joints` and `camel-foot` | Dot |
 | life | `scenes/life` | `ced732965595b575ad5f255a6210ef773a3f7687` | `family`, `three-pillars` and `birth-or-egg` | Dot and Helium |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `body`: `joint-closeup` and `body-joints`
+## Assigned/current next batch, `body`: `same-joints` and `camel-foot`
 Every scene must pass Dot; continue only after Dot's go.
 
-### [`joint-closeup`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#joint-closeup)
+### [`same-joints`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#same-joints)
 
-One limb of a player, and a zoom into its joint: two bones and the cartilage between them. 4 states, 3 movements, 2 different settings in the lessons.
+Bodies or limbs side by side, each with bones, joints and muscles that can light up. 5 states, 4 movements, 5 different settings in the lessons.
 
-**Lessons:** sc12. With this batch `sc12` comes into the game, so play it for real.
-
-**Must be right:**
-- Bones never bend.
-
-### [`body-joints`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#body-joints)
-
-A whole player, front view, with the joints as points: shoulders, elbows, wrists, fingers, waist, knees, ankles. 3 states, 2 movements, 2 different settings in the lessons.
-
-**Lessons:** sc12. With this batch `sc12` comes into the game, so play it for real.
+**Lessons:** sc14. With this batch `sc14` comes into the game, so play it for real.
 
 **Must be right:**
-- Elbow: one direction. Shoulder: around.
+- Same parts, other shapes and lengths.
+- short-leg and long-leg have the same shape. Only the length differs.
+
+### [`camel-foot`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#camel-foot)
+
+A camel on soft desert sand, with a close view of one foot and of the hump. 2 states, 1 movement, 1 setting in the lessons.
+
+**Lessons:** sc14. With this batch `sc14` comes into the game, so play it for real.
+
+**Must be right:**
+- The hump holds fat, not water (M18-19).
 
 ## Assigned/current next batch, `life`: `family`, `three-pillars` and `birth-or-egg`
 Every scene must pass Dot and Helium; continue only after Dot's go.
@@ -64,7 +65,6 @@ Animals on cards, and two groups: gives birth, lays eggs. 4 states, 3 movements,
 - `cards` must not hint at the group.
 
 ## Then
-- `body`: `same-joints` and `camel-foot`.
 - `life`: `cat-family`, `fish-eggs` and `animal-line`.
 
 ## How a batch goes
@@ -81,6 +81,10 @@ Animals on cards, and two groups: gives birth, lays eggs. 4 states, 3 movements,
 - `arm-muscles`: Measure the whole path of a movement, not only its two ends. The hand and the load left the picture at the top in the middle of the swing.
 - `arm-muscles`: What is taken off keeps its size and gets a place in the picture. The muscle that was removed still stretched along with the arm.
 - `arm-muscles`: Use the whole time for the movement. At first the swing was over in 0.9 of its 2.6 seconds, too fast to watch two muscles.
+- `arm-muscles`: Keep bone shafts rigid while the joint bends. The pale cartilage caps must meet and cushion; use distinct smooth and worn ends to show why the cushion matters.
+- `arm-muscles`: Check the actual path and first contact frame at normal speed. For the player use variant, shoe meets ball before it travels. Use the same principle for feet and forces.
+- `arm-muscles`: Show the joint group only once the child responds: on the neutral keyboard question no finger lights or mini panels appear. The elbow hinge and shoulder orbit use separate clearly different pictures.
+- `arm-muscles`: At 360 and 412 CSS pixels use unclipped touch targets at least 44 px, clear joint markers, and verify neutral states and settled ends with reduced motion, replay and Slower.
 - `life-line`: At normal speed, sequential fades leave a brief gap between stage labels rather than two overlapping names or silhouettes. Check frames between the beginning and end.
 - `life-line`: Give stage labels room: stagger long timeline names, measure actual rendered CSS size (the corrected 20 SVG units are 12 CSS px at 360), and keep reference labels readable.
 - `life-line`: Route a branch or connector around its label instead of through it. A visible growth comparison needs separate lanes even after the child or animal grows; measure gaps between silhouettes.
