@@ -2,7 +2,7 @@
 
 The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as the reference for the animations: its quality, how its movements teach, and how its scenes can be used again. Scenes may have different art styles. This folder says what every scene must do, so that several animators can draw at the same time.
 
-**The nine packages have their owners since 25 December (19:18 Cairo).** Five first scenes are merged: `columns-minus`, `area-cut`, `bars`, `water-cycle` and `seed-cups`. Their packages go on in batches ([status.md](status.md), “The next batches”). Every other package still begins with its own first scene. An animator starts when the owner sends the brief.
+**The nine packages have their owners since 25 December (19:18 Cairo).** Six first scenes are merged: `columns-minus`, `area-cut`, `bars`, `water-cycle`, `seed-cups` and `arm-muscles`. Their packages go on in batches ([status.md](status.md), “The next batches”). Every other package still begins with its own first scene. An animator starts when the owner sends the brief.
 
 | File | What it is for |
 |---|---|

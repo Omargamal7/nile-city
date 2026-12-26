@@ -8,7 +8,7 @@ Made by `check.py write` from `registry.json`. Do not edit here. How to work wit
 
 A bare arm from the side with bones, elbow and two muscles: the inner one (front of the upper arm) and the outer one (back).
 
-**Status:** review · **Lessons:** sc11
+**Status:** done · **Lessons:** sc11
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -716,11 +716,11 @@ Two female luffa flowers on one plant, with paper bags. Flower 1 gets pollen, fl
 | Movement | From → to | About | What moves |
 |---|---|---|---|
 | `bag` | `buds` → `bagged` | 3.2 s | A bag goes on each bud. The bee comes and cannot get in. |
-| `pollen` | `bagged` → `dusted` | 3.2 s | He opens one bag and puts pollen on the pistil. |
+| `pollen` | `bagged` → `dusted` | 3.2 s | He opens one bag. A small brush carries pollen to the pistil. |
 | `close` | `dusted` → `closed` | 2.2 s | The bag goes back on. |
 | `days` | `dusted` → `grown` | 6.4 s | The bag closes, days run. The base with pollen swells into a fruit with seeds. The other flower turns yellow and falls off. |
 
-**He taps:** `brush` (The pollen), `bag` (The bag)
+**He taps:** `brush` (The brush with pollen on it), `bag` (The bag)
 
 **Must be right:**
 - Only the pollen is different. This is shown for the luffa only.
