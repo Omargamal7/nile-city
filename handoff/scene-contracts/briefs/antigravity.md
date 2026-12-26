@@ -74,6 +74,6 @@ These packages still need their own pilot. Start only if Dot gives the go; never
 - `flowers`: `scenes/flowers`, minimum base `92aafb6ce6b3f9738e97ba48848eed2f75b04fab`; first scene `microscope`, reviewers Dot and GPT-6.2. Continuations: Dot.
 
 ## You also review
-Never your own scenes. Only take reviews that Dot assigns. You are one of the two independent reviewers of these first scenes: `life-line` (GPT-6.2), `estimate` (Dot). In `life`, `numbers` and `lines` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. Only take reviews that Dot assigns. In `life`, `numbers` and `lines` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
 Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; only Dot as integration coordinator can authorize separate, validated lesson wording, narration or game changes under the 05:09 Cairo delegation. Keep animation branches scene-only. Never claim audio was verified unless it was.

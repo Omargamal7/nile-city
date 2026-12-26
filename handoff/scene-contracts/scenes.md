@@ -53,7 +53,7 @@ A bare arm from the side with bones, elbow and two muscles: the inner one (front
 
 One limb of a player, and a zoom into its joint: two bones and the cartilage between them.
 
-**Status:** ready · **Lessons:** sc12
+**Status:** review · **Lessons:** sc12
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -93,7 +93,7 @@ One limb of a player, and a zoom into its joint: two bones and the cartilage bet
 
 A whole player, front view, with the joints as points: shoulders, elbows, wrists, fingers, waist, knees, ankles.
 
-**Status:** ready · **Lessons:** sc12
+**Status:** review · **Lessons:** sc12
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -799,7 +799,7 @@ A glass slide on a table, from the side.
 
 A school microscope from the side, and beside it the round view through it.
 
-**Status:** drawing · **Lessons:** sc52a
+**Status:** review · **Lessons:** sc52a
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -900,7 +900,7 @@ Left: the slide on the stage with two fingers on it. Right: the round view throu
 
 Five drawn pictures of one person: infancy, childhood, youth, adulthood, old age.
 
-**Status:** ready · **Lessons:** sc61
+**Status:** done · **Lessons:** sc61
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -950,7 +950,7 @@ Five drawn pictures of one person: infancy, childhood, youth, adulthood, old age
 
 A drawn family: mother, father, one child, or two pairs.
 
-**Status:** ready · **Lessons:** sc62
+**Status:** drawing · **Lessons:** sc62
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -997,7 +997,7 @@ A drawn family: mother, father, one child, or two pairs.
 
 A building on three pillars: food, sleep, exercise. A player lives in it.
 
-**Status:** ready · **Lessons:** sc63
+**Status:** drawing · **Lessons:** sc63
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1074,7 +1074,7 @@ A mother cat, her place, and her kittens.
 
 Animals on cards, and two groups: gives birth, lays eggs.
 
-**Status:** ready · **Lessons:** sc71, sc72, sc73
+**Status:** drawing · **Lessons:** sc71, sc72, sc73
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1391,7 +1391,7 @@ One or two skies over a pitch. A grid divides each sky into 8 equal parts.
 
 A pitch with a wide sky. A cloud moves from west (left) to east (right), with W and E at the edges.
 
-**Status:** drawing · **Lessons:** sc82
+**Status:** review · **Lessons:** sc82
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1450,7 +1450,7 @@ A pitch with a wide sky. A cloud moves from west (left) to east (right), with W 
 
 A satellite picture of Egypt from above, west on the left, with a small pitch on it. A small window shows the weather on the pitch.
 
-**Status:** drawing · **Lessons:** sc83
+**Status:** review · **Lessons:** sc83
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1988,7 +1988,7 @@ A row of digits without a point, and a point that can stand between them.
 
 A number line between two ends, and numbers that drop onto it.
 
-**Status:** ready · **Lessons:** ma04, ma05, ma06
+**Status:** drawing · **Lessons:** ma04, ma05, ma06
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2110,7 +2110,7 @@ A number line with one or two jumpers.
 
 Two numbers that slide to friendly numbers near them, and the quick answer.
 
-**Status:** review · **Lessons:** ma06, ma18, ma19, ma21, ma26b, ma27
+**Status:** done · **Lessons:** ma06, ma18, ma19, ma21, ma26b, ma27
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2191,7 +2191,7 @@ Two numbers that slide to friendly numbers near them, and the quick answer.
 
 Written maths, line under line, like on a board.
 
-**Status:** ready · **Lessons:** ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35
+**Status:** drawing · **Lessons:** ma24, ma26a, ma26b, ma27, ma28, ma30, ma32, ma33, ma34, ma35
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2355,7 +2355,7 @@ Word blocks above, maths blocks below.
 
 One written equation with an empty box □.
 
-**Status:** ready · **Lessons:** ma05, ma11, ma21, ma22, ma31
+**Status:** drawing · **Lessons:** ma05, ma11, ma21, ma22, ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
