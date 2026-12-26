@@ -1,0 +1,6 @@
+.S-story-groups svg{display:block;width:100%;height:100%}
+.S-story-groups svg text{stroke:none;stroke-width:0;paint-order:normal}
+.S-story-groups button.pkPiece#piles{cursor:pointer;background:transparent;border:none;padding:0}
+.S-story-groups button.pkPiece#piles:disabled{opacity:0!important;pointer-events:none!important}
+.S-story-groups button.pkPiece#piles:not(:disabled){opacity:1;filter:drop-shadow(0 0 8px rgba(126,244,200,.78))}
+.S-story-groups button.pkPiece#piles:not(:disabled):hover{filter:drop-shadow(0 0 12px rgba(126,244,200,.98))}

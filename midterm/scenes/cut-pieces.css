@@ -1,0 +1,6 @@
+.S-cut-pieces svg{display:block;width:100%;height:100%}
+.S-cut-pieces svg text{stroke:none;stroke-width:0;paint-order:normal}
+.S-cut-pieces button.pkPiece#bar{cursor:pointer;background:transparent;border:none;padding:0}
+.S-cut-pieces button.pkPiece#bar:disabled{opacity:0!important;pointer-events:none!important}
+.S-cut-pieces button.pkPiece#bar:not(:disabled){opacity:1;filter:drop-shadow(0 0 8px rgba(126,244,200,.78))}
+.S-cut-pieces button.pkPiece#bar:not(:disabled):hover{filter:drop-shadow(0 0 12px rgba(126,244,200,.98))}
