@@ -86,6 +86,7 @@ Text MA05 · Lesson 1.5 · P25–26 (Book: 50.90, 3.54, 147.72 and 73.255) · A1
 | go3 | The shortcut appears after the line: look at the next digit. 0 to 4 stays, 5 to 9 goes up. | `number-line` `{"from": "1.27", "to": "1.28", "points": ["1.277"], "middle": true}` |  | `rolled` → `digit` | `digit` |
 | go4 | A number exactly in the middle: 7.5. | `number-line` `{"from": "7", "to": "8", "points": ["7.5"], "middle": true}` |  | `empty` → `rolled` | `round` |
 | go5 | 3.97 to the nearest tenth: the line goes from 3.9 to 4.0, and 3.97 rolls to 4.0. | `number-line` `{"from": "3.9", "to": "4.0", "points": ["3.97"], "middle": true}` |  | `empty` → `rolled` | `round` |
+| go5a | Another worked carry example applying P25–26 and A10–11: 9.995 falls halfway from 9.99 to 10.00; the number rolls right. | `number-line` `{"from": "9.99", "to": "10.00", "points": ["9.995"], "middle": true}` |  | `empty` → `rolled` | `round` |
 | go6 | 2.4638 to the nearest thousandth: the line goes from 2.463 to 2.464. | `number-line` `{"from": "2.463", "to": "2.464", "points": ["2.4638"], "middle": true}` |  | `empty` → `rolled` | `round` |
 | go7 | A digit is hidden: 4.6□7 ≈ 4.64. A 3 goes into the box. | `equation-line` `{"line": "4.6□7 ≈ 4.64", "x": "3", "gives": "4.64"}` |  | `open` → `filled` | `put` |
 | use | (the new case) | `number-line` `{"from": "3.5", "to": "3.6", "points": ["3.54"], "middle": true}` |  | `empty` → `rolled` after the right answer | `round` |
@@ -102,6 +103,7 @@ Text MA06 · Lessons 1.6 and 1.9 · P28, P42 (Book: the first sum, 29.98 − 11.
 | guess | (the situation of the question) | `estimate` `{"a": "2.361", "b": "3.783"}` |  | `start` |  |
 | show | see Show | `estimate` `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "exact": "6.144"}` | `a` | `start` → `checked` | `check` |
 | go1 | The same sum in two ways: rounded to ones, 2 + 4 = 6. Rounded to tenths, 2.4 + 3.8 = 6.2. | `estimate` `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "near2": ["2.4", "3.8"], "about2": "6.2"}` |  | `joined` → `two` | `ways` |
+| go1a | Compare the front-end strategy from P28 and A12, confirmed by the assessment model answer, with rounding to whole numbers; show two different estimates. | `estimate` `{"a": "12.234", "b": "6.452", "near": ["10", "6"], "about": "16", "near2": ["12", "6"], "about2": "18"}` |  | `joined` → `two` | `ways` |
 | go2 | Two brothers want apples for 100 LE. They have 54.20 and 45.75. Exact: 99.95 LE, not enough. | `estimate` `{"a": "54.20", "b": "45.75", "near": ["54", "46"], "about": "100", "exact": "99.95", "limit": "100"}` |  | `start` → `checked` | `check` |
 | go3 | Minus works the same way: 35.9 − 10.8 becomes 36 − 11 = 25. | `estimate` `{"a": "35.9", "b": "10.8", "op": "−", "near": ["36", "11"], "about": "25"}` |  | `start` → `joined` | `round` |
 | go4 | A wrong answer comes in: 2.361 + 3.783 = 61.44. The estimate 6 stops it. | `estimate` `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "wrong": "61.44"}` |  | `joined` → `stopped` | `stop` |
@@ -174,6 +176,7 @@ Text MA11 · Lesson 2.2 · P55 (Book: all equations) · A22 · `ma11-undo/lesson
 | show | see Show | `bars` `{"kind": "left", "whole": "10.24", "parts": ["8.23"], "hidden": "p", "result": "2.01"}` | `piece` | `story` → `solved` | `run` |
 | go1 | A minus story as a bar: T loses 2.45, and 0.26 is left. He pushes both pieces back together. | `bars` `{"kind": "join", "parts": ["2.45", "0.26"], "hidden": "T", "result": "2.71"}` |  | `story` → `solved` | `run` |
 | go2 | He puts the answer into the first line: 2.71 − 2.45 = 0.26. It turns green. | `equation-line` `{"line": "□ − 2.45 = 0.26", "x": "2.71", "gives": "0.26"}` |  | `open` → `filled` | `put` |
+| go2a | New worked case applying the variable-in-equation strategy (P54–56; A22): distinguish the missing amount removed from the starting whole, then substitute and compare. | `equation-line` `{"line": "10 − □ = 3.5", "x": "6.5", "gives": "3.5"}` |  | `open` → `filled` | `put` |
 | go3 | A longer one: 5.52 + 2.01 + m = 9.21. He joins the two known pieces first: 7.53. Then m = 1.68. | `bars` `{"kind": "left", "whole": "9.21", "parts": ["5.52", "2.01"], "group": "7.53", "hidden": "m", "result": "1.68"}` |  | `story` → `solved` | `run` |
 | use | (the new case) | `bars` `{"kind": "join", "parts": ["6.82", "1.23"], "hidden": "h", "result": "8.05"}` |  | `story` → `solved` after the right answer | `run` |
 | fresh | (one other case, only after a wrong answer) | `bars` `{"kind": "left", "whole": "5.24", "parts": ["2.45"], "hidden": "n", "result": "2.79"}` |  | `story` → `solved` after the right answer | `run` |
@@ -457,6 +460,7 @@ Text MA26b · Lesson 5.4 · P107–108 (Book: 4.2 × 5.6 and 5.7 × 9.1) · A47�
 | show | see Show | `area-cut` `{"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"], "total": "8.84"}` | `floor` | `whole` → `joined` | `run` |
 | go1 | He writes each part before he adds: 1 × 6 = 6, 1 × 0.8 = 0.8, 0.3 × 6 = 1.8, 0.3 × 0.8 = 0.24. | `area-cut` `{"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"], "total": "8.84", "names": true}` |  | `cut` → `joined` | `fill` |
 | go2 | He adds with the points in line: 6.00 + 0.80 + 1.80 + 0.24. | `sum-lines` `{"lines": ["6.00", "0.80", "1.80", "0.24", "8.84"], "align": "point"}` |  | `first` → `all` | `reveal` |
+| go2a | New area-model error-analysis practice applying P107–108 and A47–48: fill the four proportionate parts and identify both omitted cross-products explicitly. | `area-cut` `{"w": "3.2", "h": "2.4", "cutW": ["3", "0.2"], "cutH": ["2", "0.4"], "total": "7.68", "names": true}` |  | `cut` → `joined` | `fill` |
 | go3 | He checks: about 1 × 7 = 7. | `estimate` `{"a": "1.3", "b": "6.8", "op": "×", "near": ["1", "7"], "about": "7", "exact": "8.84", "wrong": "432"}` |  | `start` → `checked` | `check` |
 | use | (the new case) | `area-cut` `{"w": "5.6", "h": "4.2", "cutW": ["5", "0.6"], "cutH": ["4", "0.2"], "total": "23.52"}` |  | `whole` → `joined` after the right answer | `run` |
 | fresh | (one other case, only after a wrong answer) | `area-cut` `{"w": "2.5", "h": "1.4", "cutW": ["2", "0.5"], "cutH": ["1", "0.4"], "total": "3.5"}` |  | `whole` → `joined` after the right answer | `run` |
@@ -1057,6 +1061,7 @@ Text S8-2 · M83, M85 · A50–52 · `sc82-cloud-way/lesson.json` · scenes: `cl
 | show2 | see Show | `cloud-watch` |  | `passed` → `eastward` | `east` |
 | go1 | He holds a compass and finds west and east before he looks up. | `cloud-watch` | `compass` | `alone` → `found` | `compass` |
 | go2 | Three pictures, 15 minutes apart. The cloud is left of the tower, above it, then right of it. | `cloud-watch` |  | `alone` → `three` | `three` |
+| go2a | Hold the three observations; identify the fixed reference point and explain the causal role of wind and the conditional next prediction (M83; A50–52). | `cloud-watch` |  | `three` |  |
 | go3 | He takes a passing car as his fixed point: the result makes no sense. | `cloud-watch` `{"mark": "car"}` |  | `alone` → `passed` | `wait` |
 | go4 | Rain clouds stand west of the pitch, then above it. | `cloud-watch` `{"cloud": "rain", "mark": "pitch"}` |  | `west` → `here` | `arrive` |
 | use | (the new case) | `cloud-watch` `{"mark": "palm"}` |  | `above` → `right` after the right answer | `next` |

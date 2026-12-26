@@ -428,8 +428,9 @@
 - **Go on:**
   1. He holds a compass and finds west and east before he looks up. → “First find west and east with the compass.”
   2. Three pictures, 15 minutes apart. The cloud is left of the tower, above it, then right of it. → “Look again every fifteen minutes. Now you can see which way it goes.”
-  3. He takes a passing car as his fixed point: the result makes no sense. → “Choose something that never moves: a building, a tree, a tower.”
-  4. Rain clouds stand west of the pitch, then above it. → “The weather travels with the clouds. What is in the west now can be here later.”
+  3. Hold the three observations; identify the fixed reference point and explain the causal role of wind and the conditional next prediction (M83; A50–52). → “We watch from the same place and use the tower as our fixed reference point. The cloud is west of the tower at first, then above it, then east. The wind carries clouds. If the wind keeps blowing the same way, the cloud will probably travel farther east. If the wind changes speed or direction, the cloud can change speed or direction too.”
+  4. He takes a passing car as his fixed point: the result makes no sense. → “Choose something that never moves: a building, a tree, a tower.”
+  5. Rain clouds stand west of the pitch, then above it. → “The weather travels with the clouds. What is in the west now can be here later.”
 - **Try:** A cloud is west of a palm tree. Fifteen minutes later it is above the tree. Where will it probably be after fifteen more minutes? → East of the tree.
 - **Fresh:** You watch the clouds from the pitch. What is a better fixed point, the flagpole or a bird? → The flagpole. It doesn't move.
 - **Another day:** How do you find out which way the clouds are going? → Choose something that stands still, find west and east, and look again every 15 minutes.
