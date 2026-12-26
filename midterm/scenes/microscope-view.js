@@ -21,8 +21,12 @@ const STG={cx:152,cy:156,w:202,h:174}; // dark metallic microscope stage on left
 const VP={cx:416,cy:156,r:88};         // round bright eyepiece view on right
 const SL_W=134,SL_H=58;                // glass microscope slide dimensions
 const STEP_X=26,STEP_Y=22;             // visible slide push step
-const EDGE_R=52;                       // distance from view center for edge placement
-const MAX_R=66;                        // clamp distance inside r=88 viewport (keeps grain well clear of bezel)
+const EDGE_R=46;                       // distance from view center for edge placement (gives room for full perpendicular travel of F & pollen)
+const VP_SAFE=85;                      // conservative inner bezel circle (3px breathing room inside r=88 rim)
+const F_VP_SCALE=.68;                  // 43.5px tall in view (crisp & readable at 360px, never clips rim)
+const F_HW=22*F_VP_SCALE+1;            // rotated F horizontal half-extent incl. stroke (~16)
+const F_HH=32*F_VP_SCALE+1;            // rotated F vertical half-extent incl. stroke (~22.8)
+const P_RR=17*1.26+1;                  // pollen outer spike radius incl. stroke (~22.4)
 
 const VEC={
  right:{x:1,y:0,sym:'\u2192',opp:'\u2190'},
@@ -49,18 +53,25 @@ function cfg(s){
  const startAt=AT_POS[at];
  // Exact opposite optical shift in the view:
  // From an edge matching `push`, it moves squarely into the center (0,0).
- // From `centre`, it moves sharply toward the opposite edge.
- // Otherwise shift opposite to `push` and clamp inside the visible circle.
+ // From `centre`, it moves toward the opposite edge.
+ // Otherwise shift strictly along the commanded opposite axis, holding the perpendicular coordinate EXACTLY FIXED,
+ // and clamp only the commanded axis using shape-specific bounds so F and pollen never clip the r=88 bezel!
  let endX=startAt.x-pv.x*EDGE_R;
  let endY=startAt.y-pv.y*EDGE_R;
  if((at==='left'&&push==='left')||(at==='right'&&push==='right')||(at==='top'&&push==='up')||(at==='bottom'&&push==='down')){
   endX=0;endY=0;
+ }else if(pv.x!==0){
+  endY=startAt.y;
+  const maxX=thing==='F'
+   ?Math.max(0,Math.sqrt(Math.max(0,VP_SAFE*VP_SAFE-Math.pow(Math.abs(endY)+F_HH,2)))-F_HW)
+   :Math.max(0,Math.sqrt(Math.max(0,Math.pow(VP_SAFE-P_RR,2)-endY*endY)));
+  endX=f2(Math.max(-maxX,Math.min(maxX,endX)));
  }else{
-  const d=Math.hypot(endX,endY);
-  if(d>MAX_R){
-   // If pushed further past an already-near edge, clamp neatly inside the rim so the specimen always stays visible.
-   const k=MAX_R/d;endX=f2(endX*k);endY=f2(endY*k);
-  }
+  endX=startAt.x;
+  const maxY=thing==='F'
+   ?Math.max(0,Math.sqrt(Math.max(0,VP_SAFE*VP_SAFE-Math.pow(Math.abs(endX)+F_HW,2)))-F_HH)
+   :Math.max(0,Math.sqrt(Math.max(0,Math.pow(VP_SAFE-P_RR,2)-endX*endX)));
+  endY=f2(Math.max(-maxY,Math.min(maxY,endY)));
  }
  return {thing,at,push,pv,slideEnd:{x:pv.x*STEP_X,y:pv.y*STEP_Y},viewStart:startAt,viewEnd:{x:endX,y:endY}};
 }
@@ -249,7 +260,7 @@ function buildSVG(p,C){
  // Specimen inside the round view (rotated exact 180 deg)
  const vpObj='<g clip-path="url(#'+p+'vpClip)">'+
   '<g data-art="vpObj" class="mv-move" style="transform-origin:0 0">'+
-  specimen(p,C.thing,C.thing==='F'?.82:1,17)+
+  specimen(p,C.thing,C.thing==='F'?F_VP_SCALE:1,17)+
   '</g></g>';
 
  // Push arrows (STRICTLY opacity:0 in `start` and `flipped`!)
@@ -264,19 +275,19 @@ function buildSVG(p,C){
  let vaPath='';
  if(vlen>4){
   const ux=vdx/vlen,uy=vdy/vlen;
-  const x0=VP.cx+C.viewStart.x+ux*12,y0=VP.cy+C.viewStart.y+uy*12;
-  const x1=VP.cx+C.viewEnd.x-ux*18,y1=VP.cy+C.viewEnd.y-uy*18;
-  if((x1-x0)*ux+(y1-y0)*uy>10){
-   vaPath=arrowPath(x0,y0,x1,y1,5,11,14);
+  const clr=C.thing==='F'?(Math.abs(ux)>.5?F_HW+3:F_HH+3):(P_RR+2);
+  const x0=VP.cx+C.viewStart.x+ux*10,y0=VP.cy+C.viewStart.y+uy*10;
+  const x1=VP.cx+C.viewEnd.x-ux*clr,y1=VP.cy+C.viewEnd.y-uy*clr;
+  if((x1-x0)*ux+(y1-y0)*uy>12){
+   vaPath=arrowPath(x0,y0,x1,y1,5,11,13);
   }else{
-   // Clamped short travel (e.g. pushing further past an already-near edge): draw a clear short arrow behind the grain pointing in the true view direction.
-   const bx0=VP.cx+C.viewEnd.x+ux*14,by0=VP.cy+C.viewEnd.y+uy*14;
-   const bx1=VP.cx+C.viewEnd.x+ux*34,by1=VP.cy+C.viewEnd.y+uy*34;
-   const rx0=VP.cx+C.viewEnd.x-ux*38,ry0=VP.cy+C.viewEnd.y-uy*38;
-   const rx1=VP.cx+C.viewEnd.x-ux*18,ry1=VP.cy+C.viewEnd.y-uy*18;
-   // Place strictly on the roomier inward side toward viewport center so it never clips the bezel.
-   if(Math.hypot(bx1-VP.cx,by1-VP.cy)<VP.r-12)vaPath=arrowPath(bx0,by0,bx1,by1,4.5,10,12);
-   else vaPath=arrowPath(rx0,ry0,rx1,ry1,4.5,10,12);
+   // Clamped short travel (e.g. pushing further past an already-near edge): draw a clear short arrow along the true view direction on the roomier inward side.
+   const bx0=VP.cx+C.viewEnd.x+ux*clr,by0=VP.cy+C.viewEnd.y+uy*clr;
+   const bx1=VP.cx+C.viewEnd.x+ux*(clr+18),by1=VP.cy+C.viewEnd.y+uy*(clr+18);
+   const rx0=VP.cx+C.viewEnd.x-ux*(clr+20),ry0=VP.cy+C.viewEnd.y-uy*(clr+20);
+   const rx1=VP.cx+C.viewEnd.x-ux*(clr+2),ry1=VP.cy+C.viewEnd.y-uy*(clr+2);
+   if(Math.hypot(bx1-VP.cx,by1-VP.cy)<VP.r-10)vaPath=arrowPath(bx0,by0,bx1,by1,4.5,10,11);
+   else vaPath=arrowPath(rx0,ry0,rx1,ry1,4.5,10,11);
   }
  }
  const viewArrow='<g data-art="viewArrow" class="mv-fx" opacity="0" clip-path="url(#'+p+'vpClip)">'+

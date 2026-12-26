@@ -18,10 +18,10 @@ const T=({x=0,y=0,r=0,sx=1,sy=1,ox=0,oy=0}={})=>
 const TABLE_Y=222;
 const SLIDE={x:92,y:202,w:376,h:20};   // thick glass microscope slide resting on bench
 const HINGE={x:196,y:202};             // left contact point where cover glass meets the slide
-const FILM_H=8;                        // flat water film thickness under cover glass (194..202)
+const FILM_H=12;                       // flat water film thickness under cover glass (190..202)
 const COVER_W=168;                     // flat cover glass length (196..364)
 const COVER_H=6;                       // thin cover glass thickness (clear at 360px)
-const COVER_TOP=HINGE.y-FILM_H-COVER_H;// flat resting top y (188)
+const COVER_TOP=HINGE.y-FILM_H-COVER_H;// flat resting top y (184)
 const START_ANG=-40;                   // tilted cover glass angle in `ready`
 
 // Exact tip position along the cover glass lower edge (touching slide in `ready`, floating on water film in `covered`).
@@ -43,17 +43,17 @@ function pose(name){
  // Tweezers grip the right tip while lowering, then open gently from the heel pivot and lift cleanly clear of labels.
  put('tweezer',flat?T({x:tip.x+24,y:tip.y-76,r:-16}):T({x:tip.x,y:tip.y,r:-12}),1);
  put('tzJaw',T({r:flat?-10:0,ox:58,oy:-32}),1);
- // Water drop: convex tall dome around the pollen at left-center when ready; spreads smoothly flat edge-to-edge under cover glass when covered.
- put('waterDrop',T({sx:flat?1:.38,sy:flat?.15:1,ox:HINGE.x,oy:HINGE.y}),flat?0:1);
- put('waterFlat',T({sx:flat?1:.32,sy:1,ox:HINGE.x,oy:HINGE.y}),flat?1:0);
- // Pollen settles gently inside the thin water film once covered.
- put('pollenG',T({y:flat?6:0}),1);
+ // Water drop: convex dome fully enclosing all 5 pollen grains (196..301) when ready; spreads smoothly flat (190..202) under cover glass when covered.
+ put('waterDrop',T({sx:flat?1:.64,sy:flat?.18:1,ox:HINGE.x,oy:HINGE.y}),flat?0:1);
+ put('waterFlat',T({sx:flat?1:.52,sy:1,ox:HINGE.x,oy:HINGE.y}),flat?1:0);
+ // Pollen sits submerged inside the dome (191..194) and settles cleanly inside the flat water film (195.5..196.5), strictly between cover bottom (190) and slide top (202).
+ put('pollenG',T({y:flat?3.5:0}),1);
  // Subtle retreating air-escape chevrons (shown only while lowering, zero trapped bubbles in `covered`).
  put('airWave',T({x:flat?172:0}),0);
  // Subtle lower-direction guide ring & arc arrow (shown briefly during `lower`).
  put('glassSpot',T(),0);
  put('arcCue',T(),0);
- // Clear noun labels (21px SVG -> ~12.6 CSS px at 360px wide); cover label pointer stays attached to the glass in BOTH states!
+ // Clear noun labels (21px SVG -> ~12.6 CSS px at 360px wide); cover labels appear ONLY when stationary and anchored directly to the glass edge!
  put('lblSlide',T(),1);
  put('lblWater',T(),1);
  put('lblCoverUp',T(),flat?0:1);
@@ -110,13 +110,13 @@ function defs(p){
   '</defs>';
 }
 // Spiky golden luffa pollen grain matching microscope.js.
-function pollenGrain(p,r=6.5){
+function pollenGrain(p,r=3.6){
  const spikes=10;let pts='';
  for(let i=0;i<spikes*2;i++){
   const a=i*Math.PI/spikes,rr=i%2?r*.9:r*1.28;
   pts+=(i?'L':'M')+f2(Math.cos(a)*rr)+' '+f2(Math.sin(a)*rr);
  }
- return '<path d="'+pts+'Z" fill="url(#'+p+'pollenCore)" stroke="#9e5e0c" stroke-width=".8" stroke-linejoin="round"/>'+
+ return '<path d="'+pts+'Z" fill="url(#'+p+'pollenCore)" stroke="#9e5e0c" stroke-width=".7" stroke-linejoin="round"/>'+
   '<circle cx="'+f2(-r*.22)+'" cy="'+f2(-r*.22)+'" r="'+f2(r*.35)+'" fill="#fff7b8" opacity=".48"/>';
 }
 // Clean rounded pill label (21px SVG -> ~12.6 CSS px at 360px wide).
@@ -142,26 +142,26 @@ function buildSVG(p){
   '<rect x="'+(SLIDE.x+8)+'" y="'+(SLIDE.y+3)+'" width="'+(SLIDE.w-16)+'" height="3.5" rx="1.5" fill="#ffffff" opacity=".68"/>'+
   '<path d="M'+(SLIDE.x+2)+' '+(SLIDE.y+SLIDE.h-2)+'H'+(SLIDE.x+SLIDE.w-2)+'" stroke="#42728a" stroke-width="1.2" opacity=".5"/>';
 
- // Water drop (tall convex dome at left-center before lowering)
+ // Water drop (tall convex dome at left-center; scaled sx=0.64 -> x=196..301 so all 5 pollen grains are completely submerged!)
  const waterDrop='<g data-art="waterDrop" class="sp-move" style="transform-origin:0 0">'+
-  '<path d="M'+HINGE.x+' '+HINGE.y+'C'+(HINGE.x+2)+' 156 '+(HINGE.x+88)+' 152 '+(HINGE.x+164)+' '+HINGE.y+'Z" fill="url(#'+p+'water)" stroke="#2e88b8" stroke-width="1.6"/>'+
-  '<path d="M'+(HINGE.x+24)+' 178Q'+(HINGE.x+64)+' 164 '+(HINGE.x+110)+' 174" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".68"/>'+
+  '<path d="M'+HINGE.x+' '+HINGE.y+'C'+(HINGE.x+2)+' 152 '+(HINGE.x+88)+' 146 '+(HINGE.x+164)+' '+HINGE.y+'Z" fill="url(#'+p+'water)" stroke="#2e88b8" stroke-width="1.6"/>'+
+  '<path d="M'+(HINGE.x+24)+' 176Q'+(HINGE.x+64)+' 160 '+(HINGE.x+110)+' 171" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".68"/>'+
   '</g>';
- // Flat thin water film spreading cleanly edge-to-edge under the cover glass (194..202, zero air bubbles)
+ // Flat thin water film spreading cleanly edge-to-edge under the cover glass (190..202, zero air bubbles)
  const waterFlat='<g data-art="waterFlat" class="sp-move" style="transform-origin:0 0" opacity="0">'+
   '<path d="M'+(HINGE.x-2)+' '+HINGE.y+'V'+(HINGE.y-FILM_H)+'Q'+(HINGE.x+COVER_W/2)+' '+(HINGE.y-FILM_H-1)+' '+(HINGE.x+COVER_W+2)+' '+(HINGE.y-FILM_H)+'V'+HINGE.y+'Z" fill="url(#'+p+'water)" stroke="#2e88b8" stroke-width="1.3"/>'+
-  '<rect x="'+(HINGE.x+6)+'" y="'+(HINGE.y-FILM_H+1.5)+'" width="'+(COVER_W-12)+'" height="2" rx="1" fill="#ffffff" opacity=".58"/>'+
+  '<rect x="'+(HINGE.x+6)+'" y="'+(HINGE.y-FILM_H+2)+'" width="'+(COVER_W-12)+'" height="2" rx="1" fill="#ffffff" opacity=".58"/>'+
   '</g>';
 
- // Golden spiky pollen grains sitting inside the water drop/film (consistent with microscope.js)
- const grains=[[222,191,5.2],[237,187,5.8],[252,192,4.8],[270,190,5.3],[288,192,4.6]];
+ // Golden spiky pollen grains sitting strictly inside the water drop (ready: 196..301) AND strictly between glass surfaces (covered: y 190..202)
+ const grains=[[225,192.5,3.4],[239,192.0,3.8],[253,192.5,3.3],[267,192.5,3.6],[280,192.5,3.2]];
  const pollen='<g data-art="pollenG" class="sp-move" style="transform-origin:0 0">'+
   grains.map(([x,y,r])=>'<g transform="translate('+x+' '+y+')">'+pollenGrain(p,r)+'</g>').join('')+
   '</g>';
 
  // Retreating air-escape chevrons (visible only during lowering to show air escaping out the open right side)
  const airWave='<g data-art="airWave" class="sp-move" style="transform-origin:0 0" opacity="0">'+
-  '<path d="M236 184L244 190L236 196M248 184L256 190L248 196" fill="none" stroke="#0e7490" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<path d="M250 184L258 190L250 196M262 184L270 190L262 196" fill="none" stroke="#0e7490" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
   '</g>';
 
  // Thin cover glass hinged cleanly at left contact point HINGE
@@ -189,12 +189,12 @@ function buildSVG(p){
  const glassSpot='<path data-art="glassSpot" class="sp-fx" d="M'+HINGE.x+' '+HINGE.y+'L'+f2(readyRight.x)+' '+f2(readyRight.y)+'" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" opacity="0"/>';
 
  // Phone-readable noun labels (21px SVG -> ~12.6 CSS px at 360px wide).
- // `water` hits blue water directly in BOTH states; `cover glass` crossfades cleanly to track the glass edge!
+ // `water` hits pure blue water directly in BOTH states (207, 197); cover glass labels show ONLY when stationary and strictly anchored!
  const readyMid=coverTip(START_ANG,0.68,FILM_H);
  const labels=pill('lblSlide',112,262,86,136,222,'slide')+
   pill('lblWater',110,146,86,207,197,'water','#eef8ff','#1d6fa5')+
   pill('lblCoverUp',462,126,144,f2(readyMid.x+2),f2(readyMid.y-2),'cover glass','#ffffff','#1d3557',1)+
-  pill('lblCoverFlat',462,168,144,364,191,'cover glass','#ffffff','#1d3557',0);
+  pill('lblCoverFlat',462,168,144,364,187,'cover glass','#ffffff','#1d3557',0);
 
  return defs(p)+bg+slide+waterDrop+waterFlat+pollen+airWave+glassSpot+cover+arcCue+tweezer+labels;
 }
@@ -218,13 +218,13 @@ scene('slide-prep',{
     tr.go('glassSpot',0,380,{o:.55});
     tr.go('arcCue',120,520,{o:1});
     tr.go('glassSpot',380,820,{o:0});
-    // Crossfade cover label cleanly as the glass descends to flat
-    tr.go('lblCoverUp',620,1180,{o:0});
-    tr.go('lblCoverFlat',1950,2550,{o:1});
+    // Hide tilted cover label BEFORE glass begins rotating at 520 ms, and show flat label ONLY after glass rests dead-flat at 2580 ms (zero floating pointers!)
+    tr.go('lblCoverUp',340,510,{o:0});
+    tr.go('lblCoverFlat',2590,2900,{o:1});
     // Smooth incremental lowering angles so cover glass lifts gently onto the water film and tweezers stay locked to the tip
     const steps=[[520,START_ANG,FILM_H],[920,-32,FILM_H*.8],[1340,-24,FILM_H*.6],[1760,-16,FILM_H*.4],[2180,-8,FILM_H*.2],[2580,0,0]];
     tr.go('airWave',650,900,{o:1,t:T({x:0})});
-    tr.go('airWave',900,2420,{t:T({x:138})});
+    tr.go('airWave',900,2420,{t:T({x:126})});
     tr.go('airWave',2420,2680,{o:0,t:T({x:172})});
     for(let i=0;i<steps.length-1;i++){
      const [t0]=steps[i],[t1,a1,y1]=steps[i+1];
@@ -232,11 +232,11 @@ scene('slide-prep',{
      tr.go('coverG',t0,t1,{t:T({y:y1,r:a1,ox:HINGE.x,oy:HINGE.y-FILM_H})});
      tr.go('tweezer',t0,t1,{t:T({x:p1.x,y:p1.y,r:-12+u*4})});
     }
-    // Water spreads continuously rightward & flattens as the cover glass closes
-    tr.go('waterDrop',560,2100,{t:T({sx:.92,sy:.22,ox:HINGE.x,oy:HINGE.y})});
-    tr.go('waterDrop',2100,2580,{o:0,t:T({sx:1,sy:.15,ox:HINGE.x,oy:HINGE.y})});
+    // Water spreads continuously rightward & flattens ahead of the closing glass so every grain stays submerged throughout
+    tr.go('waterDrop',560,2100,{t:T({sx:.95,sy:.26,ox:HINGE.x,oy:HINGE.y})});
+    tr.go('waterDrop',2100,2580,{o:0,t:T({sx:1,sy:.18,ox:HINGE.x,oy:HINGE.y})});
     tr.go('waterFlat',1600,2520,{o:1,t:T({sx:1,sy:1,ox:HINGE.x,oy:HINGE.y})});
-    tr.go('pollenG',760,2560,{t:T({y:6})});
+    tr.go('pollenG',760,2480,{t:T({y:3.5})});
     tr.go('arcCue',2350,2750,{o:0});
     // Tweezers open gently from heel pivot and lift cleanly away, clear of all labels and edges
     const endTip=coverTip(0,0.94,0);
