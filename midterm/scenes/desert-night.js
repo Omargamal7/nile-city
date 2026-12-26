@@ -4,6 +4,19 @@
 const P='dn-';
 const svgWrap=(vb,body)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
 
+// Each dew drop is anchored at its exact leaf contact point (ax, ay) with full scale s.
+// Drop 5 (lower right leaf tip) is the single drinking target that shrinks on animal sip.
+const DROPS=[
+ {id:'drop0',ax:200,ay:118.6,s:0.92,t0:0.42,t1:0.65},
+ {id:'drop1',ax:256,ay:123.0,s:0.88,t0:0.44,t1:0.67},
+ {id:'drop2',ax:158,ay:177.2,s:0.85,t0:0.43,t1:0.66},
+ {id:'drop3',ax:295,ay:173.1,s:0.86,t0:0.45,t1:0.68},
+ {id:'drop4',ax:146,ay:217.6,s:0.92,t0:0.44,t1:0.67},
+ {id:'drop5',ax:312,ay:216.8,s:1.02,t0:0.42,t1:0.66,sipS:0.46},
+ {id:'drop6',ax:246,ay:160.2,s:0.72,t0:0.46,t1:0.68},
+ {id:'drop7',ax:208,ay:164.2,s:0.72,t0:0.45,t1:0.68}
+];
+
 function defs(p){
  return '<defs>'+
   '<clipPath id="'+p+'stage"><rect x="0" y="0" width="560" height="300"/></clipPath>'+
@@ -54,23 +67,29 @@ function desertPlantArt(p){
  '</g>';
 }
 
-function dewDrop(p,cx,cy,s=1){
- return `<g transform="translate(${cx},${cy}) scale(${s})">`+
-  `<path d="M0 -8 C4 -2 6 2 6 5 A6 6 0 1 1 -6 5 C-6 2 -4 -2 0 -8 Z" fill="url(#${p}dropGrad)" stroke="#0369a1" stroke-width="1.1"/>`+
-  `<circle cx="-1.8" cy="3.2" r="1.6" fill="#ffffff" opacity=".85"/>`+
- '</g>';
+// Local droplet shape has its leaf-attachment tip strictly at (0, 0) so local scale()
+// expands/shrinks directly at the fixed leaf contact point without any drift.
+function dropShape(p){
+ return `<path d="M0 0 C4 6 6 10 6 13 A6 6 0 1 1 -6 13 C-6 10 -4 6 0 0 Z" fill="url(#${p}dropGrad)" stroke="#0369a1" stroke-width="1.1"/>`+
+  `<circle cx="-1.8" cy="11.2" r="1.6" fill="#ffffff" opacity=".85"/>`;
 }
 
-function dewDropsArt(p){
- return '<g stroke="none">'+
-  dewDrop(p,200,126,0.92)+
-  dewDrop(p,256,130,0.88)+
-  dewDrop(p,158,184,0.85)+
-  dewDrop(p,295,180,0.86)+
-  dewDrop(p,146,225,0.92)+
-  dewDrop(p,312,225,1.02)+ // main drinking drop on lower right leaf tip
-  dewDrop(p,246,166,0.72)+
-  dewDrop(p,208,170,0.72)+
+function dewDropsArt(p,forCover=false){
+ return '<g data-art="dewDrops" stroke="none">'+
+  DROPS.map(d=>{
+   if(forCover){
+    const cs=d.sipS||d.s;
+    return `<g transform="translate(${d.ax},${d.ay}) scale(${cs})">${dropShape(p)}</g>`;
+   }
+   return `<g data-anchor="${d.id}" transform="translate(${d.ax},${d.ay})">`+
+    `<g data-art="${d.id}" class="dn-anim" style="transform-box:view-box;transform-origin:0px 0px;transform:scale(0.18)" opacity="0">`+
+     dropShape(p)+
+    '</g></g>';
+  }).join('')+
+  (forCover?'':
+   '<g transform="translate(312,229)">'+
+    '<circle data-art="sipRing" class="dn-anim" cx="0" cy="0" r="8" fill="none" stroke="#e0f2fe" stroke-width="2" style="transform-box:view-box;transform-origin:0px 0px;transform:scale(0.4)" opacity="0"/>'+
+   '</g>')+
  '</g>';
 }
 
@@ -155,10 +174,8 @@ function buildScene(p){
    desertPlantArt(p)+
    // Faint translucent vapor dots (only briefly visible as night cools)
    '<g data-art="vaporDots" class="dn-anim" opacity="0">'+vaporDotsArt()+'</g>'+
-   // Morning dew drops hanging on the plant
-   '<g data-art="dewDrops" class="dn-anim" style="transform-box:view-box;transform-origin:228px 180px;transform:scale(0.3)" opacity="0">'+
-    dewDropsArt(p)+
-   '</g>'+
+   // Morning dew drops anchored individually at each leaf contact point
+   dewDropsArt(p,false)+
    // Small desert animal approaching to drink dew from lower right leaf
    '<g data-art="animal" class="dn-anim" style="transform:translate(520px,228px)" opacity="0">'+
     jerboaArt()+
@@ -198,8 +215,13 @@ function applyState(L,state){
  setOp(L,'dunesNight',0);
  setOp(L,'dunesDawn',isDew?1:0);
  setOp(L,'vaporDots',0);
- setOp(L,'dewDrops',isDew?1:0);
- setTr(L,'dewDrops',isDew?'scale(1)':'scale(0.3)');
+ for(const d of DROPS){
+  const endS=d.sipS||d.s;
+  setOp(L,d.id,isDew?(d.sipS?0.92:1):0);
+  setTr(L,d.id,isDew?`scale(${endS})`:'scale(0.18)');
+ }
+ setOp(L,'sipRing',0);
+ setTr(L,'sipRing','scale(0.4)');
  setOp(L,'animal',isDew?1:0);
  setTr(L,'animal',isDew?'translate(342px,228px)':'translate(520px,228px)');
  if(isDew){
@@ -218,22 +240,60 @@ function key(L,name,frames,start,end){
 
 function moveNight(L){
  const ms=4800;
+ const dropTracks=DROPS.map(d=>{
+  if(d.sipS){
+   // Target drop condenses in place at its leaf tip, then shrinks on nose contact and stays reduced
+   return key(L,d.id,[
+    {offset:0,opacity:0,transform:'scale(0.18)'},
+    {offset:d.t0,opacity:0,transform:'scale(0.18)'},
+    {offset:d.t1,opacity:1,transform:`scale(${d.s})`},
+    {offset:0.88,opacity:1,transform:`scale(${d.s})`},
+    {offset:0.95,opacity:0.92,transform:`scale(${d.sipS})`},
+    {offset:1,opacity:0.92,transform:`scale(${d.sipS})`}
+   ],0,ms);
+  }
+  return key(L,d.id,[
+   {offset:0,opacity:0,transform:'scale(0.18)'},
+   {offset:d.t0,opacity:0,transform:'scale(0.18)'},
+   {offset:d.t1,opacity:1,transform:`scale(${d.s})`},
+   {offset:1,opacity:1,transform:`scale(${d.s})`}
+  ],0,ms);
+ });
  const play=[
   key(L,'skyEve',[{offset:0,opacity:1},{offset:0.28,opacity:0},{offset:1,opacity:0}],0,ms),
-  key(L,'skyNight',[{offset:0,opacity:0},{offset:0.28,opacity:1},{offset:0.68,opacity:1},{offset:0.90,opacity:0},{offset:1,opacity:0}],0,ms),
-  key(L,'skyDawn',[{offset:0,opacity:0},{offset:0.66,opacity:0},{offset:0.92,opacity:1},{offset:1,opacity:1}],0,ms),
+  key(L,'skyNight',[{offset:0,opacity:0},{offset:0.28,opacity:1},{offset:0.68,opacity:1},{offset:0.88,opacity:0},{offset:1,opacity:0}],0,ms),
+  key(L,'skyDawn',[{offset:0,opacity:0},{offset:0.66,opacity:0},{offset:0.88,opacity:1},{offset:1,opacity:1}],0,ms),
   key(L,'sunEve',[{offset:0,opacity:1,transform:'translate(0px,0px)'},{offset:0.26,opacity:0,transform:'translate(0px,56px)'},{offset:1,opacity:0,transform:'translate(0px,56px)'}],0,ms),
-  key(L,'nightSky',[{offset:0,opacity:0},{offset:0.22,opacity:0},{offset:0.34,opacity:1},{offset:0.66,opacity:1},{offset:0.86,opacity:0},{offset:1,opacity:0}],0,ms),
-  key(L,'dawnGlow',[{offset:0,opacity:0},{offset:0.68,opacity:0},{offset:0.92,opacity:0.65},{offset:1,opacity:0.65}],0,ms),
+  key(L,'nightSky',[{offset:0,opacity:0},{offset:0.22,opacity:0},{offset:0.34,opacity:1},{offset:0.66,opacity:1},{offset:0.84,opacity:0},{offset:1,opacity:0}],0,ms),
+  key(L,'dawnGlow',[{offset:0,opacity:0},{offset:0.68,opacity:0},{offset:0.88,opacity:0.65},{offset:1,opacity:0.65}],0,ms),
   key(L,'dunesEve',[{offset:0,opacity:1},{offset:0.28,opacity:0},{offset:1,opacity:0}],0,ms),
-  key(L,'dunesNight',[{offset:0,opacity:0},{offset:0.28,opacity:1},{offset:0.68,opacity:1},{offset:0.90,opacity:0},{offset:1,opacity:0}],0,ms),
-  key(L,'dunesDawn',[{offset:0,opacity:0},{offset:0.66,opacity:0},{offset:0.92,opacity:1},{offset:1,opacity:1}],0,ms),
+  key(L,'dunesNight',[{offset:0,opacity:0},{offset:0.28,opacity:1},{offset:0.68,opacity:1},{offset:0.88,opacity:0},{offset:1,opacity:0}],0,ms),
+  key(L,'dunesDawn',[{offset:0,opacity:0},{offset:0.66,opacity:0},{offset:0.88,opacity:1},{offset:1,opacity:1}],0,ms),
   // Subtle invisible-vapor picture fading gently in and out during cold night condensation
   key(L,'vaporDots',[{offset:0,opacity:0},{offset:0.38,opacity:0},{offset:0.50,opacity:0.62},{offset:0.64,opacity:0.55},{offset:0.76,opacity:0},{offset:1,opacity:0}],0,ms),
-  // Dew drops grow on the cold plant leaves
-  key(L,'dewDrops',[{offset:0,opacity:0,transform:'scale(0.3)'},{offset:0.44,opacity:0,transform:'scale(0.3)'},{offset:0.68,opacity:1,transform:'scale(1)'},{offset:1,opacity:1,transform:'scale(1)'}],0,ms),
-  // Small desert animal hops in at early morning to drink from lower right leaf
-  key(L,'animal',[{offset:0,opacity:0,transform:'translate(520px,228px)'},{offset:0.70,opacity:0,transform:'translate(520px,228px)'},{offset:0.76,opacity:1,transform:'translate(476px,220px)'},{offset:0.84,opacity:1,transform:'translate(424px,228px)'},{offset:0.91,opacity:1,transform:'translate(382px,221px)'},{offset:0.98,opacity:1,transform:'translate(342px,228px)'},{offset:1,opacity:1,transform:'translate(342px,228px)'}],0,ms)
+  // Each dew drop condenses locally at its fixed leaf anchor point
+  ...dropTracks,
+  // Subtle water ripple ring on sip contact at drop5
+  key(L,'sipRing',[
+   {offset:0,opacity:0,transform:'scale(0.4)'},
+   {offset:0.88,opacity:0,transform:'scale(0.4)'},
+   {offset:0.91,opacity:0.75,transform:'scale(0.95)'},
+   {offset:0.96,opacity:0,transform:'scale(1.5)'},
+   {offset:1,opacity:0,transform:'scale(0.4)'}
+  ],0,ms),
+  // Small desert animal hops in at early morning, leans in to sip drop5, then settles
+  key(L,'animal',[
+   {offset:0,opacity:0,transform:'translate(520px,228px)'},
+   {offset:0.68,opacity:0,transform:'translate(520px,228px)'},
+   {offset:0.73,opacity:1,transform:'translate(476px,220px)'},
+   {offset:0.79,opacity:1,transform:'translate(422px,228px)'},
+   {offset:0.83,opacity:1,transform:'translate(380px,221px)'},
+   {offset:0.87,opacity:1,transform:'translate(345px,228px)'},
+   {offset:0.90,opacity:1,transform:'translate(339px,226.5px)'},
+   {offset:0.94,opacity:1,transform:'translate(339.5px,227px)'},
+   {offset:0.97,opacity:1,transform:'translate(342px,228px)'},
+   {offset:1,opacity:1,transform:'translate(342px,228px)'}
+  ],0,ms)
  ].filter(Boolean);
  const cues=[
   [0,()=>{
@@ -244,7 +304,7 @@ function moveNight(L){
    setPill(L,'timeBg','timeTxt','COLD NIGHT','#1e293b','#60a5fa','#e0f2fe');
    setPill(L,'tempBg','tempTxt','COLD','#1e293b','#38bdf8','#bae6fd');
   }],
-  [Math.round(ms*0.76),()=>{
+  [Math.round(ms*0.74),()=>{
    setPill(L,'timeBg','timeTxt','MORNING','#f0f9ff','#0284c7','#075985');
    setPill(L,'tempBg','tempTxt','COOL','#f0f9ff','#0284c7','#075985');
   }]
@@ -271,7 +331,7 @@ scene('desert-night',{
    '<path d="M0 166 Q120 134 250 158 Q390 130 560 154 L560 300 L0 300 Z" fill="#d4a36a" opacity=".7"/>'+
    '<path d="M0 186 Q150 162 320 184 Q450 172 560 186 L560 300 L0 300 Z" fill="url(#'+p+'duneDawn)"/>'+
    desertPlantArt(p)+
-   dewDropsArt(p)+
+   dewDropsArt(p,true)+
    '<g transform="translate(342,228)">'+jerboaArt()+'</g>'+
   '</g></g>');
  }
