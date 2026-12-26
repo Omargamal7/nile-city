@@ -87,11 +87,12 @@ lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِ�
     // Keep the Arabic linking words visible (audio pronunciation is not yet verified).
     await L.play('en-ar09Join',{tail:200});await L.wait(2500)
     await L.play('en-ar09Tick')
-    L.next('The school question '+icon('next',19),()=>L.finish(),'Hear the plan again',say)
+    L.next('Practice in Message Workshop '+icon('next',19),()=>L.finish(),'Hear the plan again',say)
    })
    say()
   }
  },
+ games:[{game:'mine',items:["message-diary-book", "message-diary-plan"],label:"Message Workshop · Diaries"}],
  school:[
   {page:18,lines:['اكتب يوميات ساعي البريد في توصيل الرسالة إلى أصحابها في حدود ٧٠ كلمة مراعيًا عناصر كتابة اليوميات …'],mean:'en-ar10Means',intro:'en-ar10Strips',
    strips:[['الأحد، الثامنة صباحًا، مكتب البريد.','when and where','ar-ar10Sa'],['بدأت يومي سعيدًا.','the first line','ar-ar10Sb'],['سلمت الرسالة إلى صاحبها.','the story: add more of your own','ar-ar10Sc'],['عدت إلى المكتب وأنا فخور بعملي.','the last line: how it felt, then a name','ar-ar10Sd']],
