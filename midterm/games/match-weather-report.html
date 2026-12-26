@@ -1291,6 +1291,27 @@
     body.club .feedback .en { font-size: .82rem; line-height: 1.35; }
     body.club .feedback > * { margin: 0 0 3px; }
   }
+  /* Observation desk replaces the map only for questions about time. */
+  #observationDesk[hidden], .radar-col .panel-head[hidden] { display:none !important; }
+  #observationDesk { background:#112d43; color:#fff; padding:8px; border-radius:12px; text-align:center; }
+  #observationDesk .obs-title { font-weight:800; font-size:1rem; margin:0 0 4px; }
+  #observationDesk .obs-info { font-size:.82rem; line-height:1.2; margin:3px 0; color:#e4f0f8; }
+  #observationDesk .obs-controls { display:flex; gap:5px; justify-content:center; }
+  #observationDesk button { flex:1; min-width:0; min-height:44px; padding:4px; border:2px solid #8caabd; background:#284d67; border-radius:8px; color:white; font:inherit; font-size:.81rem; font-weight:700; cursor:pointer; }
+  #observationDesk button[aria-pressed=true] { border-color:#ffdb58; background:#345c78; }
+  #observationDesk .obs-strip { display:grid; grid-template-columns:repeat(var(--cols),1fr); gap:3px; margin:6px 0; }
+  #observationDesk .obs-cell { display:grid; place-items:center; min-width:0; height:22px; background:#385d76; border:1px solid #91afbf; border-radius:4px; font-size:11px; }
+  #observationDesk .obs-cell.filled { background:#ebcc77; border-color:#fff1b8; color:#172b39; }
+  #observationDesk .obs-orbit { width:100%; height:80px; display:block; }
+  #observationDesk .obs-orbit g { transition:transform .3s ease-in-out; }
+  #observationDesk .obs-result { font-weight:800; color:#ffe39e; font-size:.95rem; min-height:1.1em; }
+  body.club #observationDesk .obs-title { font-size:.9rem; }
+  @media(max-width:760px) {
+    body.club #observationDesk { padding:5px; }
+    body.club #observationDesk .obs-cell { height:17px; }
+    body.club #observationDesk .obs-info { font-size:.72rem; }
+  }
+  @media(prefers-reduced-motion:reduce) { #observationDesk .obs-orbit g { transition:none; } }
   @keyframes mwrRain { 0% { transform: translateY(-4px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
   @keyframes mwrHeat { 0% { transform: translateY(6px); opacity: .2; } 50% { opacity: 1; } 100% { transform: translateY(-10px); opacity: .15; } }
   @keyframes mwrSunPop { 0% { transform: scale(.7); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
@@ -1453,6 +1474,7 @@
             <h2><span class="ar" lang="ar" dir="rtl" id="mapTitleAr">رادار مناخ مصر</span></h2>
             <span class="map-badge" id="mapBadge">Your book · p. 27</span>
           </div>
+          <section id="observationDesk" dir="ltr" hidden aria-label="Observation desk"></section>
           <div class="map-wrap">
             <svg id="egyptMapSvg" class="egypt-map-svg" viewBox="0 0 420 385" role="img" aria-label="Egypt two main climatic regions map" style="direction: ltr;">
               <!-- Water background is SVG background (#7cc9f2) -->
@@ -2140,8 +2162,81 @@
     whyLayer.innerHTML = !name ? "" : big ? wDraw[name](...rest) : [name, ...rest].map(k => wDraw[k]()).join("");
   }
 
+  // Existing book definitions (PDF 23 / printed 22) and motion comparison
+  // (PDF 25–26 / printed 24–25). No new observations or invented climate values.
+  const obsDesk = document.getElementById("observationDesk");
+  const obsMap = document.getElementById("egyptMapSvg");
+  const OBS_PERIODS = [
+    {label:"1 day", units:"hours", n:8, marks:["3","6","9","12","15","18","21","24"]},
+    {label:"1 week", units:"days", n:7},
+    {label:"1 month", units:"days (illustrative)", n:30},
+    {label:"1 season", units:"months", n:3},
+    {label:"1 year", units:"months", n:12}
+  ];
+  const OBS_TASKS = {
+    "mwr-t1-01":{kind:"period", start:1, allowed:[0,1,2]},
+    "mwr-t1-02":{kind:"period", start:3, allowed:[3,4]},
+    "mwr-t1-03":{kind:"period", start:0, allowed:[0]},
+    "mwr-t1-04":{kind:"period", start:4, allowed:[4]},
+    "mwr-t2-04":{kind:"motion"},
+    "mwr-t3-08":{kind:"motion"}
+  };
+  let obsState = null;
+  function observation(item,revealed) {
+    const cfg = OBS_TASKS[item.id], active = !!cfg;
+    obsDesk.hidden = !active;
+    els.mapTitleAr.closest(".panel-head").hidden = active;
+    obsMap.parentNode.hidden = active;
+    document.getElementById("mapLegend").hidden = active;
+    els.mapCaption.hidden = active;
+    if (!active) { obsState = null; obsDesk.replaceChildren(); return; }
+    if (!revealed || !obsState || obsState.id !== item.id) {
+      obsState = {id:item.id, index:cfg.start || 0, filled:0, phase:0, path:"spin"};
+      obsDesk.replaceChildren();
+      obsDesk.innerHTML = '<h3 class="obs-title"></h3><div class="obs-visual"></div><p class="obs-info" aria-live="polite"></p><div class="obs-controls"></div><div class="obs-result" aria-live="polite"></div>';
+      const controls = obsDesk.querySelector(".obs-controls");
+      const button = (text,fn) => { const b=document.createElement("button"); b.type="button"; b.textContent=text; b.addEventListener("click",fn); controls.append(b); return b; };
+      if (cfg.kind==="period") {
+        obsDesk.querySelector(".obs-title").textContent="Collect your report";
+        button("◀ Period",()=>{ const i=OBS_PERIODS.length; obsState.index=(obsState.index+i-1)%i; obsState.filled=0; render(false); });
+        button("Record next",()=>{ obsState.filled=Math.min(OBS_PERIODS[obsState.index].n,obsState.filled+1); render(false); });
+        button("Period ▶",()=>{ obsState.index=(obsState.index+1)%OBS_PERIODS.length; obsState.filled=0; render(false); });
+      } else {
+        obsDesk.querySelector(".obs-title").textContent="Try two Earth movements";
+        button("Turn Earth",()=>{ obsState.path="spin"; obsState.phase=obsState.phase+1; render(false); });
+        button("Move Earth around Sun",()=>{ obsState.path="orbit"; obsState.phase=obsState.phase+1; render(false); });
+      }
+      obsState.render = render;
+    }
+    if (revealed) {
+      // Keep feedback on the actual interval or compare the two physical motions.
+      obsState.index=cfg.start||0;
+      obsState.filled=OBS_PERIODS[obsState.index].n;
+      obsState.path="orbit"; obsState.phase=2;
+      obsDesk.querySelectorAll("button").forEach(b=>b.disabled=true);
+    }
+    obsState.render(revealed);
+    function render(done) {
+      const visual = obsDesk.querySelector(".obs-visual"), info=obsDesk.querySelector(".obs-info"), result=obsDesk.querySelector(".obs-result");
+      if (cfg.kind==="period") {
+        const period=OBS_PERIODS[obsState.index];
+        visual.innerHTML='<div class="obs-strip" style="--cols:'+Math.min(12,period.n)+'">'+Array.from({length:period.n},(_,i)=>'<div class="obs-cell'+(i<obsState.filled?' filled':'')+'">'+(period.marks?period.marks[i]:i+1)+'</div>').join("")+'</div>';
+        info.textContent=period.label+" · "+(done?period.n:obsState.filled)+"/"+period.n+" "+period.units+" recorded";
+        result.textContent=done?cfg.allowed.map(i=>OBS_PERIODS[i].label).join(" / "):(obsState.filled===period.n?"Report collected":"");
+      } else {
+        const orbit=obsState.path==="orbit", a=(orbit?obsState.phase:0)*Math.PI/2, x=180-86*Math.cos(a), y=41+28*Math.sin(a), spin=(orbit?0:obsState.phase)*90;
+        if (!visual.firstChild) visual.innerHTML='<svg class="obs-orbit" viewBox="0 0 360 82" role="img" aria-label="Diagram of Earth turning or moving around Sun"><ellipse cx="180" cy="41" rx="86" ry="28" fill="none" stroke="#90bad5" stroke-dasharray="5 4"/><circle cx="180" cy="41" r="16" fill="#ffdb58"/><g class="obs-earth" style="transform:translate(94px,41px)"><circle r="13" fill="#61b6ed" stroke="#fff" stroke-width="1.5"/><g class="obs-spin"><path d="M-7 -10L1 -7L5 1L-4 6L-8 0Z" fill="#74d3a2"/><path d="M0 -13V13" stroke="#fff" stroke-width="1.8"/></g></g></svg>';
+        visual.querySelector(".obs-earth").style.transform='translate('+x+'px,'+y+'px)';
+        visual.querySelector(".obs-spin").style.transform='rotate('+spin+'deg)';
+        info.textContent=orbit?"Earth moves around Sun":"Earth turns in place";
+        result.textContent=done?"1 turn = 24 hours · 1 orbit = 365¼ days":"";
+      }
+    }
+  }
+
   function updateRadarMap(item, revealed) {
     clearMapInteractivity();
+    observation(item, revealed);
     els.mapPulseLayer.innerHTML = "";
     renderWhyAnim(item, revealed);
     els.revMapPinLayer.style.display = "none";
@@ -2297,7 +2392,7 @@
     club.ask(item.id, {
       right: optBtns.filter((_, i) => i === q.correctIndex),
       wrong: optBtns.filter((_, i) => i !== q.correctIndex),
-      see: [document.getElementById("egyptMapSvg"), els.promptAr]
+      see: [OBS_TASKS[item.id] ? obsDesk : document.getElementById("egyptMapSvg"), els.promptAr]
     });
     startClock();
   }
