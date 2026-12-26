@@ -44,13 +44,16 @@
  const text=(x,y,s,size=15)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="650" font-size="${size}" fill="#264e52" stroke="none">${s}</text>`;
  const arrow=(x,y)=>D(`M${x-8} ${y-5}l9 5-9 5Z`,'#528481');
  const xs=[58,169,280,391,502];
+ // Labels are staggered below the rail; 20 SVG units = 12 CSS px on the 336px phone stage.
+ const labelSize=20, labelY=i=>i%2?22:0;
+ const lanes=[['plant',84,.7,.85],['cat',173,.68,1],['kid',279,.55,.64]];
  const rail=(y)=>S(`M26 ${y} H534`,'#528481',3)+arrow(534,y)+xs.map(x=>C(x,y,4,'#f4e9cc','stroke="#528481" stroke-width="1.5"')).join('');
  const school=R(-58,-100,116,100,'#d4b28a','rx="4"')+D('M-68 -100 L0 -143 L68 -100Z','#a56f58')+R(-14,-58,28,58,'#537a7d','rx="4"')+[-40,40].map(x=>R(x-11,-78,22,25,'#a9d0cb','rx="3"')).join('');
  const ids=['rail','labels','newrail','rows','school','mother','newbaby','plant0','plant1','cat0','cat1','kid0','kid1',...Array.from({length:5},(_,i)=>'a'+i)];
  function art(s){return defs()+R(0,0,560,300,U('sky'))+D('M0 225 Q150 207 285 225 T560 219 V300 H0Z',U('ground'))+R(9,9,542,282,'none','rx="15" stroke="#f3faf0" stroke-opacity=".75"')+
-  G('rail',rail(0))+G('labels',xs.map((x,i)=>text(x,0,names[i],13)).join(''))+
-  G('newrail',S('M391 0 Q391 10 420 12 Q445 14 445 34 V88 Q445 112 470 112 H532','#528481',3)+arrow(532,112)+C(485,112,4,'#f4e9cc'))+
-  G('rows',[0,89,178].map(y=>S(`M75 ${y} H485`,'#528481',2)+arrow(485,y)).join(''))+
+  G('rail',rail(0))+G('labels',xs.map((x,i)=>text(x,labelY(i),names[i],labelSize)).join(''))+
+  G('newrail',S('M391 0 V4 Q391 10 400 10 H441 Q451 10 451 20 V88 Q451 112 475 112 H532','#528481',3)+arrow(532,112)+C(485,112,4,'#f4e9cc'))+
+  G('rows',[0,89,195].map(y=>S(`M75 ${y} H485`,'#528481',2)+arrow(485,y)).join(''))+
   G('school',school)+G('mother',mother())+G('newbaby',person(0))+
   G('plant0',plant(false))+G('plant1',plant(true))+G('cat0',cat(false))+G('cat1',cat(true))+G('kid0',person(0))+G('kid1',person(1))+
   names.map((_,i)=>G('a'+i,person(i,0,i===1))).join('')+
@@ -73,7 +76,7 @@
    if(s.words&&s.stage!=='later')place(o,'tag'+a,280,284);
   }
   if(k==='newline'){timeline(o,s,145,.67);place(o,'newrail',0,154);place(o,'newbaby',485,262,.76);}
-  if(k==='three'){place(o,'rows',0,89);place(o,'plant0',102,84,.7);place(o,'plant1',444,84,.85);place(o,'cat0',102,173,.68);place(o,'cat1',444,173,1);place(o,'kid0',102,262,.55);place(o,'kid1',444,262,.70);}
+  if(k==='three'){place(o,'rows',0,89);place(o,'plant0',102,84,.7);place(o,'plant1',444,84,.85);place(o,'cat0',102,173,.68);place(o,'cat1',444,173,1);place(o,'kid0',102,279,.55);place(o,'kid1',444,279,.64);}
   return o;
  }
  const node=(L,k)=>L.one(`[data-life="${k}"]`);
@@ -94,15 +97,21 @@
     let a=s.stage==='infancy'?0:s.stage==='childhood'?1:s.stage==='youth'?2:s.stage==='adulthood'?3:s.stage==='old age'?4:2;
     if(a===0){let q=ease((t-.12)/.60);place(o,'mother',280,250,1.08,ease(t/.28));place(o,'a0',mix(280,277,q),mix(250,171,q),mix(2,.97,q),1,-29*q);}
     else if(a===1){let q=ease((t-.15)/.66);place(o,'school',393,250,1.15,ease(t/.3));place(o,'a1',mix(280,316,q),250-Math.abs(Math.sin(q*Math.PI*6))*5,1.22-.04*q,1,Math.sin(q*Math.PI*6)*2);}
-    else if(s.stage==='later'){if(t<.72){let p=clamp((t-.04)/.60)*2,j=Math.min(3,Math.floor(p)+2),f=ease(p-Math.floor(p));if(p===2){place(o,'a4',280,250,1.22);if(s.words)place(o,'tag4',280,284);}else{place(o,'a'+j,280-15*f,250,1.22,1-f);place(o,'a'+(j+1),295-15*f,250,1.22,f);if(s.words){place(o,'tag'+j,280,284,1,(1-f)*ease(t/.12));place(o,'tag'+(j+1),280,284,1,f);}}}else{let q=ease((t-.72)/.20);[2,3,4].forEach((j,i)=>{let x=138+142*i;place(o,'a'+j,mix(280,x,q),mix(250,247,q),mix(1.22,1.04,q),j===4?1:q);if(s.words)place(o,'tag'+j,mix(280,x,q),mix(284,280,q),1,j===4?1:q);});}}
+    else if(s.stage==='later'){
+     // Sequential fades with a dead band: two centre tags (or figures) never share the same space.
+     if(t<.70){let p=clamp((t-.04)/.58)*2,j=Math.min(3,Math.floor(p)+2),f=p-Math.floor(p);
+      if(p===2){place(o,'a4',280,250,1.22);if(s.words)place(o,'tag4',280,284);}
+      else {let a0=1-ease((f-.28)/.16),a1=ease((f-.56)/.16);place(o,'a'+j,280,250,1.22,a0);place(o,'a'+(j+1),280,250,1.22,a1);if(s.words){place(o,'tag'+j,280,284,1,a0*ease(t/.08));place(o,'tag'+(j+1),280,284,1,a1);}}
+     }else{let q=ease((t-.70)/.14),show=ease((t-.84)/.12);[2,3,4].forEach((j,i)=>{let x=138+142*i,px=j===4?mix(280,x,q):x,y=j===4?mix(250,247,q):247,z=j===4?mix(1.22,1.04,q):1.04;place(o,'a'+j,px,y,z,j===4?1:show);if(s.words)place(o,'tag'+j,px,j===4?mix(284,280,q):280,1,j===4?1:show);});}
+    }
     else place(o,'a'+a,280,250,1.22,1,Math.sin(t*Math.PI*2)*2);
     if(s.words&&s.stage!=='later')place(o,'tag'+a,280,284,1,ease((t-.75)/.18));
    }else if(name==='next'){
     let q=ease(t/.32);for(let k of ['rail','labels',...names.map((_,j)=>'a'+j)])o[k]=morph(A[k],B[k],q);
-    let p=ease((t-.33)/.42);place(o,'newrail',0,154,1,p);place(o,'newbaby',mix(391,485,p),mix(145,262,p),.76,ease((t-.26)/.3));
+    let p=ease((t-.33)/.42);place(o,'newrail',0,154,1,p);place(o,'newbaby',485,262,mix(.58,.76,p),ease((t-.50)/.26));
    }else{
     let q=ease(t/.28);for(let k of ['rail','labels',...names.map((_,j)=>'a'+j)]){o[k]={...A[k],opacity:A[k].opacity*(1-q)};}
-    place(o,'rows',0,89,1,q);for(let [k,y,z0,z1] of [['plant',84,.7,.85],['cat',173,.68,1],['kid',262,.55,.70]]){let p=ease((t-.24)/.65);place(o,k+'0',102,y,z0,q);place(o,k+'1',mix(102,444,p),y,mix(z0*.45,z1,p),q*p);}
+    let appear=ease((t-.28)/.12);place(o,'rows',0,89,1,appear);for(let [k,y,z0,z1] of lanes){let p=ease((t-.30)/.58);place(o,k+'0',102,y,z0,appear);place(o,k+'1',mix(102,444,p),y,mix(z0*.45,z1,p),appear*ease((p-.25)/.22));}
    }
    if(i===0)o=A;if(i===100)o=B;
    for(const id of ids)frames[id].push({...o[id],offset:offset(t)});
