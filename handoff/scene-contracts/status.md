@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, Helium | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 3 scenes (3 drawing, 0 in review), 10 states, 8 movements.
+Outstanding: 0 scenes (0 drawing, 0 in review), 0 states, 0 movements.
 
 ## Lessons
 
@@ -47,7 +47,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma16 | Do I need the GCF or the LCM? | none | areas, lines, stories | `equal-piles`, `factors-multiples`, `jump-line` |
 | ma17 | How do you multiply in pieces? | none | areas | `area-cut` |
 | ma18 | Why does the second row end in zero? | none | areas, lines | `area-cut`, `estimate`, `written-times` |
-| ma19 | Which step comes first? | `story-groups` | lines, stories | `checklist`, `estimate` |
+| ma19 | Which step comes first? | none | lines, stories | `checklist`, `estimate`, `story-groups` |
 | ma20 | How do you divide in pieces? | none | areas | `area-divide` |
 | ma21 | Is my answer possible? | none | lines | `equation-line`, `estimate` |
 | ma22 | Did I forget a zero? | none | areas, lines | `equation-line`, `long-division` |
@@ -59,8 +59,8 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma27 | Where does the point go? | none | lines, numbers | `estimate`, `point-places`, `sum-lines` |
 | ma28 | Same thing, other number? | none | lines, stories | `label-scale`, `sum-lines`, `two-rulers`, `unit-ladder` |
 | ma29 | Can you add grams and kilograms? | none | stories | `bars`, `label-scale` |
-| ma30 | Can dividing make a number bigger? | `cut-pieces` | lines, stories | `sum-lines` |
-| ma31 | Can you share what is left over? | `wire-share` | areas, lines, stories | `equation-line`, `long-division` |
+| ma30 | Can dividing make a number bigger? | none | lines, stories | `cut-pieces`, `sum-lines` |
+| ma31 | Can you share what is left over? | none | areas, lines, stories | `equation-line`, `long-division`, `wire-share` |
 | ma32 | How do you divide by a decimal? | none | lines, stories | `fit-bar`, `sum-lines`, `trays` |
 | ma33 | Which part do you do first? | none | lines, stories | `crates`, `sum-lines` |
 | ma34 | What do parentheses change? | none | lines, stories | `crates`, `fence`, `sum-lines` |
@@ -109,7 +109,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | weather | `258f9b210b0472d3efbfa0dfe9aa1445d1f8676f` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (done), `stay-or-go` (done), `fox-ears` (done)<br>4. `cold-glass` (done), `desert-night` (done) |
 | numbers | `18e5907b6f5d9f224219cac1648e857f85d2e5bd` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (done), `zoom-blocks` (done), `number-parts` (done)<br>3. `compare-columns` (done), `pencil-scale` (done) |
 | lines | `673c095d787e56c29b43b3cb63758bc6b900cbe9` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (done), `jump-line` (done), `word-blocks` (done)<br>3. `fence` (done), `sort-cards` (done), `rule-table` (done) |
-| stories | `52cfe128cc01cabb7670dbc703d8b9d619774bd1` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (done), `fit-bar` (done), `crates` (done)<br>3. `two-rulers` (done), `unit-ladder` (done), `balance` (done)<br>4. `story-groups` (drawing), `cut-pieces` (drawing), `wire-share` (drawing) |
+| stories | `3a903833c25cc98bb4c39334a82e5766faebbd68` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (done), `fit-bar` (done), `crates` (done)<br>3. `two-rulers` (done), `unit-ladder` (done), `balance` (done)<br>4. `story-groups` (done), `cut-pieces` (done), `wire-share` (done) |
 | areas | `f51841af6784538c2fa9e8492f9a3c2c1d574bdf` | 1. `area-divide` (done), `factor-tree` (done), `number-lists` (done)<br>2. `long-division` (done), `written-times` (done), `tenth-square` (done)<br>3. `tile-rectangles` (done), `factors-multiples` (done), `tile-arms` (done) |
 
 | Animator | Packages, in this order | Scenes | Starts with |

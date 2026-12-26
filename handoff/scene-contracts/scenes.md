@@ -2705,7 +2705,7 @@ Things with labels on a scale or side by side on a table.
 
 Two or three piles of things. Each thing gets the same amount.
 
-**Status:** drawing · **Lessons:** ma19
+**Status:** done · **Lessons:** ma19
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2971,7 +2971,7 @@ A ladder of units, the biggest one at the top.
 
 Bars of chocolate that are cut into equal pieces.
 
-**Status:** drawing · **Lessons:** ma30
+**Status:** done · **Lessons:** ma30
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -3044,7 +3044,7 @@ A long bar that is filled with equal pieces.
 
 A long wire that is shared into equal parts.
 
-**Status:** drawing · **Lessons:** ma31
+**Status:** done · **Lessons:** ma31
 
 | Setting | Usual value | Means |
 |---|---|---|
