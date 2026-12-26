@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 31 scenes (21 drawing, 0 in review), 114 states, 82 movements.
+Outstanding: 29 scenes (21 drawing, 0 in review), 100 states, 73 movements.
 
 ## Lessons
 
@@ -70,7 +70,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc12 | How do hard bones bend? | none | body | `body-joints`, `joint-closeup`, `skeleton` |
 | sc13 | What does your skeleton do? | none | body | `backbone`, `skeleton` |
 | sc14 | Do animals move like us? | none | body | `camel-foot`, `same-joints` |
-| sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
+| sc21 | What happens to a plant in one year? | none | flowers | `plant-year` |
 | sc22 | Where did the lizard go? | none | weather | `egypt-map`, `fox-ears`, `lizard-year`, `stay-or-go` |
 | sc31 | What is inside a seed? | none | seeds | `bean` |
 | sc32 | Does a seed need water? | none | seeds | `seed-cups`, `unfair-race` |
@@ -79,10 +79,10 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc35 | What does a seed need to start? | `seed-switches`, `tomb-seeds` | seeds |  |
 | sc41 | What does sunlight do for a plant? | none | seeds | `two-plants` |
 | sc42 | What does fertilizer add? | none | seeds | `field`, `two-plants` |
-| sc51 | Which flower will become a fruit? | `luffa-flower` | flowers |  |
+| sc51 | Which flower will become a fruit? | none | flowers | `luffa-flower` |
 | sc52a | How do you focus a microscope safely? | none | flowers | `microscope`, `slide-prep` |
 | sc52b | Why does it move the wrong way? | none | flowers | `microscope-view` |
-| sc53 | Why does a fruit grow? | `bee-visit`, `luffa-bags`, `plant-year` | flowers |  |
+| sc53 | Why does a fruit grow? | `bee-visit`, `luffa-bags` | flowers | `plant-year` |
 | sc61 | How does a person grow up? | none | life | `life-line` |
 | sc62 | Why do children look like their parents? | none | life | `family` |
 | sc63 | What makes a body strong? | none | life | `three-pillars` |
@@ -104,7 +104,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 |---|---|---|
 | body | `bf292f92d30b8abe8c87b2c4bdadd1b4f23ea098` | 1. `skeleton` (done), `backbone` (done)<br>2. `joint-closeup` (done), `body-joints` (done)<br>3. `same-joints` (done), `camel-foot` (done) |
 | seeds | `3980db11892097cd6d79f1991976cfe1428d4567` | 1. `bean` (done), `unfair-race` (done)<br>2. `two-plants` (done), `field` (done)<br>3. `seed-switches` (drawing), `tomb-seeds` (drawing) |
-| flowers | `ceed828470c006b3f69cd69c67b6ee59de99e484` | 1. `slide-prep` (done), `microscope-view` (done)<br>2. `plant-year` (drawing), `luffa-flower` (drawing)<br>3. `bee-visit`, `luffa-bags` |
+| flowers | `8ea9d896cb1b34c7f6bfa6c14d8ac5f662141202` | 1. `slide-prep` (done), `microscope-view` (done)<br>2. `plant-year` (done), `luffa-flower` (done)<br>3. `bee-visit` (drawing), `luffa-bags` (drawing) |
 | life | `f6fe0afed39e7fa4c5f66a3ca7b5e3184c392367` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (drawing), `fish-eggs` (drawing), `animal-line` (drawing) |
 | weather | `0ece438b05f96a745183739c1c30eb61d3b061b4` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (done), `stay-or-go` (done), `fox-ears` (done)<br>4. `cold-glass` (drawing), `desert-night` (drawing) |
 | numbers | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (drawing), `zoom-blocks` (drawing), `number-parts` (drawing)<br>3. `compare-columns`, `pencil-scale` |
