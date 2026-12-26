@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, Helium | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-Outstanding: 5 scenes (5 drawing, 0 in review), 15 states, 11 movements.
+Outstanding: 3 scenes (3 drawing, 0 in review), 10 states, 8 movements.
 
 ## Lessons
 
@@ -32,7 +32,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma01 | How small is a thousandth? | none | numbers, stories | `label-scale`, `place-chart`, `zoom-blocks` |
 | ma02 | What does × 10 really do? | none | numbers | `place-chart` |
 | ma03 | Can one number have two names? | none | areas, numbers | `number-parts`, `tenth-bars`, `tenth-square` |
-| ma04 | Which decimal is bigger? | `compare-columns` | lines, numbers | `number-line` |
+| ma04 | Which decimal is bigger? | none | lines, numbers | `compare-columns`, `number-line` |
 | ma05 | Which side is closer? | none | lines | `equation-line`, `number-line` |
 | ma06 | Can you guess before you count? | none | lines | `estimate`, `number-line` |
 | ma07 | How do you add decimals? | none | pilot | `columns`, `hundred-squares` |
@@ -52,7 +52,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | ma21 | Is my answer possible? | none | lines | `equation-line`, `estimate` |
 | ma22 | Did I forget a zero? | none | areas, lines | `equation-line`, `long-division` |
 | ma23 | What do I do with what is left? | none | lines, stories | `bars`, `checklist`, `trays` |
-| ma24 | Can multiplying make a number smaller? | `pencil-scale` | lines, numbers | `place-chart`, `sum-lines` |
+| ma24 | Can multiplying make a number smaller? | none | lines, numbers | `pencil-scale`, `place-chart`, `sum-lines` |
 | ma25 | What is 4 times 0.3? | none | areas, lines, numbers | `area-cut`, `jump-line`, `point-places` |
 | ma26a | Why is tenths times tenths so small? | none | areas, lines | `sum-lines`, `tenth-square` |
 | ma26b | How big is a floor of 1.3 by 6.8? | none | areas, lines | `area-cut`, `estimate`, `sum-lines` |
@@ -107,7 +107,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 | flowers | `fd20f642e3799a1de9c86fdc739c56c5b70adadf` | 1. `slide-prep` (done), `microscope-view` (done)<br>2. `plant-year` (done), `luffa-flower` (done)<br>3. `bee-visit` (done), `luffa-bags` (done) |
 | life | `854e3912619c390d00e13a517b6fb4c6dfa24034` | 1. `family` (done), `three-pillars` (done), `birth-or-egg` (done)<br>2. `cat-family` (done), `fish-eggs` (done), `animal-line` (done) |
 | weather | `258f9b210b0472d3efbfa0dfe9aa1445d1f8676f` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch` (done), `satellite` (done)<br>3. `lizard-year` (done), `stay-or-go` (done), `fox-ears` (done)<br>4. `cold-glass` (done), `desert-night` (done) |
-| numbers | `9cc74c9b3f7e12db50218fb83d61290b80fa45cd` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (done), `zoom-blocks` (done), `number-parts` (done)<br>3. `compare-columns` (drawing), `pencil-scale` (drawing) |
+| numbers | `18e5907b6f5d9f224219cac1648e857f85d2e5bd` | 1. `place-chart` (done), `tenth-bars` (done)<br>2. `point-places` (done), `zoom-blocks` (done), `number-parts` (done)<br>3. `compare-columns` (done), `pencil-scale` (done) |
 | lines | `673c095d787e56c29b43b3cb63758bc6b900cbe9` | 1. `number-line` (done), `equation-line` (done), `sum-lines` (done)<br>2. `checklist` (done), `jump-line` (done), `word-blocks` (done)<br>3. `fence` (done), `sort-cards` (done), `rule-table` (done) |
 | stories | `52cfe128cc01cabb7670dbc703d8b9d619774bd1` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays` (done), `fit-bar` (done), `crates` (done)<br>3. `two-rulers` (done), `unit-ladder` (done), `balance` (done)<br>4. `story-groups` (drawing), `cut-pieces` (drawing), `wire-share` (drawing) |
 | areas | `f51841af6784538c2fa9e8492f9a3c2c1d574bdf` | 1. `area-divide` (done), `factor-tree` (done), `number-lists` (done)<br>2. `long-division` (done), `written-times` (done), `tenth-square` (done)<br>3. `tile-rectangles` (done), `factors-multiples` (done), `tile-arms` (done) |

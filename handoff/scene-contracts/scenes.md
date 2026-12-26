@@ -1816,7 +1816,7 @@ A number like a box that opens into its parts.
 
 Two numbers, one above the other, points in line, in columns.
 
-**Status:** drawing · **Lessons:** ma04
+**Status:** done · **Lessons:** ma04
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1899,7 +1899,7 @@ Taking away on paper: two decimals with the points in line.
 
 A pencil with a ruler, and copies of it that are longer or shorter.
 
-**Status:** drawing · **Lessons:** ma24
+**Status:** done · **Lessons:** ma24
 
 | Setting | Usual value | Means |
 |---|---|---|
