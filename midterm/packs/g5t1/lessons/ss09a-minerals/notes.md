@@ -23,7 +23,7 @@
 **Left to revision pages:** `2 · 11` (manganese mine `أم بجمة` — best drilled on Exam Mode map tasks).
 
 ## Doubts
-- Note that Ministry book p. 70 defines `التعدين` as `من باطن الأرض أو بالقرب من سطحها`, while printed key p. 6 says `من باطن الأرض`. The school strip follows the printed key verbatim.
+- Note that Ministry book p. 70 defines `التعدين` as `من باطن الأرض أو بالقرب من سطحها`, while printed key p. 6 says `من باطن الأرض`. The school strip follows the printed key verbatim. Screen 2 says both, as the book does: under the ground, or near its surface (corrected 25 December).
 - Vowel marks are only in the text for the recordings. An adult listens before the child hears them.
 - Not tested on a real phone or with the child.
 - Built by Antigravity. Checked by Claude against the sheet, the key (pages 4 to 6) and the book (printed pp. 68 to 70); simpler wording.

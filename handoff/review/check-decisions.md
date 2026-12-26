@@ -14,7 +14,7 @@ ChatGPT checks the lessons it did not write (`handoff/checks/`, branch `chatgpt/
 | ar02 | Not every word with ات, and not every other plural | Changed: “This plural ends in two special letters” | Sheet p. 16 names جمع مؤنث سالم |
 | ar04 | «أشاد المسئولون بأسلوب الكاتبين» is about the writers, not the letters | Changed | Sheet p. 19 |
 | ar04 | «محتواهما» is “their contents”, not “the two letters” | No change | The plain English says what they read. The strips do not depend on it |
-| ar05 | Two lines on top belong to these examples | No change | The answer strip names the fatha, as the sheet asks. All three school words have the two lines |
+| ar05 | Two lines on top belong to these examples | No change then; on 25 December the line was changed to “Its sign is fatha … In this word you see two lines” | The answer strip names the fatha, as the sheet asks. All three school words have the two lines |
 | ar06 | “Near the square” is not «أمام» | Changed: the line no longer describes the place | Sheet pp. 26, 28 |
 | ar07 | The marks on two words inside a sentence | No change | The doubt is already in the lesson's notes |
 | ar09 | The length was missing in the question for another day | Changed: “About seventy words” | Sheet pp. 31, 32 |
@@ -44,7 +44,7 @@ ChatGPT opened the pages of the Ministry book for its first 20 reports and check
 | ss11 | The new lane is not a second canal from sea to sea | Picture and line changed | Map in the book, p. 87 |
 | ss01, ss02, ss03d | Repeated from the first round | Already changed | |
 | ar05, ar09, ss08 | Known differences between the sheet, the key and the book | No change | The lessons follow the sheet |
-| all | Places on the map: practice | No change now | The revision pages have the maps. **An idea for a later lesson: one map lesson for all the places on pages 1 and 2 of the Social Studies sheet** |
+| all | Places on the map: practice | No change now | The revision pages have the maps. **An idea for a later lesson: one map lesson for all the places on pages 1 and 2 of the Social Studies sheet** (built on 25 December: `ss12`) |
 
 ## Third round: the explanations in the games (23 December, 22:45 Cairo)
 Gemini checked 234 questions of seven games (`handoff/built/facts.md`). No school answer was wrong. It could not read the Ministry's Arabic book, so it left 42 Arabic questions open. Claude opened those 13 book pages as pictures and compared all 42.

@@ -10,6 +10,6 @@ ar04Done|They did it: waw. It landed on them: yaa.
 ar04Fresh|The pupil thanked the teachers. Pick the ending.
 ar04FreshNo|Who gets the thanks? The teachers.
 ar04Means|The headteacher honoured the teachers. Explain the underlined word.
-ar04Means2|The teachers read the two letters. Explain the underlined word.
+ar04Means2|The teachers read what the two letters said. Explain the underlined word.
 ar04Strips|Three small parts: its job, its sign, and why.
 ar04Later|I saw some people at the building site. Write a plural that fits, and say why it ends that way.

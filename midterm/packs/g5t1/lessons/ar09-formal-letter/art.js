@@ -6,3 +6,4 @@ const env=box('0 0 110 76',p('M6 6H104V70H6Z','#fffdf4',4)+p('M6 6 55 44 104 6',
 const smile=box('0 0 90 80',p('M10 8H80Q86 8 86 14V48Q86 54 80 54H44L30 72V54H10Q4 54 4 48V14Q4 8 10 8Z','#c9f5df',4)+p('M26 30 40 42 64 18','none',7,'#1f9d63'))
 const huh=box('0 0 90 80',p('M10 8H80Q86 8 86 14V48Q86 54 80 54H44L30 72V54H10Q4 54 4 48V14Q4 8 10 8Z','#fff',4)+`<text x="45" y="46" text-anchor="middle" stroke="none" fill="#152b50" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="40">?</text>`)
 const one=(who,...a)=>box('0 0 170 200',who(80,96,1.05,...a))
+const letterPart=([k,lines,en])=>`<section class="wlPart ${k}">${lines.map(l=>`<p lang="ar" dir="rtl">${l}</p>`).join('')}<small>${en}</small></section>`

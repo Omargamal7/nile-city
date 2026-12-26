@@ -14,3 +14,10 @@ ar10FreshYes|Yes. A diary always starts with the day.
 ar10Means|Write a postman's diary, about taking a letter to its owner. About seventy words.
 ar10Strips|Here is one example. Add your own story in the middle.
 ar10Later|Write about a special day in your own life. About fifty words.
+ar10Wa|This is Adam's whole page, from your book. He starts with when and where.
+ar10Wb|Then he says what kind of day it was, and why.
+ar10Wc|Now the story. What happened first, what came next, what he saw, tasted and heard.
+ar10Wd|And the last line. After it stand his name and the date.
+ar10Felt|A good diary also tells us a feeling. Which words say how Adam felt?
+ar10FeltNo|That tells us what he did. What did he feel inside?
+ar10FeltYes|Yes. He felt calm and happy. Put one feeling into your own page too.

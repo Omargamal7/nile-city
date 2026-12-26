@@ -1,6 +1,6 @@
 # Resume here
 
-For an agent who has never seen the conversation. Updated on 25 December 2026: all 37 Arabic and Social Studies lessons, all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 26). The work now is Science and Maths: see “Exact next step”.
+For an agent who has never seen the conversation. Updated on 25 December 2026: all 38 Arabic and Social Studies lessons (the 38th, `ss12`, teaches the maps of pages 1 and 2), all 15 games and the clubhouse are done, the merged list of five reviews is worked through, and the website works without internet (Checkpoint 26). The work now is Science and Maths: see “Exact next step”.
 Read this, then `CLAUDE.md`, `ROADMAP.md`, `handoff/HANDOFF.md`. The reasons for everything are in `handoff/review/decisions-log.md`.
 
 **Where the work lives:** this GitHub repo, on `main`. The owner made it public on 23 December. Every merge into `main` runs the tests and then publishes https://omargamal7.github.io/nile-city/. Who holds which branch: the table below.
@@ -39,7 +39,7 @@ Steps 1 to 3 and 5 are done; they are kept as the owner's order of 23 December. 
 2. **A test on the real phone, tablets and laptop.** Everything so far ran in Chromium on Linux.
 3. **An adult listens to the new Arabic recordings** before the child hears them. The page is in the folder of Checkpoint 26.
    **Repaired on 24 December:** 214 Arabic lesson lines were recorded again. The voice had lost the vowel of a doubled letter, or read a joining alif as a long a (`tools/README.md`, “voice”). The owner heard الصَّيْفَ and said it is right. The other 213 went live at his word before anybody listened: only software checked them. The same day, at his word, 103 lines of the exam pages, the coach and the word list. **Vowel marks for the exam questions (24 December, at the owner's yes):** the revision sheet prints almost no vowel marks, so the voice guessed. `packs/g5t1/question-marks.json` holds 153 Arabic questions with their marks, for the voice only; the screen keeps the words of the sheet. The marks are Claude's own, compared word by word with the marked Ministry textbook. The owner checked all of them and the 48 lines below on 25 December: one was wrong (اللهُ in page 15, question 10) and was recorded again. 22 Social Studies questions with the same fault stay as they are (marks matter little there), and so do about 360 questions in which every word has a vowel but the voice still guesses. In the same change 48 lines were recorded again in which بِالْمَاءِ or a joining alif between two words got an extra a.
-4. **One idea from the checks:** a map lesson for all the places on pages 1 and 2 of the Social Studies sheet. The lessons teach some of the names, and the revision pages have the maps. Not started: ask the owner.
+4. **The map lesson is built** (`ss12-maps`, 25 December, at the owner's word), with six small wording corrections and three longer lessons: `ar01` (the object in front of the doer), `ar09` and `ar10` (the book's whole letter and diary page). The owner listened to their 35 new Arabic recordings on 25 December: 32 are right, and the three plateau names were recorded again as هَضَبَة.
 5. The child tries the lessons, on his own devices, and again on another day.
 6. **Science and Maths explanations are written, not built.** 28 for Science, 36 for Maths, checked against the books on 24 December: `handoff/games-plan/grade-5-science-explanation-plan.md` and `grade-5-math-explanation-plan.md`. The text for the child, one explanation for each lesson and as long as the idea needs, is in `handoff/explanations/`. It names no game. The app can hold them. How to build one: “Science and Maths: English only” in `midterm/packs/LESSONS.md`, with a small model lesson that the tests play. Cloud numbers are never marked, because the books disagree. **Lessons and animations are apart** (owner, 25 December, 00:18 Cairo): words in `lesson.json`, pictures in `midterm/scenes/`, see its README. Claude writes the words, other tools draw the scenes. The first two lessons were the style test: `handoff/split/brief-antigravity-science-maths.md`. Claude then checks them against the books and records the voices.
    **25 December:** the owner chose Dot v2 (pull request 26, now in `main`) as the reference for the animations; styles may differ from scene to scene. The other 64 lessons are now `lesson.json` files, word for word, and every scene has a contract: **`handoff/scene-contracts/README.md`**. The lessons stay out of the game until their scenes are drawn. The packages have their owners; see “Exact next step”. Waiting for the owner, apart from the drawing: his yes to the short new texts (`new-words.md`), then the recordings. 17 steps were added to 11 maths lessons with his yes, after a check against the October and November revision.
@@ -58,7 +58,7 @@ The review list of 24 December is finished: `handoff/review/check-decisions.md`,
 4. **The child's trial.** What it shows is corrected in all lessons.
 5. **The games stage is built.** All 15 games (`midterm/games/`, `midterm/coreGames.*`), the clubhouse with garden, shop and 88 missions (`midterm/clubhouse/`), one backup for everything (`midterm/saveCode.js`), and a door from every lesson that has a matching game (`midterm/door.js`). Every game has a picture that shows why an answer is right. In Match Weather, Era Draft, Build-a-Baller and Team Doctor it is chosen by the question's id, so a new question needs its own row there. Left:
    - Nothing to build. The explanations of the games were checked against the books (`review/check-decisions.md`, third round).
-   - Waiting for the owner: steps 2, 3 and 4 above, and the two questions under “Open” (third tablet, map lesson).
+   - Waiting for the owner: steps 2, 3 and 4 above, and the question under “Open” (third tablet).
 
 ## Who holds which branch
 | Branch | Who | What |
@@ -104,14 +104,13 @@ The drafts, findings and plan are history. The lessons and games were corrected 
 - **Plain, short language** for the owner.
 
 ## Main decisions so far
-- **How it moves (the 37 older lessons; the Science and Maths scenes are free to use other means):** the browser's own animation tool and the drawings already in the game. No library, 0 KB. The voice is the clock. Only moving, scaling and fading.
+- **How it moves (the 38 Arabic and Social Studies lessons; the Science and Maths scenes are free to use other means):** the browser's own animation tool and the drawings already in the game. No library, 0 KB. The voice is the clock. Only moving, scaling and fading.
 - **The method:** puzzle, switch, solve. Then the matching game, then the school question, then another day.
 - **First school question for the pair:** «الطالبان» on page 17. Then «رسالتَينِ» and «الرسالتان» on page 18.
 - **The wall:** one whole season, one square for each day.
 - **Long form for the written answer:** «وعلامة نصبه الياء». The Arabic sheet prints that pattern itself on p. 22.
 
 ## Open
-- A map lesson for all the places on pages 1 and 2 of the Social Studies sheet: the owner decides.
 - The owner's answers to the storyboard questions are in the note above them in `review/final-storyboards.md`. Question 5 is asked in the trial. Questions 6 and 7 come later.
 - The model of the third tablet.
 - **Nothing was tested on a real phone or tablet, or with the child.** All tests ran in Chromium on Linux, at the sizes of phones, tablets and laptops. Page 76 of the Ministry Arabic book was checked by the owner, not by me.

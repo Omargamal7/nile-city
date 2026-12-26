@@ -1,5 +1,5 @@
 ss09aGuess|A ring needs gold, and a train wheel needs iron. Where do we get these metals?
-ss09aDig|Mining means getting minerals and energy sources out from under the ground. Egypt has treasures under its deserts.
+ss09aDig|Mining means getting minerals and energy sources out from under the ground, or from near its surface. Egypt has treasures under its deserts.
 ss09aLink|Each mineral has its own job. Gold makes jewellery, iron builds heavy machines, and phosphate helps make fertilizers for farms.
 ss09aWhere|Two places to know. Gold comes from Sukari Mine, in the Eastern Desert. Iron comes from Bahariya Oasis, in the Western Desert.
 ss09aPhosQ|What is phosphate ore used to make?

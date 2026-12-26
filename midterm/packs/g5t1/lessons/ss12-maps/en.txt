@@ -1,0 +1,31 @@
+ss12Guess|These two maps are from your school sheet. Both have a number one. Is it the same place?
+ss12Change|No. The numbers change on every map. But the places never move.
+ss12Nile|So always start at the Nile. It comes from the south, through Lake Nasser, and runs up to the sea.
+ss12Sides|West of the Nile is the Western Desert. East of the Nile is the Eastern Desert.
+ss12Seas|At the top is the Mediterranean Sea. On the right is the Red Sea. The triangle between its two arms is Sinai.
+ss12Point|Now hear each name, and point to it.
+ss12Ask|Look at the question mark. What is this place?
+ss12There|The name you picked is on the map now. Is it where the question mark is?
+ss12West1|Now the west, close to the sea. This high, flat land is the Marmarica Plateau. Near the border is Siwa, an oasis.
+ss12West2|Qattara is a depression. That means very low land. Your sheet draws it nearer to the Nile, with an arrow.
+ss12West3|The Great Sand Sea has no water. It is a huge field of sand dunes. And the Bahariya Oasis gives us iron.
+ss12South1|Go south. Abu Tartur gives us phosphate. The Gilf Kebir is a plateau, and in the corner stands a mountain, Jabal El Uweinat.
+ss12South2|The Tropic of Cancer is a line that crosses the south. On your sheet, its number stands a little too low, near the border.
+ss12South3|And almost all of this land has one climate. It is the desert climate.
+ss12Coast1|Near the sea, the Nile splits in two. The branch in the west is called Rashid.
+ss12Coast2|Birket Ghalioun is the fish farm on the coast. Ships use the Suez Canal, and in the south it opens into the Gulf of Suez.
+ss12Sinai1|Now Sinai. Lake Bardawil is on the coast, and its water is salty.
+ss12Sinai2|Jabal El Maghara, in the north, gives us coal. Umm Bogma, further south, gives us manganese.
+ss12Sinai3|Across the gulf is Jabal El Zeit. There, the wind makes electricity.
+ss12Aswan1|Back to the Nile, in the far south. At the High Dam, falling water makes electricity. At Benban, sunlight does.
+ss12Aswan2|In the Eastern Desert, the Sukari mine gives us gold. South of it is the Ababda Plateau.
+ss12Use1|Now a map from your sheet, with its own numbers. Number five is a plateau. Which one?
+ss12Use2|Number four is a place where coal is mined. Which one?
+ss12Number|The name you picked is on the map now. Does it stand where the yellow number stands?
+ss12Done|Right. The numbers were new, but the places were not.
+ss12Fresh|Here is another map from your sheet. Number one is an oasis. Which one?
+ss12FreshYes|Yes. Siwa is in the west, near the border.
+ss12Means1|Look at the third map on the page. Number one is a waterway for the ships of the world. Number two is a plateau. Number four is a salty lake.
+ss12Strips1|Write three names, one for each number.
+ss12Means2|Look at the last map. Number four makes electricity from wind. Number five is a mine for manganese. Number six makes electricity from falling water.
+ss12Later|Look at the second map. Number two is a depression. Number four is a mountain. Number five is where iron is mined.

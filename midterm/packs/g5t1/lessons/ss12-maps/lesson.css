@@ -1,0 +1,6 @@
+.L-ss12 .mpNames{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.L-ss12 .mpNames div{background:#fff;border:var(--line);border-radius:12px;padding:2px 9px 5px;display:grid;justify-items:center;text-align:center;opacity:.25}
+.L-ss12 .mpNames div.on{opacity:1}
+.L-ss12 .mpNames div.now{background:var(--butter)}
+.L-ss12 .mpNames [lang=ar]{font:700 21px/1.6 var(--ar)}
+.L-ss12 .mpNames small{font:600 15px/1.2 var(--big)}

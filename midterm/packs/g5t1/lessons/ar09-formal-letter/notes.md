@@ -7,13 +7,15 @@
 |---|---|---|
 | 1 | Picks the start that gets a yes | Nothing is marked right or wrong |
 | 2 | Adds the start, the middle and the end | The paper fills up in the three colours of the book |
-| 3 | Picks what comes first, and where the reason goes | The headteacher does not understand a wrong one. The right letter arrives |
+| 3 | Listens to the book's whole letter, part by part, and finds the words that open the idea | The letter word for word, in the book's three colours |
+| 4 | Picks what comes first, and where the reason goes | The headteacher does not understand a wrong one. The right letter arrives |
 | Fresh | Only after a wrong tap: a letter without a name | |
 
 ## Sources
 | Words | From |
 |---|---|
 | The three parts and every polite sentence | the model letter in the Arabic book, page 19. Pages 34 and 111 repeat the parts |
+| The whole letter on screen 3, word for word | Arabic book, page 19 |
 | The school question | Arabic sheet, page 7 |
 | The question of another day and its openings | Arabic sheet, pages 31 and 32 |
 

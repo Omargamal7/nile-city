@@ -1,7 +1,7 @@
 ar09Guess|You want the headteacher to say yes to a school trip. Which start is better?
 ar09Start|The start. Who it is for, a polite hello, and what you want.
 ar09Mid|The middle. Why it matters, and your idea.
-ar09Last|The end. Please say yes, thank you, and your name and class.
+ar09Last|The end. Please say yes, thank you, and your name, class and the date.
 ar09First|Your letter goes to the headteacher. What do you write first?
 ar09FirstNo|The headteacher doesn't know who this letter is for yet.
 ar09FirstYes|Yes. First, say who it is for.
@@ -14,3 +14,9 @@ ar09FreshYes|Yes. Without a name, nobody knows who wrote it.
 ar09Means|Write a formal letter to the headteacher. Ask for a school trip to the High Dam.
 ar09Strips|Use the polite words. Then add your own reason in the middle.
 ar09Later|Write to the student supervisor about a problem in the school yard. Give your idea to solve it. About seventy words.
+ar09Wa|This is the whole letter from your book. Amgad wants to put on a play about the Nile. Here is his start.
+ar09Wb|The middle is the longest part. First he gives his reasons, and then his idea.
+ar09Wc|And the end. Please, thank you, his name, his class and the date.
+ar09Idea|You can borrow his words for your own letter. Which words open his idea?
+ar09IdeaNo|Those words are not for the idea. Look for the word that means “I suggest”. It comes after his reasons.
+ar09IdeaYes|Yes. After these words, you can write any idea of your own.

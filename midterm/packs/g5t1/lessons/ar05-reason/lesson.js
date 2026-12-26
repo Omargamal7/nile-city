@@ -9,7 +9,7 @@ const table=L=>L.full(kitchen)+L.piece('food',lunch,[280,0,560,300])+L.piece('ki
 lesson({id:'ar05',order:105,subject:'ar',title:'Ask the sentence why',label:'الْمَفْعُولُ لِأَجْلِهِ',page:'ar23',
  cover:()=>box('0 0 560 300',kitchen.replace('<svg ','<svg width="560" height="300" ')+salad+water+burger+boy(100,170,1.05)+g(160,20,p('M45 76Q4 46 8 24 14 4 34 10 42 12 45 22 48 12 56 10 76 4 82 24 86 46 45 76Z','#ff6a6a',4))),
  asks:{guess:'Does the sentence give a reason?',why:'Which word says why',end:'How the word is written',fresh:'The festival'},names:{yes:'Yes',no:'No',act:'Watch out',what:'The traffic signals',visit:'I visited',fest:'The festival',u:'حِرْصٌ',i:'حِرْصٍ'},
- listen:'“I ask why, and this one word answers. It gets two lines on top.”',
+ listen:'“I ask why, and this one word answers. Its sign is fatha.”',
  screens:{
   async guess(L){
    L.screen(1,table(L),line(eat,{en:false}))

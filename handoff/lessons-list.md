@@ -52,7 +52,7 @@ The sheet also asks for things that are not a title in this book's contents: tur
 Answers: the Arabic sheet has no printed key. `Begoodboy/grade-5/arabic/M01…model-answers-zakroly.pdf` is the same assessment book with the answers written in by hand. It is not an official key. Use it to compare, and flag every difference.
 
 ## What exists today (23 December 2026)
-Every topic in the two tables has its explanation: 37 lessons, 22 for Arabic and 15 for Social Studies. The 12 texts are `tx01` to `tx12`, in the order of the first Arabic table. What each lesson covers, and what it leaves to the revision pages, stands in its own `notes.md`.
+Every topic in the two tables has its explanation: 38 lessons, 22 for Arabic and 16 for Social Studies (`ss12`, the maps of pages 1 and 2, was added on 25 December). The 12 texts are `tx01` to `tx12`, in the order of the first Arabic table. What each lesson covers, and what it leaves to the revision pages, stands in its own `notes.md`.
 
 **Who built which lesson:** `handoff/split/the-split.md`.
 

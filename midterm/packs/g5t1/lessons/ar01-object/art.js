@@ -14,3 +14,10 @@ const mean='<path d="M-20-10-6-4M20-10 6-4" stroke="#152b50" stroke-width="4"/><
 const yard=pairKit.box('0 0 560 300',pairKit.yard)
 const desk=box('0 0 560 300',`<rect width="560" height="300" fill="#e7f3ee" stroke="none"/><rect y="244" width="560" height="56" fill="#d9b98c" stroke="none"/>${p('M210 24H520V112H210Z','#2f6b57')}${p('M300 188H530V206H300ZM322 206V276M508 206V276','#c98f56',4)}`)
 const book=box('0 0 100 60',p('M4 14H92V52H4Z','#8a70ef')+p('M4 14Q0 33 4 52M12 22H84','none',3,'#fff'))
+// The swapped sentence: a boy's room before and after, and two news presenters.
+const one=who=>box('0 0 170 200',who(80,96,1.05))
+const bedroom=box('0 0 560 300',`<rect width="560" height="300" fill="#dff1f7" stroke="none"/><rect y="236" width="560" height="64" fill="#e0b98a" stroke="none"/>${p('M330 150H530V250H330Z','#8a70ef')}${p('M330 150H530V184H330Z','#fffdf4')}${p('M322 120V262M538 150V262','none',9,'#8f5d2f')}${p('M232 40H312V112H232Z','#7fd3f5')}${p('M272 40V112M232 76H312','none',4)}`)
+const mess=[[250,262,20],[300,276,-15],[360,268,40],[430,280,-30],[480,262,12]].map(([x,y,a],i)=>g(x,y,p('M-20-12H20V12H-20Z',['#fa684e','#ffd23f','#45cf95','#4db7ec','#fa684e'][i],3),1,a)).join('')+g(410,140,p('M-26 10Q-30-20 0-22 30-20 26 10Z','#fa684e'),1,-14)
+const studio=box('0 0 560 300',`<rect width="560" height="300" fill="#24406f" stroke="none"/><rect y="226" width="560" height="74" fill="#35558c" stroke="none"/>${p('M180 26H380V122H180Z','#4db7ec')}${p('M202 92Q240 40 280 78T358 50','none',6,'#fff')}`)
+const newsPaper=p('M8 10H112V82H8Z','#fffdf4')+p('M18 24H102','none',7)+p('M18 40H56M18 52H56M18 64H56','none',3)+p('M66 38H102V68H66Z','#bfeaf7',3)
+const newsFace=newsPaper+'<circle cx="42" cy="46" r="9" fill="#fff" stroke="#152b50" stroke-width="3"/><circle cx="78" cy="46" r="9" fill="#fff" stroke="#152b50" stroke-width="3"/><circle cx="44" cy="47" r="4" fill="#152b50"/><circle cx="80" cy="47" r="4" fill="#152b50"/><path d="M44 66Q60 76 76 66" fill="none" stroke="#152b50" stroke-width="3.500"/>'

@@ -7,13 +7,15 @@
 |---|---|---|
 | 1 | Guesses if one line is enough to remember a day | The day is lost in fog. Nothing is marked right or wrong |
 | 2 | Adds when and where, the story, and how it felt | Adam's page fills up |
-| 3 | Finds what the postman's page still needs, and a good last line | The letter reaches the house |
+| 3 | Listens to Adam's whole page, part by part, and finds the words that say how he felt | The page word for word, in four colours |
+| 4 | Finds what the postman's page still needs, and a good last line | The letter reaches the house |
 | Fresh | Only after a wrong tap: a page without its day | |
 
 ## Sources
 | Words | From |
 |---|---|
 | The parts and Adam's day | Arabic book, page 65. Pages 80 and 126 repeat the parts. «لعبت في الحقول مع أولاد عمي» is written there with vowel marks |
+| Adam's whole page on screen 3, word for word | Arabic book, page 65, compared with the picture of the page |
 | The school question | Arabic sheet, page 18 (pages 19 and 20 ask it again) |
 | The postman's lines | the example already in `midterm/packs/g5t1/bank/ar18.json`, shortened. It is an example, not a school answer |
 | The question of another day | Arabic sheet, page 23 |

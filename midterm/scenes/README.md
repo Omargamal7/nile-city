@@ -12,7 +12,7 @@ The owner (25 December 2026, 00:18 Cairo): “from the beginning separate the le
 - A scene can be drawn again, and every lesson that uses it gets the new look.
 - A lesson whose scene is not drawn yet is left out of the game by itself. The build says `waits for the scene …` and lists what the lessons ask of it. So lesson files may be ready long before their pictures.
 
-The example is complete and tested: the scene `goal-line.js` with **two** lessons on it, `sc02-goal` and `sc03-out` in `midterm/packs/sample/lessons/`. The 37 Arabic and Social Studies lessons are older: their words and pictures stand together in `lesson.js`. They keep working and are not changed.
+The example is complete and tested: the scene `goal-line.js` with **two** lessons on it, `sc02-goal` and `sc03-out` in `midterm/packs/sample/lessons/`. The 38 Arabic and Social Studies lessons are of the older kind: their words and pictures stand together in `lesson.js`. They keep working and are not changed.
 
 ## A lesson: lesson.json
 The id is the folder name up to the first dash. Beside the file stands `notes.md` with doubts, if there are any.

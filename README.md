@@ -40,7 +40,7 @@ To work on lessons only, run `python3 midterm/pilot_small.py` and open the root 
 | `midterm/packs/g5t1/bank/`, `routes/`, `coach.txt`, `cues.txt`, `arabic_cues.py`, `help.py` | 39 revision pages, 543 activities, help links and teaching examples |
 | `midterm/revision.*` | Revision screens. The special exercises of Grade 5, Term 1 are `labAR.*`, `labSS.*` and `exam.js` in its pack |
 | `midterm/packs/g5t1/*.pdf`, `paper/`, `pack.json`, `midterm/build/Coverage.csv` | Distributed worksheets, key, sheet images, provenance and task counts |
-| `midterm/packs/g5t1/audio/`, `listen1.json` to `listen3.json` | 2,325 clips, of which 977 belong to the lessons, plus three bilingual listening texts |
+| `midterm/packs/g5t1/audio/`, `listen1.json` to `listen3.json` | 2,425 clips, of which 1,080 belong to the lessons, plus three bilingual listening texts |
 | `nile/`, `comparison/club.js` | Small game's shell, fonts, licences, shared code and profile helpers |
 | `Nile-City-Club-Grade-5.html` | Frozen base for full assembly with the 15 older games and their media |
 | `MANIFEST.csv` | Relative paths, bytes and SHA-256 of each supplied file except the manifest itself. `python3 handoff/make_manifest.py` writes it again |
