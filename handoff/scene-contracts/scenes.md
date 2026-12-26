@@ -429,7 +429,7 @@ Two players in a running race on a pitch.
 
 One seed and four switches: water, air, warmth, sunlight.
 
-**Status:** ready · **Lessons:** sc35
+**Status:** drawing · **Lessons:** sc35
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -478,7 +478,7 @@ One seed and four switches: water, air, warmth, sunlight.
 
 Wheat seeds in a jar in a dry Egyptian tomb.
 
-**Status:** ready · **Lessons:** sc35
+**Status:** drawing · **Lessons:** sc35
 
 | State | The complete picture |
 |---|---|
@@ -504,7 +504,7 @@ Wheat seeds in a jar in a dry Egyptian tomb.
 
 One or two young bean plants in pots on a sunny window or yard, with a ruler behind each.
 
-**Status:** review · **Lessons:** sc41, sc42
+**Status:** done · **Lessons:** sc41, sc42
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -564,7 +564,7 @@ One or two young bean plants in pots on a sunny window or yard, with a ruler beh
 
 A field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients.
 
-**Status:** review · **Lessons:** sc42
+**Status:** done · **Lessons:** sc42
 
 | Setting | Usual value | Means |
 |---|---|---|
