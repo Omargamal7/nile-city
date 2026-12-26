@@ -22,9 +22,9 @@ function psRuler(x,y,w,h,steps=10){let s=psRect(x,y,w,h,'#ead8a6','#cbb378',3);f
 function psArt(p,l){
  let art=PS.board(p);art+=psG('original',psRect(43,65,474,167,'#183a4b','#8bb1bf',14)+psText(280,94,l.length+' cm',37,'#eff9f6','data-neutral="1"')+psPencil(p,85,116,390,36,'blue')+psRuler(85,163,390,27,10)+psText(85,217,'0',25,'#e6eee9')+psText(475,217,l.length,25,'#e6eee9'));
  for(let i=0;i<l.rows.length;i++){
-  let r=l.rows[i],y=r.y,h=r.h,top=y+h*.17,z=y+h*.64,ph=Math.min(13,h*.19),ty=y+h*.31,by=y+h*.74,fs=Math.min(22,h*.29),x=r.x,w=r.w;
+  let r=l.rows[i],y=r.y,h=r.h,top=y+h*.17,z=y+h*.64,ph=Math.min(13,h*.19),ty=y+h*.28,by=y+h*.77,fs=Math.min(22,h*.311),x=r.x,w=r.w;
   // Neutral grey reference; gold copy. Both are on exactly the same scale.
-  let b=psRect(17,y+2,526,h-4,'#143345','#638c9f',8)+psText(59,y+h*.34,'× '+r.factor,Math.min(27,h*.38),'#f9e3a3',`data-factor="${i}" data-fit="90"`)+psText(59,y+h*.86,'cm',Math.min(16,h*.23),'#b8d7db');
+  let b=psRect(17,y+2,526,h-4,'#143345','#638c9f',8)+psText(59,y+h*.28,'× '+r.factor,Math.min(25,h*.34),'#f9e3a3',`data-factor="${i}" data-fit="90"`)+psText(59,y+h*.77,'cm',Math.min(21,h*.311),'#b8d7db');
   b+=`<path d="M${x} ${y+h*.1}V${y+h*.86}" stroke="#c4d8dc" stroke-width="1.2"/><path d="M${x+w} ${y+h*.1}V${y+h*.86}" stroke="#86aab0" stroke-dasharray="3 4" stroke-width="1.2"/>`;
   b+=psRuler(x,y+h*.44,w,Math.min(8,h*.13),10);
   b+=psPencil(p,x,top,w*r.a,ph,'blue')+psText(492,ty,l.length,fs,'#a7dfef',`data-original-label="${i}" data-fit="92"`);
