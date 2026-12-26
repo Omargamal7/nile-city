@@ -1620,6 +1620,89 @@ ENGINES.mine = (() => {
     "why": "Walls and roofs have different roles, yet both are needed. The line rejects discrimination. Different roles do not make one person worth more than another."
   }
 ]);
+  // TX07/TX11 lesson-only evidence and figurative meaning, with exact approved Arabic excerpts.
+  NEWS.push(...[
+  {
+    "name": "A letter jumps through time",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 71–72 (PDF p. 72–73)",
+    "clues": [
+      "مَرْبُوطَةً بِقَدَمِ حَمَامَةٍ زَاجِلَةٍ.",
+      "فِي حَقِيبَةِ سَاعِي بَرِيدٍ شُجَاعٍ.",
+      "أَسْرَعَ مِنَ الْبَرْقِ، خِلَالَ ثَوَانٍ."
+    ],
+    "id": "tx07-postman-bag",
+    "q": "Find the clue that names a messenger carrying the letter in a bag.",
+    "evidence": 1,
+    "prompt": "What can we report from this clue?",
+    "claims": [
+      "A postman carried the letter in a bag",
+      "A carrier pigeon carried the letter in a bag",
+      "The letter was sent from a computer in a bag"
+    ],
+    "right": 0,
+    "why": "The words about the bag of a brave postman identify a person carrying the letters. The other clue describes a carrier pigeon’s foot, not a bag."
+  },
+  {
+    "name": "A letter jumps through time",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 71–72 (PDF p. 72–73)",
+    "clues": [
+      "مَرْبُوطَةً بِقَدَمِ حَمَامَةٍ زَاجِلَةٍ.",
+      "فِي حَقِيبَةِ سَاعِي بَرِيدٍ شُجَاعٍ.",
+      "أَسْرَعَ مِنَ الْبَرْقِ، خِلَالَ ثَوَانٍ."
+    ],
+    "id": "tx07-lightning-speed",
+    "q": "Find the phrase that emphasizes how quickly the letter arrives.",
+    "evidence": 2,
+    "prompt": "What does the comparison to lightning tell us?",
+    "claims": [
+      "The message arrives very fast, within seconds",
+      "Someone measured the letter moving faster than actual lightning",
+      "The letter took months to arrive here"
+    ],
+    "right": 0,
+    "why": "The phrase “within seconds” tells us the wait is very short. “Faster than lightning” is a vivid expression of speed, not a scientific measurement."
+  },
+  {
+    "name": "Which flower is the best?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 118 (PDF p. 119)",
+    "clues": [
+      "لِكُلِّ إِنْسَانٍ ذَوْقُهُ الْمُخْتَلِفُ.",
+      "الزُّهُورُ الَّتِي تَتَمَيَّزُ بِبَهَائِهَا لَا تَتَنَافَسُ أَوْ تَتَعَارَكُ.",
+      "نَرْوِيَ الزَّهْرَةَ الَّتِي فِي دَاخِلِنَا."
+    ],
+    "id": "tx11-no-contest",
+    "q": "Find the clue saying that beautiful flowers do not compete or quarrel.",
+    "evidence": 1,
+    "prompt": "What lesson can the writer draw from these flowers?",
+    "claims": [
+      "Being different and beautiful does not have to be a contest",
+      "The flowers fight to find out which one is the most beautiful",
+      "Only one kind of flower deserves to be in the shop"
+    ],
+    "right": 0,
+    "why": "The flowers are described as beautiful without competing or fighting. The writer uses them to show that people can appreciate each other without turning differences into a competition."
+  },
+  {
+    "name": "Which flower is the best?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 118 (PDF p. 119)",
+    "clues": [
+      "لِكُلِّ إِنْسَانٍ ذَوْقُهُ الْمُخْتَلِفُ.",
+      "الزُّهُورُ الَّتِي تَتَمَيَّزُ بِبَهَائِهَا لَا تَتَنَافَسُ أَوْ تَتَعَارَكُ.",
+      "نَرْوِيَ الزَّهْرَةَ الَّتِي فِي دَاخِلِنَا."
+    ],
+    "id": "tx11-inner-flower",
+    "q": "Find the phrase about watering the flower within us.",
+    "evidence": 2,
+    "prompt": "What does the inner flower stand for?",
+    "claims": [
+      "Our own talent, which we can develop and care for",
+      "A real plant that grows inside each person",
+      "A talent we must copy from someone else"
+    ],
+    "right": 0,
+    "why": "The inner flower is a figurative image for our own talent and ability. Caring for it means developing ourselves, just as watering helps a real flower grow."
+  }
+]);
   NEWS.forEach((j,n)=>steps.push({k:'news',li:j.li,n,lessonOnly:!!j.id,items:[{id:j.id||'news-'+n,ms:'m5'}]}));
   function newsroom(st,host,run) {
     const n=st.n,j=NEWS[n],L=j.clues?j:MINE.levels[j.li],id=j.id||'news-'+n,round=stepsOf('mine').filter(x=>x.k==='news'),storyNo=round.findIndex(x=>x.n===n)+1;
