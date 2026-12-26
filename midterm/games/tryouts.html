@@ -802,7 +802,7 @@ function renderEnd(host) {
   const missed = vals.filter(v => !v.first).map(v => v.label).filter(Boolean);
   if (!run.fin) {
     run.fin = true;
-    const record = id==='mine' && all.length && all.every(x=>x.id.startsWith('message-')) ? 'mineWorkshop' : id==='mine' && all.length && all.every(x=>x.id.startsWith('ar06-')) ? 'mineWhenWhere' : id==='mine' && all.length && all.every(x=>/^tx0[12]-/.test(x.id)) ? 'mineReading' : id;
+    const record = id==='mine' && all.length && all.every(x=>x.id.startsWith('message-')) ? 'mineWorkshop' : id==='mine' && all.length && all.every(x=>x.id.startsWith('ar06-')) ? 'mineWhenWhere' : id==='mine' && all.length && all.every(x=>/^tx(?:0[1-9]|1[0-2])-/.test(x.id)) ? 'mineReading' : id;
     const old = S.games[record] || {};
     S.games[record] = { game: id, done: true, first, total: all.length, ms: Object.fromEntries(stats.map(s => [s.id, s.state === 'got' ? 'got' : 'prac'])),
       miss: missed, at: Date.now(), plays: (old.plays || 0) + 1 };
@@ -1495,6 +1495,129 @@ ENGINES.mine = (() => {
     ],
     "right": 0,
     "why": "He gives bread to hungry people and water to thirsty people. Both actions support the idea that he was generous and kind."
+  }
+]);
+  // Three more reading lessons: literal approved S1–S3 excerpts, imagery and inference, no new Arabic wording.
+  NEWS.push(...[
+  {
+    "name": "Can a river make a shirt?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 40 (PDF p. 41)",
+    "clues": [
+      "الْبَحْرُ الْفَيَّاضُ الْقُدُسُ.",
+      "السَّاقِي النَّاسَ وَمَا غَرَسُوا.",
+      "وَهُوَ الْمِنْوَالُ لِمَا لَبِسُوا، وَالْمُنْعِمُ بِالْقُطْنِ الْأَنْوَرْ."
+    ],
+    "id": "tx04-poetry-water",
+    "q": "Find the line explaining who and what receives the Nile’s water.",
+    "evidence": 1,
+    "prompt": "Which report explains both parts of the line?",
+    "claims": [
+      "The Nile feeds water to people and what they have planted",
+      "The Nile waters crops but people cannot drink it",
+      "The Nile waters only people, not what they planted"
+    ],
+    "right": 0,
+    "why": "The poet describes the river as giving water both to people and to the things they planted. To explain the verse in your own words, include both."
+  },
+  {
+    "name": "Can a river make a shirt?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 40 (PDF p. 41)",
+    "clues": [
+      "الْبَحْرُ الْفَيَّاضُ الْقُدُسُ.",
+      "السَّاقِي النَّاسَ وَمَا غَرَسُوا.",
+      "وَهُوَ الْمِنْوَالُ لِمَا لَبِسُوا، وَالْمُنْعِمُ بِالْقُطْنِ الْأَنْوَرْ."
+    ],
+    "id": "tx04-poetry-loom",
+    "q": "Find the poetic picture that connects the Nile to cotton and clothing.",
+    "evidence": 2,
+    "prompt": "What does the image of a loom really mean?",
+    "claims": [
+      "The Nile waters cotton, which people turn into clothes",
+      "The river literally operates a loom and makes shirts",
+      "The poet says that cotton grows without needing water"
+    ],
+    "right": 0,
+    "why": "A loom is a tool for weaving. Here the river is pictured as a loom because it enables the cotton to grow; people then weave the cotton into clothing. It is a figurative picture, not literal machinery."
+  },
+  {
+    "name": "Can you talk without words?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 147 (PDF p. 148)",
+    "clues": [
+      "فِي جَزِيرَةٍ مُنْفَرِدًا.",
+      "التَّوَاصُلُ هُوَ الْجِسْرُ الَّذِي يَرْبِطُ بَيْنَ النَّاسِ.",
+      "بِالْكَلِمَاتِ، أَوِ الْإِشَارَاتِ، أَوْ بِتَعْبِيرَاتِ الْوَجْهِ."
+    ],
+    "id": "tx05-bridge-meaning",
+    "q": "Find the line that compares communication to something joining people.",
+    "evidence": 1,
+    "prompt": "What does the bridge picture mean?",
+    "claims": [
+      "Communication connects people so they understand one another",
+      "People can communicate only by crossing a wooden bridge",
+      "Communication keeps people apart on different islands"
+    ],
+    "right": 0,
+    "why": "A real bridge joins two places. The author calls communication a bridge because messages connect people, even when they are apart. The bridge is an image, not a rule about travel."
+  },
+  {
+    "name": "Can you talk without words?",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 147 (PDF p. 148)",
+    "clues": [
+      "فِي جَزِيرَةٍ مُنْفَرِدًا.",
+      "التَّوَاصُلُ هُوَ الْجِسْرُ الَّذِي يَرْبِطُ بَيْنَ النَّاسِ.",
+      "بِالْكَلِمَاتِ، أَوِ الْإِشَارَاتِ، أَوْ بِتَعْبِيرَاتِ الْوَجْهِ."
+    ],
+    "id": "tx05-communication-methods",
+    "q": "Find the clue that lists more than one way to communicate.",
+    "evidence": 2,
+    "prompt": "Which report includes all the ways the line mentions?",
+    "claims": [
+      "Words, gestures, and facial expressions can communicate",
+      "Only spoken words count as communication",
+      "A facial expression never communicates a message"
+    ],
+    "right": 0,
+    "why": "The three ways in this excerpt are words, gestures or signs, and expressions on the face. A person can send a message without saying a word."
+  },
+  {
+    "name": "Walls need a roof",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 132 (PDF p. 133)",
+    "clues": [
+      "مَا بَيْنَ لَوْنٍ وَلَوْنٍ، لَوْحَةٌ كَمُلَتْ.",
+      "تَكَاتَفُوا، يَدًا بِيَدٍ.",
+      "كَمَا الْجُدْرَانُ وَالسُّقُفُ. لَا تَمْيِيزَ بَيْنَهُمُ."
+    ],
+    "id": "tx12-colours-picture",
+    "q": "Find the poetic picture of different colours making something complete.",
+    "evidence": 0,
+    "prompt": "What idea does the picture of the painting support?",
+    "claims": [
+      "Different contributions can complete one shared work",
+      "A painting needs every part to be the same colour",
+      "Different colours cannot appear in one painting"
+    ],
+    "right": 0,
+    "why": "The line describes a picture becoming complete between one colour and another. The poet uses the different colours to show how different people can contribute to a whole."
+  },
+  {
+    "name": "Walls need a roof",
+    "src": "Approved Arabic lesson excerpt · Ministry book p. 132 (PDF p. 133)",
+    "clues": [
+      "مَا بَيْنَ لَوْنٍ وَلَوْنٍ، لَوْحَةٌ كَمُلَتْ.",
+      "تَكَاتَفُوا، يَدًا بِيَدٍ.",
+      "كَمَا الْجُدْرَانُ وَالسُّقُفُ. لَا تَمْيِيزَ بَيْنَهُمُ."
+    ],
+    "id": "tx12-equal-parts",
+    "q": "Find the line comparing people to walls and roofs and saying no one is treated as less.",
+    "evidence": 2,
+    "prompt": "What can we infer from this comparison?",
+    "claims": [
+      "People may do different jobs yet all deserve equal respect",
+      "One person must do every job to make a group work",
+      "People with different jobs deserve different levels of respect"
+    ],
+    "right": 0,
+    "why": "Walls and roofs have different roles, yet both are needed. The line rejects discrimination. Different roles do not make one person worth more than another."
   }
 ]);
   NEWS.forEach((j,n)=>steps.push({k:'news',li:j.li,n,lessonOnly:!!j.id,items:[{id:j.id||'news-'+n,ms:'m5'}]}));

@@ -16,6 +16,8 @@ course({id:'tx04',order:114,title:'Can a river make a shirt?',label:'حِكَا�
  ],idea:'en-tx04Idea',
  use:{stage:L=>L.full(river+mud+tree(90,112,1.1)+tree(470,112,1.1)),ask:'en-tx04Use',buttons:{mud:'The dark mud of the river',tins:'The hot sun'},right:'mud',wrong:'en-tx04UseNo',yes:'en-tx04UseYes'},
  fresh:{stage:L=>L.full(field+garden),ask:'en-tx04Fresh',buttons:{many:'It has many colours',sky:'It has just rained there'},right:'many',wrong:'en-tx04FreshNo',yes:'en-tx04FreshYes'},
+ practiceLabel:'Practice in Nile Newsroom',
+ games:[{game:'mine',items:["tx04-poetry-water","tx04-poetry-loom"],label:'Nile Newsroom'}],
  school:[
   {page:11,lines:['اشرح البيتَينِ الأول والثاني بأسلوبك.'],hear:'ar-tx04Q1',mean:'en-tx04Means1',intro:'en-tx04Strips',strips:[['النيل نهر مبارك كثير الماء، يشرب منه الناس ويسقون به زروعهم.','the Nile is a blessed river, full of water: people drink from it and water their plants','ar-tx04A'],['يروي النيل نبات القطن الأبيض، ومن القطن ينسج الناس ملابسهم،','it waters the white cotton, and people weave their clothes from cotton','ar-tx04B'],['فكأنّ النيل منوال ينسج لهم الثياب.','so the Nile is like a loom that weaves clothes for them','ar-tx04C']],names:['The first line','The second line','The picture in it'],source:'There is no printed answer. This is one good answer. The two lines stand in your Arabic book, page 40.'},
   {page:11,lines:['هات من الأبيات السابقة تعبيرًا مجازيًّا.'],hear:'ar-tx04Q2',mean:'en-tx04Means2',strips:[['«وَهُوَ الْمِنْوَالُ لِمَا لَبِسُوا»','“and it is the loom for what they wore”','ar-tx04D']],names:['The words of the poet'],source:'One good answer. The words stand in the poem, your Arabic book, page 40.'}
