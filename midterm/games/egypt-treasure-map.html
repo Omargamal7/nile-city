@@ -1063,6 +1063,34 @@
     color: var(--ink-soft);
     text-align: center;
   }
+  .wm-open {display:block;width:100%;margin-top:5px;padding:7px 10px;min-height:44px;border:2px solid #1f6676;border-radius:9px;background:#e2f5ed;color:#174a51;font-weight:700;font-size:.88rem;line-height:1.2;font-family:inherit;cursor:pointer}
+  #waterModel {position:fixed;inset:0;margin:auto;width:min(94vw,480px);max-height:94vh;overflow:auto;padding:12px;border:2px solid #285a64;border-radius:16px;background:#fffdf2;color:#244b50;box-shadow:0 8px 30px #163c4e66;font-family:inherit;z-index:20}
+  #waterModel::backdrop {background:#102f3bb0}
+  #waterModel .wm-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #waterModel h2 {font-size:1.14rem;margin:0}
+  #wmArabic {display:block;font-weight:700;font-size:1.1rem;color:#416f60}
+  #waterModel .wm-close {padding:8px 12px;min-height:44px;border:2px solid #48646c;background:#eef3ed;border-radius:9px;color:#244b50;font-weight:700;cursor:pointer}
+  #wmPrompt {margin:6px 0;font-size:.94rem;line-height:1.35}
+  .wm-stage {display:block;width:100%;height:auto;max-height:150px;direction:ltr}
+  #wmActions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+  #waterModel .wm-choice {min-height:48px;padding:7px;border:2px solid #488490;border-radius:10px;background:#edf7f4;color:#163e47;font-size:.86rem;line-height:1.25;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+  #waterModel .wm-choice[aria-pressed="true"] {background:#c3e7dc;border-color:#176d67;box-shadow:inset 0 0 0 1px #176d67}
+  #wmResult {margin:0;padding:8px;background:#e7f0e1;border-radius:8px;min-height:3.5em;font-size:.88rem;line-height:1.35}
+  .wm-stream {animation:wmFlow .65s linear infinite}
+  @keyframes wmFlow {to {stroke-dashoffset:-21}}
+  .wm-turbine {animation:wmSpin 1.6s linear infinite}
+  @keyframes wmSpin {to {transform:rotate(360deg)}}
+  .wm-lamp {animation:wmGlow 1.5s ease-in-out infinite alternate}
+  @keyframes wmGlow {to {opacity:.4}}
+  .wm-fish {animation:wmSwim 1.8s ease-in-out alternate infinite;transform-box:fill-box}
+  @keyframes wmSwim {to {translate:10px 0}}
+  .wm-east {animation:wmEast 3s ease-in-out both}
+  .wm-west {animation:wmWest 3s ease-in-out both}
+  .wm-wait {animation:wmWait 2s ease-in-out both}
+  @keyframes wmWait {to {translate:105px 0}}
+  @keyframes wmEast {to {translate:220px 0}}
+  @keyframes wmWest {to {translate:-220px 0}}
+  @media(prefers-reduced-motion:reduce){.wm-stream,.wm-turbine,.wm-lamp,.wm-fish,.wm-east,.wm-west,.wm-wait {animation:none}.wm-east{translate:220px 0}.wm-west{translate:-220px 0}.wm-wait{translate:105px 0}}
 </style>
 </head>
 <body>
@@ -1357,6 +1385,11 @@
     </div>
   </section>
 </main>
+<dialog id="waterModel" aria-labelledby="wmTitle" class="water-model">
+  <div class="wm-head"><div><h2 id="wmTitle"></h2><span id="wmArabic" class="ar" lang="ar" dir="rtl"></span></div><button type="button" class="wm-close" onclick="document.getElementById('waterModel').close()">Close</button></div>
+  <p id="wmPrompt"></p><div id="wmPicture"></div><div id="wmActions"></div><p id="wmResult" role="status" aria-live="polite"></p>
+</dialog>
+
 
 <footer>
   Offline Grade 5 Social Studies Treasure Map · Original blocky artwork · Grounded in Term 1 Revision Maps 1–5 &amp; Ministry Textbook
@@ -2401,6 +2434,88 @@
     startTimer();
   }
 
+  // An optional, unscored model follows a map discovery. It never changes the
+  // source question, coins, rematch queue, or discovered pins. All causal ideas
+  // are from the approved SS10 Water, SS09b Energy and SS11 Projects lessons.
+  const waterKinds = {
+    "m1-3":"fresh","m2-6":"fresh","m4-2":"fresh","b01-damietta":"fresh",
+    "m1-4":"salt","m1-5":"salt","m5-6":"dam","m5-2":"fish","m3-1":"canal"
+  };
+  const waterModels = {
+    fresh:{title:"Keep fresh water useful",ar:"المياه العذبة",prompt:"Operate the river channel. What happens when you send water to crops or put waste into it?",
+      actions:["Open the farm channel","Put waste in the water"],
+      result:["Fresh water irrigates the crops. It is also used for drinking, homes and industry.","Waste pollutes fresh water. Protect the Nile and canals from rubbish."]},
+    salt:{title:"Make sea water usable",ar:"تحلية مياه البحر",prompt:"Operate the two routes from the sea. Which route takes out the salt before the water reaches the crops?",
+      actions:["Route through desalination","Send salty water straight to crops"],
+      result:["Desalination removes salt. The treated water can be used for farming; sea water cannot be used directly.","The salt is still there. Sea water is too salty for these crops. Egypt uses desalination stations, such as Ain Sokhna."]},
+    dam:{title:"Power from falling water",ar:"الطاقة الكهرومائية",prompt:"Operate the model of the High Dam. Compare a flowing channel with a stopped one.",
+      actions:["Open the water flow","Stop the flow"],
+      result:["Flowing water turns a turbine linked to a generator. Electricity lights the lamp; falling water is a renewable energy source.","When water does not flow through the turbine, the turbine stops and the lamp goes out."]},
+    fish:{title:"Care for the fish ponds",ar:"الاستزراع السمكي",prompt:"You have found the Ghalioun fish-farming project. Try caring for water in a model pond.",
+      actions:["Keep the pond water clean","Put waste into the pond"],
+      result:["Clean water supports the fish. Ghalioun is a national fish-farming project in Kafr El-Sheikh.","Waste pollutes water and harms the living things in it. Treat wastewater before releasing it."]},
+    canal:{title:"Let ships pass",ar:"قناة السويس الجديدة",prompt:"Operate a model of a canal section. Compare a single lane with an additional lane.",
+      actions:["Open an additional lane","Keep a single lane"],
+      result:["With a second lane, ships can pass in opposite directions. This is why the New Suez Canal project added a parallel section.","With one narrow lane, ships travelling in opposite directions have to wait for each other."]}
+  };
+  const wmWater = (x,y,w,h,fill="#249ed0") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="#174b64" stroke-width="2"/><path d="M${x+4} ${y+11}q8 -5 16 0t16 0t16 0" fill="none" stroke="#b8ecff" stroke-width="2" opacity=".75"/>`;
+  const wmCrops = (watered,bad) => `<rect x="245" y="31" width="79" height="70" rx="8" fill="#bb8d58" stroke="#77522e" stroke-width="2"/><path d="M252 44h65m-65 18h65m-65 18h65" fill="none" stroke="#95643e" stroke-width="2"/>${[258,281,304].map(x=>[54,78].map(y=>`<g transform="translate(${x} ${y})"><path d="${bad?'M0 8v-4l-7 -4m7 4l5 1':'M0 8v-15m0 7l-8 -5m8 5l8 -5'}" stroke="${bad?'#805a34':watered?'#238746':'#a2a477'}" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('')).join('')}`;
+  const wmTrash = `<g fill="#d29450" stroke="#6e492e" stroke-width="2"><rect x="35" y="62" width="12" height="8" rx="2"/><path d="M59 65l12 -2 5 7 -12 5z"/><circle cx="90" cy="62" r="5"/></g>`;
+  const wmFlow = (d,color="#50d4ff")=>`<path d="${d}" fill="none" stroke="#145977" stroke-width="14" stroke-linecap="round"/><path class="wm-stream" d="${d}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="13 8"/>`;
+  // Schematic models, not scale maps or instant simulations of plant/fish health.
+  function waterPicture(kind,state) {
+    const open=state===0, bad=state===1, neutral=state<0;
+    let art='';
+    if(kind==="fresh"||kind==="salt"){
+      const waterColor=kind==="fresh"&&bad?"#896c49":"#249ed0";
+      art=wmWater(10,25,98,77,waterColor)+wmCrops(open,bad&&kind==="salt");
+      if(kind==="fresh"){
+        art+=`<path d="M108 66H245" stroke="#a8b8a0" stroke-width="12" stroke-linecap="round"/><rect x="152" y="53" width="18" height="26" rx="3" fill="#687e7c" stroke="#35534e" stroke-width="2"/>`;
+        if(open) art+=wmFlow("M110 66H242");
+        if(bad) art+=wmTrash;
+      }else{
+        art+=`<path d="M109 45H137V37H206V45H244M109 85H244" stroke="#9caca9" fill="none" stroke-width="9" stroke-linejoin="round"/><rect x="137" y="17" width="69" height="42" rx="7" fill="#dae9ea" stroke="#375e70" stroke-width="2"/><path d="M151 20v35m12 -35v35m12 -35v35m12 -35v35" stroke="#5797a6" stroke-width="3"/><g fill="#f1dbb0"><circle cx="35" cy="52" r="3"/><circle cx="63" cy="70" r="3"/><circle cx="91" cy="46" r="3"/></g>`;
+        if(open) art+=wmFlow("M109 45H137V37H206V45H242")+ `<g fill="#f2dbab" stroke="#a77c49"><circle cx="154" cy="56" r="3"/><circle cx="161" cy="52" r="3"/><circle cx="168" cy="57" r="3"/></g>`;
+        if(bad) art+=wmFlow("M110 85H242","#efc67f");
+      }
+    }else if(kind==="dam"){
+      art=wmWater(10,16,100,88)+`<path d="M109 14h27l26 90h-53z" fill="#909ca2" stroke="#41535a" stroke-width="2"/><rect x="160" y="48" width="78" height="54" rx="7" fill="#d6e5df" stroke="#49695c" stroke-width="2"/><g class="${open?'wm-turbine':''}" style="transform-origin:199px 75px"><circle cx="199" cy="75" r="19" fill="#4d6e80" stroke="#173f53" stroke-width="2"/><path d="M199 59v32m-16 -16h32m-11 -11l-22 22m0 -22l22 22" stroke="#d8ebee" stroke-width="4" stroke-linecap="round"/></g><path d="M239 75h42v-15" fill="none" stroke="#506461" stroke-width="4"/><circle cx="281" cy="47" r="16" fill="${open?'#fff0a0':'#77898c'}" stroke="#efbe4e" stroke-width="2"/><path d="M274 65h14v8h-14z" fill="#566467"/>`;
+      if(open) art+=wmFlow("M105 34L150 75H178")+ `<circle cx="281" cy="47" r="23" fill="none" stroke="#ffd75a" stroke-width="2" class="wm-lamp"/>`;
+      else art+=`<rect x="108" y="24" width="9" height="29" rx="2" fill="#596c7c" stroke="#37464c" stroke-width="2"/>`;
+    }else if(kind==="fish"){
+      art=`<rect x="42" y="17" width="248" height="88" rx="12" fill="#aeb98a" stroke="#68846c" stroke-width="2"/>`+wmWater(53,25,226,72,bad?"#8b7856":"#2099c0");
+      for(const [i,x] of [91,148,207,243].entries())art+=`<g class="${open?'wm-fish':''}" style="animation-delay:${i*.18}s" transform="translate(${x} ${i%2?73:52})"><ellipse rx="12" ry="6" fill="${bad?'#ad9b77':'#f6b85a'}" stroke="#775036"/><path d="M-10 0l-9 -7v14z" fill="#e3a95d" stroke="#775036"/><circle cx="6" cy="-1" r="1.8" fill="#26353a"/></g>`;
+      if(bad)art+=`<g transform="translate(60 -10)">${wmTrash}</g><path d="M56 78Q112 60 160 84T276 73V97H56z" fill="#92714c" opacity=".6"/>`;
+      if(open)art+=`<path d="M261 32l6 6 10 -13" fill="none" stroke="#e7ffd8" stroke-width="4" stroke-linecap="round"/>`;
+    }else{
+      art=wmWater(16,43,300,35)+`<rect x="16" y="13" width="300" height="25" rx="9" fill="${open?'#249ed0':'#b28c55'}" stroke="#506566" stroke-width="2"/><path d="M24 39h284" stroke="#ad975e" stroke-width="5" stroke-dasharray="7 7"/>`;
+      const boat=(x,y,dir,move)=>`<g transform="translate(${x} ${y})"><g class="${move?(dir===1?(bad?'wm-wait':'wm-east'):'wm-west'):''}"><g transform="scale(${dir} 1)"><path d="M-15 -7h26l10 7 -10 7h-26z" fill="#f5e9bd" stroke="#875d35" stroke-width="2"/><rect x="-8" y="-5" width="10" height="10" rx="2" fill="#c06446"/></g></g></g>`;
+      art+=boat(47,59,1,!neutral)+boat(283,open?26:59,-1,open);
+      if(bad)art+=`<path d="M260 82v16m8 -16v16" stroke="#a74435" stroke-width="5" stroke-linecap="round"/>`;
+    }
+    return `<svg class="wm-stage" viewBox="0 0 335 116" role="img" aria-label="Schematic ${kind} model, ${neutral?'waiting for action':open?'first action shown':'second action shown'}"><rect width="335" height="116" rx="10" fill="#e3e7c9"/>${art}</svg>`;
+  }
+  function openWaterModel(item) {
+    const kind=waterKinds[item.id], model=waterModels[kind];
+    if(!model)return;
+    const box=$("waterModel");
+    $("wmTitle").textContent=model.title;
+    $("wmArabic").textContent=model.ar;
+    $("wmPrompt").textContent=model.prompt;
+    $("wmPicture").innerHTML=waterPicture(kind,-1);
+    $("wmResult").textContent="Choose a route or action to see what changes.";
+    const choices=$("wmActions");choices.replaceChildren();
+    model.actions.forEach((label,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="wm-choice";b.textContent=label;b.setAttribute("aria-pressed","false");
+      b.onclick=()=>{
+        [...choices.children].forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));
+        $("wmPicture").innerHTML=waterPicture(kind,i);
+        $("wmResult").textContent=model.result[i];
+      };choices.append(b);
+    });
+    if(!box.open)box.showModal();
+  }
+
   function handleAnswer(selectedIdx) {
     if (answeredCurrent || !currentRoundData) return;
     answeredCurrent = true;
@@ -2492,6 +2607,10 @@
     fbBody.appendChild(enSpan);
     elFeedback.appendChild(fbHead);
     elFeedback.appendChild(fbBody);
+    if(waterKinds[item.id]){
+      const b=document.createElement("button");b.type="button";b.className="wm-open";b.textContent="Operate this water model";
+      b.onclick=()=>openWaterModel(item);elFeedback.appendChild(b);
+    }
 
     elScore.textContent = String(score);
     elStreak.textContent = String(streak);
