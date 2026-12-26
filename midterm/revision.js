@@ -40,7 +40,7 @@ function midMenu(s){
  }).join('')}</section>`).join('')
  revMain('menu',`<section class="scene pages">${revTop('examHome()','Exam Mode',revBtn('My progress','midReport()'))}
  <div class="spread menuhead"><div><span class="tag">Term ${openPack.term} · ${revNames[s]}</span><h1>Pick a page</h1><p>${count} of ${revTotal(s)} tasks reviewed</p></div>${revBtn((count?'Continue':'Begin')+' · p. '+revNum(first)+icon('next',18),"midLesson('"+first+"')",'pill primary')}</div>
- <div class="row">${s==='ar'&&revRadio.length?revBtn(speaker()+' Listening','radioMenu(true)'):''}${openPack.subjects[s].sheets?revBtn('School sheet','showSheet("'+s+'1")'.replaceAll('"',"'")):''}${openPack.subjects[s].key?revBtn('School key',"showSheet('key1')"):''}</div><div class="pagegrid">${links}</div></section>`)
+ <div class="row">${s==='ar'&&revRadio.length?revBtn(speaker()+' Listening','radioMenu(true)'):''}${openPack.subjects[s].sheets?revBtn('School sheet',"showSheet('"+s+"1')"):''}${openPack.subjects[s].key?revBtn('School key',"showSheet('key1')"):''}</div><div class="pagegrid">${links}</div></section>`)
 }
 const revSheet=size=>revSheets[rid]?revBtn(icon('book',size)+' Sheet · '+revNum(),'showSheet()'):''
 function showSheet(k=rid){
