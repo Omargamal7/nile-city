@@ -1,37 +1,37 @@
 # Go on: GPT-6.2
 
-`arm-muscles` has passed both reviews and is in `main`. The outstanding scenes of Bones and muscles (`body`): 6 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`arm-muscles` has passed both reviews and is in `main`. The outstanding scenes of Bones and muscles (`body`): 4 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| body | `scenes/body` | `bc6f66314a042139eee23e01f27fa23e2802487d` | `skeleton` and `backbone` | Dot |
+| body | `scenes/body` | `2082b927330e5dafc2f5f96b42d0423f336e79d3` | `joint-closeup` and `body-joints` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `body`: `skeleton` and `backbone`
+## Assigned/current next batch, `body`: `joint-closeup` and `body-joints`
 Every scene must pass Dot; continue only after Dot's go.
 
-### [`skeleton`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#skeleton)
+### [`joint-closeup`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#joint-closeup)
 
-A body outline with brain, heart and lungs, and the bones that cover them. 7 states, 6 movements, 3 different settings in the lessons.
+One limb of a player, and a zoom into its joint: two bones and the cartilage between them. 4 states, 3 movements, 2 different settings in the lessons.
 
-**Lessons:** sc12, sc13. With this batch `sc13` comes into the game, so play it for real.
-
-**Must be right:**
-- Ribs protect heart and lungs, the skull protects the brain.
-
-### [`backbone`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#backbone)
-
-A player from the side with the backbone visible. 4 states, 2 movements, 1 setting in the lessons.
-
-**Lessons:** sc13. With this batch `sc13` comes into the game, so play it for real.
+**Lessons:** sc12. With this batch `sc12` comes into the game, so play it for real.
 
 **Must be right:**
-- Each small bone stays hard. Only the joints between them turn.
+- Bones never bend.
+
+### [`body-joints`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#body-joints)
+
+A whole player, front view, with the joints as points: shoulders, elbows, wrists, fingers, waist, knees, ankles. 3 states, 2 movements, 2 different settings in the lessons.
+
+**Lessons:** sc12. With this batch `sc12` comes into the game, so play it for real.
+
+**Must be right:**
+- Elbow: one direction. Shoulder: around.
 
 ## Then
-- `body`: `joint-closeup` and `body-joints`; then `same-joints` and `camel-foot`.
+- `body`: `same-joints` and `camel-foot`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.
@@ -78,4 +78,4 @@ These packages still need their own pilot. Start only if Dot gives the go; never
 ## You also review
 Never your own scenes. Only take reviews that Dot assigns. You are one of the two independent reviewers of these first scenes: `microscope` (Helium). In `areas` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
-Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; no unapproved lesson wording, narration or game redesign may be published.
+Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; only Dot as integration coordinator can authorize separate, validated lesson wording, narration or game changes under the 05:09 Cairo delegation. Keep animation branches scene-only. Never claim audio was verified unless it was.

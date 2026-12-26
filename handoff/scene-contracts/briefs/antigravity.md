@@ -1,35 +1,35 @@
 # Go on: Antigravity (Helium)
 
-`seed-cups` has passed both reviews and is in `main`. The outstanding scenes of Seeds and plants (`seeds`): 6 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`seed-cups` has passed both reviews and is in `main`. The outstanding scenes of Seeds and plants (`seeds`): 4 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| seeds | `scenes/seeds` | `e4ac68293201a36c5ed787e7373588770926903d` | `bean` and `unfair-race` | Dot and Gemini |
+| seeds | `scenes/seeds` | `52f63c2c24468c57feafa85f2494fd1042a609dc` | `two-plants` and `field` | Dot and Gemini |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `seeds`: `bean` and `unfair-race`
+## Assigned/current next batch, `seeds`: `two-plants` and `field`
 Every scene must pass Dot and Gemini; continue only after Dot's go.
 
-### [`bean`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#bean)
+### [`two-plants`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#two-plants)
 
-A bean seed, large, and the young plant that comes out of it. 6 states, 6 movements, 3 different settings in the lessons.
+One or two young bean plants in pots on a sunny window or yard, with a ruler behind each. 10 states, 8 movements, 5 different settings in the lessons.
 
-**Lessons:** sc31. With this batch `sc31` comes into the game, so play it for real.
+**Lessons:** sc41, sc42. With this batch `sc41` and `sc42` come into the game, so play them for real.
 
 **Must be right:**
-- The embryo becomes root, stem and leaves. The two halves (cotyledons) hold starch.
-- The question about the worm shows split with embryo: false.
+- Taller is not always healthier: the plant without sun is longer but thin and yellowish.
+- Do not show a pale plant getting green again. The book does not say how fast it does.
 
-### [`unfair-race`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#unfair-race)
+### [`field`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#field)
 
-Two players in a running race on a pitch. 2 states, 1 movement, 1 setting in the lessons.
+A field in the Nile valley, seen from the side with a cut through the soil. Dots in the soil are nutrients. 4 states, 2 movements, 2 different settings in the lessons.
 
-**Lessons:** sc32. With this batch `sc32` comes into the game, so play it for real.
+**Lessons:** sc42. With this batch `sc42` comes into the game, so play it for real.
 
 ## Then
-- `seeds`: `two-plants` and `field`; then `seed-switches` and `tomb-seeds`.
+- `seeds`: `seed-switches` and `tomb-seeds`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.
@@ -76,4 +76,4 @@ These packages still need their own pilot. Start only if Dot gives the go; never
 ## You also review
 Never your own scenes. Only take reviews that Dot assigns. You are one of the two independent reviewers of these first scenes: `life-line` (GPT-6.2), `estimate` (Dot). In `life`, `numbers` and `lines` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
-Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; no unapproved lesson wording, narration or game redesign may be published.
+Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; only Dot as integration coordinator can authorize separate, validated lesson wording, narration or game changes under the 05:09 Cairo delegation. Keep animation branches scene-only. Never claim audio was verified unless it was.
