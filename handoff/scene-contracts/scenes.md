@@ -600,7 +600,7 @@ A field in the Nile valley, seen from the side with a cut through the soil. Dots
 
 A year wheel with the plant in the middle: seed, sprout, leaves, flower, fruit, dry plant.
 
-**Status:** ready · **Lessons:** sc21, sc53
+**Status:** drawing · **Lessons:** sc21, sc53
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -654,7 +654,7 @@ A year wheel with the plant in the middle: seed, sprout, leaves, flower, fruit, 
 
 Two yellow flowers of one plant, large. One is male, one is female.
 
-**Status:** ready · **Lessons:** sc51
+**Status:** drawing · **Lessons:** sc51
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -774,7 +774,7 @@ A luffa garden with a male and several female flowers.
 
 A glass slide on a table, from the side.
 
-**Status:** drawing · **Lessons:** sc52a
+**Status:** done · **Lessons:** sc52a
 
 | State | The complete picture |
 |---|---|
@@ -852,7 +852,7 @@ A school microscope from the side, and beside it the round view through it.
 
 Left: the slide on the stage with two fingers on it. Right: the round view through the microscope.
 
-**Status:** drawing · **Lessons:** sc52b
+**Status:** done · **Lessons:** sc52b
 
 | Setting | Usual value | Means |
 |---|---|---|
