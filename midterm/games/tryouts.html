@@ -1374,7 +1374,7 @@ ENGINES.mine = (() => {
       prompt:'Publish the headline supported by your evidence.', claims:['Students wrote letters of thanks','The teachers sent the letters','The letters were about the weather'], right:0,
       why:'تقديرهما وحُبِّهما tells us the students expressed appreciation and love for their teachers.'},
     {li:0, q:'Find the clue that tells us the manager rewarded the students.', ranges:[[0,8],[18,21],[22,31]], evidence:2,
-      prompt:'Does the passage say exactly why they received gifts?', claims:['The manager sent gifts to the two students who helped write the letters','The students won a football match','The gifts were sent to the teachers'], right:0,
+      prompt:'Which report is supported by this clue?', claims:['The manager sent gifts to the two students who helped write the letters','The students won a football match','The gifts were sent to the teachers'], right:0,
       why:'الهديتين is the two gifts; للطالبَين tells us who received them. The passage links them to writing the letters, not a football result.'},
     {li:1, q:'Find the evidence that explains why people visit the countryside.', ranges:[[3,7],[8,15],[16,28]], evidence:2,
       prompt:'Write an evidence-based report, not a guess.', claims:['People seek peace of mind in the countryside','Everyone goes there to buy food','People visit only after dark'], right:0,
@@ -1382,7 +1382,7 @@ ENGINES.mine = (() => {
     {li:1, q:'Locate the clue about farmers and what they do.', ranges:[[8,15],[16,22],[29,37]], evidence:0,
       prompt:'What can you infer from this clue?', claims:['Farmers head out early to work the land','Farmers are preparing to swim','The birds are working on the farm'], right:0,
       why:'مستيقظين مبكِّرًا describes the farmers awake early, and لزراعتها explains they go to cultivate the land.'},
-    {li:0, q:'Which clue tells you what the teachers read?', ranges:[[0,8],[14,17],[18,21]], evidence:1,
+    {li:0, q:'Which clue tells you what the teachers read?', ranges:[[0,8],[9,17],[18,21]], evidence:1,
       prompt:'What does the word محتواهما refer to in this clue?', claims:['The content of the two letters','The names of two farmers','The manager’s two gifts'], right:0,
       why:'قرأ المعلِّمون محتواهما بعناية، the teachers read their content carefully. هما refers back to the two letters.'}
   ];
@@ -1405,7 +1405,7 @@ ENGINES.mine = (() => {
       $('.news-paper',box).classList.add('published');
       $('.news-paper',box).insertAdjacentHTML('beforeend','<div class="news-headline"><small>VERIFIED REPORT</small>'+esc(j.claims[j.right])+'</div>');
       fb.className='fb good';fb.innerHTML='<b>Published!</b> '+T(j.why);
-      addNext(box,null,'Next story');
+      addNext(box,null,n===NEWS.length-1?'Finish':'Next story');
     };
     if(done){publish();return;}
     const probe={right:bs.filter(good),wrong:bs.filter(b=>!good(b)),see:[$('.news-paper',box),$('.q',box)]};
@@ -1450,7 +1450,7 @@ ENGINES.mine = (() => {
     const won = (k, cheer) => {
       const first = run.items[id] ? run.items[id].first : sub.w === 0;
       say(first ? 'good' : 'why', `${first && cheer ? `<b>${praise()}</b> ` : '<b>Mined!</b> '}<span class="ar" lang="ar" dir="rtl">${esc(clean(L.words[k]))}: ${esc(j.irab)}</span>`);
-      addNext(panel, null, club.part ? 'Next' : at < jobs.length - 1 ? 'Next job' : st.li < MINE.levels.length - 1 ? 'Next level' : 'Finish');
+      addNext(panel, null, club.part ? 'Next' : at < jobs.length - 1 ? 'Next job' : st.li < MINE.levels.length - 1 ? 'Next level' : 'Enter newsroom');
     };
     const bs = $$('.blk', host), good = b => j.ok.includes(+b.dataset.k);
     if (!run.items[id]) {
@@ -1497,7 +1497,7 @@ ENGINES.mine = (() => {
     if(st.k==='news'){newsroom(st,host,run);return;}
     job(st, host, run);
   }
-  const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
+  const rules = `<p>Read the job card, then dig out exactly the word it asks for. Every gem shows its <span lang="ar">إعراب</span>. The pick shows the verb that the word belongs to.</p><p>In Nile Newsroom, first find the Arabic evidence, then choose the headline or meaning it supports. Publish only what the evidence proves.</p>${legend}<p>The paragraphs come from your school’s Arabic revision.</p>`;
   return { steps, short, render, rules };
 })();
 /* ---------- Start ---------- */
