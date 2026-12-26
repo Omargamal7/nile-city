@@ -1,28 +1,19 @@
 # Go on: Dot
 
-`columns-minus` and `area-cut` have passed both reviews and are in `main`. Now draw the rest of Digits, places and pieces (`numbers`) and Factors, areas and long ways (`areas`): 16 scenes, in small batches. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`columns-minus` and `area-cut` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`) and Factors, areas and long ways (`areas`): 16 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
-| | |
-|---|---|
-| Repository | https://github.com/Omargamal7/nile-city |
-| Start from the updated `main` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` |
-| Branch for `numbers` | `scenes/numbers`, begun again from that commit |
-| Branch for `areas` | `scenes/areas-dot`, begun again from that commit |
-| **Draw now** | **`place-chart` and `tenth-bars`** (`numbers`)<br>**`area-divide`, `factor-tree` and `number-lists`** (`areas`) |
-| Reviewed by | Claude and Duet. Every scene must pass both |
+| Package | Branch | Minimum main base | Current/next batch | Reviewers |
+|---|---|---|---|---|
+| numbers | `scenes/numbers` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | `place-chart` and `tenth-bars` | Gemini and Helium |
+| areas | `scenes/areas-dot` | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | `area-divide`, `factor-tree` and `number-lists` | Gemini and GPT-6.2 |
 
-Your old branch is merged. Begin the same name again:
-```sh
-git fetch origin
-git checkout -B scenes/numbers 8494ed8301f46ce90664dd0ceb2fe66e246d3470
-git checkout -B scenes/areas-dot 8494ed8301f46ce90664dd0ceb2fe66e246d3470
-```
+Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
+Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-Take `numbers` first. While its batch is in review, draw the batch of `areas`. Each package keeps its own branch and its own pull request.
+## Assigned/current next batch, `numbers`: `place-chart` and `tenth-bars`
+Every scene must pass Gemini and Helium; continue only after Dot's go.
 
-## Now, `numbers`: `place-chart` and `tenth-bars`
-
-### [`place-chart`](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md#place-chart)
+### [`place-chart`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#place-chart)
 
 A place chart with a fixed decimal point and one digit in each column. 5 states, 3 movements, 15 different settings in the lessons.
 
@@ -33,7 +24,7 @@ A place chart with a fixed decimal point and one digit in each column. 5 states,
 - For × 0.1, × 0.01 and × 0.001 the same steps are used: -1, -2, -3.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-### [`tenth-bars`](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md#tenth-bars)
+### [`tenth-bars`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#tenth-bars)
 
 Whole blocks, tenth bars and small pieces on a table. 3 states, 3 movements, 7 different settings in the lessons.
 
@@ -42,9 +33,10 @@ Whole blocks, tenth bars and small pieces on a table. 3 states, 3 movements, 7 d
 **Must be right:**
 - True sizes. Breaking changes no area.
 
-## Now, `areas`: `area-divide`, `factor-tree` and `number-lists`
+## Assigned/current next batch, `areas`: `area-divide`, `factor-tree` and `number-lists`
+Every scene must pass Gemini and GPT-6.2; continue only after Dot's go.
 
-### [`area-divide`](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md#area-divide)
+### [`area-divide`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#area-divide)
 
 A long rectangle: its area and one side are known, the other side is looked for. 5 states, 4 movements, 7 different settings in the lessons.
 
@@ -54,7 +46,7 @@ A long rectangle: its area and one side are known, the other side is looked for.
 - `whole` must not show a first piece.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-### [`factor-tree`](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md#factor-tree)
+### [`factor-tree`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#factor-tree)
 
 One or two factor trees made of blocks. 5 states, 4 movements, 9 different settings in the lessons.
 
@@ -64,7 +56,7 @@ One or two factor trees made of blocks. 5 states, 4 movements, 9 different setti
 - The scene splits by itself after the first pair, into primes only.
 - 1 is never a block.
 
-### [`number-lists`](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md#number-lists)
+### [`number-lists`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#number-lists)
 
 Two rows of numbers. 2 states, 1 movement, 3 different settings in the lessons.
 
@@ -80,8 +72,8 @@ Two rows of numbers. 2 states, 1 movement, 3 different settings in the lessons.
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with odd ones: zero, equal amounts, the longest number, the opposite condition.
 2. Open one pull request into `main` for the batch, with a short plan, a silent recording of each scene at normal speed and what you tested in Chrome.
-3. Stop there. Claude and Duet review the exact commit. A new commit needs a new look.
-4. The owner of the project approves the merge. Then begin the branch again from the newest `main` and draw the next batch. No new brief is needed.
+3. Stop there. Every reviewer named for that package independently reviews the exact commit. A new commit needs a new look.
+4. Dot as integration coordinator can merge independently passed, conflict-free animation/registry batches with green checks under the owner's standing roadmap approval and verifies main after the merge. Animators never merge their own PRs. Start the next batch from newest main only on Dot's go.
 
 ## What the first reviews showed
 - **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.
@@ -98,12 +90,12 @@ Two rows of numbers. 2 states, 1 movement, 3 different settings in the lessons.
 These are lessons for the next scenes. Leave `columns-minus` and `area-cut` as they are, unless the owner asks for a change. Reviews: `columns-minus` by [Claude](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303) and [Duet](https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954); `area-cut` by [Claude](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524) and [Duet](https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134).
 
 ## Read first
-- [scenes.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
-- [lessons.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
-- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/midterm/scenes/README.md): how a scene file works
-- [framework.md](https://github.com/Omargamal7/nile-city/blob/8494ed8301f46ce90664dd0ceb2fe66e246d3470/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
+- [scenes.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
+- [lessons.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
+- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/main/midterm/scenes/README.md): how a scene file works
+- [framework.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
 
-The same files are in your branch. Where they speak of status or of a start that waits, this text is newer and right.
+Read current main for allocation and contracts; an active branch may contain an older registry snapshot. Preserve the branch work and recorded base.
 
 ## Your files, and no others
 For each scene of the batch one `.js` file and, if you need it, one `.css` file: `midterm/scenes/<scene>.js` and `midterm/scenes/<scene>.css`.
@@ -118,10 +110,11 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 - It works offline, by touch and by mouse, with every setting in the contract and with reduced motion.
 - If a fact is not in the contract or the lesson, ask in the pull request. Don't guess.
 
-## Not yet
-`lines`: wait until the owner sends you the start for it. It begins with its own first scene, alone (`estimate`).
+## Separate first-scene assignments
+These packages still need their own pilot. Start only if Dot gives the go; never skip two independent passes and its merge.
+- `lines`: `scenes/lines`, minimum base `92aafb6ce6b3f9738e97ba48848eed2f75b04fab`; first scene `estimate`, reviewers Gemini and Helium. Continuations: Gemini and Helium.
 
 ## You also review
-Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `life-line` (Duet). In `seeds`, `life` and `stories` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. Only take reviews that Dot assigns. You are one of the two independent reviewers of these first scenes: `microscope` (Helium), `life-line` (GPT-6.2). In `body`, `seeds`, `flowers`, `life`, `weather` and `stories` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
-Don't merge, and don't push to `main`. The owner of the project approves every merge.
+Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; no unapproved lesson wording, narration or game redesign may be published.

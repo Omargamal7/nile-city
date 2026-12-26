@@ -2,26 +2,26 @@
 
 Made by `check.py write`. Do not edit here.
 
-**The common base for a first scene:** commit `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` on `main`. A package whose first scene is merged goes on from a later commit, see “The next batches”.
+**The common base for a first scene:** commit `92aafb6ce6b3f9738e97ba48848eed2f75b04fab` on `main`. Each package may have its own minimum base; a merged batch advances that package only (see “The next batches”).
 
-**Central reviewer:** Claude, except Dot for Stories continuation by the owner’s authorization. The first scene of every package retains its two reviewers. Nobody approves their own work.
+**Integration coordinator:** Dot. Reviewers are named per package below; first scenes require two independent passes. Merged historical Claude/Duet reviews stay recorded, but neither is newly assigned. Nobody approves their own work.
 
 ## Work packages
 
 | Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Branch | First scene | Its reviewers | Other scenes | First scene passed by |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Claude | Claude, Dot |
-| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Duet | `scenes/seeds` | `seed-cups` | Claude, Dot | Claude, Dot | Claude, Dot |
-| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Claude, Duet | Claude | nobody yet |
-| **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | Duet | `scenes/life` | `life-line` | Claude, Dot | Claude, Dot | nobody yet |
-| **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Helium | `scenes/weather` | `water-cycle` | Claude, Duet | Claude | Claude, Duet |
-| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Claude, Duet | Claude, Duet |
-| **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | Dot | `scenes/lines` | `estimate` | Claude, Duet | Claude, Duet | nobody yet |
+| **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Dot | Claude, Dot |
+| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Helium | `scenes/seeds` | `seed-cups` | Claude, Dot | Dot, Gemini | Claude, Dot |
+| **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Dot, GPT-6.2 | Dot | nobody yet |
+| **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | GPT-6.2 | `scenes/life` | `life-line` | Dot, Helium | Dot, Helium | nobody yet |
+| **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Gemini | `scenes/weather` | `water-cycle` | Claude, Duet | Dot | Claude, Duet |
+| **numbers**: Digits, places and pieces | 8 | 25 | 19 | 84 s | 1: ma02 | Dot | `scenes/numbers` | `columns-minus` | Claude, Duet | Gemini, Helium | Claude, Duet |
+| **lines**: Number lines and written maths | 10 | 32 | 22 | 97 s | 4: ma05, ma06, ma21, ma35 | Dot | `scenes/lines` | `estimate` | Gemini, Helium | Gemini, Helium | nobody yet |
 | **stories**: Stories, bars and measures | 12 | 41 | 32 | 148 s | 2: ma09, ma29 | Gemini | `scenes/stories` | `bars` | Claude, Dot | Dot | Claude, Dot |
-| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Claude, Duet | Claude, Duet |
+| **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Gemini, GPT-6.2 | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-To draw: 70 scenes, 284 states, 210 movements.
+To draw: 68 scenes, 277 states, 203 movements.
 
 ## Lessons
 
@@ -71,7 +71,7 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc13 | What does your skeleton do? | `backbone`, `skeleton` | body |  |
 | sc14 | Do animals move like us? | `camel-foot`, `same-joints` | body |  |
 | sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
-| sc22 | Where did the lizard go? | `egypt-map`, `fox-ears`, `lizard-year`, `stay-or-go` | weather |  |
+| sc22 | Where did the lizard go? | `fox-ears`, `lizard-year`, `stay-or-go` | weather | `egypt-map` |
 | sc31 | What is inside a seed? | `bean` | seeds |  |
 | sc32 | Does a seed need water? | `unfair-race` | seeds | `seed-cups` |
 | sc33 | Can a seed have too much water? | none | seeds | `seed-cups` |
@@ -88,13 +88,13 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc63 | What makes a body strong? | `three-pillars` | life |  |
 | sc71 | How does a kitten start its life? | `birth-or-egg`, `cat-family` | life |  |
 | sc72 | Why does a fish lay so many eggs? | `birth-or-egg`, `fish-eggs` | life |  |
-| sc73 | How do we stop animals from disappearing? | `animal-line`, `birth-or-egg`, `egypt-map` | life, weather |  |
-| sc81 | Is it sunny or cloudy? | `sky-eight` | weather |  |
+| sc73 | How do we stop animals from disappearing? | `animal-line`, `birth-or-egg` | life, weather | `egypt-map` |
+| sc81 | Is it sunny or cloudy? | none | weather | `sky-eight` |
 | sc82 | Which way are the clouds going? | `cloud-watch` | weather |  |
 | sc83 | How do we know tomorrow's weather? | `satellite` | weather |  |
 | sc91 | Where did the puddle go? | none | pilot | `beakers`, `puddle`, `towels` |
 | sc92 | Why is a cold glass wet outside? | `cold-glass`, `desert-night` | weather |  |
-| sc93 | Where does water travel? | `egypt-map` | weather | `puddle`, `water-cycle` |
+| sc93 | Where does water travel? | none | weather | `egypt-map`, `puddle`, `water-cycle` |
 
 ## The next batches
 
@@ -104,20 +104,19 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 |---|---|---|
 | body | `bc6f66314a042139eee23e01f27fa23e2802487d` | 1. `skeleton`, `backbone`<br>2. `joint-closeup`, `body-joints`<br>3. `same-joints`, `camel-foot` |
 | seeds | `e4ac68293201a36c5ed787e7373588770926903d` | 1. `bean`, `unfair-race`<br>2. `two-plants`, `field`<br>3. `seed-switches`, `tomb-seeds` |
-| weather | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `egypt-map`, `sky-eight`<br>2. `cloud-watch`, `satellite`<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
+| weather | `aa57afc59293f01e113d0811a4ba80f081087ff8` | 1. `egypt-map` (done), `sky-eight` (done)<br>2. `cloud-watch`, `satellite`<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
 | numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart`, `tenth-bars`<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
 | stories | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | 1. `label-scale` (done), `equal-piles` (done)<br>2. `trays`, `fit-bar`, `crates`<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |
 | areas | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `area-divide`, `factor-tree`, `number-lists`<br>2. `long-division`, `written-times`, `tenth-square`<br>3. `tile-rectangles`, `factors-multiples`, `tile-arms` |
 
 | Animator | Packages, in this order | Scenes | Starts with |
 |---|---|---|---|
-| Antigravity (Helium) | weather, flowers | 17 | `water-cycle` |
-| Duet | seeds, life | 14 | `seed-cups` |
+| Antigravity (Helium) | seeds, flowers | 14 | `seed-cups` |
 | Dot | numbers, areas, lines | 28 | `columns-minus` |
-| GPT-6.2 | body | 7 | `arm-muscles` |
-| Gemini chat | stories | 12 | `bars` |
+| GPT-6.2 | body, life | 14 | `arm-muscles` |
+| Gemini chat | stories, weather | 22 | `bars` |
 
-A package that nobody has begun starts with its own first scene, when the owner sends the brief for it. The text for each animator is in `briefs/`.
+A package that nobody has begun starts with its own first scene, only when Dot assigns it under the approved roadmap. The text for each animator is in `briefs/`.
 
 ## The scenes of each package
 

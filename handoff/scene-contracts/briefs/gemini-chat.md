@@ -1,24 +1,19 @@
 # Go on: Gemini chat
 
-`bars` has passed both reviews and is in `main`. Now draw the rest of Stories, bars and measures (`stories`): 9 scenes, in small batches. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`bars` and `water-cycle` have passed both reviews and are in `main`. The outstanding scenes of Stories, bars and measures (`stories`) and Weather, water and winter (`weather`): 16 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
-| | |
-|---|---|
-| Repository | https://github.com/Omargamal7/nile-city |
-| Start from the updated `main` | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` |
-| Branch for `stories` | `scenes/stories`, begun again from that commit |
-| **Draw now** | **`trays`, `fit-bar` and `crates`** (`stories`) |
-| Reviewed by | Dot. Every scene must pass |
+| Package | Branch | Minimum main base | Current/next batch | Reviewers |
+|---|---|---|---|---|
+| stories | `scenes/stories` | `96e17c282621eb9a0fc57624dfde9c07b97b8f70` | `trays`, `fit-bar` and `crates` | Dot |
+| weather | `scenes/weather` | `aa57afc59293f01e113d0811a4ba80f081087ff8` | `cloud-watch` and `satellite` | Dot |
 
-Your old branch is merged. Begin the same name again:
-```sh
-git fetch origin
-git checkout -B scenes/stories 96e17c282621eb9a0fc57624dfde9c07b97b8f70
-```
+Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
+Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Now, `stories`: `trays`, `fit-bar` and `crates`
+## Assigned/current next batch, `stories`: `trays`, `fit-bar` and `crates`
+Every scene must pass Dot; continue only after Dot's go.
 
-### [`trays`](https://github.com/Omargamal7/nile-city/blob/96e17c282621eb9a0fc57624dfde9c07b97b8f70/handoff/scene-contracts/scenes.md#trays)
+### [`trays`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#trays)
 
 Things that are put on trays, into buses, or shared among children. 5 states, 5 movements, 5 different settings in the lessons.
 
@@ -29,7 +24,7 @@ Things that are put on trays, into buses, or shared among children. 5 states, 5 
 - Sweets are not cut here (MA23).
 - `table` must not show how many trays are needed.
 
-### [`fit-bar`](https://github.com/Omargamal7/nile-city/blob/96e17c282621eb9a0fc57624dfde9c07b97b8f70/handoff/scene-contracts/scenes.md#fit-bar)
+### [`fit-bar`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#fit-bar)
 
 A long bar that is filled with equal pieces. 2 states, 1 movement, 3 different settings in the lessons.
 
@@ -39,7 +34,7 @@ A long bar that is filled with equal pieces. 2 states, 1 movement, 3 different s
 - To scale inside each bar.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-### [`crates`](https://github.com/Omargamal7/nile-city/blob/96e17c282621eb9a0fc57624dfde9c07b97b8f70/handoff/scene-contracts/scenes.md#crates)
+### [`crates`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#crates)
 
 Loose balls in front of two goals and boxes with balls, and the maths line above. 3 states, 2 movements, 2 different settings in the lessons.
 
@@ -48,14 +43,38 @@ Loose balls in front of two goals and boxes with balls, and the maths line above
 **Must be right:**
 - 2 + 3 × 4 is two and three packs of four: 14. (2 + 3) × 4 is four bags with five: 20.
 
+## Assigned/current next batch, `weather`: `cloud-watch` and `satellite`
+Every scene must pass Dot; continue only after Dot's go.
+
+### [`cloud-watch`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#cloud-watch)
+
+A pitch with a wide sky. A cloud moves from west (left) to east (right), with W and E at the edges. 11 states, 7 movements, 6 different settings in the lessons.
+
+**Lessons:** sc82. With this batch `sc82` comes into the game, so play it for real.
+
+**Must be right:**
+- West to east is the usual way in places like Egypt and Japan, not everywhere (M83).
+- West is on the left, as on a map.
+
+### [`satellite`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#satellite)
+
+A satellite picture of Egypt from above, west on the left, with a small pitch on it. A small window shows the weather on the pitch. 9 states, 7 movements, 3 different settings in the lessons.
+
+**Lessons:** sc83. With this batch `sc83` comes into the game, so play it for real.
+
+**Must be right:**
+- A forecast is probable, not certain: tomorrow is an outline, not a picture.
+- `later` after `closer` always has the clouds over the pitch.
+
 ## Then
 - `stories`: `two-rulers`, `unit-ladder` and `balance`; then `story-groups`, `cut-pieces` and `wire-share`.
+- `weather`: `lizard-year`, `stay-or-go` and `fox-ears`; then `cold-glass` and `desert-night`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with odd ones: zero, equal amounts, the longest number, the opposite condition.
 2. Open one pull request into `main` for the batch, with a short plan, a silent recording of each scene at normal speed and what you tested in Chrome.
-3. Stop there. Dot reviews the exact commit. A new commit needs a new look.
-4. The owner of the project approves the merge. Then begin the branch again from the newest `main` and draw the next batch. No new brief is needed.
+3. Stop there. Every reviewer named for that package independently reviews the exact commit. A new commit needs a new look.
+4. Dot as integration coordinator can merge independently passed, conflict-free animation/registry batches with green checks under the owner's standing roadmap approval and verifies main after the merge. Animators never merge their own PRs. Start the next batch from newest main only on Dot's go.
 
 ## What the first reviews showed
 - **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.
@@ -65,18 +84,21 @@ Loose balls in front of two goals and boxes with balls, and the maths line above
 - `bars`: Zero is a point or an empty place, never a small amount. Lengths stay true to the numbers, also the very short ones.
 - `bars`: The size of a thing may not contradict its number. The two fish look almost the same size although one is far heavier.
 - `bars`: Try the longest numbers. One label covered the end of a bracket, and small numbers are hard to read on a phone.
+- `water-cycle`: Move only what the step is about. In `norain` the cloud also drifts away, which looks like a second cause.
+- `water-cycle`: Rest a moment on each day of a calendar, so that he can see the change step by step.
+- `water-cycle`: Pale vapor signs are easy to miss on a phone. Check every faint thing at 360 pixels.
 
-These are lessons for the next scenes. Leave `bars` as it is, unless the owner asks for a change. Reviews: `bars` by [Claude](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443) and [Dot](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320).
+These are lessons for the next scenes. Leave `bars` and `water-cycle` as they are, unless the owner asks for a change. Reviews: `bars` by [Claude](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443) and [Dot](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320); `water-cycle` by [Claude](https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624) and [Duet](https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905).
 
 **If you cannot run a real browser,** say so plainly and leave out the recording and the test results. Never describe a test that did not run. The designated reviewer then tests it in Chrome before it can pass. **If you cannot push to GitHub,** give the complete `.js` and `.css` files in the chat. The integration owner puts them on your branch unchanged.
 
 ## Read first
-- [scenes.md](https://github.com/Omargamal7/nile-city/blob/96e17c282621eb9a0fc57624dfde9c07b97b8f70/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
-- [lessons.md](https://github.com/Omargamal7/nile-city/blob/96e17c282621eb9a0fc57624dfde9c07b97b8f70/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
-- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/96e17c282621eb9a0fc57624dfde9c07b97b8f70/midterm/scenes/README.md): how a scene file works
-- [framework.md](https://github.com/Omargamal7/nile-city/blob/96e17c282621eb9a0fc57624dfde9c07b97b8f70/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
+- [scenes.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid
+- [lessons.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/lessons.md): how the lessons use each scene, step by step. Only to read
+- [scenes/README.md](https://github.com/Omargamal7/nile-city/blob/main/midterm/scenes/README.md): how a scene file works
+- [framework.md](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/framework.md): quality, the acceptance checklist and the commands
 
-The same files are in your branch. Where they speak of status or of a start that waits, this text is newer and right.
+Read current main for allocation and contracts; an active branch may contain an older registry snapshot. Preserve the branch work and recorded base.
 
 ## Your files, and no others
 For each scene of the batch one `.js` file and, if you need it, one `.css` file: `midterm/scenes/<scene>.js` and `midterm/scenes/<scene>.css`.
@@ -91,4 +113,7 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 - It works offline, by touch and by mouse, with every setting in the contract and with reduced motion.
 - If a fact is not in the contract or the lesson, ask in the pull request. Don't guess.
 
-Don't merge, and don't push to `main`. The owner of the project approves every merge.
+## You also review
+Never your own scenes. Only take reviews that Dot assigns. You are one of the two independent reviewers of these first scenes: `estimate` (Dot). In `seeds`, `numbers`, `lines` and `areas` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+
+Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; no unapproved lesson wording, narration or game redesign may be published.

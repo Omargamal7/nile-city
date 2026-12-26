@@ -2,12 +2,12 @@
 
 The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as the reference for the animations: its quality, how its movements teach, and how its scenes can be used again. Scenes may have different art styles. This folder says what every scene must do, so that several animators can draw at the same time.
 
-**The nine packages have their owners since 25 December (19:18 Cairo).** Six first scenes are merged: `columns-minus`, `area-cut`, `bars`, `water-cycle`, `seed-cups` and `arm-muscles`. Their packages go on in batches ([status.md](status.md), “The next batches”). Every other package still begins with its own first scene. An animator starts when the owner sends the brief.
+**The nine packages use the updated owners and reviewers in the registry, authorized 26 December (05:07 Cairo).** Six first scenes are merged: `columns-minus`, `area-cut`, `bars`, `water-cycle`, `seed-cups` and `arm-muscles`. Their packages go on in batches ([status.md](status.md), “The next batches”). Every other package still begins with its own first scene. An animator starts when Dot assigns the brief under the approved roadmap.
 
 | File | What it is for |
 |---|---|
 | [framework.md](framework.md) | **Start here:** how the animators work side by side, the first scene and its review, and the acceptance checklist |
-| [review-checklist.md](review-checklist.md) | the form for the reviewers: Claude as central reviewer (Dot for Stories continuation), Dot and Duet as second reviewers |
+| [review-checklist.md](review-checklist.md) | the form for the distinct independent reviewers named per package in the registry |
 | [briefs/](briefs/) | the text for each animator, with branches and exact files |
 | [status.md](status.md) | the work packages, what each lesson waits for, and which scenes open the most lessons |
 | [scenes.md](scenes.md) | the contract of every scene: settings, states, movements, what he taps, facts, mistakes to avoid |
@@ -19,12 +19,12 @@ The owner (25 December 2026, 15:24 Cairo) chose **Dot v2, pull request 26**, as 
 The words of the lessons stand in `midterm/packs/g5t1/lessons/<id>-<name>/lesson.json`. Doubts stand beside them in `notes.md`.
 
 ## For an animator
-**First the hardest scene of your package, alone.** `status.md` names it. Send it for review and stop. The rest begins when Claude and the second reviewer have both passed it, it is merged and the owner sends the text to go on ([framework.md](framework.md)).
+**First the hardest scene of your package, alone.** `status.md` names it. Send it for review and stop. The rest begins when the two named reviewers have both passed it, it is merged and Dot assigns the next batch ([framework.md](framework.md)).
 
-1. **Take a whole package,** never single scenes of somebody else's. `registry.json` names the owner of each package. Only the integration owner changes it, after the owner's word. No scene belongs to two packages.
+1. **Take a whole package,** never single scenes of somebody else's. `registry.json` names the owner of each package. Only Dot as integration coordinator changes it under the owner's approved roadmap; historical passes stay intact. No scene belongs to two packages.
 2. **Your files are only** `midterm/scenes/<scene>.js` and, if you need it, `<scene>.css`, for the scenes of your package. Nothing else: no lesson, no `registry.json`, no engine file.
 3. **Leave `scienceKit.js` and `mathsKit.js` alone.** All pilots changed them, so two animators would collide there. Helpers and pictures of your own go into the scene's own file. The build puts each scene file in its own space, so names cannot clash between files.
-4. **Your own branch,** `scenes/<package>`, from the commit that `base` in `registry.json` names (a package that goes on has a `base` of its own), with a pull request into `main`. Don't merge it yourself.
+4. **Your own branch,** `scenes/<package>`, from the newest main containing the minimum commit that its `base` in `registry.json` names, with a pull request into `main`. Packages may have different recorded bases. Do not reset or force-push unmerged work; continue the assigned branch. Dot integrates only independently passed, conflict-free animation/registry batches with green checks and verifies the post-merge build. Don't merge your own PR; lesson wording, narration and game redesign still need separate approval.
 5. **Keep the names of the contract:** every setting, state, movement and thing. You may add more. If something would explain better in another way, say it in the pull request, and the lesson will follow.
 6. The general rules are in [`midterm/scenes/README.md`](../../midterm/scenes/README.md). Pull request 26 is the example.
 
