@@ -260,8 +260,8 @@ function blStatic(set,mode,p){
    '<circle cx="'+(-d.R)+'" cy="0" r="5" fill="#fff6d8" stroke="#10222f" stroke-width="1.6"/>'+
    '<circle cx="'+d.R+'" cy="0" r="5" fill="#fff6d8" stroke="#10222f" stroke-width="1.6"/>'+
   '</g>';
- const panL='<g transform="'+sh.L+'">'+blDrawPan(d.leftX,d.pivotY,d.panY,p)+leftW.svg+'</g>';
- const panR=d.hasRight?'<g transform="'+sh.R+'">'+blDrawPan(d.rightX,d.pivotY,d.panY,p)+rightW.svg+'</g>':'';
+ const panL='<g transform="translate('+sh.dxL.toFixed(2)+','+sh.dyL.toFixed(2)+')">'+blDrawPan(d.leftX,d.pivotY,d.panY,p)+leftW.svg+'</g>';
+ const panR=d.hasRight?'<g transform="translate('+sh.dxR.toFixed(2)+','+sh.dyR.toFixed(2)+')">'+blDrawPan(d.rightX,d.pivotY,d.panY,p)+rightW.svg+'</g>':'';
  const cloth=mode==='covered'?blDrawCloth(p):'';
  const boxSub=mode==='renamed'?d.boxName2:(mode==='level'&&d.xVal?d.xVal:null);
  const eqTxt=blExprText(d.left,boxSub)+(d.hasRight?' = '+blExprText(d.right,boxSub):'');
