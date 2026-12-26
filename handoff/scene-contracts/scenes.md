@@ -337,7 +337,7 @@ A bean seed, large, and the young plant that comes out of it.
 
 One or two cups with seeds on cotton, seen from the side so that water, seeds and air can be seen. Letters A and B on the cups.
 
-**Status:** review · **Lessons:** sc32, sc33, sc34
+**Status:** done · **Lessons:** sc32, sc33, sc34
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2641,7 +2641,7 @@ A balance with number weights on both sides.
 
 Things with labels on a scale or side by side on a table.
 
-**Status:** ready · **Lessons:** ma01, ma28, ma29
+**Status:** review · **Lessons:** ma01, ma28, ma29
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -2807,7 +2807,7 @@ Things that are put on trays, into buses, or shared among children.
 
 Two kinds of things that go into equal piles or teams.
 
-**Status:** ready · **Lessons:** ma14, ma16
+**Status:** review · **Lessons:** ma14, ma16
 
 | Setting | Usual value | Means |
 |---|---|---|

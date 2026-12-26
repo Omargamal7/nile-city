@@ -11,7 +11,7 @@ Made by `check.py write`. Do not edit here.
 | Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Branch | First scene | Its reviewers | Other scenes | First scene passed by |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **body**: Bones and muscles | 7 | 28 | 21 | 72 s | 4: sc11, sc12, sc13, sc14 | GPT-6.2 | `scenes/body` | `arm-muscles` | Claude, Dot | Claude | nobody yet |
-| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Duet | `scenes/seeds` | `seed-cups` | Claude, Dot | Claude, Dot | Claude |
+| **seeds**: Seeds and plants | 7 | 38 | 29 | 119 s | 7: sc31, sc32, sc33, sc34, sc35, sc41, sc42 | Duet | `scenes/seeds` | `seed-cups` | Claude, Dot | Claude, Dot | Claude, Dot |
 | **flowers**: Flowers and the microscope | 7 | 35 | 25 | 101 s | 5: sc21, sc51, sc52a, sc52b, sc53 | Helium | `scenes/flowers` | `microscope` | Claude, Duet | Claude | nobody yet |
 | **life**: People and animals | 7 | 34 | 25 | 97 s | 5: sc61, sc62, sc63, sc71, sc72 | Duet | `scenes/life` | `life-line` | Claude, Dot | Claude, Dot | nobody yet |
 | **weather**: Weather, water and winter | 10 | 53 | 39 | 161 s | 5: sc22, sc81, sc82, sc83, sc92 | Helium | `scenes/weather` | `water-cycle` | Claude, Duet | Claude | Claude, Duet |
@@ -21,7 +21,7 @@ Made by `check.py write`. Do not edit here.
 | **areas**: Factors, areas and long ways | 10 | 41 | 32 | 167 s | 2: ma17, ma20 | Dot | `scenes/areas-dot` | `area-cut` | Claude, Duet | Claude, Duet | Claude, Duet |
 | **pilot**: The five pilot scenes | 5 | 14 | 11 | 59 s | 2: ma07, sc91 | merged | | | | | |
 
-To draw: 74 scenes, 303 states, 226 movements.
+To draw: 73 scenes, 294 states, 219 movements.
 
 ## Lessons
 
@@ -73,9 +73,9 @@ A lesson appears in the game by itself as soon as all its scenes are in `main`.
 | sc21 | What happens to a plant in one year? | `plant-year` | flowers |  |
 | sc22 | Where did the lizard go? | `egypt-map`, `fox-ears`, `lizard-year`, `stay-or-go` | weather |  |
 | sc31 | What is inside a seed? | `bean` | seeds |  |
-| sc32 | Does a seed need water? | `seed-cups`, `unfair-race` | seeds |  |
-| sc33 | Can a seed have too much water? | `seed-cups` | seeds |  |
-| sc34 | Can a seed sprout in the fridge? | `seed-cups` | seeds |  |
+| sc32 | Does a seed need water? | `unfair-race` | seeds | `seed-cups` |
+| sc33 | Can a seed have too much water? | none | seeds | `seed-cups` |
+| sc34 | Can a seed sprout in the fridge? | none | seeds | `seed-cups` |
 | sc35 | What does a seed need to start? | `seed-switches`, `tomb-seeds` | seeds |  |
 | sc41 | What does sunlight do for a plant? | `two-plants` | seeds |  |
 | sc42 | What does fertilizer add? | `field`, `two-plants` | seeds |  |
@@ -102,6 +102,7 @@ The first scenes of these packages are merged. The rest is drawn in this order, 
 
 | Package | Goes on from | Batches |
 |---|---|---|
+| seeds | `e4ac68293201a36c5ed787e7373588770926903d` | 1. `bean`, `unfair-race`<br>2. `two-plants`, `field`<br>3. `seed-switches`, `tomb-seeds` |
 | weather | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `egypt-map`, `sky-eight`<br>2. `cloud-watch`, `satellite`<br>3. `lizard-year`, `stay-or-go`, `fox-ears`<br>4. `cold-glass`, `desert-night` |
 | numbers | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `place-chart`, `tenth-bars`<br>2. `point-places`, `zoom-blocks`, `number-parts`<br>3. `compare-columns`, `pencil-scale` |
 | stories | `8494ed8301f46ce90664dd0ceb2fe66e246d3470` | 1. `label-scale`, `equal-piles`<br>2. `trays`, `fit-bar`, `crates`<br>3. `two-rulers`, `unit-ladder`, `balance`<br>4. `story-groups`, `cut-pieces`, `wire-share` |

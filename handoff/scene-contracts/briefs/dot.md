@@ -122,6 +122,6 @@ For each scene of the batch one `.js` file and, if you need it, one `.css` file:
 `lines`: wait until the owner sends you the start for it. It begins with its own first scene, alone (`estimate`).
 
 ## You also review
-Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `arm-muscles` (GPT-6.2), `seed-cups` (Duet), `life-line` (Duet). In `seeds` and `life` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
+Never your own scenes. You are the second reviewer, beside Claude, of these first scenes: `arm-muscles` (GPT-6.2), `life-line` (Duet). In `seeds` and `life` you review every scene, also in the batches after the first one. Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch.
 
 Don't merge, and don't push to `main`. The owner of the project approves every merge.

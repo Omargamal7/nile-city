@@ -10,14 +10,14 @@
  },
  "reviews": {
   "bars": {"Claude": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443", "Dot": "https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320"},
-  "water-cycle": {"Claude": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624", "Duet": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905"}, "seed-cups": {"Claude": "https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250"},
+  "water-cycle": {"Claude": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624", "Duet": "https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905"}, "seed-cups": {"Claude": "https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076215250", "Dot": "https://github.com/Omargamal7/nile-city/pull/37#issuecomment-8076744620"},
   "columns-minus": {"Claude": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075275303", "Duet": "https://github.com/Omargamal7/nile-city/pull/31#issuecomment-8075790954"},
   "area-cut": {"Claude": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075275524", "Duet": "https://github.com/Omargamal7/nile-city/pull/35#issuecomment-8075791134"}
  },
  "reference": {"pull_request": 26, "branch": "antigravity/science-maths-dot-v2", "commit": "77c0766e8d7b3541d327b09c580caaa1468be452"},
  "packages": {
   "body": {"name": "Bones and muscles", "subject": "sc", "owner": "GPT-6.2", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude"]}, "first": "arm-muscles", "why_first": "Two muscles must change places at the same moment, and nothing may look as if a muscle pushes. The arm rig sets the style of the other bodies.", "branch": "scenes/body"},
-  "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "Duet", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude", "Dot"]}, "first": "seed-cups", "why_first": "Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly.", "branch": "scenes/seeds"},
+  "seeds": {"name": "Seeds and plants", "subject": "sc", "owner": "Duet", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude", "Dot"]}, "first": "seed-cups", "why_first": "Three lessons and nine states. Two cups must differ in one thing only, and days must pass visibly.", "branch": "scenes/seeds", "base": "e4ac68293201a36c5ed787e7373588770926903d", "batches": [["bean", "unfair-race"], ["two-plants", "field"], ["seed-switches", "tomb-seeds"]], "learnt": ["What he compares stays free in every setting. A box covered the lower corner of the list in just one of them, so look at all of them.", "Draw what he compares large. At 360 pixels the first signs were about 10 wide; now they are about 17. What is equal is quiet, but still readable.", "In a fair test everything is equal except one thing. Water means present or absent there, not how deep it stands."]},
   "flowers": {"name": "Flowers and the microscope", "subject": "sc", "owner": "Helium", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude"]}, "first": "microscope", "why_first": "The safe way to focus: the glass goes near from the side, then only away. Eight states, and two views that must agree.", "branch": "scenes/flowers"},
   "life": {"name": "People and animals", "subject": "sc", "owner": "Duet", "reviewers": {"first": ["Claude", "Dot"], "rest": ["Claude", "Dot"]}, "first": "life-line", "why_first": "One and the same person must be recognised at five ages while he slides along the line.", "branch": "scenes/life"},
   "weather": {"name": "Weather, water and winter", "subject": "sc", "owner": "Helium", "reviewers": {"first": ["Claude", "Duet"], "rest": ["Claude"]}, "first": "water-cycle", "why_first": "Ten states in one landscape. One drop is followed all the way and never gets lost.", "branch": "scenes/weather", "base": "8494ed8301f46ce90664dd0ceb2fe66e246d3470", "batches": [["egypt-map", "sky-eight"], ["cloud-watch", "satellite"], ["lizard-year", "stay-or-go", "fox-ears"], ["cold-glass", "desert-night"]], "learnt": ["Move only what the step is about. In `norain` the cloud also drifts away, which looks like a second cause.", "Rest a moment on each day of a calendar, so that he can see the change step by step.", "Pale vapor signs are easy to miss on a phone. Check every faint thing at 360 pixels."]},
@@ -193,7 +193,7 @@
    "facts": ["The embryo becomes root, stem and leaves. The two halves (cotyledons) hold starch.", "The question about the worm shows split with embryo: false."]
   },
   "seed-cups": {
-   "package": "seeds", "status": "review", "needs": [],
+   "package": "seeds", "status": "done", "needs": [],
    "shows": "One or two cups with seeds on cotton, seen from the side so that water, seeds and air can be seen. Letters A and B on the cups.",
    "set": {
     "count": {"default": 2, "means": "1 or 2 cups. With 1 only cup A is there"},
@@ -1294,7 +1294,7 @@
    "facts": ["Numbers are texts, such as \"0.875\" or \"2,207\", so nothing is lost by rounding."]
   },
   "label-scale": {
-   "package": "stories", "status": "ready", "needs": [],
+   "package": "stories", "status": "review", "needs": [],
    "shows": "Things with labels on a scale or side by side on a table.",
    "set": {
     "items": {"default": ["2 kg", "600 g"], "means": "The labels"},
@@ -1375,7 +1375,7 @@
    "facts": ["It must also work with n 0: an empty table and the children, and at the end everybody has zero.", "Sweets are not cut here (MA23).", "`table` must not show how many trays are needed."]
   },
   "equal-piles": {
-   "package": "stories", "status": "ready", "needs": [],
+   "package": "stories", "status": "review", "needs": [],
    "shows": "Two kinds of things that go into equal piles or teams.",
    "set": {
     "a": {"default": 20, "means": "How many of the first kind"},
