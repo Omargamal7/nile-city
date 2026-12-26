@@ -15,16 +15,16 @@ const T=({x=0,y=0,r=0,sx=1,sy=1,ox=0,oy=0}={})=>'translate('+f2(x+ox)+'px,'+f2(y
 const GROUND=186;                     // the top of the soil
 const BC={x:280,y:142};               // the middle of the whole bean
 const HL={x:213,ox:279},HR={x:347,ox:281},HY=GROUND-2;   // the two halves, and the hinge each one turns on (it stands on the soil)
-const RB=158,RL=128,SB=126,SL=96;     // root: base and full length (down). Stem: base and full length (up)
+const RB=158,RL=128,SB=126,SL=106;    // root: base and full length (down). Stem: base and full length (up)
 const COAT={x:172,y:195,r:-6};        // where the coat lies once it is off
 const GLASS={x:87,y:130,s:.38};       // the bean in the glass of water
 const TIP={x:512,y:136};              // the drop hanging at the tip of the dropper, at rest
 const SIDE=[[30,-1],[44,1],[62,-1],[78,1],[94,-1],[108,1]];   // side roots: distance from the root's base, and side
 // Sizes of the plant: the tiny plant inside the seed, the young plant, the bigger plant.
 const SIZE={
- tiny:{root:.22,stem:.26,l1:{y:SB-SL*.26,s:.58,a:76,lx:.62,ly:.5,g:0},l2:{y:SB-SL*.26,s:.01},side:0},
- young:{root:.62,stem:.62,l1:{y:SB-SL*.62,s:.9,a:68,lx:.74,ly:.58,g:0},l2:{y:SB-SL*.62,s:.01},side:3},
- bigger:{root:1,stem:1,l1:{y:62,s:1,a:10,lx:1,ly:1,g:1},l2:{y:SB-SL+1,s:.66},side:6}
+ tiny:{root:.22,stem:.26,l1:{y:SB-SL*.26,s:.5},l2:{y:SB-SL*.26,s:.01},side:0},
+ young:{root:.62,stem:.62,l1:{y:SB-SL*.62,s:.9},l2:{y:SB-SL*.62,s:.01},side:3},
+ bigger:{root:1,stem:1,l1:{y:58,s:1},l2:{y:SB-SL+1,s:.8},side:6}
 };
 // The soaked bean is swollen a little and still lies on the soil.
 const SOAKED=T({y:(HY-BC.y)*(1-1.08),sx:1.08,sy:1.08,ox:BC.x,oy:BC.y});
@@ -55,10 +55,8 @@ function pose(W,name){
  put(P+'root',T({sy:size.root,ox:BC.x,oy:RB}),plant?1:0);put(P+'stem',T({sy:size.stem,ox:BC.x,oy:SB}),plant?1:0);
  put(P+'axis','none',plant?1:0);
  put(P+'leaf1',T({x:BC.x,y:size.l1.y,sx:size.l1.s,sy:size.l1.s}),plant?1:0);
- // the leaves stay pale folded buds until the plant is bigger; only then they unfold and turn green
- put(P+'l1L',T({r:size.l1.a,sx:size.l1.lx,sy:size.l1.ly}),1);
- put(P+'l1R',T({r:-size.l1.a,sx:size.l1.lx,sy:size.l1.ly}),1);
- put(P+'l1gL','none',size.l1.g);put(P+'l1gR','none',size.l1.g);put(P+'l1gC','none',size.l1.g);
+ // the leaves stay pale folded buds until the plant is bigger; only then they open and turn green
+ put(P+'l1bud','none',size===SIZE.bigger?0:1);put(P+'l1open','none',size===SIZE.bigger?1:0);
  put(P+'leaf2',T({x:BC.x,y:size.l2.y,sx:size.l2.s,sy:size.l2.s}),plant&&size.l2.s>.1?1:0);
  SIDE.forEach(([d,side],i)=>{const on=plant&&i<size.side;put(P+'sr'+i,T({x:BC.x,y:RB+d,sx:on?1:.01,sy:on?1:.01}),on?1:0)});
  // the piece of food, if the iodine goes on food
@@ -104,10 +102,8 @@ function grow(tr,from,to,t0,t1){
  tr.go(P+'root',t0,t1,{t:T({sy:to.root,ox:BC.x,oy:RB})});
  tr.go(P+'stem',t0+len*.08,t1,{t:T({sy:to.stem,ox:BC.x,oy:SB})});
  tr.go(P+'leaf1',t0+len*.08,t1,{t:T({x:BC.x,y:to.l1.y,sx:to.l1.s,sy:to.l1.s})});
- tr.go(P+'l1L',t0+len*.12,t1,{t:T({r:to.l1.a,sx:to.l1.lx,sy:to.l1.ly})});
- tr.go(P+'l1R',t0+len*.12,t1,{t:T({r:-to.l1.a,sx:to.l1.lx,sy:to.l1.ly})});
- if(to.l1.g>from.l1.g)[P+'l1gL',P+'l1gR',P+'l1gC'].forEach(id=>tr.go(id,t0+len*.25,t0+len*.9,{o:to.l1.g}));
- if(to.l2.s>.1){tr.go(P+'leaf2',t0+len*.22,t0+len*.34,{o:1});tr.go(P+'leaf2',t0+len*.22,t1,{t:T({x:BC.x,y:to.l2.y,sx:to.l2.s,sy:to.l2.s})})}
+ if(to===SIZE.bigger){tr.go(P+'l1bud',t0+len*.45,t0+len*.85,{o:0});tr.go(P+'l1open',t0+len*.4,t0+len*.8,{o:1})}
+ if(to.l2.s>.1){tr.go(P+'leaf2',t0+len*.35,t0+len*.4,{o:1});tr.go(P+'leaf2',t0+len*.4,t1,{t:T({x:BC.x,y:to.l2.y,sx:to.l2.s,sy:to.l2.s})})}
  for(let i=from.side;i<to.side;i++){
   // a side root comes out when the tip of the root has passed it
   const need=(SIDE[i][0]+10)/RL,u=Math.min(.92,Math.max(.05,(need-from.root)/(to.root-from.root))),a=t0+len*u;
@@ -134,7 +130,7 @@ const defs='<defs>'+lg('sky',[[0,'#79c3f0'],[100,'#e6f6ff']])+lg('nsky',[[0,'#0d
  lg('wood',[[0,'#d59c62'],[100,'#9c6337']])+lg('glass',[[0,'#ffffff',.55],[20,'#d8f1fb',.14],[70,'#e8f7fc',.06],[100,'#ffffff',.5]],'x1="0" y1="0" x2="1" y2="0"')+
  lg('water',[[0,'#9adcf2',.5],[100,'#2f8fc4',.62]])+lg('amber',[[0,'#7a3b12'],[45,'#b8662a'],[100,'#6a300e']],'x1="0" y1="0" x2="1" y2="0"')+
  lg('coat',[[0,'#b4653a'],[100,'#7f3d20']])+lg('kern',[[0,'#f4ebbd'],[100,'#d8c98a']])+lg('face',[[0,'#fbf3cf'],[100,'#e9dca2']])+
- lg('axisg',[[0,'#4f9a35'],[14,'#4f9a35'],[42,'#82b658'],[74,'#d9e0b2'],[100,'#f6eed6']])+lg('axisS',[[0,'#4f9a35',0],[18,'#4f9a35',.2],[55,'#8fa462',.9],[100,'#bda97a',1]])+lg('foodg',[[0,'#fbf6e8'],[100,'#e8dcc0']])+lg('ink',[[0,'#2a2f58'],[100,'#141632']])+
+ lg('axisFill',[[0,'#62a845'],[100,'#efe6c4']])+lg('food',[[0,'#fbf6e8'],[100,'#e8dcc0']])+lg('ink',[[0,'#2a2f58'],[100,'#141632']])+
  rg('glow',[[0,'#fff6b8',1],[45,'#ffe066',.75],[100,'#ffe066',0]])+rg('sunglow',[[0,'#fff3b0',.95],[100,'#fff3b0',0]])+rg('shadow',[[0,'#3a2412',.32],[100,'#3a2412',0]])+'</defs>';
 const G=(ps,id,inner,extra='')=>{const v=ps.m[id]||{};return '<g id="'+id+'" style="transform-origin:0 0;transform:'+(v.t||'none')+';opacity:'+(v.o??1)+'"'+extra+'>'+inner+'</g>'};
 // The outline of a bean seen from its broad side: 134 by 90, its middle at 0,0, the dent with the scar on top.
@@ -185,23 +181,18 @@ function halfArt(ps,k,cx,mirror,W){
   G(ps,P+'dark'+k,'<path d="'+KID+'" fill="'+U('ink')+'" stroke="#0e1026" stroke-width="2.2"/>'+[[-30,-10,9],[10,14,11],[30,-20,7],[-6,-26,6],[-40,20,6]].map(([x,y,r])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+f2(r*.6)+'" fill="#3b4277" opacity=".6"/>').join('')+'<path d="M-50 -14Q-20 -30 10 -28" stroke="#8d96d6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".35"/>'+hollow.replace(/#7d6236/,'#0b0c1e'))+
   G(ps,P+'shriv'+k,'<path d="'+KID+'" fill="#b8a25a" fill-opacity=".38"/><path d="M-50 -6Q-40 2 -30 -6T-10 -6T10 -6M-40 16Q-30 24 -20 16T0 16T20 16M0 -24Q10 -16 20 -24T40 -24" stroke="#8a7640" stroke-width="2" fill="none"/>')+'</g>';
 }
-const rootArt='<path d="M'+(BC.x-4)+' '+RB+'C'+(BC.x-3.4)+' '+(RB+44)+' '+(BC.x-2)+' '+(RB+96)+' '+BC.x+' '+(RB+RL)+'C'+(BC.x+2)+' '+(RB+96)+' '+(BC.x+3.4)+' '+(RB+44)+' '+(BC.x+4)+' '+RB+'Z" fill="#f6eed6"/>'+
- '<path d="M'+(BC.x-4)+' '+RB+'C'+(BC.x-3.4)+' '+(RB+44)+' '+(BC.x-2)+' '+(RB+96)+' '+BC.x+' '+(RB+RL)+'C'+(BC.x+2)+' '+(RB+96)+' '+(BC.x+3.4)+' '+(RB+44)+' '+(BC.x+4)+' '+RB+'" fill="none" stroke="#bda97a" stroke-width="1.1"/>'+
+const rootArt='<path d="M'+(BC.x-4)+' '+RB+'C'+(BC.x-3.4)+' '+(RB+44)+' '+(BC.x-2)+' '+(RB+96)+' '+BC.x+' '+(RB+RL)+'C'+(BC.x+2)+' '+(RB+96)+' '+(BC.x+3.4)+' '+(RB+44)+' '+(BC.x+4)+' '+RB+'Z" fill="#f6eed6" stroke="#bda97a" stroke-width="1.1"/>'+
  '<path d="M'+BC.x+' '+(RB+4)+'V'+(RB+RL-14)+'" stroke="#e2d3ab" stroke-width="1" opacity=".8"/>';
-const axisArt='<path d="M'+(BC.x-2.5)+' '+(SB-4)+'C'+(BC.x-2.6)+' '+(SB+10)+' '+(BC.x-3.8)+' '+(RB-10)+' '+(BC.x-4)+' '+(RB+3)+'H'+(BC.x+4)+'C'+(BC.x+3.8)+' '+(RB-10)+' '+(BC.x+2.6)+' '+(SB+10)+' '+(BC.x+2.5)+' '+(SB-4)+'Z" fill="'+U('axisg')+'"/>'+
- '<path d="M'+(BC.x-2.5)+' '+(SB-4)+'C'+(BC.x-2.6)+' '+(SB+10)+' '+(BC.x-3.8)+' '+(RB-10)+' '+(BC.x-4)+' '+(RB+3)+'M'+(BC.x+2.5)+' '+(SB-4)+'C'+(BC.x+2.6)+' '+(SB+10)+' '+(BC.x+3.8)+' '+(RB-10)+' '+(BC.x+4)+' '+(RB+3)+'" fill="none" stroke="'+U('axisS')+'" stroke-width="1"/>'+
- '<path d="M'+(BC.x-1)+' '+(SB-3)+'Q'+BC.x+' '+(SB+14)+' '+BC.x+' '+(RB+4)+'" stroke="#dfecc4" stroke-width="1.1" fill="none" opacity=".65"/>';
+const axisArt='<path d="M'+(BC.x-2.6)+' '+(SB-2)+'V'+(RB+3)+'H'+(BC.x+2.6)+'V'+(SB-2)+'Z" fill="'+U('axisFill')+'" stroke="#9fb06a" stroke-width=".9"/>';
 const sideArt=side=>'<path d="M0 0Q'+(side*9)+' 2 '+(side*19)+' 11" stroke="#f6eed6" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M0 0Q'+(side*9)+' 2 '+(side*19)+' 11" stroke="#bda97a" stroke-width=".6" fill="none" stroke-dasharray="3 3"/>';
-const stemArt='<path d="M'+BC.x+' '+(SB+2)+'C'+BC.x+' '+(SB-30)+' '+(BC.x+1.5)+' '+(SB-66)+' '+BC.x+' '+(SB-SL)+'" stroke="#4f9a35" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M'+(BC.x-1)+' '+SB+'C'+(BC.x-1)+' '+(SB-30)+' '+(BC.x+.5)+' '+(SB-66)+' '+(BC.x-1)+' '+(SB-SL+4)+'" stroke="#9fdc7a" stroke-width="1.4" fill="none" opacity=".7"/>';
-const leafBud='<path d="M0 1C-6 -5 -9 -16 -3 -25C-1 -17 -.5 -6 0 1Z" fill="#e4ecb2" stroke="#9aae5c" stroke-width="1.1"/><path d="M0 1C6 -5 9 -16 3 -25C1 -17 .5 -6 0 1Z" fill="#d6e39a" stroke="#9aae5c" stroke-width="1.1"/><circle r="2.2" fill="#b9cf7a"/>';
-const leafShape=d=>'<path d="M0 0C'+(d*10)+' -9 '+(d*26)+' -10 '+(d*36)+' 0C'+(d*26)+' 10 '+(d*10)+' 9 0 0Z"';
-const leafHalf=(ps,d,cPale,cGreen)=>leafShape(d)+' fill="'+cPale+'" stroke="#9aae5c" stroke-width="1.1"/><path d="M'+(d*2)+' 0Q'+(d*18)+' -1 '+(d*30)+' 0" stroke="#9aae5c" stroke-width=".9" fill="none"/>'+
- G(ps,P+'l1g'+(d<0?'L':'R'),leafShape(d)+' fill="'+cGreen+'" stroke="#3a7a26" stroke-width="1.1"/><path d="M'+(d*2)+' 0Q'+(d*18)+' -1 '+(d*30)+' 0" stroke="#3a7a26" stroke-width=".9" fill="none"/>');
-const leaf1Art=ps=>G(ps,P+'l1L',leafHalf(ps,-1,'#e4ecb2','#7ccb4f'))+G(ps,P+'l1R',leafHalf(ps,1,'#d6e39a','#8bd75c'))+'<circle r="2.2" fill="#b9cf7a"/>'+G(ps,P+'l1gC','<circle r="2.4" fill="#5aa83d"/>');
+const stemArt='<path d="M'+BC.x+' '+(SB+4)+'C'+(BC.x-3)+' '+(SB-36)+' '+(BC.x+3)+' '+(SB-72)+' '+BC.x+' '+(SB-SL)+'" stroke="#4f9a35" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M'+(BC.x-1)+' '+SB+'C'+(BC.x-3.6)+' '+(SB-36)+' '+(BC.x+2)+' '+(SB-72)+' '+(BC.x-1)+' '+(SB-SL+4)+'" stroke="#9fdc7a" stroke-width="1.4" fill="none" opacity=".7"/>';
+const leafBud='<path d="M0 1C-6 -5 -9 -17 -3 -27C-1 -18 -.5 -7 0 1Z" fill="#e4ecb2" stroke="#9aae5c" stroke-width="1.1"/><path d="M0 1C6 -5 9 -17 3 -27C1 -18 .5 -7 0 1Z" fill="#d6e39a" stroke="#9aae5c" stroke-width="1.1"/><circle r="2.2" fill="#b9cf7a"/>';
+const leafPair=(c1,c2)=>'<path d="M0 0C-7 -9 -27 -15 -38 -6C-31 5 -12 7 0 0Z" fill="'+c1+'" stroke="#3a7a26" stroke-width="1.1"/><path d="M-2 -1Q-18 -6 -32 -6" stroke="#3a7a26" stroke-width=".9" fill="none"/>'+
+ '<path d="M0 0C7 -9 27 -15 38 -6C31 5 12 7 0 0Z" fill="'+c2+'" stroke="#3a7a26" stroke-width="1.1"/><path d="M2 -1Q18 -6 32 -6" stroke="#3a7a26" stroke-width=".9" fill="none"/><circle r="2.4" fill="#5aa83d"/>';
 // A plain piece of food on a plate: no name, no shape of anything known.
 const foodArt=ps=>'<ellipse cx="280" cy="'+(GROUND-2)+'" rx="96" ry="10" fill="'+U('shadow')+'"/><ellipse cx="280" cy="'+(GROUND-6)+'" rx="92" ry="11" fill="#f4f6f7" stroke="#a9b3b9" stroke-width="1.4"/><ellipse cx="280" cy="'+(GROUND-7)+'" rx="70" ry="7" fill="none" stroke="#d6dde1" stroke-width="1.2"/>'+
  G(ps,P+'flit','<rect x="203" y="104" width="154" height="76" rx="26" fill="none" stroke="#ffd93a" stroke-width="11" opacity=".85"/>')+
- '<rect x="206" y="107" width="148" height="70" rx="24" fill="'+U('foodg')+'" stroke="#bfae86" stroke-width="2"/><path d="M222 120Q260 112 300 118" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>'+
+ '<rect x="206" y="107" width="148" height="70" rx="24" fill="'+U('food')+'" stroke="#bfae86" stroke-width="2"/><path d="M222 120Q260 112 300 118" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>'+
  [[236,140],[262,156],[300,136],[322,158],[338,126],[252,128]].map(([x,y])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="3" ry="2" fill="#d8c9a6"/>').join('')+
  G(ps,P+'fdark','<rect x="206" y="107" width="148" height="70" rx="24" fill="'+U('ink')+'" stroke="#0e1026" stroke-width="2"/>'+[[236,140,10],[290,128,12],[326,156,9]].map(([x,y,r])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+f2(r*.6)+'" fill="#3b4277" opacity=".6"/>').join(''));
 function calendar(ps){
@@ -210,7 +201,7 @@ function calendar(ps){
   '<g transform="translate(0 12)">'+G(ps,P+'calpage','<rect width="44" height="42" rx="3" fill="#fbfaf5" stroke="#cfc4b2"/><path d="M9 12H35M9 20H35M9 28H35M9 36H27" stroke="#c9c2b3" stroke-width="2" stroke-linecap="round"/>')+'</g></g>';
 }
 function scenery(W,ps){
- const plant=G(ps,P+'root',rootArt)+SIDE.map(([d,side],i)=>G(ps,P+'sr'+i,sideArt(side))).join('')+G(ps,P+'stem',stemArt)+G(ps,P+'axis',axisArt)+G(ps,P+'leaf2',leafBud)+G(ps,P+'leaf1',leaf1Art(ps));
+ const plant=G(ps,P+'axis',axisArt)+G(ps,P+'root',rootArt)+SIDE.map(([d,side],i)=>G(ps,P+'sr'+i,sideArt(side))).join('')+G(ps,P+'stem',stemArt)+G(ps,P+'leaf2',leafBud)+G(ps,P+'leaf1',G(ps,P+'l1bud',leafBud)+G(ps,P+'l1open',leafPair('#7ccb4f','#8bd75c')));
  return defs+garden(ps)+crate(40,94)+crate(440,100)+bottle+'<g transform="translate(12 0)">'+glassBack+'</g>'+
   G(ps,P+'coatOff','<ellipse cy="4" rx="34" ry="4" fill="'+U('shadow')+'"/>'+coatOffArt)+
   '<ellipse cx="'+BC.x+'" cy="'+(GROUND+1)+'" rx="150" ry="6" fill="'+U('shadow')+'" opacity="'+(W.food?0:.8)+'"/>'+
