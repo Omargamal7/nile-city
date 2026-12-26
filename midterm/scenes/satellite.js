@@ -255,11 +255,16 @@ function buildPairView(p,clouds){
  const projL=makeProj(12,12,262,276,18,40,21.5,35.5);
  const projR=makeProj(286,12,262,276,18,40,21.5,35.5);
  const isNone=clouds==='none';
+ const toPairX=(xM,x0)=>Math.round(x0+((xM-12)/380)*262);
+ const [mX]=cloudXY(clouds);
+ const [lX]=laterXY(clouds);
+ const lPos=toPairX(mX,12);
+ const gPos=toPairX(mX,286);
  const pos=clouds==='here'
-  ? {l:114,g:388,c:444,a1:386,a2:432,ah:446,o:500}
+  ? {l:lPos,g:gPos,c:498,a1:gPos,a2:484,ah:498,o:538}
   : (clouds==='east'
-   ? {l:168,g:442,c:492,a1:440,a2:480,ah:494,o:524}
-   : {l:82,g:356,c:416,a1:354,a2:404,ah:418,o:476});
+   ? {l:lPos,g:gPos,c:toPairX(lX,286),a1:gPos,a2:toPairX(lX,286)-12,ah:toPairX(lX,286),o:556}
+   : {l:lPos,g:gPos,c:416,a1:gPos,a2:402,ah:416,o:474});
  return '<g data-art="pairView" class="sat-anim" style="opacity:0">'+
   '<rect x="0" y="0" width="560" height="300" fill="#0f172a"/>'+
   // Left frame: EARLIER
@@ -288,7 +293,7 @@ function buildPairView(p,clouds){
       ? '<rect x="386" y="106" width="136" height="30" rx="9" fill="#0f172a" fill-opacity=".86" stroke="#7dd3fc" stroke-width="1.5"/>'+
         '<text class="sat-lbl" x="454" y="128" text-anchor="middle" font-size="18" fill="#e0f2fe">CLEAR SKY</text>'
       : '<line data-art="pairArrowLine" x1="'+pos.a1+'" y1="122" x2="'+pos.a2+'" y2="122" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="60" stroke-dashoffset="0"/>'+
-        '<polygon data-art="pairArrowHead" class="sat-anim" points="'+pos.ah+',122 '+(pos.ah-18)+',113 '+(pos.ah-18)+',131" fill="#f59e0b"/>')+
+        '<polygon data-art="pairArrowHead" class="sat-anim" points="'+pos.ah+',122 '+(pos.ah-14)+',114 '+(pos.ah-14)+',130" fill="#f59e0b"/>')+
     '</g>'+
     // Wind streamlines beside the arrow
     '<g data-art="pairWind" class="sat-anim" style="opacity:0">'+

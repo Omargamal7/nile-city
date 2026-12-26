@@ -245,7 +245,7 @@ function buildStripFrame(p,idx,x0,label,mark,cloudX,isRain,isBlank){
  // Respect mark:none (no landmark) and mark:car (moving car tracks cloud); never substitute a tower!
  const isCar=mark==='car';
  const roadHtml=isCar?'<rect x="'+x0+'" y="216" width="168" height="20" fill="#475569"/><line x1="'+(x0+8)+'" y1="226" x2="'+(x0+160)+'" y2="226" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="10 8"/>':'';
- const markHtml=mark==='none'?'':(isCar?carArt(cloudX,234,0.48,false):markArtFor(mark,cx,250,0.60));
+ const markHtml=mark==='none'?'':(isCar?(idx===2?'<g data-art="frame2Car" class="cw-anim" style="transform:translate('+cloudX+'px,234px)">'+carArt(0,0,0.48,false)+'</g>':carArt(cloudX,234,0.48,false)):markArtFor(mark,cx,250,0.60));
  const cloudGroup=idx===2
   ? '<g data-art="frame2Cloud" class="cw-anim" style="transform:translate('+cloudX+'px,112px)">'+cloudArt(p,isRain,0.58)+'</g>'
   : '<g transform="translate('+cloudX+',112)">'+cloudArt(p,isRain,0.58)+'</g>';
@@ -446,6 +446,7 @@ function applyState(L,st,raw){
  setOp(L,'frame2Done',(st==='three'||st==='right')?1:0);
  setOp(L,'conn12',(st==='three'||st==='right')?1:0);
  setTf(L,'frame2Cloud','translate(504px,112px)');
+ setTf(L,'frame2Car','translate(504px,234px)');
 }
 
 function moveWait(L,raw){
@@ -561,7 +562,8 @@ function moveNext(L,raw){
   key(L,'frame2Ask',timed([[0,{opacity:1}],[0.24,{opacity:0}],[1,{opacity:0}]]),0,ms),
   key(L,'conn12',timed([[0,{opacity:0}],[0.18,{opacity:1}],[1,{opacity:1}]]),0,ms),
   key(L,'frame2Done',timed([[0,{opacity:0}],[0.26,{opacity:1}],[1,{opacity:1}]]),0,ms),
-  key(L,'frame2Cloud',timed([[0,{transform:'translate(462px,112px)'}],[0.26,{transform:'translate(462px,112px)'}],[0.88,{transform:'translate(504px,112px)'}],[1,{transform:'translate(504px,112px)'}]]),0,ms)
+  key(L,'frame2Cloud',timed([[0,{transform:'translate(462px,112px)'}],[0.26,{transform:'translate(462px,112px)'}],[0.88,{transform:'translate(504px,112px)'}],[1,{transform:'translate(504px,112px)'}]]),0,ms),
+  key(L,'frame2Car',timed([[0,{transform:'translate(462px,234px)'}],[0.26,{transform:'translate(462px,234px)'}],[0.88,{transform:'translate(504px,234px)'}],[1,{transform:'translate(504px,234px)'}]]),0,ms)
  ];
  return {ms,play:filterKeys(play),cues:[]};
 }
