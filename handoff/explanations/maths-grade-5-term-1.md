@@ -82,8 +82,9 @@
   3. The shortcut appears after the line: look at the next digit. 0 to 4 stays, 5 to 9 goes up. → “The next digit tells you the same thing. It shows which side of the middle you are on.”
   4. A number exactly in the middle: 7.5. → “Exactly in the middle? Then we go up.”
   5. 3.97 to the nearest tenth: the line goes from 3.9 to 4.0, and 3.97 rolls to 4.0. → “Now to the nearest tenth. After 3.9 comes 4.0. So 3.97 rounds to 4.0, and that is 4.”
-  6. 2.4638 to the nearest thousandth: the line goes from 2.463 to 2.464. → “To the nearest thousandth it works too. 2.4638 is past the middle, so it goes up to 2.464.”
-  7. A digit is hidden: 4.6□7 ≈ 4.64. A 3 goes into the box. → “To the nearest hundredth, this number is 4.64. The last digit is 7, so the digit before it goes up by one. It becomes 4, so it was 3.”
+  6. Another worked carry example applying P25–26 and A10–11: 9.995 falls halfway from 9.99 to 10.00; the number rolls right. → “Round 9.995 to the nearest hundredth. It is exactly halfway between 9.99 and 10.00, so round up. The extra hundredth carries through the nines: ten hundredths make one tenth, ten tenths make one whole, and ten ones make ten. Write 10.00 to show that we rounded to hundredths.”
+  7. 2.4638 to the nearest thousandth: the line goes from 2.463 to 2.464. → “To the nearest thousandth it works too. 2.4638 is past the middle, so it goes up to 2.464.”
+  8. A digit is hidden: 4.6□7 ≈ 4.64. A 3 goes into the box. → “To the nearest hundredth, this number is 4.64. The last digit is 7, so the digit before it goes up by one. It becomes 4, so it was 3.”
 - **Try:** Round 3.54 to the nearest tenth. → 3.5. The middle is 3.55, and 3.54 is before it.
 - **Fresh:** Round 147.72 to the nearest tenth. → 147.7. The middle is 147.75.
 - **Another day:** Round 73.255 to the nearest hundredth. How do you know? → 73.26. It is exactly in the middle, so it goes up.
@@ -98,11 +99,12 @@
 - **Say:** “Round first, then add. If your exact answer is far from the estimate, check it again.”
 - **Go on:**
   1. The same sum in two ways: rounded to ones, 2 + 4 = 6. Rounded to tenths, 2.4 + 3.8 = 6.2. → “Rounding to ones is fast. Rounding to tenths is closer.”
-  2. Two brothers want apples for 100 LE. They have 54.20 and 45.75. → “About 54 and 46, that is about 100. This is very close, so here you need the exact answer.” Exact: 99.95 LE, not enough.
-  3. Minus works the same way: 35.9 − 10.8 becomes 36 − 11 = 25. → “Round both numbers, then take away.”
-  4. A wrong answer comes in: 2.361 + 3.783 = 61.44. The estimate 6 stops it. → “The estimate is your goalkeeper. It stops answers that can't be right.”
-  5. A line with 0, 0.5 and 1. 0.08, 0.46 and 0.93 each roll to the closest one. → “0, a half and 1 are benchmarks. They are easy numbers to aim at. Ask which one is closest.”
-  6. 67.2 − 31.9 becomes 70 − 30 = 40. The exact answer is 35.3. → “You can round to tens too. First round both numbers, then take away.”
+  2. Compare the front-end strategy from P28 and A12, confirmed by the assessment model answer, with rounding to whole numbers; show two different estimates. → “If the question asks for front-end estimation, use the first digit from the left and its place. So 12.234 becomes 10 and 6.452 becomes 6. Ten plus six gives about 16. If the question asks to round to the nearest whole instead, 12 plus 6 gives about 18. These are different estimating methods, not exact answers.”
+  3. Two brothers want apples for 100 LE. They have 54.20 and 45.75. → “About 54 and 46, that is about 100. This is very close, so here you need the exact answer.” Exact: 99.95 LE, not enough.
+  4. Minus works the same way: 35.9 − 10.8 becomes 36 − 11 = 25. → “Round both numbers, then take away.”
+  5. A wrong answer comes in: 2.361 + 3.783 = 61.44. The estimate 6 stops it. → “The estimate is your goalkeeper. It stops answers that can't be right.”
+  6. A line with 0, 0.5 and 1. 0.08, 0.46 and 0.93 each roll to the closest one. → “0, a half and 1 are benchmarks. They are easy numbers to aim at. Ask which one is closest.”
+  7. 67.2 − 31.9 becomes 70 − 30 = 40. The exact answer is 35.3. → “You can round to tens too. First round both numbers, then take away.”
 - **Try:** About how much is 29.98 − 11.99? → 30 − 12 = 18. The exact answer is 17.99.
 - **Fresh:** About how much is 9.98 + 4.56? → 10 + 5 = 15. The exact answer is 14.54.
 - **Another day:** Someone says 3.451 + 8.091 = 115.42. How can you see at once that it is wrong? → 3 + 8 = 11. The answer must be near 11.
@@ -187,7 +189,8 @@
 - **Go on:**
   1. A minus story as a bar: T loses 2.45, and 0.26 is left. He pushes both pieces back together. → “What was taken away, plus what is left, makes the start.”
   2. He puts the answer into the first line: 2.71 − 2.45 = 0.26. It turns green. → “Always put your number back in. If both sides are the same, it is right.”
-  3. A longer one: 5.52 + 2.01 + m = 9.21. He joins the two known pieces first: 7.53. Then m = 1.68. → “First join what you know. Then find what is missing.”
+  3. New worked case applying the variable-in-equation strategy (P54–56; A22): distinguish the missing amount removed from the starting whole, then substitute and compare. → “In 10 minus x equals 3.5, ten is the starting amount and 3.5 is what remains. Now the box is the amount taken away, not the starting amount. Find it by subtracting 3.5 from ten: x is 6.5. Put 6.5 back into the equation to check: ten minus 6.5 is 3.5.”
+  4. A longer one: 5.52 + 2.01 + m = 9.21. He joins the two known pieces first: 7.53. Then m = 1.68. → “First join what you know. Then find what is missing.”
 - **Try:** h − 6.82 = 1.23. What is h? → 1.23 + 6.82 = 8.05
 - **Fresh:** 2.45 + n = 5.24. What is n? → 5.24 − 2.45 = 2.79
 - **Another day:** j − 12.40 = 3.01. Find j and check it. → 15.41, because 15.41 − 12.40 = 3.01.
@@ -469,7 +472,8 @@
 - **Go on:**
   1. He writes each part before he adds: 1 × 6 = 6, 1 × 0.8 = 0.8, 0.3 × 6 = 1.8, 0.3 × 0.8 = 0.24. → “Big times big first. The small corner comes last.”
   2. He adds with the points in line: 6.00 + 0.80 + 1.80 + 0.24. → “Write the zeros, so the places stand under each other.”
-  3. He checks: about 1 × 7 = 7. → “Seven and 8.84 are not far apart. 432 would be nonsense.”
+  3. New area-model error-analysis practice applying P107–108 and A47–48: fill the four proportionate parts and identify both omitted cross-products explicitly. → “Try 3.2 times 2.4. If we only multiply three by two and 0.2 by 0.4, we get 6.08, but the two side rectangles are missing. Three times 0.4 is 1.2, and 0.2 times two is 0.4. All four parts together give 7.68 square units. Every part must be counted once.”
+  4. He checks: about 1 × 7 = 7. → “Seven and 8.84 are not far apart. 432 would be nonsense.”
 - **Try:** 4.2 × 5.6 = ? → 20 + 2.4 + 1 + 0.12 = 23.52
 - **Fresh:** 2.5 × 1.4 = ? → 2 + 0.8 + 0.5 + 0.2 = 3.5
 - **Another day:** 5.7 × 9.1 = ? Draw the four parts. → 45 + 0.5 + 6.3 + 0.07 = 51.87

@@ -2037,6 +2037,7 @@ A number line between two ends, and numbers that drop onto it.
 - `{"from": "1.27", "to": "1.28", "points": ["1.277"], "middle": true}`
 - `{"from": "7", "to": "8", "points": ["7.5"], "middle": true}`
 - `{"from": "3.9", "to": "4.0", "points": ["3.97"], "middle": true}`
+- `{"from": "9.99", "to": "10.00", "points": ["9.995"], "middle": true}`
 - `{"from": "2.463", "to": "2.464", "points": ["2.4638"], "middle": true}`
 - `{"from": "3.5", "to": "3.6", "points": ["3.54"], "middle": true}`
 - `{"from": "147.7", "to": "147.8", "points": ["147.72"], "middle": true}`
@@ -2167,6 +2168,7 @@ Two numbers that slide to friendly numbers near them, and the quick answer.
 - `{"a": "2.361", "b": "3.783"}`
 - `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "exact": "6.144"}`
 - `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "near2": ["2.4", "3.8"], "about2": "6.2"}`
+- `{"a": "12.234", "b": "6.452", "near": ["10", "6"], "about": "16", "near2": ["12", "6"], "about2": "18"}`
 - `{"a": "54.20", "b": "45.75", "near": ["54", "46"], "about": "100", "exact": "99.95", "limit": "100"}`
 - `{"a": "35.9", "b": "10.8", "op": "−", "near": ["36", "11"], "about": "25"}`
 - `{"a": "2.361", "b": "3.783", "near": ["2", "4"], "about": "6", "wrong": "61.44"}`
@@ -2390,6 +2392,7 @@ One written equation with an empty box □.
 **Settings to try (all that the lessons use):**
 - `{"line": "4.6□7 ≈ 4.64", "x": "3", "gives": "4.64"}`
 - `{"line": "□ − 2.45 = 0.26", "x": "2.71", "gives": "0.26"}`
+- `{"line": "10 − □ = 3.5", "x": "6.5", "gives": "3.5"}`
 - `{"line": "47 × □ + 33 = 5,814", "x": "123", "gives": "5,814"}`
 - `{"line": "□ ÷ 6 = 14", "x": "84", "gives": "14"}`
 - `{"line": "17 × □ + 13 = 200", "x": "11", "gives": "200"}`
@@ -3307,6 +3310,7 @@ A rectangle (a floor of tiles, or dots) that is cut into parts.
 - `{"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"]}`
 - `{"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"], "total": "8.84"}`
 - `{"w": "6.8", "h": "1.3", "cutW": ["6", "0.8"], "cutH": ["1", "0.3"], "total": "8.84", "names": true}`
+- `{"w": "3.2", "h": "2.4", "cutW": ["3", "0.2"], "cutH": ["2", "0.4"], "total": "7.68", "names": true}`
 - `{"w": "5.6", "h": "4.2", "cutW": ["5", "0.6"], "cutH": ["4", "0.2"], "total": "23.52"}`
 - `{"w": "2.5", "h": "1.4", "cutW": ["2", "0.5"], "cutH": ["1", "0.4"], "total": "3.5"}`
 
