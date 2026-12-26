@@ -11,7 +11,8 @@
   {"name": "same", "scene": "hundred-squares", "set": {"a": 13, "b": 23}, "do": "color", "say": "Thirteen hundredths and twenty-three hundredths make thirty-six hundredths."},
   {"name": "full", "scene": "hundred-squares", "set": {"a": 97, "b": 42}, "do": "color", "say": "One square is full. That is one whole, and thirty-nine hundredths are left.", "next": "Back to the sum"},
   {"name": "zero", "set": {"a": "113.39", "b": "38.1"}, "do": "fill", "say": "Write a zero in the empty place. Then every digit has a partner.", "next": "Add them"},
-  {"name": "add", "set": {"a": "113.39", "b": "38.1"}, "do": "add", "say": "Ten small pieces make one bigger piece. It moves to the next column.", "next": "Use it"},
+  {"name": "add", "set": {"a": "113.39", "b": "38.1"}, "do": "add", "say": "Ten small pieces make one bigger piece. It moves to the next column."},
+  {"name": "doubleCarry", "set": {"a": "4.76", "b": "2.58"}, "do": "add", "say": "Six hundredths plus eight hundredths make fourteen hundredths. Trade ten for one tenth. Seven tenths plus five tenths plus that tenth make thirteen tenths. Trade ten for one whole. The answer is 7.34.", "next": "Use it"},
   {"name": "use", "set": {"a": "2.58", "b": "1.67"}, "at": "lined", "ask": "2.58 plus 1.67. How much is it?", "choices": {"right": "4.25", "stay": "3.25", "tenth": "4.15"}, "look": "three", "right": "right", "wrong": "Ten small pieces make one bigger piece. Did you move it to the next column?", "then": {"do": "add", "say": "Four and twenty-five hundredths."}},
   {"name": "fresh", "set": {"a": "6.7", "b": "0.85"}, "at": "loose", "ask": "One more. 6.7 plus 0.85. How much is it?", "choices": {"right": "7.55", "last": "1.52"}, "right": "right", "wrong": "Write 6.70 first. Then line up the points."}
  ],

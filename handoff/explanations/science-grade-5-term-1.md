@@ -461,6 +461,7 @@
   2. Two beakers again. In the covered one the dots can't get out. → “The lid keeps the vapor in. So there is more water left.”
   3. Three switches on the puddle: warmth, sun, wind. Each one makes the dots faster. → “Now you know why shirts dry fast on a hot, windy day.”
   4. A cool day with no sun: it still dries, only slowly. → “It doesn't need to boil. It just takes longer.”
+  5. Two wet towels in shade; only the towel on the right is windy. Compare evaporation. Explain humidity as an extra teaching point (assessment A54 asks about drying clothes in high humidity). → “The towel in moving air dries faster because wind carries water vapor away. On a very humid day, the air already contains a lot of water vapor, so evaporation is slower.”
 - **Try:** Two wet towels hang in the shade. One place is windy, the other is still. Which towel dries first? → The one in the wind.
 - **Fresh:** A cup of water stands in a cool room for a week, with no sun on it. Now there is less water. Where did it go? → Into the air, as water vapor. It only took longer.
 - **Another day:** What is evaporation, and what makes it faster? → Water at the surface turns into invisible vapor. Heat, sun and wind make it faster.

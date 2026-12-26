@@ -119,6 +119,7 @@
   1. 0.13 + 0.23 on a square of 100 boxes: 13 boxes in one color, 23 in another. Together 36. → “Thirteen hundredths and twenty-three hundredths make thirty-six hundredths.”
   2. 0.97 + 0.42: the first square fills up, and 39 boxes go into the second one. → “One square is full. That is one whole, and thirty-nine hundredths are left.”
   3. Wafaa's sum, step by step. 113.39 + 38.1 with the points in line. The empty place gets a zero: 38.10. → “Write a zero in the empty place. Then every digit has a partner.”
+  4. An extra practice example: 4.76 + 2.58. Regroup hundredths into tenths, then tenths into ones. → “Six hundredths plus eight hundredths make fourteen hundredths. Trade ten for one tenth. Seven tenths plus five tenths plus that tenth make thirteen tenths. Trade ten for one whole. The answer is 7.34.”
 - **Try:** 2.58 + 1.67 = ? → 4.25
 - **Fresh:** 6.7 + 0.85 = ? → 7.55. Write 6.70 first.
 - **Another day:** 14.3 + 2.96 = ? How do you write it down? → 17.26, with the points in line.
@@ -152,6 +153,7 @@
   1. Three small stories with bars. Together: two bars join. How much more: one bar lies on the other, and the gap lights up. What is left: a piece goes away. → “Look at the picture. Do things come together, or do we compare them?”
   2. The word “more” in two stories. “He got 3 more” joins. “How many more” compares. → “Don't trust one word. Read what happens.”
   3. A story with two steps: a bridge is 16.7 km long, Salem rode 3.25 km, then his tire went flat. → “The whole way is 16.7. He did 3.25, so 13.45 kilometers are left.”
+  4. Our own recipe practice: a whole bar of 2.50 liters, remove 1.38 liters; the remaining amount is 1.12 liters. → “A jug has 2.5 liters of juice. The recipe uses 1.38 liters. We take away the used part. Write 2.50 and subtract 1.38. There are 1.12 liters left.”
 - **Try:** One fish weighs 53.25 kg and another 46.8 kg. How much together? → Together means add: 100.05 kg.
 - **Fresh:** One fish is 201.168 cm long, another 30.2 cm. How much longer is the first? → Compare, so take away: 170.968 cm.
 - **Another day:** You ride 3.4 km to the pool and the same way back. How far is that? Draw it first. → 6.8 km
@@ -292,6 +294,7 @@
   3. Badir's mistake: his rectangle is 260 long, much longer than 206. → “His floor is too big. The zero in 206 means: no tens.”
   4. Two rectangles, 3 by 52 and 4 by 52, slide together into one of 7 by 52. → “Both are 52 long, so push them together. 3 and 4 make 7. It is 7 times 52.”
   5. Four pieces, 60 × 20, 60 × 4, 3 × 20 and 3 × 4, slide together into 63 by 24. → “Now go backwards. 60 and 3 make 63, and 20 and 4 make 24. So it was 63 times 24.”
+  6. Extra worked practice: 18 × 7 + 18 × 3. Two rectangles share the side 18; combine the other sides into ten. → “Both pieces are 18 long. Join seven and three to make ten. So 18 times 7 plus 18 times 3 is 18 times 10, or 180.”
 - **Try:** 104 × 23 = ? → 2,000 + 300 + 80 + 12 = 2,392
 - **Fresh:** 36 × 12 = ? → 300 + 60 + 60 + 12 = 432
 - **Another day:** 215 × 14 = ? Draw the rectangle. → 3,010
