@@ -36,8 +36,8 @@ function crNorm(s){
 function crBall(p,cx,cy,r,kind){
  const fill=kind==='a'?CS.url(p+'ballA'):CS.url(p+'ballB');
  const hi=kind==='a'?'#fff9db':'#e8fcff';
- return '<circle cx="'+cx.toFixed(1)+'" cy="'+(cy+1.2).toFixed(1)+'" r="'+r.toFixed(1)+'" fill="#06121d" opacity=".45"/>'+
-  '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+fill+'" stroke="'+hi+'" stroke-width="1"/>'+
+ return '<circle cx="'+cx.toFixed(1)+'" cy="'+(cy+1.1).toFixed(1)+'" r="'+r.toFixed(1)+'" fill="#06121d" opacity=".45"/>'+
+  '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+fill+'" stroke="'+hi+'" stroke-width=".95"/>'+
   '<circle cx="'+(cx-r*.32).toFixed(1)+'" cy="'+(cy-r*.32).toFixed(1)+'" r="'+(r*.26).toFixed(1)+'" fill="#fff" opacity=".65"/>';
 }
 
@@ -50,7 +50,7 @@ function crGrid(count,bx,by,bw,bh){
   const cell=Math.min(bw/c,bh/rows);
   if(cell>best.cell)best={c,r:rows,cell};
  }
- const rad=Math.max(4,Math.min(12.5,best.cell*0.38));
+ const rad=Math.max(3.8,Math.min(12.5,best.cell*0.38));
  for(let i=0;i<count;i++){
   const col=i%best.c,row=Math.floor(i/best.c);
   pts.push({x:bx+(col+.5)*(bw/best.c),y:by+(row+.5)*(bh/best.r)});
@@ -58,23 +58,25 @@ function crGrid(count,bx,by,bw,bh){
  return {pts,r:rad};
 }
 
+// Large, crisp pills (>= 21-23 SVG px -> >= 12.6-13.8 CSS px on 360px phone!)
 function crPill(cx,cy,text,opts={}){
  const raw=String(text??'');
  if(!raw)return '';
- const fs=opts.fs||15;
- const w=Math.max(opts.minW||48,Math.min(opts.maxW||240,raw.length*fs*0.58+20));
- const h=opts.h||28;
- const x=Math.max(12,Math.min(548-w,cx-w/2));
- const y=cy-h/2;
+ const fs=opts.fs||21;
+ const maxW=opts.maxW||268;
+ const minW=opts.minW||64;
+ const w=Math.max(minW,Math.min(maxW,raw.length*fs*0.56+24));
+ const h=opts.h||34;
+ const x=Math.max(10,Math.min(550-w,cx-w/2));
+ const y=Math.max(4,Math.min(296-h,cy-h/2));
  const fill=opts.bad?'#3a1919':opts.lit?'#0f352f':'#0c2233';
  const stroke=opts.bad?'#ff8673':opts.lit?'#7ef4c8':opts.accent||'#8cc8dc';
  const ink=opts.bad?'#ffd4cc':opts.lit?'#dcfff2':'#eef9fa';
- const fitFs=raw.length*fs*0.58+14>w?Math.max(10.5,(w-14)/(raw.length*0.58)):fs;
- return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h+'" rx="8" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(opts.lit||opts.bad?2:1.3)+'"/>'+
-  CB.type(x+w/2,y+h*.69,cEsc(raw),fitFs,ink);
+ const fitFs=raw.length*fs*0.56+16>w?Math.max(15,(w-16)/(raw.length*0.56)):fs;
+ return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h+'" rx="9" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(opts.lit||opts.bad?2.1:1.5)+'"/>'+
+  CB.type(x+w/2,y+h*.70,cEsc(raw),fitFs,ink);
 }
 
-// Draw a crate containing `each` balls inside rect (x,y,w,h)
 function drawCrateBox(p,x,y,w,h,each,lit){
  const g=crGrid(each,x+6,y+6,w-12,h-12);
  const balls=g.pts.map(pt=>crBall(p,pt.x,pt.y,g.r,'b')).join('');
@@ -84,46 +86,67 @@ function drawCrateBox(p,x,y,w,h,each,lit){
   balls+emptyMark;
 }
 
-// Draw a drawstring bag containing `perBag` balls (first `loose` gold, remaining `boxes` blue) inside rect (x,y,w,h)
+function drawBagShell(p,x,y,w,h){
+ return '<path d="M'+(x+w*.28).toFixed(1)+' '+(y+9).toFixed(1)+'L'+(x+w*.20).toFixed(1)+' '+y.toFixed(1)+'H'+(x+w*.80).toFixed(1)+'L'+(x+w*.72).toFixed(1)+' '+(y+9).toFixed(1)+'Z" fill="#2b5a63" stroke="#9adbf0" stroke-width="1.2"/>'+
+  '<rect x="'+x.toFixed(1)+'" y="'+(y+8).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(h-8).toFixed(1)+'" rx="11" fill="'+CS.url(p+'bag')+'" stroke="#7ef4c8" stroke-width="1.6"/>'+
+  '<path d="M'+(x+w*.26).toFixed(1)+' '+(y+10).toFixed(1)+'H'+(x+w*.74).toFixed(1)+'" stroke="#f3ae5b" stroke-width="2" stroke-linecap="round"/>';
+}
+
 function drawBagBox(p,x,y,w,h,loose,boxes){
  const total=loose+boxes;
- const g=crGrid(total,x+6,y+14,w-12,h-18);
+ const g=crGrid(total,x+6,y+13,w-12,h-17);
  const balls=g.pts.map((pt,i)=>crBall(p,pt.x,pt.y,g.r,i<loose?'a':'b')).join('');
  const emptyMark=total===0?'<circle cx="'+(x+w/2).toFixed(1)+'" cy="'+(y+h/2+4).toFixed(1)+'" r="5" fill="none" stroke="#85c4d6" stroke-width="1.4" stroke-dasharray="3 2"/>':'';
- return '<path d="M'+(x+w*.28).toFixed(1)+' '+(y+10).toFixed(1)+'L'+(x+w*.20).toFixed(1)+' '+y.toFixed(1)+'H'+(x+w*.80).toFixed(1)+'L'+(x+w*.72).toFixed(1)+' '+(y+10).toFixed(1)+'Z" fill="#2b5a63" stroke="#9adbf0" stroke-width="1.2"/>'+
-  '<rect x="'+x.toFixed(1)+'" y="'+(y+9).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(h-9).toFixed(1)+'" rx="12" fill="'+CS.url(p+'bag')+'" stroke="#7ef4c8" stroke-width="1.6"/>'+
-  '<path d="M'+(x+w*.26).toFixed(1)+' '+(y+11).toFixed(1)+'H'+(x+w*.74).toFixed(1)+'" stroke="#f3ae5b" stroke-width="2" stroke-linecap="round"/>'+
-  balls+emptyMark;
+ return drawBagShell(p,x,y,w,h)+balls+emptyMark;
+}
+
+function bagLayout(d){
+ const rPanelX=278,rPanelW=270;
+ const nBags=d.bagCount;
+ const bCols=nBags<=2?Math.max(1,nBags):nBags<=4?2:Math.ceil(nBags/2);
+ const bRows=nBags<=2?1:2;
+ const bagAreaX=rPanelX+12,bagAreaY=104,bagAreaW=rPanelW-24,bagAreaH=122;
+ const bgGapX=8,bgGapY=8;
+ const bgW=(bagAreaW-bgGapX*(bCols-1))/bCols;
+ const bgH=(bagAreaH-bgGapY*(bRows-1))/bRows;
+ const rects=[];
+ for(let i=0;i<nBags;i++){
+  const c=i%bCols,r=Math.floor(i/bCols);
+  rects.push({x:bagAreaX+c*(bgW+bgGapX),y:bagAreaY+r*(bgH+bgGapY),w:bgW,h:bgH});
+ }
+ // Staging group at top of right panel (y=58..88) where loose gold + boxes blue merge into ONE group of (loose+boxes)
+ const stageCx=rPanelX+rPanelW/2,stageCy=82;
+ return {rPanelX,rPanelW,rects,stageCx,stageCy};
 }
 
 function drawCrBack(p,s){
  const d=crNorm(s);
  const hasWrong=d.wrong>0;
+ const bl=bagLayout(d);
 
  // ==================== LAYER 1: SINGLE-STORY VIEW (scene & counted) ====================
  const exprBase=d.loose+' + '+d.boxes+' × '+d.each;
  const exprFull=exprBase+' = '+d.total;
 
  const topExprScene=CS.group('exprScene',
-  crPill(280,40,exprBase,{fs:18,h:32,minW:140,accent:'#8cc8dc'}),
+  crPill(280,32,exprBase,{fs:23,h:36,minW:168,accent:'#8cc8dc'}),
   'style="opacity:1"');
 
- // Highlight pill on `boxes × each` during count
  const prodBadge=CS.group('prodBadge',
-  crPill(hasWrong?244:346,246,d.boxes+' × '+d.each+' = '+d.prod,{fs:15,h:28,minW:106,lit:true}),
+  crPill(hasWrong?258:354,254,d.boxes+' × '+d.each+' = '+d.prod,{fs:21,h:34,minW:132,lit:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  const looseBadge=CS.group('looseBadge',
-  crPill(hasWrong?88:116,246,'+ '+d.loose,{fs:15,h:28,minW:56,accent:'#f3ae5b'}),
+  crPill(hasWrong?80:112,254,'+ '+d.loose,{fs:21,h:34,minW:68,accent:'#f3ae5b'}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  const totalExpr=CS.group('exprCounted',
-  crPill(hasWrong?206:280,40,exprFull,{fs:18,h:32,minW:170,lit:true}),
+  crPill(hasWrong?206:280,32,exprFull,{fs:23,h:36,minW:208,lit:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  // Loose balls zone on the left
- const looseX=hasWrong?34:46,looseW=hasWrong?108:138,zoneY=88,zoneH=124;
- const looseG=crGrid(d.loose,looseX+10,zoneY+14,looseW-20,zoneH-28);
+ const looseX=hasWrong?24:42,looseW=hasWrong?110:142,zoneY=82,zoneH=132;
+ const looseG=crGrid(d.loose,looseX+10,zoneY+12,looseW-20,zoneH-24);
  const looseBallsSvg=d.loose>0
   ?looseG.pts.map(pt=>crBall(p,pt.x,pt.y,Math.min(14,looseG.r),'a')).join('')
   :'<circle cx="'+(looseX+looseW/2)+'" cy="'+(zoneY+zoneH/2)+'" r="6" fill="none" stroke="#85c4d6" stroke-width="1.5" stroke-dasharray="3 2"/>';
@@ -133,13 +156,13 @@ function drawCrBack(p,s){
   'style="opacity:1;transform-box:fill-box;transform-origin:center"');
 
  // Crates zone in the middle/right
- const crX=hasWrong?158:206,crW=hasWrong?224:316;
+ const crX=hasWrong?150:202,crW=hasWrong?226:322;
  const nB=Math.max(1,d.boxes);
  const cGap=nB>4?6:10;
  const bw=d.boxes>0?Math.min(96,(crW-cGap*(nB-1))/nB):0;
  const totalBW=d.boxes*bw+Math.max(0,d.boxes-1)*cGap;
  const startBX=crX+(crW-totalBW)/2;
- const bh=Math.min(104,zoneH-16);
+ const bh=Math.min(108,zoneH-16);
  const by=zoneY+(zoneH-bh)/2;
 
  const crateGlow=CS.group('crateGlow',
@@ -153,77 +176,89 @@ function drawCrBack(p,s){
   :'<rect x="'+(crX+crW/2-34)+'" y="'+(zoneY+zoneH/2-26)+'" width="68" height="52" rx="10" fill="#0d2233" stroke="#85c4d6" stroke-dasharray="4 3"/><circle cx="'+(crX+crW/2)+'" cy="'+(zoneY+zoneH/2)+'" r="5" fill="none" stroke="#85c4d6" stroke-dasharray="3 2"/>';
  const cratesGroup=CS.group('cratesZone',crateGlow+cratesInner,'style="opacity:1"');
 
- // Wrong-answer comparison card (shown only when wrong > 0 in counted state!)
+ // Wrong-answer comparison card (shown only when wrong > 0 in counted state)
  let wrongCard='';
  if(hasWrong){
-  // Mini mismatched picture showing (loose+boxes) grouped × each, crossed out!
-  const wx=402,wy=82,ww=136,wh=164;
+  const wx=394,wy=74,ww=148,wh=182;
   const miniN=Math.min(4,Math.max(1,d.bagCount));
   const mCols=miniN<=2?miniN:2,mRows=Math.ceil(miniN/mCols);
-  const mw=(ww-24-(mCols-1)*6)/mCols,mh=(84-(mRows-1)*6)/mRows;
+  const mw=(ww-22-(mCols-1)*6)/mCols,mh=(94-(mRows-1)*6)/mRows;
   const miniBags=Array.from({length:miniN},(_,i)=>{
    const c=i%mCols,r=Math.floor(i/mCols);
-   const mx=wx+12+c*(mw+6),my=wy+56+r*(mh+6);
+   const mx=wx+11+c*(mw+6),my=wy+62+r*(mh+6);
    return drawBagBox(p,mx,my,mw,mh,d.loose,d.boxes);
   }).join('');
   wrongCard=CS.group('wrongCard',
    '<rect x="'+wx+'" y="'+wy+'" width="'+ww+'" height="'+wh+'" rx="12" fill="#2b1417" fill-opacity=".86" stroke="#ff8673" stroke-width="1.8" stroke-dasharray="5 3"/>'+
-   crPill(wx+ww/2,wy+24,d.wrong+' ✕',{fs:16,h:28,minW:72,bad:true})+
+   crPill(wx+ww/2,wy+28,d.wrong+' ✕',{fs:22,h:34,minW:86,bad:true})+
    miniBags+
-   '<path d="M'+(wx+14)+' '+(wy+52)+'L'+(wx+ww-14)+' '+(wy+wh-12)+'M'+(wx+ww-14)+' '+(wy+52)+'L'+(wx+14)+' '+(wy+wh-12)+'" stroke="#ff7a66" stroke-width="3.2" stroke-linecap="round" opacity=".82"/>',
+   '<path d="M'+(wx+14)+' '+(wy+56)+'L'+(wx+ww-14)+' '+(wy+wh-12)+'M'+(wx+ww-14)+' '+(wy+56)+'L'+(wx+14)+' '+(wy+wh-12)+'" stroke="#ff7a66" stroke-width="3.2" stroke-linecap="round" opacity=".82"/>',
    'style="opacity:0;transform-box:fill-box;transform-origin:center"');
  }
 
  const singleView=CS.group('singleView',topExprScene+totalExpr+looseGroup+cratesGroup+prodBadge+looseBadge+wrongCard,'style="opacity:1"');
 
  // ==================== LAYER 2: BAGGED COMPARISON VIEW (2+3×4=14 vs (2+3)×4=20) ====================
- // Left half (x: 20..268): Original 2 + 3 × 4 = 14
- const lPanelX=20,lPanelW=248;
- const lLooseG=crGrid(d.loose,lPanelX+12,110,60,104);
+ // Left panel (x: 12..264, w=252): Original 2 + 3 × 4 = 14
+ const lPanelX=12,lPanelW=252;
+ const lLooseG=crGrid(d.loose,lPanelX+12,102,60,114);
  const lLooseSvg=d.loose>0?lLooseG.pts.map(pt=>crBall(p,pt.x,pt.y,Math.min(11,lLooseG.r),'a')).join(''):'';
- const lCrateAreaX=lPanelX+80,lCrateAreaW=156;
+ const lCrateAreaX=lPanelX+80,lCrateAreaW=160;
  const lGap=5,lBw=d.boxes>0?Math.min(52,(lCrateAreaW-lGap*(Math.max(1,d.boxes)-1))/Math.max(1,d.boxes)):0;
  const lTotW=d.boxes*lBw+Math.max(0,d.boxes-1)*lGap;
  const lStartX=lCrateAreaX+(lCrateAreaW-lTotW)/2;
- const lCratesSvg=Array.from({length:d.boxes},(_,i)=>drawCrateBox(p,lStartX+i*(lBw+lGap),116,lBw,92,d.each,false)).join('');
+ const lCratesSvg=Array.from({length:d.boxes},(_,i)=>drawCrateBox(p,lStartX+i*(lBw+lGap),108,lBw,102,d.each,false)).join('');
 
  const leftCompare=CS.group('bagLeft',
-  '<rect x="'+lPanelX+'" y="22" width="'+lPanelW+'" height="256" rx="14" fill="#0d2233" fill-opacity=".62" stroke="#85bcd0" stroke-opacity=".45" stroke-width="1.5"/>'+
-  crPill(lPanelX+lPanelW/2,52,exprBase,{fs:15.5,h:28,minW:120,accent:'#8cc8dc'})+
-  '<rect x="'+(lPanelX+10)+'" y="102" width="64" height="118" rx="9" fill="#0a1c2a" stroke="#f3ae5b" stroke-opacity=".5"/>'+
+  '<rect x="'+lPanelX+'" y="14" width="'+lPanelW+'" height="272" rx="14" fill="#0d2233" fill-opacity=".62" stroke="#85bcd0" stroke-opacity=".45" stroke-width="1.5"/>'+
+  crPill(lPanelX+lPanelW/2,44,exprBase,{fs:21,h:34,minW:140,maxW:236,accent:'#8cc8dc'})+
+  '<rect x="'+(lPanelX+10)+'" y="96" width="64" height="126" rx="9" fill="#0a1c2a" stroke="#f3ae5b" stroke-opacity=".5"/>'+
   lLooseSvg+lCratesSvg+
-  crPill(lPanelX+lPanelW/2,248,'= '+d.total,{fs:16.5,h:30,minW:76,accent:'#8cc8dc'}),
+  crPill(lPanelX+lPanelW/2,256,'= '+d.total,{fs:23,h:36,minW:94,accent:'#8cc8dc'}),
   'style="opacity:0"');
 
- // Right half (x: 292..540): Fence parentheses (2 + 3) × 4 = 20 -> `each` bags of `loose + boxes`
- const rPanelX=292,rPanelW=248;
+ // Right panel (x: 278..548, w=270): First visibly combines loose gold + boxes blue into ONE group of (loose+boxes),
+ // then drops that combined group into each of the `each` bags one by one!
+ const {rPanelX,rPanelW,rects,stageCx,stageCy}=bl;
  const fenceExpr='('+d.loose+' + '+d.boxes+') × '+d.each;
- const nBags=d.bagCount;
- const bCols=nBags<=2?Math.max(1,nBags):nBags<=4?2:Math.ceil(nBags/2);
- const bRows=nBags<=2?1:2;
- const bagAreaX=rPanelX+14,bagAreaY=96,bagAreaW=rPanelW-28,bagAreaH=126;
- const bgGapX=8,bgGapY=8;
- const bgW=(bagAreaW-bgGapX*(bCols-1))/bCols;
- const bgH=(bagAreaH-bgGapY*(bRows-1))/bRows;
- const bagsSvg=nBags>0
-  ?Array.from({length:nBags},(_,i)=>{
-    const c=i%bCols,r=Math.floor(i/bCols);
-    const bx=bagAreaX+c*(bgW+bgGapX),by2=bagAreaY+r*(bgH+bgGapY);
-    return CS.group('bag'+i,drawBagBox(p,bx,by2,bgW,bgH,d.loose,d.boxes),'style="opacity:0;transform-box:fill-box;transform-origin:center"');
+
+ // Staging regrouping box (visible during phase 1 as loose & boxes merge into ONE group of `perBag`, then fades into bags!)
+ const stgLoosePts=crGrid(d.loose,stageCx-88,stageCy-14,76,28);
+ const stgBoxesPts=crGrid(d.boxes,stageCx+12,stageCy-14,76,28);
+ const stgGold=CS.group('stgGold',
+  stgLoosePts.pts.map(pt=>crBall(p,pt.x,pt.y,Math.min(8.5,stgLoosePts.r),'a')).join(''),
+  'style="opacity:0;transform-box:fill-box;transform-origin:center"');
+ const stgBlue=CS.group('stgBlue',
+  stgBoxesPts.pts.map(pt=>crBall(p,pt.x,pt.y,Math.min(8.5,stgBoxesPts.r),'b')).join(''),
+  'style="opacity:0;transform-box:fill-box;transform-origin:center"');
+ const stgFrame=CS.group('stgFrame',
+  '<rect x="'+(stageCx-96)+'" y="'+(stageCy-16)+'" width="192" height="32" rx="10" fill="#0f352f" fill-opacity=".85" stroke="#7ef4c8" stroke-width="2" stroke-dasharray="5 3"/>'+
+  CB.type(stageCx,stageCy+6,'+',18,'#7ef4c8'),
+  'style="opacity:0;transform-box:fill-box;transform-origin:center"');
+
+ // Each bag has two separate animated parts: empty bag shell + balls group that drops down from the staging group!
+ const bagsSvg=rects.length>0
+  ?rects.map((r,i)=>{
+    const total=d.loose+d.boxes;
+    const g=crGrid(total,r.x+6,r.y+13,r.w-12,r.h-17);
+    const balls=g.pts.map((pt,j)=>crBall(p,pt.x,pt.y,g.r,j<d.loose?'a':'b')).join('');
+    const emptyMark=total===0?'<circle cx="'+(r.x+r.w/2).toFixed(1)+'" cy="'+(r.y+r.h/2+4).toFixed(1)+'" r="5" fill="none" stroke="#85c4d6" stroke-width="1.4" stroke-dasharray="3 2"/>':'';
+    return CS.group('bagShell'+i,drawBagShell(p,r.x,r.y,r.w,r.h)+emptyMark,'style="opacity:0;transform-box:fill-box;transform-origin:center"')+
+     CS.group('bagBalls'+i,balls,'style="opacity:0;transform-box:fill-box;transform-origin:center"');
    }).join('')
   :'<circle cx="'+(rPanelX+rPanelW/2)+'" cy="158" r="7" fill="none" stroke="#85c4d6" stroke-dasharray="3 2"/>';
 
  const rightFence=CS.group('bagFence',
-  crPill(rPanelX+rPanelW/2,52,fenceExpr,{fs:15.5,h:28,minW:132,lit:true}),
+  crPill(rPanelX+rPanelW/2,44,fenceExpr,{fs:21,h:34,minW:162,maxW:252,lit:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  const rightTotal=CS.group('bagTotal',
-  crPill(rPanelX+rPanelW/2,248,'= '+d.bagTotal,{fs:16.5,h:30,minW:76,lit:true}),
+  crPill(rPanelX+rPanelW/2,256,'= '+d.bagTotal,{fs:23,h:36,minW:94,lit:true}),
   'style="opacity:0;transform-box:fill-box;transform-origin:center"');
 
  const rightCompare=CS.group('bagRight',
-  '<rect x="'+rPanelX+'" y="22" width="'+rPanelW+'" height="256" rx="14" fill="#0d2233" fill-opacity=".62" stroke="#7ef4c8" stroke-opacity=".55" stroke-width="1.8"/>'+
-  rightFence+bagsSvg+rightTotal,
+  '<rect x="'+rPanelX+'" y="14" width="'+rPanelW+'" height="272" rx="14" fill="#0d2233" fill-opacity=".62" stroke="#7ef4c8" stroke-opacity=".55" stroke-width="1.8"/>'+
+  rightFence+bagsSvg+stgFrame+stgGold+stgBlue+rightTotal,
   'style="opacity:0"');
 
  return CB.board(p)+crDefs(p)+singleView+leftCompare+rightCompare;
@@ -248,16 +283,19 @@ function applyCrState(L,s,stateName){
  CS.opacity(L,'bagRight',isBagged?1:0);
  CS.opacity(L,'bagFence',isBagged?1:0);CS.scale(L,'bagFence','scale(1)');
  CS.opacity(L,'bagTotal',isBagged?1:0);CS.scale(L,'bagTotal','scale(1)');
+ CS.opacity(L,'stgFrame',0);CS.scale(L,'stgFrame','scale(1)');
+ CS.opacity(L,'stgGold',0);CS.scale(L,'stgGold','translate(0px,0px)');
+ CS.opacity(L,'stgBlue',0);CS.scale(L,'stgBlue','translate(0px,0px)');
  for(let i=0;i<d.bagCount;i++){
-  if(CS.find(L,'bag'+i)){CS.opacity(L,'bag'+i,isBagged?1:0);CS.scale(L,'bag'+i,'scale(1)')}
+  if(CS.find(L,'bagShell'+i)){CS.opacity(L,'bagShell'+i,isBagged?1:0);CS.scale(L,'bagShell'+i,'scale(1)')}
+  if(CS.find(L,'bagBalls'+i)){CS.opacity(L,'bagBalls'+i,isBagged?1:0);CS.scale(L,'bagBalls'+i,'translate(0px,0px)')}
  }
 }
 
-const CR_COUNT_MS=5400,CR_BAGS_MS=5200;
+const CR_COUNT_MS=5400,CR_BAGS_MS=5800;
 
 function playCount(L,s){
  const d=crNorm(s),moves=[];
- // Phase 1 (0.06..0.44): crates light up and pulse one by one, prodBadge appears
  moves.push(CS.key(L,'crateGlow',cTimed([[0,{opacity:0}],[.06,{opacity:0}],[.14,{opacity:1}],[1,{opacity:1}]]),0,CR_COUNT_MS));
  for(let i=0;i<d.boxes;i++){
   const t0=0.12+(i/Math.max(1,d.boxes))*0.24;
@@ -276,7 +314,6 @@ function playCount(L,s){
   [1,{opacity:1,transform:'scale(1)'}]
  ]),0,CR_COUNT_MS));
 
- // Phase 2 (0.48..0.72): loose balls pulse and join, full expression + total locks in
  moves.push(CS.key(L,'looseZone',cTimed([
   [0,{transform:'scale(1)'}],
   [.48,{transform:'scale(1)'}],
@@ -298,7 +335,6 @@ function playCount(L,s){
   [1,{opacity:1,transform:'scale(1)'}]
  ]),0,CR_COUNT_MS));
 
- // Phase 3 (0.76..0.92): crossed-out wrong card appears if wrong > 0
  if(CS.find(L,'wrongCard')){
   moves.push(CS.key(L,'wrongCard',cTimed([
    [0,{opacity:0,transform:'scale(0.88)'}],
@@ -311,35 +347,73 @@ function playCount(L,s){
 }
 
 function playBags(L,s){
- const d=crNorm(s),moves=[];
- // Transition from single scene to side-by-side comparison
- moves.push(CS.key(L,'singleView',cTimed([[0,{opacity:1}],[.08,{opacity:1}],[.20,{opacity:0}],[1,{opacity:0}]]),0,CR_BAGS_MS));
- moves.push(CS.key(L,'bagLeft',cTimed([[0,{opacity:0}],[.14,{opacity:0}],[.28,{opacity:1}],[1,{opacity:1}]]),0,CR_BAGS_MS));
- moves.push(CS.key(L,'bagRight',cTimed([[0,{opacity:0}],[.30,{opacity:0}],[.40,{opacity:1}],[1,{opacity:1}]]),0,CR_BAGS_MS));
- // Parentheses fence pops in on right
+ const d=crNorm(s),bl=bagLayout(d),moves=[];
+ // Phase 1 (0.00..0.16): slide into side-by-side panels
+ moves.push(CS.key(L,'singleView',cTimed([[0,{opacity:1}],[.05,{opacity:1}],[.14,{opacity:0}],[1,{opacity:0}]]),0,CR_BAGS_MS));
+ moves.push(CS.key(L,'bagLeft',cTimed([[0,{opacity:0}],[.08,{opacity:0}],[.18,{opacity:1}],[1,{opacity:1}]]),0,CR_BAGS_MS));
+ moves.push(CS.key(L,'bagRight',cTimed([[0,{opacity:0}],[.12,{opacity:0}],[.20,{opacity:1}],[1,{opacity:1}]]),0,CR_BAGS_MS));
+
+ // Phase 2 (0.18..0.44): visibly combine `loose` gold + `boxes` blue inside the parentheses fence -> ONE group of (loose+boxes)!
  moves.push(CS.key(L,'bagFence',cTimed([
-  [0,{opacity:0,transform:'scale(0.82)'}],
-  [.34,{opacity:0,transform:'scale(0.82)'}],
-  [.44,{opacity:1,transform:'scale(1.08)'}],
-  [.50,{opacity:1,transform:'scale(1)'}],
+  [0,{opacity:0,transform:'scale(0.85)'}],
+  [.16,{opacity:0,transform:'scale(0.85)'}],
+  [.26,{opacity:1,transform:'scale(1.07)'}],
+  [.32,{opacity:1,transform:'scale(1)'}],
   [1,{opacity:1,transform:'scale(1)'}]
  ]),0,CR_BAGS_MS));
- // Bags pack themselves one by one
- for(let i=0;i<d.bagCount;i++){
-  const t0=0.48+(i/Math.max(1,d.bagCount))*0.30;
-  const t1=Math.min(0.86,t0+0.10);
-  moves.push(CS.key(L,'bag'+i,cTimed([
-   [0,{opacity:0,transform:'scale(0.75)'}],
-   [t0,{opacity:0,transform:'scale(0.75)'}],
-   [t1,{opacity:1,transform:'scale(1)'}],
+ moves.push(CS.key(L,'stgFrame',cTimed([
+  [0,{opacity:0,transform:'scale(0.9)'}],
+  [.20,{opacity:0,transform:'scale(0.9)'}],
+  [.28,{opacity:1,transform:'scale(1)'}],
+  [.80,{opacity:1,transform:'scale(1)'}],
+  [.88,{opacity:0,transform:'scale(0.9)'}],
+  [1,{opacity:0,transform:'scale(0.9)'}]
+ ]),0,CR_BAGS_MS));
+ moves.push(CS.key(L,'stgGold',cTimed([
+  [0,{opacity:0,transform:'translate(-26px,0px)'}],
+  [.20,{opacity:0,transform:'translate(-26px,0px)'}],
+  [.32,{opacity:1,transform:'translate(16px,0px)'}],
+  [.80,{opacity:1,transform:'translate(16px,0px)'}],
+  [.88,{opacity:0,transform:'translate(16px,0px)'}],
+  [1,{opacity:0,transform:'translate(16px,0px)'}]
+ ]),0,CR_BAGS_MS));
+ moves.push(CS.key(L,'stgBlue',cTimed([
+  [0,{opacity:0,transform:'translate(26px,0px)'}],
+  [.20,{opacity:0,transform:'translate(26px,0px)'}],
+  [.32,{opacity:1,transform:'translate(-16px,0px)'}],
+  [.80,{opacity:1,transform:'translate(-16px,0px)'}],
+  [.88,{opacity:0,transform:'translate(-16px,0px)'}],
+  [1,{opacity:0,transform:'translate(-16px,0px)'}]
+ ]),0,CR_BAGS_MS));
+
+ // Phase 3 (0.38..0.86): empty bags appear, then the combined group drops visibly from the staging group into each bag!
+ for(let i=0;i<bl.rects.length;i++){
+  const r=bl.rects[i];
+  const t0=0.38+(i/Math.max(1,bl.rects.length))*0.34;
+  const tDrop=Math.min(0.84,t0+0.06);
+  const tEnd=Math.min(0.88,tDrop+0.12);
+  const dx=(bl.stageCx-(r.x+r.w/2)).toFixed(1);
+  const dy=(bl.stageCy-(r.y+r.h/2)).toFixed(1);
+  moves.push(CS.key(L,'bagShell'+i,cTimed([
+   [0,{opacity:0,transform:'scale(0.85)'}],
+   [t0,{opacity:0,transform:'scale(0.85)'}],
+   [tDrop,{opacity:1,transform:'scale(1)'}],
    [1,{opacity:1,transform:'scale(1)'}]
   ]),0,CR_BAGS_MS));
+  moves.push(CS.key(L,'bagBalls'+i,cTimed([
+   [0,{opacity:0,transform:'translate('+dx+'px,'+dy+'px)'}],
+   [tDrop,{opacity:0,transform:'translate('+dx+'px,'+dy+'px)'}],
+   [tDrop+0.02,{opacity:1,transform:'translate('+dx+'px,'+dy+'px)'}],
+   [tEnd,{opacity:1,transform:'translate(0px,0px)'}],
+   [1,{opacity:1,transform:'translate(0px,0px)'}]
+  ]),0,CR_BAGS_MS));
  }
- // Total locks in on right
+
+ // Phase 4 (0.86..0.95): total locks in cleanly
  moves.push(CS.key(L,'bagTotal',cTimed([
   [0,{opacity:0,transform:'scale(0.85)'}],
-  [.82,{opacity:0,transform:'scale(0.85)'}],
-  [.92,{opacity:1,transform:'scale(1)'}],
+  [.84,{opacity:0,transform:'scale(0.85)'}],
+  [.94,{opacity:1,transform:'scale(1)'}],
   [1,{opacity:1,transform:'scale(1)'}]
  ]),0,CR_BAGS_MS));
  return moves;
@@ -354,7 +428,7 @@ scene('crates',{
  things:['boxes'],
  draw:(L,s)=>{
   const hasWrong=Number(s.wrong)>0;
-  const box=hasWrong?[270,84,228,132]:[364,84,320,132];
+  const box=hasWrong?[263,80,232,138]:[363,80,326,138];
   return L.full('<g stroke="none">'+drawCrBack(CP,s)+'</g>')+
    L.piece('boxes',CB.svg('<rect width="'+box[2]+'" height="'+box[3]+'" fill="none"/>','0 0 '+box[2]+' '+box[3]),box,{tap:'The boxes',also:'disabled'});
  },
