@@ -66,15 +66,15 @@ function seedZoomSvg(ps,p){
  );
  // Tiny dry dormant embryo speck at bottom (never green, never sprouting!)
  const embryo='<ellipse cx="0" cy="34" rx="5.5" ry="8" fill="#c2a463" stroke="#7a5e24" stroke-width="1.2"/>';
- const starchLabel=G(ps,P+'lbl','<rect x="-42" y="54" width="84" height="24" rx="7" fill="#fffaf0" stroke="#8a6c34" stroke-width="1.8"/><text x="0" y="71" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui,sans-serif" fill="#3a2a12">starch</text>');
+ const starchLabel=G(ps,P+'lbl','<rect x="-54" y="54" width="108" height="32" rx="8" fill="#fffaf0" stroke="#8a6c34" stroke-width="2"/><text x="0" y="77" text-anchor="middle" font-size="21" font-weight="800" font-family="system-ui,sans-serif" fill="#3a2a12">starch</text>');
  return G(ps,P+'zoom',
   // Callout line connecting jar mouth to magnifier
   '<path d="M148 124L266 78" stroke="#f5e3ad" stroke-width="2.5" stroke-dasharray="6 5" opacity=".85"/>'+
   '<circle cx="348" cy="148" r="96" fill="'+U(p,'glens')+'" stroke="#7d582b" stroke-width="5"/>'+
   '<circle cx="348" cy="148" r="88" fill="none" stroke="#fff9e6" stroke-width="2" opacity=".7"/>'+
   '<g transform="translate(348 142)">'+embryo+leftHalf+rightHalf+starchLabel+'</g>'+
-  // Subtle age badge matching approved lesson ("over three thousand years old")
-  '<rect x="444" y="18" width="96" height="32" rx="8" fill="#fffaf0" stroke="#8a6c34" stroke-width="2"/><text x="492" y="39" text-anchor="middle" font-size="15" font-weight="800" font-family="system-ui,sans-serif" fill="#3a2a12">3000+ yr</text>'
+  // Subtle age badge matching approved lesson ("over three thousand years old"), >=12 CSS px at 360px
+  '<rect x="418" y="14" width="126" height="38" rx="9" fill="#fffaf0" stroke="#8a6c34" stroke-width="2"/><text x="481" y="40" text-anchor="middle" font-size="21" font-weight="800" font-family="system-ui,sans-serif" fill="#3a2a12">3000+ yr</text>'
  );
 }
 
