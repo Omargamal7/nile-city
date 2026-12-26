@@ -67,15 +67,16 @@ lesson({id:'ss04',order:206,subject:'ss',title:'Who planted the wild reeds?',lab
    await L.play('en-ss04WildYes');L.show('shield',1)
    await L.choose('safe',L.buttons({save:'To keep rare animals and plants safe',hunt:'To give hunters a place',farm:'To grow more food'},'one'),'save',{ask:'en-ss04SafeQ',wrong:'en-ss04SafeNo'})
    await L.play('en-ss04Done')
-   L.next(L.data.run.wrong?'One more '+icon('next',19):'The school question '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
+   L.next(L.data.run.wrong?'One more '+icon('next',19):'Practice in Habitat Keeper '+icon('next',19),()=>L.data.run.wrong?L.to('fresh'):L.finish())
   },
   async fresh(L){
    L.screen(4,stage(L));L.show('farm',1);L.show('wild',1)
    await L.choose('field',L.buttons({no:'No, a farmer planted them',yes:'Yes, all plants are wild'},'one'),'no',{ask:'en-ss04Fresh',wrong:'en-ss04FreshNo'})
    await L.play('en-ss04FreshYes')
-   L.next('The school question '+icon('next',19),()=>L.finish())
+   L.next('Practice in Habitat Keeper '+icon('next',19),()=>L.finish())
   }
  },
+ games:[{game:'egypt',items:['ss04-wild-bank','ss04-papyrus-paper','ss04-reed-mat','ss04-reserve-protect'],label:'Nile Habitat Keeper'}],
  school:[
   {page:6,lines:['السؤال السابع : ما المقصود بالمصطلحات التالية :','١- النبات الطبيعي .'],hear:'ar-ss04Ask',mean:'en-ss04Means',intro:'en-ss04Strips',
    strips:[['هو الذي ينمو تلقائياً','it grows on its own','ar-ss04A'],['دون تدخل الإنسان','without human help','ar-ss04B']],
