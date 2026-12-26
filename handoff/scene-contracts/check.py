@@ -97,6 +97,16 @@ def base(p):
 def on(p):
     """Its first scene is merged, so the rest is drawn in batches."""
     return SC[REG['packages'][p]['first']]['status']=='done'
+ACTIVE_REVIEWERS={'Dot','Gemini','Helium','GPT-6.2'}
+# Only these already-merged pilots can use their historical Claude/Duet gates.
+HISTORICAL_FIRST={
+    'bars':{'Claude','Dot'},'water-cycle':{'Claude','Duet'},
+    'seed-cups':{'Claude','Dot'},'columns-minus':{'Claude','Duet'},
+    'area-cut':{'Claude','Duet'},'arm-muscles':{'Claude','Dot'},
+}
+TWO_REVIEWER_BATCHES={'seeds','life','numbers','areas','lines'}
+def historical(n):
+    return HISTORICAL_FIRST.get(n,set()) if SC[n]['status']=='done' else set()
 def allocation():
     """Who draws what, and who reviews it: framework.md, "The rules that nobody skips"."""
     given=[p for a in REG['animators'].values() for p in a['packages']];need(sorted(given)==sorted(p for p in REG['packages'] if p!='pilot'),'animators must hold each package once')
@@ -106,7 +116,7 @@ def allocation():
         need(n in SC and SC[n]['package']!='pilot','a review of the unknown scene',n)
         if n not in SC:continue
         for r,link in got.items():
-            need(r in ('Claude','Dot','Duet'),n,'is reviewed by somebody who is no reviewer:',r);need(r!=REG['packages'][SC[n]['package']]['owner'],n,'is approved by its own animator')
+            need(r in ACTIVE_REVIEWERS or r in historical(n),n,'is reviewed by somebody who is no active or historical reviewer:',r);need(r!=REG['packages'][SC[n]['package']]['owner'],n,'is approved by its own animator')
             need(re.match(r'https://github\.com/Omargamal7/nile-city/pull/\d+#',link,re.I),n,'the review of',r,'must be the link to it on the pull request')
         need(len(set(got.values()))==len(got),n,'two reviews are the same link')
     for p,q in REG['packages'].items():
@@ -114,17 +124,22 @@ def allocation():
         mine={n:c for n,c in SC.items() if c['package']==p};begun=[n for n,c in mine.items() if c['status']!='ready'];v=q['reviewers']
         need(q.get('first') in mine,p,'has no first scene of its own')
         need(re.fullmatch('scenes/'+p+r'(-[a-z]+)?',q['branch']),p,'has another branch name')
-        need('Claude' in v['first'] and ('Claude' in v['rest'] or (p=='stories' and v['rest']==['Dot'])),p,'must have the designated central reviewer (Dot for Stories continuation, Claude otherwise)')
-        need(len(set(v['first']))==2 and set(v['first'])<={'Claude','Dot','Duet'},p,'needs Claude and one of Dot and Duet for its first scene')
+        first=q['first'];old=historical(first) if first in SC else set()
+        need(q['owner'] in ACTIVE_REVIEWERS,p,'must have an active owner')
+        need(len(v['first'])==len(set(v['first']))==2,p,'first scene needs two distinct reviewers')
+        if old:need(set(v['first'])==old,p,'must preserve historical first-scene reviewers')
+        else:need(set(v['first'])<=ACTIVE_REVIEWERS,p,'first-scene reviewers must be active')
+        nrest=2 if p in TWO_REVIEWER_BATCHES else 1
+        need(len(v['rest'])==len(set(v['rest']))==nrest,p,'needs',nrest,'distinct continuation reviewers')
+        need(set(v['rest'])<=ACTIVE_REVIEWERS,p,'continuation reviewers must be active')
         need(q['owner'] not in v['first']+v['rest'],p,'is reviewed by its own animator')
-        if q['owner'] in ('Dot','Duet'):need({'Dot':'Duet','Duet':'Dot'}[q['owner']] in v['rest'],p,'needs the review of the other one of Dot and Duet')
         for n,c in mine.items():
             need(c['status'] in ('ready','drawing','review','done'),n,'has the unknown status',c['status'])
             if c['status']=='done':need(not reviewed(n),n,'is done without the review of',' and '.join(reviewed(n)))
         if begun:need(re.fullmatch('[0-9a-f]{40}',base(p)),p,'needs a full commit as its base before it begins')
         if on(p):need(sorted(sum(q.get('batches',[]),[]))==sorted(set(mine)-{q['first']}),p,'must have each of its other scenes in one batch');need(all(2<=len(b)<=4 for b in q.get('batches',[])),p,'needs batches of two to four scenes');need('base' in q,p,'needs a base of its own')
         rest=sorted(set(begun)-{q['first']})
-        if rest:need(not reviewed(q['first']),p,'may not go on: its first scene',q['first'],'has no pass from',' and '.join(reviewed(q['first']))+', but these have begun:',rest)
+        if rest:need(on(p) and not reviewed(q['first']),p,'may not go on: its first scene',q['first'],'must pass both reviews and be merged before these begin:',rest)
 def files(p,ref='HEAD'):
     """Did this branch start from the base of its package and change only the scene files of its package?"""
     assert p!='pilot' and p in REG['packages'],'No package '+p
@@ -135,7 +150,7 @@ def files(p,ref='HEAD'):
     changed=out('diff','--name-only','--no-renames',out('merge-base','origin/main',ref)[0],ref)
     for f in changed:
         need(f in ok,f,'is not a file of',p)
-        if f in ok and reviewed(first):need(Path(f).stem==first,f,'is too early: only',first,'until its reviewers have passed it')
+        if f in ok and (not on(p) or reviewed(first)):need(Path(f).stem==first,f,'is too early: only',first,'until both reviewers pass and the pilot is merged')
     print(len(changed),'files changed on',ref+':',', '.join(changed[:30]) or 'none')
 def built(want):
     sys.path.insert(0,str(root/'midterm'));from pilot_build import lesson_folders,lesson_id,SCENES
@@ -177,22 +192,22 @@ def live(i):
     o=LES[i][1];return sorted({s.get('scene',o['scene']) for s in o['steps']})
 def go_on(a):
     """The brief for an animator whose first scene is merged: the rest of the package in batches."""
-    v=REG['animators'][a];P=REG['packages'];ps=[p for p in v['packages'] if on(p)];later=[p for p in v['packages'] if not on(p)];b=base(ps[0])
-    need(len({base(p) for p in ps})==1,a,'must go on with all packages from one base')
-    raw=f"https://github.com/Omargamal7/nile-city/blob/{b}/";here=raw+'handoff/scene-contracts/'
-    also=lambda x:', '.join(x[:-1])+' and '+x[-1] if len(x)>1 else x[0]
+    v=REG['animators'][a];P=REG['packages'];ps=[p for p in v['packages'] if on(p)];later=[p for p in v['packages'] if not on(p)]
+    raw='https://github.com/Omargamal7/nile-city/blob/main/';here=raw+'handoff/scene-contracts/'
+    also=lambda x:', '.join(x[:-1])+' and '+x[-1] if len(x)>1 else (x[0] if x else 'none')
     code=lambda x:also(['`'+n+'`' for n in x]);ls=lambda n:sorted({i for i,_,_ in USES[n]})
     todo=lambda p:[t for t in ([n for n in t if SC[n]['status']!='done'] for t in P[p]['batches']) if t];ps=[p for p in ps if todo(p)]
+    if not ps:return pilot_brief(a,later) if later else f"# {v['tool']} — all packages merged\n\nDo not draw again.\n"+'\n'.join(also_review(a))+'\n'
     missing=lambda i:{s for s in SC if i in ls(s) and SC[s]['status']!='done'}
     who=lambda p:also(P[p]['reviewers']['rest']);links=lambda n:also([f'[{r}]({u})' for r,u in REG['reviews'][n].items()])
     out=[f"# Go on: {v['tool']}"+(f' ({a})' if a not in v['tool'] else ''),'',
-    f"{code([P[p]['first'] for p in ps])} {'have' if len(ps)>1 else 'has'} passed both reviews and {'are' if len(ps)>1 else 'is'} in `main`. Now draw the rest of {also([P[p]['name']+' (`'+p+'`)' for p in ps])}: {sum(len(t) for p in ps for t in todo(p))} scenes, in small batches. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.",'',
-    '| | |','|---|---|','| Repository | https://github.com/Omargamal7/nile-city |',f"| Start from the updated `main` | `{b}` |"]
-    out+=[f"| Branch for `{p}` | `{P[p]['branch']}`, begun again from that commit |" for p in ps]+[f"| **Draw now** | {'<br>'.join('**'+code(todo(p)[0])+'** (`'+p+'`)' for p in ps)} |"]+[f"| Reviewed by | {who(ps[0])}. Every scene must pass{' both' if len(P[ps[0]]['reviewers']['rest'])>1 else ''} |",'',
-    'Your old branch is merged. Begin the same name again:','```sh','git fetch origin']+[f"git checkout -B {P[p]['branch']} {b}" for p in ps]+['```']
-    if len(ps)>1:out+=['',f"Take `{ps[0]}` first. While its batch is in review, draw the batch of `{ps[1]}`. Each package keeps its own branch and its own pull request."]
+    f"{code([P[p]['first'] for p in ps])} {'have' if len(ps)>1 else 'has'} passed both reviews and {'are' if len(ps)>1 else 'is'} in `main`. The outstanding scenes of {also([P[p]['name']+' (`'+p+'`)' for p in ps])}: {sum(len(t) for p in ps for t in todo(p))} scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.",'',
+    '| Package | Branch | Minimum main base | Current/next batch | Reviewers |','|---|---|---|---|---|']
+    out+=[f"| {p} | `{P[p]['branch']}` | `{base(p)}` | {code(todo(p)[0])} | {who(p)} |" for p in ps]
+    out+=['',"Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.",
+          "Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset."]
     for p in ps:
-        out+=['',f"## Now, `{p}`: {code(todo(p)[0])}"]
+        out+=['',f"## Assigned/current next batch, `{p}`: {code(todo(p)[0])}",f"Every scene must pass {who(p)}; continue only after Dot's go."]
         for n in todo(p)[0]:
             c=SC[n];rest={i:sorted(missing(i)-{n}) for i in ls(n)};opens=[i for i in ls(n) if not missing(i)-set(todo(p)[0])]
             tries=[];[tries.append(st) for _,_,st in USES[n] if st not in tries]
@@ -201,8 +216,8 @@ def go_on(a):
     out+=['','## Then']+[f"- `{p}`: "+'; then '.join(code(t) for t in todo(p)[1:])+'.' for p in ps if todo(p)[1:]]
     out+=['','## How a batch goes',f"1. Draw the scenes of the batch and test each one with every setting of its contract, and with odd ones: zero, equal amounts, the longest number, the opposite condition." if any(P[p]['subject']=='ma' for p in ps) else "1. Draw the scenes of the batch and test each one with every setting of its contract, and with the opposite condition where there is one.",
     "2. Open one pull request into `main` for the batch, with a short plan, a silent recording of each scene at normal speed and what you tested in Chrome.",
-    f"3. Stop there. {who(ps[0])} review{'' if len(P[ps[0]]['reviewers']['rest'])>1 else 's'} the exact commit. A new commit needs a new look.",
-    "4. The owner of the project approves the merge. Then begin the branch again from the newest `main` and draw the next batch. No new brief is needed.",'',
+    "3. Stop there. Every reviewer named for that package independently reviews the exact commit. A new commit needs a new look.",
+    "4. Dot as integration coordinator can merge independently passed, conflict-free animation/registry batches with green checks under the owner's standing roadmap approval and verifies main after the merge. Animators never merge their own PRs. Start the next batch from newest main only on Dot's go.",'',
     '## What the first reviews showed',"- **A piece that jumps back.** The engine lets go of a piece when its own movement ends, and the piece falls back to where it stood. So if a piece settles before the whole movement is over, hold its last frame until the full `ms`, or put it into its end state with a cue. Look at it at normal speed. The end picture alone hides this mistake.",
     "- **The last moment of a movement and the end state are the same picture.** With movement switched off, he sees only the first and the last one.",
     "- **The engine eases every list of frames once more,** over its whole time. A list with its own slow start and end runs through its middle much faster than planned: one swing of 2.6 s was over in 0.9 s. Measure what he really sees.",
@@ -210,35 +225,39 @@ def go_on(a):
     out+=[f"- `{P[p]['first']}`: {t}" for p in ps for t in P[p]['learnt']]
     out+=['',f"These are lessons for the next scenes. Leave {code([P[p]['first'] for p in ps])} as {'they are' if len(ps)>1 else 'it is'}, unless the owner asks for a change. Reviews: "+'; '.join(f"`{P[p]['first']}` by {links(P[p]['first'])}" for p in ps)+'.']
     if a=='Gemini':out+=['',"**If you cannot run a real browser,** say so plainly and leave out the recording and the test results. Never describe a test that did not run. The designated reviewer then tests it in Chrome before it can pass. **If you cannot push to GitHub,** give the complete `.js` and `.css` files in the chat. The integration owner puts them on your branch unchanged."]
-    out+=['','## Read first',f"- [scenes.md]({here}scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid",f"- [lessons.md]({here}lessons.md): how the lessons use each scene, step by step. Only to read",f"- [scenes/README.md]({raw}midterm/scenes/README.md): how a scene file works",f"- [framework.md]({here}framework.md): quality, the acceptance checklist and the commands",'','The same files are in your branch. Where they speak of status or of a start that waits, this text is newer and right.','','## Your files, and no others','For each scene of the batch one `.js` file and, if you need it, one `.css` file: `midterm/scenes/<scene>.js` and `midterm/scenes/<scene>.css`.','',NOT_YOURS,'','## What the game needs',*NEEDS]
-    if later:out+=['','## Not yet',f"{code(later)}: wait until the owner sends you the start for {'them' if len(later)>1 else 'it'}. {'Each' if len(later)>1 else 'It'} begins with its own first scene, alone ({code([P[p]['first'] for p in later])})."]
-    return '\n'.join(out+also_review(a)+['',"Don't merge, and don't push to `main`. The owner of the project approves every merge.",''])
+    out+=['','## Read first',f"- [scenes.md]({here}scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid",f"- [lessons.md]({here}lessons.md): how the lessons use each scene, step by step. Only to read",f"- [scenes/README.md]({raw}midterm/scenes/README.md): how a scene file works",f"- [framework.md]({here}framework.md): quality, the acceptance checklist and the commands",'','Read current main for allocation and contracts; an active branch may contain an older registry snapshot. Preserve the branch work and recorded base.','','## Your files, and no others','For each scene of the batch one `.js` file and, if you need it, one `.css` file: `midterm/scenes/<scene>.js` and `midterm/scenes/<scene>.css`.','',NOT_YOURS,'','## What the game needs',*NEEDS]
+    if later:
+        out+=['','## Separate first-scene assignments',"These packages still need their own pilot. Start only if Dot gives the go; never skip two independent passes and its merge."]
+        out+=[f"- `{p}`: `{P[p]['branch']}`, minimum base `{base(p)}`; first scene `{P[p]['first']}`, reviewers {also(P[p]['reviewers']['first'])}. Continuations: {who(p)}." for p in later]
+    return '\n'.join(out+also_review(a)+['',"Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; no unapproved lesson wording, narration or game redesign may be published.",''])
 def also_review(a):
     P=REG['packages'];code=lambda x:(', '.join(x[:-1])+' and '+x[-1] if len(x)>1 else x[0]);r=[p for p,q in P.items() if p!='pilot' and a in q['reviewers']['first'] and not on(p)];every=[p for p,q in P.items() if p!='pilot' and a in q['reviewers']['rest']]
     if not r+every:return []
-    return ['','## You also review',"Never your own scenes."+(f" You are the second reviewer, beside Claude, of these first scenes: {', '.join('`'+P[p]['first']+'` ('+P[p]['owner']+')' for p in r)}." if r else '')+(f" In {code(['`'+p+'`' for p in every])} you review every scene, also in the batches after the first one." if every else '')+" Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch."]
+    return ['','## You also review',"Never your own scenes. Only take reviews that Dot assigns."+(f" You are one of the two independent reviewers of these first scenes: {', '.join('`'+P[p]['first']+'` ('+P[p]['owner']+')' for p in r)}." if r else '')+(f" In {code(['`'+p+'`' for p in every])} you review every scene, also in the batches after the first one." if every else '')+" Look at the scene itself in Chrome, at the exact commit, and post your verdict for each of the eight gates in framework.md (pass, fail or not checked, and what you saw) in its pull request. Push nothing to that branch."]
 NOT_YOURS="**Not yours:** every `lesson.json`, the short texts, narration and sounds, `scienceKit.js`, `mathsKit.js`, the engine, `registry.json`, built pages, `MANIFEST.csv` and all other scenes. Put helpers into your own scene file. If something there must change, write it in the pull request; the integration owner does it."
 NEEDS=["- Keep every name in the contract: settings, states, movements and things. You may add more.","- A scene has no sentence in it and never knows the right answer. The picture of a question gives nothing away.","- Nothing disappears: show where every piece goes.","- One piece gets one list of frames in one movement. A second list on the same piece shows its end too early.","- It works offline, by touch and by mouse, with every setting in the contract and with reduced motion.","- If a fact is not in the contract or the lesson, ask in the pull request. Don't guess."]
 def brief(a):
-    """The text that the owner of the project sends to one animator. Every link works before this folder's changes are merged."""
+    """The text that the owner of the project sends to one animator. Read the authoritative contracts from current main."""
     if any(on(p) for p in REG['animators'][a]['packages']):return go_on(a)
-    v=REG['animators'][a];ps=v['packages'];P=REG['packages'];of=lambda p:[n for n in SC if SC[n]['package']==p]
-    raw=f"https://github.com/Omargamal7/nile-city/blob/{REG['base']}/";here=raw+'handoff/scene-contracts/'
-    ls=lambda n:sorted({i for i,_,_ in USES[n]});first=P[ps[0]]['first'];second=[r for r in P[ps[0]]['reviewers']['first'] if r!='Claude'][0]
+    return pilot_brief(a,REG['animators'][a]['packages'])
+def pilot_brief(a,ps):
+    v=REG['animators'][a];P=REG['packages'];of=lambda p:[n for n in SC if SC[n]['package']==p]
+    raw='https://github.com/Omargamal7/nile-city/blob/main/';here=raw+'handoff/scene-contracts/'
+    ls=lambda n:sorted({i for i,_,_ in USES[n]});first=P[ps[0]]['first'];first_reviewers=' and '.join(P[ps[0]]['reviewers']['first'])
     seen=lambda n:SC[n]['status']=='review'
-    also=lambda x:', '.join(x[:-1])+' and '+x[-1] if len(x)>1 else x[0]
+    also=lambda x:', '.join(x[:-1])+' and '+x[-1] if len(x)>1 else (x[0] if x else 'none')
     waits=lambda i,n:sorted(s for s in SC if i in ls(s) and SC[s]['status']!='done' and s!=n)
     def play(n):
         alone=[i for i in ls(n) if not waits(i,n)]
         return f"`{alone[0]}` needs no other new scene, so you can play it for real." if alone else "Each of them still waits for another scene, so play yours with a small lesson of your own, and don't commit that lesson."
     out=[f"# Brief for {v['tool']}"+(f' ({a})' if a not in v['tool'] else ''),'',
     f"You draw the moving scenes of {also([P[p]['name']+' (`'+p+'`)' for p in ps])} for Nile City: {sum(len(of(p)) for p in ps)} scenes. Nile City is a learning game for a child of ten. It works offline in Chrome on phones, tablets and laptops. Make the scenes beautiful, and make each idea clear by movement alone. Style and technique are yours. Work in your cloud workspace, not on the owner's laptop.",'',
-    '| | |','|---|---|','| Repository | https://github.com/Omargamal7/nile-city |',f"| Start every branch from | `{REG['base']}` |"]
-    out+=[f"| Branch for `{p}` | `{P[p]['branch']}` |" for p in ps]
-    out+=[f"| **{'Draw now, alone' if not seen(first) else 'Drawn, in review' if reviewed(first) else 'Passed by both reviewers, waits for the merge'}** | **`{first}`** |",f"| Reviewed by | Claude and {second}. Both must pass it |",'',f"## Now: `{first}`",'',SC[first]['shows'],'',f"**Why this one first:** {P[ps[0]]['why_first']}",'',f"**Lessons that use it:** {', '.join(ls(first))}. {play(first)}",'','**Must be right:**']+['- '+f for f in SC[first]['facts']]
-    out+=['',f"Open a pull request from `{P[ps[0]]['branch']}` into `main` with a short plan, a silent recording at normal speed and what you tested in Chrome. Then stop until Claude and {second} have both passed it."]
-    if a=='Gemini':out+=['',"**If you cannot run a real browser,** say so plainly and leave out the recording and the test results. Never describe a test that did not run. Claude and Dot then test it in Chrome before it can pass. **If you cannot push to GitHub,** give the complete `.js` and `.css` files in the chat. The integration owner puts them on your branch unchanged."]
-    out+=['','## Read first',f"- [scenes.md]({here}scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid",f"- [lessons.md]({here}lessons.md): how the lessons use each scene, step by step. Only to read",f"- [scenes/README.md]({raw}midterm/scenes/README.md): how a scene file works. [columns.js]({raw}midterm/scenes/columns.js) and [beakers.js]({raw}midterm/scenes/beakers.js) are examples" if (root/'midterm/scenes/beakers.js').exists() else f"- [scenes/README.md]({raw}midterm/scenes/README.md): how a scene file works. [columns.js]({raw}midterm/scenes/columns.js) is an example",f"- [framework.md]({here}framework.md): quality, the acceptance checklist and the commands",'','The same files are in your branch. Where they speak of owners, reviewers or a start that waits, this brief is newer and right.','','## Your files, and no others','Each scene has one `.js` file and, if you need it, one `.css` file.']
+    '| | |','|---|---|','| Repository | https://github.com/Omargamal7/nile-city |',"| **Only begin work after Dot explicitly assigns this pilot** | |"]
+    out+=[f"| Branch for `{p}` | `{P[p]['branch']}`, minimum base `{base(p)}` |" for p in ps]
+    out+=[f"| **{'Pilot alone, when assigned' if not seen(first) else 'Drawn, in review' if reviewed(first) else 'Passed by both reviewers, waits for the merge'}** | **`{first}`** |",f"| Reviewed by | {first_reviewers}. Both must pass it |",'',f"## Now: `{first}`",'',SC[first]['shows'],'',f"**Why this one first:** {P[ps[0]]['why_first']}",'',f"**Lessons that use it:** {', '.join(ls(first))}. {play(first)}",'','**Must be right:**']+['- '+f for f in SC[first]['facts']]
+    out+=['',f"Open a pull request from `{P[ps[0]]['branch']}` into `main` with a short plan, a silent recording at normal speed and what you tested in Chrome. Then stop until {first_reviewers} have both passed it."]
+    if a=='Gemini':out+=['',"**If you cannot run a real browser,** say so plainly and leave out the recording and the test results. Never describe a test that did not run. The designated reviewers then test it in Chrome before it can pass. **If you cannot push to GitHub,** give the complete `.js` and `.css` files in the chat. The integration owner puts them on your branch unchanged."]
+    out+=['','## Read first',f"- [scenes.md]({here}scenes.md): the contract of each scene: settings, states, movements, what the child taps, facts, mistakes to avoid",f"- [lessons.md]({here}lessons.md): how the lessons use each scene, step by step. Only to read",f"- [scenes/README.md]({raw}midterm/scenes/README.md): how a scene file works. [columns.js]({raw}midterm/scenes/columns.js) and [beakers.js]({raw}midterm/scenes/beakers.js) are examples" if (root/'midterm/scenes/beakers.js').exists() else f"- [scenes/README.md]({raw}midterm/scenes/README.md): how a scene file works. [columns.js]({raw}midterm/scenes/columns.js) is an example",f"- [framework.md]({here}framework.md): quality, the acceptance checklist and the commands",'','Read current main for the authoritative contracts and registry. Preserve existing branch work; never reset or force-push unmerged work.','','## Your files, and no others','Each scene has one `.js` file and, if you need it, one `.css` file.']
     for p in ps:
         n1=P[p]['first'];out+=['',f"`{P[p]['branch']}`, {len(of(p))} scenes:",'```']+[f"midterm/scenes/{n}.js   midterm/scenes/{n}.css" for n in [n1]+[n for n in of(p) if n!=n1]]+['```']
     out+=['',f"In each package only the two files of its first scene, until that scene has passed both reviews.",'',
@@ -246,8 +265,8 @@ def brief(a):
     more=lambda p:', '.join(f"`{n}`"+(f" ({len(ls(n))} lessons)" if len(ls(n))>1 else '') for n in sorted((n for n in of(p) if n!=P[p]['first']),key=lambda n:-len(ls(n))))
     who=lambda p:' and '.join(P[p]['reviewers']['rest'])
     out+=[f"{'1. ' if len(ps)>1 else ''}The rest of `{ps[0]}`, in batches of two to four, with the same evidence: {more(ps[0])}. {who(ps[0])} must pass each scene."]
-    for i,p in enumerate(ps[1:],2):out+=[f"{i}. `{p}` on its own branch, with its own first scene alone: **`{P[p]['first']}`**. {P[p]['why_first']} Lessons: {', '.join(ls(P[p]['first']))}. {play(P[p]['first'])} Claude and {[r for r in P[p]['reviewers']['first'] if r!='Claude'][0]} must both pass it. {'' if not seen(P[p]['first']) else 'It is already drawn and in review: stay on that branch, fix what comes back, and draw nothing else of this package before both have passed it. ' if reviewed(P[p]['first']) else 'Both have passed it. Draw nothing else of this package before it is merged and the owner sends the next brief. '}Then: {more(p)}."+(f" {who(p)} must pass each scene." if who(p)!='Claude' else '')]
-    return '\n'.join(out+also_review(a)+['',"Don't merge, and don't push to `main`. The owner of the project approves every merge.",''])
+    for i,p in enumerate(ps[1:],2):out+=[f"{i}. `{p}` on its own branch, with its own first scene alone: **`{P[p]['first']}`**. {P[p]['why_first']} Lessons: {', '.join(ls(P[p]['first']))}. {play(P[p]['first'])} {' and '.join(P[p]['reviewers']['first'])} must both pass it. {'' if not seen(P[p]['first']) else 'It is already drawn and in review: stay on that branch, fix what comes back, and draw nothing else of this package before both have passed it. ' if reviewed(P[p]['first']) else 'Both have passed it. Draw nothing else of this package before it is merged and Dot gives the next assignment. '}Then: {more(p)}." +f" {who(p)} must pass each scene."]
+    return '\n'.join(out+also_review(a)+['',"Do not push to main, merge your own PR, or start unassigned work. Dot coordinates validated merges; no unapproved lesson wording, narration or game redesign may be published.",''])
 def write():
     out=['# Scene contracts','','Made by `check.py write` from `registry.json`. Do not edit here. How to work with it: [README](README.md).','']
     for p,q in REG['packages'].items():
@@ -287,7 +306,7 @@ def write():
     out.insert(3,f'{total} short texts in 64 lessons. Fixed buttons: “Let me see”, “Next” and “Use it”, as in the first two lessons.');out.insert(4,'')
     (here/'new-words.md').write_text('\n'.join(out))
     ready=[n for n in SC if SC[n]['status']!='done']
-    out=['# What waits for what','','Made by `check.py write`. Do not edit here.','',f"**The common base for a first scene:** commit `{REG['base'] or 'not named yet'}` on `main`. A package whose first scene is merged goes on from a later commit, see “The next batches”.",'','**Central reviewer:** Claude, except Dot for Stories continuation by the owner’s authorization. The first scene of every package retains its two reviewers. Nobody approves their own work.','','## Work packages','','| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Branch | First scene | Its reviewers | Other scenes | First scene passed by |','|---|---|---|---|---|---|---|---|---|---|---|---|']
+    out=['# What waits for what','','Made by `check.py write`. Do not edit here.','',f"**The common base for a first scene:** commit `{REG['base'] or 'not named yet'}` on `main`. Each package may have its own minimum base; a merged batch advances that package only (see “The next batches”).",'','**Integration coordinator:** Dot. Reviewers are named per package below; first scenes require two independent passes. Merged historical Claude/Duet reviews stay recorded, but neither is newly assigned. Nobody approves their own work.','','## Work packages','','| Package | Scenes | States | Movements | About how long they move | Lessons it needs nobody else for | Owner | Branch | First scene | Its reviewers | Other scenes | First scene passed by |','|---|---|---|---|---|---|---|---|---|---|---|---|']
     home={i:{SC[n]['package'] for n in live(i)} for i in LES}
     for p,q in REG['packages'].items():
         c=[SC[n] for n in SC if SC[n]['package']==p];own=[i for i in LES if home[i]=={p}]
@@ -296,7 +315,7 @@ def write():
     for i,(d,o) in LES.items():
         n=live(i);out.append(f"| {i} | {o['title']} | {', '.join('`'+x+'`' for x in n if SC[x]['status']!='done') or 'none'} | {', '.join(sorted(home[i]-{'pilot'})) or 'pilot'} | {', '.join('`'+x+'`' for x in n if SC[x]['status']=='done')} |")
     out+=['','## The next batches','','The first scenes of these packages are merged. The rest is drawn in this order, one batch and one pull request at a time.','','| Package | Goes on from | Batches |','|---|---|---|']+[f"| {p} | `{base(p)}` | {'<br>'.join(f'{k}. '+', '.join('`'+n+'`'+(' (done)' if SC[n]['status']=='done' else '') for n in b) for k,b in enumerate(q['batches'],1))} |" for p,q in REG['packages'].items() if p!='pilot' and on(p)]
-    out+=['','| Animator | Packages, in this order | Scenes | Starts with |','|---|---|---|---|']+[f"| {v['tool']}{'' if a in v['tool'] else ' ('+a+')'} | {', '.join(v['packages'])} | {sum(SC[n]['package'] in v['packages'] for n in SC)} | `{REG['packages'][v['packages'][0]]['first']}` |" for a,v in REG['animators'].items()]+['','A package that nobody has begun starts with its own first scene, when the owner sends the brief for it. The text for each animator is in `briefs/`.']
+    out+=['','| Animator | Packages, in this order | Scenes | Starts with |','|---|---|---|---|']+[f"| {v['tool']}{'' if a in v['tool'] else ' ('+a+')'} | {', '.join(v['packages'])} | {sum(SC[n]['package'] in v['packages'] for n in SC)} | `{REG['packages'][v['packages'][0]]['first']}` |" for a,v in REG['animators'].items()]+['','A package that nobody has begun starts with its own first scene, only when Dot assigns it under the approved roadmap. The text for each animator is in `briefs/`.']
     out+=['','## The scenes of each package','','For each scene the owner may change exactly two files: `midterm/scenes/<scene>.js` and, if it needs one, `midterm/scenes/<scene>.css`. `check.py files <package> origin/scenes/<package>` compares a branch with this list.','','| Package | Scenes |','|---|---|']+[f"| {p} | {', '.join('`'+n+'`' for n in SC if SC[n]['package']==p)} |" for p in REG['packages'] if p!='pilot']
     out+=['','## The first scene of each package','','It is drawn, sent with a silent recording and reviewed before the package goes on ([framework.md](framework.md)).','','| Package | First scene | Why this one |','|---|---|---|']+[f"| {p} | `{q['first']}` | {q['why_first']} |" for p,q in REG['packages'].items() if p!='pilot']
     many=sorted(((len({i for i,_,_ in USES[n]}),n) for n in SC),reverse=True)

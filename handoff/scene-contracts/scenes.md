@@ -1307,7 +1307,7 @@ A fennec fox in the hot desert.
 
 A simple map of Egypt and what lies around it.
 
-**Status:** ready · **Lessons:** sc22, sc73, sc93
+**Status:** done · **Lessons:** sc22, sc73, sc93
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1345,7 +1345,7 @@ A simple map of Egypt and what lies around it.
 
 One or two skies over a pitch. A grid divides each sky into 8 equal parts.
 
-**Status:** ready · **Lessons:** sc81
+**Status:** done · **Lessons:** sc81
 
 | Setting | Usual value | Means |
 |---|---|---|
