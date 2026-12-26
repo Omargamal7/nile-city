@@ -12,5 +12,5 @@ ar02Means|The educated person speaks different languages. Take out the plural th
 ar02Strips|Four small parts: the word, its job, its sign, and why.
 ar02Later|The grandmother tells stories. Which of the two is right, and why?
 ar02Doer|This plural has the two extra letters too. But the presenters do the reading.
-ar02Only|So the line below is only for a plural that something is done to.
+ar02Only|When this kind of plural is the object, it gets the small line below. Here, it does the action instead.
 ar02Curl|Here it is the small curl on top. It is called damma.

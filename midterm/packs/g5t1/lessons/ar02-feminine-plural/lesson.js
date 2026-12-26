@@ -46,7 +46,7 @@ lesson({id:'ar02',order:102,subject:'ar',title:'The line that slides down',label
    const first=()=>show(()=>L.next('Another word '+icon('next',19),more,'Slide it again',()=>{L.next();first()}))
    first()
   },
-  // The line below belongs to what the action lands on, not to this kind of word.
+  // In these sentences, this plural uses kasra as the object and damma as the subject.
   async doer(L){
    L.screen(3,L.full(room('#e8f0ff','#c9b8e8'))+L.piece('news',presenters,[280,52,430,236]),line(news))
    L.run(async()=>{
