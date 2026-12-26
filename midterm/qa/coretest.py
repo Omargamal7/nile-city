@@ -39,8 +39,8 @@ with sync_playwright() as pw:
  p.click('#coreSchool');assert ev('gone')=='school' and ev('corePart')is None
  ev("clubCore({game:'film',back:()=>gone='back'},()=>0)");p.click('.scene .intop .link');assert ev('gone')=='back'
  # A framed game: from its story screen, with its own record
- ev("houseGo('kit')");p.wait_for_timeout(700);f=[x for x in p.frames if x!=p.main_frame][-1];f.click('.sport');f.click('.next');f.wait_for_timeout(1300);f.evaluate("club.probe.right[0].click()");p.wait_for_timeout(300);shot('kit')
- assert coins()==15 and ev("Object.keys(shelf().tryouts.runs.kit.items).length")==1,coins()
+ beforeKit=coins();ev("houseGo('kit')");p.wait_for_timeout(700);f=[x for x in p.frames if x!=p.main_frame][-1];f.click('.sport');f.click('.next');f.wait_for_timeout(1300);f.evaluate("club.probe.right[0].click()");p.wait_for_timeout(300);shot('kit')
+ assert coins()==beforeKit+5 and ev("Object.keys(shelf().tryouts.runs.kit.items).length")==1,coins()
  p.click('.matchbar .link');assert p.locator('.clubGrid').count()==1
  # The clubhouse: from the home page, a chicken into the garden, a mission's Play button into its game, the strip and the toast there
  ev('home()');p.click('.pHouse');shot('house');assert ev("clubBank.left('chicken')")==1 and ev("clubBank.set('garden:4,4','chicken')")
@@ -70,10 +70,21 @@ with sync_playwright() as pw:
   for k in path[:-1]:y=y.setdefault(k,{})
   y[path[-1]]=v;return 'NC2-0 '+json.dumps(x)
  before=q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')
- for path,v in [(['all','house'],'text'),(['all','house','coins'],'9'),(['all','house','own'],[1]),(['all','house','m'],{'a':3}),(['all','mid'],7),(['all','mid','marks'],'x'),(['all','pilots'],{'a':1}),(['all','pilots','pair'],{'at':'nowhere','run':5}),(['core','log'],'x'),(['all','kit'],'x')]:
+ for path,v in [(['all','house'],'text'),(['all','house','coins'],'9'),(['all','house','own'],[1]),(['all','house','m'],{'a':3}),(['all','house','m','any-row-2','n'],'bad'),(['all','house','day','q','x'],[]),(['all','mid'],7),(['all','mid','marks'],'x'),(['all','pilots'],{'a':1}),(['all','pilots','pair'],{'at':'nowhere','run':5}),(['core','log'],'x'),(['all','kit'],'x')]:
   q.evaluate('transfer(true)');q.fill('#backup',broken(path,v));q.click('#commit')
   if q.inner_text('#commit').startswith('Yes'):q.click('#commit')
   assert 'Nothing was changed' in q.inner_text('#cpmsg'),(path,q.inner_text('#cpmsg'));assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before,path
+ # Quota/storage failure on the second key must not leave half of a restored profile.
+ for absent in (False,True):
+  q.evaluate("""absent=>{save();saveClub();if(absent)localStorage.removeItem(key(player))}""",absent)
+  before=q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')
+  q.evaluate('transfer(true)');q.fill('#backup','NC2-0 '+json.dumps(good));q.click('#commit')
+  q.evaluate("""()=>{window.originalSetItem=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(k,v){if(k==='nileClub.extra.'+player)throw new DOMException('Test quota error','QuotaExceededError');return originalSetItem.call(this,k,v)}}""")
+  try:q.click('#commit')
+  finally:q.evaluate('Storage.prototype.setItem=window.originalSetItem')
+  assert 'Nothing was changed' in q.inner_text('#cpmsg'),q.inner_text('#cpmsg')
+  assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before
  q.evaluate('transfer(true)');q.set_input_files('#backupFile','/tmp/nile-backup.txt');until(q,"document.querySelector('#commit').textContent.startsWith('Yes')");q.click('#commit')
  same="()=>JSON.stringify([data(),shelf()])";assert q.evaluate(same)==ev(same);q.reload();assert q.evaluate(same)==ev(same)
  q.evaluate('transfer(true)');q.fill('#backup',old);q.click('#commit');q.click('#commit');assert q.evaluate('clubBank.coins')==json.loads(text.splitlines()[-1][6:])['all']['house']['coins']

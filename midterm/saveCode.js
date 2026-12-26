@@ -9,8 +9,9 @@ function saveSound(all){
  const box=v=>!!v&&typeof v==='object'&&!Array.isArray(v),boxes=v=>box(v)&&Object.values(v).every(box),count=v=>Number.isInteger(v)&&v>=0&&v<1e9,text=v=>typeof v==='string'&&v.length<200
  const maybe=(v,ok)=>v===undefined||ok(v),each=(v,ok)=>box(v)&&Object.values(v).every(ok)
  if(!box(all))return false
+ const flag=v=>typeof v==='boolean',date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)
  const {house,mid,pilots,likes,viewed}=all
- return maybe(house,h=>box(h)&&maybe(h.coins,count)&&maybe(h.own,v=>each(v,count))&&maybe(h.put,v=>each(v,text))&&maybe(h.wear,v=>each(v,text))&&maybe(h.q,boxes)&&maybe(h.m,boxes)&&maybe(h.day,d=>box(d)&&maybe(d.coins,count)&&maybe(d.run,count)&&maybe(d.q,box)&&maybe(d.games,v=>each(v,count))))
+ return maybe(house,h=>box(h)&&maybe(h.coins,count)&&maybe(h.own,v=>each(v,count))&&maybe(h.put,v=>each(v,text))&&maybe(h.wear,v=>each(v,text))&&maybe(h.q,v=>each(v,q=>box(q)&&maybe(q.right,date)&&maybe(q.miss,date)))&&maybe(h.m,v=>each(v,m=>box(m)&&maybe(m.n,count)&&maybe(m.ready,flag)&&maybe(m.got,date)&&maybe(m.date,date)))&&maybe(h.day,d=>box(d)&&maybe(d.coins,count)&&maybe(d.run,count)&&maybe(d.q,v=>each(v,n=>n===1))&&maybe(d.games,v=>each(v,count))))
   &&maybe(mid,m=>box(m)&&['marks','later','notes','pages','peek'].every(k=>maybe(m[k],box)))
   &&maybe(pilots,p=>boxes(p)&&Object.values(p).every(d=>maybe(d.at,text)&&['run','school','first','latest','day','games','played'].every(k=>maybe(d[k],box))))
   &&maybe(likes,box)&&maybe(viewed,box)
@@ -51,19 +52,39 @@ var transfer=restore=>{
   try{
    const v=readCode(box.value)
    if(checked!==box.value){checked=box.value;msg.textContent=(v.all?'This has '+saveLessons(v.all)+' and '+(v.all.house?.coins||0)+' coins. ':'This older backup has only Film Studio, Nile Diner and Rescue Egypt. ')+'Replace the progress of Player '+(player+1)+' on this device?';btn.textContent='Yes, replace it';return}
-   // The new progress is tried out first. It is written only when every screen can be drawn with it; otherwise the old one comes back.
-   const old=[saveLite()?null:users[player],shelves[player]]
+   // Validate and draw the candidate without writing either storage key. The two
+   // profile keys must then be committed together or restored to their old values.
+   const lite=saveLite(),old=[lite?null:users[player],shelves[player]],wasLost=lost
+   const keys=lite?['nilePilot.'+player]:[key(player),'nileClub.extra.'+player]
+   const oldText=keys.map(k=>localStorage.getItem(k)),written=[]
+   const coreSave=lite?null:save,clubSave=saveClub
+   let committed=false
    try{
+    if(!lite)save=()=>{}
+    saveClub=()=>{}
     if(v.core)users[player]=v.core
     if(v.all)shelves[player]=v.all
-    clubBank.missions();if(!saveLite()){games.forEach((_,i)=>report(i));examHome();originalCity()}
+    clubBank.missions();if(!lite){games.forEach((_,i)=>report(i));examHome();originalCity()}
     houseOpen('garden');houseOpen('home');home()
+    const values=lite?[JSON.stringify(shelf())]:[JSON.stringify(data()),JSON.stringify(shelf())]
+    for(let i=0;i<keys.length;i++){
+     if(values[i]===oldText[i])continue
+     localStorage.setItem(keys[i],values[i]);written.push(i)
+    }
+    committed=true;lost=false
    }catch{
-    if(!saveLite())users[player]=old[0]
-    shelves[player]=old[1];home();modal.open||modal.showModal();throw Error('This backup is damaged.')
-   }
-   if(!saveLite())save()
-   saveClub();popup('Restored','<p>'+(lost?'It is back for now, but this browser cannot keep it. Try another browser.':'Everything is back.')+'</p>')
+    let rolledBack=true
+    // Storage.setItem is atomic per key. Only keys successfully written need restoring.
+    for(const i of written.reverse())try{
+     if(oldText[i]===null)localStorage.removeItem(keys[i]);else localStorage.setItem(keys[i],oldText[i])
+    }catch{rolledBack=false}
+    if(!lite)users[player]=old[0]
+    shelves[player]=old[1];lost=wasLost||!rolledBack
+    home();modal.open||modal.showModal()
+    if(!rolledBack){checked='';btn.textContent='Check backup';msg.textContent='Storage failed during restore. Progress in this tab was preserved, but saved progress may differ. Back up this tab before closing it.';return}
+    throw Error('This backup is damaged or the browser could not save it.')
+   }finally{if(!lite)save=coreSave;saveClub=clubSave}
+   if(committed)popup('Restored','<p>Everything is back.</p>')
   }catch(e){checked='';btn.textContent='Check backup';msg.textContent=e.message+' Nothing was changed.'}
  }
 }
