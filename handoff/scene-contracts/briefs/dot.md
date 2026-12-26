@@ -1,45 +1,36 @@
 # Go on: Dot
 
-`columns-minus` and `area-cut` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`) and Factors, areas and long ways (`areas`): 8 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`columns-minus` and `area-cut` have passed both reviews and are in `main`. The outstanding scenes of Digits, places and pieces (`numbers`) and Factors, areas and long ways (`areas`): 5 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
-| numbers | `scenes/numbers` | `ac23b94079df0a89d4d8661a1988beee1e906a9b` | `point-places`, `zoom-blocks` and `number-parts` | Gemini and Helium |
+| numbers | `scenes/numbers` | `9cc74c9b3f7e12db50218fb83d61290b80fa45cd` | `compare-columns` and `pencil-scale` | Gemini and Helium |
 | areas | `scenes/areas-dot` | `fb4e6d85dd430efa8c3369dedb33f34e5924959c` | `tile-rectangles`, `factors-multiples` and `tile-arms` | Gemini and Helium |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
 
-## Assigned/current next batch, `numbers`: `point-places`, `zoom-blocks` and `number-parts`
+## Assigned/current next batch, `numbers`: `compare-columns` and `pencil-scale`
 Every scene must pass Gemini and Helium; continue only after Dot's go.
 
-### [`point-places`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#point-places)
+### [`compare-columns`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#compare-columns)
 
-A row of digits without a point, and a point that can stand between them. 3 states, 3 movements, 8 different settings in the lessons.
+Two numbers, one above the other, points in line, in columns. 3 states, 2 movements, 3 different settings in the lessons.
 
-**Lessons:** ma25, ma27. With this batch `ma25` and `ma27` come into the game, so play them for real.
-
-**Must be right:**
-- If the last digit is a zero it stays visible (26.10).
-- `bare` must not show places or the estimate.
-
-### [`zoom-blocks`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#zoom-blocks)
-
-One whole block that can be cut into 10, 100 and 1,000 equal pieces. 3 states, 3 movements, 2 different settings in the lessons.
-
-**Lessons:** ma01. With this batch `ma01` comes into the game, so play it for real.
+**Lessons:** ma04. With this batch `ma04` comes into the game, so play it for real.
 
 **Must be right:**
-- True sizes: a tenth is ten times a hundredth.
+- An empty place counts as 0.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-### [`number-parts`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#number-parts)
+### [`pencil-scale`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#pencil-scale)
 
-A number like a box that opens into its parts. 3 states, 2 movements, 5 different settings in the lessons.
+A pencil with a ruler, and copies of it that are longer or shorter. 2 states, 1 movement, 3 different settings in the lessons.
 
-**Lessons:** ma03. With this batch `ma03` comes into the game, so play it for real.
+**Lessons:** ma24. With this batch `ma24` comes into the game, so play it for real.
 
 **Must be right:**
+- True proportions inside one camera position. When the camera moves, the first pencil stays visible for comparison.
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
 ## Assigned/current next batch, `areas`: `tile-rectangles`, `factors-multiples` and `tile-arms`
@@ -70,7 +61,6 @@ A plus shape of tiles: one in the middle and four arms. 4 states, 3 movements, 3
 - `three` must not show the next number or the rule.
 
 ## Then
-- `numbers`: `compare-columns` and `pencil-scale`.
 
 ## How a batch goes
 1. Draw the scenes of the batch and test each one with every setting of its contract, and with odd ones: zero, equal amounts, the longest number, the opposite condition.

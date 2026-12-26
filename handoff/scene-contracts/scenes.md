@@ -429,7 +429,7 @@ Two players in a running race on a pitch.
 
 One seed and four switches: water, air, warmth, sunlight.
 
-**Status:** drawing · **Lessons:** sc35
+**Status:** done · **Lessons:** sc35
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -478,7 +478,7 @@ One seed and four switches: water, air, warmth, sunlight.
 
 Wheat seeds in a jar in a dry Egyptian tomb.
 
-**Status:** drawing · **Lessons:** sc35
+**Status:** done · **Lessons:** sc35
 
 | State | The complete picture |
 |---|---|
@@ -1689,7 +1689,7 @@ A place chart with a fixed decimal point and one digit in each column.
 
 One whole block that can be cut into 10, 100 and 1,000 equal pieces.
 
-**Status:** drawing · **Lessons:** ma01
+**Status:** done · **Lessons:** ma01
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1772,7 +1772,7 @@ Whole blocks, tenth bars and small pieces on a table.
 
 A number like a box that opens into its parts.
 
-**Status:** drawing · **Lessons:** ma03
+**Status:** done · **Lessons:** ma03
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1816,7 +1816,7 @@ A number like a box that opens into its parts.
 
 Two numbers, one above the other, points in line, in columns.
 
-**Status:** ready · **Lessons:** ma04
+**Status:** drawing · **Lessons:** ma04
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1899,7 +1899,7 @@ Taking away on paper: two decimals with the points in line.
 
 A pencil with a ruler, and copies of it that are longer or shorter.
 
-**Status:** ready · **Lessons:** ma24
+**Status:** drawing · **Lessons:** ma24
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1936,7 +1936,7 @@ A pencil with a ruler, and copies of it that are longer or shorter.
 
 A row of digits without a point, and a point that can stand between them.
 
-**Status:** drawing · **Lessons:** ma25, ma27
+**Status:** done · **Lessons:** ma25, ma27
 
 | Setting | Usual value | Means |
 |---|---|---|
