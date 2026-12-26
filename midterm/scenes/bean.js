@@ -22,13 +22,12 @@ const TIP={x:512,y:136};              // the drop hanging at the tip of the drop
 const SIDE=[[30,-1],[44,1],[62,-1],[78,1],[94,-1],[108,1]];   // side roots: distance from the root's base, and side
 // Sizes of the plant: the tiny plant inside the seed, the young plant, the bigger plant.
 const SIZE={
- tiny:{root:.22,stem:.26,l1:{y:SB-SL*.26,s:.5,f:.72},l2:{y:SB-SL*.26,s:.01},side:0},
- young:{root:.62,stem:.62,l1:{y:SB-SL*.62,s:.66,f:1},l2:{y:SB-SL*.62,s:.01},side:3},
- bigger:{root:1,stem:1,l1:{y:58,s:1,f:1},l2:{y:SB-SL+1,s:.66},side:6}
+ tiny:{root:.22,stem:.26,l1:{y:SB-SL*.26,s:.5},l2:{y:SB-SL*.26,s:.01},side:0},
+ young:{root:.62,stem:.62,l1:{y:SB-SL*.62,s:.9},l2:{y:SB-SL*.62,s:.01},side:3},
+ bigger:{root:1,stem:1,l1:{y:58,s:1},l2:{y:SB-SL+1,s:.8},side:6}
 };
 // The soaked bean is swollen a little and still lies on the soil.
 const SOAKED=T({y:(HY-BC.y)*(1-1.08),sx:1.08,sy:1.08,ox:BC.x,oy:BC.y});
-const CAL={closed:1,soaked:2,split:1,starch:1,young:4,bigger:8};   // the calendar page of each state
 
 // ---------- What the settings mean
 const world=s=>({embryo:s.embryo!==false&&s.embryo!=='false',food:s.on==='food'});
@@ -41,7 +40,7 @@ function pose(W,name){
  const plant=bean&&opened&&W.embryo;
  // sky, night and the calendar
  put(P+'nightsky','none',0);put(P+'sun','none',1);put(P+'moon','none',0);put(P+'night','none',0);
- put(P+'calpage',T(),0);put(P+'calnum','none',1);
+ put(P+'calpage',T(),0);
  // the whole bean: the kernel with its coat
  put(P+'pk',name==='soaked'?SOAKED:opened?T({sx:.22,ox:BC.x,oy:BC.y}):T(),bean&&!opened?1:0);
  put(P+'coatOn',T(),name==='closed'?1:0);put(P+'wrinkle','none',0);
@@ -54,7 +53,10 @@ function pose(W,name){
  // the plant
  put(P+'eglow','none',name==='split'&&plant?1:0);
  put(P+'root',T({sy:size.root,ox:BC.x,oy:RB}),plant?1:0);put(P+'stem',T({sy:size.stem,ox:BC.x,oy:SB}),plant?1:0);
- put(P+'leaf1',T({x:BC.x,y:size.l1.y,sx:size.l1.s,sy:size.l1.s*size.l1.f}),plant?1:0);
+ put(P+'axis','none',plant?1:0);
+ put(P+'leaf1',T({x:BC.x,y:size.l1.y,sx:size.l1.s,sy:size.l1.s}),plant?1:0);
+ // the leaves stay pale folded buds until the plant is bigger; only then they open and turn green
+ put(P+'l1bud','none',size===SIZE.bigger?0:1);put(P+'l1open','none',size===SIZE.bigger?1:0);
  put(P+'leaf2',T({x:BC.x,y:size.l2.y,sx:size.l2.s,sy:size.l2.s}),plant&&size.l2.s>.1?1:0);
  SIDE.forEach(([d,side],i)=>{const on=plant&&i<size.side;put(P+'sr'+i,T({x:BC.x,y:RB+d,sx:on?1:.01,sy:on?1:.01}),on?1:0)});
  // the piece of food, if the iodine goes on food
@@ -62,11 +64,10 @@ function pose(W,name){
  // the dropper and its drops
  put(P+'dropper',T());
  put(P+'dropA',T(TIP),['closed','soaked','split'].includes(name)?1:0);put(P+'dropB',T({...TIP,sx:.01,sy:.01}),0);
- return {m,cal:CAL[name]};
+ return {m};
 }
 function apply(L,ps){
  for(const [id,v] of Object.entries(ps.m)){const e=L.one('#'+id);if(e){e.style.transform=v.t;e.style.opacity=v.o}}
- const n=L.one('#'+P+'caln');if(n)n.textContent=ps.cal;
 }
 
 // ---------- A movement is a list of keys for each piece, laid end to end, from the pose before to the pose after.
@@ -82,7 +83,8 @@ function track(L,ms,from){
   }).filter(Boolean)}
  };
 }
-// n days and nights pass between d0 and d1. The calendar turns one page at the end of each night.
+// n days and nights pass between d0 and d1. The calendar turns one page at the end of each night. Its pages carry no
+// numbers: the books say only "overnight" and "a few days", so the scene shows time passing without counting it.
 function days(tr,d0,d1,n){
  const c=(d1-d0)/n;
  for(let i=0;i<n;i++){
@@ -92,16 +94,15 @@ function days(tr,d0,d1,n){
   tr.go(P+'sun',a,a+.25*c,{o:0});tr.go(P+'sun',a+.58*c,a+.85*c,{o:1});
   tr.go(P+'moon',a+.1*c,a+.3*c,{o:1});tr.go(P+'moon',a+.52*c,a+.72*c,{o:0});
   const f=a+.66*c;tr.go(P+'calpage',f,f+1,{o:1,t:T()});tr.go(P+'calpage',f+1,f+300,{o:0,t:T({y:24,r:-22,ox:22})});tr.go(P+'calpage',f+300,f+301,{t:T()});
-  tr.go(P+'calnum',f-60,f,{o:0});tr.go(P+'calnum',f+60,f+200,{o:1});
  }
 }
-const dayCues=(L,d0,d1,n,first)=>Array.from({length:n},(_,i)=>[d0+(i+.66)*(d1-d0)/n,()=>{const e=L.one('#'+P+'caln');if(e)e.textContent=first+i+1}]);
 // The plant grows from one size to another between t0 and t1. Side roots come out one after another as the root reaches them.
 function grow(tr,from,to,t0,t1){
  const len=t1-t0;
  tr.go(P+'root',t0,t1,{t:T({sy:to.root,ox:BC.x,oy:RB})});
  tr.go(P+'stem',t0+len*.08,t1,{t:T({sy:to.stem,ox:BC.x,oy:SB})});
- tr.go(P+'leaf1',t0+len*.08,t1,{t:T({x:BC.x,y:to.l1.y,sx:to.l1.s,sy:to.l1.s*to.l1.f})});
+ tr.go(P+'leaf1',t0+len*.08,t1,{t:T({x:BC.x,y:to.l1.y,sx:to.l1.s,sy:to.l1.s})});
+ if(to===SIZE.bigger){tr.go(P+'l1bud',t0+len*.45,t0+len*.85,{o:0});tr.go(P+'l1open',t0+len*.4,t0+len*.8,{o:1})}
  if(to.l2.s>.1){tr.go(P+'leaf2',t0+len*.35,t0+len*.4,{o:1});tr.go(P+'leaf2',t0+len*.4,t1,{t:T({x:BC.x,y:to.l2.y,sx:to.l2.s,sy:to.l2.s})})}
  for(let i=from.side;i<to.side;i++){
   // a side root comes out when the tip of the root has passed it
@@ -118,7 +119,7 @@ function openUp(W,tr,a,b){
  tr.go(P+'pk',t(.48),t(.64),{t:T({sx:.22,ox:BC.x,oy:BC.y})});
  tr.go(P+'pk',t(.64),t(.66),{o:0});tr.go(P+'halfL',t(.64),t(.66),{o:1});tr.go(P+'halfR',t(.64),t(.66),{o:1});
  tr.go(P+'halfL',t(.66),t(.94),{t:T({ox:HL.ox,oy:HY})});tr.go(P+'halfR',t(.66),t(.94),{t:T({ox:HR.ox,oy:HY})});
- if(W.embryo)[P+'root',P+'stem',P+'leaf1'].forEach(id=>tr.go(id,t(.76),t(.96),{o:1}));
+ if(W.embryo)[P+'root',P+'axis',P+'stem',P+'leaf1'].forEach(id=>tr.go(id,t(.76),t(.96),{o:1}));
 }
 
 // ---------- Pictures
@@ -129,7 +130,7 @@ const defs='<defs>'+lg('sky',[[0,'#79c3f0'],[100,'#e6f6ff']])+lg('nsky',[[0,'#0d
  lg('wood',[[0,'#d59c62'],[100,'#9c6337']])+lg('glass',[[0,'#ffffff',.55],[20,'#d8f1fb',.14],[70,'#e8f7fc',.06],[100,'#ffffff',.5]],'x1="0" y1="0" x2="1" y2="0"')+
  lg('water',[[0,'#9adcf2',.5],[100,'#2f8fc4',.62]])+lg('amber',[[0,'#7a3b12'],[45,'#b8662a'],[100,'#6a300e']],'x1="0" y1="0" x2="1" y2="0"')+
  lg('coat',[[0,'#b4653a'],[100,'#7f3d20']])+lg('kern',[[0,'#f4ebbd'],[100,'#d8c98a']])+lg('face',[[0,'#fbf3cf'],[100,'#e9dca2']])+
- lg('food',[[0,'#fbf6e8'],[100,'#e8dcc0']])+lg('ink',[[0,'#2a2f58'],[100,'#141632']])+
+ lg('axis',[[0,'#62a845'],[100,'#efe6c4']])+lg('food',[[0,'#fbf6e8'],[100,'#e8dcc0']])+lg('ink',[[0,'#2a2f58'],[100,'#141632']])+
  rg('glow',[[0,'#fff6b8',1],[45,'#ffe066',.75],[100,'#ffe066',0]])+rg('sunglow',[[0,'#fff3b0',.95],[100,'#fff3b0',0]])+rg('shadow',[[0,'#3a2412',.32],[100,'#3a2412',0]])+'</defs>';
 const G=(ps,id,inner,extra='')=>{const v=ps.m[id]||{};return '<g id="'+id+'" style="transform-origin:0 0;transform:'+(v.t||'none')+';opacity:'+(v.o??1)+'"'+extra+'>'+inner+'</g>'};
 // The outline of a bean seen from its broad side: 134 by 90, its middle at 0,0, the dent with the scar on top.
@@ -182,8 +183,10 @@ function halfArt(ps,k,cx,mirror,W){
 }
 const rootArt='<path d="M'+(BC.x-4)+' '+RB+'C'+(BC.x-3.4)+' '+(RB+44)+' '+(BC.x-2)+' '+(RB+96)+' '+BC.x+' '+(RB+RL)+'C'+(BC.x+2)+' '+(RB+96)+' '+(BC.x+3.4)+' '+(RB+44)+' '+(BC.x+4)+' '+RB+'Z" fill="#f6eed6" stroke="#bda97a" stroke-width="1.1"/>'+
  '<path d="M'+BC.x+' '+(RB+4)+'V'+(RB+RL-14)+'" stroke="#e2d3ab" stroke-width="1" opacity=".8"/>';
+const axisArt='<path d="M'+(BC.x-2.6)+' '+(SB-2)+'V'+(RB+3)+'H'+(BC.x+2.6)+'V'+(SB-2)+'Z" fill="'+U('axis')+'" stroke="#9fb06a" stroke-width=".9"/>';
 const sideArt=side=>'<path d="M0 0Q'+(side*9)+' 2 '+(side*19)+' 11" stroke="#f6eed6" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M0 0Q'+(side*9)+' 2 '+(side*19)+' 11" stroke="#bda97a" stroke-width=".6" fill="none" stroke-dasharray="3 3"/>';
 const stemArt='<path d="M'+BC.x+' '+(SB+4)+'C'+(BC.x-3)+' '+(SB-36)+' '+(BC.x+3)+' '+(SB-72)+' '+BC.x+' '+(SB-SL)+'" stroke="#4f9a35" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M'+(BC.x-1)+' '+SB+'C'+(BC.x-3.6)+' '+(SB-36)+' '+(BC.x+2)+' '+(SB-72)+' '+(BC.x-1)+' '+(SB-SL+4)+'" stroke="#9fdc7a" stroke-width="1.4" fill="none" opacity=".7"/>';
+const leafBud='<path d="M0 1C-6 -5 -9 -17 -3 -27C-1 -18 -.5 -7 0 1Z" fill="#e4ecb2" stroke="#9aae5c" stroke-width="1.1"/><path d="M0 1C6 -5 9 -17 3 -27C1 -18 .5 -7 0 1Z" fill="#d6e39a" stroke="#9aae5c" stroke-width="1.1"/><circle r="2.2" fill="#b9cf7a"/>';
 const leafPair=(c1,c2)=>'<path d="M0 0C-7 -9 -27 -15 -38 -6C-31 5 -12 7 0 0Z" fill="'+c1+'" stroke="#3a7a26" stroke-width="1.1"/><path d="M-2 -1Q-18 -6 -32 -6" stroke="#3a7a26" stroke-width=".9" fill="none"/>'+
  '<path d="M0 0C7 -9 27 -15 38 -6C31 5 12 7 0 0Z" fill="'+c2+'" stroke="#3a7a26" stroke-width="1.1"/><path d="M2 -1Q18 -6 32 -6" stroke="#3a7a26" stroke-width=".9" fill="none"/><circle r="2.4" fill="#5aa83d"/>';
 // A plain piece of food on a plate: no name, no shape of anything known.
@@ -194,11 +197,11 @@ const foodArt=ps=>'<ellipse cx="280" cy="'+(GROUND-2)+'" rx="96" ry="10" fill="'
  G(ps,P+'fdark','<rect x="206" y="107" width="148" height="70" rx="24" fill="'+U('ink')+'" stroke="#0e1026" stroke-width="2"/>'+[[236,140,10],[290,128,12],[326,156,9]].map(([x,y,r])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+f2(r*.6)+'" fill="#3b4277" opacity=".6"/>').join(''));
 function calendar(ps){
  return '<g transform="translate(6 10)"><rect x="2" y="3" width="44" height="54" rx="4" fill="#3a2412" opacity=".22"/><rect width="44" height="54" rx="4" fill="#ffffff" stroke="#b7a68c" stroke-width="1.4"/><rect width="44" height="12" rx="4" fill="#cc4a35"/><path d="M11 -3V6M33 -3V6" stroke="#5b3b2d" stroke-width="2.6" stroke-linecap="round"/>'+
-  G(ps,P+'calnum','<text id="'+P+'caln" x="22" y="45" text-anchor="middle" font-size="27" font-weight="800" font-family="system-ui,sans-serif" fill="#2b3a4a">'+ps.cal+'</text>')+
-  '<g transform="translate(0 12)">'+G(ps,P+'calpage','<rect width="44" height="42" rx="3" fill="#fbfaf5" stroke="#cfc4b2"/>')+'</g></g>';
+  '<path d="M9 24H35M9 32H35M9 40H35M9 48H27" stroke="#c9c2b3" stroke-width="2" stroke-linecap="round"/>'+
+  '<g transform="translate(0 12)">'+G(ps,P+'calpage','<rect width="44" height="42" rx="3" fill="#fbfaf5" stroke="#cfc4b2"/><path d="M9 12H35M9 20H35M9 28H35M9 36H27" stroke="#c9c2b3" stroke-width="2" stroke-linecap="round"/>')+'</g></g>';
 }
 function scenery(W,ps){
- const plant=G(ps,P+'root',rootArt)+SIDE.map(([d,side],i)=>G(ps,P+'sr'+i,sideArt(side))).join('')+G(ps,P+'stem',stemArt)+G(ps,P+'leaf2',leafPair('#9be070','#a9e97f'))+G(ps,P+'leaf1',leafPair('#7ccb4f','#8bd75c'));
+ const plant=G(ps,P+'axis',axisArt)+G(ps,P+'root',rootArt)+SIDE.map(([d,side],i)=>G(ps,P+'sr'+i,sideArt(side))).join('')+G(ps,P+'stem',stemArt)+G(ps,P+'leaf2',leafBud)+G(ps,P+'leaf1',G(ps,P+'l1bud',leafBud)+G(ps,P+'l1open',leafPair('#7ccb4f','#8bd75c')));
  return defs+garden(ps)+crate(40,94)+crate(440,100)+bottle+'<g transform="translate(12 0)">'+glassBack+'</g>'+
   G(ps,P+'coatOff','<ellipse cy="4" rx="34" ry="4" fill="'+U('shadow')+'"/>'+coatOffArt)+
   '<ellipse cx="'+BC.x+'" cy="'+(GROUND+1)+'" rx="150" ry="6" fill="'+U('shadow')+'" opacity="'+(W.food?0:.8)+'"/>'+
@@ -274,13 +277,13 @@ scene('bean',{
    tr.go(P+'coatOff',1990,2000,{t:T({x:GLASS.x,y:GLASS.y-14,sx:.6,sy:.6})});tr.go(P+'coatOff',2000,2150,{o:1});
    tr.go(P+'pk',2200,2450,{t:at(GLASS.x,44,.5)});tr.go(P+'pk',2450,2900,{t:SOAKED});
    tr.go(P+'coatOff',2250,2500,{t:T({x:GLASS.x+6,y:48,sx:.7,sy:.7})});tr.go(P+'coatOff',2500,2950,{t:T(COAT)});
-  },(L)=>dayCues(L,1250,2450,1,1)),
+  }),
   // The tiny plant grows: a root goes down, a stem with leaves goes up. Without a tiny plant the days pass and nothing grows.
   grow:move('split','young',4200,(W,tr)=>{
    tr.go(P+'eglow',100,500,{o:0});
    days(tr,350,3950,3);
    if(W.embryo&&!W.food)grow(tr,SIZE.tiny,SIZE.young,500,3850);
-  },(L)=>dayCues(L,350,3950,3,1)),
+  }),
   // The halves get smaller while the plant gets bigger, at the same speed.
   feed:move('young','bigger',4200,(W,tr)=>{
    days(tr,300,3950,4);
@@ -288,14 +291,14 @@ scene('bean',{
    grow(tr,SIZE.young,SIZE.bigger,600,3850);
    tr.go(P+'halfL',600,3850,{t:T({sx:.55,sy:.55,ox:HL.ox,oy:HY})});tr.go(P+'halfR',600,3850,{t:T({sx:.55,sy:.55,ox:HR.ox,oy:HY})});
    tr.go(P+'shrivL',1200,3850,{o:1});tr.go(P+'shrivR',1200,3850,{o:1});
-  },(L)=>dayCues(L,300,3950,4,4)),
+  }),
   // The whole way once more: coat off, the bean opens, root out, stem up.
   sprout:move('closed','young',3800,(W,tr)=>{
    days(tr,1800,3700,3);
    if(W.food)return;
    openUp(W,tr,150,1650);
    if(W.embryo)grow(tr,SIZE.tiny,SIZE.young,1850,3650);
-  },(L)=>dayCues(L,1800,3700,3,1))
+  })
  },
  cover:s=>{
   const W=world(s),ps=pose(W,W.food?'split':'young');
