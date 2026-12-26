@@ -67,12 +67,14 @@ function switchesWorld(s){
 }
 
 // One chunky mechanical toggle switch centered at (x, SW_Y)
-function switchSvg(ps,k,x,on){
+function switchSvg(ps,k,x){
  const col=k==='water'?'#3da4df':k==='air'?'#5c9ec2':k==='warm'?'#e65a35':'#e0a41a';
  return '<g transform="translate('+x+' '+SW_Y+')">'+
   G(ps,P+'hi-'+k,'<rect x="-50" y="-48" width="100" height="100" rx="16" fill="none" stroke="#f0b218" stroke-width="4.5"/>')+
   '<rect x="-46" y="-44" width="92" height="92" rx="14" fill="#fffaf0" stroke="#9e927f" stroke-width="2"/>'+
-  '<g transform="translate(0 -18) scale(1.05)">'+iconFactor(k,on)+'</g>'+
+  '<g transform="translate(0 -18) scale(1.05)">'+
+   G(ps,P+'icon-on-'+k,iconFactor(k,true))+
+   G(ps,P+'icon-off-'+k,iconFactor(k,false))+'</g>'+
   // Switch track
   '<rect x="-32" y="10" width="64" height="26" rx="13" fill="#cfd6dc" stroke="#85929c" stroke-width="1.6"/>'+
   G(ps,P+'track-'+k,'<rect x="-32" y="10" width="64" height="26" rx="13" fill="'+col+'" stroke="#4e5861" stroke-width="1.4"/>')+
@@ -102,7 +104,7 @@ function mainView(W,ps,p){
    '<circle cx="-8" cy="0" r="6" fill="#ffd54a"/><path d="M8 -5a5 5 0 1 0 3 9a4 4 0 1 1 -3 -9Z" fill="#f2f0d8"/>'+
    G(ps,P+'hand','<line x1="0" y1="0" x2="0" y2="-16" stroke="#d94e34" stroke-width="2.6" stroke-linecap="round"/><circle r="2.8" fill="#3a2f22"/>')+
    '</g>')+
-  SW_KEYS.map((k,i)=>switchSvg(ps,k,SW_X[i],W[k])).join('')
+  SW_KEYS.map((k,i)=>switchSvg(ps,k,SW_X[i])).join('')
  );
 }
 
@@ -193,6 +195,8 @@ function pose(W,name){
   put(P+'hi-'+k,'none',0);
   put(P+'track-'+k,'none',on?1:0);
   put(P+'knob-'+k,T({x:on?16:-16}),1);
+  put(P+'icon-on-'+k,'none',on?1:0);
+  put(P+'icon-off-'+k,'none',on?0:1);
  });
 
  put(P+'missedGrp','none',isMiss?1:0);
@@ -266,46 +270,59 @@ scene('seed-switches',{
    }
   }),
 
-  // 2. Live sequential tests: turn ONE switch OFF at a time, show seed response (no sprout / sprout!), restore,
-  //    then smoothly cross-fade to the 4-card summary!
-  miss:move('ready','missed',7000,(W,tr)=>{
+  // 2. Begin a fresh controlled experiment only after the neutral picture:
+  // all four factors on, then one at a time off, observe, and restore all on.
+  // Knob, colored track and factor icon always reflect the same settled state.
+  miss:move('ready','missed',7600,(W,tr)=>{
+   const switchTo=(k,on,t0,t1)=>{
+    tr.go(P+'knob-'+k,t0,t1,{t:T({x:on?16:-16})});
+    tr.go(P+'track-'+k,t0,t1,{o:on?1:0});
+    tr.go(P+'icon-on-'+k,t0,t1,{o:on?1:0});
+    tr.go(P+'icon-off-'+k,t0,t1,{o:on?0:1});
+   };
+   // Keep ready truthful to the supplied settings. Once the movement starts,
+   // reset the live experiment to a closed seed and a visible all-ON baseline.
+   SW_KEYS.forEach(k=>{
+    if(!W[k]){
+     tr.go(P+'hi-'+k,0,120,{o:1});
+     switchTo(k,true,0,230);
+     tr.go(P+'hi-'+k,330,450,{o:0});
+    }
+   });
    const tests=[
-    {k:'water',sprout:false,t0:150},
-    {k:'air',sprout:false,t0:1550},
-    {k:'warm',sprout:false,t0:2950},
-    {k:'sun',sprout:true,t0:4350}
+    {k:'water',sprout:false,t0:650},
+    {k:'air',sprout:false,t0:2100},
+    {k:'warm',sprout:false,t0:3550},
+    {k:'sun',sprout:true,t0:5000}
    ];
    tests.forEach(({k,sprout,t0})=>{
-    // Highlight & slide this switch OFF
     tr.go(P+'hi-'+k,t0,t0+120,{o:1});
-    tr.go(P+'knob-'+k,t0,t0+220,{t:T({x:-16})});
-    tr.go(P+'track-'+k,t0,t0+220,{o:0});
+    switchTo(k,false,t0,t0+220);
     if(sprout){
-     // Without sun, seed STILL sprouts cleanly anchored at (280,106) / (280,86)!
+     // Without sunlight, the seed still sprouts. Keep both physical anchors.
      tr.go(P+'mainRoot',t0+300,t0+760,{t:T({sy:1}),o:1});
      tr.go(P+'mainShoot',t0+480,t0+980,{t:T({sx:1,sy:1}),o:1});
      tr.go(P+'glow',t0+500,t0+960,{o:1});
      tr.go(P+'resOk',t0+520,t0+720,{t:T({ox:384,oy:96}),o:1});
-     tr.go(P+'resOk',t0+1060,t0+1220,{t:T({sx:.6,sy:.6,ox:384,oy:96}),o:0});
+     tr.go(P+'resOk',t0+1040,t0+1160,{t:T({sx:.6,sy:.6,ox:384,oy:96}),o:0});
     }else{
-     // Seed stays closed with gentle shake + red cross badge
      tr.go(P+'mainSeed',t0+340,t0+500,{t:T({x:-4})});
      tr.go(P+'mainSeed',t0+500,t0+660,{t:T({x:4})});
      tr.go(P+'mainSeed',t0+660,t0+800,{t:T({x:0})});
      tr.go(P+'resNo',t0+380,t0+560,{t:T({ox:384,oy:96}),o:1});
-     tr.go(P+'resNo',t0+940,t0+1100,{t:T({sx:.6,sy:.6,ox:384,oy:96}),o:0});
+     tr.go(P+'resNo',t0+940,t0+1060,{t:T({sx:.6,sy:.6,ox:384,oy:96}),o:0});
     }
-    // Restore switch back to ON (except sun returns to initial W.sun)
-    const restoreOn=k==='sun'?W.sun:true;
-    tr.go(P+'knob-'+k,t0+1050,t0+1250,{t:T({x:restoreOn?16:-16})});
-    tr.go(P+'track-'+k,t0+1050,t0+1250,{o:restoreOn?1:0});
-    tr.go(P+'hi-'+k,t0+1100,t0+1260,{o:0});
+    // Finish showing the result before restoring the tested factor.
+    // Sun is restored to ON too, not the original input setting.
+    const restoreStart=t0+(sprout?1170:1080),restoreEnd=t0+(sprout?1370:1250);
+    switchTo(k,true,restoreStart,restoreEnd);
+    tr.go(P+'hi-'+k,restoreStart,restoreEnd,{o:0});
    });
-   // Smoothly cross-fade from live tests to the 4 side-by-side summary cards
-   tr.go(P+'mainView',5750,6180,{o:0});
-   tr.go(P+'missedGrp',5850,6250,{o:1});
+   // Leave all four factors on together, then show the same four-result summary.
+   tr.go(P+'mainView',6650,7040,{o:0});
+   tr.go(P+'missedGrp',6750,7150,{o:1});
    [0,1,2,3].forEach(i=>{
-    const a=5900+i*140;
+    const a=6750+i*140;
     tr.go(P+'mcard'+i,a,a+420,{t:T({y:0}),o:1});
    });
   }),
