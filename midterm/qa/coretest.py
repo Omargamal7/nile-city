@@ -71,7 +71,7 @@ with sync_playwright() as pw:
   for k in path[:-1]:y=y.setdefault(k,{})
   y[path[-1]]=v;return 'NC2-0 '+json.dumps(x)
  before=q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')
- for path,v in [(['all','house'],'text'),(['all','house','coins'],'9'),(['all','house','own'],[1]),(['all','house','m'],{'a':3}),(['all','house','m','any-row-2','n'],'bad'),(['all','house','day','q','x'],[]),(['all','mid'],7),(['all','mid','marks'],'x'),(['all','pilots'],{'a':1}),(['all','pilots','pair'],{'at':'nowhere','run':5}),(['core','log'],'x'),(['all','kit'],'x')]:
+ for path,v in [(['all','house'],'text'),(['all','house','coins'],'9'),(['all','house','own'],[1]),(['all','house','m'],{'a':3}),(['all','house','m','mwr-seasons-6'],{}),(['all','house','m','any-row-2','n'],'bad'),(['all','house','day','q','x'],[]),(['all','mid'],7),(['all','mid','marks'],'x'),(['all','pilots'],{'a':1}),(['all','pilots','pair'],{'at':'nowhere','run':5}),(['core','log'],'x'),(['all','kit'],'x')]:
   q.evaluate('transfer(true)');q.fill('#backup',broken(path,v));q.click('#commit')
   if q.inner_text('#commit').startswith('Yes'):q.click('#commit')
   assert 'Nothing was changed' in q.inner_text('#cpmsg'),(path,q.inner_text('#cpmsg'));assert q.evaluate('JSON.stringify([data(),shelf(),{...localStorage}])')==before,path
@@ -103,5 +103,8 @@ with sync_playwright() as pw:
   value=json.loads(json.dumps(lite_good));del value['all']['house']['day'][field]
   lite.evaluate('transfer(true)');lite.fill('#backup','NC2-0 '+json.dumps(value));lite.click('#commit')
   assert 'Nothing was changed' in lite.inner_text('#cpmsg') and lite.evaluate('JSON.stringify([shelf(),{...localStorage}])')==lite_before,field
+ value=json.loads(json.dumps(lite_good));value['all']['house']['m']['mwr-seasons-6']={}
+ lite.evaluate('transfer(true)');lite.fill('#backup','NC2-0 '+json.dumps(value));lite.click('#commit')
+ assert 'Nothing was changed' in lite.inner_text('#cpmsg') and lite.evaluate('JSON.stringify([shelf(),{...localStorage}])')==lite_before
  print('core games, framed game, lesson round and full/lite backup: ok')
  b.close()
