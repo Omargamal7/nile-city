@@ -1,11 +1,10 @@
 # Go on: Gemini chat
 
-`bars` and `water-cycle` have passed both reviews and are in `main`. The outstanding scenes of Stories, bars and measures (`stories`) and Weather, water and winter (`weather`): 8 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
+`bars` has passed both reviews and is in `main`. The outstanding scenes of Stories, bars and measures (`stories`): 6 scenes, in small batches when assigned. Style and technique stay yours. Work in your cloud workspace, not on the owner's laptop. This text replaces your first brief.
 
 | Package | Branch | Minimum main base | Current/next batch | Reviewers |
 |---|---|---|---|---|
 | stories | `scenes/stories` | `2e2378d40c5f112eb6da8d7dc57458f44fc1deb3` | `two-rulers`, `unit-ladder` and `balance` | Dot |
-| weather | `scenes/weather` | `0ece438b05f96a745183739c1c30eb61d3b061b4` | `cold-glass` and `desert-night` | Dot |
 
 Only start the package and batch that Dot explicitly assigns. Keep each package on its own branch and in its own conversation or workspace. Existing work continues; do not restart or duplicate it.
 Inspect git status, the remote branch and any open PR. An in-progress branch may keep its recorded base. Start a new batch only after the preceding PR is merged; fetch the newest main that contains that package's base. Reuse the branch safely (fast-forward when possible); preserve unmerged work and never force-push or use a destructive reset.
@@ -41,26 +40,6 @@ A balance with number weights on both sides. 5 states, 4 movements, 4 different 
 **Must be right:**
 - Numbers are texts, such as "0.875" or "2,207", so nothing is lost by rounding.
 
-## Assigned/current next batch, `weather`: `cold-glass` and `desert-night`
-Every scene must pass Dot; continue only after Dot's go.
-
-### [`cold-glass`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#cold-glass)
-
-A glass, a window or cans in a room. Drops grow on the outside of what is cold. 5 states, 4 movements, 4 different settings in the lessons.
-
-**Lessons:** sc92. With this batch `sc92` comes into the game, so play it for real.
-
-**Must be right:**
-- The drops come out of the air. Nothing goes through the glass.
-- Vapor cannot be seen. The dots are a picture of it and must fade in and out, never look like steam.
-- window: the fog is inside, on the cold glass.
-
-### [`desert-night`](https://github.com/Omargamal7/nile-city/blob/main/handoff/scene-contracts/scenes.md#desert-night)
-
-A small plant in the desert. 2 states, 1 movement, 1 setting in the lessons.
-
-**Lessons:** sc92. With this batch `sc92` comes into the game, so play it for real.
-
 ## Then
 - `stories`: `story-groups`, `cut-pieces` and `wire-share`.
 
@@ -82,20 +61,8 @@ A small plant in the desert. 2 states, 1 movement, 1 setting in the lessons.
 - `bars`: Show sharing wave by wave from the supply into initially empty recipients, and reveal the quotient only after all pieces have visibly arrived.
 - `bars`: Keep pieces and bars on one truthful linear scale, including equal pieces and a piece larger than the whole. Large quotients use explicitly labelled proportional grouping bands and the exact fractional tail, never arbitrary fake tiles.
 - `bars`: For multiplication story groups show the difference between one extra amount and an extra amount in every group; all pieces stage and travel before revealing the total.
-- `water-cycle`: Move only what the step is about. In `norain` the cloud also drifts away, which looks like a second cause.
-- `water-cycle`: Rest a moment on each day of a calendar, so that he can see the change step by step.
-- `water-cycle`: Pale vapor signs are easy to miss on a phone. Check every faint thing at 360 pixels.
-- `water-cycle`: Invisible inactive tap overlays must be opacity zero and pointer disabled, especially assessment pictures. After a real tap, the scene-local overlay must disappear.
-- `water-cycle`: A moving car is not a fixed landmark. In every camera strip, including next, move the car and cloud by exactly the same horizontal displacement; never silently replace car or none with a tower.
-- `water-cycle`: Derive the same cloud longitude from the main projection for each map panel. Here starts over the pitch, east starts east, west starts west; show further east movement and dashed probable forecast, and never invent clouds for none.
-- `water-cycle`: Keep route-dependent settled weather truthful: after closer the clouds reach the pitch and rain, while ordinary time for here/east clears and none stays sunny. Test normal and reduced motion paths.
-- `water-cycle`: Use actual moving rain streaks and splashing ripples; make the time and direction labels high contrast, and measure them in CSS pixels at phone size.
-- `water-cycle`: For a tall touchable drawing, the hitbox y is its TOP, not its centre. Use real upper, middle and bulb touch points across all five viewports and verify the entire active outline stays within the stage. Neutral disabled targets stay hidden and pointer-disabled.
-- `water-cycle`: Hibernation is resting underground in response to seasonal conditions, not death; representative temperatures are examples rather than universal triggers. Keep winter assessment animals, cutaways and labels neutral until the learner responds.
-- `water-cycle`: Migration and hibernation are contrasting adaptations, not rules for every species. With hidden words, no labels or directional answer cues may appear before or after the answer route.
-- `water-cycle`: The fennec ear demonstrates sensible heat transfer by blood vessels and wind convection/radiation, not evaporation. Keep the causal sequence visible and never misidentify the mechanism.
 
-These are lessons for the next scenes. Leave `bars` and `water-cycle` as they are, unless the owner asks for a change. Reviews: `bars` by [Claude](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443) and [Dot](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320); `water-cycle` by [Claude](https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8073712624) and [Duet](https://github.com/Omargamal7/nile-city/pull/34#issuecomment-8076056905).
+These are lessons for the next scenes. Leave `bars` as it is, unless the owner asks for a change. Reviews: `bars` by [Claude](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073712443) and [Dot](https://github.com/Omargamal7/nile-city/pull/33#issuecomment-8073283320).
 
 **If you cannot run a real browser,** say so plainly and leave out the recording and the test results. Never describe a test that did not run. The designated reviewer then tests it in Chrome before it can pass. **If you cannot push to GitHub,** give the complete `.js` and `.css` files in the chat. The integration owner puts them on your branch unchanged.
 

@@ -1502,7 +1502,7 @@ A satellite picture of Egypt from above, west on the left, with a small pitch on
 
 A glass, a window or cans in a room. Drops grow on the outside of what is cold.
 
-**Status:** drawing · **Lessons:** sc92
+**Status:** done · **Lessons:** sc92
 
 | Setting | Usual value | Means |
 |---|---|---|
@@ -1550,7 +1550,7 @@ A glass, a window or cans in a room. Drops grow on the outside of what is cold.
 
 A small plant in the desert.
 
-**Status:** drawing · **Lessons:** sc92
+**Status:** done · **Lessons:** sc92
 
 | State | The complete picture |
 |---|---|
