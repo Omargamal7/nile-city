@@ -101,3 +101,6 @@ button.pkPiece.pkLit:before{border:5px solid #ffce1f!important;box-shadow:0 0 0 
 .pair.g6Scene .pkDiagramLabels p{margin:0;max-width:100%;color:#18314c;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;text-align:start}
 .pair.g6Scene .pkDiagramRow p:first-child{font-weight:750}
 .pair.g6Scene .pkDiagramRow p+p:before{content:'· ';color:#64889c;font-weight:800}
+
+/* Replay remains a native full-stage accessible hit area; its text badge must not cover the diagram. */
+.pair.g6Scene .pkStage[data-scene-action="replay"] .pkSceneHit span{display:none}
