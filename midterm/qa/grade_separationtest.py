@@ -9,7 +9,10 @@ def compact(path):
  # Retain full JS/HTML/CSS. Embedded bitmap payloads are irrelevant to the
  # account/navigation matrix and consume excessive CDP memory in CI.
  pixel='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+qX2cAAAAASUVORK5CYII='
- return re.sub(r'data:image/[^;]+;base64,[A-Za-z0-9+/=]{1000,}',pixel,path.read_text()).encode()
+ html=re.sub(r'data:image/[^;]+;base64,[A-Za-z0-9+/=]{1000,}',pixel,path.read_text())
+ # Hosted lite pages still embed the recordings; CDP routing a complete audio
+ # archive can time out. Audio playback is covered by the existing web/voice tests.
+ return re.sub(r'"audio":"[A-Za-z0-9+/=]{1000,}"', '"audio":""', html).encode()
 G5=compact(SITE/'index.html')
 G6=compact(SITE/'g6t1'/'index.html')
 G5L=compact(SITE/'Nile-City-Two-Lessons.html')
@@ -83,7 +86,7 @@ with sync_playwright() as pw:
  for grade,html in [(5,G5L),(6,G6L)]:
   c=b.new_context(viewport={'width':360,'height':640},has_touch=True,service_workers='block')
   c.route('**/*',lambda r:r.fulfill(status=200,content_type='text/html',body=html) if r.request.is_navigation_request() else r.abort())
-  p=c.new_page();p.goto(BASE+('/' if grade==5 else '/g6t1/')+'Nile-City-Two-Lessons.html')
+  p=c.new_page();p.goto(BASE+('/' if grade==5 else '/g6t1/')+'Nile-City-Two-Lessons.html', wait_until='domcontentloaded')
   check(p.evaluate("gradeGuestHost&&gradeGuestGrade==="+str(grade)+"&&localStorage.getItem('nilePilot.g"+str(grade)+".0')!==null&&saveCode().startsWith('NC2-g"+str(grade)+"-0 ')"),'hosted lite G'+str(grade)+' scopes guest storage')
   c.close()
  b.close()
