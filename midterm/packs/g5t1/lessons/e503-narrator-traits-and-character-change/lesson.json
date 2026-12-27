@@ -11,171 +11,190 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "Action",
-          "Tries again"
-        ],
-        [
-          "Evidence",
-          "Does not give up"
-        ]
+      "kind": "compare",
+      "pages": [
+        {
+          "title": "I packed",
+          "body": [
+            "I packed my bag."
+          ],
+          "tag": "First person"
+        },
+        {
+          "title": "She packed",
+          "body": [
+            "She packed her bag."
+          ],
+          "tag": "Third person"
+        }
       ],
-      "given": 2
+      "focus": "page",
+      "selected": 0
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Narrator, traits and character change"
-          ],
-          [
-            "Discover",
-            "Tries again"
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "I packed",
+            "body": [
+              "I packed my bag."
+            ],
+            "tag": "First person"
+          },
+          {
+            "title": "She packed",
+            "body": [
+              "She packed her bag."
+            ],
+            "tag": "Third person"
+          }
         ],
-        "given": 1
+        "focus": "page",
+        "selected": 0
       },
-      "at": "closed",
-      "ask": "Which description might fit “Action”?",
+      "ask": "Which narrator takes part using I or my?",
       "choices": {
-        "g0": "Tries again",
-        "g1": "Does not give up"
+        "a": "I packed my bag",
+        "b": "She packed her bag"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Action",
-            "Tries again"
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "I packed",
+            "body": [
+              "I packed my bag."
+            ],
+            "tag": "First person"
+          },
+          {
+            "title": "I hurried",
+            "body": [
+              "My friend waved."
+            ],
+            "tag": "Narrator acts"
+          }
         ],
-        "given": 0
+        "focus": "page",
+        "selected": 0
       },
-      "do": "reveal",
-      "say": "Action: Tries again."
+      "do": "show",
+      "say": "First person uses I, we or my. The narrator takes part in the story.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the I and my clues."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Evidence",
-            "Does not give up"
-          ]
+        "kind": "clue",
+        "title": "Maddie",
+        "context": [
+          "Maddie cared about pets.",
+          "She wanted to help."
         ],
-        "given": 0
+        "clueIndex": 1,
+        "tag": "Third person"
       },
-      "do": "reveal",
-      "say": "Evidence: Does not give up."
-    },
-    {
-      "name": "show3",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Trait",
-            "Determined"
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Trait: Determined."
-    },
-    {
-      "name": "rule1",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "First person uses I, we, or my; the narrator takes part."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "First person uses I, we, or my; the narrator takes part."
-    },
-    {
-      "name": "rule2",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Third person tells about others using he, she, or they."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Third person tells about others using he, she, or they."
+      "do": "show",
+      "say": "Third person tells about other people using he, she or they. The school model says Maddie’s story uses she and her.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the narrator’s pronoun."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Infer a trait by looking at what a character does or says."
-          ]
+        "kind": "structure",
+        "title": "Action and trait",
+        "events": [
+          "A pupil lends a pencil.",
+          "Helps a classmate."
         ],
-        "given": 0
+        "tag": "Helpful",
+        "layout": "link"
       },
-      "do": "reveal",
-      "say": "Infer a trait by looking at what a character does or says."
+      "do": "show",
+      "say": "A trait is what a character is like. Look at what the character does or says, not just an adjective alone.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the action that proves the trait."
+      }
+    },
+    {
+      "name": "show3",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Maddie’s choice",
+        "context": [
+          "Mother lost her job.",
+          "Father’s hours were cut.",
+          "Maddie did not ask for money."
+        ],
+        "clueIndex": 2,
+        "tag": "Thoughtful and caring"
+      },
+      "do": "show",
+      "say": "Maddie does not ask her parents for money when their work is difficult. The school answer says she is thoughtful, caring and considerate.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap Maddie’s considerate choice."
+      }
     },
     {
       "name": "rule4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "A character may feel or act differently by the ending."
-          ]
+        "kind": "structure",
+        "title": "A character changes",
+        "events": [
+          "Worried at first",
+          "Practises and tries again",
+          "Becomes confident"
         ],
-        "given": 0
+        "tag": "Change over time",
+        "layout": "time"
       },
-      "do": "reveal",
-      "say": "A character may feel or act differently by the ending."
+      "do": "show",
+      "say": "A character can change during a story. In this practice example, a pupil feels worried at first, then becomes confident after practising.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the events in order."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "I packed my bag and hurried to the bus stop. My friend waved from the window."
-          ],
-          [
-            "Answer",
-            "First person"
-          ]
+        "kind": "clue",
+        "title": "Who is telling the story?",
+        "context": [
+          "I packed my bag.",
+          "My friend waved."
         ],
-        "given": 1
+        "clueIndex": 0,
+        "tag": "First person"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "I packed my bag and hurried to the bus stop. My friend waved from the window. — Which point of view is used?",
       "choices": {
         "o0": "First person",
@@ -183,29 +202,29 @@
         "o2": "Second person"
       },
       "right": "o0",
-      "wrong": "I and my mark a narrator who is in the story.",
+      "wrong": {
+        "o1": "Third person tells about someone else with he or she. I and my show the narrator takes part.",
+        "o2": "Second person addresses you. This narrator is speaking about I and my."
+      },
       "then": {
-        "do": "reveal",
-        "say": "I and my mark a narrator who is in the story."
+        "do": "show",
+        "say": "First person: the narrator uses I and my and takes part."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A runner fell, stood up, tied her shoe and finished the race."
-          ],
-          [
-            "Answer",
-            "Determined"
-          ]
+        "kind": "structure",
+        "title": "The runner",
+        "events": [
+          "She fell.",
+          "Stood up, tied her shoe.",
+          "She finished the race."
         ],
-        "given": 1
+        "tag": "Determined",
+        "layout": "time"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A runner fell, stood up, tied her shoe and finished the race. — What trait is best supported?",
       "choices": {
         "o0": "Careless",
@@ -213,10 +232,13 @@
         "o2": "Dishonest"
       },
       "right": "o1",
-      "wrong": "She keeps trying after a setback; that is determination.",
+      "wrong": {
+        "o0": "Careless is not supported by getting up, tying the shoe and finishing.",
+        "o2": "Nothing shows she lied. Her actions show she kept trying."
+      },
       "then": {
-        "do": "reveal",
-        "say": "She keeps trying after a setback; that is determination."
+        "do": "show",
+        "say": "Determined: she fell but continued and finished the race."
       }
     }
   ],

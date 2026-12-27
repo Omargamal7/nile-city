@@ -94,3 +94,15 @@ button.pkPiece.pkLit:before{border:5px solid #ffce1f!important;box-shadow:0 0 0 
 .pair.g6Scene .g6SceneBusy{font:650 17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:8px 10px}
 @media(max-width:699px){.pair.g6Scene{padding-inline:6px;gap:8px}.pair.g6Scene .pkWork{padding-inline:3px}.pair.g6Scene .pkStage{border-radius:12px}}
 @media(min-width:900px) and (orientation:landscape){.pair.g6Scene:not(.pkOnly)>.pkStage{max-height:70vh;align-self:start}}
+
+/* Explicit scene-authored readable equivalents. The author chooses when
+   a label needs enlargement at the actual stage size; no inferred answers. */
+.pair.g6Scene .pkDiagramLabels[hidden]{display:none!important}
+.pair.g6Scene .pkDiagramLabels:not([hidden]){display:grid;gap:3px;padding:2px 0;min-width:0}
+.pair.g6Scene .pkDiagramRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 7px;padding:3px 6px;border-left:3px solid #64889c;background:#eff6fb;border-radius:3px;min-width:0}
+.pair.g6Scene .pkDiagramLabels p{margin:0;max-width:100%;color:#18314c;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;text-align:start}
+.pair.g6Scene .pkDiagramRow p:first-child{font-weight:750}
+.pair.g6Scene .pkDiagramRow p+p:before{content:'· ';color:#64889c;font-weight:800}
+
+/* Replay remains a native full-stage accessible hit area; its text badge must not cover the diagram. */
+.pair.g6Scene .pkStage[data-scene-action="replay"] .pkSceneHit span{display:none}

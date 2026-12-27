@@ -5,14 +5,25 @@ from pathlib import Path
 import os,shutil
 from playwright.sync_api import sync_playwright
 import json,sys
-R=Path(__file__).resolve().parents[2];P=Path(os.environ.get('PEDAGOGY_PICS','/tmp/nile-english-pedagogy'));P.mkdir(parents=True,exist_ok=True);url=os.environ.get('PEDAGOGY_URL',(R/'midterm/build/g6t1/Nile-City-Two-Lessons.html').as_uri())
+R=Path(__file__).resolve().parents[2];P=Path(os.environ.get('PEDAGOGY_PICS','/tmp/nile-english-pedagogy'));P.mkdir(parents=True,exist_ok=True);pack=os.environ.get('PEDAGOGY_PACK','g6t1');default_page=(R/'Nile-City-Two-Lessons.html') if pack=='g5t1' else (R/'midterm/build/g6t1/Nile-City-Two-Lessons.html');url=os.environ.get('PEDAGOGY_URL',default_page.as_uri())
 SIZES=[(360,640),(390,664),(800,1280),(1024,768),(1366,768)]
-ids=sys.argv[1:] or ['E601','E605']
-data={k:json.load(open(next((R/'midterm/packs/g6t1/lessons').glob(k+'-*'))/'lesson.json')) for k in ids}
+ids=sys.argv[1:] or (['e501','e502','e503','e504','e505'] if pack=='g5t1' else ['E601','E605'])
+data={k:json.load(open(next((R/'midterm/packs'/pack/'lessons').glob(k+'-*'))/'lesson.json')) for k in ids}
 bad=[];counts={'states':0,'taps':0,'wrong_first':0,'right':0};minfont={}
 def check(p,k,n,size,phase):
  a=p.evaluate("""()=>{const st=document.querySelector('.pkStage'),B=st?.getBoundingClientRect();let t=[...st.querySelectorAll('svg text')].filter(t=>t.textContent.trim()&&t.checkVisibility({opacityProperty:true,visibilityProperty:true})).map(e=>({text:e.textContent,fs:parseFloat(getComputedStyle(e).fontSize)*(e.getScreenCTM()?.a||0),box:e.getBoundingClientRect().toJSON(),stroke:getComputedStyle(e).stroke}));let issues=[];for(let e of t){let r=e.box;if(r.width<1)continue;if(r.left<B.left-1||r.right>B.right+1||r.top<B.top-1||r.bottom>B.bottom+1)issues.push('clipped '+e.text);if(e.stroke!=='none'&&e.stroke!=='rgba(0, 0, 0, 0)')issues.push('stroked '+e.text)}for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){let A=t[i].box,C=t[j].box;let x=Math.min(A.right,C.right)-Math.max(A.left,C.left),y=Math.min(A.bottom,C.bottom)-Math.max(A.top,C.top);if(x>3&&y>Math.min(A.height,C.height)*.32)issues.push('overlap '+t[i].text+' | '+t[j].text)}return {t,issues,wide:document.documentElement.scrollWidth>innerWidth+1} }""")
  counts['states']+=1
+ step=next(x for x in data[k]['steps'] if x['name']==n);ss=step['set'];visible=' '.join(x['text'] for x in a['t'])
+ expected=[]
+ if ss.get('kind')=='clue':expected.extend(ss.get('context',[]))
+ elif ss.get('kind') in ('structure','soundwords'):expected.extend(ss.get('events',[]))
+ elif ss.get('kind') in ('device','features'):expected.extend(ss.get('labels',[]))
+ elif ss.get('kind')=='compare':
+  for pg in ss.get('pages',[]):expected.extend(pg.get('body',[]))
+ for t in expected:
+  if t not in visible:bad.append((k,n,size,phase,'truncated/missing evidence',t,visible))
+ if ss.get('tag') and phase in ('after','revealed') and ss['tag'] not in visible:bad.append((k,n,size,phase,'missing teaching reveal',ss['tag']))
+ if phase=='neutral' and ss.get('tag') and ss['tag'] in visible:bad.append((k,n,size,phase,'premature answer reveal',ss['tag']))
  for t in a['t']:
   minfont[k]=min(minfont.get(k,999),t['fs'])
   if t['fs']<17-0.05:bad.append((k,n,size,phase,'text too small',round(t['fs'],1),t['text']))
@@ -31,7 +42,7 @@ with sync_playwright() as pw:
  for size in SIZES:
   p=b.new_page(viewport={'width':size[0],'height':size[1]},has_touch=True,reduced_motion='reduce')
   p.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined})")
-  errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto(url);p.context.set_offline(True);until(p,'!!lessons.E601')
+  errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto(url);p.context.set_offline(True);until(p,'!!lessons['+json.dumps(ids[0])+']')
   for k,d in data.items():
    for s in d['steps']:
     n=s['name'];p.evaluate("([k,n])=>{pairRate=12;lessonStart(k,n)}",[k,n])

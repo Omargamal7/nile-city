@@ -2258,7 +2258,7 @@
         updateHUD();
         startTimer();
         const all=[...el.optionsGrid.children];
-        club.ask(item.id,{right:all.filter(b=>+b.dataset.origIdx===item.answer),wrong:all.filter(b=>+b.dataset.origIdx!==item.answer),see:[el.visualSlot,el.promptAr, ...(state.transOn?[el.promptEn]:[])]});
+        club.ask(item.id,{readChoices:all,right:all.filter(b=>+b.dataset.origIdx===item.answer),wrong:all.filter(b=>+b.dataset.origIdx!==item.answer),see:[el.visualSlot,el.promptAr, ...(state.transOn?[el.promptEn]:[])]});
       }
 
       // What the ending that he chose would mean. It comes first after a wrong answer, so that the explanation is about his own choice.

@@ -2,8 +2,10 @@
 // Codes from before (NC1-) hold only Film Studio, Nile Diner and Rescue Egypt, and still work.
 // The small Lessons page has no Film Studio, Nile Diner or Rescue Egypt. Its backups say core:null, and each page takes the backups of the other.
 const saveLite=()=>pilotSmall
-const saveCode=()=>'NC2-'+player+' '+JSON.stringify({core:saveLite()?null:data(),all:shelf()})
-const backupRow=()=>`<div class="row">${revBtn('Back up everything','transfer(false)')}${revBtn('Restore a backup','transfer(true)')}</div>`
+const guestBackupScoped=()=>typeof gradeGuestHost!=='undefined'&&gradeGuestHost
+const guestBackupPrefix=()=>guestBackupScoped()?'NC2-g'+gradeGuestGrade+'-':'NC2-'
+const saveCode=()=>guestBackupPrefix()+player+' '+JSON.stringify({core:saveLite()?null:data(),all:shelf()})
+const backupRow=()=>`<div class="row">${revBtn('Back up everything','transfer(false)')}${revBtn('Restore a backup','transfer(true)')}</div>${guestBackupScoped()&&!(typeof NileAccount==='object'&&NileAccount.isSignedIn())&&gradeGuestLegacyBackup(player)?'<p>Earlier shared guest data is kept safely. Lessons have been separated by grade; older coins and clubhouse items need a reviewed import, not an automatic copy.</p><div class="row">'+revBtn('Download earlier guest data','gradeGuestExportLegacy()')+'</div>':''}`
 // Every part of a backup must have the shape that the game itself writes. One bad part, and nothing is taken.
 function saveSound(all){
  const box=v=>!!v&&typeof v==='object'&&!Array.isArray(v),boxes=v=>box(v)&&Object.values(v).every(box),count=v=>Number.isInteger(v)&&v>=0&&v<1e9,text=v=>typeof v==='string'&&v.length<200
@@ -19,7 +21,12 @@ function saveSound(all){
   &&Object.entries(all).every(([k,v])=>k==='sound'?typeof v==='boolean':box(v))
 }
 function readCode(text){
- const raw=text.trim().split('\n').at(-1).trim(),m=raw.match(/^NC([12])-([01]) (\{.*\})$/)
+ const raw=text.trim().split('\n').at(-1).trim(),g=raw.match(/^NC([12])-g([56])-([01]) (\{.*\})$/)
+ if(guestBackupScoped()){
+  if(!g&&/^NC[12]-[01] /.test(raw))throw Error('This older guest backup has no grade identity. Keep the original file for a reviewed import.')
+  if(g&&Number(g[2])!==gradeGuestGrade)throw Error('This guest backup belongs to another grade.')
+ }
+ const m=guestBackupScoped()?(g&&[g[0],g[1],g[3],g[4]]):raw.match(/^NC([12])-([01]) (\{.*\})$/)
  if(!m)throw Error('This is not a Nile City backup, or a part of it is missing.')
  if(+m[2]!==player)throw Error('This backup belongs to Player '+(+m[2]+1)+'. Switch player first.')
  let v;try{v=JSON.parse(m[3])}catch{throw Error('A part of the backup is missing. Copy the whole text again.')}
@@ -55,7 +62,8 @@ var transfer=restore=>{
    // Validate and draw the candidate without writing either storage key. The two
    // profile keys must then be committed together or restored to their old values.
    const lite=saveLite(),old=[lite?null:users[player],shelves[player]],wasLost=lost
-   const keys=lite?['nilePilot.'+player]:[key(player),'nileClub.extra.'+player]
+   const scoped=(prefix)=>typeof gradeGuestKey==='function'?gradeGuestKey(prefix,player):prefix+player
+   const keys=lite?[scoped('nilePilot.')]:[key(player),scoped('nileClub.extra.')]
    const oldText=keys.map(k=>localStorage.getItem(k)),written=[]
    const coreSave=lite?null:save,clubSave=saveClub
    let committed=false

@@ -575,6 +575,25 @@
       stateFn=(st,dt)=>{petting=!!(st&&st.id==='pet'&&['enter','loop'].includes(st.phase));applyCat(petting,dt||0)};
       ambientFn=dt=>{if(!petting&&!quality?.reducedMotion)applyCat(false,dt)};
       interactions=[{id:'pet',approach:{x:0,z:d/2+.475},pose:{x:0,y:0,z:d/2+.475,facing:Math.PI},durationMs:0,loop:true}];
+    } else if(typeId==='home-kitchen'){
+      const sage=mkMat(THREE,tr,0x58877c,.74),edge=mkMat(THREE,tr,0x39665e,.78),counter=mkMat(THREE,tr,0xd9c6a8,.55,0,{map:mkTex(THREE,tr,'plaster',128,64,2,1)}),steel=mkMat(THREE,tr,0x9daeb0,.31,.45),iron=mkMat(THREE,tr,0x34383a,.57),food=mkMat(THREE,tr,0xe8ad54,.79),green=mkMat(THREE,tr,0x7da359,.85),red=mkMat(THREE,tr,0xc96a47,.77);
+      addMesh(THREE,root,bevel(THREE,tr,w-.03,.80,d-.04,.018,q),sage,0,.41,0,0,0,0,sh,sh);
+      addMesh(THREE,root,bevel(THREE,tr,w,.11,d,.016,q),counter,0,.865,0,0,0,0,sh,sh);
+      addMesh(THREE,root,tr.g(new THREE.BoxGeometry(w,.22,.06)),counter,0,1.01,-d/2+.03,0,0,0,sh,sh);
+      for(let i=0;i<3;i++){const x=(i-1)*(w-.06)/3;addMesh(THREE,root,bevel(THREE,tr,(w-.20)/3,.68,.025,.012,q),edge,x,.42,d/2-.009,0,0,0,false,false);addMesh(THREE,root,tr.g(new THREE.BoxGeometry(.13,.025,.038)),mBrass,x,.65,d/2+.01,0,0,0,false,false)}
+      // Flat inset hob (not a real fire), pan and a tiny sink with faucet.
+      addMesh(THREE,root,bevel(THREE,tr,.85,.025,.58,.01,q),iron,-.42,.936,0,0,0,0,false,false);
+      for(const x of [-.64,-.22])addMesh(THREE,root,tr.g(new THREE.TorusGeometry(.13,.014,4,12)),steel,x,.954,0,-Math.PI/2,0,0,false,false);
+      addMesh(THREE,root,bevel(THREE,tr,.55,.035,.5,.015,q),steel,.61,.927,0,0,0,0,false,false);addMesh(THREE,root,tr.g(new THREE.BoxGeometry(.43,.018,.38)),edge,.61,.948,0,0,0,0,false,false);
+      const tapCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.18,0),new THREE.Vector3(0,.21,.08),new THREE.Vector3(0,.16,.15)]);addMesh(THREE,root,tr.g(new THREE.TubeGeometry(tapCurve,8,.018,6,false)),steel,.61,.94,-.23,0,0,0,false,false);
+      const pan=new THREE.Group();pan.name="CookingPan";pan.position.set(-.22,.97,0);root.add(pan);
+      addMesh(THREE,pan,tr.g(new THREE.CylinderGeometry(.20,.17,.07,14)),iron,0,.035,0,0,0,0,false,false);addMesh(THREE,pan,tr.g(new THREE.CircleGeometry(.17,14)),food,0,.073,0,-Math.PI/2,0,0,false,false);
+      addMesh(THREE,pan,tr.g(new THREE.BoxGeometry(.04,.035,.23)),iron,0,.049,.28,0,0,0,false,false);
+      for(let i=0;i<6;i++){const a=i*2.399;addMesh(THREE,pan,tr.g(new THREE.BoxGeometry(.039,.025,.044)),i%2?green:red,Math.cos(a)*.105,.085,Math.sin(a)*.105,0,a,0,false,false)}
+      const steam=new THREE.Group();steam.name="CookingSteam";steam.visible=false;root.add(steam);const mist=tr.m(new THREE.MeshBasicMaterial({color:0xe7dfc9,transparent:true,opacity:.4,depthWrite:false}));for(let i=0;i<4;i++)addMesh(THREE,steam,tr.g(new THREE.SphereGeometry(.053,6,4)),mist,-.22+(i%2)*.07,1.17+i*.115,-.04,0,0,0,false,false);
+      let time=0;stateFn=(st,dt)=>{const active=!!(st&&st.id==='cook'&&['enter','loop'].includes(st.phase)),still=!!quality?.reducedMotion;if(active&&dt&&!still)time+=dt;steam.visible=active;pan.rotation.x=active&&!still?Math.sin(time*4.2)*.075:0;pan.rotation.z=active&&!still?Math.sin(time*4.2)*.058:0;steam.children.forEach((m,i)=>{m.position.y=1.12+i*.09+(still?0:(time*.18+i*.07)%.24);m.position.x=-.22+Math.sin(i*2.4+time)*.07})};
+      batchStatic(THREE,tr,pan,false);
+      interactions=[{id:'cook',approach:{x:-.22,z:d/2+.505},pose:{x:-.22,y:0,z:d/2+.505,facing:Math.PI},durationMs:0,loop:true}];
     } else if (typeId === 'home-plant') {
       for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3; addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.03, 0.28, 0.03)), mWal, Math.cos(a) * 0.16, 0.14, Math.sin(a) * 0.16, 0, -a, 0, sh, sh); }
       addMesh(THREE, root, tr.g(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0.21, 0.2), new THREE.Vector2(0.18, 0.36), new THREE.Vector2(0.2, 0.38)], 12)), mTerr, 0, 0.16, 0, 0, 0, 0, sh, sh);
@@ -750,6 +769,8 @@
       } else if (pose === 'tea') {
         const sip = (Math.sin(t * 1.4) * 0.5 + 0.5) * pw;
         trx = 0.06 * pw; rax = -(0.65 + sip * 0.45) * pw; rfx = -(1.1 + sip * 0.65) * pw; lax = -0.25 * pw; lfx = -0.5 * pw;
+      }else if(pose==='cook'){
+        const stir=(quality&&quality.reducedMotion)?0:Math.sin(t*4.2);trx=.17*pw;hrx=.25*pw;rax=(-.74+stir*.15)*pw;rfx=-.86*pw;lax=-.53*pw;lfx=-.92*pw;
       }else if(pose==='pet'){
         const p=(quality&&quality.reducedMotion)?0:Math.sin(t*3.4);by=-.46*pw;trx=.47*pw;hrx=.22*pw;ltx=-.91*pw;rtx=-.91*pw;lkx=1.58*pw;rkx=1.58*pw;rax=(-.72+p*.18)*pw;rfx=-.34*pw;lax=-.35*pw;lfx=-.78*pw;
       }else if(pose==='water'){
