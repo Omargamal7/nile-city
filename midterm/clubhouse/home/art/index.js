@@ -82,10 +82,13 @@
     }else if(kind==='tile-blue'){
       ctx.fillStyle='#d9e2d2';ctx.fillRect(0,0,w,h);
       for(let j=0;j<6;j++)for(let i=0;i<6;i++){const tw=w/6,th=h/6;ctx.fillStyle=(i+j)%3===0?'#4891a4':(i+j)%3===1?'#7eb9bd':'#3f8093';ctx.fillRect(i*tw+1,j*th+1,tw-2,th-2)}
-    } else if(kind==='fabric'){
-      ctx.fillStyle='#e9e7e0';ctx.fillRect(0,0,w,h);
-      for(let y=0;y<h;y+=3){ctx.fillStyle='rgba(60,48,32,.075)';ctx.fillRect(0,y,w,1)}
-      for(let x=0;x<w;x+=4){ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(x,0,1,h)}
+    } else if(kind==='fabric'||kind==='velvet'||kind==='quilt'){
+      const velvet=kind==='velvet',quilt=kind==='quilt',g=ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,velvet?'#ededde':'#f1eee5');g.addColorStop(.46,velvet?'#d6d8d1':'#dcd8cc');g.addColorStop(1,'#e9e7df');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      for(let y=0;y<h;y+=3){ctx.fillStyle=velvet?'rgba(60,48,32,.095)':'rgba(60,48,32,.13)';ctx.fillRect(0,y,w,1)}
+      for(let x=0;x<w;x+=4){ctx.fillStyle='rgba(255,255,255,.20)';ctx.fillRect(x,0,1,h)}
+      for(let i=0;i<90;i++){const px=(i*37)%w,py=(i*17)%h;ctx.fillStyle=i%2?'rgba(255,255,255,.12)':'rgba(52,53,45,.08)';ctx.fillRect(px,py,1,2)}
+      if(quilt){ctx.strokeStyle='rgba(82,55,40,.17)';ctx.lineWidth=1.1;ctx.setLineDash([2,2]);for(let k=-h;k<w+h;k+=24){ctx.beginPath();ctx.moveTo(k,0);ctx.lineTo(k+h,h);ctx.stroke();ctx.beginPath();ctx.moveTo(k,0);ctx.lineTo(k-h,h);ctx.stroke()}ctx.setLineDash([])}
     } else if(kind==='rug'){
       const base='#a35a46',ivory='#e7cfaa',blue='#356777',gold='#c59962';
       ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
@@ -108,7 +111,7 @@
       for(let y=0;y<h;y+=3){ctx.fillStyle='rgba(50,35,25,.052)';ctx.fillRect(0,y,w,1)}
     } else if (kind === 'shadow') {
       const gr = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
-      gr.addColorStop(0,'rgba(34,22,10,.48)');gr.addColorStop(.33,'rgba(34,22,10,.22)'); gr.addColorStop(1, 'rgba(34,22,10,0)');
+      gr.addColorStop(0,'rgba(34,22,10,.66)');gr.addColorStop(.34,'rgba(34,22,10,.44)');gr.addColorStop(.69,'rgba(34,22,10,.12)');gr.addColorStop(1,'rgba(34,22,10,0)');
       ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
     }
     const tx = new T.CanvasTexture(c);
@@ -123,7 +126,7 @@
     const mesh=addMesh(T,parent,geo,m,0,.018,0,-Math.PI/2,0,0,false,false);
     if(!tex)mesh.scale.set(w,d,1);
     if(tex){
-      const soft=tr.m(new T.MeshBasicMaterial({map:tex,transparent:true,opacity:.36,depthWrite:false}));
+      const soft=tr.m(new T.MeshBasicMaterial({map:tex,transparent:true,opacity:.27,depthWrite:false}));
       const shadow=addMesh(T,parent,tr.g(new T.PlaneGeometry(w*1.28,d*1.65)),soft,w*.15,.017,-d*.18,-Math.PI/2,0,0,false,false);
       mesh.raycast=shadow.raycast=()=>{};
     }
@@ -174,7 +177,7 @@
     zones.filter(z=>z.surface!==false).forEach(z=>{
       const zw = z.xMax - z.xMin, zd = z.zMax - z.zMin, cx = (z.xMin + z.xMax) / 2, cz = (z.zMin + z.zMax) / 2, id = String(z.id || '');
       const isOut = /veranda|terrace|balcony|patio|outdoor/i.test(id), isBed = /bed/i.test(id);
-      const tex=homeZoneSurface(THREE,tr,z);
+      const tex=homeZoneSurface(THREE,tr,z,walls);
       const fm=mkMat(THREE,tr,tex?0xffffff:isOut?0x72988e:isBed?0xad8256:0xe4d0ac,isOut?.88:isBed?.72:.8,0,{map:tex});
       addMesh(THREE,root,tr.g(new THREE.PlaneGeometry(zw,zd)),fm,cx,0,cz,-Math.PI/2,0,0,false,sh);
     });
@@ -349,8 +352,9 @@
     const def = SPECS[typeId] || [0.8, 0.8], fp = (itemSpec && itemSpec.footprint) || {};
     const w = fp.w || def[0], d = fp.d || def[1];
     const mWal = mkMat(THREE, tr, PAL.walnut, 0.52), mBrass = mkMat(THREE, tr, PAL.brass, 0.26, 0.86);
-    const mLin = mkMat(THREE, tr, PAL.linen, 0.88), mCream = mkMat(THREE, tr, PAL.cream, 0.9);
-    const mTerr = mkMat(THREE, tr, PAL.terracotta, 0.82), mInd = mkMat(THREE, tr, PAL.indigo, 0.84);
+    const softMap=(typeId==='home-bed'||typeId==='home-sofa')?mkTex(THREE,tr,'fabric',96,96,2,2):null;
+    const mLin = mkMat(THREE, tr, PAL.linen, 0.88,0,{map:softMap}), mCream = mkMat(THREE, tr, PAL.cream, 0.9,0,{map:softMap});
+    const mTerr = mkMat(THREE, tr, PAL.terracotta, 0.82,0,{map:softMap}), mInd = mkMat(THREE, tr, PAL.indigo, 0.84,0,{map:softMap});
     const mSage = mkMat(THREE, tr, PAL.sage, 0.84), mOchre = mkMat(THREE, tr, PAL.ochre, 0.82);
     const leg = (x, z, h, rt) => { addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(rt || 0.024, (rt || 0.024) * 0.72, h, 8)), mWal, x, h / 2, z, 0, 0, 0, sh, sh); addMesh(THREE, root, tr.g(new THREE.CylinderGeometry((rt || 0.024) * 0.74, (rt || 0.024) * 0.72, 0.04, 8)), mBrass, x, 0.02, z, 0, 0, 0, false, false); };
     let interactions = [], stateFn = () => {}, ambientFn;
@@ -358,7 +362,7 @@
     if (typeId === 'home-sofa') {
       [[-w / 2 + 0.14, -d / 2 + 0.14], [w / 2 - 0.14, -d / 2 + 0.14], [-w / 2 + 0.14, d / 2 - 0.14], [w / 2 - 0.14, d / 2 - 0.14]].forEach(p => leg(p[0], p[1], 0.18, 0.03));
       addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.24, 0, 0, 0, 0, sh, sh);
-      const sofaVelvet=mkMat(THREE,tr,0x356d72,.92,0,{map:mkTex(THREE,tr,'fabric',64,64,2,2)}), sofaPiping=mkMat(THREE,tr,0x7fa6a1,.91);
+      const velvetMap=mkTex(THREE,tr,'velvet',96,96,2,2),sofaVelvet=mkMat(THREE,tr,0x356d72,.92,0,{map:velvetMap}),sofaPiping=mkMat(THREE,tr,0x61938f,.91,0,{map:velvetMap});
       for(const side of [-1,1]){
         addMesh(THREE,root,bevel(THREE,tr,(w-.27)/2-.018,.14,d-.2,.045,q),sofaVelvet,side*(w-.27)/4,SEAT_Y-.07,.09,0,0,0,sh,sh);
         addMesh(THREE,root,tr.g(new THREE.BoxGeometry((w-.27)/2-.06,.008,.014)),sofaPiping,side*(w-.27)/4,SEAT_Y-.004,d/2-.07,0,0,0,sh,false);
@@ -376,7 +380,7 @@
       [[-w / 2 + 0.1, -d / 2 + 0.1], [w / 2 - 0.1, -d / 2 + 0.1], [-w / 2 + 0.1, d / 2 - 0.1], [w / 2 - 0.1, d / 2 - 0.1]].forEach(p => leg(p[0], p[1], 0.18, 0.034));
       addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.23, 0, 0, 0, 0, sh, sh);
       addMesh(THREE, root, bevel(THREE, tr, w - 0.08, 0.2, d - 0.12, 0.045, q), mCream, 0, BED_Y - 0.1, 0.04, 0, 0, 0, sh, sh);
-      const quilt=mkMat(THREE,tr,0xb36b50,.94,0,{map:mkTex(THREE,tr,'fabric',64,64,5,4),side:THREE.DoubleSide});
+      const quilt=mkMat(THREE,tr,0xb36b50,.94,0,{map:mkTex(THREE,tr,'quilt',96,96,2,2),side:THREE.DoubleSide});
       const pos=[],uv=[],idx=[],cols=10,rows=3;
       for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
         const u=i/cols,v=j/rows,x=(u-.5)*(w-.035),edge=Math.pow(Math.max(0,(Math.abs(u-.5)-.40)*10),2),fold=Math.sin(u*10*Math.PI)*.006;

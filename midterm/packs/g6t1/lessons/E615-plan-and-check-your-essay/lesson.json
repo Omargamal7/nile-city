@@ -4,23 +4,30 @@
   "title": "Plan and check your essay",
   "label": "Paper 1 · Plan and check your essay",
   "source": "Writing Booklet, first term · p. 30, PDF page 32; Writing Booklet, first term · p. 31, PDF page 33 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 32, PDF page 34 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Class essay: Silver Lining with Dark Clouds (sports) · PDF page 1; School notice 'Re: Upcoming A Level Exams' (25 Dec 2026) [W11-grade-6-argumentative-writing-sports.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 42, PDF page 44; Writing Booklet, first term · p. 43, PDF page 45 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-writing-plan",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "argument",
+        "title": "Essay workshop",
+        "kind": "organizer",
         "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+          "Opening",
+          "For",
+          "Against",
+          "Ending"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "after": [
+          "Thesis",
+          "Reason",
+          "Reason",
+          "Call"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
       },
       "ask": "Let's explore plan and check your essay. Which approach would you like?",
       "choices": {
@@ -28,192 +35,1110 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-writing-plan"
     },
     {
       "name": "show1",
+      "scene": "english-essay",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+        "title": "Consider both sides",
+        "kind": "balance",
+        "slots": [
+          {
+            "role": "Arguments",
+            "lines": [
+              "For an idea"
+            ]
+          },
+          {
+            "role": "Counter",
+            "lines": [
+              "Against"
+            ]
+          }
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "focus": -1,
+        "targetSlot": -1,
+        "strips": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "The booklet gives these steps when you get a topic:; Think about arguments and counterarguments.; Choose the strongest ideas.; Fill in the graphic organizer before you write your draft.; The organizer has boxes for: general statement, thesis, topic sentence, reason, elaboration, example, closing sentence, restate thesis, call for action."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The booklet gives these steps when you get a topic:; Think about arguments and counterarguments.;"
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-essay",
+      "set": {
+        "title": "Select strong ideas",
+        "kind": "balance",
+        "slots": [
+          {
+            "role": "For",
+            "lines": [
+              "Strongest"
+            ]
+          },
+          {
+            "role": "Against",
+            "lines": [
+              "Strongest"
+            ]
+          }
+        ],
+        "focus": 0,
+        "targetSlot": -1,
+        "strips": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Choose the strongest ideas.;"
+    },
+    {
+      "name": "show1b3",
+      "scene": "english-writing-plan",
+      "set": {
+        "title": "Organize your essay",
+        "kind": "organizer",
+        "labels": [
+          "Opening",
+          "For",
+          "Against",
+          "Ending"
+        ],
+        "after": [
+          "Thesis",
+          "Reason",
+          "Reason",
+          "Call"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Fill in the graphic organizer before you write your draft.;"
+    },
+    {
+      "name": "show1b4",
+      "scene": "english-writing-plan",
+      "set": {
+        "title": "Four paragraphs",
+        "kind": "organizer",
+        "labels": [
+          "Opening",
+          "Body 1",
+          "Body 2",
+          "Ending"
+        ],
+        "after": [
+          "Thesis",
+          "Example",
+          "Example",
+          "Action"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The organizer has boxes for: general statement, thesis, topic sentence, reason, elaboration, example, closing sentence, restate thesis, call for action."
     },
     {
       "name": "show2",
+      "scene": "english-writing-plan",
       "set": {
-        "mode": "argument",
+        "title": "Online exams model",
+        "kind": "organizer",
         "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+          "Opening",
+          "For",
+          "Against",
+          "Ending"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "after": [
+          "Thesis",
+          "Access",
+          "Problems",
+          "Call"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
       },
       "do": "show",
-      "say": "The booklet model is A Double-Edged Sword (online exams).; Look at how each body paragraph follows the parts in order.; Read the original school booklet model hereA Double-Edged Sword; In today’s world, younger, tech-savvy generations are increasingly exposed to online examinations. This debatable topic has both advantages and disadvantages that must be carefully examined.;"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The booklet model is A Double-Edged Sword (online exams).; Look at how each body paragraph follows the parts in order.;"
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-essay",
+      "set": {
+        "title": "Model overview",
+        "kind": "balance",
+        "slots": [
+          {
+            "role": "For",
+            "lines": [
+              "Access"
+            ]
+          },
+          {
+            "role": "Against",
+            "lines": [
+              "Problems"
+            ]
+          }
+        ],
+        "focus": -1,
+        "targetSlot": -1,
+        "strips": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Read the original school booklet model hereA Double-Edged Sword;"
+    },
+    {
+      "name": "show2b3",
+      "scene": "english-essay",
+      "set": {
+        "title": "Opening statement",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "General",
+            "lines": [
+              "Online exam"
+            ]
+          },
+          {
+            "role": "Thesis",
+            "lines": []
+          }
+        ],
+        "focus": 0,
+        "targetSlot": 0,
+        "strips": [
+          "Online exam"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "In today’s world, younger, tech-savvy generations are increasingly exposed to online examinations."
+    },
+    {
+      "name": "show2b4",
+      "scene": "english-essay",
+      "set": {
+        "title": "Opening thesis",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "General",
+            "lines": [
+              "Online exam"
+            ]
+          },
+          {
+            "role": "Thesis",
+            "lines": [
+              "Both sides"
+            ]
+          }
+        ],
+        "focus": 1,
+        "targetSlot": 1,
+        "strips": [
+          "Both sides"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "This debatable topic has both advantages and disadvantages that must be carefully examined.;"
     },
     {
       "name": "show3",
+      "scene": "english-essay",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+        "title": "Body 1: reason",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Access"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "focus": 0,
+        "targetSlot": 0,
+        "strips": [
+          "Access"
+        ],
+        "variant": ""
       },
       "do": "show",
-      "say": "On one hand, online exams can be completed at the click of a button, making assessment more efficient and accessible. In other words, students are no longer required to travel to an exam hall or sit in a tense, stressful exam atmosphere, as they can complete their assessments from any location. For example, a student recovering from an illness can take an exam from home without missing it."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "On one hand, online exams can be completed at the click of a button, making assessment more efficient and accessible."
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-essay",
+      "set": {
+        "title": "Elaborate the reason",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Access"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Home access"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
+        ],
+        "focus": 1,
+        "targetSlot": 1,
+        "strips": [
+          "Home access"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "In other words, students are no longer required to travel to an exam hall or sit in a tense, stressful exam atmosphere, as they can complete their assessments from any location."
+    },
+    {
+      "name": "show3b3",
+      "scene": "english-essay",
+      "set": {
+        "title": "Give an example",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Access"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Home access"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Learner ill"
+            ]
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
+        ],
+        "focus": 2,
+        "targetSlot": 2,
+        "strips": [
+          "Learner ill"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "For example, a student recovering from an illness can take an exam from home without missing it."
     },
     {
       "name": "show4",
+      "scene": "english-essay",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+        "title": "Body 1: closing",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Access"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Home access"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Learner ill"
+            ]
+          },
+          {
+            "role": "Close",
+            "lines": [
+              "Convenient"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "focus": 3,
+        "targetSlot": 3,
+        "strips": [
+          "Convenient"
+        ],
+        "variant": ""
       },
       "do": "show",
-      "say": "Overall, this shows how online exams improve accessibility and convenience.; On the other hand, serious technical difficulties may occur. To illustrate, issues such as internet failure or system errors can suddenly interrupt the exam and affect performance. Specifically, a weak connection may bring the exam to a halt and cause students to lose answers."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Overall, this shows how online exams improve accessibility and convenience.;"
+    },
+    {
+      "name": "show4b2",
+      "scene": "english-essay",
+      "set": {
+        "title": "Body 2: counterpoint",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
+        ],
+        "focus": 0,
+        "targetSlot": 0,
+        "strips": [
+          "Tech issues"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "On the other hand, serious technical difficulties may occur."
+    },
+    {
+      "name": "show4b3",
+      "scene": "english-essay",
+      "set": {
+        "title": "Elaborate the problem",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Tech error"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
+        ],
+        "focus": 1,
+        "targetSlot": 1,
+        "strips": [
+          "Tech error"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "To illustrate, issues such as internet failure or system errors can suddenly interrupt the exam and affect performance."
+    },
+    {
+      "name": "show4b4",
+      "scene": "english-essay",
+      "set": {
+        "title": "Specific evidence",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Tech error"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Weak link"
+            ]
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
+        ],
+        "focus": 2,
+        "targetSlot": 2,
+        "strips": [
+          "Weak link"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Specifically, a weak connection may bring the exam to a halt and cause students to lose answers."
     },
     {
       "name": "show5",
+      "scene": "english-essay",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+        "title": "Body 2: closing",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Tech error"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Weak link"
+            ]
+          },
+          {
+            "role": "Close",
+            "lines": [
+              "Disruption"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "focus": 3,
+        "targetSlot": 3,
+        "strips": [
+          "Disruption"
+        ],
+        "variant": ""
       },
       "do": "show",
-      "say": "To sum up, this highlights how technical problems can seriously disrupt online assessments.; In conclusion, although online exams reflect educational progression and convenience, they also create serious challenges. The ball is in your court. Would you undergo online exams?; Original writing booklet · printed p. 32, PDF p. 34"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "To sum up, this highlights how technical problems can seriously disrupt online assessments.;"
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-essay",
+      "set": {
+        "title": "Conclusion: balance",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Restate",
+            "lines": [
+              "Both sides"
+            ]
+          },
+          {
+            "role": "Call",
+            "lines": []
+          }
+        ],
+        "focus": 0,
+        "targetSlot": 0,
+        "strips": [
+          "Both sides"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "In conclusion, although online exams reflect educational progression and convenience, they also create serious challenges."
+    },
+    {
+      "name": "show5b3",
+      "scene": "english-essay",
+      "set": {
+        "title": "Call for action",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Restate",
+            "lines": [
+              "Both sides"
+            ]
+          },
+          {
+            "role": "Call",
+            "lines": [
+              "Your choice"
+            ]
+          }
+        ],
+        "focus": 1,
+        "targetSlot": 1,
+        "strips": [
+          "Your choice"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The ball is in your court. Would you undergo online exams?;"
+    },
+    {
+      "name": "show5b4",
+      "scene": "english-writing-plan",
+      "set": {
+        "title": "Model structure",
+        "kind": "organizer",
+        "labels": [
+          "Opening",
+          "Body 1",
+          "Body 2",
+          "Ending"
+        ],
+        "after": [
+          "Thesis",
+          "Access",
+          "Problems",
+          "Call"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Original writing booklet · printed p. 32, PDF p. 34"
     },
     {
       "name": "show6",
+      "scene": "english-essay",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+        "title": "Find the topic",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "focus": 0,
+        "targetSlot": 0,
+        "strips": [
+          "Tech issues"
+        ],
+        "variant": ""
       },
       "do": "show",
-      "say": "Body 2 from the model:; Topic sentence: On the other hand, serious technical difficulties may occur.; Elaboration: To illustrate, issues such as internet failure or system errors can suddenly interrupt the exam and affect performance.; Example: Specifically, a weak connection may bring the exam to a halt and cause students to lose answers.;"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Body 2 from the model:; Topic sentence: On the other hand, serious technical difficulties may occur.;"
+    },
+    {
+      "name": "show6b2",
+      "scene": "english-essay",
+      "set": {
+        "title": "Find elaboration",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Tech error"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
+        ],
+        "focus": 1,
+        "targetSlot": 1,
+        "strips": [
+          "Tech error"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Elaboration: To illustrate, issues such as internet failure or system errors can suddenly interrupt the exam and affect performance.;"
+    },
+    {
+      "name": "show6b3",
+      "scene": "english-essay",
+      "set": {
+        "title": "Find the example",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Tech error"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Weak link"
+            ]
+          },
+          {
+            "role": "Close",
+            "lines": []
+          }
+        ],
+        "focus": 2,
+        "targetSlot": 2,
+        "strips": [
+          "Weak link"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Example: Specifically, a weak connection may bring the exam to a halt and cause students to lose answers.;"
     },
     {
       "name": "show7",
+      "scene": "english-essay",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+        "title": "Find the closing",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Tech issues"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "Tech error"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Weak link"
+            ]
+          },
+          {
+            "role": "Close",
+            "lines": [
+              "Disruption"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "focus": 3,
+        "targetSlot": 3,
+        "strips": [
+          "Disruption"
+        ],
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "Closing sentence: To sum up, this highlights how technical problems can seriously disrupt online assessments."
     },
     {
       "name": "show8",
+      "scene": "english-writing-plan",
       "set": {
-        "mode": "argument",
+        "title": "Sports model",
+        "kind": "organizer",
         "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+          "Opening",
+          "For",
+          "Against",
+          "Ending"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "after": [
+          "Thesis",
+          "Benefits",
+          "Drawbacks",
+          "Call"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
       },
       "do": "show",
-      "say": "The class wrote Silver Lining with Dark Clouds about sports during the school year.; The teacher said: do not copy it. Use your own ideas and words, with the same layout."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The class wrote Silver Lining with Dark Clouds about sports during the school year.;"
+    },
+    {
+      "name": "show8b2",
+      "scene": "english-writing-plan",
+      "set": {
+        "title": "Keep the layout",
+        "kind": "review",
+        "labels": [],
+        "after": [
+          "Own ideas",
+          "Own words",
+          "Same layout"
+        ],
+        "before": [
+          "Model",
+          "For / against",
+          "Ending"
+        ],
+        "values": [],
+        "tag": "Do not copy"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The teacher said: do not copy it. Use your own ideas and words, with the same layout."
     },
     {
       "name": "show9",
+      "scene": "english-essay",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+        "title": "Sports: pros",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Benefits"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          }
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "focus": 0,
+        "targetSlot": 0,
+        "strips": [
+          "Benefits"
+        ],
+        "variant": ""
       },
       "do": "show",
-      "say": "Its pros topic sentence: On one hand, many proponents believe that practicing sports during the scholastic year has numerous benefits.; Its cons topic sentence: On the other hand, many critics argue that playing sports has several drawbacks.; Its call for action: Ultimately, the final verdict is yours. Would you take up a sport or give it a miss?"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Its pros topic sentence: On one hand, many proponents believe that practicing sports during the scholastic year has numerous benefits.;"
+    },
+    {
+      "name": "show9b2",
+      "scene": "english-essay",
+      "set": {
+        "title": "Sports: cons",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Drawbacks"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          }
+        ],
+        "focus": 0,
+        "targetSlot": 0,
+        "strips": [
+          "Drawbacks"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Its cons topic sentence: On the other hand, many critics argue that playing sports has several drawbacks.;"
+    },
+    {
+      "name": "show9b3",
+      "scene": "english-essay",
+      "set": {
+        "title": "Sports: conclusion",
+        "kind": "paragraph",
+        "slots": [
+          {
+            "role": "Restate",
+            "lines": [
+              "Both sides"
+            ]
+          },
+          {
+            "role": "Call",
+            "lines": [
+              "Your choice"
+            ]
+          }
+        ],
+        "focus": 1,
+        "targetSlot": 1,
+        "strips": [
+          "Your choice"
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Its call for action: Ultimately, the final verdict is yours. Would you take up a sport or give it a miss?"
     },
     {
       "name": "show10",
+      "scene": "english-writing-plan",
       "set": {
-        "mode": "argument",
+        "title": "Writing rubric: 20",
+        "kind": "rubric",
         "labels": [
-          "Plan",
-          "Draft",
-          "Review",
-          "Rubric"
+          "Ideas",
+          "Organization",
+          "Fluency",
+          "Conventions"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "after": [],
+        "before": [],
+        "values": [
+          8,
+          4,
+          4,
+          4
+        ],
+        "tag": "Total: 20 marks"
       },
       "do": "show",
-      "say": "The writing rubric gives marks out of 20:; Ideas and Content: 8; Organization: 4; Sentence Fluency: 4; Conventions (grammar, spelling, punctuation): 4; For top marks in Organization: a clear structure in 4 paragraphs, and transition phrases that link the ideas."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The writing rubric gives marks out of 20:; Ideas and Content: 8; Organization: 4; Sentence Fluency: 4; Conventions (grammar, spelling, punctuation): 4;"
+    },
+    {
+      "name": "show10b2",
+      "scene": "english-writing-plan",
+      "set": {
+        "title": "Organization: 4 marks",
+        "kind": "organizer",
+        "labels": [
+          "Opening",
+          "Body 1",
+          "Body 2",
+          "Ending"
+        ],
+        "after": [
+          "Thesis",
+          "For",
+          "Against",
+          "Call"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "For top marks in Organization: a clear structure in 4 paragraphs, and transition phrases that link the ideas."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "title": "Essay workshop",
+        "kind": "organizer",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Opening",
+          "For",
+          "Against",
+          "Ending"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "after": [
+          "Thesis",
+          "Reason",
+          "Reason",
+          "Call"
+        ],
+        "before": [],
+        "values": [],
+        "tag": ""
       },
       "ask": "Before drafting an argumentative essay, what should you do?",
       "choices": {
@@ -226,22 +1151,30 @@
       "then": {
         "do": "show",
         "say": "The writing booklet recommends planning arguments and counterarguments in the organizer first."
-      }
+      },
+      "scene": "english-writing-plan"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "title": "Writing rubric",
+        "kind": "rubric",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Ideas",
+          "Organization",
+          "Fluency",
+          "Conventions"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Plan and check your essay"
+        "after": [],
+        "before": [],
+        "values": [
+          8,
+          4,
+          4,
+          4
+        ],
+        "tag": "Total: 20 marks"
       },
       "ask": "Which writing criterion has 8 marks?",
       "choices": {
@@ -254,7 +1187,8 @@
       "then": {
         "do": "show",
         "say": "The school rubric allocates 8 marks to Ideas and Content."
-      }
+      },
+      "scene": "english-writing-plan"
     }
   ],
   "later": {

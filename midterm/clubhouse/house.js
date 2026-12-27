@@ -288,12 +288,20 @@
   if(view==='myhome'){
    const place=document.getElementById('hMyHomeMount')
    try{
-    if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL2 unavailable')
     myHomeMounted=NileHomeUI.mount(place,{THREE:NileHomeThree,layout:NileHomeLayout,catalog:NileHomeCatalog,art:NileHomeArt,engine:NileHomeEngine,host:clubBank.homeHost(),onBack:()=>houseOpen('home')})
    }catch(e){
     if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
-    place.textContent='My Home could not open on this device. Your clubhouse and progress are still available.'
-    const b=document.createElement('button');b.type='button';b.className='hBtn';b.textContent='Return to clubhouse';b.onclick=()=>houseOpen('home');place.append(b)
+    const webgl=e?.code==='webgl-unavailable'
+    const card=document.createElement('section');card.className='hHomeFallback';card.setAttribute('aria-labelledby','hHomeFallbackTitle');card.setAttribute('data-reason',webgl?'webgl':'load')
+    const badge=document.createElement('span');badge.className='hHomeFallbackBadge';badge.textContent='🏡';badge.setAttribute('aria-hidden','true')
+    const heading=document.createElement('h2');heading.id='hHomeFallbackTitle';heading.tabIndex=-1;heading.textContent='My Home is taking a break'
+    const explanation=document.createElement('p');explanation.textContent=webgl?'This browser could not start WebGL 2, which the 3D home needs. You can try again or use a browser with graphics acceleration enabled.':'My Home could not load this time. You can try opening it again.'
+    const safe=document.createElement('p');safe.className='hHomeFallbackSafe';safe.textContent='Your coins, furniture and progress are safe. The original clubhouse and garden still work.'
+    const actions=document.createElement('div');actions.className='hHomeFallbackActions'
+    for(const [label,view,primary] of [['Try My Home again','myhome',true],['Return to clubhouse','home',false],['Open original garden','garden',false]]){
+      const b=document.createElement('button');b.type='button';b.className='hBtn'+(primary?' hGold':'');b.textContent=label;b.onclick=()=>houseOpen(view);actions.append(b)
+    }
+    card.append(badge,heading,explanation,safe,actions);place.replaceChildren(card);heading.focus()
    }
    return
   }
