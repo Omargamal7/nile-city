@@ -2,12 +2,25 @@
 ;(() => {
  const el=(tag,cls='',txt='')=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n};
  const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
+ const iconByType={
+  'home-sofa':'<path fill="#315f67" d="M5 13h30v16H5z"/><rect x="2" y="22" width="36" height="14" rx="4" fill="#537e7d"/><path stroke="#c8ad78" stroke-width="3" d="M6 36v4m28-4v4"/><rect x="7" y="18" width="11" height="10" rx="3" fill="#d69269"/><rect x="21" y="17" width="12" height="11" rx="3" fill="#adc6af"/>',
+  'home-bed':'<rect x="3" y="9" width="34" height="23" rx="3" fill="#9b7049"/><rect x="5" y="18" width="30" height="18" rx="3" fill="#ece0cb"/><rect x="6" y="24" width="28" height="11" rx="2" fill="#a65f47"/><path stroke="#427c83" stroke-width="4" d="M6 31h28"/><rect x="9" y="16" width="10" height="7" rx="2" fill="#fdf1d7"/><rect x="22" y="16" width="10" height="7" rx="2" fill="#fdf1d7"/>',
+  'home-table':'<path stroke="#8e6847" stroke-width="3" d="M8 23v15m24-15v15"/><rect x="2" y="17" width="36" height="8" rx="3" fill="#d7c09b"/><ellipse cx="20" cy="15" rx="9" ry="5" fill="#ae8846"/><path fill="#7e493b" d="M14 12h4l-1 4h-2zM22 12h4l-1 4h-2z"/>',
+  'home-chair':'<path stroke="#8e6847" stroke-width="3" d="M11 30v9m18-9v9"/><rect x="10" y="7" width="20" height="25" rx="6" fill="#d2a65d"/><rect x="5" y="23" width="30" height="10" rx="4" fill="#8e6847"/><rect x="9" y="23" width="22" height="8" rx="3" fill="#dfbd80"/>',
+  'home-bench':'<path stroke="#a57e4d" stroke-width="3" d="M7 28v10m26-10v10m-26-27v17m26-17v17"/><path stroke="#d8ab68" stroke-width="4" d="M7 13h26M7 20h26"/><rect x="4" y="26" width="32" height="7" rx="2" fill="#467b80"/>',
+  'home-plant':'<path fill="#b96b4d" d="M11 27h18l-3 13H14z"/><path fill="#437b58" d="M20 27Q5 23 4 10q16 0 16 13Q17 4 25 1q7 13-2 23Q31 10 37 15q-2 14-15 13z"/>',
+  'home-lamp':'<path stroke="#cdad6a" stroke-width="3" d="M20 16v22"/><ellipse cx="20" cy="38" rx="10" ry="3" fill="#b9a47e"/><path fill="#efdab0" d="M13 4h14l7 15H6z"/><path stroke="#c4a86e" d="M8 17h24"/>',
+  'home-shelf':'<rect x="5" y="4" width="30" height="36" rx="2" fill="#8e6847"/><path fill="#e0ceb1" d="M8 7h24v9H8zM8 19h24v8H8zM8 30h24v7H8z"/><path stroke="#4f8586" stroke-width="4" d="M11 7v9m8 3v8m8 3v7"/><path stroke="#b86a47" stroke-width="4" d="M17 7v9m9 3v8m-14 3v7"/>',
+  'home-rug':'<rect x="3" y="7" width="34" height="29" rx="2" fill="#9b5040"/><rect x="6" y="10" width="28" height="23" fill="none" stroke="#efcf97" stroke-width="2"/><path fill="#eac478" d="M20 13l9 9-9 9-9-9z"/><path stroke="#d8c49d" stroke-width="2" d="M5 4v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3M5 36v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3"/>'
+ };
+ const itemIcon=id=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 40 42');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','nh-thumbnail');svg.innerHTML=iconByType[id]||'';return svg};
  const pretty={sit:'Sit & relax',rest:'Rest',tea:'Enjoy tea',read:'Read',toggle:'Switch light',swing:'Swing',swim:'Swim',soak:'Relax in Jacuzzi',pet:'Pet'};
  function mount(container,{THREE,layout,catalog,art,engine,host,onBack,quality={dpr:1,post:false,shadows:false}}){
   let disposed=false,mode='explore',controller=null,pending=null,selected=null,preview=null;
   const root=el('section','nh-root'),header=el('header','nh-top'),title=el('span','nh-title','My Home'),coins=el('span','nh-coins'),back=button('Clubhouse',()=>{dispose();onBack?.()},'nh-back');header.append(back,title,coins);root.append(header);
   const stage=el('div','nh-stage'),canvas=el('canvas','nh-canvas');canvas.tabIndex=0;canvas.setAttribute('aria-label','Your home. Tap the floor to walk.');stage.append(canvas);
-  const camera=el('div','nh-camera');camera.append(button('↶',()=>controller.cameraRotate(-1)),button('↷',()=>controller.cameraRotate(1)),button('+',()=>controller.cameraZoom(1)),button('−',()=>controller.cameraZoom(-1)));
+  const camera=el('div','nh-camera');const overview=button('⌂',()=>controller.cameraOverview?.(),'nh-overview');overview.setAttribute('aria-label','Reset camera');overview.title='Reset camera';
+  camera.append(button('↶',()=>controller.cameraRotate(-1)),button('↷',()=>controller.cameraRotate(1)),button('+',()=>controller.cameraZoom(1)),button('−',()=>controller.cameraZoom(-1)),overview);
   camera.setAttribute('aria-label','Camera controls');stage.append(camera);
   const note=el('div','nh-note','Move with the joystick, or tap the floor.');note.setAttribute('role','status');stage.append(note);
   const panel=el('aside','nh-panel');panel.hidden=true;stage.append(panel);
@@ -29,22 +42,22 @@
      pending={typeId:spec.id,r:0};preview=null;selected=null;setNote('Tap an open place for your '+spec.label.toLowerCase()+'.');
      placementActions();refreshCoins();renderCatalog();panel.hidden=true;
     },'nh-item');
-    card.append(el('strong','',spec.label),el('span','',n?n+' ready to place':spec.price+' coins'));list.append(card);
+    const caption=el('div','nh-item-caption');caption.append(el('strong','',spec.label),el('span','',n?n+' ready to place':spec.price+' coins'));card.append(itemIcon(spec.id),caption);list.append(card);
    }
    panel.append(list);
   }
   function renderLook(){
    panel.replaceChildren(el('h3','','Your character'));
    const current=controller.snapshot().avatar.look;
-   for(const [k,label,choices] of [['skin','Skin tone',4],['hair','Hair',3],['shirt','Shirt',4]]){
+   for(const [k,label,choices] of [['skin','Skin tone',4],['hair','Hair',4],['shirt','Shirt',4]]){
     panel.append(button(label+' · next',()=>{const look={...controller.snapshot().avatar.look};look[k]=(look[k]+1)%choices;controller.changeLook(look);renderLook()},'nh-item'));
    }
   }
   function switchMode(m){
-   stopJoy();controller.stopSteer();controller.setMode(m);mode=m;stopPending();selected=null;panel.hidden=m==='explore';joy.hidden=m!=='explore';
+   stopJoy();controller.stopSteer();controller.setMode(m);mode=m;panel.dataset.mode=m;stopPending();selected=null;panel.hidden=m==='explore';joy.hidden=m!=='explore';
    for(const [b,name] of [[explore,'explore'],[furnish,'furnish'],[avatar,'avatar']]){b.classList.toggle('nh-active',m===name);b.setAttribute('aria-pressed',String(m===name))}
    if(m==='furnish'){renderCatalog();setNote('Choose an item, or tap an existing item to move it.')}
-   else if(m==='avatar')renderLook();else setNote('Move with the joystick, or tap the floor.');
+   else if(m==='avatar'){renderLook();setNote('Make your character your own.')}else setNote('Move with the joystick, or tap the floor.');
   }
   function placementActions(){
    acts.replaceChildren();
