@@ -178,7 +178,18 @@ function motion(from,to,ms){
   a.push(tween('fat-large',[{opacity:1},{opacity:0}],ms*.65,ms*.84));
   a.push(tween('fat-small',[{opacity:0},{opacity:1}],ms*.68,ms*.91));
  }
- return a.filter(x=>x[0]);
+ return holdTracks(a.filter(x=>x[0]),ms);
+}
+function holdTracks(tracks,ms){
+ return tracks.map(([node,frames,start,end])=>{
+  if(end>=ms)return [node,frames,start,end];
+  // Engine uses backwards fill only. Hold the physical end pose until the
+  // engine commits the scene's final state, rather than snapping to the start.
+  const f=frames.map(x=>({...x}));f[0].offset??=0;f[f.length-1].offset??=1;
+  for(let i=0;i<f.length-1;){let j=i+1;while(f[j].offset==null)j++;const a=f[i].offset,b=f[j].offset;for(let k=i+1;k<j;k++)f[k].offset=a+(b-a)*(k-i)/(j-i);i=j;}
+  const ratio=(end-start)/(ms-start),last={...f[f.length-1],offset:1};
+  return [node,[...f.map(x=>({...x,offset:x.offset*ratio})),last],start,ms];
+ });
 }
 const mv=(from,to,ms=1800)=>({from,to,ms,play:()=>motion(from,to,ms)});
 
