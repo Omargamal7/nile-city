@@ -59,6 +59,8 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
 /* A clue is a real, selectable phrase in the reading itself, not an extra quiz card. */
 #context.clue-hunt{line-height:1.85}
 #context .clue-chip{display:inline-block;vertical-align:middle;min-height:44px;padding:5px 8px;max-width:100%;border:2px solid #8b7658;border-radius:9px;background:#fffaf1;color:#263b45;font:750 16px/1.25 system-ui,sans-serif;white-space:normal;text-align:left;overflow-wrap:anywhere;box-shadow:0 2px 0 #cfb48a;margin:2px 1px}
+#context .clue-unit{display:inline-flex;align-items:baseline;max-width:100%;vertical-align:middle}
+#context .clue-unit .clue-chip{flex:0 1 auto;min-width:44px}
 #context .clue-chip:focus-visible{outline:3px solid #206c70;outline-offset:2px}
 #context .clue-chip:hover{background:#f1e5c6;border-color:#536e72}
 #context .clue-found{background:#d9eedb;color:#214f41;border-bottom:2px solid #31856b;box-decoration-break:clone;padding:1px 2px}
@@ -131,7 +133,13 @@ function cluePassage(host,v,interactive,selection,chooseLine){
  for(const x of v.clue.spans){
   host.append(document.createTextNode(v.context.slice(at,x.start)));
   if(interactive){
-   const b=node('button',x.text,'clue-chip');b.type='button';b.dataset.clueIndex=x.i;b.onclick=()=>chooseLine(x.i);host.append(b);buttons[x.i]=b;
+   const b=node('button',x.text,'clue-chip');b.type='button';b.dataset.clueIndex=x.i;b.onclick=()=>chooseLine(x.i);buttons[x.i]=b;
+   // Keep closing punctuation attached to its visible phrase even on a narrow phone.
+   // The selectable clue's text and original scoring index stay exactly as authored.
+   const next=v.clue.spans.find(y=>y.start>=x.end&&y!==x)?.start??v.context.length;
+   const punctuation=v.context.slice(x.end,next).match(/^[.,!?;:]+/)?.[0]||'';
+   if(punctuation){const unit=node('span','','clue-unit');unit.append(b,document.createTextNode(punctuation));host.append(unit);at=x.end+punctuation.length;continue}
+   host.append(b);
   }else if(x.i===v.clue.answer||x.i===selection){
    host.append(node('mark',x.text,x.i===v.clue.answer?'clue-found':'clue-missed'));
   }else host.append(document.createTextNode(x.text));
