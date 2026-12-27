@@ -68,6 +68,7 @@
     return {
       ...defaults,
       ...explicit,
+      level: q,
       dpr: clamp(Number(explicit.dpr || defaults.dpr || 1), 0.5, 1.25),
       deviceDpr: getDevicePixelRatio(win),
       reducedMotion: !!(explicit.reducedMotion || (win && win.matchMedia && safeCall(() => win.matchMedia('(prefers-reduced-motion: reduce)').matches)))
@@ -105,7 +106,8 @@
     let mode = 'explore';
     let cameraAngle = Math.PI / 4;
     let zoom = 1;
-    let cameraTarget = { x: 0, y: 0.7, z: 0.2 };
+    const homeBounds = Core.worldBounds(layout);
+    let cameraTarget = { x: (homeBounds.minX + homeBounds.maxX) / 2, y: 0.7, z: (homeBounds.minZ + homeBounds.maxZ) / 2 };
     let renderer, scene, camera, world, avatarVisual;
     let avatarRoot = null;
     let avatarPose = 'idle';
@@ -336,7 +338,14 @@
     function updateCamera() {
       const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 1, height: 1 };
       const aspect = Math.max(0.3, (rect.width || 1) / Math.max(1, rect.height || 1));
-      const visibleHeight = 12.8 / zoom;
+      // Coordinator correction: fit the full rotated footprint in portrait and landscape.
+      const sw = homeBounds.maxX - homeBounds.minX, sd = homeBounds.maxZ - homeBounds.minZ;
+      const sx = Math.abs(Math.sin(cameraAngle)), cz = Math.abs(Math.cos(cameraAngle));
+      const projectedWidth = (sw * cz + sd * sx + 0.7) * 1.10;
+      const projectedDepth = sw * sx + sd * cz;
+      const wallHeight = Math.max(2.75, ...(layout.walls || []).map(w => w.height || 0));
+      const projectedHeight = (projectedDepth * 0.55 + wallHeight * 0.84 + 0.7) * 1.10;
+      const visibleHeight = Math.max(12.8, projectedHeight, projectedWidth / aspect) / zoom;
       const halfH = visibleHeight / 2, halfW = halfH * aspect;
       camera.left = -halfW; camera.right = halfW; camera.top = halfH; camera.bottom = -halfH;
       const distance = 15.5;
@@ -357,7 +366,7 @@
       }
       if (world && typeof world.setView === 'function') {
         safeCall(world.setView.bind(world), {
-          angle: cameraAngle, quadrant, cameraPosition, target: { ...cameraTarget }, zoom,
+          angle: cameraAngle, quadrant, cameraPosition, position: cameraPosition, target: { ...cameraTarget }, zoom,
           obstacles: clone(layout.obstacles || []), occluders
         });
       }
@@ -689,6 +698,9 @@
       const local = interaction && interaction.approach ? interaction.approach : { x: 0, z: halfD + radius };
       const first = Core.itemLocalToWorld(item, local);
       const candidates = [first];
+      // The art-authored access point is mandatory for physical seating/rest:
+      // never choose a shorter route behind the backrest or through a bed headboard.
+      if (interaction && interaction.pose && interaction.pose.y > 0.1) return candidates;
       const localCandidates = [
         { x: 0, z: halfD + radius }, { x: 0, z: -halfD - radius },
         { x: -halfW - radius, z: 0 }, { x: halfW + radius, z: 0 },
@@ -706,7 +718,19 @@
         ? Core.itemLocalToWorld(item, interaction.pose) : standPoint;
       const worldModel = makeWorld(acceptedState, latestHostSnapshot.available || {});
       const poseIsSafe = Core.canOccupy(poseAnchor.x, poseAnchor.z, worldModel, { radius: AVATAR_RADIUS, ignoreInstanceId: null });
-      const finalPoint = poseIsSafe ? poseAnchor : standPoint;
+      // An authored seat/mattress is intentionally inside its own solid footprint.
+      // Keep the host's saved avatar at the legal approach. Only the avatar render
+      // root transitions to/from the pose anchor; never ignore any other object.
+      const physicalPose = interaction && interaction.pose && interaction.pose.y > 0.1;
+      const fromStand = currentAvatar();
+      const insideItemPose = !!(physicalPose && !poseIsSafe);
+      if (insideItemPose && (!Core.canOccupy(fromStand.x, fromStand.z, worldModel, {radius: AVATAR_RADIUS}) ||
+          !Core.canOccupy(poseAnchor.x, poseAnchor.z, worldModel, {radius: AVATAR_RADIUS, ignoreInstanceId: item.instanceId}) ||
+          !Core.segmentClear(fromStand, poseAnchor, worldModel, {radius: AVATAR_RADIUS, ignoreInstanceId: item.instanceId}))) {
+        emitStatus('action-pose-unreachable', {instanceId: item.instanceId, actionId});
+        return false;
+      }
+      const finalPoint = insideItemPose ? {x:fromStand.x,z:fromStand.z} : poseIsSafe ? poseAnchor : standPoint;
       const from = currentAvatar();
       if (Math.hypot(finalPoint.x - from.x, finalPoint.z - from.z) > 0.035) {
         const secondLeg = Core.findPath(from, finalPoint, worldModel, { radius: AVATAR_RADIUS, cellSize: 0.2, goalSnapDistance: 0.4 });
@@ -741,9 +765,12 @@
         loop: interaction ? interaction.loop !== false : ['sit', 'rest', 'read', 'tea'].includes(actionId),
         standPoint: { x: finalPoint.x, z: finalPoint.z },
         approachPoint: { x: standPoint.x, z: standPoint.z },
-        poseY: interaction && interaction.pose && Number.isFinite(interaction.pose.y) ? interaction.pose.y : 0
+        poseY: interaction && interaction.pose && Number.isFinite(interaction.pose.y) ? interaction.pose.y : 0,
+        seatPoint: insideItemPose ? {x:poseAnchor.x,z:poseAnchor.z} : null,
+        seatApproach: insideItemPose ? {x:finalPoint.x,z:finalPoint.z} : null
       };
-      avatarRoot.position.y = activeAction.poseY;
+      if (insideItemPose) activeAction.approachPoint = {...activeAction.seatApproach};
+      avatarRoot.position.y = insideItemPose ? 0 : activeAction.poseY;
       setAvatarPose(activeAction.poseName, 'enter', 0);
       const visual = itemVisuals.get(item.instanceId);
       if (visual && visual.visual && typeof visual.visual.setState === 'function') safeCall(visual.visual.setState.bind(visual.visual), { id: actionId, phase: 'enter' }, 0);
@@ -816,6 +843,10 @@
         safeCall(visual.visual.setState.bind(visual.visual), { id: action.actionId, phase: 'idle' }, 0);
       }
       avatarRoot.position.y = 0;
+      if (action.seatApproach) {
+        avatarRoot.position.x = action.seatApproach.x;
+        avatarRoot.position.z = action.seatApproach.z;
+      }
       activeAction = null;
 
       // If the user has already queued another command, the current action anchor is
@@ -867,6 +898,7 @@
       }
       if (!activeAction) return false;
       if (activeAction.phase !== 'exit') {
+        if (activeAction.seatPoint) activeAction.exitFrom = {x:avatarRoot.position.x,y:avatarRoot.position.y,z:avatarRoot.position.z};
         activeAction.phase = 'exit';
         activeAction.phaseElapsed = 0;
         activeAction.exitReason = reason;
@@ -892,6 +924,9 @@
         avatarRoot.position.x = acceptedState.avatar.x;
         avatarRoot.position.z = acceptedState.avatar.z;
         if (Number.isFinite(acceptedState.avatar.heading)) avatarRoot.rotation.y = acceptedState.avatar.heading;
+      } else if (action.seatApproach) {
+        avatarRoot.position.x = action.seatApproach.x;
+        avatarRoot.position.z = action.seatApproach.z;
       } else {
         const current = currentAvatar();
         const approach = action.approachPoint;
@@ -1058,6 +1093,19 @@
       if (!activeAction) return false;
       const action = activeAction;
       action.phaseElapsed += dt * 1000;
+      if (action.seatPoint) {
+        const smooth = t => { t=clamp(t,0,1); return t*t*(3-2*t); };
+        const a = action.seatApproach, b = action.seatPoint;
+        if (action.phase === 'enter') {
+          const t=smooth(action.phaseElapsed/ENTER_MS);
+          avatarRoot.position.set(a.x+(b.x-a.x)*t,action.poseY*t,a.z+(b.z-a.z)*t);
+        } else if (action.phase === 'loop') {
+          avatarRoot.position.set(b.x,action.poseY,b.z);
+        } else if (action.phase === 'exit') {
+          const f=action.exitFrom||{x:b.x,y:action.poseY,z:b.z},t=smooth(action.phaseElapsed/EXIT_MS);
+          avatarRoot.position.set(f.x+(a.x-f.x)*t,f.y*(1-t),f.z+(a.z-f.z)*t);
+        }
+      }
       if (action.phase === 'enter' && action.phaseElapsed >= ENTER_MS) {
         action.phase = 'loop'; action.phaseElapsed = 0;
         setAvatarPose(action.poseName, 'loop', 0);
@@ -1224,6 +1272,7 @@
       cameraZoom,
       cameraPan,
       preview,
+      cancelPreview(){ if(disposed) return false; clearPreview(); requestFrame(); return true; },
       place,
       store,
       changeLook,
