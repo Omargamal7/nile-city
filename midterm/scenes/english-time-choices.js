@@ -27,9 +27,9 @@
  return `<g transform="translate(${x} ${y}) scale(${sc})">`+q+'</g>'}
  function art(s,k){let o=board(s),show=k>0,kind=s.kind,lab=s.labels||[];
   if(kind==='duration'||kind==='result'){
-   o+=R(32,68,225,117,'url(#etc-sky)',12,'#80a7b5')+icon(s.icons[0]||'house',144,124,.8,show)+R(302,68,226,117,'url(#etc-sky)',12,'#80a7b5')+icon(s.icons[1]||s.icons[0]||'house',415,124,.8,show);
+   o+=R(32,65,225,92,'url(#etc-sky)',12,'#80a7b5')+icon(s.icons[0]||'house',144,110,.8,show)+R(302,65,226,92,'url(#etc-sky)',12,'#80a7b5')+icon(s.icons[1]||s.icons[0]||'house',415,110,.8,show);
    o+=P('M49 216H510','none','#9dbdcb',3)+C(100,216,8,A)+C(480,216,8,M)+T(100,250,lab[0]||'',29,A)+T(480,250,lab[1]||'',29,M);
-   if(show){if(kind==='duration')o+=P('M100 216H480','none',M,8)+P('M100 193v-7H480v7','none',A,3)+T(280,195,lab[2]||'',29,A);else o+=arrow(110,216,472,216)+T(280,195,lab[2]||'',29,A);if(s.result)o+=T(280,280,s.result,29,M);}
+   if(show){if(kind==='duration')o+=P('M100 216H480','none',M,8)+P('M100 211v-6H480v6','none',A,3)+T(280,191,lab[2]||'',29,A);else o+=arrow(110,216,472,216)+T(280,191,lab[2]||'',29,A);if(s.result)o+=T(280,280,s.result,29,M);}
    return o
   }
   const special=kind==='future';
@@ -40,7 +40,7 @@
   if(show&&s.result)o+=T(280,269,s.result,29,M);
   return o
  }
- function target(L,s){return L.piece('target','<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="transparent"/></svg>',[145,136,180,108],{tap:'Explore the picture',also:'disabled'})}
+ function target(L,s){return L.piece('target','<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="transparent"/></svg>',(['duration','result'].includes(s.kind)?[145,67,180,82]:[145,75,175,98]),{tap:'Explore the picture',also:'disabled'})}
  function render(L,s,k){L.one('[data-time-choice]').innerHTML=art(s,k)}
  scene('english-time-choices',{set:{kind:'duration',title:'',labels:[],icons:[],result:'',variant:''},things:['target'],draw:(L,s)=>L.full('<g data-time-choice="">'+art(s,0)+'</g>')+target(L,s),states:{neutral:(L,s)=>render(L,s,0),shown:(L,s)=>render(L,s,1)},moves:{show:{from:'neutral',to:'shown',ms:2400,play:()=>[],cues:(L,s)=>[[1400,()=>render(L,s,1)]]}},cover:s=>'<svg viewBox="0 0 560 300">'+art(s,0)+'</svg>'});
 })();
