@@ -98,7 +98,7 @@
     if (!tex) mesh.scale.set(w, d, 1);
   }
   function createWorld(THREE, layout, quality) {
-    const q = quality || 'medium', sh = q !== 'low', tr = makeTracker(), root = new THREE.Group();
+    const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
     const zones = (layout && layout.zones) || [], walls = (layout && layout.walls) || [];
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     const grow = (x, z) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z); };
@@ -220,7 +220,7 @@
     function setView(info) {
       if (!info) return;
       let vx = 0, vz = 1, ox = midX, oz = midZ;
-      const p = info.position || info.pos || (typeof info.x === 'number' ? info : null), tg = info.target || info.lookAt;
+      const p = info.cameraPosition || info.position || info.pos || (typeof info.x === 'number' ? info : null), tg = info.target || info.lookAt;
       if (tg && typeof tg.x === 'number') { ox = tg.x; oz = tg.z; }
       if (p && typeof p.x === 'number') { vx = p.x - ox; vz = p.z - oz; }
       else if (typeof info.getWorldDirection === 'function') { const d = new THREE.Vector3(); info.getWorldDirection(d); vx = -d.x; vz = -d.z; }
@@ -228,13 +228,13 @@
       const hl = Math.hypot(vx, vz); if (hl < 1e-4) return; vx /= hl; vz /= hl;
       cutables.forEach(w => {
         const dist = (w.mx - ox) * vx + (w.mz - oz) * vz, align = Math.abs(w.nx * vx + w.nz * vz);
-        w.upper.visible = !(w.isOuter ? (dist > 0.2 && align > 0.35) : (dist > 0.45 && align > 0.62));
+        w.upper.visible = w.isOuter && !(dist > 0.2 && align > 0.35); // internal divider stays cut away so avatar never disappears behind it
       });
     }
     return { root, setView, dispose: () => tr.dispose(root) };
   }
   function createItem(THREE, typeId, itemSpec, quality) {
-    const q = quality || 'medium', sh = q !== 'low', tr = makeTracker(), root = new THREE.Group();
+    const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
     const def = SPECS[typeId] || [0.8, 0.8], fp = (itemSpec && itemSpec.footprint) || {};
     const w = fp.w || def[0], d = fp.d || def[1];
     const mWal = mkMat(THREE, tr, PAL.walnut, 0.52), mBrass = mkMat(THREE, tr, PAL.brass, 0.26, 0.86);
@@ -251,8 +251,7 @@
       addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.56, 0.18, 0.04, q), mLin, 0, 0.58, -d / 2 + 0.11, -0.08, 0, 0, sh, sh);
       [-1, 1].forEach(s => { addMesh(THREE, root, bevel(THREE, tr, 0.14, 0.36, d - 0.04, 0.035, q), mLin, s * (w / 2 - 0.07), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, bevel(THREE, tr, 0.3, 0.28, 0.12, 0.05, q), s < 0 ? mTerr : mInd, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
       interactions = [
-        { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.52 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.14, facing: 0 }, durationMs: 0, loop: true },
-        { id: 'sit-right', approach: { x: w * 0.22, z: d / 2 + 0.52 }, pose: { x: w * 0.22, y: SEAT_Y, z: 0.14, facing: 0 }, durationMs: 0, loop: true }
+        { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.30 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.14, facing: 0 }, durationMs: 0, loop: true }
       ];
     } else if (typeId === 'home-bed') {
       [[-w / 2 + 0.1, -d / 2 + 0.1], [w / 2 - 0.1, -d / 2 + 0.1], [-w / 2 + 0.1, d / 2 - 0.1], [w / 2 - 0.1, d / 2 - 0.1]].forEach(p => leg(p[0], p[1], 0.18, 0.034));
@@ -293,8 +292,7 @@
       addMesh(THREE, root, bevel(THREE, tr, w - 0.06, 0.09, d - 0.06, 0.03, q), mInd, 0, SEAT_Y - 0.045, 0, 0, 0, 0, sh, sh);
       [-1, 1].forEach(s => addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.065, 0.065, d * 0.68, 10)), mOchre, s * (w / 2 - 0.12), SEAT_Y + 0.065, 0, Math.PI / 2, 0, 0, sh, sh));
       interactions = [
-        { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.48 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.04, facing: 0 }, durationMs: 0, loop: true },
-        { id: 'sit-right', approach: { x: w * 0.22, z: d / 2 + 0.48 }, pose: { x: w * 0.22, y: SEAT_Y, z: 0.04, facing: 0 }, durationMs: 0, loop: true }
+        { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.48 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.04, facing: 0 }, durationMs: 0, loop: true }
       ];
     } else if (typeId === 'home-plant') {
       for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3; addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.03, 0.28, 0.03)), mWal, Math.cos(a) * 0.16, 0.14, Math.sin(a) * 0.16, 0, -a, 0, sh, sh); }
@@ -354,14 +352,15 @@
     return { root, interactions, setState: stateFn, dispose: () => tr.dispose(root) };
   }
   function createAvatar(THREE, look, quality) {
-    const sh = (quality || 'medium') !== 'low', tr = makeTracker(), root = new THREE.Group();
+    const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
     const mSkin = mkMat(THREE, tr, 0xc8926d, 0.62), mHair = mkMat(THREE, tr, 0x261a14, 0.78), mShirt = mkMat(THREE, tr, 0x2f5f73, 0.8);
     const mPants = mkMat(THREE, tr, 0x353b42, 0.86), mShoe = mkMat(THREE, tr, 0x5c3c24, 0.55), mEye = mkMat(THREE, tr, 0x1a1512, 0.3);
     const setLook = l => {
       if (!l) return;
-      if (l.skin !== undefined) mSkin.color.set(l.skin);
-      if (l.hair !== undefined) mHair.color.set(l.hair);
-      if (l.shirt !== undefined) mShirt.color.set(l.shirt);
+      const color = (v,palette) => Number.isInteger(v) && v >= 0 && v < palette.length ? palette[v] : v;
+      if (l.skin !== undefined) mSkin.color.set(color(l.skin,[0xb87e4e,0xd49d6d,0x8a5739,0xe1bd95]));
+      if (l.hair !== undefined) mHair.color.set(color(l.hair,[0x30241e,0x5a3c26,0x1e1d20,0x8b5930]));
+      if (l.shirt !== undefined) mShirt.color.set(color(l.shirt,[0x287e85,0xb9554d,0x3b668f,0xd6ad50]));
     };
     setLook(look);
     const body = new THREE.Group(), hips = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group();
