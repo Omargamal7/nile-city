@@ -76,6 +76,25 @@ function icon(name,x,y){
  else if(name==='cloud'){o+=c(-24,-7,24,'#a5bbca')+c(4,-20,33,'#a5bbca')+c(35,-3,22,'#a5bbca')+r(-45,-5,100,28,'#a5bbca','none',10);for(let i=0;i<3;i++)o+=l(-30+i*30,31,-38+i*30,49,'#729db2',5)}
  else if(name==='speaker'||name==='quiet'){o+=r(-49,-19,31,38,'#6a8899')+'<path d="M-20 -20L18 -42V42L-20 19Z" fill="#6a8899"/>';if(name==='speaker')o+='<path d="M32 -23Q68 0 32 23M43 -39Q97 0 43 39" fill="none" stroke="#a66d31" stroke-width="5"/>';else o+=l(30,-25,70,25,'#a66d31',5)+l(30,25,70,-25,'#a66d31',5)}
  else if(name==='sound'){o+='<path d="M-60 0h17l9 -22 14 47 14 -63 14 60 10 -22h42" stroke="#8c6236" stroke-width="5" fill="none" stroke-linejoin="round"/>';}
+ else if(name==='pet'||name==='cat'||name==='dog'){
+  const fur=name==='cat'?'#a67c58':'#c99866';o+=c(0,4,39,fur);
+  if(name==='cat')o+='<path d="M-32 -14L-38 -56L-4 -27M32 -14L38 -56L4 -27" fill="#a67c58" stroke="none"/>';
+  else o+=r(-48,-36,23,54,'#81593e','none',14)+r(25,-36,23,54,'#81593e','none',14);
+  o+=c(-13,-5,4,'#233445')+c(13,-5,4,'#233445')+c(0,15,8,'#523e35')+'<path d="M-15 23q15 16 30 0" stroke="#523e35" stroke-width="3" fill="none"/>';
+ }
+ else if(name==='school'){o+=r(-60,-18,120,72,'#f1d5a7','#af956f',6)+'<path d="M-67 -18L0 -55L67 -18Z" fill="#b35e51" stroke="#7b5142" stroke-width="3"/>'+r(-13,15,26,39,'#8f6750')+r(-49,-2,25,24,'#82abc1','#5d8193',3)+r(24,-2,25,24,'#82abc1','#5d8193',3)+c(0,-11,10,'#f7ecd0')}
+ else if(name==='box'||name==='donation'){o+=r(-53,-14,106,66,'#c49a65','#8c6947',5)+'<path d="M-53 -14L-38 -43L48 -43L53 -14M-38 -43L-16 -14M48 -43L22 -14" fill="#deb582" stroke="#957348" stroke-width="3"/>';if(name==='donation')for(let j=0;j<3;j++){let a=-34+j*34;o+=r(a,-38,27,34,'#8caeba','#496f7d',5)+r(a,-25,27,8,'#f2db9a','none',1)}}
+ else if(name==='person'||name==='runner'||name==='dancer'){o+=c(0,-39,15,'#d5aa7d')+r(-13,-21,26,40,'#3f7d79','none',8);if(name==='runner'){o+=l(-8,-14,-34,7,'#567787',8)+l(8,-14,34,-24,'#567787',8)+l(-7,14,-32,43,'#344d60',10)+l(6,14,36,29,'#344d60',10)}else if(name==='dancer'){o+=l(-8,-14,-42,-38,'#567787',8)+l(8,-14,42,-38,'#567787',8)+l(-7,14,-30,46,'#344d60',10)+l(6,14,19,46,'#344d60',10)}else o+=l(-12,-10,-34,19,'#567787',8)+l(12,-10,34,19,'#567787',8)+l(-7,14,-12,49,'#344d60',10)+l(6,14,12,49,'#344d60',10)}
+ else if(name==='owl'){o+=c(0,5,43,'#9a744d')+'<path d="M-35 -18L-42 -51L-10 -31M35 -18L42 -51L10 -31" fill="#9a744d"/>'+c(-17,-4,15,'#e4d9ae')+c(17,-4,15,'#e4d9ae')+c(-17,-4,5,'#283a41')+c(17,-4,5,'#283a41')+'<path d="M-8 9L8 9L0 23Z" fill="#d8a64d"/>'}
+ else if(name==='rabbit'){o+=c(0,20,35,'#e4d2b6')+c(-18,-29,12,'#e4d2b6')+c(18,-29,12,'#e4d2b6')+r(-29,-58,21,47,'#e4d2b6','none',12)+r(8,-58,21,47,'#e4d2b6','none',12)+c(-11,12,3,'#283a41')+c(11,12,3,'#283a41')+c(0,24,5,'#a96e67')}
+ else if(name==='rocket'){o+='<path d="M0 -58Q-41 -15 -22 26H22Q41 -15 0 -58Z" fill="#d9e4de" stroke="#527884" stroke-width="2"/><path d="M-24 12L-42 38H-16L-10 25M24 12L42 38H16L10 25" fill="#b55c4a"/>'+c(0,-17,12,'#6faec6')+'<path d="M-10 27L0 55L10 27Z" fill="#e6af47"/>'}
+ else if(name==='pearl'){o+=c(0,4,43,'#e5e4d8')+c(-13,-10,16,'#fffdf2')+c(8,15,8,'#becbd1')}
+ else if(name==='candle'){o+=r(-12,-3,24,53,'#ddbf75','#9e7e45',3)+'<path d="M0 -55Q22 -24 10 -10Q-16 5 -18 -23Q-8 -27 0 -55Z" fill="#e7ac43"/>'}
+ else if(name==='splash'){o+='<path d="M-63 30Q-21 5 -9 25Q-16 -18 -42 -30Q-4 -25 3 7Q18 -37 45 -25Q20 -12 15 24Q39 10 63 30Z" fill="#79b1cf" stroke="#5687ae" stroke-width="3"/>'+c(-17,-37,6,'#79b1cf')+c(34,-48,6,'#79b1cf')}
+ else if(name==='beans'){o+=r(-48,-6,67,35,'#c09f7b','#8d6f50',6);for(let i=0;i<5;i++)o+='<ellipse cx="'+(-24+i*18)+'" cy="'+(20+(i%2)*15)+'" rx="11" ry="7" transform="rotate(20)" fill="#9e6b4e"/>'}
+ else if(name==='speech'){o+=r(-55,-34,110,67,'#dce7d9','#8ca3a5',12)+'<path d="M-25 33L-36 51L7 33Z" fill="#dce7d9"/>'+c(-24,-1,7,'#6c8d8d')+c(0,-1,7,'#6c8d8d')+c(24,-1,7,'#6c8d8d')}
+ else if(name==='road'){o+='<path d="M-36 -61Q28 -24 -27 7Q-65 29 -30 60H35Q-8 27 37 0Q80 -32 36 -61Z" fill="#657886"/><path d="M0 -61Q56 -26 5 4Q-36 29 3 60" stroke="#e9d993" stroke-width="4" fill="none" stroke-dasharray="10 10"/>'}
+ else if(name==='ribbon'){o+='<path d="M-34 -56Q67 -35 -20 0Q-66 23 27 56" stroke="#c0c9d3" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-34 -56Q67 -35 -20 0Q-66 23 27 56" stroke="#eef2e9" stroke-width="7" fill="none"/>'}
  else o+=r(-47,-43,94,86,'#d8e2da','#9caea2',8);
  return o+'</g>';
 }
