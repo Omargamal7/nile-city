@@ -113,7 +113,7 @@ function waterView(){
   <rect x="196" y="20" width="168" height="24" rx="6" fill="#0f172a"/>
   <text id="${P}water-label" x="280" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#f8fafc">Inverted Water Jar</text>
   <path d="M130 220 Q165 220 190 212 L240 205 L268 188" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
-  <text x="115" y="256" font-size="16" font-weight="700" fill="#0f172a">Gas tube</text>
+  <text x="115" y="275" font-size="18" font-weight="700" fill="#0f172a">Gas tube</text>
  </g>`;
 }
 

@@ -6,7 +6,7 @@ const waste=[['لَا','do not','-'],['أُسْرِفُ','I waste','act'],['فِ
 const stage=L=>L.full(room)+L.piece('loud',loud,[284,20,200,140])+L.piece('quiet',quiet,[284,20,200,140],{shown:false})+L.piece('kid',one(teacher,0),[110,74,180,212])
 const sound=(L,on)=>{L.show('loud',+on);L.show('quiet',+!on);L.one('.aFirst')?.classList.toggle('aQuiet',!on)}
 
-lesson({id:'ar07',order:107,subject:'ar',title:'The alif that goes quiet',label:'هَمْزَةُ الْقَطْعِ وَأَلِفُ الْوَصْلِ',page:'ar4',
+lesson({id:'ar07',order:107,subject:'ar',title:'The alif that goes quiet',label:'هَمْزَةُ الْقَطْعِ وَأَلِفُ الْوَصْلِ',page:'ar4',practicePages:["ar4","ar5","ar6","ar14","ar22","ar31","ar33"],
  cover:()=>box('0 0 560 300',room.replace('<svg ','<svg width="560" height="300" ')+teacher(110,170,1.05)+g(230,90,speaker)+p('M272 60 316 120M316 60 272 120','none',9,'#c9412a')),
  asks:{guess:'Will the first sound stay?',tap:'The alif that goes quiet',sign:'The small mark of “the book”',spell:'How to write it',fresh:'The alif that is always heard'},names:{line:'Below',top:'On top',yes:'Yes, it stays',no:'No, it goes quiet',took:'Took',osama:'Osama',book:'The book',a:'استخدمته',b:'إستخدمته',water:'The water',waste:'I waste'},
  listen:'“I put waw in front. If the first sound disappears, it is the quiet alif, and it has no hamza.”',

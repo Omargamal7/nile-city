@@ -20,7 +20,7 @@
     return a;
   }
   function poseForAction(actionId) {
-    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet'].includes(actionId) ? actionId : 'interact';
+    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet', 'water'].includes(actionId) ? actionId : 'interact';
   }
   function deepFreeze(value) {
     if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
@@ -106,9 +106,11 @@
     let mode = 'explore';
     let cameraAngle = Math.PI / 4;
     let zoom = 1, viewBeforeAvatar=null;
-    const homeBounds = Core.worldBounds(layout);
-    let cameraTarget = { x: (homeBounds.minX + homeBounds.maxX) / 2, y: 0.7, z: (homeBounds.minZ + homeBounds.maxZ) / 2 };
-    let renderer, scene, camera, world, avatarVisual;
+    const homeBounds=Core.worldBounds(layout),hasGarden=layout.zones.some(z=>z.id==='garden');
+    const areas={all:homeBounds,home:Core.worldBounds({zones:layout.zones.filter(z=>z.id!=='garden'&&z.surface!==false)}),garden:Core.worldBounds({zones:layout.zones.filter(z=>z.id==='garden')})};
+    let cameraAreaMode=hasGarden?'home':'all',initialBounds=areas[cameraAreaMode];
+    let cameraTarget={x:(initialBounds.minX+initialBounds.maxX)/2,y:.7,z:(initialBounds.minZ+initialBounds.maxZ)/2};
+    let renderer,scene,camera,world,avatarVisual,renderDpr=Math.min(quality.deviceDpr,quality.dpr,1.25),slowFrames=0;
     let avatarRoot = null;
     let avatarPose = 'idle';
     let avatarPhase = 'loop';
@@ -137,16 +139,16 @@
 
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.level !== 'low', alpha: true, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(quality.deviceDpr, quality.dpr, 1.25));
+      renderer.setPixelRatio(renderDpr);
       if (THREE.SRGBColorSpace && 'outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
       if (THREE.ACESFilmicToneMapping != null && 'toneMapping' in renderer) renderer.toneMapping = THREE.ACESFilmicToneMapping;
       if ('toneMappingExposure' in renderer) renderer.toneMappingExposure = 1.0;
       if ('shadowMap' in renderer) renderer.shadowMap.enabled = false;
       scene = new THREE.Scene();
-      if (THREE.Color) scene.background = new THREE.Color(0x8eaba3);
+      scene.background=null;renderer.setClearColor?.(0x000000,0);
       camera = new THREE.OrthographicCamera(-7, 7, 7, -7, 0.1, 80);
-      scene.add(new THREE.HemisphereLight(0xfff2de,0x5a6e84,1.00));
-      const sun = new THREE.DirectionalLight(0xffe9cc,2.35);
+      scene.add(new THREE.HemisphereLight(0xfff2de,0x63788a,.88));
+      const sun = new THREE.DirectionalLight(0xffe9cd,2.5);
       sun.position.set(-6, 10, 7);
       scene.add(sun);
       const fill = new THREE.DirectionalLight(0xb9dbe8,.50);
@@ -339,11 +341,12 @@
       const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 1, height: 1 };
       const aspect = Math.max(0.3, (rect.width || 1) / Math.max(1, rect.height || 1));
       // Coordinator correction: fit the full rotated footprint in portrait and landscape.
-      const sw = homeBounds.maxX - homeBounds.minX, sd = homeBounds.maxZ - homeBounds.minZ;
+      const focusBounds=areas[cameraAreaMode]||homeBounds;
+      const sw=focusBounds.maxX-focusBounds.minX,sd=focusBounds.maxZ-focusBounds.minZ;
       const sx = Math.abs(Math.sin(cameraAngle)), cz = Math.abs(Math.cos(cameraAngle));
       const projectedWidth = (sw * cz + sd * sx + 0.7) * 1.10;
       const projectedDepth = sw * sx + sd * cz;
-      const wallHeight = Math.max(2.75, ...(layout.walls || []).map(w => w.height || 0));
+      const wallHeight=cameraAreaMode==='garden'?2.1:Math.max(2.75,...(layout.walls||[]).map(w=>w.height||0));
       const projectedHeight = (projectedDepth * 0.55 + wallHeight * 0.84 + 0.7) * 1.10;
       // Avatar customization is a portrait camera, not a tiny figure inside the whole floor plan.
       // Compose towards the unobstructed right half; the left panel holds clothing choices.
@@ -352,7 +355,9 @@
         const offset=Core.screenToWorld(-.55,0,cameraAngle);
         target={x:avatarRoot.position.x+offset.x,y:aspect<1?1.12:.85,z:avatarRoot.position.z+offset.z};
       }
-      const visibleHeight = (mode==='avatar'?Math.max(3.4,2.1/aspect):Math.max(12.8,projectedHeight,projectedWidth/aspect)) / zoom;
+      if(mode!=='avatar'&&cameraAreaMode==='follow'&&avatarRoot)target={x:avatarRoot.position.x,y:.72,z:avatarRoot.position.z};
+      const detail=cameraAreaMode==='follow'||cameraAreaMode==='detail';
+      const visibleHeight=(mode==='avatar'?Math.max(3.4,2.1/aspect):detail?Math.max(6.0,4.6/aspect):Math.max(cameraAreaMode==='garden'?7.5:12.8,projectedHeight,projectedWidth/aspect))/zoom;
       const halfH = visibleHeight / 2, halfW = halfH * aspect;
       camera.left = -halfW; camera.right = halfW; camera.top = halfH; camera.bottom = -halfH;
       const distance = 15.5;
@@ -373,7 +378,7 @@
       }
       if (world && typeof world.setView === 'function') {
         safeCall(world.setView.bind(world), {
-          angle: cameraAngle, quadrant, cameraPosition, position: cameraPosition, target: { ...target }, zoom,
+          angle: cameraAngle, quadrant, cameraPosition, position: cameraPosition, target:{...target},zoom,area:cameraAreaMode,
           obstacles: clone(layout.obstacles || []), occluders
         });
       }
@@ -960,8 +965,8 @@
         pathAction = null;
         clearPreview();
         if (nextMode !== 'explore') commitAvatar('mode-change');
-        if(nextMode==='avatar'&&mode!=='avatar'){viewBeforeAvatar={zoom,target:{...cameraTarget},angle:cameraAngle};zoom=1;cameraAngle=avatarRoot.rotation.y+Math.PI/4;}
-        else if(mode==='avatar'&&nextMode!=='avatar'&&viewBeforeAvatar){zoom=viewBeforeAvatar.zoom;cameraTarget=viewBeforeAvatar.target;cameraAngle=viewBeforeAvatar.angle;viewBeforeAvatar=null;}
+        if(nextMode==='avatar'&&mode!=='avatar'){viewBeforeAvatar={zoom,target:{...cameraTarget},angle:cameraAngle,area:cameraAreaMode};zoom=1;cameraAngle=avatarRoot.rotation.y+Math.PI/4;}
+        else if(mode==='avatar'&&nextMode!=='avatar'&&viewBeforeAvatar){zoom=viewBeforeAvatar.zoom;cameraTarget=viewBeforeAvatar.target;cameraAngle=viewBeforeAvatar.angle;cameraAreaMode=viewBeforeAvatar.area;viewBeforeAvatar=null;}
         mode=nextMode;updateCamera();
         if (nextMode !== 'explore') setAvatarPose('idle', 'loop', 0);
       }
@@ -982,15 +987,23 @@
       updateCamera(); requestFrame(); return true;
     }
 
+    function cameraArea(region){
+      if(disposed||!['all','home','garden','follow'].includes(region)||(region==='garden'&&!hasGarden))return false;
+      cameraAreaMode=region;zoom=1;
+      const b=areas[region]||homeBounds;
+      cameraTarget=region==='follow'&&avatarRoot?{x:avatarRoot.position.x,y:.72,z:avatarRoot.position.z}:{x:(b.minX+b.maxX)/2,y:.7,z:(b.minZ+b.maxZ)/2};
+      updateCamera();emit({type:'camera-area',area:cameraAreaMode});requestFrame();return true;
+    }
     function cameraOverview(){
-      if(disposed)return false;
-      zoom=1;
-      cameraTarget={x:(homeBounds.minX+homeBounds.maxX)/2,y:.7,z:(homeBounds.minZ+homeBounds.maxZ)/2};
-      updateCamera();requestFrame();return true;
+      if(mode==='avatar'){zoom=1;updateCamera();requestFrame();return true;}
+      return cameraArea('all');
     }
 
     function cameraPan(dx, dy) {
       if (disposed || !Number.isFinite(dx) || !Number.isFinite(dy)) return false;
+      if(cameraAreaMode==='follow'){
+        cameraAreaMode='detail';cameraTarget={x:avatarRoot.position.x,y:.72,z:avatarRoot.position.z};emit({type:'camera-area',area:'detail'});
+      }
       const worldDelta = Core.screenToWorld(dx, dy, cameraAngle);
       const bounds = Core.worldBounds(layout);
       cameraTarget.x = clamp(cameraTarget.x + worldDelta.x, bounds.minX - 3, bounds.maxX + 3);
@@ -1115,7 +1128,7 @@
         const a = action.seatApproach, b = action.seatPoint;
         if (action.phase === 'enter') {
           const t=smooth(action.phaseElapsed/ENTER_MS);
-          avatarRoot.position.set(a.x+(b.x-a.x)*t,action.poseY*t,a.z+(b.z-a.z)*t);
+          avatarRoot.position.set(a.x+(b.x-a.x)*t,action.poseY*t+(action.interaction?.entryLift||0)*Math.sin(Math.PI*t),a.z+(b.z-a.z)*t);
         } else if(action.phase==='loop'){
           const pendulum=action.interaction?.pendulum,item=acceptedState.items.find(i=>i.instanceId===action.instanceId);
           if(action.actionId==='swing'&&pendulum&&item){
@@ -1123,11 +1136,17 @@
             const angle=amplitude*Math.sin(t*TAU/2.5);action.swingAngle=angle;
             const pos=Core.itemLocalToWorld(item,{x:0,z:-pendulum.length*Math.sin(angle)});
             avatarRoot.position.set(pos.x,pendulum.pivotY-pendulum.length*Math.cos(angle),pos.z);
+          }else if(action.actionId==='swim'&&action.interaction?.swimMotion&&item&&!quality.reducedMotion){
+            const p=(action.elapsed+dt*1000)/1000*TAU/4.8,mm=action.interaction.swimMotion;
+            const x=mm.x*Math.sin(p),z=mm.z*Math.sin(p*2);action.motionX=x;action.motionZ=z;
+            const v=Core.itemLocalToWorld(item,{x,z});avatarRoot.position.set(v.x,action.poseY,v.z);
+            const tangent=Core.rotateLocal(mm.x*Math.cos(p),2*mm.z*Math.cos(2*p),item.r);
+            setHeading(tangent.x,tangent.z,dt);
           }else avatarRoot.position.set(b.x,action.poseY,b.z);
         } else if(action.phase==='exit'){
           const f=action.exitFrom||{x:b.x,y:action.poseY,z:b.z},t=smooth(action.phaseElapsed/EXIT_MS);
           action.swingAngle=(action.swingExitAngle||0)*(1-t);
-          avatarRoot.position.set(f.x+(a.x-f.x)*t,f.y*(1-t),f.z+(a.z-f.z)*t);
+          avatarRoot.position.set(f.x+(a.x-f.x)*t,f.y*(1-t)+(action.interaction?.entryLift||0)*Math.sin(Math.PI*t),f.z+(a.z-f.z)*t);
         }
       }
       if (action.phase === 'enter' && action.phaseElapsed >= ENTER_MS) {
@@ -1147,7 +1166,7 @@
         return !!result.pending;
       }
       const visual = itemVisuals.get(action.instanceId);
-      if (visual && visual.visual && typeof visual.visual.setState === 'function') safeCall(visual.visual.setState.bind(visual.visual), {id:action.actionId,phase:action.phase,swingAngle:action.swingAngle||0},dt);
+      if (visual && visual.visual && typeof visual.visual.setState === 'function') safeCall(visual.visual.setState.bind(visual.visual), {id:action.actionId,phase:action.phase,swingAngle:action.swingAngle||0,motionX:action.motionX||0,motionZ:action.motionZ||0},dt);
       animateAvatar(dt, 0);
       dirty = true;
       return true;
@@ -1156,14 +1175,23 @@
     function frame(now) {
       frameHandle = 0;
       if (disposed || hidden) return;
-      const dt = lastFrameTime ? clamp((now - lastFrameTime) / 1000, 0, 0.05) : 1 / 60;
-      lastFrameTime = now;
+      const elapsed=lastFrameTime?Math.max(0,(now-lastFrameTime)/1000):1/60;
+      // Preserve reasonably continuous movement on older tablets: swept-circle collision
+      // safely subdivides larger physics steps, and the GPU pixel budget falls once
+      // only if several active frames are consistently slow.
+      const dt=clamp(elapsed,0,.16);
+      if(manual.active||path.length||activeAction){
+        slowFrames=elapsed>.11?slowFrames+1:Math.max(0,slowFrames-1);
+        if(slowFrames>=7&&renderDpr>.80){renderDpr=.80;renderer.setPixelRatio(renderDpr);dirty=true;slowFrames=0;}
+      }
+      lastFrameTime=now;
       let active = false;
       if (manual.active) active = tickManual(dt) || active;
       if (path.length) active = tickPath(dt) || active;
       if (activeAction) active = tickAction(dt) || active;
+      if(cameraAreaMode==='follow'&&(manual.active||path.length))updateCamera();
       if (dirty) render();
-      if (manual.active || path.length || activeAction || dirty) requestFrame();
+      if(manual.active||path.length||activeAction||dirty)requestFrame();else lastFrameTime=0;
     }
 
     function onVisibilityChange() {
@@ -1296,6 +1324,7 @@
       cameraZoom,
       cameraPan,
       cameraOverview,
+      cameraArea,
       preview,
       cancelPreview(){ if(disposed) return false; clearPreview(); requestFrame(); return true; },
       place,

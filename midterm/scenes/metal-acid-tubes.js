@@ -6,8 +6,8 @@ function tube(x,tag,metalSvg,reactSvg){
   <path d="M-46 78V222A46 24 0 0 0 46 222V78Z" fill="#e0f2fe" fill-opacity=".15" stroke="#bae6fd" stroke-width="2.5"/>
   <path d="M-42 132Q0 140 42 132V220A42 20 0 0 1-42 220Z" fill="#38bdf8" fill-opacity=".3"/>
   ${metalSvg}${reactSvg}
-  <rect x="-24" y="42" width="48" height="24" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
-  <text x="0" y="59" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="15" font-weight="800">${tag}</text>
+  <rect x="-30" y="253" width="60" height="28" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="0" y="274" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="20" font-weight="800">${tag}</text>
  </g>`
 }
 function art(){
@@ -31,7 +31,7 @@ function apply(L,set,k){
 scene('metal-acid-tubes',{
  set:{},
  things:['compare'],
- draw:L=>L.full('<g stroke="none">'+art()+'</g>')+L.piece('compare',scopeTap,[504,48,96,96],{tap:'Start virtual comparison',also:'disabled'}),
+ draw:L=>L.full('<g stroke="none">'+art()+'</g>')+L.piece('compare',scopeTap,[520,4,76,76],{tap:'Start virtual comparison',also:'disabled'}),
  states:Object.fromEntries(['before','reacting','goldContrast'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   react:{from:'before',to:'reacting',ms:3600,play:L=>[[L.one('#maBubAl'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(5px)',offset:.24},{opacity:1,transform:'translateY(-22px)',offset:.65},{opacity:1,transform:'translateY(-8px)'}],0,3600],[L.one('#maBubFe'),[{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'translateY(5px)',offset:.24},{opacity:1,transform:'translateY(-20px)',offset:.65},{opacity:1,transform:'translateY(-6px)'}],200,3600],[L.one('#maAl'),[{transform:'scale(1)'},{transform:'scale(.65)'}],750,3600],[L.one('#maFe'),[{transform:'scale(1)'},{transform:'scale(.72)'}],950,3600]]},

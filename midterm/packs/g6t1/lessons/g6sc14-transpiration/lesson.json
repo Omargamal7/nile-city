@@ -97,15 +97,20 @@
   }
  ],
  "later": {
-  "ask": "Which can transpiration help do?",
-  "say": "Which can transpiration help do?",
+  "ask": "Two identical virtual plants have the same water supply, but one closes most of its stomata. Compared with the plant whose stomata stay open, what happens to water-vapour loss?",
+  "say": "Two identical virtual plants have the same water supply, but one closes most of its stomata. Compared with the plant whose stomata stay open, what happens to water-vapour loss?",
   "choices": {
-   "a": "Cool the plant",
-   "b": "Stop all water movement",
-   "c": "Turn roots into flowers"
+   "a": "Less water vapour escapes",
+   "b": "More water vapour escapes through the closed stomata",
+   "c": "The closed stomata turn water into minerals"
   },
   "right": "a",
-  "answer": [["Cool the plant", "Role of transpiration"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 6-1, pp. 43–44, exercises 106–107"
+  "answer": [
+   [
+    "Less water vapour escapes",
+    "Most transpiration happens through stomata; closing them reduces the pathway for water vapour to escape."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 6-1, pp. 43–44, exercises 106–107 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

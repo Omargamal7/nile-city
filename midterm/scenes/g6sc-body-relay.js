@@ -125,7 +125,7 @@ function kidneyView(){
   <text x="192" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Excretory Pathway</text>
   <ellipse cx="140" cy="108" rx="34" ry="26" transform="rotate(-15 140 108)" fill="url(#${P}kidney)" stroke="#451a03" stroke-width="2"/>
   <ellipse cx="244" cy="108" rx="34" ry="26" transform="rotate(15 244 108)" fill="url(#${P}kidney)" stroke="#451a03" stroke-width="2"/>
-  <text x="192" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">Kidneys</text><path id="${P}kidney-blood-in" d="M65 93 Q88 105 106 108" stroke="#b91c1c" stroke-width="5" fill="none" marker-end="url(#${P}arrow-red)"/><path d="M106 121 Q86 126 65 138" stroke="#dc2626" stroke-width="4" fill="none" marker-end="url(#${P}arrow-red)"/><circle id="${P}waste-dot" cx="67" cy="93" r="6" fill="#eab308" opacity="0"/><circle id="${P}good-dot" cx="67" cy="93" r="5" fill="#dc2626" opacity="0"/>
+  <text x="192" y="73" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">Kidneys</text><path id="${P}kidney-blood-in" d="M65 93 Q88 105 106 108" stroke="#b91c1c" stroke-width="5" fill="none" marker-end="url(#${P}arrow-red)"/><path d="M106 121 Q86 126 65 138" stroke="#dc2626" stroke-width="4" fill="none" marker-end="url(#${P}arrow-red)"/><circle id="${P}waste-dot" cx="67" cy="93" r="6" fill="#eab308" opacity="0"/><circle id="${P}good-dot" cx="67" cy="93" r="5" fill="#dc2626" opacity="0"/>
   <path d="M148 132 L176 198" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
   <path d="M236 132 L208 198" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
   <text x="72" y="181" font-size="14" font-weight="700" fill="#854d0e">Ureters</text>
@@ -271,7 +271,7 @@ scene('g6sc-body-relay',{
   L.piece('bag',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[360,75,130,95],{tap:"Exhaled air bag",also:'disabled'})+
   L.piece('diaphragm',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[171,196,184,80],{tap:"Diaphragm",also:'disabled'})+
   L.piece('heart',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[280,74,138,122],{tap:"Heart",also:'disabled'})+
-  L.piece('kidney',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[192,68,196,86],{tap:"Kidneys",also:'disabled'})+
+  L.piece('kidney',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[192,80,196,73],{tap:"Kidneys",also:'disabled'})+
   L.piece('ribs',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[192,57,300,105],{tap:"Rib cage",also:'disabled'}),
  states,
  moves:{

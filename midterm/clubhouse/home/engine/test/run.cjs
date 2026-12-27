@@ -391,4 +391,18 @@ test('leisure seating reserves its real entry corridor and rejects another solid
   assert.equal(Core.canPlace({typeId:'home-plant',x:-1.5,z:3.12,r:0},w).reason,'seat-access');
 });
 
+test('production garden joins the veranda and only its planting strip accepts flowers', () => {
+  for(const name of ['catalog/layout.js','catalog/items.js']){
+    const contents=fs.readFileSync(path.join(__dirname,'..','..',name),'utf8');
+    vm.runInContext(contents,context,{filename:name});
+  }
+  const layout=context.window.NileHomeLayout,catalog=context.window.NileHomeCatalog;
+  const state={v:1,items:layout.starterItems.map((i,n)=>({...i,instanceId:'h'+(n+1)})),avatar:{...layout.spawn,heading:0,look:{}},serial:layout.starterItems.length};
+  const w={layout,catalog,state,available:{'home-flowers':1},avatarRadius:Core.DEFAULT_RADIUS};
+  const route=Core.findPath(layout.spawn,{x:.2,z:7.35},w,{cellSize:.2});
+  assert.ok(route&&route.length>0);assert.ok(route[route.length-1].z>7.2);
+  assert.equal(Core.canPlace({typeId:'home-flowers',x:3.3,z:7.6,r:0},w).reason,'outside-allowed-zone');
+  assert.equal(Core.canPlace({typeId:'home-flowers',x:-4.3,z:7.3,r:0},w).ok,true);
+});
+
 if (process.exitCode) process.exit(process.exitCode);

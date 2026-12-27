@@ -127,22 +127,22 @@
     }
   ],
   "later": {
-    "ask": "Which has the larger absolute value: −11 or 5?",
+    "ask": "A diver is at −14 m and an observation deck is at +9 m relative to sea level. Which is farther from sea level, and by how much?",
     "answer": [
       [
-        "−11",
-        "−11 is 11 units from zero; 5 is only 5 units away."
+        "The diver, by 5 m",
+        "The distances are 14 m and 9 m. The diver is farther by 14−9=5 m."
       ]
     ],
-    "source": "Our own question based on HW required p16; pp17–19 supporting; CW p40; M p20 A Q2.3, p21 B Q2.3.",
+    "source": "Our own question based on HW required p16; pp17–19 supporting; CW p40; M p20 A Q2.3, p21 B Q2.3. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "5",
-      "o1": "equal",
-      "o2": "none",
-      "o3": "−11"
+      "a": "The deck, by 5 m",
+      "b": "The diver, by 5 m",
+      "c": "Both are 23 m away",
+      "d": "The diver, by 23 m"
     },
-    "right": "o3",
-    "say": "Which has the larger absolute value: −11 or 5?"
+    "right": "b",
+    "say": "A diver is at −14 m and an observation deck is at +9 m relative to sea level. Which is farther from sea level, and by how much?"
   },
   "games": [
     {

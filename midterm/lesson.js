@@ -46,6 +46,57 @@ function lesson(o){
     if(ask)pairDo(()=>pairPlay(ask))
    })
   },
+  // Grade 6 science/maths demonstrations only: make one unmarked action available
+  // both through the picture and through a large ordinary button. The picture
+  // controls are never a substitute for a marked answer.
+  stageStatic(action='static'){
+   const stage=L.one('.pkStage');if(!stage)return
+   stage.dataset.sceneAction=action
+   stage.querySelectorAll('.pkSceneHit').forEach(x=>x.remove())
+   stage.querySelectorAll('button.pkPiece,.pkPiece[role="button"],.pkPiece[data-tap]').forEach(x=>{
+    // Older Grade 6 scenes emitted centered 560 × 300 design coordinates in
+    // pixels. Make those hit boxes responsive without changing their artwork.
+    // Modern L.piece targets already use percentages and are left untouched.
+    if(x.hasAttribute('data-tap')&&['left','top','width','height'].every(k=>/^-?\d+(?:\.\d+)?px$/.test(x.style[k]))){
+     for(const [k,basis] of [['left',560],['top',300],['width',560],['height',300]])x.style[k]=(parseFloat(x.style[k])/basis*100)+'%'
+    }
+    if(x.tagName==='BUTTON')x.disabled=true;else{x.setAttribute('aria-disabled','true');x.tabIndex=-1}
+    x.classList.remove('pkLit');x.onclick=null;x.onkeydown=null
+   })
+  },
+  sceneHit(stage,label){
+   const b=document.createElement('button');b.type='button';b.className='pkSceneHit';b.setAttribute('aria-label',label)
+   const t=document.createElement('span');t.textContent=label;b.append(t)
+   stage.append(b);return b
+  },
+  sceneAction({thing,ask}={}){
+   const stage=L.one('.pkStage');L.stageStatic('ready')
+   const target=thing?L.one('#'+thing):L.sceneHit(stage,'Tap picture to play')
+   if(!target)throw Error('Missing scene action target '+o.id+': '+thing)
+   if(target.tagName==='BUTTON')target.disabled=false;else{target.removeAttribute('aria-disabled');target.tabIndex=0}
+   if(thing)target.classList.add('pkLit')
+   const fallback=document.createElement('button');fallback.type='button';fallback.className='pill primary pkGo g6SceneStart'
+   fallback.textContent='▶ Start animation'
+   L.one('.pkDo').replaceChildren(fallback)
+   if(!ask)L.say('Tap the picture or press Start animation.')
+   return new Promise(ok=>{
+    let done=false
+    const start=()=>{
+     if(done||!stage.isConnected)return
+     done=true;target.classList.remove('pkLit');target.onclick=null;target.onkeydown=null;fallback.disabled=true
+     L.stageStatic('playing');lessonPath.length=0;pairBeat=null;ok()
+    }
+    lessonPath.splice(0,9,{right:target,wrong:[],sceneAction:true,fallback})
+    target.onclick=start;fallback.onclick=start
+    if(target.tagName!=='BUTTON')target.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}}
+    if(ask)pairDo(()=>pairPlay(ask))
+   })
+  },
+  sceneReplay(replay){
+   const stage=L.one('.pkStage');L.stageStatic('replay')
+   const hit=L.sceneHit(stage,'Tap picture to replay')
+   hit.onclick=()=>{if(!stage.isConnected)return;hit.disabled=true;replay()}
+  },
   // Waits for the right one of some buttons, or of some pieces made with {tap:'…'}.
   // A wrong tap says why. After two wrong taps the right one lights up and is the only one left.
   // The first tap is kept for the adult, and one wrong tap means a fresh task later (L.data.run.wrong).
@@ -108,7 +159,8 @@ function lessonPaper(o,n,q){
  const L=o.L,day=n==='day',names=q.names||q.strips.map((_,i)=>'Part '+(i+1)),a={...q,names,ticks:q.ticks||names,plain:true}
  const sheet=`${q.page?`<div class="pkSheet"><small>${openPack.subjects[o.subject].sheet} · page ${q.page}</small>${q.lines.map(l=>`<p ${tongue(l)}>«${l.replace(/ ([:.؟])$/,'\u00a0$1')}»</p>`).join('')}</div>`:`<div class="pkLine pkBig ruText" ${tongue((q.lines||[]).join())}>${(q.lines||[]).join('<br>')}</div>`}`
  const stage=q.stage?`<div class="pkStage pkLow">${q.stage()}</div>`:''
- const paper=(top,work)=>{lessonPath.length=0;pairPaper(top,work)}
+ const isArabic=o.subject==='ar';
+ const paper=(top,work)=>{if(isArabic)arabicPractice.stop();lessonPath.length=0;pairPaper(top,work);if(isArabic&&work.includes(sheet))arabicPractice.mount(pairOne('.pkLines'),{text:(q.lines||[]).join(' '),key:q.hear?.startsWith('ar-')?'mid-ar-pilot-'+q.hear.slice(3):null,hint:'Read the school question carefully and identify what it asks you to do.',onChange:s=>{pairAll('.pkStrip.pkClosed').forEach(b=>b.hidden=!s.hints)}})}
  const last=()=>{
   if(day)L.keep(d=>{(d.day??={}).date??=today()});else if(n===o.school.length)L.keep(d=>{d.finished??=today()})
   paper('','')
@@ -124,14 +176,14 @@ function lessonPaper(o,n,q){
   pairSay('Write it on your paper. Tap a strip only if you need it.');pairBeat=null
   pairAll('.pkStrip').forEach(b=>b.onclick=()=>{
    const i=+b.dataset.i
-   if(b.classList.contains('pkClosed')){b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);L.keep(d=>{const s=day?(d.day??={}):(d.school[n]??={});s.strips=[...new Set([...(s.strips||[]),i])]})}
+   if(b.classList.contains('pkClosed')){if(isArabic&&!arabicPractice.settings().hints)return;b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);L.keep(d=>{const s=day?(d.day??={}):(d.school[n]??={});s.strips=[...new Set([...(s.strips||[]),i])]})}
    else if(b.classList.toggle('pkCovered'))return
    pairSay('Hear it. Say it. Tap it to cover it. Then write it.');pairDo(()=>pairHearStrip(a,i))
   })
   pairNext('Compare '+icon('next',19),last)
  }
  paper(stage,sheet);pairNext('Next '+icon('next',19),write)
- pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
+ if(!isArabic)pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
 }
 function lessonMenu(o){
  const L=o.L,d=L.data,page=!pilotSmall&&!!revBank[o.page]
