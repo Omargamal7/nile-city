@@ -30,8 +30,17 @@ function art(s,show){
    a.forEach((_,i)=>{let y=93+i*46;out+=R(56,y,448,40,col(i,active(i)),active(i)?'#ffe2a2':'#527e8a',7)+T(280,y+27,a[i],24,txtcol(active(i)),420,1);if(show&&i===ix)out+=dot(36,y+20,8,'#f5cb75')});
  }else if(s.mode==='chain'||s.mode==='practice'){
    let w=Math.min(114,(480-(a.length-1)*12)/a.length),x0=(560-(a.length*w+(a.length-1)*12))/2;
-   a.forEach((_,i)=>{let x=x0+i*(w+12);out+=tile(x,133,w,76,i);if(i<a.length-1)out+=L(x+w,171,x+w+12,171,'#8fc0c5',3)});
-   out+=L(x0,232,560-x0,232,'#7c9f9f',3);
+   measure.font='700 24px system-ui,sans-serif';
+   const needsWide=a.length===4&&a.some(v=>String(v).split(/\s+/).some(word=>measure.measureText(word).width>w-12));
+   if(needsWide){
+    // Keep the chain order with a broad two-row serpentine layout rather than shrinking long words.
+    const pos=[[36,82],[308,82],[308,190],[36,190]],arrow=(d)=>'<path d="'+d+'" fill="#8fc0c5"/>';
+    out+=L(252,116,304,116,'#8fc0c5',4)+arrow('M302 110l10 6l-10 6Z')+L(416,150,416,187,'#8fc0c5',4)+arrow('M410 184l6 10l6 -10Z')+L(308,224,256,224,'#8fc0c5',4)+arrow('M260 218l-10 6l10 6Z');
+    a.forEach((_,i)=>out+=tile(pos[i][0],pos[i][1],216,68,i));
+   }else{
+    a.forEach((_,i)=>{let x=x0+i*(w+12);out+=tile(x,133,w,76,i);if(i<a.length-1)out+=L(x+w,171,x+w+12,171,'#8fc0c5',3)});
+    out+=L(x0,232,560-x0,232,'#7c9f9f',3);
+   }
  }else{
    a.forEach((_,i)=>{let x=36+(i%2)*252,y=86+Math.floor(i/2)*91;out+=tile(x,y,236,78,i)});
  }
