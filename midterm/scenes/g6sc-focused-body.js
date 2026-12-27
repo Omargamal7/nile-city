@@ -60,7 +60,7 @@
  function bile(k){let o=frame('Bile and fat droplets')+panel(28,75,504,202);
   o+=T(143,113,'Large fat droplet',gold,23)+C(143,184,48,'#f6b73e','#a35a08');
   o+=arrow('M206 184H347','#4d7c0f','M359 184l-15 -9v18Z')+T(280,163,'Bile',green,25);
-  o+=T(418,113,k?'Smaller droplets':'Before bile',gold,23);
+  o+=T(418,113,k?'Smaller droplets':'Fat droplets',gold,23);
   o+=`<g data-focus="fatLarge" style="opacity:${k?0:1}">${C(418,184,42,'#f6b73e','#a35a08')}</g>`;
   o+=`<g data-focus="fatSmall" style="opacity:${k?1:0};transform-origin:418px 184px">${[[385,156],[431,155],[460,186],[399,199],[440,220]].map(([x,y])=>C(x,y,17,'#f6b73e','#a35a08')).join('')}</g>`;
   o+=token('bile',k?418:280,k?184:119,10,'#65a30d')+T(280,258,'Fat is not fully digested',gold,23);return o;
