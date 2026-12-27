@@ -66,5 +66,5 @@
  }
  function art(s,k){return s.mode==='fraction'?fractions(s,k):s.mode==='meet'?meet(s,k):s.mode==='family'?families(s,k):decimal(s,k)}
  function draw(L,s,k){L.one('[data-fraction-family]').innerHTML=art(s,k)}
- scene('fraction-family-workbench',{set:{mode:'fraction',values:[1,4,1,6],variant:''},things:[],draw:(L,s)=>L.full('<g data-fraction-family="">'+art(s,0)+'</g>'),states:{neutral:(L,s)=>draw(L,s,0),first:(L,s)=>draw(L,s,1),middle:(L,s)=>draw(L,s,2),shown:(L,s)=>draw(L,s,3)},moves:{show:{from:'neutral',to:'shown',ms:3600,cues:(L,s)=>[[1150,()=>draw(L,s,1)],[2320,()=>draw(L,s,2)]]}},cover:s=>'<svg viewBox="0 0 560 300">'+art(s,0)+'</svg>'});
+ scene('fraction-family-workbench',{set:{mode:'fraction',values:[1,4,1,6],variant:''},things:[],draw:(L,s)=>L.full('<g data-fraction-family="">'+art(s,0)+'</g>'),states:{neutral:(L,s)=>draw(L,s,0),first:(L,s)=>draw(L,s,1),middle:(L,s)=>draw(L,s,2),shown:(L,s)=>draw(L,s,3)},moves:{show:{from:'neutral',to:'shown',ms:3600,play:()=>[],cues:(L,s)=>[[1150,()=>draw(L,s,1)],[2320,()=>draw(L,s,2)]]}},cover:s=>'<svg viewBox="0 0 560 300">'+art(s,0)+'</svg>'});
 })();
