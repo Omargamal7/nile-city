@@ -57,7 +57,7 @@ function lungsView(){
   <rect x="26" y="24" width="290" height="252" rx="14" fill="#fff" stroke="#bae6fd" stroke-width="2"/>
   <text x="171" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Lungs &amp; Diaphragm</text>
   <rect x="160" y="60" width="22" height="50" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-  <text x="112" y="84" text-anchor="end" font-size="14" font-weight="700" fill="#334155">Trachea</text>
+  <text x="112" y="84" text-anchor="end" font-size="16" font-weight="700" fill="#334155">Trachea</text>
   <g id="${P}lung-pair" style="transform-box:fill-box;transform-origin:center top" transform="translate(0,0)">
    <path d="M160 108 C122 108 92 138 92 178 C92 204 114 216 146 212 C160 210 162 192 162 160 Z" fill="url(#${P}lung)" stroke="#be123c" stroke-width="2"/>
    <path d="M182 108 C220 108 250 138 250 178 C250 204 228 216 196 212 C182 210 180 192 180 160 Z" fill="url(#${P}lung)" stroke="#be123c" stroke-width="2"/>
@@ -75,7 +75,7 @@ function lungsView(){
   <path d="M478 106 L424 106" stroke="#2563eb" stroke-width="3" marker-end="url(#${P}arrow-blue)"/>
   <text x="451" y="121" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">← CO₂</text>
   <rect x="478" y="64" width="32" height="64" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><circle id="${P}alveoli-o2" cx="426" cy="88" r="4.5" fill="#dc2626"/><circle id="${P}alveoli-co2" cx="476" cy="106" r="4.5" fill="#2563eb"/>
-  <text x="492" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Blood</text>
+  <text x="493" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#991b1b">Blood</text>
 
   <rect x="334" y="158" width="200" height="118" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
   <text x="434" y="180" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">Fish Gills in Water</text>
@@ -268,11 +268,11 @@ scene('g6sc-body-relay',{
  set:{mode:'breath'},
  things:['bag','diaphragm','heart','kidney','ribs'],
  draw:(L,set)=>L.full(build(set))+
-  `<div class="pkPiece" id="bag" style="left:413px;top:150px;width:160px;height:140px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Exhaled air bag" data-tap="bag"></div>`+
-  `<div class="pkPiece" id="diaphragm" style="left:171px;top:220px;width:180px;height:70px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Diaphragm" data-tap="diaphragm"></div>`+
-  `<div class="pkPiece" id="heart" style="left:280px;top:132px;width:140px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Heart" data-tap="heart"></div>`+
-  `<div class="pkPiece" id="kidney" style="left:192px;top:120px;width:170px;height:100px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Kidneys" data-tap="kidney"></div>`+
-  `<div class="pkPiece" id="ribs" style="left:192px;top:110px;width:220px;height:110px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Rib cage" data-tap="ribs"></div>`,
+  L.piece('bag',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[360,75,130,95],{tap:"Exhaled air bag",also:'disabled'})+
+  L.piece('diaphragm',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[171,196,184,80],{tap:"Diaphragm",also:'disabled'})+
+  L.piece('heart',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[280,74,138,122],{tap:"Heart",also:'disabled'})+
+  L.piece('kidney',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[192,68,196,86],{tap:"Kidneys",also:'disabled'})+
+  L.piece('ribs',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[192,57,300,105],{tap:"Rib cage",also:'disabled'}),
  states,
  moves:{
   compare_breath:mv('breath_guess','breath_milky',2700),
