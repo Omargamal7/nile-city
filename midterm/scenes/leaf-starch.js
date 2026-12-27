@@ -1,5 +1,5 @@
 // One green leaf split into an exposed side and a foil-covered side, with sunlight and a simulated iodine starch check.
-const box=(v,b)=>pairKit.box(v,b,'aria-hidden="true"')
+const box=(v,b)=>pairKit.box(v,'<g stroke="none">'+b+'</g>','aria-hidden="true"')
 const sunSvg=box('0 0 100 100','<circle cx="50" cy="50" r="24" fill="#ffd86b" stroke="#f59e0b" stroke-width="4"/><g stroke="#ffd86b" stroke-width="4" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M80 20l-7 7M27 73l-7 7"/></g>')
 const dropSvg=box('0 0 100 100','<rect x="38" y="12" width="24" height="18" rx="5" fill="#475569"/><path d="M32 30h36l-6 34c-2 9-22 9-24 0z" fill="#b45309" stroke="#fef3c7" stroke-width="2.5"/><path d="M50 70c-9 10-9 20 0 22s9-12 0-22z" fill="#d97706"/>')
 function leafStage(set){
@@ -55,7 +55,7 @@ function apply(L,set,k){
 scene('leaf-starch',{
  set:{cover:'foil',spotOnly:false},
  things:['sun','dropper'],
- draw:(L,set)=>L.full(leafStage(set))+
+ draw:(L,set)=>L.full('<g stroke="none">'+leafStage(set)+'</g>')+
   L.piece('sun',sunSvg,[96,52,96,96],{tap:'The sun lamp',also:'disabled'})+
   L.piece('dropper',dropSvg,[476,62,96,96],{tap:'The iodine dropper',also:'disabled'}),
  states:Object.fromEntries(['fresh','shielded','lit','prepped','tested','wrongGone','wrongDark','wrongClear'].map(k=>[k,(L,set)=>apply(L,set,k)])),
