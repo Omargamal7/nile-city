@@ -2,7 +2,7 @@
 // Pure inline SVG; zero external assets; zero lesson-specific sentences or right-answer knowledge.
 ;(()=>{
 const P='g6gj-';
-const svgBox=body=>`<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
+const svgBox=body=>`<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" stroke="none" aria-hidden="true">${body}</svg>`;
 
 function defs(){
  return `<defs>
@@ -18,84 +18,84 @@ function defs(){
 function pathView(){
  return `<g id="${P}layer-path">
   <rect x="24" y="22" width="512" height="256" rx="14" fill="#fff" stroke="#fcd34d" stroke-width="2"/>
-  <text x="280" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">Food Path vs Air Path</text>
+  <text x="280" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">Food Path vs Air Path</text>
 
   <rect x="52" y="72" width="90" height="44" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
-  <text x="97" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Mouth</text>
+  <text x="97" y="99" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Mouth</text>
 
   <line x1="142" y1="94" x2="206" y2="94" stroke="#ea580c" stroke-width="6"/>
   <rect x="206" y="72" width="110" height="44" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
-  <text x="261" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Oesophagus</text>
+  <text x="261" y="99" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Oesophagus</text>
 
   <line x1="115" y1="116" x2="115" y2="164" stroke="#0284c7" stroke-width="4" stroke-dasharray="5 4"/>
   <rect x="52" y="164" width="122" height="40" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-  <text x="113" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Trachea (Air only)</text>
+  <text x="113" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">Trachea · air</text>
 
   <line x1="316" y1="94" x2="366" y2="94" stroke="#ea580c" stroke-width="6"/>
   <rect x="366" y="68" width="136" height="54" rx="22" fill="#fdba74" stroke="#9a3412" stroke-width="2.5"/>
-  <text x="434" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#7c2d12">Stomach</text>
-  <text x="434" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12">(person's upper-left)</text>
+  <text x="434" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#7c2d12">Stomach</text>
+  <text x="434" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">(upper-left)</text>
 
   <path d="M434 122 L434 162 L352 162" fill="none" stroke="#ea580c" stroke-width="6"/>
   <rect x="210" y="142" width="142" height="44" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-  <text x="281" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#713f12">Small Intestine</text>
+  <text x="281" y="168" text-anchor="middle" font-size="16" font-weight="800" fill="#713f12">Small Intestine</text>
 
   <line x1="281" y1="186" x2="281" y2="210" stroke="#16a34a" stroke-width="6"/>
   <rect x="210" y="210" width="142" height="44" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-  <text x="281" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Large Intestine</text>
+  <text x="281" y="236" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">Large Intestine</text>
 
   <line x1="352" y1="232" x2="394" y2="232" stroke="#64748b" stroke-width="6"/>
   <rect x="394" y="210" width="108" height="44" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
-  <text x="448" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">Rectum → Anus</text>
+  <text x="448" y="236" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">Rectum → Anus</text>
 
   <g id="${P}bolus" transform="translate(97 94)">
    <circle r="10" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
    <circle cx="-2" cy="-3" r="3" fill="#ffedd5"/>
   </g>
   <path id="${P}food-track" d="M97 94 H434 V162 H281 V232 H448" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="8 6" opacity=".45"/>
-  <text id="${P}path-note" x="113" y="238" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Start: Mouth</text>
+  <text id="${P}path-note" x="113" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">Start: Mouth</text>
  </g>`;
 }
 
 function salivaView(){
  return `<g id="${P}layer-saliva">
   <rect x="24" y="22" width="512" height="256" rx="14" fill="#fff" stroke="#fcd34d" stroke-width="2"/>
-  <text x="280" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">Virtual Iodine Test: Starch vs Saliva</text>
+  <text x="280" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">Virtual Iodine Test: Starch vs Saliva</text>
 
   <g transform="translate(88,68)">
    <rect x="0" y="0" width="148" height="176" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="74" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Tube A: Water + Starch</text>
+   <text x="74" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Tube A: Water + Starch</text>
    <rect x="52" y="38" width="44" height="102" rx="16" fill="#fff" stroke="#475569" stroke-width="2.5"/>
    <rect id="${P}tube-water" x="55" y="76" width="38" height="60" rx="12" fill="#fde68a"/>
-   <text id="${P}tag-water" x="74" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Before iodine</text>
+   <text id="${P}tag-water" x="74" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">Before iodine</text>
   </g>
 
   <g transform="translate(324,68)">
    <rect x="0" y="0" width="148" height="176" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="74" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Tube B: Saliva + Starch</text>
+   <text x="74" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Tube B: Saliva + Starch</text>
    <rect x="52" y="38" width="44" height="102" rx="16" fill="#fff" stroke="#475569" stroke-width="2.5"/>
    <rect id="${P}tube-saliva" x="55" y="76" width="38" height="60" rx="12" fill="#fde68a"/>
-   <text id="${P}tag-saliva" x="74" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Before iodine</text>
+   <text id="${P}tag-saliva" x="74" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">Before iodine</text>
   </g>
 
-  <g id="${P}dropper-a" opacity="0"><path d="M149 85 L149 126" stroke="#475569" stroke-width="7" stroke-linecap="round"/><ellipse cx="149" cy="81" rx="9" ry="12" fill="#b45309"/><path d="M386 85 L386 126" stroke="#475569" stroke-width="7" stroke-linecap="round"/><ellipse cx="386" cy="81" rx="9" ry="12" fill="#b45309"/></g><g id="${P}iodine-drops" style="opacity:0"><path d="M162 115 q-6 8 0 11 q6 -3 0 -11" fill="#b45309"/><path d="M398 115 q-6 8 0 11 q6 -3 0 -11" fill="#b45309"/></g><text id="${P}saliva-msg" x="280" y="264" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Virtual iodine test</text>
+  <g id="${P}dropper-a" opacity="0"><path d="M149 85 L149 126" stroke="#475569" stroke-width="7" stroke-linecap="round"/><ellipse cx="149" cy="81" rx="9" ry="12" fill="#b45309"/><path d="M386 85 L386 126" stroke="#475569" stroke-width="7" stroke-linecap="round"/><ellipse cx="386" cy="81" rx="9" ry="12" fill="#b45309"/></g><g id="${P}iodine-drops" style="opacity:0"><path d="M162 115 q-6 8 0 11 q6 -3 0 -11" fill="#b45309"/><path d="M398 115 q-6 8 0 11 q6 -3 0 -11" fill="#b45309"/></g><text id="${P}saliva-msg" x="280" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">Virtual iodine test</text>
  </g>`;
 }
 
 function villiView(){
  return `<g id="${P}layer-villi">
   <rect x="24" y="22" width="512" height="256" rx="14" fill="#fff" stroke="#fcd34d" stroke-width="2"/>
-  <text x="280" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">Small Intestine Villi &amp; Liver</text>
+  <text x="280" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">Small Intestine Villi &amp; Liver</text>
 
   <g transform="translate(46,68)">
    <rect width="214" height="168" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
-   <text x="107" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#713f12">Folded Villi Surface</text>
+   <text x="107" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="#713f12">Folded Villi Surface</text>
    <path d="M15 127 Q32 51 49 127 Q66 51 83 127 Q100 51 117 127 Q134 51 151 127 Q168 51 185 127 L185 132 H15 Z" fill="#fde68a" stroke="#ca8a04" stroke-width="3"/>
    <path d="M16 131 H189" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
    <path d="M30 130 Q20 88 32 85 Q44 88 35 130 M65 130 Q55 88 66 85 Q78 88 70 130 M99 130 Q89 88 100 85 Q111 88 104 130 M134 130 Q124 88 134 85 Q147 88 139 130 M168 130 Q158 88 169 85 Q180 88 173 130" fill="none" stroke="#ef4444" stroke-width="2.5"/>
    ${[32,66,100,134,169].map((x,i)=>`<circle id="${P}nutrient-${i}" cx="${x}" cy="61" r="5" fill="#16a34a" stroke="#14532d" stroke-width="1.3" style="transform-box:fill-box;transform-origin:center"/>`).join('')}
-   <text x="107" y="43" text-anchor="middle" font-size="12" fill="#166534" font-weight="800">Nutrients</text>
-   <text x="107" y="147" text-anchor="middle" font-size="11" fill="#991b1b" font-weight="800">Blood vessel</text>
+   <text x="107" y="43" text-anchor="middle" font-size="16" fill="#166534" font-weight="800">Nutrients</text>
+   <text x="107" y="147" text-anchor="middle" font-size="14" fill="#991b1b" font-weight="800">Blood vessel</text>
    <circle cx="46" cy="112" r="4" fill="#dc2626"/>
    <circle cx="102" cy="112" r="4" fill="#dc2626"/>
    <circle cx="158" cy="112" r="4" fill="#dc2626"/>
@@ -104,16 +104,16 @@ function villiView(){
 
   <g transform="translate(292,68)">
    <rect width="222" height="168" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
-   <text x="111" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Liver &amp; Bile</text>
+   <text x="111" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Liver &amp; Bile</text>
    <path d="M36 96 C36 60 112 52 178 72 C194 92 174 122 110 120 C68 120 36 114 36 96 Z" fill="url(#${P}liver)"/>
-   <text x="110" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Liver</text>
+   <text x="110" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">Liver</text>
    <circle id="${P}fat-large" cx="47" cy="141" r="13" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
    <g id="${P}fat-small" opacity="0">${[[47,133],[37,142],[56,145],[48,153]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>`).join('')}</g>
    <g id="${P}bile-drop" opacity="0"><circle cx="70" cy="124" r="5" fill="#84cc16" stroke="#4d7c0f" stroke-width="1.3"/></g>
-   <text x="145" y="141" text-anchor="middle" font-size="11" font-weight="800" fill="#4d7c0f">Bile + fat</text>
+   <text x="145" y="141" text-anchor="middle" font-size="14" font-weight="800" fill="#4d7c0f">Bile + fat</text>
   </g>
 
-  <text id="${P}villi-note" x="280" y="260" text-anchor="middle" font-size="11" font-weight="800" fill="#7c2d12">Nutrients and bile</text>
+  <text id="${P}villi-note" x="280" y="260" text-anchor="middle" font-size="14" font-weight="800" fill="#7c2d12">Nutrients and bile</text>
  </g>`;
 }
 
@@ -140,12 +140,12 @@ function moveBolus(cx,cy,note){
 
 const states={
  path_guess:()=>{showMode('path');moveBolus(97,94,'Start: Mouth');},
- path_oesophagus:()=>{showMode('path');moveBolus(261,94,'Oesophagus → Stomach');},
+ path_oesophagus:()=>{showMode('path');moveBolus(261,94,'Food pipe → stomach');},
  path_stomach:()=>{showMode('path');moveBolus(434,94,'Stomach (upper-left)');},
  path_small:()=>{showMode('path');moveBolus(281,164,'Small intestine: absorb');},
  path_large:()=>{showMode('path');moveBolus(281,232,'Large intestine: water');},
  saliva_ready:()=>{showMode('saliva');const w=document.getElementById(P+'tube-water'),s=document.getElementById(P+'tube-saliva'),tw=document.getElementById(P+'tag-water'),ts=document.getElementById(P+'tag-saliva');if(w)w.setAttribute('fill','#fde68a');if(s)s.setAttribute('fill','#fde68a');if(tw)tw.textContent='Before iodine';if(ts)ts.textContent='Before iodine';const m=document.getElementById(P+'saliva-msg');if(m)m.textContent='Virtual iodine test';setDrops(false);},
- saliva_iodine:()=>{showMode('saliva');const w=document.getElementById(P+'tube-water'),s=document.getElementById(P+'tube-saliva'),tw=document.getElementById(P+'tag-water'),ts=document.getElementById(P+'tag-saliva');if(w)w.setAttribute('fill','#1e1b4b');if(s)s.setAttribute('fill','#d97706');if(tw)tw.textContent='Blue-black (starch)';if(ts)ts.textContent='Yellow-brown (less starch)';const m=document.getElementById(P+'saliva-msg');if(m)m.textContent='Blue-black: starch remains';setDrops(false);},
+ saliva_iodine:()=>{showMode('saliva');const w=document.getElementById(P+'tube-water'),s=document.getElementById(P+'tube-saliva'),tw=document.getElementById(P+'tag-water'),ts=document.getElementById(P+'tag-saliva');if(w)w.setAttribute('fill','#1e1b4b');if(s)s.setAttribute('fill','#d97706');if(tw)tw.textContent='Blue-black (starch)';if(ts)ts.textContent='Yellow-brown';const m=document.getElementById(P+'saliva-msg');if(m)m.textContent='Blue-black: starch remains';setDrops(false);},
  villi_ready:()=>{showMode('villi');setVilli(false);},
  villi_show:()=>{showMode('villi');setVilli(true);}
 };
