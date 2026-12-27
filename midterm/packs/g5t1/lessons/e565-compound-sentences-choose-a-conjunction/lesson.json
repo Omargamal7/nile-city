@@ -11,41 +11,55 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "First sentence",
-          "The sky was dark"
-        ],
-        [
-          "Join",
-          "but"
-        ]
+      "kind": "edit",
+      "title": "Two complete thoughts",
+      "before": [
+        "I",
+        "read.",
+        "I",
+        "draw."
       ],
-      "given": 2
+      "after": [
+        "I",
+        "read,",
+        "and",
+        "I",
+        "draw."
+      ],
+      "beforeFocus": [
+        1,
+        2
+      ],
+      "afterFocus": [
+        1,
+        2
+      ],
+      "action": "Join complete ideas",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Compound sentences: choose a conjunction"
-          ],
-          [
-            "Discover",
-            "The sky was dark"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “First sentence”?",
       "choices": {
         "g0": "The sky was dark",
@@ -56,66 +70,229 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "First sentence",
-            "The sky was dark"
-          ]
+        "kind": "edit",
+        "title": "Two complete thoughts",
+        "before": [
+          "I",
+          "read.",
+          "I",
+          "draw."
         ],
-        "given": 0
+        "after": [
+          "I",
+          "read,",
+          "and",
+          "I",
+          "draw."
+        ],
+        "beforeFocus": [
+          1,
+          2
+        ],
+        "afterFocus": [
+          1,
+          2
+        ],
+        "action": "Join complete ideas",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "A compound sentence joins two complete thoughts."
+      "do": "show",
+      "say": "A compound sentence joins two complete thoughts. And adds another idea.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Join",
-            "but"
-          ]
+        "kind": "edit",
+        "title": "Contrast",
+        "before": [
+          "It",
+          "was",
+          "cold.",
+          "We",
+          "played."
         ],
-        "given": 0
+        "after": [
+          "It",
+          "was",
+          "cold,",
+          "but",
+          "we",
+          "played."
+        ],
+        "beforeFocus": [
+          2,
+          3
+        ],
+        "afterFocus": [
+          2,
+          3
+        ],
+        "action": "Add contrast",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "And adds, but contrasts, or offers a choice, and so introduces a result."
+      "do": "show",
+      "say": "But contrasts two different ideas.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show2B",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Choice",
+        "before": [
+          "We",
+          "can",
+          "walk.",
+          "We",
+          "can",
+          "ride."
+        ],
+        "after": [
+          "We",
+          "can",
+          "walk,",
+          "or",
+          "we",
+          "can",
+          "ride."
+        ],
+        "beforeFocus": [
+          2,
+          3
+        ],
+        "afterFocus": [
+          2,
+          3
+        ],
+        "action": "Add choice",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Or offers a choice between two ideas.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show2C",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Result",
+        "before": [
+          "It",
+          "was",
+          "late.",
+          "We",
+          "left."
+        ],
+        "after": [
+          "It",
+          "was",
+          "late,",
+          "so",
+          "we",
+          "left."
+        ],
+        "beforeFocus": [
+          2,
+          3
+        ],
+        "afterFocus": [
+          2,
+          3
+        ],
+        "action": "Add result",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "So introduces the result of the first idea.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Second sentence",
-            "we continued walking"
-          ]
+        "kind": "edit",
+        "title": "Comma + conjunction",
+        "before": [
+          "I",
+          "tried",
+          "but",
+          "I",
+          "failed."
         ],
-        "given": 0
+        "after": [
+          "I",
+          "tried,",
+          "but",
+          "I",
+          "failed."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "Add comma",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Put a comma before the joining conjunction when both sides are complete sentences."
+      "do": "show",
+      "say": "When both sides are complete sentences, use a comma before the joining conjunction.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The task was hard, ___ we finished it."
-          ],
-          [
-            "Answer",
-            "but"
-          ]
+        "kind": "edit",
+        "title": "Choose the connector",
+        "before": [
+          "The",
+          "task",
+          "was",
+          "hard,",
+          "___",
+          "we",
+          "finished",
+          "it."
         ],
-        "given": 1
+        "after": [
+          "The",
+          "task",
+          "was",
+          "hard,",
+          "but",
+          "we",
+          "finished",
+          "it."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          4
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The task was hard, ___ we finished it. — Choose the conjunction for contrast.",
       "choices": {
         "o0": "and",
@@ -125,27 +302,45 @@
       "right": "o1",
       "wrong": "But shows contrast between difficulty and success.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "But shows contrast between difficulty and success."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "We can take the bus, ___ we can walk."
-          ],
-          [
-            "Answer",
-            "or"
-          ]
+        "kind": "edit",
+        "title": "Choose the connector",
+        "before": [
+          "We",
+          "can",
+          "take",
+          "the",
+          "bus,",
+          "___",
+          "we",
+          "can",
+          "walk."
         ],
-        "given": 1
+        "after": [
+          "We",
+          "can",
+          "take",
+          "the",
+          "bus,",
+          "or",
+          "we",
+          "can",
+          "walk."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          5
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "We can take the bus, ___ we can walk. — Choose the conjunction for a choice.",
       "choices": {
         "o0": "or",
@@ -155,7 +350,7 @@
       "right": "o0",
       "wrong": "Or offers two alternatives.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Or offers two alternatives."
       }
     }

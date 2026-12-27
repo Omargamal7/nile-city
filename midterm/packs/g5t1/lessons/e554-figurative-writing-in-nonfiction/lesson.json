@@ -11,41 +11,38 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "Figure",
-          "Like a wheel"
-        ],
-        [
-          "Type",
-          "Simile"
-        ]
+      "kind": "device",
+      "title": "Adam bolted like a rabbit",
+      "icons": [
+        "runner",
+        "rabbit"
       ],
-      "given": 2
+      "labels": [
+        "Adam",
+        "Rabbit"
+      ],
+      "tag": "Simile"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Figurative writing in nonfiction"
-          ],
-          [
-            "Discover",
-            "Like a wheel"
-          ]
+        "kind": "document",
+        "title": "Explore the idea",
+        "body": [
+          "Read and choose."
         ],
-        "given": 1
+        "tag": "",
+        "subtitle": "",
+        "focus": "page",
+        "image": ""
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Figure”?",
       "choices": {
         "g0": "Like a wheel",
@@ -56,66 +53,178 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Figure",
-            "Like a wheel"
-          ]
+        "kind": "device",
+        "title": "Adam bolted like a rabbit",
+        "icons": [
+          "runner",
+          "rabbit"
         ],
-        "given": 0
+        "labels": [
+          "Adam",
+          "Rabbit"
+        ],
+        "tag": "Simile"
       },
-      "do": "reveal",
-      "say": "Nonfiction can still use language creatively."
+      "do": "show",
+      "say": "The school example compares Adam moving quickly to a frightened rabbit. Like links two different things: a simile.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Type",
-            "Simile"
-          ]
+        "kind": "device",
+        "title": "Sun is a gleaming pearl",
+        "icons": [
+          "sun",
+          "pearl"
         ],
-        "given": 0
+        "labels": [
+          "Sun",
+          "Pearl"
+        ],
+        "tag": "Metaphor"
       },
-      "do": "reveal",
-      "say": "Find the exact phrase, identify the figure of speech, and explain its comparison or effect."
+      "do": "show",
+      "say": "A metaphor calls one thing another without like or as. The school example compares the sun’s gleam to a pearl.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Meaning",
-            "Turns in circles"
-          ]
+        "kind": "device",
+        "title": "The candle flame danced",
+        "icons": [
+          "candle",
+          "dancer"
         ],
-        "given": 0
+        "labels": [
+          "Flame",
+          "Dancer"
+        ],
+        "tag": "Personification"
       },
-      "do": "reveal",
-      "say": "Do not assume every phrase containing like is figurative; it must make a comparison."
+      "do": "show",
+      "say": "The school example gives a non-human flame a human action, dancing. That is personification.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "show4",
+      "at": "neutral",
+      "set": {
+        "kind": "device",
+        "title": "Splash!",
+        "icons": [
+          "splash",
+          "sound"
+        ],
+        "labels": [
+          "Splash",
+          "Sound"
+        ],
+        "tag": "Onomatopoeia"
+      },
+      "do": "show",
+      "say": "Splash is a word that imitates a sound. That is onomatopoeia.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "show5",
+      "at": "neutral",
+      "set": {
+        "kind": "device",
+        "title": "Amanda spilled the beans",
+        "icons": [
+          "beans",
+          "speech"
+        ],
+        "labels": [
+          "Literal",
+          "Told secret"
+        ],
+        "tag": "Idiom"
+      },
+      "do": "show",
+      "say": "The school phrase spilled the beans means told a secret, not literally spilling beans. It is an idiom.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "show6",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Read the comparison",
+        "word": "",
+        "context": [
+          "Carver loved to learn.",
+          "Like a bee loves flowers.",
+          "A comparison with like."
+        ],
+        "clueIndex": 1,
+        "tag": "Simile"
+      },
+      "do": "show",
+      "say": "A simile compares different things. Carver loved learning the way a bee loves flowers. Not every use of like is a simile.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "show7",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Personification in a text",
+        "word": "",
+        "context": [
+          "The wide-open space",
+          "Welcomed her with open arms.",
+          "Space cannot have arms."
+        ],
+        "clueIndex": 1,
+        "tag": "Human action"
+      },
+      "do": "show",
+      "say": "The school passage about O’Keeffe gives the landscape a human action. It makes the place seem welcoming.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The machines spun around like wheels."
-          ],
-          [
-            "Answer",
-            "Simile"
-          ]
+        "kind": "clue",
+        "title": "Read the phrase",
+        "word": "",
+        "context": [
+          "The machines spun around",
+          "like wheels.",
+          "Identify the figure."
         ],
-        "given": 1
+        "clueIndex": 1,
+        "tag": "Simile"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The machines spun around like wheels. — What is this figure of speech?",
       "choices": {
         "o0": "Idiom",
@@ -125,27 +234,25 @@
       "right": "o1",
       "wrong": "Like compares the circular motion to wheels.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Like compares the circular motion to wheels."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The empty field welcomed visitors with open arms."
-          ],
-          [
-            "Answer",
-            "Personification"
-          ]
+        "kind": "clue",
+        "title": "Read the phrase",
+        "word": "",
+        "context": [
+          "The empty field welcomed",
+          "visitors with open arms.",
+          "What figure is used?"
         ],
-        "given": 1
+        "clueIndex": 1,
+        "tag": "Personification"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The empty field welcomed visitors with open arms. — What is this figure of speech?",
       "choices": {
         "o0": "Personification",
@@ -155,7 +262,7 @@
       "right": "o0",
       "wrong": "A field cannot welcome with human arms; a human action is assigned.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "A field cannot welcome with human arms; a human action is assigned."
       }
     }

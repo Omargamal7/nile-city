@@ -55,7 +55,7 @@
   if(reveal){const x=178;out+=C(x,236,11,A,'#f6e4ac',2)+P(`M${x-5} 235l4 4 8-9`,'none',ink,2.5);if(s.after[0])out+=pill(219,195,172,s.after[0],M);}
   return out
  }
- function target(L,s){const q=s.mode==='forms'?[120,84,138,78]:s.mode==='sentence'?[145,104,125,82]:[149,117,150,96];return L.piece('target','<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="transparent"/></svg>',q,{tap:'Explore the picture',also:'disabled'})}
+ function target(L,s){const q=s.mode==='forms'?[120,84,138,78]:s.mode==='sentence'?[145,104,125,82]:[170,72,142,84];return L.piece('target','<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="transparent"/></svg>',q,{tap:'Explore the picture',also:'disabled'})}
  function render(L,s,k){L.one('[data-english-tense]').innerHTML=panel(s,k)}
  scene('english-tense-lab',{set:{mode:'point',title:'',labels:[],before:[],after:[],event:'',variant:''},things:['target'],draw:(L,s)=>L.full('<g data-english-tense="">'+panel(s,0)+'</g>')+target(L,s),states:{neutral:(L,s)=>render(L,s,0),reveal:(L,s)=>render(L,s,1)},moves:{show:{from:'neutral',to:'reveal',ms:2300,play:()=>[],cues:(L,s)=>[[1500,()=>render(L,s,1)]]}},cover:s=>'<svg viewBox="0 0 560 300">'+panel(s,0)+'</svg>'});
 })();

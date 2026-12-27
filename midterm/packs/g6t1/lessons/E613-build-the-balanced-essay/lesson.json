@@ -4,131 +4,396 @@
   "title": "Build the balanced essay",
   "label": "Paper 1 · Build the balanced essay",
   "source": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 26, PDF page 28; Writing Booklet, first term · p. 28, PDF page 30 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 27, PDF page 29; Writing Booklet, first term · p. 32, PDF page 34 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-essay",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Introduction",
-          "Pros",
-          "Cons",
-          "Conclusion"
+        "kind": "balance",
+        "title": "Online exams",
+        "slots": [
+          {
+            "role": "Pros",
+            "lines": [
+              "Home exam"
+            ]
+          },
+          {
+            "role": "Cons",
+            "lines": [
+              "Weak net"
+            ]
+          }
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [],
+        "targetSlot": 0,
+        "focus": -1,
+        "variant": ""
       },
-      "ask": "Let's explore build the balanced essay. Which approach would you like?",
+      "ask": "Online exams can be taken from home, but weak internet can interrupt them. Can both statements belong in a balanced essay?",
       "choices": {
-        "a": "See an example",
-        "b": "Work it out"
+        "a": "Yes, both sides",
+        "b": "Only one side"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
+      "at": "neutral",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Introduction",
-          "Pros",
-          "Cons",
-          "Conclusion"
+        "kind": "balance",
+        "title": "Both sides",
+        "slots": [
+          {
+            "role": "Pros",
+            "lines": [
+              "Home exam"
+            ]
+          },
+          {
+            "role": "Cons",
+            "lines": [
+              "Weak net"
+            ]
+          }
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [],
+        "targetSlot": 0,
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "In the school’s writing booklet, an argumentative essay uses the balanced pros-and-cons format.; It looks at both sides of a topic in a balanced way, with facts. The writer does not take sides.; Pros = in favor of the topic. Cons = against the topic."
+      "say": "A balanced essay presents both sides of a topic without taking sides. Online exams can improve access and also create technical problems.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the two-sided evidence."
+      }
     },
     {
       "name": "show2",
+      "at": "neutral",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Introduction",
-          "Pros",
-          "Cons",
-          "Conclusion"
+        "kind": "outline",
+        "title": "Four paragraphs",
+        "slots": [
+          {
+            "role": "Introduction",
+            "lines": [
+              "General idea",
+              "Thesis"
+            ]
+          },
+          {
+            "role": "Body 1",
+            "lines": [
+              "Pros"
+            ]
+          },
+          {
+            "role": "Body 2",
+            "lines": [
+              "Cons"
+            ]
+          },
+          {
+            "role": "Closing",
+            "lines": [
+              "Restate",
+              "Reader acts"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [],
+        "targetSlot": 0,
+        "focus": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "The school’s essay model requires four paragraphs and 200 to 250 words.; Introduction: general statement + thesis statement; Body 1: pros; Body 2: cons; Closing: restate the thesis + strong closing (call for action); The booklet says the style is semi-formal and impersonal (not about yourself)."
+      "say": "The school’s balanced essay has four paragraphs and 200 to 250 words. Introduction, pros, cons, closing.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the introduction slot."
+      }
     },
     {
       "name": "show3",
+      "at": "neutral",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Introduction",
-          "Pros",
-          "Cons",
-          "Conclusion"
+        "kind": "assemble",
+        "title": "Introduction",
+        "slots": [
+          {
+            "role": "Opening",
+            "lines": [
+              "Online exam"
+            ]
+          },
+          {
+            "role": "Thesis",
+            "lines": []
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [
+          "Online exam"
+        ],
+        "targetSlot": 0,
+        "focus": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "The booklet's note for the whole essay: facts, present tense, transitional words, strong reasons."
+      "say": "A general statement introduces the topic. For example, online examinations are becoming common.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the opening strip."
+      }
+    },
+    {
+      "name": "show3B",
+      "at": "neutral",
+      "set": {
+        "kind": "assemble",
+        "title": "Introduction",
+        "slots": [
+          {
+            "role": "Opening",
+            "lines": [
+              "Online exam"
+            ]
+          },
+          {
+            "role": "Thesis",
+            "lines": [
+              "Both sides"
+            ]
+          }
+        ],
+        "strips": [
+          "Both sides"
+        ],
+        "targetSlot": 1,
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "The thesis says both advantages and disadvantages will be considered. It is neutral.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the thesis strip."
+      }
     },
     {
       "name": "show4",
+      "at": "neutral",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Introduction",
-          "Pros",
-          "Cons",
-          "Conclusion"
+        "kind": "paragraph",
+        "title": "Body 1: Pros",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Benefits"
+            ]
+          },
+          {
+            "role": "Reason",
+            "lines": [
+              "Home exam"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Home, ill"
+            ]
+          },
+          {
+            "role": "Closing",
+            "lines": [
+              "Access"
+            ]
+          }
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [
+          "Home, ill"
+        ],
+        "targetSlot": 2,
+        "focus": 2,
+        "variant": ""
       },
       "do": "show",
-      "say": "Start with a strong general statement. It gets the reader's attention and stays neutral.; Then write the thesis statement. It says the topic has advantages and disadvantages."
+      "say": "Body one deals with the advantages. Online exams can be taken from home. For example, a learner recovering from illness may take an exam remotely.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the example linked to its reason."
+      }
+    },
+    {
+      "name": "show4B",
+      "at": "neutral",
+      "set": {
+        "kind": "paragraph",
+        "title": "Body 2: Cons",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Drawbacks"
+            ]
+          },
+          {
+            "role": "Reason",
+            "lines": [
+              "Tech issue"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Weak net"
+            ]
+          },
+          {
+            "role": "Closing",
+            "lines": [
+              "Exam stops"
+            ]
+          }
+        ],
+        "strips": [
+          "Weak net"
+        ],
+        "targetSlot": 2,
+        "focus": 2,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Body two deals with disadvantages. On the other hand, a weak internet connection can interrupt an online exam.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the example linked to its reason."
+      }
     },
     {
       "name": "show5",
+      "at": "neutral",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Introduction",
-          "Pros",
-          "Cons",
-          "Conclusion"
+        "kind": "assemble",
+        "title": "Closing",
+        "slots": [
+          {
+            "role": "Restate",
+            "lines": [
+              "Both sides"
+            ]
+          },
+          {
+            "role": "Action",
+            "lines": [
+              "Weigh both"
+            ]
+          }
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [
+          "Weigh both"
+        ],
+        "targetSlot": 1,
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "From the literary model: In today's world, younger, tech-savvy generations are increasingly exposed to online examinations. This debatable topic has both advantages and disadvantages that must be carefully examined.; Sentence 1 is the general statement. Sentence 2 is the thesis."
+      "say": "The closing restates the thesis differently. Online exams offer convenience but create challenges. End with a call for action, inviting readers to weigh both sides.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the closing action."
+      }
+    },
+    {
+      "name": "show6",
+      "at": "neutral",
+      "set": {
+        "kind": "outline",
+        "title": "Full essay",
+        "slots": [
+          {
+            "role": "Introduction",
+            "lines": [
+              "General idea",
+              "Thesis"
+            ]
+          },
+          {
+            "role": "Body 1",
+            "lines": [
+              "Pros"
+            ]
+          },
+          {
+            "role": "Body 2",
+            "lines": [
+              "Cons"
+            ]
+          },
+          {
+            "role": "Closing",
+            "lines": [
+              "Restate",
+              "Reader acts"
+            ]
+          }
+        ],
+        "strips": [],
+        "targetSlot": 0,
+        "focus": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Use facts, clear reasons, examples, transitions and present tense. Keep the school’s style semi-formal, neutral and impersonal.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the closing paragraph."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "outline",
+        "title": "Essay structure",
+        "slots": [
+          {
+            "role": "Introduction",
+            "lines": [
+              "General idea",
+              "Thesis"
+            ]
+          },
+          {
+            "role": "Body 1",
+            "lines": [
+              "Pros"
+            ]
+          },
+          {
+            "role": "Body 2",
+            "lines": [
+              "Cons"
+            ]
+          },
+          {
+            "role": "Closing",
+            "lines": [
+              "Restate",
+              "Reader acts"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [],
+        "targetSlot": 0,
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "How many paragraphs are required by the school’s balanced essay format?",
       "choices": {
@@ -137,26 +402,39 @@
         "c": "five"
       },
       "right": "b",
-      "wrong": "The booklet says argumentative essays are organized into four paragraphs.",
+      "wrong": {
+        "a": "Three would leave out one of the required paragraphs. Both sides need their own body paragraph, after the introduction and before the closing.",
+        "c": "The school asks for four paragraphs, not five. The two sides each get one body paragraph."
+      },
       "then": {
         "do": "show",
-        "say": "The booklet says argumentative essays are organized into four paragraphs."
+        "say": "Four paragraphs: introduction, body one pros, body two cons, and closing."
       }
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "assemble",
+        "title": "Opening paragraph",
+        "slots": [
+          {
+            "role": "General",
+            "lines": [
+              "Topic"
+            ]
+          },
+          {
+            "role": "Thesis",
+            "lines": [
+              "Both sides"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Build the balanced essay"
+        "strips": [],
+        "targetSlot": 0,
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "What two things are in the introduction?",
       "choices": {
@@ -165,10 +443,13 @@
         "c": "restated thesis and call for action"
       },
       "right": "a",
-      "wrong": "The booklet says the introduction must include a general statement and a thesis statement.",
+      "wrong": {
+        "b": "A topic sentence and example support a body paragraph. The opening introduces the topic and gives the thesis.",
+        "c": "Restating the thesis and a call for action belong in the closing."
+      },
       "then": {
         "do": "show",
-        "say": "The booklet says the introduction must include a general statement and a thesis statement."
+        "say": "The introduction has a general statement, followed by a neutral thesis statement."
       }
     }
   ],

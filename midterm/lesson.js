@@ -16,7 +16,7 @@ function lesson(o){
   // Go to a screen, to q1, q2 (the school questions), to day (another day) or to menu.
   to(at){
    if(!o.screens[at]&&!/^(q\d|day|menu|door)$/.test(at))throw Error('No screen called '+at)
-   L.keep(d=>{d.at=at;d.opened??=today()});lessonPath.length=0;pairBeat=null
+   L.keep(d=>{lessonReward.transition(o.id,d,at);d.at=at;d.opened??=today()});lessonPath.length=0;pairBeat=null
    if(o.screens[at])o.screens[at](L)
    else if(at==='menu')lessonMenu(o)
    else if(at==='door')lessonDoor(o)
@@ -122,15 +122,18 @@ function lesson(o){
   },
   // The end of the lesson. The first time through stays on record; later times are kept beside it.
   // A lesson without a school question (Science, Maths) is finished here. So its question for another day comes the next day.
-  record(){let evId='';L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-'+o.id+'-'+today()+'-'+Math.random().toString(36).slice(2,10);evId=d.run.evId;d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()});if(typeof NileAccount==='object'&&evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:'+o.id,label:o.title})},
+  record(){let evId='';L.keep(d=>{lessonReward.finish(o.id,d);d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-'+o.id+'-'+today()+'-'+Math.random().toString(36).slice(2,10);evId=d.run.evId;d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()});if(typeof NileAccount==='object'&&evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:'+o.id,label:o.title})},
   finish(){L.record();L.to(lessonGames(o).length?'door':o.school?.length?'q1':'menu')}
  }
  o.start=at=>{
   pairNow=me;pairNoSound=false
+  const explicit=at
   if(at==='again'){L.keep(d=>{d.run={}});at=first}
   const d=L.data
   if(!at&&/^q\d/.test(d.at)&&!o.school?.[d.at.slice(1)-1])d.at=first
-  L.to(at||(lessonDue(o.id)?'day':o.screens[d.at]||/^(q\d|menu)$/.test(d.at)||(d.at==='door'&&lessonGames(o).length)?d.at:first))
+  const target=at||(lessonDue(o.id)?'day':o.screens[d.at]||/^(q\d|menu)$/.test(d.at)||(d.at==='door'&&lessonGames(o).length)?d.at:first)
+  lessonReward.begin(o.id,d,first,target,explicit,o.steps||3)
+  L.to(target)
  }
  lessons[o.id]=o
 }
@@ -187,9 +190,13 @@ function lessonPaper(o,n,q){
 }
 function lessonMenu(o){
  const L=o.L,d=L.data,page=!pilotSmall&&!!revBank[o.page]
+ // Source-verified Arabic practice pages are optional. Keep the established page
+ // link when no list exists, and expose each listed valid page once in the full build.
+ const pages=!pilotSmall&&o.subject==='ar'&&Array.isArray(o.practicePages)?[...new Set([o.page,...o.practicePages])].filter(k=>typeof k==='string'&&/^ar\d+$/.test(k)&&revBank[k]?.items?.length):[]
+ const examLinks=pages.length?pages.map((k,i)=>['Practice exam page '+k.slice(2),`midLesson('${k}');beginPlay(0)`,i?'pill':'pill primary']):page?[['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary']]:[]
  pairScreen(0,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<h2>${o.menu||o.title}</h2>
  <p>${lessonDue(o.id)?'Your new challenge is ready.':d.day?.date?'You did the challenge. Say it to someone at home.':o.later?'A new challenge comes on another day.':''}</p>
- <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],page&&['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary'],...lessonGames(o).map((g,i)=>[clubNames[g.game],`lessonGame('${o.id}',${i})`,'pill']),o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')
+ <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],...examLinks,...lessonGames(o).map((g,i)=>[clubNames[g.game],`lessonGame('${o.id}',${i})`,'pill']),o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')
  pairBeat=null
 }
 
