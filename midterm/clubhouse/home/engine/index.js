@@ -20,7 +20,7 @@
     return a;
   }
   function poseForAction(actionId) {
-    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet', 'water'].includes(actionId) ? actionId : 'interact';
+    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet', 'water', 'cook'].includes(actionId) ? actionId : 'interact';
   }
   function deepFreeze(value) {
     if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
