@@ -56,7 +56,7 @@
     },
     {
       "name": "try",
-      "at": "heart_pulmonary",
+      "at": "heart_both",
       "ask": "Which circulation runs between heart and lungs?",
       "choices": {
         "a": "Systemic",
@@ -68,7 +68,7 @@
     },
     {
       "name": "fresh",
-      "at": "heart_exercise",
+      "at": "heart_both",
       "ask": "During exercise, the heart usually pumps:",
       "choices": {
         "a": "Faster",
@@ -80,21 +80,21 @@
     }
   ],
   "later": {
-    "ask": "Blood that leaves the left ventricle enters which circuit?",
-    "say": "Blood that leaves the left ventricle enters which circuit?",
+    "ask": "An oxygen-poor blood cell has reached the right ventricle. Which organ should it reach next before returning to the left side of the heart?",
+    "say": "An oxygen-poor blood cell has reached the right ventricle. Which organ should it reach next before returning to the left side of the heart?",
     "answer": [
       [
-        "Body circulation.",
-        "Systemic circuit"
+        "The lungs",
+        "Blood leaving the right ventricle travels to the lungs to exchange gases, then returns oxygen-rich to the left heart."
       ]
     ],
-    "source": "B02 physical pp27-30 exercises 93-95; originally written school-aligned practice",
+    "source": "B02 physical pp27-30 exercises 93-95; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Body circulation",
-      "b": "Food pipe",
-      "c": "Urinary tube"
+      "a": "The stomach",
+      "b": "The skin",
+      "c": "The lungs"
     },
-    "right": "a"
+    "right": "c"
   },
   "games": [
     {

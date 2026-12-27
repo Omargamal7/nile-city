@@ -6,7 +6,7 @@
   const SPECS = {
     'home-sofa': [2.0, 0.9], 'home-bed': [1.7, 2.1], 'home-table': [1.1, 0.65],
     'home-chair': [0.85, 0.85], 'home-bench': [1.6, 0.65], 'home-plant': [0.65, 0.65],
-    'home-lamp': [0.45, 0.45], 'home-shelf': [1.2, 0.45], 'home-rug': [2.1, 1.5], 'home-swing':[1.65,1.65], 'home-flowers':[.74,.74]
+    'home-lamp': [0.45, 0.45], 'home-shelf': [1.2, 0.45], 'home-rug': [2.1, 1.5], 'home-swing':[1.65,1.65], 'home-flowers':[.74,.74],'home-pool':[3.6,2.55],'home-jacuzzi':[2.1,2.1]
   };
   const PAL = {
     walnut: 0x5c3c24, darkWood: 0x3f2918, brass: 0xc99f4c, plaster: 0xefe5d3,
@@ -75,6 +75,13 @@
         ctx.fillStyle = i % 2 ? 'rgba(196,174,142,0.08)' : 'rgba(255,250,238,0.08)';
         ctx.fillRect((i * 73) % w, (i * 41) % h, 20, 12);
       }
+    }else if(kind==='water'){
+      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#addccc');g.addColorStop(.45,'#5aaab7');g.addColorStop(1,'#317d9b');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(238,255,231,.23)';ctx.lineWidth=2;
+      for(let i=0;i<13;i++){const y=(i+.5)*h/13;ctx.beginPath();for(let j=0;j<=12;j++){const x=j*w/12,yy=y+Math.sin(j*.9+i)*4; if(j===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy)}ctx.stroke()}
+    }else if(kind==='tile-blue'){
+      ctx.fillStyle='#d9e2d2';ctx.fillRect(0,0,w,h);
+      for(let j=0;j<6;j++)for(let i=0;i<6;i++){const tw=w/6,th=h/6;ctx.fillStyle=(i+j)%3===0?'#4891a4':(i+j)%3===1?'#7eb9bd':'#3f8093';ctx.fillRect(i*tw+1,j*th+1,tw-2,th-2)}
     } else if(kind==='fabric'){
       ctx.fillStyle='#e9e7e0';ctx.fillRect(0,0,w,h);
       for(let y=0;y<h;y+=3){ctx.fillStyle='rgba(60,48,32,.075)';ctx.fillRect(0,y,w,1)}
@@ -182,7 +189,7 @@
       // Trim a narrow hedge behind the property as a green silhouette, leaving the view open.
       const hedges=new THREE.Group();root.add(hedges);
       for(let i=0;i<10;i++){
-        const g=tr.g(new THREE.SphereGeometry(.28,6,3));g.scale(1.35,1.0+(i%3)*.10,.54);
+        const g=tr.g(new THREE.SphereGeometry(.28,8,5));g.scale(1.35,1.0+(i%3)*.10,.54);
         addMesh(THREE,hedges,g,i%2?leaf:leafLight,z.xMin+.50+i*(w-1)/9,.23,z.zMax+.125,0,0,0,false,false);
       }
     }
@@ -346,7 +353,7 @@
     const mTerr = mkMat(THREE, tr, PAL.terracotta, 0.82), mInd = mkMat(THREE, tr, PAL.indigo, 0.84);
     const mSage = mkMat(THREE, tr, PAL.sage, 0.84), mOchre = mkMat(THREE, tr, PAL.ochre, 0.82);
     const leg = (x, z, h, rt) => { addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(rt || 0.024, (rt || 0.024) * 0.72, h, 8)), mWal, x, h / 2, z, 0, 0, 0, sh, sh); addMesh(THREE, root, tr.g(new THREE.CylinderGeometry((rt || 0.024) * 0.74, (rt || 0.024) * 0.72, 0.04, 8)), mBrass, x, 0.02, z, 0, 0, 0, false, false); };
-    let interactions = [], stateFn = () => {};
+    let interactions = [], stateFn = () => {}, ambientFn;
     if (typeId !== 'home-rug') addShadow(THREE,tr,root,w*1.34,d*1.4,.95);
     if (typeId === 'home-sofa') {
       [[-w / 2 + 0.14, -d / 2 + 0.14], [w / 2 - 0.14, -d / 2 + 0.14], [-w / 2 + 0.14, d / 2 - 0.14], [w / 2 - 0.14, d / 2 - 0.14]].forEach(p => leg(p[0], p[1], 0.18, 0.03));
@@ -458,6 +465,61 @@
       stateFn=st=>{pendulum.rotation.x=st&&st.id==='swing'&&Number.isFinite(st.swingAngle)?clamp(st.swingAngle,-.27,.27):0};
       interactions=[{id:'swing',approach:{x:0,z:1.30},pose:{x:0,y:seatY,z:0,facing:0},pendulum:{pivotY,length:L},durationMs:0,loop:true}];
       batchStatic(THREE,tr,pendulum,false);
+    }else if(typeId==='home-pool'||typeId==='home-jacuzzi'){
+      const pool=typeId==='home-pool',stone=mkMat(THREE,tr,0xd8c4a1,.64),dark=mkMat(THREE,tr,0xa78b68,.77);
+      const tile=mkMat(THREE,tr,0xffffff,.64,0,{map:mkTex(THREE,tr,'tile-blue',128,128,2,1),side:THREE.DoubleSide});
+      const waterMat=mkMat(THREE,tr,0xffffff,.26,.06,{map:mkTex(THREE,tr,'water',256,128),transparent:true,opacity:.74,depthWrite:false,side:THREE.DoubleSide});
+      const metal=mkMat(THREE,tr,0xc5cfd2,.33,.55),waterY=pool?.30:.50;
+      if(pool){
+        // Above-ground plunge pool; broad coping stays inside the purchase footprint.
+        addMesh(THREE,root,bevel(THREE,tr,w,.12,d,.025,q),dark,0,.06,0,0,0,0,sh,sh);
+        addMesh(THREE,root,tr.g(new THREE.BoxGeometry(w-.27,.035,d-.27)),tile,0,.116,0,0,0,0,false,sh);
+        const t=.15;
+        for(const sx of [-1,1]){
+          addMesh(THREE,root,tr.g(new THREE.BoxGeometry(t,.29,d)),tile,sx*(w/2-t/2),.22,0,0,0,0,sh,sh);
+          addMesh(THREE,root,bevel(THREE,tr,t+.035,.065,d,.012,q),stone,sx*(w/2-t/2),.39,0,0,0,0,sh,sh);
+        }
+        for(const sz of [-1,1]){
+          addMesh(THREE,root,tr.g(new THREE.BoxGeometry(w-.30,.29,t)),tile,0,.22,sz*(d/2-t/2),0,0,0,sh,sh);
+          addMesh(THREE,root,bevel(THREE,tr,w-.30,.065,t+.035,.012,q),stone,0,.39,sz*(d/2-t/2),0,0,0,sh,sh);
+        }
+        addMesh(THREE,root,tr.g(new THREE.PlaneGeometry(w-.31,d-.31)),waterMat,0,waterY,0,-Math.PI/2,0,0,false,false);
+        // Paired ladder handrails and three rungs mark the real entry.
+        for(const x of [-.29,.29]){
+          addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(.021,.021,.66,8)),metal,x,.36,d/2-.09,0,0,0,false,false);
+          addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(.021,.021,.37,8)),metal,x,.515,d/2-.24,0,0,0,false,false);
+          addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(.021,.021,.16,8)),metal,x,.70,d/2-.165,Math.PI/2,0,0,false,false);
+        }
+        for(let i=0;i<3;i++)addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(.020,.020,.58,8)),metal,0,.15+i*.17,d/2-.09,0,0,Math.PI/2,false,false);
+        interactions=[{id:'swim',approach:{x:0,z:d/2+.48},pose:{x:0,y:waterY+.03,z:0,facing:0},swimMotion:{x:.48,z:.18},entryLift:.63,durationMs:0,loop:true}];
+      }else{
+        const R=w/2-.04;
+        addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(R,R*.95,.23,22)),dark,0,.115,0,0,0,0,sh,sh);
+        addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(R,R,.36,22,1,true)),tile,0,.37,0,0,0,0,sh,sh);
+        addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(R-.10,R-.10,.33,22,1,true)),tile,0,.355,0,0,0,0,false,sh);
+        addMesh(THREE,root,tr.g(new THREE.TorusGeometry(R-.055,.068,6,24)),stone,0,.56,0,Math.PI/2,0,0,sh,sh);
+        addMesh(THREE,root,tr.g(new THREE.CircleGeometry(R-.11,26)),waterMat,0,waterY,0,-Math.PI/2,0,0,false,false);
+        addMesh(THREE,root,bevel(THREE,tr,1.20,.085,.46,.022,q),stone,0,.39,-.28,0,0,0,false,sh);
+        // A small built-in step on the entrance side, inside the footprint.
+        addMesh(THREE,root,bevel(THREE,tr,.55,.19,.22,.025,q),dark,0,.115,d/2-.17,0,0,0,sh,sh);
+        interactions=[{id:'soak',approach:{x:0,z:d/2+.48},pose:{x:0,y:.43,z:-.22,facing:0},entryLift:.78,durationMs:0,loop:true}];
+      }
+      const ripples=new THREE.Group(),rings=[];ripples.visible=false;root.add(ripples);
+      for(let i=0;i<3;i++){
+        const rm=tr.m(new THREE.MeshBasicMaterial({color:0xe0f7ec,transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide}));
+        rings.push(addMesh(THREE,ripples,tr.g(new THREE.RingGeometry(.14,.156,18)),rm,0,waterY+.008+i*.002,0,-Math.PI/2,0,0,false,false));
+      }
+      const bubbles=new THREE.Group();bubbles.visible=false;root.add(bubbles);
+      if(!pool){const bm=tr.m(new THREE.MeshBasicMaterial({color:0xf1f8e8,transparent:true,opacity:.65,depthWrite:false}));for(let i=0;i<7;i++)addMesh(THREE,bubbles,tr.g(new THREE.SphereGeometry(.030,5,3)),bm,Math.cos(i*2.39)*.61,waterY,Math.sin(i*2.39)*.61,0,0,0,false,false)}
+      let time=0;
+      stateFn=(st,dt)=>{
+        const active=!!(st&&st.id===(pool?'swim':'soak')&&['enter','loop'].includes(st.phase)),still=!!(quality&&quality.reducedMotion);
+        ripples.visible=active;bubbles.visible=active&&!pool;
+        if(!active){time=0;return}
+        time+=still?0:(dt||0);
+        for(let i=0;i<rings.length;i++){const f=(time*.73+i/3)%1;const m=rings[i];m.position.x=st.motionX||0;m.position.z=pool?(st.motionZ||0):-.15;m.scale.setScalar(1.2+f*2.5);m.material.opacity=.40*(1-f)}
+        bubbles.children.forEach((m,i)=>{const f=(time*.9+i*.137)%1;m.position.y=waterY+.03+f*.12;m.scale.setScalar(.65+f*.65)});
+      };
     } else if(typeId==='home-flowers'){
       const soil=mkMat(THREE,tr,0x67472e,.96),stemMat=mkMat(THREE,tr,0x437a3d,.85),petalA=mkMat(THREE,tr,0xe8b649,.88,0,{side:THREE.DoubleSide}),petalB=mkMat(THREE,tr,0xcd8055,.85,0,{side:THREE.DoubleSide}),center=mkMat(THREE,tr,0x80512e,.82);
       addMesh(THREE,root,bevel(THREE,tr,w-.05,.055,d-.05,.012,q),soil,0,.029,0,0,0,0,false,sh);
@@ -471,13 +533,13 @@
           addMesh(THREE,plants,g,stemMat,x+sign*.06,h*.52+.055,z,0,sign*.55,sign*.42,false,false);
         }
         const vs=[0,.018,0],inds=[];
-        for(let k=0;k<12;k++){const a=k*Math.PI/6,r=k%2?.048:.100;vs.push(Math.cos(a)*r,0,Math.sin(a)*r);inds.push(0,k+1,(k+1)%12+1)}
+        for(let k=0;k<12;k++){const a=k*Math.PI/6,r=k%2?.063:.132;vs.push(Math.cos(a)*r,0,Math.sin(a)*r);inds.push(0,k+1,(k+1)%12+1)}
         const g=tr.g(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(vs,3));g.setIndex(inds);g.computeVertexNormals();
         addMesh(THREE,plants,g,i%2?petalA:petalB,x,h+.055,z,.30+(i%2)*.20,0,.10,false,false);
         const bud=addMesh(THREE,plants,tr.g(new THREE.SphereGeometry(.036,6,4)),center,x,h+.078,z,0,0,0,false,false);bud.scale.y=.70;
       }
       const drops=new THREE.Group(),droplet=mkMat(THREE,tr,0x62c7df,.40,0,{transparent:true,opacity:.8});root.add(drops);drops.visible=false;
-      for(let i=0;i<4;i++)addMesh(THREE,drops,tr.g(new THREE.SphereGeometry(.020,6,3)),droplet,0,.68-i*.09,d*.45-i*.10,0,0,0,false,false);
+      for(let i=0;i<4;i++)addMesh(THREE,drops,tr.g(new THREE.SphereGeometry(.029,6,3)),droplet,0,.68-i*.09,d*.45-i*.10,0,0,0,false,false);
       let tt=0;
       stateFn=(st,dt)=>{const on=st&&st.id==='water'&&['enter','loop'].includes(st.phase);drops.visible=!!on;if(!on){tt=0;plants.rotation.z=0;return}
         const still=quality&&quality.reducedMotion;tt+=still?0:(dt||0);for(let i=0;i<drops.children.length;i++){const f=(tt*1.5+i*.25)%1;drops.children[i].position.set(-.08+i*.06,.72-f*.58,d*.48-f*.55);drops.children[i].scale.setScalar(.85+f*.28)}
@@ -485,6 +547,34 @@
       };
       interactions=[{id:'water',approach:{x:0,z:d/2+.48},pose:{x:0,y:0,z:d/2+.43,facing:Math.PI},durationMs:3200,loop:false}];
       batchStatic(THREE,tr,plants,false);
+    } else if(typeId==='home-sphynx'){
+      // An optional companion with a cosy home base. All motion fits the reserved footprint.
+      const skin=mkMat(THREE,tr,0xc69d8d,.76),inner=mkMat(THREE,tr,0xa36d63,.85),eye=mkMat(THREE,tr,0x8eb9a0,.42),pupil=mkMat(THREE,tr,0x304043,.56),nose=mkMat(THREE,tr,0x854f51,.72),bed=mkMat(THREE,tr,0x678f88,.92,0,{map:mkTex(THREE,tr,'fabric',64,64,2,2)});
+      addMesh(THREE,root,bevel(THREE,tr,.98,.075,.78,.12,q),mWal,0,.0375,-.04,0,0,0,sh,sh);
+      addMesh(THREE,root,upholstery(THREE,tr,.92,.12,.72,q),bed,0,.12,-.04,0,0,0,sh,sh);
+      const cat=new THREE.Group(),head=new THREE.Group(),tail=new THREE.Group(),legs=[];cat.name="SphynxCompanion";head.name="SphynxHead";tail.name="SphynxTail";root.add(cat);cat.add(head,tail);head.position.set(0,.38,.22);tail.position.set(0,.29,-.23);
+      const ell=(g,mat,r,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{const m=addMesh(THREE,g,tr.g(new THREE.SphereGeometry(r,r>=.12?9:6,r>=.12?6:4)),mat,x,y,z,rx,ry,rz,false,false);m.scale.set(sx,sy,sz);return m};
+      ell(cat,skin,.22,0,.25,-.035,.61,.61,1.24);ell(cat,skin,.125,0,.31,.16,.72,1.0,.78);ell(head,skin,.151,0,.07,.01,.88,1.04,.83);
+      for(const side of [-1,1]){
+        const e=addMesh(THREE,head,tr.g(new THREE.ConeGeometry(.071,.22,5)),skin,side*.105,.185,-.008,0,0,-side*.33,false,false);e.scale.z=.65;
+        const ie=addMesh(THREE,head,tr.g(new THREE.ConeGeometry(.050,.14,5)),inner,side*.11,.186,.025,0,0,-side*.33,false,false);ie.scale.z=.52;
+        ell(head,eye,.035,side*.057,.091,.111,1,.68,.38);ell(head,pupil,.017,side*.057,.091,.123,.46,1,.4);
+        ell(head,skin,.05,side*.034,.025,.117,1,.66,.63);
+      }
+      ell(head,nose,.025,0,.043,.145,1,.78,.48);ell(head,inner,.03,0,.008,.118,1,.38,.45);
+      for(const side of [-1,1])for(const zz of [-.18,.13]){const leg=new THREE.Group();leg.position.set(side*.101,.22,zz);cat.add(leg);ell(leg,skin,.045,0,-.085,0,.83,2.0,.82);ell(leg,skin,.043,0,-.177,.014,.89,.5,1.22);legs.push(leg)}
+      const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.07,-.16),new THREE.Vector3(.05,.23,-.21),new THREE.Vector3(.095,.29,-.14)]);
+      addMesh(THREE,tail,tr.g(new THREE.TubeGeometry(curve,7,.025,5,false)),skin,0,0,0,0,0,0,false,false);
+      batchStatic(THREE,tr,cat,true);cat.position.set(0,.14,-.08);
+      let time=0,petting=false;
+      const applyCat=(active,dt)=>{const still=!!quality?.reducedMotion;if(dt&&!still)time+=dt;const t=still?0:time;
+        cat.position.set(active?0:Math.sin(t*.65)*.12,.14,active?.13:-.08+Math.cos(t*.65)*.06);
+        cat.rotation.y=active?0:Math.sin(t*.65)*.48;head.rotation.x=active?-.12+Math.sin(t*3.4)*.12:Math.sin(t*1.3)*.07;tail.rotation.y=Math.sin(t*(active?3.1:1.8))*.38;
+        legs.forEach((l,i)=>{l.rotation.x=active?0:Math.sin(t*5.2+(i%2)*Math.PI)*.17});
+      };
+      stateFn=(st,dt)=>{petting=!!(st&&st.id==='pet'&&['enter','loop'].includes(st.phase));applyCat(petting,dt||0)};
+      ambientFn=dt=>{if(!petting&&!quality?.reducedMotion)applyCat(false,dt)};
+      interactions=[{id:'pet',approach:{x:0,z:d/2+.475},pose:{x:0,y:0,z:d/2+.475,facing:Math.PI},durationMs:0,loop:true}];
     } else if (typeId === 'home-plant') {
       for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3; addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.03, 0.28, 0.03)), mWal, Math.cos(a) * 0.16, 0.14, Math.sin(a) * 0.16, 0, -a, 0, sh, sh); }
       addMesh(THREE, root, tr.g(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0.21, 0.2), new THREE.Vector2(0.18, 0.36), new THREE.Vector2(0.2, 0.38)], 12)), mTerr, 0, 0.16, 0, 0, 0, 0, sh, sh);
@@ -545,7 +635,7 @@
       addMesh(THREE, root, bevel(THREE, tr, w, 0.5, d, 0.02, q), mWal, 0, 0.25, 0, 0, 0, 0, sh, sh);
     }
     batchStatic(THREE,tr,root,false);
-    return { root, interactions, setState: stateFn, dispose: () => tr.dispose(root) };
+    return { root, interactions, setState: stateFn, ...(ambientFn?{ambient:ambientFn}:{}), dispose: () => tr.dispose(root) };
   }
   function createAvatar(THREE, look, quality) {
     const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
@@ -633,7 +723,8 @@
       const key = pose + '|' + phase;
       if (key !== prevKey) { prevKey = key; pTime = 0; }
       pTime += Math.max(0, dt || 0);
-      const pw = phase === 'enter' ? (dt > 0 ? Math.min(1, pTime / 0.35) : 0.72) : phase === 'exit' ? (dt > 0 ? Math.max(0, 1 - pTime / 0.35) : 0.28) : 1;
+      const inWater=pose==='swim'||pose==='soak';
+      const pw=phase==='enter'?(dt>0?Math.min(1,pTime/.35):(inWater?0:.72)):phase==='exit'?(dt>0?Math.max(0,1-pTime/.35):(inWater?1:.28)):1;
       const a = dt > 0 ? Math.min(1, dt * 12) : 1;
       const br = Math.sin(t * 2.1) * 0.014, wp = t * (4.2 + spd * 2.8), sw = clamp(spd, 0.35, 1.8) * 0.45;
       let by = 0, bz = 0, brx = 0, trx = br, trY = 0, hrx = 0;
@@ -642,10 +733,15 @@
         by = Math.abs(Math.sin(wp)) * 0.032; ltx = Math.sin(wp) * sw; rtx = -ltx;
         lkx = Math.max(0, -Math.cos(wp)) * 0.55; rkx = Math.max(0, Math.cos(wp)) * 0.55;
         lax = -ltx * 0.8; rax = ltx * 0.8; lfx = -0.35; rfx = -0.35; trY = Math.sin(wp) * 0.08;
-      } else if (pose === 'sit'||pose==='swing') {
+      } else if (pose==='sit'||pose==='swing'||pose==='soak') {
         by = -0.81 * pw; trx = -0.08 * pw;
         ltx = -1.55 * pw; rtx = -1.55 * pw; lkx = 1.55 * pw; rkx = 1.55 * pw;
         lax = -0.5 * pw; rax = -0.5 * pw; lfx = -0.8 * pw; rfx = -0.8 * pw;
+      }else if(pose==='swim'){
+        const stroke=(quality&&quality.reducedMotion)?0:Math.sin(t*4.8);
+        by=-.10*pw;bz=-.78*pw;brx=1.39*pw;hrx=-.48*pw;
+        ltx=.19*stroke*pw;rtx=-ltx;lkx=(.20+Math.max(0,stroke)*.34)*pw;rkx=(.20+Math.max(0,-stroke)*.34)*pw;
+        lax=(-.85+stroke*.57)*pw;rax=(-.85-stroke*.57)*pw;lfx=-.73*pw;rfx=-.73*pw;
       } else if (pose === 'rest') {
         by = 0.125 * pw; bz = 0.78 * pw; brx = (-Math.PI / 2) * pw;
         lax = -0.25 * pw; rax = -0.15 * pw; lfx = -0.3 * pw; rfx = -0.5 * pw; trx = br * 0.6;
@@ -654,13 +750,15 @@
       } else if (pose === 'tea') {
         const sip = (Math.sin(t * 1.4) * 0.5 + 0.5) * pw;
         trx = 0.06 * pw; rax = -(0.65 + sip * 0.45) * pw; rfx = -(1.1 + sip * 0.65) * pw; lax = -0.25 * pw; lfx = -0.5 * pw;
+      }else if(pose==='pet'){
+        const p=(quality&&quality.reducedMotion)?0:Math.sin(t*3.4);by=-.46*pw;trx=.47*pw;hrx=.22*pw;ltx=-.91*pw;rtx=-.91*pw;lkx=1.58*pw;rkx=1.58*pw;rax=(-.72+p*.18)*pw;rfx=-.34*pw;lax=-.35*pw;lfx=-.78*pw;
       }else if(pose==='water'){
         trx=.13*pw;rax=-.82*pw;rfx=-.65*pw;lax=-.30*pw;lfx=-.35*pw;
         can.rotation.x=-.45+((quality&&quality.reducedMotion)?0:Math.sin(t*2.0)*.08);
       } else if (pose === 'interact') {
         trx = 0.1 * pw; rax = -1.2 * pw; rfx = -0.35 * pw;
       } else { lax = br * 2; rax = -br * 2; }
-      cup.visible=pose==='tea';book.visible=pose==='read';can.visible=pose==='water';footShadow.visible=pose!=='sit'&&pose!=='rest'&&pose!=='swing';
+      cup.visible=pose==='tea';book.visible=pose==='read';can.visible=pose==='water';footShadow.visible=pose!=='sit'&&pose!=='rest'&&pose!=='swing'&&pose!=='swim'&&pose!=='soak';
       damp(body.position, 'y', by, a); damp(body.position, 'z', bz, a); damp(body.rotation, 'x', brx, a);
       damp(torso.rotation, 'x', trx, a); damp(torso.rotation, 'y', trY, a); damp(head.rotation, 'x', hrx, a);
       damp(L.th.rotation, 'x', ltx, a); damp(L.kn.rotation, 'x', lkx, a); damp(R.th.rotation, 'x', rtx, a); damp(R.kn.rotation, 'x', rkx, a);

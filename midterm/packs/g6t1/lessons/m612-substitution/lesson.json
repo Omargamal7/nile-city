@@ -135,22 +135,22 @@
     }
   ],
   "later": {
-    "ask": "2t−5 when t=0?",
+    "ask": "Evaluate 3a²−2 when a=−2.",
     "answer": [
       [
-        "−5",
-        "Replace t by 0: 2×0−5=−5."
+        "10",
+        "Substitute in brackets: 3(−2)²−2=3×4−2=10."
       ]
     ],
-    "source": "Our own question based on HW pp25–26; NOV p1 Q1; CW pp68–69; M p32–34.",
+    "source": "Our own question based on HW pp25–26; NOV p1 Q1; CW pp68–69; M p32–34. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "5",
-      "o1": "−5",
-      "o2": "0",
-      "o3": "2"
+      "a": "−14",
+      "b": "10",
+      "c": "4",
+      "d": "−10"
     },
-    "right": "o1",
-    "say": "2t−5 when t=0?"
+    "right": "b",
+    "say": "Evaluate 3a²−2 when a=−2."
   },
   "games": [
     {

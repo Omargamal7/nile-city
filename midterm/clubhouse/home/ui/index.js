@@ -10,13 +10,16 @@
   'home-bench':'<path stroke="#a57e4d" stroke-width="3" d="M7 28v10m26-10v10m-26-27v17m26-17v17"/><path stroke="#d8ab68" stroke-width="4" d="M7 13h26M7 20h26"/><rect x="4" y="26" width="32" height="7" rx="2" fill="#467b80"/>',
   'home-swing':'<path stroke="#c39b63" stroke-width="3" fill="none" d="M4 35L9 5h22l5 30M9 5h22M14 6v22m12-22v22"/><rect x="12" y="24" width="16" height="8" rx="2" fill="#467b80"/><path stroke="#96704a" stroke-width="3" d="M11 31h18"/>',
   'home-flowers':'<rect x="4" y="31" width="32" height="7" rx="3" fill="#8c6645"/><path stroke="#4a8552" stroke-width="3" d="M10 31V15m10 16V10m10 21V18"/><circle cx="10" cy="14" r="6" fill="#dea956"/><circle cx="20" cy="9" r="7" fill="#d0806a"/><circle cx="30" cy="17" r="6" fill="#e3bd63"/><circle cx="10" cy="14" r="2" fill="#8d5a38"/><circle cx="20" cy="9" r="2" fill="#8d5a38"/><circle cx="30" cy="17" r="2" fill="#8d5a38"/>',
+  'home-pool':'<rect x="2" y="8" width="36" height="27" rx="4" fill="#c9b395"/><rect x="5" y="11" width="30" height="21" rx="3" fill="#5298a8"/><path stroke="#cee8dd" stroke-width="2" fill="none" d="M8 17q5-3 10 0t10 0M10 23q5-3 10 0t10 0"/><path stroke="#eee5d0" stroke-width="2" d="M15 6v12m7-12v12m-7-9h7m-7 4h7"/>',
+  'home-jacuzzi':'<circle cx="20" cy="22" r="17" fill="#c8ad87"/><circle cx="20" cy="22" r="13" fill="#579baa"/><path stroke="#e3efdc" stroke-width="2" d="M12 22q3-4 7 0t8 0" fill="none"/><g fill="#ebf8ea"><circle cx="16" cy="17" r="2"/><circle cx="25" cy="18" r="2.3"/><circle cx="24" cy="27" r="2"/><circle cx="14" cy="26" r="1.6"/></g>',
+  'home-sphynx':'<ellipse cx="20" cy="34" rx="17" ry="6" fill="#a77b58"/><ellipse cx="20" cy="32" rx="13" ry="5" fill="#8db1a8"/><path fill="#c9a194" d="M11 17L8 2l10 8 4-1L32 2l-3 16q3 10-9 10T11 17z"/><path fill="#925f5a" d="M11 5l5 8-4 2zm18 0l-5 8 4 2z"/><ellipse cx="15" cy="18" rx="3" ry="2" fill="#aff1be"/><ellipse cx="25" cy="18" rx="3" ry="2" fill="#aff1be"/><path fill="#745048" d="M18 22h4l-2 2z"/><path stroke="#c9a194" stroke-width="4" stroke-linecap="round" fill="none" d="M28 31q10 0 8-9"/>',
   'home-plant':'<path fill="#b96b4d" d="M11 27h18l-3 13H14z"/><path fill="#437b58" d="M20 27Q5 23 4 10q16 0 16 13Q17 4 25 1q7 13-2 23Q31 10 37 15q-2 14-15 13z"/>',
   'home-lamp':'<path stroke="#cdad6a" stroke-width="3" d="M20 16v22"/><ellipse cx="20" cy="38" rx="10" ry="3" fill="#b9a47e"/><path fill="#efdab0" d="M13 4h14l7 15H6z"/><path stroke="#c4a86e" d="M8 17h24"/>',
   'home-shelf':'<rect x="5" y="4" width="30" height="36" rx="2" fill="#8e6847"/><path fill="#e0ceb1" d="M8 7h24v9H8zM8 19h24v8H8zM8 30h24v7H8z"/><path stroke="#4f8586" stroke-width="4" d="M11 7v9m8 3v8m8 3v7"/><path stroke="#b86a47" stroke-width="4" d="M17 7v9m9 3v8m-14 3v7"/>',
   'home-rug':'<rect x="3" y="7" width="34" height="29" rx="2" fill="#9b5040"/><rect x="6" y="10" width="28" height="23" fill="none" stroke="#efcf97" stroke-width="2"/><path fill="#eac478" d="M20 13l9 9-9 9-9-9z"/><path stroke="#d8c49d" stroke-width="2" d="M5 4v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3M5 36v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3"/>'
  };
  const itemIcon=id=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 40 42');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','nh-thumbnail');svg.innerHTML=iconByType[id]||'';return svg};
- const pretty={sit:'Sit & relax',rest:'Rest',tea:'Enjoy tea',read:'Read',toggle:'Switch light',swing:'Swing',water:'Water flowers',swim:'Swim',soak:'Relax in Jacuzzi',pet:'Pet'};
+ const pretty={sit:'Sit & relax',rest:'Rest',tea:'Enjoy tea',read:'Read',toggle:'Switch light',swing:'Swing',water:'Water flowers',swim:'Swim',soak:'Relax in Jacuzzi',pet:'Pet cat'};
  function mount(container,{THREE,layout,catalog,art,engine,host,onBack,quality={dpr:1,post:false,shadows:false}}){
   let disposed=false,mode='explore',controller=null,pending=null,selected=null,preview=null;
   const root=el('section','nh-root'),header=el('header','nh-top'),title=el('span','nh-title','My Home'),coins=el('span','nh-coins'),back=button('Clubhouse',()=>{dispose();onBack?.()},'nh-back');header.append(back,title,coins);root.append(header);
@@ -76,7 +79,7 @@
   }
   function doPreview(x,z){
    if(!pending||!Number.isFinite(x)||!Number.isFinite(z))return;
-   preview=controller.preview({...pending,x,z});setNote(preview?.ok?'Looking good! Tap Place.':(preview?.reason==='seat-access'?'Leave a clear space in front of the swing.':pending?.typeId==='home-flowers'&&preview?.reason==='outside-allowed-zone'?'Plant flowers in the soil bed.':preview?.reason||'Choose an open place.'));placementActions();
+   preview=controller.preview({...pending,x,z});setNote(preview?.ok?'Looking good! Tap Place.':(preview?.reason==='seat-access'?(pending?.typeId==='home-swing'?'Leave a clear space in front of the swing.':'Leave a clear way to get in.'):pending?.typeId==='home-flowers'&&preview?.reason==='outside-allowed-zone'?'Plant flowers in the soil bed.':preview?.reason||'Choose an open place.'));placementActions();
   }
   function itemActions(id){
    selected=id;const i=findItem(id);if(!i)return;const d=catalog[i.typeId];if(!d)return;acts.replaceChildren(el('strong','',d.label));
