@@ -92,3 +92,9 @@ button.pkPiece.pkLit:before{border:5px solid #ffce1f!important;box-shadow:0 0 0 
 .pair.g6Scene .g6SceneBusy{font:650 17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:8px 10px}
 @media(max-width:699px){.pair.g6Scene{padding-inline:6px;gap:8px}.pair.g6Scene .pkWork{padding-inline:3px}.pair.g6Scene .pkStage{border-radius:12px}}
 @media(min-width:900px) and (orientation:landscape){.pair.g6Scene:not(.pkOnly)>.pkStage{max-height:70vh;align-self:start}}
+
+/* Explanation milestones, not a timer or score. Compact and noninteractive. */
+.pkReward{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:4px 7px;border:1px solid #b6944b;border-radius:9px;background:#fff3ce;color:#563815;font:650 16px/1.2 system-ui,sans-serif;text-align:center}
+.pkReward span[aria-hidden=true]{display:inline-grid;place-items:center;width:18px;height:18px;color:#70430c;background:#f3c04d;border:2px solid #ad7c20;border-radius:50%;font-size:11px}
+.pkReward strong{font-weight:850}
+.pkRewardWin{background:#e9f7dc;border-color:#6c9252;color:#284d20}
