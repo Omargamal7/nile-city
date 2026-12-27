@@ -11,41 +11,37 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "portare",
-          "carry → transportation"
-        ],
-        [
-          "sol",
-          "sun → solar"
-        ]
+      "kind": "clue",
+      "title": "moliri = build",
+      "word": "",
+      "context": [
+        "Buildings were destroyed.",
+        "A tornado demolished the town.",
+        "Demolished"
       ],
-      "given": 2
+      "clueIndex": 0,
+      "tag": "Torn down"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Latin roots unlock word meanings"
-          ],
-          [
-            "Discover",
-            "carry → transportation"
-          ]
+        "kind": "document",
+        "title": "Explore the idea",
+        "body": [
+          "Read and choose."
         ],
-        "given": 1
+        "tag": "",
+        "subtitle": "",
+        "focus": "page",
+        "image": ""
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “portare”?",
       "choices": {
         "g0": "carry → transportation",
@@ -56,134 +52,283 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "portare",
-            "carry → transportation"
-          ]
+        "kind": "clue",
+        "title": "moliri = build",
+        "word": "",
+        "context": [
+          "Buildings were destroyed.",
+          "A tornado demolished it.",
+          "Demolished"
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "Torn down"
       },
-      "do": "reveal",
-      "say": "A root carries a word’s main meaning."
+      "do": "show",
+      "say": "The school gives moliri, meaning build. The context says a tornado destroyed buildings; demolished means torn down.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "sol",
-            "sun → solar"
-          ]
+        "kind": "clue",
+        "title": "habitare = live",
+        "word": "",
+        "context": [
+          "People lived in Greensburg.",
+          "The inhabitants might leave.",
+          "Inhabitants"
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "People who live there"
       },
-      "do": "reveal",
-      "say": "The school table uses moliri (build), habitare (live), portare (carry), sol (sun), sumere (take) and donare (give)."
+      "do": "show",
+      "say": "Habitare means live or dwell. Inhabitants are the people who live in a place.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "donare",
-            "give → donated"
-          ]
+        "kind": "device",
+        "title": "portare = carry",
+        "icons": [
+          "box",
+          "road"
         ],
-        "given": 0
+        "labels": [
+          "Carry",
+          "Travel"
+        ],
+        "tag": "Transportation"
       },
-      "do": "reveal",
-      "say": "Use the root and the surrounding sentence together."
+      "do": "show",
+      "say": "Portare means carry. Transportation carries people or things from place to place.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "root4",
+      "at": "neutral",
+      "set": {
+        "kind": "document",
+        "title": "sol = sun",
+        "body": [
+          "Solar panels use sunlight."
+        ],
+        "tag": "Solar energy",
+        "subtitle": "",
+        "focus": "page",
+        "image": "sun"
+      },
+      "do": "show",
+      "say": "Sol means sun. Solar energy comes from sunlight.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "root5",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "sumere = take",
+        "word": "",
+        "context": [
+          "The town used less energy.",
+          "It wanted to consume less.",
+          "Consume"
+        ],
+        "clueIndex": 0,
+        "tag": "Use or take in"
+      },
+      "do": "show",
+      "say": "Sumere means take. Consume means use or take in, as with energy.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "root6",
+      "at": "neutral",
+      "set": {
+        "kind": "device",
+        "title": "donare = give",
+        "icons": [
+          "person",
+          "donation"
+        ],
+        "labels": [
+          "Give",
+          "Help"
+        ],
+        "tag": "Donated time"
+      },
+      "do": "show",
+      "say": "Donare means present or give. The residents donated time to help rebuild.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "go4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "vert",
-            "turn → converts"
-          ]
+        "kind": "clue",
+        "title": "vert = turn",
+        "word": "",
+        "context": [
+          "Sun heats ocean water.",
+          "Water changes into vapour.",
+          "Converts"
         ],
-        "given": 0
+        "clueIndex": 1,
+        "tag": "Changes form"
       },
-      "do": "reveal",
-      "say": "Vert means turn. Convert means change one form into another."
+      "do": "show",
+      "say": "Vert means turn. In the water cycle, converts means changes one form into another.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "go5",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "man",
-            "hand → manual"
-          ]
+        "kind": "clue",
+        "title": "man = hand",
+        "word": "",
+        "context": [
+          "Manual can opener",
+          "Operates by turning a lever",
+          "Root man means hand"
         ],
-        "given": 0
+        "clueIndex": 1,
+        "tag": "Operated by hand"
       },
-      "do": "reveal",
-      "say": "Man means hand. A manual tool is operated by hand rather than powered by electricity."
+      "do": "show",
+      "say": "Man means hand. A manual can opener is operated by hand, using a lever rather than electricity.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "context1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Reinvent",
-            "Remake in a new way"
-          ],
-          [
-            "Transmitting",
-            "Sending or transferring"
-          ]
+        "kind": "clue",
+        "title": "Use context",
+        "word": "",
+        "context": [
+          "The town chose to remake it.",
+          "They resolved to reinvent it.",
+          "Reinvent"
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "Make again"
       },
-      "do": "reveal",
-      "say": "Use the words near an unfamiliar word: remake explains reinvent; sending signals explains transmitting."
+      "do": "show",
+      "say": "A root and surrounding words help. Remake gives the meaning of reinvent.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "context2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Astonishing",
-            "Amazing or surprising"
-          ],
-          [
-            "Built",
-            "Opposite: destroyed"
-          ]
+        "kind": "clue",
+        "title": "Use context",
+        "word": "",
+        "context": [
+          "Calls travel as signals.",
+          "Transmitting phone calls",
+          "Transmitting"
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "Sending signals"
       },
-      "do": "reveal",
-      "say": "Astonishing means amazing or surprising. An antonym means the opposite, as built and destroyed."
+      "do": "show",
+      "say": "The context explains transmitting means sending signals.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "context3",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Word meaning",
+        "word": "",
+        "context": [
+          "The place was astonishing.",
+          "She was amazed by the view.",
+          "Astonishing"
+        ],
+        "clueIndex": 1,
+        "tag": "Amazing"
+      },
+      "do": "show",
+      "say": "Astonishing means amazing or surprising. Use the surrounding sentence to understand it.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
+    },
+    {
+      "name": "context4",
+      "at": "neutral",
+      "set": {
+        "kind": "structure",
+        "title": "Antonyms",
+        "events": [
+          "Built",
+          "Destroyed"
+        ],
+        "layout": "link",
+        "tag": "Opposite meanings",
+        "icons": []
+      },
+      "do": "show",
+      "say": "An antonym means the opposite. Built and destroyed are opposites.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Root moliri means to build. The damaged building was demolished."
-          ],
-          [
-            "Answer",
-            "Torn down"
-          ]
+        "kind": "clue",
+        "title": "moliri = build",
+        "word": "",
+        "context": [
+          "The building was damaged.",
+          "A storm demolished it.",
+          "Demolished"
         ],
-        "given": 1
+        "clueIndex": 0,
+        "tag": "Torn down"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Root moliri means to build. The damaged building was demolished. — What does “demolished” mean?",
       "choices": {
         "o0": "Painted carefully",
@@ -193,27 +338,25 @@
       "right": "o1",
       "wrong": "Demolished means destroy or tear down something built.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Demolished means destroy or tear down something built."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Root habitare means to live. The inhabitants of the village met in the hall."
-          ],
-          [
-            "Answer",
-            "People who live there"
-          ]
+        "kind": "clue",
+        "title": "habitare = live",
+        "word": "",
+        "context": [
+          "People lived in the village.",
+          "Inhabitants met in the hall.",
+          "Inhabitants"
         ],
-        "given": 1
+        "clueIndex": 0,
+        "tag": "People who live there"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Root habitare means to live. The inhabitants of the village met in the hall. — Who are the inhabitants?",
       "choices": {
         "o0": "People who live there",
@@ -223,7 +366,7 @@
       "right": "o0",
       "wrong": "The root means live or dwell.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The root means live or dwell."
       }
     }

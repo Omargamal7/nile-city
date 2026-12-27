@@ -11,41 +11,52 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "If-clause",
-          "If it rains"
-        ],
-        [
-          "Result",
-          "we will stay inside"
-        ]
+      "kind": "edit",
+      "title": "A possible condition",
+      "before": [
+        "If",
+        "it",
+        "will",
+        "rain,"
       ],
-      "given": 2
+      "after": [
+        "If",
+        "it",
+        "rains,"
+      ],
+      "beforeFocus": [
+        2,
+        3
+      ],
+      "afterFocus": [
+        2
+      ],
+      "action": "Present in if-clause",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "First conditional: real future possibilities"
-          ],
-          [
-            "Discover",
-            "If it rains"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “If-clause”?",
       "choices": {
         "g0": "If it rains",
@@ -56,96 +67,314 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "If-clause",
-            "If it rains"
-          ]
+        "kind": "edit",
+        "title": "A possible condition",
+        "before": [
+          "If",
+          "it",
+          "will",
+          "rain,"
         ],
-        "given": 0
+        "after": [
+          "If",
+          "it",
+          "rains,"
+        ],
+        "beforeFocus": [
+          2,
+          3
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Present in if-clause",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "If-clause: If it rains."
+      "do": "show",
+      "say": "First conditional describes a real future possibility. Use present simple in the if-clause.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Result",
-            "we will stay inside"
-          ]
+        "kind": "edit",
+        "title": "A future result",
+        "before": [
+          "we",
+          "stay",
+          "inside."
         ],
-        "given": 0
+        "after": [
+          "we",
+          "will",
+          "stay",
+          "inside."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1,
+          2
+        ],
+        "action": "Will + base",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Result: we will stay inside."
+      "do": "show",
+      "say": "The result uses will plus the base verb.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Use first conditional for a real future possibility: if + present simple, will + base verb in the result."
-          ]
+        "kind": "edit",
+        "title": "Condition → result",
+        "before": [
+          "If",
+          "it",
+          "rains",
+          "/",
+          "we",
+          "stay",
+          "inside"
         ],
-        "given": 0
+        "after": [
+          "If",
+          "it",
+          "rains,",
+          "we",
+          "will",
+          "stay",
+          "inside."
+        ],
+        "beforeFocus": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "afterFocus": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "action": "Join the clauses",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Use first conditional for a real future possibility: if + present simple, will + base verb in the result."
+      "do": "show",
+      "say": "If rain happens, staying indoors is a possible future result. The first clause uses present simple and the result uses will.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "The if-clause can come first; when it does, place a comma after the clause."
-          ]
+        "kind": "edit",
+        "title": "If-clause comes first",
+        "before": [
+          "If",
+          "you",
+          "study",
+          "you",
+          "will",
+          "pass."
         ],
-        "given": 0
+        "after": [
+          "If",
+          "you",
+          "study,",
+          "you",
+          "will",
+          "pass."
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Add comma",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "The if-clause can come first; when it does, place a comma after the clause."
+      "do": "show",
+      "say": "When the if-clause comes first, use a comma before the result.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "The result can also come first."
-          ]
+        "kind": "edit",
+        "title": "Result comes first",
+        "before": [
+          "If",
+          "it",
+          "rains,",
+          "we",
+          "will",
+          "stay."
         ],
-        "given": 0
+        "after": [
+          "We",
+          "will",
+          "stay",
+          "if",
+          "it",
+          "rains."
+        ],
+        "beforeFocus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "afterFocus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "action": "Switch the order",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "The result can also come first."
+      "do": "show",
+      "say": "The result may come first. In that order, a comma is usually not needed.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "rule4",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Negative possibility",
+        "before": [
+          "If",
+          "you",
+          "not",
+          "listen,"
+        ],
+        "after": [
+          "If",
+          "you",
+          "do",
+          "not",
+          "listen,"
+        ],
+        "beforeFocus": [
+          2,
+          3
+        ],
+        "afterFocus": [
+          2,
+          3,
+          4
+        ],
+        "action": "Present negative",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "The condition can be negative: do not listen is present simple.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "rule4B",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Negative result",
+        "before": [
+          "If",
+          "we",
+          "leave",
+          "late,",
+          "we",
+          "not",
+          "catch",
+          "it."
+        ],
+        "after": [
+          "If",
+          "we",
+          "leave",
+          "late,",
+          "we",
+          "won’t",
+          "catch",
+          "it."
+        ],
+        "beforeFocus": [
+          5,
+          6
+        ],
+        "afterFocus": [
+          5,
+          6
+        ],
+        "action": "Won’t + base",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A result can be negative too: will not, or won’t, followed by the base verb.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "If it ___ tomorrow, we will stay indoors."
-          ],
-          [
-            "Answer",
-            "rains"
-          ]
+        "kind": "edit",
+        "title": "Complete if-clause",
+        "before": [
+          "If",
+          "it",
+          "___",
+          "tomorrow,"
         ],
-        "given": 1
+        "after": [
+          "If",
+          "it",
+          "rains",
+          "tomorrow,"
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          2
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "If it ___ tomorrow, we will stay indoors. — Complete the if-clause.",
       "choices": {
         "o0": "will rain",
@@ -155,27 +384,41 @@
       "right": "o1",
       "wrong": "A first conditional if-clause uses present simple.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "A first conditional if-clause uses present simple."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "If you study, you ___ do well."
-          ],
-          [
-            "Answer",
-            "will"
-          ]
+        "kind": "edit",
+        "title": "Complete result",
+        "before": [
+          "If",
+          "you",
+          "study,",
+          "you",
+          "___",
+          "do",
+          "well."
         ],
-        "given": 1
+        "after": [
+          "If",
+          "you",
+          "study,",
+          "you",
+          "will",
+          "do",
+          "well."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          4
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "If you study, you ___ do well. — Complete the result.",
       "choices": {
         "o0": "will",
@@ -185,7 +428,7 @@
       "right": "o0",
       "wrong": "The result uses will plus a base verb.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The result uses will plus a base verb."
       }
     }

@@ -11,41 +11,48 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "Expository",
-          "Facts and diagrams"
-        ],
-        [
-          "Biography",
-          "Life and dates"
-        ]
+      "kind": "compare",
+      "pages": [
+        {
+          "title": "Greensburg",
+          "body": [
+            "Storm damage.",
+            "Green energy."
+          ],
+          "tag": "Expository"
+        },
+        {
+          "title": "O’Keeffe",
+          "body": [
+            "Real painter.",
+            "New Mexico."
+          ],
+          "tag": "Biography"
+        }
       ],
-      "given": 2
+      "selected": 0,
+      "focus": "page"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Expository writing or biography?"
-          ],
-          [
-            "Discover",
-            "Facts and diagrams"
-          ]
+        "kind": "document",
+        "title": "Explore the idea",
+        "body": [
+          "Read and choose."
         ],
-        "given": 1
+        "tag": "",
+        "subtitle": "",
+        "focus": "page",
+        "image": ""
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Expository”?",
       "choices": {
         "g0": "Facts and diagrams",
@@ -56,96 +63,146 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Expository",
-            "Facts and diagrams"
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "Greensburg",
+            "body": [
+              "Storm damage.",
+              "Green energy."
+            ],
+            "tag": "Expository"
+          },
+          {
+            "title": "O’Keeffe",
+            "body": [
+              "Real painter.",
+              "New Mexico."
+            ],
+            "tag": "Biography"
+          }
         ],
-        "given": 0
+        "selected": 0,
+        "focus": "page"
       },
-      "do": "reveal",
-      "say": "Expository: Facts and diagrams."
+      "do": "show",
+      "say": "Both texts give facts about real things. Greensburg explains how a town rebuilt; O’Keeffe tells a real person’s life.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Biography",
-            "Life and dates"
-          ]
+        "kind": "document",
+        "title": "Solar panels",
+        "body": [
+          "Sunlight becomes electricity or heat."
         ],
-        "given": 0
+        "tag": "Explains facts",
+        "subtitle": "",
+        "focus": "page",
+        "image": "sun"
       },
-      "do": "reveal",
-      "say": "Biography: Life and dates."
+      "do": "show",
+      "say": "Expository text informs or explains. A diagram can show how solar panels work.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Nonfiction tells about real things."
-          ]
+        "kind": "document",
+        "title": "Building a Green Town",
+        "body": [
+          "A heading introduces green energy."
         ],
-        "given": 0
+        "tag": "Heading clue",
+        "subtitle": "Green energy",
+        "focus": "heading",
+        "image": ""
       },
-      "do": "reveal",
-      "say": "Nonfiction tells about real things."
+      "do": "show",
+      "say": "Headings, subheadings, charts, diagrams and photos help organise expository information.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Expository text gives facts, definitions and explanations; headings, subheadings, charts, diagrams and photos organize ideas."
-          ]
+        "kind": "structure",
+        "title": "Georgia O’Keeffe",
+        "events": [
+          "1917: visited New Mexico",
+          "1928: well-known painter",
+          "1929: returned to Taos"
         ],
-        "given": 0
+        "layout": "time",
+        "tag": "Real dates and life",
+        "icons": []
       },
-      "do": "reveal",
-      "say": "Expository text gives facts, definitions and explanations; headings, subheadings, charts, diagrams and photos organize ideas."
+      "do": "show",
+      "say": "A biography tells a real person’s life. Dates and achievements help us follow it.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "A biography tells a real person’s life, often by dates and important achievements."
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "Expository",
+            "body": [
+              "How energy works."
+            ],
+            "tag": "Explain"
+          },
+          {
+            "title": "Biography",
+            "body": [
+              "A painter’s life."
+            ],
+            "tag": "Life story"
+          }
         ],
-        "given": 0
+        "selected": 0,
+        "focus": "page"
       },
-      "do": "reveal",
-      "say": "A biography tells a real person’s life, often by dates and important achievements."
+      "do": "show",
+      "say": "Ask what the text does. Does it explain a subject, or tell the life and achievements of a real person?",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A passage explains how solar panels make electricity and has a labeled diagram."
-          ],
-          [
-            "Answer",
-            "Expository text"
-          ]
+        "kind": "document",
+        "title": "Read the passage",
+        "body": [
+          "Solar panels make electricity."
         ],
-        "given": 1
+        "tag": "Expository text",
+        "subtitle": "",
+        "focus": "page",
+        "image": "sun"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A passage explains how solar panels make electricity and has a labeled diagram. — Choose the genre.",
       "choices": {
         "o0": "Folktale",
@@ -155,27 +212,24 @@
       "right": "o1",
       "wrong": "It explains a real topic with facts and a diagram.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "It explains a real topic with facts and a diagram."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A passage tells about a scientist’s early life and achievements."
-          ],
-          [
-            "Answer",
-            "Real dates and achievements"
-          ]
+        "kind": "document",
+        "title": "Read the passage",
+        "body": [
+          "A scientist’s early life and achievements."
         ],
-        "given": 1
+        "tag": "Real dates and life",
+        "subtitle": "",
+        "focus": "page",
+        "image": ""
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A passage tells about a scientist’s early life and achievements. — Choose the biography feature.",
       "choices": {
         "o0": "Real dates and achievements",
@@ -185,7 +239,7 @@
       "right": "o0",
       "wrong": "Biographies describe real lives, often in time order.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Biographies describe real lives, often in time order."
       }
     }

@@ -11,41 +11,54 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "She likes apples",
-          "doesn’t she?"
-        ],
-        [
-          "He isn’t late",
-          "is he?"
-        ]
+      "kind": "edit",
+      "title": "Positive → negative",
+      "before": [
+        "She",
+        "likes",
+        "apples,",
+        "___"
       ],
-      "given": 2
+      "after": [
+        "She",
+        "likes",
+        "apples,",
+        "doesn’t",
+        "she?"
+      ],
+      "beforeFocus": [
+        3
+      ],
+      "afterFocus": [
+        3,
+        4
+      ],
+      "action": "Use negative tag",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Question tags: switch positive and negative"
-          ],
-          [
-            "Discover",
-            "doesn’t she?"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “She likes apples”?",
       "choices": {
         "g0": "doesn’t she?",
@@ -56,141 +69,325 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "She likes apples",
-            "doesn’t she?"
-          ]
+        "kind": "edit",
+        "title": "Positive → negative",
+        "before": [
+          "She",
+          "likes",
+          "apples,",
+          "___"
         ],
-        "given": 0
+        "after": [
+          "She",
+          "likes",
+          "apples,",
+          "doesn’t",
+          "she?"
+        ],
+        "beforeFocus": [
+          3
+        ],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "Use negative tag",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "She likes apples: doesn’t she?."
+      "do": "show",
+      "say": "A positive statement usually uses a negative question tag. Likes uses does, then match the subject she.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "He isn’t late",
-            "is he?"
-          ]
+        "kind": "edit",
+        "title": "Negative → positive",
+        "before": [
+          "He",
+          "isn’t",
+          "late,",
+          "___"
         ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "He isn’t late: is he?."
-    },
-    {
-      "name": "show3",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Let’s",
-            "shall we?"
-          ]
+        "after": [
+          "He",
+          "isn’t",
+          "late,",
+          "is",
+          "he?"
         ],
-        "given": 0
+        "beforeFocus": [
+          1,
+          3
+        ],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "Use positive tag",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Let’s: shall we?."
+      "do": "show",
+      "say": "A negative statement usually takes a positive tag.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "A question tag checks something."
-          ]
+        "kind": "edit",
+        "title": "Match the helper",
+        "before": [
+          "They",
+          "were",
+          "ready,",
+          "___"
         ],
-        "given": 0
+        "after": [
+          "They",
+          "were",
+          "ready,",
+          "weren’t",
+          "they?"
+        ],
+        "beforeFocus": [
+          1,
+          3
+        ],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "Match were",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "A question tag checks something."
+      "do": "show",
+      "say": "Match both the helping verb and subject.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Match the subject and helping verb."
-          ]
+        "kind": "edit",
+        "title": "No helper: do",
+        "before": [
+          "You",
+          "play",
+          "football,",
+          "___"
         ],
-        "given": 0
+        "after": [
+          "You",
+          "play",
+          "football,",
+          "don’t",
+          "you?"
+        ],
+        "beforeFocus": [
+          1,
+          3
+        ],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "Use do",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Match the subject and helping verb."
+      "do": "show",
+      "say": "When there is no helping verb, use do or does in present simple.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Positive sentence uses negative tag; negative sentence uses positive tag."
-          ]
+        "kind": "edit",
+        "title": "No helper: does",
+        "before": [
+          "He",
+          "works",
+          "hard,",
+          "___"
         ],
-        "given": 0
+        "after": [
+          "He",
+          "works",
+          "hard,",
+          "doesn’t",
+          "he?"
+        ],
+        "beforeFocus": [
+          0,
+          1,
+          3
+        ],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "Use does",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Positive sentence uses negative tag; negative sentence uses positive tag."
+      "do": "show",
+      "say": "For he, she or it in present simple, use does when there is no helper.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "With no helper, use do/does (present) or did (past)."
-          ]
+        "kind": "edit",
+        "title": "Past simple: did",
+        "before": [
+          "We",
+          "finished",
+          "early,",
+          "___"
         ],
-        "given": 0
+        "after": [
+          "We",
+          "finished",
+          "early,",
+          "didn’t",
+          "we?"
+        ],
+        "beforeFocus": [
+          1,
+          3
+        ],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "Use did",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "With no helper, use do/does (present) or did (past)."
+      "do": "show",
+      "say": "In past simple with no helper, the tag uses did.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule5",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Special forms: I am → aren’t I?; Let’s → shall we?"
-          ]
+        "kind": "edit",
+        "title": "Special: I am",
+        "before": [
+          "I",
+          "am",
+          "ready,",
+          "___"
         ],
-        "given": 0
+        "after": [
+          "I",
+          "am",
+          "ready,",
+          "aren’t",
+          "I?"
+        ],
+        "beforeFocus": [
+          1,
+          3
+        ],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "Special tag",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Special forms: I am → aren’t I?; Let’s → shall we?"
+      "do": "show",
+      "say": "I am takes aren’t I in the school question tags.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show3",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Special: let’s",
+        "before": [
+          "Let’s",
+          "play,",
+          "___"
+        ],
+        "after": [
+          "Let’s",
+          "play,",
+          "shall",
+          "we?"
+        ],
+        "beforeFocus": [
+          0,
+          2
+        ],
+        "afterFocus": [
+          2,
+          3
+        ],
+        "action": "Special tag",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Let’s suggestions take shall we as the question tag.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "She likes apples, ___ "
-          ],
-          [
-            "Answer",
-            "doesn’t she?"
-          ]
+        "kind": "edit",
+        "title": "Question tag",
+        "before": [
+          "She",
+          "likes",
+          "apples,",
+          "___"
         ],
-        "given": 1
+        "after": [
+          "She",
+          "likes",
+          "apples,",
+          "doesn’t",
+          "she?"
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "She likes apples, ___  — Choose the question tag.",
       "choices": {
         "o0": "doesn’t she?",
@@ -200,27 +397,39 @@
       "right": "o0",
       "wrong": "Positive present simple with she takes negative doesn’t she.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Positive present simple with she takes negative doesn’t she."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "They weren’t at school, ___ "
-          ],
-          [
-            "Answer",
-            "were they?"
-          ]
+        "kind": "edit",
+        "title": "Question tag",
+        "before": [
+          "They",
+          "weren’t",
+          "at",
+          "school,",
+          "___"
         ],
-        "given": 1
+        "after": [
+          "They",
+          "weren’t",
+          "at",
+          "school,",
+          "were",
+          "they?"
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          4,
+          5
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "They weren’t at school, ___  — Choose the question tag.",
       "choices": {
         "o0": "weren’t they?",
@@ -230,7 +439,7 @@
       "right": "o1",
       "wrong": "Negative were takes positive were they.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Negative were takes positive were they."
       }
     }
