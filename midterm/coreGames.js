@@ -23,7 +23,10 @@ const coreId=()=>coreIds[game],coreSay=right=>{if(coreSaid)return;coreSaid=true;
  start=(i,again=false)=>{corePart=null;was.start(i,again)}
  showClub=i=>{corePart=null;was.showClub(i)}
  ending=(early=false)=>{
-  if(!early){coreSound.sfx('win');clubBank.done({game:coreId()})}
+  if(!early){
+   coreSound.sfx('win');clubBank.done({game:coreId()})
+   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round-complete',code:'game:'+coreId(),label:g?.title||coreId(),correct:freshWins,total:seq.length})
+  }
   if(!corePart){was.ending(early);return}
   const over=corePart.over
   main.innerHTML=`<div class="scene"><section class="screen end">${building(game)}<h1>That’s a wrap!</h1><div class="lesson"><p>${g.goal}</p></div><p>${g.ask}</p><div class="row center"><button class="pill primary" id="coreSchool">Now the school question ${icon('next',18)}</button></div></section></div>`

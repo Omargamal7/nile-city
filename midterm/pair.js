@@ -99,6 +99,12 @@ function pairSlower(){
  $('#pairSlow').setAttribute('aria-pressed',String(pairRate<1))
  pairAgain()
 }
+function pairStop(){
+ cancelAnimationFrame(pairTick);pairTick=0
+ pairTape?.moves?.forEach(m=>{try{m.cancel()}catch{}})
+ pairTape=null;pairBeat=null
+ $('#pairCarry')?.remove()
+}
 
 // ---------- Small helpers
 const pairAll=(s,el=document)=>[...el.querySelectorAll('.pair '+s)]
@@ -475,7 +481,8 @@ pairScreens.show=()=>{
 // ---------- The door
 pairScreens.door=()=>{
  // The first time through stays on record. Later times are kept beside it.
- pairKeep(d=>{d.run.date??=today();d.run.result=d.run.wrong?'help':'alone';d.first??={...d.run};d.latest={...d.run}})
+ pairKeep(d=>{d.run.date??=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-pair-'+today()+'-'+Math.random().toString(36).slice(2,10);d.first??={...d.run};d.latest={...d.run}})
+ if(typeof NileAccount==='object'){const evId=pairData().run?.evId;if(evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:pair',label:pairMe.title})}
  const kits={home:['ا','Home kit','ـَانِ','did','did it','ar-pDo'],away:['ي','Away kit','ـَيْنِ','got','done to them','ar-pGet']}
  pairScreen(3,'',`<div class="pkLines">${pairPairOfLines()}</div><p class="pkSay" role="status">Tap each shirt.</p>
  <div class="pkShirts">${pairMix('kits',['home','away']).map(k=>{const [letter,name,end,job,en]=kits[k];return `<button data-kit="${k}">${pairKit.shirt(k==='home',letter)}<span><b>${name}</b><span lang="ar" class="${job}">${end}</span><small>${en}</small></span></button>`}).join('')}</div><div class="pkDo"></div>`,'pkOnly pkDoor')

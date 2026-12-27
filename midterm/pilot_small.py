@@ -12,7 +12,7 @@ a=load('app.js')
 rev=(r/'revision.js').read_text()
 club=(root/'comparison/club.js').read_text()
 assets=(n/'shell.html').read_text()
-head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+lesson_css()+'</style>')
+head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+(r/'account.css').read_text()+lesson_css()+'</style>')
 foot=assets[assets.rindex('</script>'):]
 audio={'mid-'+p.stem:{'audio':base64.b64encode(p.read_bytes()).decode()} for p in ordered((P/'audio').glob('*-pilot-*.mp3'), 'pilot')}
 js='\n'.join([load('art.js'),
@@ -27,7 +27,7 @@ snippet(rev,'function revMain(','function examHome()'),
 load('listen.js').split('function hear(')[0].replace("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor"),
 (r/'saveCode.js').read_text(),
 'const bundles='+json.dumps(bundles(),ensure_ascii=False).replace('<','\\u003c')+';',
-pilot_sources(audio,True),'home()'])
+pilot_sources(audio,True),(r/'account.js').read_text(),'home()'])
 out=lite_page(ID)
 out.write_text(head+js+'\n'+foot)
 print(len(audio),out.stat().st_size)

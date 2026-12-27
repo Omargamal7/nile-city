@@ -4,7 +4,8 @@ const clubFrames=new WeakMap()
 // o={start,part,saved,on}: which game of the pack, the questions of a lesson, its saved text, and what to do with each message.
 function clubOpen(frame,name,{start=name,part=null,saved=null,on}){
  const js=x=>JSON.stringify(x).replace(/</g,'\\u003c')
- clubFrames.set(frame,{on,game:start})
+ const gen=typeof NileAccount==='object'?NileAccount.gen():0
+ clubFrames.set(frame,{on,game:start,gen})
  frame.srcdoc=bundles[name].replace('<head>',()=>`<head><script>
  const clubStart=${js(start)},clubPart=${js(part)},clubSound=${shelf().sound!==false},clubExit=()=>parent.postMessage({event:'return'},'*');
  let clubValue=${js(saved)};
@@ -13,7 +14,8 @@ function clubOpen(frame,name,{start=name,part=null,saved=null,on}){
 }
 window.addEventListener('message',e=>{
  const frame=[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source),door=frame&&clubFrames.get(frame),m=e.data
- if(!door||!m||typeof m!=='object')return
+ if(!door||!frame.isConnected||!m||typeof m!=='object')return
+ if(typeof NileAccount==='object'&&door.gen!==NileAccount.gen())return
  if(m.event==='sound'){shelf().sound=m.on===true;saveClub();return}
  if(m.event==='progress'){
   if(typeof m.value!=='string'||m.value.length>600000)return
@@ -21,7 +23,10 @@ window.addEventListener('message',e=>{
   return
  }
  if(m.event==='answer'&&typeof m.id==='string'&&/^[\w-]{1,40}$/.test(m.id)&&typeof m.right==='boolean')clubBank.answer({game:door.game,id:m.id,right:m.right,help:m.help===true,ms:Number(m.ms)||0})
- if(m.event==='done')clubBank.done({game:door.game})
+ if(m.event==='done'){
+  clubBank.done({game:door.game})
+  if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round-complete',code:'game:'+door.game,label:clubNames[door.game]||door.game,correct:m.right,total:m.total})
+ }
  if(['return','school','done'].includes(m.event))door.on[m.event]?.(m)
 })
 
