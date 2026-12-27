@@ -30,20 +30,22 @@ function leafStage(set){
   <path d="M294 106L410 220M340 102L414 176M292 162L352 224" stroke="#f8fafc" stroke-width="2" opacity=".55"/>
  </g>
  <g id="lsPrep" opacity="0"><rect x="196" y="20" width="168" height="30" rx="15" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/><circle cx="216" cy="35" r="6" fill="#38bdf8"/><circle cx="280" cy="35" r="6" fill="#fbbf24"/><circle cx="344" cy="35" r="6" fill="#34d399"/></g>
- <g id="lsDrops" opacity="0"><circle cx="215" cy="154" r="9" fill="#d97706" opacity=".85"/><circle cx="345" cy="154" r="9" fill="#d97706" opacity=".85"/></g>
+ <g id="lsDrops" opacity="0"><path d="M215 139q-10 14 0 21q10-7 0-21" fill="#b45309" stroke="#78350f" stroke-width="1.2"/><path d="M345 139q-10 14 0 21q10-7 0-21" fill="#b45309" stroke="#78350f" stroke-width="1.2"/></g>
+ <g id="lsLightDots" opacity="0" fill="#fde047">${[0,1,2,3,4].map((_,i)=>`<circle cx="${145+i*17}" cy="${85+i*14}" r="4" fill-opacity=".85"/>`).join('')}</g>
+ <g id="lsHypothesisX" opacity="0"><circle cx="425" cy="58" r="18" fill="#7f1d1d" stroke="#fecaca" stroke-width="2"/><path d="M416 49L434 67M434 49L416 67" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
  <g id="lsWrongFade" opacity="0"><rect x="136" y="92" width="288" height="144" rx="18" fill="#1e293b" opacity=".82"/><path d="M262 146l36 36M298 146l-36 36" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/></g>`
 }
 function apply(L,set,k){
  const el=s=>L.one(s)
- const lit=['lit','prepped','tested','wrongDark'].includes(k)
+ const lit=['lit','prepped','tested'].includes(k)
  const foiled=['shielded','lit','wrongClear'].includes(k)
- el('#lsRays').style.opacity=lit?1:0
+ el('#lsRays').style.opacity=lit?1:0;el('#lsLightDots').style.opacity=k==='lit'?1:0;el('#lsHypothesisX').style.opacity=k.startsWith('wrong')?1:0
  el('#lsFoil').style.opacity=foiled?1:0
  el('#lsPrep').style.opacity=['prepped','tested'].includes(k)?1:0
  el('#lsDrops').style.opacity=k==='tested'?.45:0
  el('#lsWrongFade').style.opacity=k==='wrongGone'?1:0
- const leftCol=k==='tested'?'#1e1b4b':k==='prepped'?'#fef3c7':k==='wrongDark'?'#d97706':'#22c55e'
- const rightCol=k==='tested'?'#d97706':k==='prepped'?'#fef3c7':k==='wrongDark'?'#1e1b4b':'#22c55e'
+ const leftCol=k==='tested'?'#1e1b4b':k==='prepped'||k==='wrongDark'?'#fef3c7':'#22c55e'
+ const rightCol=k==='tested'?'#d97706':k==='prepped'||k==='wrongDark'?'#fef3c7':'#22c55e'
  el('#lsFillL').setAttribute('fill',set.spotOnly&&k==='tested'?'#1e1b4b':leftCol)
  el('#lsFillR').setAttribute('fill',set.spotOnly&&k==='tested'?'#1e1b4b':rightCol)
  el('#lsHalfL').style.opacity=k==='wrongGone'?.15:1
@@ -59,9 +61,9 @@ scene('leaf-starch',{
  states:Object.fromEntries(['fresh','shielded','lit','prepped','tested','wrongGone','wrongDark','wrongClear'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   cover:{from:'fresh',to:'shielded',ms:1800,play:L=>[[L.one('#lsFoil'),[{opacity:0,transform:'translateY(-24px)'},{opacity:1,transform:'translateY(0)'}],0,1800]]},
-  shine:{from:'shielded',to:'lit',ms:2200,play:L=>[[L.one('#lsRays'),[{opacity:0},{opacity:1}],0,2200]]},
-  prepare:{from:'lit',to:'prepped',ms:2200,play:L=>[[L.one('#lsFoil'),[{opacity:1},{opacity:0}],0,1100],[L.one('#lsPrep'),[{opacity:0},{opacity:1}],700,2200]]},
-  iodine:{from:'prepped',to:'tested',ms:2400,play:L=>[[L.one('#lsDrops'),[{opacity:0,transform:'translateY(-22px)'},{opacity:.9,transform:'translateY(0)',offset:.5},{opacity:.45,transform:'translateY(0)'}],0,2400]]},
+  shine:{from:'shielded',to:'lit',ms:2800,play:L=>[[L.one('#lsRays'),[{opacity:0},{opacity:1}],0,1000],[L.one('#lsLightDots'),[{opacity:0,transform:'translate(-30px,-35px)'},{opacity:1,offset:.28,transform:'translate(0px,0px)'},{opacity:.85,transform:'translate(16px,25px)'}],500,2500]]},
+  prepare:{from:'lit',to:'prepped',ms:2600,play:L=>[[L.one('#lsFoil'),[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-45px)',offset:.42},{opacity:0,transform:'translateY(-45px)'}],0,2600],[L.one('#lsPrep'),[{opacity:0},{opacity:1}],700,2600],[L.one('#lsFillL'),[{fill:'#22c55e'},{fill:'#fef3c7',offset:.8},{fill:'#fef3c7'}],1100,2600],[L.one('#lsFillR'),[{fill:'#22c55e'},{fill:'#fef3c7'}],1100,2300]]},
+  iodine:{from:'prepped',to:'tested',ms:3200,play:(L,set)=>[[L.one('#lsDrops'),[{opacity:0,transform:'translateY(-38px)'},{opacity:.95,transform:'translateY(0)',offset:.48},{opacity:.45,transform:'translateY(0)'}],0,1600],[L.one('#lsFillL'),[{fill:'#fef3c7'},{fill:'#1e1b4b',offset:.82},{fill:'#1e1b4b'}],1450,3200],[L.one('#lsFillR'),[{fill:'#fef3c7'},{fill:set.spotOnly?'#1e1b4b':'#d97706',offset:.82},{fill:set.spotOnly?'#1e1b4b':'#d97706'}],1450,3200]]},
   oopsGone:{from:'prepped',to:'wrongGone',ms:900,play:()=>[]},
   oopsDark:{from:'prepped',to:'wrongDark',ms:900,play:()=>[]},
   oopsClear:{from:'shielded',to:'wrongClear',ms:900,play:()=>[]}
