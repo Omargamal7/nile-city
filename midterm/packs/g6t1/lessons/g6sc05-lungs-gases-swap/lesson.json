@@ -50,7 +50,7 @@
     },
     {
       "name": "try",
-      "at": "lungs_inhale",
+      "at": "lungs_question",
       "ask": "Oxygen moves from alveoli into:",
       "choices": {
         "a": "Blood",
@@ -62,7 +62,7 @@
     },
     {
       "name": "fresh",
-      "at": "lungs_exhale",
+      "at": "lungs_guess",
       "ask": "During exhalation the diaphragm normally moves:",
       "choices": {
         "a": "Down while chest enlarges",
