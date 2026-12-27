@@ -1,0 +1,296 @@
+{
+ "subject": "sc",
+ "topic": "Greenhouse Architect",
+ "title": "Greenhouse Architect",
+ "rules": [
+  {
+   "title": "Sunlight & Starch (5-1)",
+   "text": "Green plants use light energy, water and carbon dioxide in photosynthesis to make sugars (stored partly as starch) and release oxygen. In the simulated iodine test, blue-black indicates starch and yellow/brown indicates starch was not detected.",
+   "source": "B02 pp. 37–39, ex. 100–102"
+  },
+  {
+   "title": "Day & Night Gases (5-2)",
+   "text": "Photosynthesis needs light, while respiration continues in both day and night. In good daylight photosynthesis usually exceeds respiration, raising oxygen and lowering carbon dioxide in the school bag sample.",
+   "source": "B02 pp. 40–41, ex. 103–105"
+  },
+  {
+   "title": "Transpiration & Xylem (6-1, 6-2)",
+   "text": "Root hairs take up soil water, xylem vessels carry water and minerals through the stem to leaves, and water vapour escapes mainly through stomata (transpiration), helping cool the plant.",
+   "source": "B02 pp. 43–48, ex. 106–108"
+  }
+ ],
+ "items": [
+  {
+   "id": "g6t1-g6sc12-1",
+   "lesson": "g6sc12",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "starch", "view": "foilSetup", "hideShieldName": true, "iodine": "none"},
+   "prompt": "Which material blocks light on the covered half of the leaf in the school activity?",
+   "options": ["Transparent window", "Aluminium foil", "Clear water"],
+   "answer": 1,
+   "wrong": [
+    "Light rays pass straight through a transparent window, so both halves would still receive light.",
+    "",
+    "Clear water lets light through rather than shading one half of the leaf."
+   ],
+   "hint": "Aluminium foil blocks light on one part of the leaf while the exposed part receives light, making light the main changed condition.",
+   "sourceLabel": "B02 5-1 · pp. 37–39, ex. 100–102"
+  },
+  {
+   "id": "g6t1-g6sc12-2",
+   "lesson": "g6sc12",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "starch", "view": "dropCheck", "hideShieldName": false, "iodine": "spotOnly"},
+   "prompt": "What does a blue-black colour after the simulated iodine test indicate?",
+   "options": ["Oxygen", "Starch", "Salt"],
+   "answer": 1,
+   "wrong": [
+    "Oxygen is a gas released during photosynthesis; the iodine colour test checks the leaf for starch.",
+    "",
+    "Iodine does not turn blue-black for salt; blue-black indicates starch is present."
+   ],
+   "hint": "In the iodine test after simulated leaf preparation, blue-black indicates starch is present, whereas yellow or brown means starch was not detected.",
+   "sourceLabel": "B02 5-1 · pp. 37–39, ex. 100–102"
+  },
+  {
+   "id": "g6t1-g6sc12-3",
+   "lesson": "g6sc12",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "starch", "view": "splitPrepped", "hideShieldName": false, "iodine": "none"},
+   "prompt": "One leaf has one side exposed to light and one side covered with foil. Which observation supports sunlight's role in starch production?",
+   "options": ["Only light-exposed part turns blue-black", "Both parts disappear", "Only covered part turns blue-black"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Neither half of the leaf disappears; iodine stains the two halves different colours.",
+    "The foil-covered side was blocked from light, so it stays yellow or brown instead of turning blue-black."
+   ],
+   "hint": "Same leaf, same water, one side shaded: only the light-exposed side turns blue-black for starch, supporting the light requirement.",
+   "sourceLabel": "B02 5-1 · pp. 37–39, ex. 100–102"
+  },
+  {
+   "id": "g6t1-g6sc12-4",
+   "lesson": "g6sc12",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "starch", "view": "splitPrepped", "hideShieldName": false, "iodine": "none"},
+   "prompt": "In the school's half-covered leaf observation, what colour does the foil-covered part show after iodine is added?",
+   "options": ["Yellow or brown (starch not detected)", "Blue-black (starch detected)", "Bright glowing green"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Blue-black appears on the light-exposed part where starch was made, not on the light-blocked side.",
+    "After simulated leaf preparation and iodine testing, the covered side shows yellow or brown, indicating starch was not detected."
+   ],
+   "hint": "Without light, starch is not detected in the foil-covered part, so it stays yellow or brown while the exposed part turns blue-black.",
+   "sourceLabel": "B02 5-1 · pp. 37–39, ex. 100–102"
+  },
+  {
+   "id": "g6t1-g6sc13-1",
+   "lesson": "g6sc13",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "gases", "sky": "night", "hideProcessNames": true, "bars": "neutral"},
+   "prompt": "Which process continues in a plant during both daylight and darkness?",
+   "options": ["Respiration", "Photosynthesis without light", "Neither"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Photosynthesis needs light energy, so it stops in darkness.",
+    "A living plant never stops respiring; respiration continues in both daylight and darkness."
+   ],
+   "hint": "Respiration takes place continuously in both day and night, using oxygen and releasing carbon dioxide.",
+   "sourceLabel": "B02 5-2 · pp. 40–41, ex. 103–105"
+  },
+  {
+   "id": "g6t1-g6sc13-2",
+   "lesson": "g6sc13",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "gases", "sky": "day", "hideProcessNames": false, "bars": "beforeBag"},
+   "prompt": "In the school's enclosed bag example kept in sunlight for about an hour, what happens to the carbon dioxide percentage?",
+   "options": ["Increases", "Decreases", "Becomes all oxygen"],
+   "answer": 1,
+   "wrong": [
+    "In sunlight photosynthesis consumes carbon dioxide faster than respiration releases it, so carbon dioxide does not rise.",
+    "",
+    "The sample stays a gas mixture; carbon dioxide percentage decreases while oxygen percentage increases."
+   ],
+   "hint": "Exposure to sunlight for about an hour increases the measured oxygen percentage and decreases the carbon dioxide percentage.",
+   "sourceLabel": "B02 5-2 · pp. 40–41, ex. 103–105"
+  },
+  {
+   "id": "g6t1-g6sc13-3",
+   "lesson": "g6sc13",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "gases", "sky": "day", "hideProcessNames": false, "bars": "beforeBag"},
+   "prompt": "Why does net oxygen release often occur around a green plant in good daylight?",
+   "options": ["Photosynthesis releases more oxygen than respiration consumes", "Respiration completely stops", "Roots produce nitrogen"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Respiration continues during the day as well; net oxygen rises because photosynthesis outpaces respiration in sufficient light.",
+    "Net oxygen comes from photosynthesis in green parts exceeding oxygen use in respiration, not nitrogen from roots."
+   ],
+   "hint": "In sufficient daylight photosynthesis usually exceeds respiration, so overall carbon dioxide moves in and oxygen moves out.",
+   "sourceLabel": "B02 5-2 · pp. 40–41, ex. 103–105"
+  },
+  {
+   "id": "g6t1-g6sc13-4",
+   "lesson": "g6sc13",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "gases", "sky": "night", "hideProcessNames": false, "bars": "neutral"},
+   "prompt": "When a green plant is in complete darkness, what happens to photosynthesis and respiration?",
+   "options": ["Photosynthesis stops while respiration continues", "Photosynthesis speeds up while respiration stops", "Both processes stop completely"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Without light photosynthesis cannot run, and respiration does not stop.",
+    "Respiration takes place continuously day and night even when darkness pauses photosynthesis."
+   ],
+   "hint": "In darkness photosynthesis stops because light is missing, while respiration continues using oxygen and releasing carbon dioxide.",
+   "sourceLabel": "B02 5-2 · pp. 40–41, ex. 103–105"
+  },
+  {
+   "id": "g6t1-g6sc14-1",
+   "lesson": "g6sc14",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "transpiration", "zoom": "pores", "hideTerm": true, "droplets": false},
+   "prompt": "Through which structures does water vapour mainly escape from plant leaves?",
+   "options": ["Stomata", "Villi", "Gills"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Villi absorb nutrients in animal intestines, not water vapour on plant leaves.",
+    "Gills exchange gases in aquatic animals; plant leaves have tiny pores called stomata."
+   ],
+   "hint": "Some water in leaves changes to water vapour and escapes mainly through tiny pores called stomata, especially on leaf undersides.",
+   "sourceLabel": "B02 6-1 · pp. 43–44, ex. 106–107"
+  },
+  {
+   "id": "g6t1-g6sc14-2",
+   "lesson": "g6sc14",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "transpiration", "zoom": "bags", "hideTerm": true, "droplets": false},
+   "prompt": "What is the name of water-vapour release from plants?",
+   "options": ["Digestion", "Transpiration", "Combustion"],
+   "answer": 1,
+   "wrong": [
+    "Digestion breaks down food; water escaping from leaves as water vapour is transpiration.",
+    "",
+    "Combustion is burning; releasing water vapour through leaf pores is transpiration."
+   ],
+   "hint": "Water moving into leaves and escaping as water vapour through stomata is called transpiration.",
+   "sourceLabel": "B02 6-1 · pp. 43–44, ex. 106–107"
+  },
+  {
+   "id": "g6t1-g6sc14-3",
+   "lesson": "g6sc14",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "transpiration", "zoom": "bags", "hideTerm": false, "droplets": false},
+   "prompt": "Which of these can transpiration help a plant do?",
+   "options": ["Cool the plant", "Stop all water movement", "Turn roots into flowers"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Transpiration helps move water and minerals upward rather than stopping water movement.",
+    "Transpiration cools the plant and supports upward water movement; it does not turn roots into flowers."
+   ],
+   "hint": "Evaporating water helps cool a plant, and transpiration also helps move water and dissolved minerals upward.",
+   "sourceLabel": "B02 6-1 · pp. 43–44, ex. 106–107"
+  },
+  {
+   "id": "g6t1-g6sc14-4",
+   "lesson": "g6sc14",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "transpiration", "zoom": "bags", "hideTerm": false, "droplets": false},
+   "prompt": "In the binder's clear-bag comparison, why do droplets form inside the bag around the leafy plant while the leafless comparison shows none?",
+   "options": ["Water vapour released from the leaves condenses on the bag", "Liquid water was poured into the leafy bag from above", "The leafless stem absorbs droplets through its bark"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "No water was poured into the bag; the leafy plant's leaves were the source of the water vapour.",
+    "The leafless comparison lacks leaves releasing vapour, whereas vapour from the leafy plant condenses into droplets."
+   ],
+   "hint": "A bag around a leafy plant collects droplets without water being poured in because water vapour released from the leaves condenses.",
+   "sourceLabel": "B02 6-1 · pp. 43–44, ex. 106–107"
+  },
+  {
+   "id": "g6t1-g6sc15-1",
+   "lesson": "g6sc15",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "xylem", "dye": "roots", "hideLabels": true, "cut": false},
+   "prompt": "Where does a plant mainly take up water from the soil?",
+   "options": ["Root hairs", "Flowers only", "The air sac"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Flowers grow above the soil; root hairs in the soil take up water.",
+    "Plants do not have air sacs to absorb soil water; root hairs absorb water from soil."
+   ],
+   "hint": "Root hairs take up water and dissolved minerals from the soil at the start of the plant's water path.",
+   "sourceLabel": "B02 6-2 · pp. 45–48, ex. 108"
+  },
+  {
+   "id": "g6t1-g6sc15-2",
+   "lesson": "g6sc15",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "xylem", "dye": "tubes", "hideLabels": true, "cut": true},
+   "prompt": "Which structure transports water and dissolved minerals upward through a plant?",
+   "options": ["Xylem", "Alveoli", "Stomach"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Alveoli are tiny lung air sacs in animals, not water-carrying tubes in plants.",
+    "A stomach digests food in animals; narrow connected xylem vessels carry water and minerals in plants."
+   ],
+   "hint": "Xylem vessels are narrow connected tubes carrying water and dissolved minerals from roots through the stem to leaves.",
+   "sourceLabel": "B02 6-2 · pp. 45–48, ex. 108"
+  },
+  {
+   "id": "g6t1-g6sc15-3",
+   "lesson": "g6sc15",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "xylem", "dye": "none", "hideLabels": false, "cut": false},
+   "prompt": "Trace the main path that water takes from the soil through a plant:",
+   "options": ["Leaf → root → stem", "Root → stem → leaf", "Flower → soil → root"],
+   "answer": 1,
+   "wrong": [
+    "Water enters at the root hairs first, then travels through the stem to reach the leaves.",
+    "",
+    "Soil water is absorbed by root hairs and moves upward through the stem to the leaves, not from flowers into soil."
+   ],
+   "hint": "Water enters root hairs from the soil, moves upward through xylem tubes in the stem, and reaches the leaves.",
+   "sourceLabel": "B02 6-2 · pp. 45–48, ex. 108"
+  },
+  {
+   "id": "g6t1-g6sc15-4",
+   "lesson": "g6sc15",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "xylem", "dye": "none", "hideLabels": false, "cut": false},
+   "prompt": "In the virtual coloured-water investigation, what does cutting across the stem reveal?",
+   "options": ["Distinct coloured spots marking the xylem routes water took", "Every stem tissue turns solid colour immediately", "No colour ever enters the stem"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Water travels inside narrow connected xylem vessels rather than turning every stem tissue colour immediately.",
+    "Coloured water does enter through the roots and shows up as coloured spots along the xylem vessels."
+   ],
+   "hint": "A stem cut surface reveals distinct coloured spots marking the narrow xylem vessels where water and minerals travelled.",
+   "sourceLabel": "B02 6-2 · pp. 45–48, ex. 108"
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+  "order": 402,
+  "subject": "ma",
+  "title": "Build a number with prime factors",
+  "label": "Build a number with prime factors",
+  "source": "Grade 6 Term 1 Maths. HW pp3–4,7,9; CW pp7–8; OCT p1 Q4–5; M p2 A Q2.1. · Source-based practice, not exam questions.",
+  "listen": "A prime has precisely two positive factors, 1 and itself. A composite has more than two; 1 is neither. Two is the only even prime. A factor tree splits a composite into products until every leaf is prime. Repeated primes must remain repeated: 2×2×3 is not the same product as 2×3.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "factor-tree",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "factor-tree",
+      "set": {
+        "trees": [
+          {
+            "n": 48,
+            "first": [
+              6,
+              8
+            ]
+          },
+          {
+            "n": 48,
+            "first": [
+              12,
+              4
+            ]
+          }
+        ]
+      },
+      "at": "root",
+      "ask": "Can 48 be built entirely from prime factors?",
+      "choices": {
+        "g0": "Yes",
+        "g1": "No"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "factor-tree",
+      "set": {
+        "trees": [
+          {
+            "n": 48,
+            "first": [
+              6,
+              8
+            ]
+          },
+          {
+            "n": 48,
+            "first": [
+              12,
+              4
+            ]
+          }
+        ]
+      },
+      "do": "again",
+      "say": "48 = 2×2×2×2×3 = 2⁴×3. Different starts reach the same prime factors."
+    },
+    {
+      "name": "show2",
+      "scene": "sort-cards",
+      "set": {
+        "cards": [
+          "1",
+          "2",
+          "35"
+        ],
+        "boxes": [
+          "Prime",
+          "Not prime"
+        ],
+        "into": [
+          1,
+          0,
+          1
+        ]
+      },
+      "do": "sort",
+      "say": "A prime has exactly two positive factors; 1 is neither prime nor composite. 35=5×7."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Build a number with prime factors"
+        ],
+        "blocks": [
+          "Prime factors"
+        ]
+      },
+      "do": "turn",
+      "say": "A prime has precisely two positive factors, 1 and itself. A composite has more than two; 1 is neither. Two is the only even prime. A factor tree splits a composite into products until every leaf is prime. Repeated primes must remain repeated: 2×2×3 is not the same product as 2×3.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Prime candidate"
+        ],
+        "blocks": [
+          "17"
+        ]
+      },
+      "at": "words",
+      "ask": "Which is prime?",
+      "choices": {
+        "o0": "1",
+        "o1": "21",
+        "o2": "17",
+        "o3": "27"
+      },
+      "right": "o2",
+      "wrong": "17 can make only 1 × 17; 1 itself is not prime.",
+      "then": {
+        "do": "turn",
+        "say": "17 can make only 1 × 17; 1 itself is not prime."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "36 / factor tree"
+        ],
+        "blocks": [
+          "2²×3²"
+        ]
+      },
+      "at": "words",
+      "ask": "Prime factorisation of 36?",
+      "choices": {
+        "o0": "2²×3²",
+        "o1": "2×3",
+        "o2": "4×9",
+        "o3": "6²"
+      },
+      "right": "o0",
+      "wrong": "2 × 2 × 3 × 3 = 36; each factor is prime.",
+      "then": {
+        "do": "turn",
+        "say": "2 × 2 × 3 × 3 = 36; each factor is prime."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which statement is true?",
+    "answer": [
+      [
+        "2 is the only even prime",
+        "Every other even number is divisible by 2 and itself; 2 alone is even and prime."
+      ]
+    ],
+    "source": "Our own question based on HW pp3–4,7,9; CW pp7–8; OCT p1 Q4–5; M p2 A Q2.1.",
+    "choices": {
+      "o0": "1 is prime",
+      "o1": "2 is composite",
+      "o2": "all odd numbers are prime",
+      "o3": "2 is the only even prime"
+    },
+    "right": "o3",
+    "say": "Which statement is true?"
+  },
+  "games": [
+    {
+      "game": "cargo-kingdom",
+      "items": [
+        "g6t1-m602-1",
+        "g6t1-m602-2",
+        "g6t1-m602-3"
+      ],
+      "label": "Build a number with prime factors"
+    }
+  ]
+}

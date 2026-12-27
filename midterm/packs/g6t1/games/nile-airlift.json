@@ -1,0 +1,274 @@
+{
+  "slug": "nile-airlift",
+  "subject": "ma",
+  "topic": "Variables, tables and coordinates",
+  "tiers": {
+    "1": {
+      "nameEn": "Explore",
+      "nameAr": "",
+      "count": 3
+    },
+    "2": {
+      "nameEn": "Practice",
+      "nameAr": "",
+      "count": 3
+    },
+    "3": {
+      "nameEn": "Challenge",
+      "nameAr": "",
+      "count": 3
+    }
+  },
+  "items": [
+    {
+      "prompt": "In y=6x+2 which is the input?",
+      "options": [
+        "y",
+        "6",
+        "x",
+        "2"
+      ],
+      "answer": 2,
+      "id": "g6t1-m617-1",
+      "tier": 1,
+      "type": "mcq",
+      "promptEn": "In y=6x+2 which is the input?",
+      "hint": "x is the input; y responds. 6 and 2 are constants.",
+      "sourceLabel": "Grade 6 maths M617: HW required pp34–35; CW p115; M week10 pp43–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "rule",
+        "values": [
+          6,
+          2,
+          2
+        ],
+        "label": "y = 6x+2",
+        "kind": 0,
+        "variant": "input-role"
+      }
+    },
+    {
+      "prompt": "Florist makes bouquets of 7 flowers. Dependent variable?",
+      "options": [
+        "number of bouquets",
+        "total number of flowers",
+        "constant 7",
+        "florist's name"
+      ],
+      "answer": 1,
+      "id": "g6t1-m617-2",
+      "tier": 2,
+      "type": "mcq",
+      "promptEn": "Florist makes bouquets of 7 flowers. Dependent variable?",
+      "hint": "Total flowers depends on the number of bouquets, each containing 7.",
+      "sourceLabel": "Grade 6 maths M617: HW required pp34–35; CW p115; M week10 pp43–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "rule",
+        "values": [
+          7,
+          0,
+          3
+        ],
+        "label": "7 flowers per bouquet",
+        "kind": 1,
+        "variant": "input-role"
+      }
+    },
+    {
+      "prompt": "y=5x+1, x=2.",
+      "options": [
+        "11",
+        "7",
+        "10",
+        "12"
+      ],
+      "answer": 0,
+      "id": "g6t1-m617-3",
+      "tier": 3,
+      "type": "mcq",
+      "promptEn": "y=5x+1, x=2.",
+      "hint": "5×2+1=11. The +1 is added once.",
+      "sourceLabel": "Grade 6 maths M617: HW required pp34–35; CW p115; M week10 pp43–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "rule",
+        "values": [
+          5,
+          1,
+          2
+        ],
+        "label": "y = 5x+1",
+        "kind": 2,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "y=3x+4, x=5?",
+      "options": [
+        "15",
+        "19",
+        "35",
+        "12"
+      ],
+      "answer": 1,
+      "id": "g6t1-m618-1",
+      "tier": 1,
+      "type": "mcq",
+      "promptEn": "y=3x+4, x=5?",
+      "hint": "3×5+4=19.",
+      "sourceLabel": "Grade 6 maths M618: HW pp35–37,39–41; CW p115; M pp44–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "rule",
+        "values": [
+          3,
+          4,
+          5
+        ],
+        "label": "y = 3x+4",
+        "kind": 0,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "Outputs for x=0,1,2 are y=2,5,8. Rule?",
+      "options": [
+        "y=2x+3",
+        "y=x+2",
+        "y=3x+2",
+        "y=3x"
+      ],
+      "answer": 2,
+      "id": "g6t1-m618-2",
+      "tier": 2,
+      "type": "mcq",
+      "promptEn": "Outputs for x=0,1,2 are y=2,5,8. Rule?",
+      "hint": "At x=0 output is 2; every +1 in x adds 3, so y=3x+2. Check all three rows.",
+      "sourceLabel": "Grade 6 maths M618: HW pp35–37,39–41; CW p115; M pp44–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "rule",
+        "values": [
+          3,
+          2,
+          2
+        ],
+        "label": "Input 0,1,2 → 2,5,8",
+        "kind": 1,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "y=2x, y=12. What is x?",
+      "options": [
+        "24",
+        "10",
+        "14",
+        "6"
+      ],
+      "answer": 3,
+      "id": "g6t1-m618-3",
+      "tier": 3,
+      "type": "mcq",
+      "promptEn": "y=2x, y=12. What is x?",
+      "hint": "12÷2=6. Check 2×6=12.",
+      "sourceLabel": "Grade 6 maths M618: HW pp35–37,39–41; CW p115; M pp44–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "rule",
+        "values": [
+          2,
+          0,
+          6
+        ],
+        "label": "y = 2x",
+        "kind": 2,
+        "variant": "inverse"
+      }
+    },
+    {
+      "prompt": "In (3,7) the y-coordinate is",
+      "options": [
+        "3",
+        "7",
+        "10",
+        "4"
+      ],
+      "answer": 1,
+      "id": "g6t1-m619-1",
+      "tier": 1,
+      "type": "mcq",
+      "promptEn": "In (3,7) the y-coordinate is",
+      "hint": "The second coordinate is y, 7; go across 3 then up 7.",
+      "sourceLabel": "Grade 6 maths M619: HW pp38–41; CW p125; M week10, pp44–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "grid",
+        "values": [
+          3,
+          7
+        ],
+        "label": "(3,7)",
+        "kind": 0,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "Which pair satisfies y=2x+1?",
+      "options": [
+        "(3,5)",
+        "(2,4)",
+        "(2,5)",
+        "(0,0)"
+      ],
+      "answer": 2,
+      "id": "g6t1-m619-2",
+      "tier": 2,
+      "type": "mcq",
+      "promptEn": "Which pair satisfies y=2x+1?",
+      "hint": "At x=2, y=2×2+1=5; (2,5) fits.",
+      "sourceLabel": "Grade 6 maths M619: HW pp38–41; CW p125; M week10, pp44–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "grid",
+        "values": [
+          2,
+          5
+        ],
+        "label": "y = 2x+1",
+        "kind": 1,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "If x is number of pupils, what axes convention is correct?",
+      "options": [
+        "x horizontal, y vertical",
+        "both vertical",
+        "y starts left regardless of x",
+        "x always equals y"
+      ],
+      "answer": 0,
+      "id": "g6t1-m619-3",
+      "tier": 3,
+      "type": "mcq",
+      "promptEn": "If x is number of pupils, what axes convention is correct?",
+      "hint": "x is horizontal and y vertical; count data are isolated points.",
+      "sourceLabel": "Grade 6 maths M619: HW pp38–41; CW p125; M week10, pp44–45.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "grid",
+        "values": [
+          2,
+          5
+        ],
+        "label": "x counts pupils",
+        "kind": 2,
+        "variant": ""
+      }
+    }
+  ],
+  "title": "Nile Airlift"
+}

@@ -10,7 +10,11 @@
   5: 'https://g5a.pages.dev/api/family/nile/',
   6: 'https://g6f.pages.dev/api/family/nile/'
  })
- const SESSION_KEY = 'nileAccount.v1.session'
+ const LEGACY_SESSION_KEY = 'nileAccount.v1.session'
+ const PACK_GRADE = typeof openPack !== 'undefined' ? Number(openPack.grade) : 5
+ // Separate grade route sessions avoid silently using a sibling's account.
+ // Preserve existing Grade 5 sessions and allow a matching legacy Grade 6 session to carry over.
+ const SESSION_KEY = PACK_GRADE === 6 ? LEGACY_SESSION_KEY + '.g6' : LEGACY_SESSION_KEY
  const CACHE_PREFIX = 'nileAccount.v1.cache.'
  const LOCK_PREFIX = 'nileAccount.v1.lock.'
  const TAB_JOURNAL_PREFIX = 'nileAccount.v1.tab.'
@@ -211,7 +215,7 @@
  let dialogEl = null
  let dialogMode = 'auth'    // auth | panel | conflict | tab-conflict | backup | signout | guest-import
  let dialogAuthTab = 'login'
- let dialogGrade = 5
+ let dialogGrade = PACK_GRADE === 6 ? 6 : 5
  let dialogMsg = ''
  let dialogMsgKind = ''     // '' | ok | err | warn
  let dialogRestoreChecked = ''
@@ -268,9 +272,15 @@
  function readSession() {
   if (!authAllowed()) return null
   const raw = safeGet('sessionStorage', SESSION_KEY)
+  if (!raw && PACK_GRADE === 6) {
+   const legacy = parseJson(safeGet('sessionStorage', LEGACY_SESSION_KEY), null)
+   if (isObj(legacy) && validToken(legacy.token) && Number.isInteger(legacy.expires) && legacy.expires > nowSec() && validProfile(legacy.profile, 6)) {
+    if (writeSession(legacy.token, legacy.expires, legacy.profile)) { safeDel('sessionStorage', LEGACY_SESSION_KEY); return legacy }
+   }
+  }
   if (!raw) return null
   const s = parseJson(raw, null)
-  if (!isObj(s) || !validToken(s.token) || !Number.isInteger(s.expires) || !validProfile(s.profile)) {
+  if (!isObj(s) || !validToken(s.token) || !Number.isInteger(s.expires) || !validProfile(s.profile, PACK_GRADE === 6 ? 6 : undefined)) {
    safeDel('sessionStorage', SESSION_KEY)
    return null
   }
@@ -1405,6 +1415,7 @@
  // Login / register / re-auth handler.
  async function submitAuth(mode, grade, rawName, password, confirm, myAuthGen) {
   if (!authAllowed()) throw Error('Cloud accounts work only on https://nilecity.pages.dev.')
+  if (PACK_GRADE === 6 && grade !== 6) throw Error('Use a Grade 6 Study Hub account here. Open Grade 5 from the home screen for a Grade 5 account.')
   const name = validateUsername(rawName)
   validatePassword(password, mode === 'register' ? confirm : undefined)
   const gen = accountGen
@@ -1930,7 +1941,7 @@
    }
   }
   const gTag = `Grade ${active.grade}`
-  const packNote = active.grade === 6 ? ' · Grade 5 pack' : ''
+  const packNote = active.grade === PACK_GRADE ? '' : ` · Grade ${PACK_GRADE} pack`
   const who = `${active.profile.name} (${gTag}${packNote})`
   const map = {
    synced: { text: `${who} · Synced`, btn: 'Account' },
@@ -2021,10 +2032,15 @@
   return n
  }
 
+ function gradeNote(g) {
+  return g === PACK_GRADE ? `Grade ${g} account · Grade ${PACK_GRADE} lessons and games. Your progress and clubhouse sync privately.`
+   : `This is the Grade ${PACK_GRADE} learning pack, not Grade ${g}. Switch to your matching grade from the home screen for its lessons and games. Your account progress stays separate.`
+ }
+
  function gradeFieldset(onChange) {
   const fs = el('fieldset', { className: 'na-fieldset' }, el('legend', { textContent: 'Account grade' }))
   const grid = el('div', { className: 'na-grade-grid' })
-  for (const g of [5, 6]) {
+  for (const g of (PACK_GRADE === 6 ? [6] : [5, 6])) {
    const inp = el('input', { type: 'radio', name: 'naGrade', id: 'naGrade' + g, value: String(g), checked: dialogGrade === g })
    inp.addEventListener('change', () => {
     if (inp.checked) {
@@ -2037,9 +2053,7 @@
    grid.append(el('label', { className: 'na-grade-opt', for: 'naGrade' + g }, inp, `Grade ${g} account`))
   }
   fs.append(grid)
-  const note = el('p', { className: 'na-hint', id: 'naGradeNote', textContent: dialogGrade === 6
-   ? 'Grade 6 accounts use the current Grade 5 learning pack. Grade 6 lessons are not included here yet.'
-   : 'Grade 5 accounts sync the Grade 5 learning pack, games, coins, and clubhouse.' })
+  const note = el('p', { className: 'na-hint', id: 'naGradeNote', textContent: gradeNote(dialogGrade) })
   fs.append(note)
   return fs
  }
@@ -2130,9 +2144,7 @@
   if (!reauth) {
    const gradeFs = gradeFieldset(g => {
     const n = body.querySelector('#naGradeNote')
-    if (n) n.textContent = g === 6
-     ? 'Grade 6 accounts use the current Grade 5 learning pack. Grade 6 lessons are not included here yet.'
-     : 'Grade 5 accounts sync the Grade 5 learning pack, games, coins, and clubhouse.'
+    if (n) n.textContent = gradeNote(g)
    })
    body.append(gradeFs)
 
@@ -2267,8 +2279,8 @@
    el('span', { className: 'na-pill', textContent: `Rev ${cache.revision}` })
   )
   card.append(el('strong', { textContent: active.profile.name }), meta)
-  if (active.grade === 6) {
-   card.append(el('p', { className: 'na-hint', textContent: 'Playing the current Grade 5 learning pack. Grade 6 lessons are not included here yet.' }))
+  if (active.grade !== PACK_GRADE) {
+   card.append(el('p', { className: 'na-hint', textContent: gradeNote(active.grade) }))
   }
   if (active.profile.role === 'friend') {
    card.append(el('p', { className: 'na-hint', textContent: 'Your progress syncs privately. Friend activity is not sent to the family dashboard.' }))

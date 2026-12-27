@@ -72,18 +72,19 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
  made=subprocess.run([sys.executable,str(Path(__file__).resolve().parent.parent/'web_build.py')],env={**os.environ,'WITH':'sample','SITE':tmp+'/site'},capture_output=True,text=True)
  assert not made.returncode,made.stderr
  s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=tmp+'/site'));threading.Thread(target=s.serve_forever,daemon=True).start()
- c=pw.chromium.launch_persistent_context(tmp+'/user',executable_path=os.getenv('CHROMIUM') or None);p=c.new_page();p.set_default_timeout(20000);U=f'http://127.0.0.1:{s.server_port}/'
+ # The same live context preserves both caches across navigation; a disk profile is not needed.
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox']);c=b.new_context();p=c.new_page();p.set_default_timeout(20000);U=f'http://127.0.0.1:{s.server_port}/'
  def until(test,ms=60000):
   end=time.time()+ms/1000
   while not p.evaluate(test):
-   assert time.time()<end,'waited too long: '+test
+   assert time.time()<end, ('waited too long: '+test, p.evaluate('async()=>({web, registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,state:r.active?.state,installing:r.installing?.state}))})'))
    time.sleep(.2)
  p.goto(U);until("web.left!==null");p.evaluate('web.wait=true')
- check('the link names the other pack',p.locator('.coursePick a').inner_text()=='Grade 6 · Term 1')
- p.click('.coursePick a');p.wait_for_url(U+'sample/');until('web.left===0')
- check('the way back is there',p.locator('.coursePick a').inner_text()=='Grade 5 · Term 1')
+ check('the link names the other pack',p.locator('.coursePick a[href="sample/"]').inner_text()=='Grade 6 · Term 1')
+ p.click('.coursePick a[href="sample/"]');p.wait_for_url(U+'sample/');until('web.left===0')
+ check('the way back is there',p.locator('.coursePick a[href=".././"]').inner_text()=='Grade 5 · Term 1')
  names=p.evaluate('caches.keys()');check('each pack has its own store',any(n.startswith('nile-page-') for n in names) and any(n.startswith('nile-sample-page-') for n in names),names)
  s.shutdown();s.server_close()
  p.goto(U+'sample/');check('the second pack opens without internet',p.title().endswith('Grade 6 · Term 1'))
- p.click('.coursePick a');p.wait_for_url(U);check('and the first one',p.title().endswith('Grade 5') or 'Grade 6' not in p.title(),p.title());c.close()
+ p.click('.coursePick a[href=".././"]');p.wait_for_url(U);check('and the first one',p.title().endswith('Grade 5') or 'Grade 6' not in p.title(),p.title());c.close();b.close()
 print('problems:',bad);sys.exit(bool(bad))

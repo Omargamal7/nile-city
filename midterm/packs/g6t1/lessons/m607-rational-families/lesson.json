@@ -1,0 +1,180 @@
+{
+  "order": 407,
+  "subject": "ma",
+  "title": "Number families and rational forms",
+  "label": "Number families and rational forms",
+  "source": "Grade 6 Term 1 Maths. HW required pp13–14; CW pp29,33; M p16 A Q2.3. · Source-based practice, not exam questions.",
+  "listen": "Whole numbers are 0,1,2,...; the school explicitly defines N={0,1,2,…} as natural numbers and C={1,2,3,…} as counting numbers (CW p29). Integers also include negatives. Rational numbers can be written a/b with integer a,b and b≠0. Fractions, terminating decimals, repeating decimals, and integers are rational. A number can belong to more than one family.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "sort-cards",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "sort-cards",
+      "set": {
+        "cards": [
+          "−6",
+          "0",
+          "3/4"
+        ],
+        "boxes": [
+          "Integer",
+          "Rational non-integer"
+        ],
+        "into": [
+          0,
+          0,
+          1
+        ]
+      },
+      "at": "pile",
+      "ask": "Can a negative whole-step number be rational?",
+      "choices": {
+        "g0": "Yes",
+        "g1": "No"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "sort-cards",
+      "set": {
+        "cards": [
+          "−6",
+          "0",
+          "3/4"
+        ],
+        "boxes": [
+          "Integer",
+          "Rational non-integer"
+        ],
+        "into": [
+          0,
+          0,
+          1
+        ]
+      },
+      "do": "sort",
+      "say": "Integers include negatives and zero. Three quarters is rational, not an integer. Natural numbers N include zero; counting C starts at one."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "−2.75",
+          "As a fraction"
+        ],
+        "blocks": [
+          "−275/100",
+          "−11/4"
+        ],
+        "result": ""
+      },
+      "do": "turn",
+      "say": "−2.75=−275/100=−11/4, so it is rational but not an integer."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Number families and rational forms"
+        ],
+        "blocks": [
+          "Number families"
+        ]
+      },
+      "do": "turn",
+      "say": "Whole numbers are 0,1,2,...; the school explicitly defines N={0,1,2,…} as natural numbers and C={1,2,3,…} as counting numbers (CW p29). Integers also include negatives. Rational numbers can be written a/b with integer a,b and b≠0. Fractions, terminating decimals, repeating decimals, and integers are rational. A number can belong to more than one family.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Integer / whole number"
+        ],
+        "blocks": [
+          "−4"
+        ]
+      },
+      "at": "words",
+      "ask": "Which is an integer but not a whole number?",
+      "choices": {
+        "o0": "3/4",
+        "o1": "−4",
+        "o2": "0",
+        "o3": "8"
+      },
+      "right": "o1",
+      "wrong": "−4 is an integer, but whole numbers start at zero.",
+      "then": {
+        "do": "turn",
+        "say": "−4 is an integer, but whole numbers start at zero."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "−0.6"
+        ],
+        "blocks": [
+          "−3/5"
+        ]
+      },
+      "at": "words",
+      "ask": "−0.6 in simplest fractional form?",
+      "choices": {
+        "o0": "−6/100",
+        "o1": "3/5",
+        "o2": "−3/5",
+        "o3": "−6"
+      },
+      "right": "o2",
+      "wrong": "−0.6 is −6/10 = −3/5. Keep the minus sign.",
+      "then": {
+        "do": "turn",
+        "say": "−0.6 is −6/10 = −3/5. Keep the minus sign."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which denominator is forbidden in a rational representation?",
+    "answer": [
+      [
+        "0",
+        "The denominator cannot be zero; division by zero is undefined."
+      ]
+    ],
+    "source": "Our own question based on HW required pp13–14; CW pp29,33; M p16 A Q2.3.",
+    "choices": {
+      "o0": "0",
+      "o1": "1",
+      "o2": "2",
+      "o3": "−3"
+    },
+    "right": "o0",
+    "say": "Which denominator is forbidden in a rational representation?"
+  },
+  "games": [
+    {
+      "game": "deep-blue-explorer",
+      "items": [
+        "g6t1-m607-1",
+        "g6t1-m607-2",
+        "g6t1-m607-3"
+      ],
+      "label": "Number families and rational forms"
+    }
+  ]
+}

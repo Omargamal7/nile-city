@@ -1,0 +1,167 @@
+{
+  "order": 422,
+  "subject": "ma",
+  "title": "Five-number summary and box plot",
+  "label": "Five-number summary and box plot",
+  "source": "Grade 6 Maths draft M622. HW pp49–54; CW p162,169; M pp58–60 Q2.3–5.",
+  "scene": "grade6-data-display",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "box",
+        "values": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "label": "Five-number summary",
+        "kind": 3,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "box",
+        "values": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "label": "Five-number summary",
+        "kind": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Sort the data before finding median (middle; average middle two if even). For the five-number summary: minimum, lower quartile Q1 (median of lower half), median Q2, upper quartile Q3 (median of upper half), maximum. For odd-sized sets exclude the overall median from each half: CW pp162–163 explicitly demonstrates this with 17 data points and Q1=2.5, Q2=5, Q3=7.5. Box extends Q1 to Q3, middle line Q2, whiskers to min/max as in the school's elementary diagrams. Do not teach alternate outlier-whisker convention without instruction."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "box",
+        "values": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "label": "Five-number summary",
+        "kind": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Sorted data 2,4,6,8,10,12,14,16. Min=2; Q1=(4+6)/2=5; median=(8+10)/2=9; Q3=(12+14)/2=13; max=16. Box is 5–13, central line at 9, ends 2 and 16.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "box",
+        "values": [
+          2,
+          4,
+          8,
+          10
+        ],
+        "label": "Median of 2,4,8,10",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Median of 2,4,8,10?",
+      "choices": {
+        "a": "4",
+        "b": "8",
+        "c": "6",
+        "d": "7"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "The two middle values are 4 and 8, so median=(4+8)÷2=6."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "box",
+        "values": [
+          1,
+          3,
+          5,
+          9,
+          12
+        ],
+        "label": "Five-number summary",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "For summary (1,3,5,9,12), upper quartile?",
+      "choices": {
+        "a": "3",
+        "b": "5",
+        "c": "12",
+        "d": "9"
+      },
+      "right": "d",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "Order is minimum,Q1,median,Q3,maximum; Q3 is 9."
+      }
+    }
+  ],
+  "later": {
+    "ask": "For 1,3,5,7,9,11,13,15, Q1=?",
+    "answer": [
+      [
+        "4",
+        "Lower half is 1,3,5,7; Q1=(3+5)÷2=4."
+      ]
+    ],
+    "source": "M622; HW pp49–54; CW p162,169; M pp58–60 Q2.3–5.",
+    "choices": {
+      "a": "4",
+      "b": "5",
+      "c": "6",
+      "d": "8"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "stadium-stats-studio",
+      "items": [
+        "g6t1-m622-1",
+        "g6t1-m622-2",
+        "g6t1-m622-3"
+      ],
+      "label": "Five-number summary and box plot"
+    }
+  ]
+}

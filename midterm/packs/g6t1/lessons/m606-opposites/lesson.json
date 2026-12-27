@@ -1,0 +1,153 @@
+{
+  "order": 406,
+  "subject": "ma",
+  "title": "Above zero, below zero, opposite",
+  "label": "Above zero, below zero, opposite",
+  "source": "Grade 6 Term 1 Maths. HW required pp11–12,18–19; CW p29; M p11 A Q2.5, p12 B Q2.3; R06 integers activity. · Source-based practice, not exam questions.",
+  "listen": "Zero is the reference. Positive numbers can describe heights above sea level or temperatures above freezing; negative numbers can describe below. Integers are whole-number steps including negatives and zero. Opposites have equal distance from zero on opposite sides; their sum is zero. Zero is its own opposite.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "number-line",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "number-line",
+      "set": {
+        "from": "-10",
+        "to": "10",
+        "points": [
+          "-8",
+          "8"
+        ],
+        "stops": [
+          "0"
+        ]
+      },
+      "at": "empty",
+      "ask": "At 8 m below sea level, which sign?",
+      "choices": {
+        "g0": "Minus",
+        "g1": "Plus"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "number-line",
+      "set": {
+        "from": "-10",
+        "to": "10",
+        "points": [
+          "-8",
+          "8"
+        ],
+        "stops": [
+          "0"
+        ]
+      },
+      "do": "drop",
+      "say": "Eight metres below sea level is −8. Its opposite +8 is the same distance on the other side."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Above zero, below zero, opposite"
+        ],
+        "blocks": [
+          "Reference zero"
+        ]
+      },
+      "do": "turn",
+      "say": "Zero is the reference. Positive numbers can describe heights above sea level or temperatures above freezing; negative numbers can describe below. Integers are whole-number steps including negatives and zero. Opposites have equal distance from zero on opposite sides; their sum is zero. Zero is its own opposite.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "7 below zero"
+        ],
+        "blocks": [
+          "−7"
+        ]
+      },
+      "at": "words",
+      "ask": "A temperature 7° below zero?",
+      "choices": {
+        "o0": "+7",
+        "o1": "0",
+        "o2": "−7",
+        "o3": "70"
+      },
+      "right": "o2",
+      "wrong": "Below zero has a minus sign, so 7 below is −7.",
+      "then": {
+        "do": "turn",
+        "say": "Below zero has a minus sign, so 7 below is −7."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Opposite of −13"
+        ],
+        "blocks": [
+          "13"
+        ]
+      },
+      "at": "words",
+      "ask": "Opposite of −13?",
+      "choices": {
+        "o0": "13",
+        "o1": "−13",
+        "o2": "1/13",
+        "o3": "0"
+      },
+      "right": "o0",
+      "wrong": "The opposite at the same distance on the other side of zero is +13.",
+      "then": {
+        "do": "turn",
+        "say": "The opposite at the same distance on the other side of zero is +13."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which integer is strictly between −3 and 0?",
+    "answer": [
+      [
+        "−2",
+        "−2 is strictly greater than −3 and smaller than 0; endpoints are excluded."
+      ]
+    ],
+    "source": "Our own question based on HW required pp11–12,18–19; CW p29; M p11 A Q2.5, p12 B Q2.3; R06 integers activity.",
+    "choices": {
+      "o0": "−3",
+      "o1": "0",
+      "o2": "1",
+      "o3": "−2"
+    },
+    "right": "o3",
+    "say": "Which integer is strictly between −3 and 0?"
+  },
+  "games": [
+    {
+      "game": "deep-blue-explorer",
+      "items": [
+        "g6t1-m606-1",
+        "g6t1-m606-2",
+        "g6t1-m606-3"
+      ],
+      "label": "Above zero, below zero, opposite"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "order": 303,
+  "subject": "sc",
+  "title": "Air after burning",
+  "label": "Carbon dioxide and limewater",
+  "source": "B02 physical pp7-12 exercises 78-81; originally written school-aligned practice",
+  "listen": "A burning candle consumes oxygen and produces carbon dioxide.",
+  "asks": {
+    "guess": "Does air change after burning?",
+    "try": "Expected gas change",
+    "fresh": "Limewater test result"
+  },
+  "names": {
+    "same": "Same",
+    "change": "Changes"
+  },
+  "scene": "g6sc-air-chamber",
+  "set": {
+    "g6sc-air-chamber": {
+      "mode": "after"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "lime_clear",
+      "ask": "When a candle burns, does the surrounding air stay the same?",
+      "choices": {
+        "same": "Yes, stays the same",
+        "change": "No, it changes"
+      },
+      "free": true,
+      "next": "Compare the jars"
+    },
+    {
+      "name": "explain",
+      "do": "lime_test",
+      "say": "A burning candle consumes oxygen and produces carbon dioxide. In the binder comparison, clear limewater turns milky when enough carbon dioxide reacts with it, making tiny solid calcium carbonate particles. Compare the jar after burning with the jar without a candle. A colour-change gas detector tube and chart can help measure gas amount; a gas-monitor sensor instead reports a numerical concentration. Worked: After burning, jar A's limewater turns cloudy; the comparison remains clear. Carbon dioxide increased in A.",
+      "next": "Bellows and Benban"
+    },
+    {
+      "name": "solar",
+      "set": {
+        "mode": "solar"
+      },
+      "do": "show_solar",
+      "say": "Ancient Egyptian bellows push fresh air into a furnace, providing more oxygen and helping it burn hotter. Carbon dioxide is a greenhouse gas: rising atmospheric levels contribute to warming. The solar power plant at Benban near Aswan uses sunlight to make electricity without burning fossil fuel during operation; this reduces combustion emissions.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "lime_milky",
+      "ask": "Which change is expected during candle combustion?",
+      "choices": {
+        "a": "Oxygen rises, CO₂ falls",
+        "b": "Oxygen falls, CO₂ rises",
+        "c": "Neither changes"
+      },
+      "right": "b",
+      "wrong": "Burning uses up oxygen and makes carbon dioxide."
+    },
+    {
+      "name": "fresh",
+      "at": "lime_milky",
+      "ask": "Which test result indicates carbon dioxide in the described experiment?",
+      "choices": {
+        "a": "Limewater becomes milky",
+        "b": "Salt dissolves",
+        "c": "Ice melts"
+      },
+      "right": "a",
+      "wrong": "Carbon dioxide reacts with clear limewater to turn it milky."
+    }
+  ],
+  "later": {
+    "ask": "Which book example makes electricity using sunlight directly rather than combustion?",
+    "say": "Which book example makes electricity using sunlight directly rather than combustion?",
+    "answer": [
+      [
+        "Benban solar plant.",
+        "Solar example"
+      ]
+    ],
+    "source": "B02 physical pp7-12 exercises 78-81; originally written school-aligned practice",
+    "choices": {
+      "a": "Bellows",
+      "b": "Benban solar plant",
+      "c": "Candle"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "air-chamber-detective",
+      "items": [
+        "g6t1-sc03-1",
+        "g6t1-sc03-2",
+        "g6t1-sc03-3"
+      ],
+      "label": "Air Chamber Detective"
+    }
+  ]
+}

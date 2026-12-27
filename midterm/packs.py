@@ -44,7 +44,7 @@ def load(i=None):
         q = json.loads((p / 'games' / (g + '.json')).read_text())
         if c.get('stories'): continue
         assert q.get('subject') in c['subjects'] and q.get('topic'), f'packs/{i}/games/{g}.json: "subject" (from pack.json) and "topic" are missing'
-        c['about'][g] = {'subject': q['subject'], 'topic': q['topic']}
+        c['about'][g] = {'subject': q['subject'], 'topic': q['topic'], 'title': q.get('title', q['topic'])}
     c['id'] = i; c['name'] = f"Grade {c['grade']} · Term {c['term']}"
     c['games'] = games + c.get('games', [])
     c.setdefault('first', False); c.setdefault('pair', False); c.setdefault('stories', False); c.setdefault('scripts', []); c.setdefault('sources', [])

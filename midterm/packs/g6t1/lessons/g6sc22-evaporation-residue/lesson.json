@@ -1,0 +1,111 @@
+{
+ "order": 322,
+ "subject": "sc",
+ "title": "What is left after evaporation?",
+ "label": "After evaporation",
+ "source": "Grade 6 Science School Binder (B02), Lesson 10-2, pp. 67, 69, exercise 123",
+ "listen": "Evaporating the clear liquid after aluminium reacts leaves a dull white solid that does not bubble like aluminium, supporting chemical change rather than ordinary salt recovery.",
+ "asks": {
+  "guess": "His guess on whether the clear liquid after aluminium reacts contains a new substance",
+  "use": "Result supporting the conclusion that a new substance formed",
+  "fresh": "What is recovered in ordinary saltwater evaporation"
+ },
+ "names": {
+  "yes": "Yes, a new substance with different properties can remain",
+  "no": "No, nothing is left in the clear liquid",
+  "a": "The residue has different appearance and reaction behaviour",
+  "b": "The aluminium was shiny at the start",
+  "c": "The same container was used",
+  "fa": "Pure aluminium",
+  "fb": "Dissolved salt",
+  "fc": "A new metal"
+ },
+ "games": [
+  {
+   "game": "mystery-beaker-bench",
+   "items": ["g6t1-g6sc22-1", "g6t1-g6sc22-2", "g6t1-g6sc22-3", "g6t1-g6sc22-4"],
+   "label": "What is left after evaporation?"
+  }
+ ],
+ "scene": "residue-compare",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "shiny",
+   "ask": "If a reacting aluminium piece seems to vanish, could the resulting liquid contain a new substance?",
+   "choices": {
+    "yes": "Yes, a new substance could be in the solution",
+    "no": "No, the matter vanished completely"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "show",
+   "do": "toClear",
+   "say": "In the binder's observation, aluminium pieces become smaller during their chemical reaction, leaving a clear solution."
+  },
+  {
+   "name": "go1",
+   "do": "toWhite",
+   "say": "In the virtual evaporation comparison, a white solid remains. Unlike ordinary saltwater evaporation, which simply recovers dissolved salt, this white solid does not look shiny like the starting aluminium."
+  },
+  {
+   "name": "worked",
+   "tap": {"thing": "residue", "ask": "Tap the check icon to see how the white residue behaves in the follow-up test."},
+   "do": "retest",
+   "say": "In the reported follow-up test, the white residue is not shiny and does not bubble as the original metal did. Changed appearance and behaviour are evidence that a different substance formed, helping us understand material changes and recycling.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "white",
+   "ask": "Which result supports the binder's conclusion that a new substance formed?",
+   "choices": {
+    "a": "The residue has different appearance and reaction behaviour",
+    "b": "The aluminium was shiny at the start",
+    "c": "The same container was used"
+   },
+   "right": "a",
+   "wrong": {
+    "b": "Starting shine describes the original aluminium before the reaction, not how the final residue differs from it.",
+    "c": "Using a container does not prove a chemical change; the dull white residue's changed appearance and non-bubbling behaviour provide the evidence."
+   },
+   "then": {
+    "do": "retest",
+    "say": "Because the white residue looks and behaves differently from the starting aluminium, it supports the conclusion that a new substance formed."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "clear",
+   "ask": "In the ordinary saltwater evaporation example, what is recovered?",
+   "choices": {
+    "fa": "Pure aluminium",
+    "fb": "Dissolved salt",
+    "fc": "A new metal"
+   },
+   "right": "fb",
+   "wrong": {
+    "fa": "Saltwater contains salt and water, not aluminium.",
+    "fc": "Evaporating ordinary saltwater recovers the dissolved salt that was mixed in; it does not form a new metal."
+   },
+   "then": {
+    "do": "toWhite",
+    "say": "Evaporating ordinary saltwater recovers dissolved salt, contrasting with the new white residue left after the aluminium reaction."
+   }
+  }
+ ],
+ "later": {
+  "ask": "What does the contrasting white residue tell us?",
+  "say": "What does the contrasting white residue tell us compared with the starting aluminium?",
+  "choices": {
+   "a": "The original aluminium has been regenerated unchanged",
+   "b": "It has different properties from the starting aluminium",
+   "c": "All matter vanished forever"
+  },
+  "right": "b",
+  "answer": [["It has different properties from the starting aluminium", "Meaning of the white residue"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 10-2, pp. 67, 69, exercise 123"
+ }
+}

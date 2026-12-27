@@ -34,7 +34,7 @@ function pilotHouse(){
  return `<button class="pHouse" onclick="houseOpen('home')">${houseAvatar(clubBank.wear,48)}<span>Clubhouse<small>${ready?ready+' mission'+(ready>1?'s':'')+' ready':'Missions, garden and shop'}</small></span><b>${houseCoinIcon(24)} ${clubBank.coins}</b></button>`
 }
 function pilotNotes(){
- popup('Player '+(player+1)+' · Learn Mode',`<p>Ask for the idea in his own words first. Then ask for one short Arabic phrase. These are separate skills.</p>
+ popup('Player '+(player+1)+' · Learn Mode',`<p>${openPack.subjects.ar||openPack.subjects.ss?'Ask for the idea in his own words first. Then ask for one short Arabic phrase. These are separate skills.':'Ask the learner to explain the idea in English, then try the short practice game.'}</p>
  ${openPack.pair?pairNotes():''}${Object.values(lessons).sort((a,b)=>a.order-b.order).map(lessonNotes).join('')}
  <p>First answers stay on record across replays. A later check uses new examples on another local day.</p>
  <p>${lost?'Storage unavailable. Keep this tab open.':'Use this browser, file and player to keep progress.'}</p>

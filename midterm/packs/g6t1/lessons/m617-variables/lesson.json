@@ -1,0 +1,149 @@
+{
+  "order": 417,
+  "subject": "ma",
+  "title": "What changes and what depends on it?",
+  "label": "What changes and what depends on it?",
+  "source": "Grade 6 Maths draft M617. HW required pp34–35; CW p115; M week10 pp43–45.",
+  "scene": "grade6-coordinate-grid",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "rule",
+        "values": [
+          7,
+          0,
+          4
+        ],
+        "label": "y = 7x",
+        "kind": 0,
+        "variant": "input-role"
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "rule",
+        "values": [
+          7,
+          0,
+          4
+        ],
+        "label": "y = 7x",
+        "kind": 0,
+        "variant": "input-role"
+      },
+      "do": "show",
+      "say": "The independent variable is the input you choose or change. The dependent variable is the output that responds. A pencil costs 7 EGP: choose number of pencils x, total cost y depends on x. A story may have fixed values too; the cost per pencil is constant."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "rule",
+        "values": [
+          7,
+          0,
+          4
+        ],
+        "label": "y = 7x",
+        "kind": 0,
+        "variant": "input-role"
+      },
+      "do": "show",
+      "say": "y=7x. For four pencils, x=4, y=28 EGP. In y=4x+1, x is independent, y dependent; if x=3 then y=13.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "rule",
+        "values": [
+          6,
+          2,
+          2
+        ],
+        "label": "y = 6x+2",
+        "kind": 0,
+        "variant": "input-role"
+      },
+      "ask": "In y=6x+2 which is the input?",
+      "choices": {
+        "a": "y",
+        "b": "6",
+        "c": "x",
+        "d": "2"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "x is the input; y responds. 6 and 2 are constants."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "rule",
+        "values": [
+          7,
+          0,
+          3
+        ],
+        "label": "7 flowers per bouquet",
+        "kind": 1,
+        "variant": "input-role"
+      },
+      "ask": "Florist makes bouquets of 7 flowers. Dependent variable?",
+      "choices": {
+        "a": "number of bouquets",
+        "b": "total number of flowers",
+        "c": "constant 7",
+        "d": "florist's name"
+      },
+      "right": "b",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "Total flowers depends on the number of bouquets, each containing 7."
+      }
+    }
+  ],
+  "later": {
+    "ask": "y=5x+1, x=2.",
+    "answer": [
+      [
+        "11",
+        "5×2+1=11. The +1 is added once."
+      ]
+    ],
+    "source": "M617; HW required pp34–35; CW p115; M week10 pp43–45.",
+    "choices": {
+      "a": "11",
+      "b": "7",
+      "c": "10",
+      "d": "12"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "nile-airlift",
+      "items": [
+        "g6t1-m617-1",
+        "g6t1-m617-2",
+        "g6t1-m617-3"
+      ],
+      "label": "What changes and what depends on it?"
+    }
+  ]
+}

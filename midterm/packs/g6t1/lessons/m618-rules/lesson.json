@@ -1,0 +1,149 @@
+{
+  "order": 418,
+  "subject": "ma",
+  "title": "Make a rule and fill its table",
+  "label": "Make a rule and fill its table",
+  "source": "Grade 6 Maths draft M618. HW pp35–37,39–41; CW p115; M pp44–45.",
+  "scene": "grade6-coordinate-grid",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "rule",
+        "values": [
+          4,
+          10,
+          3
+        ],
+        "label": "y = 10 + 4x",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "rule",
+        "values": [
+          4,
+          10,
+          3
+        ],
+        "label": "y = 10 + 4x",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A table holds matching inputs and outputs. A rule explains how to get every output. A fixed starting amount is added once; the rate is multiplied by the input. Check a proposed rule against more than one row."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "rule",
+        "values": [
+          4,
+          10,
+          3
+        ],
+        "label": "y = 10 + 4x",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A player already has 10 tokens and gains 4 per round: y=10+4x. x=0,1,3 correspond to y=10,14,22. For y=x−3, x values 3,5,7,9 give y=0,2,4,6.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "rule",
+        "values": [
+          3,
+          4,
+          5
+        ],
+        "label": "y = 3x+4",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "y=3x+4, x=5?",
+      "choices": {
+        "a": "15",
+        "b": "19",
+        "c": "35",
+        "d": "12"
+      },
+      "right": "b",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "3×5+4=19."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "rule",
+        "values": [
+          3,
+          2,
+          2
+        ],
+        "label": "Input 0,1,2 → 2,5,8",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "Outputs for x=0,1,2 are y=2,5,8. Rule?",
+      "choices": {
+        "a": "y=2x+3",
+        "b": "y=x+2",
+        "c": "y=3x+2",
+        "d": "y=3x"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "At x=0 output is 2; every +1 in x adds 3, so y=3x+2. Check all three rows."
+      }
+    }
+  ],
+  "later": {
+    "ask": "y=2x, y=12. What is x?",
+    "answer": [
+      [
+        "6",
+        "12÷2=6. Check 2×6=12."
+      ]
+    ],
+    "source": "M618; HW pp35–37,39–41; CW p115; M pp44–45.",
+    "choices": {
+      "a": "24",
+      "b": "10",
+      "c": "14",
+      "d": "6"
+    },
+    "right": "d"
+  },
+  "games": [
+    {
+      "game": "nile-airlift",
+      "items": [
+        "g6t1-m618-1",
+        "g6t1-m618-2",
+        "g6t1-m618-3"
+      ],
+      "label": "Make a rule and fill its table"
+    }
+  ]
+}

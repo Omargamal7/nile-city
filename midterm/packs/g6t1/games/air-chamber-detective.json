@@ -1,0 +1,195 @@
+{
+  "subject": "sc",
+  "topic": "Air, oxygen, and combustion",
+  "rules": [
+    {
+      "title": "Three things for a flame",
+      "text": "Combustion needs fuel, heat, and oxygen. Fresh air must replace used air around a flame.",
+      "source": "B02 physical pp2-4"
+    },
+    {
+      "title": "Air is a mixture",
+      "text": "About 78 parts nitrogen, 21 parts oxygen, and 1 part other gases (including CO₂ and varying water vapour).",
+      "source": "B02 physical pp5-6"
+    },
+    {
+      "title": "Air after burning",
+      "text": "Burning uses oxygen and produces carbon dioxide. Clear limewater turns milky when CO₂ reacts with it.",
+      "source": "B02 physical pp7-12"
+    }
+  ],
+  "items": [
+    {
+      "id": "g6t1-sc01-1",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "sealed_jar_out",
+      "prompt": "What is the missing condition when a candle in a sealed jar goes out with wax still left?",
+      "options": [
+        "More wax",
+        "Enough oxygen",
+        "A larger candle"
+      ],
+      "answer": 1,
+      "hint": "The wax fuel is still there. A sealed jar cannot bring in fresh oxygen.",
+      "wrongWhy": {
+        "0": "Wax is still left inside the jar — fuel is not what ran out.",
+        "2": "A larger candle still runs out of oxygen inside a sealed jar."
+      },
+      "sourceLabel": "B02 physical pp2-4 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc01-2",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "open_jar_burn",
+      "prompt": "The same candle is in an open jar. What supports the flame?",
+      "options": [
+        "Fresh air",
+        "Darkness",
+        "A sealed lid"
+      ],
+      "answer": 0,
+      "hint": "Fresh air replaces the used air and keeps supplying oxygen.",
+      "wrongWhy": {
+        "1": "Darkness does not supply oxygen for burning.",
+        "2": "A sealed lid traps used air and stops fresh oxygen from entering."
+      },
+      "sourceLabel": "B02 physical pp2-4 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc01-3",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "fire_triangle",
+      "prompt": "Which three things are needed for combustion?",
+      "options": [
+        "Air, water, salt",
+        "Fuel, oxygen, heat",
+        "Fuel, ice, nitrogen"
+      ],
+      "answer": 1,
+      "hint": "Think of wax, fresh air, and the spark or warmth that starts burning.",
+      "wrongWhy": {
+        "0": "Water and salt do not support combustion.",
+        "2": "Ice removes heat and nitrogen does not support ordinary burning."
+      },
+      "sourceLabel": "B02 physical pp2-4 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc02-1",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "gas_jar_o2",
+      "prompt": "Which jar should support combustion of a candle?",
+      "options": [
+        "Nitrogen",
+        "Carbon dioxide",
+        "Oxygen"
+      ],
+      "answer": 2,
+      "hint": "Only oxygen among these three supports ordinary burning.",
+      "wrongWhy": {
+        "0": "Nitrogen does not support ordinary burning.",
+        "1": "Carbon dioxide puts a candle flame out."
+      },
+      "sourceLabel": "B02 physical pp5-6 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc02-2",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "air_bars_mix",
+      "prompt": "Which gas makes up about one-fifth of air?",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "answer": 0,
+      "hint": "About 21 parts of every 100 in air is roughly one-fifth.",
+      "wrongWhy": {
+        "1": "Nitrogen makes up about 78 parts of every 100 — nearly four-fifths.",
+        "2": "Carbon dioxide is part of the ~1% other gases."
+      },
+      "sourceLabel": "B02 physical pp5-6 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc02-3",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "water_displace",
+      "prompt": "Gas enters an inverted water-filled jar. What happens to the water level?",
+      "options": [
+        "Rises",
+        "Falls",
+        "Always stays unchanged"
+      ],
+      "answer": 1,
+      "hint": "Gas takes up space, pushing the water downward out of the jar.",
+      "wrongWhy": {
+        "0": "Gas entering the top pushes water down rather than lifting it up.",
+        "2": "Because gas takes up space, the water level changes."
+      },
+      "sourceLabel": "B02 physical pp5-6 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc03-1",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "burn_o2_co2",
+      "prompt": "Which change is expected during candle combustion?",
+      "options": [
+        "Oxygen rises, CO₂ falls",
+        "Oxygen falls, CO₂ rises",
+        "Neither changes"
+      ],
+      "answer": 1,
+      "hint": "A burning candle consumes oxygen and produces carbon dioxide.",
+      "wrongWhy": {
+        "0": "Combustion uses up oxygen and makes carbon dioxide, not the reverse.",
+        "2": "Air composition changes when a candle burns inside a jar."
+      },
+      "sourceLabel": "B02 physical pp7-12 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc03-2",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "limewater_milky",
+      "prompt": "Which test result indicates carbon dioxide in the described experiment?",
+      "options": [
+        "Limewater becomes milky",
+        "Salt dissolves",
+        "Ice melts"
+      ],
+      "answer": 0,
+      "hint": "Carbon dioxide reacts with clear limewater to make tiny solid particles.",
+      "wrongWhy": {
+        "1": "Salt dissolving in water does not test for carbon dioxide.",
+        "2": "Ice melting shows heat transfer, not carbon dioxide."
+      },
+      "sourceLabel": "B02 physical pp7-12 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc03-3",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "benban_solar",
+      "prompt": "Which book example makes electricity using sunlight directly rather than combustion?",
+      "options": [
+        "Bellows",
+        "Benban solar plant",
+        "Candle"
+      ],
+      "answer": 1,
+      "hint": "This power plant near Aswan uses sunlight with no fuel burning during operation.",
+      "wrongWhy": {
+        "0": "Bellows push air into a furnace to help fuel burn hotter.",
+        "2": "A candle burns wax fuel in oxygen."
+      },
+      "sourceLabel": "B02 physical pp7-12 · originally written practice"
+    }
+  ],
+  "title": "Air Chamber Detective"
+}

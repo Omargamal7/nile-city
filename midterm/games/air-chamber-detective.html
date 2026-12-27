@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Air Chamber Detective | Nile City</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1720;--surface:#132634;--ink:#f8fafc;--sub:#cbd5e1;--accent:#38bdf8;--gold:#fde047;--good:#4ade80;--warn:#fb923c;--line:#334e61}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1e3a5f,var(--bg) 68%);color:var(--ink);font:15px/1.35 system-ui,Arial,sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:860px;margin:auto;padding:8px 10px 76px}
+.topbar{padding:10px 14px}.topbar h1{margin:0;font-size:19px}
+.tier-bar,.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.tier-btn,.control{background:#1b3344;border:1px solid #47687e;border-radius:12px;min-height:48px;padding:8px 12px;font-weight:750}
+.tier-btn[aria-pressed=true],.control[aria-pressed=true]{border-color:var(--good);background:#144437}
+.rule-card{padding:10px;background:#102532;border-radius:10px;margin-bottom:8px}.rule-card strong{display:block;color:var(--gold)}
+.lab-stage{background:#0f202c;border:1px solid var(--line);border-radius:16px;padding:6px;overflow:hidden}
+.lab-stage svg{display:block;width:100%;height:auto;max-height:240px;margin:auto;border-radius:10px;background:#e2e8f0}
+.question{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.q-meta strong{color:var(--gold)}
+.prompt{font-size:clamp(15px,3.8vw,19px);font-weight:800;margin:2px 0 8px;line-height:1.35}
+.choices{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:600px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.choice{min-height:48px;padding:8px 10px;border-radius:12px;border:1px solid #4e7087;background:#1d3a4e;font-weight:750;font-size:15px;text-align:center}
+.choice:hover:not(:disabled){background:#274d66}
+.choice.correct{border-color:var(--good);background:#144936}
+.choice.selected-wrong{border-color:var(--warn);background:#442718}
+.feedback{margin-top:8px;padding:8px 10px;border-radius:11px;background:#0b1d28;border-left:4px solid var(--accent)}
+.feedback.success{border-left-color:var(--good);background:#0f3326}
+.feedback.warn{border-left-color:var(--warn);background:#3a2214}
+.feedback .head{font-weight:800;margin:0}
+.feedback .explain{font-size:13px;color:#e2e8f0;margin:3px 0 0}
+.cite{font-size:11px;color:#94a3b8;margin-top:5px}
+.next,.summary button{background:#fde047;color:#0f172a;font-weight:850;border:0;border-radius:24px;padding:10px 20px;min-height:48px;margin-top:8px}
+.summary{margin-top:10px;padding:16px;background:var(--surface);border-radius:16px;border:1px solid var(--line)}
+.summary h2{margin:0;color:var(--gold)}
+.summary .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+body.club.said .choices{margin-top:6px}
+@media(max-width:420px){main{padding:6px 7px 72px}.lab-stage svg{max-height:175px}.question{padding:8px}.choice{min-height:46px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><h1>🔬 Air Chamber Detective</h1><a data-return href="#club">Back to Nile City</a></header>
+<nav class="tier-bar" aria-label="Levels">
+ <button class="tier-btn" data-tier="1">1 · Candles &amp; Oxygen</button>
+ <button class="tier-btn" data-tier="2">2 · Air Mixture &amp; Water</button>
+ <button class="tier-btn" data-tier="3">3 · Limewater &amp; Solar</button>
+</nav>
+<div class="toolbar"><button id="soundToggle" class="control" aria-pressed="true">🔊 Sound on</button></div>
+<section class="rules" aria-label="Lab notes"><div id="sourceRules"></div></section>
+<main>
+ <div class="lab-stage" id="stage" role="img" aria-label="Virtual air chamber laboratory apparatus"></div>
+ <section class="question" id="question">
+  <div class="q-meta"><span id="counter"></span><strong id="phase">Virtual Lab</strong></div>
+  <p id="prompt" class="prompt"></p>
+  <div id="choices" class="choices" role="group" aria-label="Choices"></div>
+  <div class="feedback" id="feedback" role="status" aria-live="polite">
+   <p class="head" id="message">Observe the apparatus, then choose your answer.</p>
+   <p class="explain" id="explain"></p>
+  </div>
+  <div id="cite" class="cite"></div>
+  <button id="next" class="next" type="button" hidden>Next chamber →</button>
+ </section>
+ <section id="summary" class="summary" hidden>
+  <h2>🔬 Lab round complete!</h2>
+  <p id="result"></p>
+  <div class="actions">
+   <button id="rematch" hidden>Practice missed again</button>
+   <button id="again">Play again</button>
+   <button id="nextTier">Next level</button>
+  </div>
+ </section>
+</main>
+<script>
+(()=>{
+"use strict";
+const D=clubQuestions,$=id=>document.getElementById(id),key="kids_games_v1_air-chamber-detective";
+let soundOn=club.sound;
+const ensureAudio=()=>club.audio(soundOn);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RULES=$('sourceRules');
+for(const r of (D.rules||[])){const c=document.createElement('div');c.className='rule-card';c.innerHTML=`<strong></strong><div></div><small></small>`;c.children[0].textContent=r.title;c.children[1].textContent=r.text;c.children[2].textContent=r.source||'';RULES.append(c)}
+
+// Pure SVG apparatus keyed strictly by item.sceneKey (never parses question text).
+function renderArt(sceneKey, phase){
+ // phase: 'neutral' | 'right' | 'wrong'
+ const note = phase==='right'?'✓ Observed result':phase==='wrong'?'! Re-check the apparatus':'Observe before answering';
+ const nc = phase==='right'?'#15803d':phase==='wrong'?'#c2410c':'#334155';
+ if(sceneKey==='sealed_jar_out'||sceneKey==='open_jar_burn'||sceneKey==='fire_triangle'){
+  const sealed = sceneKey==='sealed_jar_out';
+  const showFlame = sealed && phase!=='neutral' ? 0 : 1;
+  const lid = sealed ? `<rect x="172" y="186" width="136" height="8" rx="3" fill="#1e293b"/>` : '';
+  const o2w = sealed && phase!=='neutral' ? 72 : 96;
+  return `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <rect width="480" height="220" fill="#f1f5f9"/><rect y="186" width="480" height="34" fill="#c9a87c"/>
+   <path d="M180 186 L180 56 Q240 36 300 56 L300 186" fill="rgba(186,230,253,.28)" stroke="#334155" stroke-width="3"/>
+   ${lid}
+   <rect x="224" y="128" width="32" height="58" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+   <line x1="240" y1="128" x2="240" y2="116" stroke="#1e293b" stroke-width="2.5"/>
+   <path d="M240 82 C254 98 254 112 240 120 C226 112 226 98 240 82 Z" fill="#f97316" opacity="${showFlame}"/>
+   <rect x="330" y="64" width="120" height="88" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+   <text x="390" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Chamber Gauge</text>
+   <rect x="342" y="102" width="96" height="14" rx="7" fill="#e2e8f0"/>
+   <rect x="342" y="102" width="${o2w}" height="14" rx="7" fill="#0ea5e9"/>
+   <text x="390" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${sealed?'Sealed setup':'Open setup'}</text>
+   <text x="90" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${sealed?'Jar A':'Jar B'}</text>
+   <text x="90" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Wax remains</text>
+   <text x="240" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="${nc}">${note}</text>
+  </svg>`;
+ }
+ if(sceneKey==='gas_jar_o2'){
+  return `<svg viewBox="0 0 480 220" aria-hidden="true"><rect width="480" height="220" fill="#f1f5f9"/>
+  ${['Nitrogen','Carbon dioxide','Oxygen'].map((g,i)=>{const x=34+i*145;return `<g transform="translate(${x} 0)"><rect x="0" y="46" width="120" height="134" rx="18" fill="#dbeafe" stroke="#334155" stroke-width="2"/><rect x="0" y="45" width="120" height="8" rx="4" fill="#475569"/><text x="60" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">${g}</text><rect x="48" y="122" width="24" height="48" fill="#fef3c7" stroke="#d97706"/><line x1="60" y1="114" x2="60" y2="122" stroke="#334155" stroke-width="2"/>${phase!=='neutral'&&i===2?'<path d="M60 78 Q82 108 60 114 Q38 108 60 78" fill="#f97316"/>':''}</g>`}).join('')}
+  <text x="240" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="${nc}">${phase==='neutral'?'Three different gases':'Only oxygen supports the candle flame'}</text></svg>`;
+ }
+ if(sceneKey==='burn_o2_co2'){
+  return `<svg viewBox="0 0 480 220" aria-hidden="true"><rect width="480" height="220" fill="#f1f5f9"/>
+  ${['Oxygen','Carbon dioxide'].map((g,i)=>{const x=30+i*230;return `<g transform="translate(${x} 0)"><rect x="0" y="28" width="194" height="160" rx="14" fill="#fff" stroke="#94a3b8"/><text x="97" y="52" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">${g}</text><text x="18" y="88" fill="#475569" font-size="12">Before</text><rect x="18" y="96" width="${i?22:154}" height="16" rx="5" fill="#0ea5e9"/><text x="18" y="140" fill="#475569" font-size="12">After</text>${phase==='neutral'?'<text x="92" y="166" text-anchor="middle" fill="#475569" font-size="16">?</text>':`<rect x="18" y="148" width="${i?94:84}" height="16" rx="5" fill="#f59e0b"/>`}</g>`}).join('')}
+  <text x="240" y="207" text-anchor="middle" font-size="12" fill="${nc}">Qualitative comparison · not to scale</text></svg>`;
+ }
+ if(sceneKey==='air_bars_mix'||sceneKey==='water_displace'){
+  if(sceneKey==='water_displace'){
+   const wy = phase==='neutral'?80:118;
+   const wh = 162 - wy;
+   return `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="480" height="220" fill="#f1f5f9"/>
+    <rect x="70" y="128" width="340" height="62" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+    <path d="M185 162 L185 44 L295 44 L295 162" fill="#fff" stroke="#334155" stroke-width="3"/>
+    <rect x="188" y="${wy}" width="104" height="${wh}" fill="#38bdf8" opacity=".85"/>
+    <path d="M100 176 Q145 176 196 158" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+    <text x="240" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Inverted Water Jar</text>
+    <text x="240" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="${nc}">${note}</text>
+   </svg>`;
+  }
+  const n2w = phase==='neutral'?0:117;
+  const o2w = phase==='neutral'?0:31.5;
+  return `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <rect width="480" height="220" fill="#f1f5f9"/>
+   <rect x="36" y="36" width="236" height="148" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+   <text x="154" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Gas Comparison Bars</text>
+   <text x="52" y="92" font-size="12" font-weight="700" fill="#334155">${phase==='neutral'?'Gas A':'Nitrogen'}</text>
+   <rect x="102" y="79" width="150" height="16" rx="6" fill="#e2e8f0"/><rect x="102" y="79" width="${n2w}" height="16" rx="6" fill="#64748b"/>
+   <text x="52" y="128" font-size="12" font-weight="700" fill="#0369a1">${phase==='neutral'?'Gas B':'Oxygen'}</text>
+   <rect x="102" y="115" width="150" height="16" rx="6" fill="#e2e8f0"/><rect x="102" y="115" width="${o2w}" height="16" rx="6" fill="#0ea5e9"/>
+   <text x="52" y="164" font-size="12" font-weight="700" fill="#b45309">Other</text>
+   <rect x="102" y="151" width="150" height="16" rx="6" fill="#e2e8f0"/><rect x="102" y="151" width="${phase==='neutral'?0:1.5}" height="16" rx="4" fill="#f59e0b"/>
+   <path d="M320 174 L320 56 Q375 38 430 56 L430 174 Z" fill="rgba(186,230,253,.28)" stroke="#334155" stroke-width="2.5"/>
+   <rect x="364" y="126" width="22" height="48" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+   <path d="M375 94 C385 106 385 118 375 124 C365 118 365 106 375 94 Z" fill="#f97316" opacity="${phase==='neutral'?0.6:phase==='right'?1:0.15}"/>
+   <text x="240" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="${nc}">${note}</text>
+  </svg>`;
+ }
+ // After burning / limewater / Benban solar
+ const limeFill = phase!=='neutral'&&sceneKey==='limewater_milky' ? '#cbd5e1' : '#7dd3fc';
+ return `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="480" height="220" fill="#f1f5f9"/>
+  <rect x="38" y="34" width="186" height="148" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="131" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${sceneKey==='benban_solar'?'Furnace + Bellows':'Test Sample'}</text>
+  <rect x="86" y="76" width="90" height="72" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="90" y="108" width="82" height="36" fill="${sceneKey==='benban_solar'?'#fb923c':limeFill}"/>
+  <rect x="256" y="34" width="186" height="148" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="349" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${sceneKey==='benban_solar'?'Solar Panels':'Control Sample'}</text>
+  ${sceneKey==='benban_solar'
+   ? `<polygon points="286,144 322,94 408,94 374,144" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/><circle cx="406" cy="70" r="14" fill="#facc15"/>`
+   : `<rect x="304" y="76" width="90" height="72" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="308" y="108" width="82" height="36" fill="#7dd3fc"/>`}
+  <text x="240" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="${nc}">${note}</text>
+ </svg>`;
+}
+
+let tier=1,queue=[],idx=0,item=null,score=0,marks=[],missed=new Set(),locked=false,firstMiss=false,isRematch=false;
+const byTier=t=>D.items.filter(x=>x.tier===t);
+function status(){club.status({level:tier,n:idx,total:queue.length,score,marks});$('counter').textContent=`Chamber ${idx+1} / ${queue.length}`}
+function setFeedback(msg,detail,mode){$('feedback').className='feedback '+(mode||'');$('message').textContent=msg;$('explain').textContent=detail||''}
+function startRound(items,rematch=false){
+ isRematch=rematch;queue=club.part?items:items.slice();idx=0;score=0;marks=queue.map(()=>null);missed=new Set();
+ $('summary').hidden=true;$('question').hidden=false;$('stage').hidden=false;
+ drawQuestion();
+}
+function drawQuestion(){
+ item=queue[idx];locked=false;firstMiss=false;$('next').hidden=true;
+ $('stage').innerHTML=renderArt(item.sceneKey,'neutral');
+ $('prompt').textContent=item.prompt;$('cite').textContent=item.sourceLabel||'';
+ $('phase').textContent=`Level ${tier} · Virtual Lab`;
+ const box=$('choices');box.replaceChildren();
+ const entries=shuffle(item.options.map((t,i)=>[i,t]));
+ let rights=[],wrongs=[];
+ for(const [origIdx,text] of entries){
+  const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=text;
+  b.onclick=()=>pick(origIdx,b);box.append(b);
+  if(origIdx===item.answer)rights.push(b);else wrongs.push(b);
+ }
+ setFeedback('Observe the apparatus, then choose your answer.','','');
+ status();
+ club.ask(item.id,{right:rights,wrong:wrongs,see:[$('stage'),$('prompt')]});
+}
+function pick(origIdx,btn){
+ if(locked)return;ensureAudio();
+ if(origIdx===item.answer){
+  locked=true;btn.classList.add('correct');club.sfx('right');
+  $('stage').innerHTML=renderArt(item.sceneKey,'right');
+  if(!firstMiss){score++;marks[idx]='yes';}
+  setFeedback('Spot on!',item.hint,'success');
+  status();
+  club.answer(!firstMiss);
+  $('next').hidden=false;club.ready($('next'),$('feedback'));
+ }else{
+  firstMiss=true;missed.add(item);marks[idx]='no';btn.classList.add('selected-wrong');btn.disabled=true;
+  club.sfx('wrong');
+  $('stage').innerHTML=renderArt(item.sceneKey,'wrong');
+  const why=(item.wrongWhy&&item.wrongWhy[String(origIdx)])||item.hint;
+  setFeedback('Not quite — check the evidence.',why,'warn');
+  status();
+  club.answer(false);
+  const all=[...$('choices').querySelectorAll('button')];
+  club.step({right:all.filter(x=>!x.disabled&&x.textContent===item.options[item.answer]),wrong:all.filter(x=>!x.disabled&&x.textContent!==item.options[item.answer]),see:[$('stage'),$('prompt')]});
+ }
+}
+$('next').onclick=()=>{idx++;if(idx>=queue.length){$('question').hidden=true;$('stage').hidden=true;$('summary').hidden=false;$('result').textContent=`You solved ${score} of ${queue.length} chambers on the first try.`;$('rematch').hidden=missed.size===0;$('nextTier').hidden=!!club.part||tier>=3;club.end($('summary'),{right:score,total:queue.length});club.sfx('win');}else drawQuestion()};
+$('rematch').onclick=()=>startRound([...missed],true);
+$('again').onclick=()=>startRound(club.part?club.pick(D.items,byTier(tier)):byTier(tier));
+$('nextTier').onclick=()=>{tier=Math.min(3,tier+1);document.querySelectorAll('.tier-btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tier===tier)));startRound(byTier(tier))};
+document.querySelectorAll('.tier-btn').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.tier===1));b.onclick=()=>{tier=+b.dataset.tier;document.querySelectorAll('.tier-btn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));startRound(byTier(tier))}});
+club.bar({levels:'.tier-bar',tools:'.toolbar',rules:'.rules',rulesTitle:'Air Chamber Notes',gone:['.topbar']});
+startRound(club.pick(D.items,byTier(1)));
+})();
+</script>
+</body>
+</html>

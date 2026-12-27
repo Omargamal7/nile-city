@@ -37,6 +37,9 @@ jobs:
         run: |
           cp Nile-City-Two-Lessons.html midterm/build/
           python3 -u midterm/qa/accounttest.py
+      - name: Test Grade 6 lessons, games and profile separation
+        timeout-minutes: 20
+        run: python3 -u midterm/qa/g6test.py
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'

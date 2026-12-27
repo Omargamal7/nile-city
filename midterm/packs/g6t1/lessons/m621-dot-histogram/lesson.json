@@ -1,0 +1,161 @@
+{
+  "order": 421,
+  "subject": "ma",
+  "title": "Dot plots and histograms",
+  "label": "Dot plots and histograms",
+  "source": "Grade 6 Maths draft M621. HW pp44–48,54; CW pp139,169; M p54 B Q2.1–3, p55 C Q2.1–3 (graph pack exact links).",
+  "scene": "grade6-data-display",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "dots",
+        "values": [
+          2,
+          2,
+          3,
+          4,
+          4,
+          4
+        ],
+        "label": "Six observations",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "dots",
+        "values": [
+          2,
+          2,
+          3,
+          4,
+          4,
+          4
+        ],
+        "label": "Six observations",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A dot plot uses one dot per observation at its exact numerical value. A histogram groups measured numbers into non-overlapping intervals; adjacent interval bars touch. Count every dot or add frequencies to find total observations. A bar graph uses separated categories, not grouped numerical intervals. Use a clear scale and intervals such as 0≤x<10 and 10≤x<20 so boundary values are counted once."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "dots",
+        "values": [
+          2,
+          2,
+          3,
+          4,
+          4,
+          4
+        ],
+        "label": "Six observations",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Dot plot values 2,2,3,4,4,4 shows two dots above 2, one above 3, three above 4; six observations. Histogram counts: 0–<10: 3; 10–<20: 7; 20–<30: 5. Total=15, most frequent interval 10–<20.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "dots",
+        "values": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4
+        ],
+        "label": "2 dots at 1, 3 at 2, 1 at 4",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "2 dots at 1, 3 at 2, 1 at 4. Total?",
+      "choices": {
+        "a": "3",
+        "b": "4",
+        "c": "6",
+        "d": "7"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "2+3+1=6 dots, one per observation."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "hist",
+        "values": [
+          3,
+          7,
+          5
+        ],
+        "label": "Intervals 0–<10,10–<20,20–<30",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "Intervals 0–<10,10–<20,20–<30 with touching bars:",
+      "choices": {
+        "a": "pie chart",
+        "b": "histogram",
+        "c": "line graph",
+        "d": "category bar graph"
+      },
+      "right": "b",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "A histogram groups numbers into non-overlapping intervals; adjoining bars touch."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Frequencies 4,9,6. Most frequent interval is",
+    "answer": [
+      [
+        "second",
+        "The second interval has 9, larger than 4 or 6."
+      ]
+    ],
+    "source": "M621; HW pp44–48,54; CW pp139,169; M p54 B Q2.1–3, p55 C Q2.1–3 (graph pack exact links).",
+    "choices": {
+      "a": "first",
+      "b": "third",
+      "c": "all",
+      "d": "second"
+    },
+    "right": "d"
+  },
+  "games": [
+    {
+      "game": "stadium-stats-studio",
+      "items": [
+        "g6t1-m621-1",
+        "g6t1-m621-2",
+        "g6t1-m621-3"
+      ],
+      "label": "Dot plots and histograms"
+    }
+  ]
+}

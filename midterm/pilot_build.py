@@ -67,6 +67,8 @@ def scene_lesson(p):
    if f in s:
     t='ask' if f=='tap' else 'say';s[f][t]=key(N+f.capitalize(),s[f][t])
  if 'later' in o:
+  if 'choices' in o['later']:
+   opt=o['later']['choices'];assert isinstance(opt,dict) and 2<=len(opt)<=5 and o['later'].get('right') in opt and len(set(opt.values()))==len(opt),(p.name,'invalid later MCQ')
   o['later']['say']=key('Later',o['later'].get('say',o['later']['ask']))
   o['later']['answer']=[{'text':t,'part':part,'key':key('Later'+'ABCDEF'[n],t)} for n,(t,part) in enumerate(o['later']['answer'])]
  return "sceneLesson({id:'"+i+"',..."+text(o)+'})',lines

@@ -1,0 +1,114 @@
+{
+ "order": 312,
+ "subject": "sc",
+ "title": "Sunlight and starch",
+ "label": "Sunlight and starch",
+ "source": "Grade 6 Science School Binder (B02), Lesson 5-1, pp. 37–39, exercises 100–102",
+ "listen": "Green plants make food by photosynthesis using light energy, water and carbon dioxide; iodine turns blue-black where starch is present.",
+ "asks": {
+  "guess": "His guess on covered vs exposed leaf starch",
+  "use": "Observation supporting sunlight's role in starch production",
+  "fresh": "Material blocking light in the leaf comparison"
+ },
+ "names": {
+  "same": "Yes, both parts show the same starch result",
+  "diff": "No, the exposed and covered parts differ",
+  "a": "Only light-exposed part turns blue-black",
+  "b": "Both parts disappear",
+  "c": "Only covered part turns blue-black",
+  "fa": "Transparent window",
+  "fb": "Aluminium foil",
+  "fc": "Clear water"
+ },
+ "games": [
+  {
+   "game": "greenhouse-architect",
+   "items": ["g6t1-g6sc12-1", "g6t1-g6sc12-2", "g6t1-g6sc12-3", "g6t1-g6sc12-4"],
+   "label": "Sunlight and starch"
+  }
+ ],
+ "scene": "leaf-starch",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "shielded",
+   "ask": "Will the part of a leaf covered from light show the same starch result as the exposed part?",
+   "choices": {
+    "same": "Yes, both parts show the same result",
+    "diff": "No, the two parts show different results"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "show",
+   "tap": {"thing": "sun", "ask": "Tap the sun lamp to shine light on the half-covered leaf."},
+   "do": "shine",
+   "say": "Green plants make food by photosynthesis: they use light energy, water and carbon dioxide, making sugars and releasing oxygen. Some food is stored as starch."
+  },
+  {
+   "name": "go1",
+   "do": "prepare",
+   "say": "In the school comparison, one leaf gets the same water while part receives light and another part is blocked with aluminium foil. All preparation involving heat, ethanol or chemicals is only simulated here."
+  },
+  {
+   "name": "worked",
+   "tap": {"thing": "dropper", "ask": "Tap the dropper to run the simulated iodine test."},
+   "do": "iodine",
+   "say": "Blue-black indicates starch is present, while yellow or brown indicates starch was not detected. The exposed part turns blue-black and the covered part stays yellow-brown, supporting the light requirement.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "prepped",
+   "ask": "Which observation supports sunlight's role in starch production?",
+   "choices": {
+    "a": "Only light-exposed part turns blue-black",
+    "b": "Both parts disappear",
+    "c": "Only covered part turns blue-black"
+   },
+   "right": "a",
+   "wrong": {
+    "b": "The leaf stays intact during the simulated iodine test; iodine changes colour to show whether starch was detected.",
+    "c": "The covered part was blocked from light, so it stays yellow or brown while the light-exposed part makes starch."
+   },
+   "oops": {"b": "oopsGone", "c": "oopsDark"},
+   "then": {
+    "do": "iodine",
+    "say": "Only the light-exposed part turns blue-black, while the shaded side stays yellow-brown."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "fresh",
+   "ask": "Which material blocks light in the described activity?",
+   "choices": {
+    "fa": "Transparent window",
+    "fb": "Aluminium foil",
+    "fc": "Clear water"
+   },
+   "right": "fb",
+   "wrong": {
+    "fa": "Light passes right through a transparent window, so it would not block light from that part of the leaf.",
+    "fc": "Clear water lets light pass through; the school comparison covers part of the leaf with aluminium foil."
+   },
+   "oops": {"fa": "oopsClear", "fc": "oopsClear"},
+   "then": {
+    "do": "cover",
+    "say": "Aluminium foil blocks light from the covered half so light is the main changed condition."
+   }
+  }
+ ],
+ "later": {
+  "ask": "What does blue-black after iodine indicate?",
+  "say": "What does blue-black after iodine indicate?",
+  "choices": {
+   "a": "Oxygen",
+   "b": "Starch",
+   "c": "Salt"
+  },
+  "right": "b",
+  "answer": [["Starch", "Iodine result"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 5-1, pp. 37–39, exercises 100–102"
+ }
+}

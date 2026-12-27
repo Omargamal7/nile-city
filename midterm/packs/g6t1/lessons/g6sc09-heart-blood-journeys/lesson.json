@@ -1,0 +1,110 @@
+{
+  "order": 309,
+  "subject": "sc",
+  "title": "Heart and blood: two linked journeys",
+  "label": "Pulmonary and systemic",
+  "source": "B02 physical pp27-30 exercises 93-95; originally written school-aligned practice",
+  "listen": "The heart pumps blood continuously through two connected circuits.",
+  "asks": {
+    "guess": "One trip and stop?",
+    "try": "Heart and lungs circuit",
+    "fresh": "Heart during exercise"
+  },
+  "names": {
+    "stop": "Stops",
+    "loop": "Loops continuously"
+  },
+  "scene": "g6sc-body-relay",
+  "set": {
+    "g6sc-body-relay": {
+      "mode": "heart"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "heart_both",
+      "ask": "Does blood make one trip from the heart and then stop?",
+      "choices": {
+        "stop": "Yes, then stops",
+        "loop": "No, it loops continuously"
+      },
+      "free": true,
+      "next": "Trace pulmonary loop"
+    },
+    {
+      "name": "pulm",
+      "tap": {
+        "thing": "heart",
+        "ask": "Tap the heart to trace the lung circuit."
+      },
+      "do": "pump_pulmonary",
+      "say": "The circulatory system contains the heart, blood and blood vessels. The muscular heart pumps continuously. The blood delivers oxygen and nutrients to cells and collects carbon dioxide and other wastes. In pulmonary (lung) circulation, oxygen-poor blood from the right ventricle goes to the lungs. It loses carbon dioxide, takes up oxygen and returns to the left atrium.",
+      "next": "Trace body loop"
+    },
+    {
+      "name": "sys",
+      "do": "pump_systemic",
+      "say": "In systemic (body) circulation, oxygen-rich blood leaves the left ventricle for the body, then oxygen-poor blood returns to the right atrium. These circuits connect. Blood is never literally blue; red/blue in diagrams distinguish relative oxygen levels. Worked: Blood returns from working muscles carrying more carbon dioxide. It must pass through the lungs to exchange gases before the heart sends oxygen-rich blood out again.",
+      "next": "Exercise pulse"
+    },
+    {
+      "name": "exer",
+      "do": "pump_exercise",
+      "say": "Pulse is the rate of heartbeats per minute; when muscles work harder, the heart generally beats faster to deliver more blood.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "heart_pulmonary",
+      "ask": "Which circulation runs between heart and lungs?",
+      "choices": {
+        "a": "Systemic",
+        "b": "Pulmonary",
+        "c": "Digestive"
+      },
+      "right": "b",
+      "wrong": "Pulmonary means lung circulation (heart to lungs and back)."
+    },
+    {
+      "name": "fresh",
+      "at": "heart_exercise",
+      "ask": "During exercise, the heart usually pumps:",
+      "choices": {
+        "a": "Faster",
+        "b": "Never at all",
+        "c": "Only once"
+      },
+      "right": "a",
+      "wrong": "Working muscles need more blood and oxygen, so the heart beats faster."
+    }
+  ],
+  "later": {
+    "ask": "Blood that leaves the left ventricle enters which circuit?",
+    "say": "Blood that leaves the left ventricle enters which circuit?",
+    "answer": [
+      [
+        "Body circulation.",
+        "Systemic circuit"
+      ]
+    ],
+    "source": "B02 physical pp27-30 exercises 93-95; originally written school-aligned practice",
+    "choices": {
+      "a": "Body circulation",
+      "b": "Food pipe",
+      "c": "Urinary tube"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "body-relay-clinic",
+      "items": [
+        "g6t1-sc09-1",
+        "g6t1-sc09-2",
+        "g6t1-sc09-3"
+      ],
+      "label": "Body Relay Clinic"
+    }
+  ]
+}

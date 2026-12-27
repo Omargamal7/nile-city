@@ -1,0 +1,487 @@
+{
+  "slug": "machine-maker",
+  "subject": "ma",
+  "topic": "Expressions, substitution and equivalence",
+  "tiers": {
+    "1": "First mission",
+    "2": "Build skill",
+    "3": "Challenge"
+  },
+  "rules": [
+    {
+      "title": "Try an answer",
+      "text": "Tap a control, see what it does, and read why. There is no penalty or timer."
+    }
+  ],
+  "items": [
+    {
+      "prompt": "Coefficient of y in 8y−2?",
+      "options": [
+        "−2",
+        "8",
+        "y",
+        "1"
+      ],
+      "answer": 1,
+      "hint": "8 multiplies y. −2 is the constant term.",
+      "id": "g6t1-m610-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required pp20–21; CW p45; NOV p1 Q3(b); M week6 supplementary, week7.",
+      "visual": {
+        "lesson": 610,
+        "round": 1,
+        "input": "8y − 2",
+        "mode": "parts",
+        "given": [
+          "8y",
+          "−2"
+        ],
+        "values": [
+          "−2",
+          "8",
+          "y",
+          "1"
+        ]
+      }
+    },
+    {
+      "prompt": "Which is an equation?",
+      "options": [
+        "3x",
+        "4x+3",
+        "x=6",
+        "x<6"
+      ],
+      "answer": 2,
+      "hint": "An equation contains an equality sign; x = 6 makes a claim.",
+      "id": "g6t1-m610-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required pp20–21; CW p45; NOV p1 Q3(b); M week6 supplementary, week7.",
+      "visual": {
+        "lesson": 610,
+        "round": 2,
+        "input": "Choose an equation",
+        "mode": "classify",
+        "given": [],
+        "values": [
+          "3x",
+          "4x+3",
+          "x=6",
+          "x<6"
+        ]
+      }
+    },
+    {
+      "prompt": "Which is like 7a?",
+      "options": [
+        "−3a",
+        "7b",
+        "7a²",
+        "7"
+      ],
+      "answer": 0,
+      "hint": "−3a has the same variable and power as 7a; its coefficient differs.",
+      "id": "g6t1-m610-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required pp20–21; CW p45; NOV p1 Q3(b); M week6 supplementary, week7.",
+      "visual": {
+        "lesson": 610,
+        "round": 3,
+        "input": "Like 7a",
+        "mode": "match",
+        "given": [
+          "7a"
+        ],
+        "values": [
+          "−3a",
+          "7b",
+          "7a²",
+          "7"
+        ]
+      }
+    },
+    {
+      "prompt": "Seven less than n?",
+      "options": [
+        "7−n",
+        "7n",
+        "n−7",
+        "n+7"
+      ],
+      "answer": 2,
+      "hint": "Start with n, then subtract 7. Order matters.",
+      "id": "g6t1-m611-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp20,22–24,65–66; CW p53; NOV p2 Q4–5; M p32 and p34.",
+      "visual": {
+        "lesson": 611,
+        "round": 1,
+        "input": "7 less than n",
+        "mode": "translate",
+        "given": [
+          "Start n",
+          "Take away 7"
+        ],
+        "values": [
+          "7−n",
+          "7n",
+          "n−7",
+          "n+7"
+        ]
+      }
+    },
+    {
+      "prompt": "20 pounds to start; 6 pounds per day for d days?",
+      "options": [
+        "26d",
+        "20+6d",
+        "20d+6",
+        "6(d+20)"
+      ],
+      "answer": 1,
+      "hint": "20 is the fixed starting amount, plus 6 for each day: 20+6d.",
+      "id": "g6t1-m611-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp20,22–24,65–66; CW p53; NOV p2 Q4–5; M p32 and p34.",
+      "visual": {
+        "lesson": 611,
+        "round": 2,
+        "input": "20 + daily savings",
+        "mode": "translate",
+        "given": [
+          "Start 20",
+          "+ 6 each day"
+        ],
+        "values": [
+          "26d",
+          "20+6d",
+          "20d+6",
+          "6(d+20)"
+        ]
+      }
+    },
+    {
+      "prompt": "\"Three times the sum of a and 2\"?",
+      "options": [
+        "3a+2",
+        "a+6",
+        "3+a+2",
+        "3(a+2)"
+      ],
+      "answer": 3,
+      "hint": "Multiply the whole sum, including a and 2, by 3.",
+      "id": "g6t1-m611-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp20,22–24,65–66; CW p53; NOV p2 Q4–5; M p32 and p34.",
+      "visual": {
+        "lesson": 611,
+        "round": 3,
+        "input": "3 times a sum",
+        "mode": "translate",
+        "given": [
+          "a + 2",
+          "× 3"
+        ],
+        "values": [
+          "3a+2",
+          "a+6",
+          "3+a+2",
+          "3(a+2)"
+        ]
+      }
+    },
+    {
+      "prompt": "4x+3 when x=2?",
+      "options": [
+        "14",
+        "9",
+        "11",
+        "20"
+      ],
+      "answer": 2,
+      "hint": "Replace x by 2: 4×2+3=8+3=11.",
+      "id": "g6t1-m612-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp25–26; NOV p1 Q1; CW pp68–69; M p32–34.",
+      "visual": {
+        "lesson": 612,
+        "round": 1,
+        "input": "4x + 3; x = 2",
+        "mode": "calculate",
+        "given": [
+          "x=2",
+          "4×2 + 3",
+          "8+3"
+        ],
+        "values": [
+          14,
+          9,
+          11,
+          20
+        ]
+      }
+    },
+    {
+      "prompt": "a²+1 when a=3?",
+      "options": [
+        "10",
+        "7",
+        "16",
+        "12"
+      ],
+      "answer": 0,
+      "hint": "Replace a by 3: 3×3+1=9+1=10.",
+      "id": "g6t1-m612-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp25–26; NOV p1 Q1; CW pp68–69; M p32–34.",
+      "visual": {
+        "lesson": 612,
+        "round": 2,
+        "input": "a² + 1; a = 3",
+        "mode": "calculate",
+        "given": [
+          "a=3",
+          "3×3 + 1",
+          "9+1"
+        ],
+        "values": [
+          10,
+          7,
+          16,
+          12
+        ]
+      }
+    },
+    {
+      "prompt": "2t−5 when t=0?",
+      "options": [
+        "5",
+        "−5",
+        "0",
+        "2"
+      ],
+      "answer": 1,
+      "hint": "Replace t by 0: 2×0−5=−5.",
+      "id": "g6t1-m612-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp25–26; NOV p1 Q1; CW pp68–69; M p32–34.",
+      "visual": {
+        "lesson": 612,
+        "round": 3,
+        "input": "2t − 5; t = 0",
+        "mode": "calculate",
+        "given": [
+          "t=0",
+          "2×0 − 5",
+          "0−5"
+        ],
+        "values": [
+          5,
+          -5,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "prompt": "4³=?",
+      "options": [
+        "12",
+        "64",
+        "81",
+        "16"
+      ],
+      "answer": 1,
+      "hint": "4³=4×4×4=64, not 4×3.",
+      "id": "g6t1-m613-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp25–26,70–71,76; CW pp66–69; NOV p1 Q2/Q3(c); M p27 A Q2.3, p29 C Q2.3.",
+      "visual": {
+        "lesson": 613,
+        "round": 1,
+        "input": "4³",
+        "mode": "calculate",
+        "given": [
+          "Base 4",
+          "4×4×4",
+          "16×4"
+        ],
+        "values": [
+          12,
+          64,
+          81,
+          16
+        ]
+      }
+    },
+    {
+      "prompt": "3+2×5²=?",
+      "options": [
+        "125",
+        "103",
+        "53",
+        "100"
+      ],
+      "answer": 2,
+      "hint": "Power first: 5²=25. Multiply by 2, then add 3: 53.",
+      "id": "g6t1-m613-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp25–26,70–71,76; CW pp66–69; NOV p1 Q2/Q3(c); M p27 A Q2.3, p29 C Q2.3.",
+      "visual": {
+        "lesson": 613,
+        "round": 2,
+        "input": "3 + 2 × 5²",
+        "mode": "calculate",
+        "given": [
+          "3+2×5²",
+          "3+2×25",
+          "3+50"
+        ],
+        "values": [
+          125,
+          103,
+          53,
+          100
+        ]
+      }
+    },
+    {
+      "prompt": "36÷6×3=?",
+      "options": [
+        "2",
+        "6",
+        "108",
+        "18"
+      ],
+      "answer": 3,
+      "hint": "Divide and multiply left to right: 36÷6=6; 6×3=18.",
+      "id": "g6t1-m613-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp25–26,70–71,76; CW pp66–69; NOV p1 Q2/Q3(c); M p27 A Q2.3, p29 C Q2.3.",
+      "visual": {
+        "lesson": 613,
+        "round": 3,
+        "input": "36 ÷ 6 × 3",
+        "mode": "calculate",
+        "given": [
+          "36÷6×3",
+          "6×3",
+          "18"
+        ],
+        "values": [
+          2,
+          6,
+          108,
+          18
+        ]
+      }
+    },
+    {
+      "prompt": "Simplify 5x+2+3x.",
+      "options": [
+        "10x",
+        "8x+2",
+        "8x²",
+        "2x+2"
+      ],
+      "answer": 1,
+      "hint": "Combine 5x and 3x; the constant 2 stays separate.",
+      "id": "g6t1-m614-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW p27,77; CW p81; M p32 A Q2.3, p33 B Q2.5.",
+      "visual": {
+        "lesson": 614,
+        "round": 1,
+        "input": "5x + 2 + 3x",
+        "mode": "combine",
+        "given": [
+          "5x",
+          "2",
+          "+3x"
+        ],
+        "values": [
+          "10x",
+          "8x+2",
+          "8x²",
+          "2x+2"
+        ]
+      }
+    },
+    {
+      "prompt": "Expand 3(y−4).",
+      "options": [
+        "3y−4",
+        "y−12",
+        "3y−12",
+        "3y+12"
+      ],
+      "answer": 2,
+      "hint": "Multiply y and −4 by 3: 3y−12.",
+      "id": "g6t1-m614-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW p27,77; CW p81; M p32 A Q2.3, p33 B Q2.5.",
+      "visual": {
+        "lesson": 614,
+        "round": 2,
+        "input": "3(y − 4)",
+        "mode": "distribute",
+        "given": [
+          "3",
+          "(y−4)"
+        ],
+        "values": [
+          "3y−4",
+          "y−12",
+          "3y−12",
+          "3y+12"
+        ]
+      }
+    },
+    {
+      "prompt": "Are 2(x+5) and 2x+10 equivalent?",
+      "options": [
+        "Yes",
+        "Only at x=0",
+        "No",
+        "Only when x=5"
+      ],
+      "answer": 0,
+      "hint": "2(x+5)=2x+10 for every x, not merely one value.",
+      "id": "g6t1-m614-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW p27,77; CW p81; M p32 A Q2.3, p33 B Q2.5.",
+      "visual": {
+        "lesson": 614,
+        "round": 3,
+        "input": "2(x + 5) versus 2x + 10",
+        "mode": "equiv",
+        "given": [
+          "2(x+5)",
+          "2x+10"
+        ],
+        "values": [
+          "Yes",
+          "Only at x=0",
+          "No",
+          "Only when x=5"
+        ]
+      }
+    }
+  ],
+  "title": "Machine Maker"
+}

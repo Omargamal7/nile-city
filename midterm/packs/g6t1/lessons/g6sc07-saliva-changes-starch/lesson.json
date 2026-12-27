@@ -1,0 +1,98 @@
+{
+  "order": 307,
+  "subject": "sc",
+  "title": "Saliva changes starch",
+  "label": "Virtual iodine test",
+  "source": "B02 physical p23 exercises 88-89; R01 physical p1; originally written school-aligned practice",
+  "listen": "Saliva helps break complex starch into simpler sugars.",
+  "asks": {
+    "guess": "Does digestion start in the mouth?",
+    "try": "Yellow-brown result",
+    "fresh": "Complex substance"
+  },
+  "names": {
+    "only": "Only chewing",
+    "starts": "Digestion starts"
+  },
+  "scene": "g6sc-gut-journey",
+  "set": {
+    "g6sc-gut-journey": {
+      "mode": "saliva"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "saliva_ready",
+      "ask": "Does chewing only make food smaller, or does digestion already begin in the mouth?",
+      "choices": {
+        "only": "Only makes pieces smaller",
+        "starts": "Digestion already begins"
+      },
+      "free": true,
+      "next": "Run virtual test"
+    },
+    {
+      "name": "explain",
+      "tap": {
+        "thing": "dropper",
+        "ask": "Tap to add virtual iodine to both tubes."
+      },
+      "do": "add_iodine_both",
+      "say": "Saliva is watery liquid in the mouth, a digestive juice. Besides wetting food, it helps break complex starch into simpler sugars. This is important because the body can use and absorb smaller food molecules after digestion. The official separate activity compares starch in two equal samples, one exposed to saliva and one to water; they are observed after a warm-water stage. Iodine is a starch indicator: blue-black means starch remains. In the activity the saliva-treated sample stays yellow-brown, while the water-treated sample turns dark blue/black; the school concludes that saliva helped break down most starch. This demonstration stays virtual. Worked: If iodine turns one sample blue-black and the saliva-treated one stays yellow-brown, the water sample still contains detected starch while much of it was broken down in the saliva sample.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "saliva_iodine",
+      "ask": "What did the official saliva-treated sample's yellow-brown iodine result indicate?",
+      "choices": {
+        "a": "Most starch was broken down",
+        "b": "Starch was produced",
+        "c": "Oxygen disappeared"
+      },
+      "right": "a",
+      "wrong": "Blue-black means starch remains. Yellow-brown means most starch was broken down."
+    },
+    {
+      "name": "fresh",
+      "at": "saliva_iodine",
+      "ask": "Which is the complex food substance being changed by saliva in this experiment?",
+      "choices": {
+        "a": "Starch",
+        "b": "Carbon dioxide",
+        "c": "Salt"
+      },
+      "right": "a",
+      "wrong": "Iodine tests for starch, which saliva breaks down into simpler sugars."
+    }
+  ],
+  "later": {
+    "ask": "Where does digestion of starch begin?",
+    "say": "Where does digestion of starch begin?",
+    "answer": [
+      [
+        "Mouth.",
+        "Where starch digestion starts"
+      ]
+    ],
+    "source": "B02 physical p23 exercises 88-89; R01 physical p1; originally written school-aligned practice",
+    "choices": {
+      "a": "Bladder",
+      "b": "Mouth",
+      "c": "Lungs"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "gut-journey",
+      "items": [
+        "g6t1-sc07-1",
+        "g6t1-sc07-2",
+        "g6t1-sc07-3"
+      ],
+      "label": "Gut Journey"
+    }
+  ]
+}

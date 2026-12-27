@@ -1,0 +1,104 @@
+{
+  "order": 305,
+  "subject": "sc",
+  "title": "Lungs: air moves, gases swap",
+  "label": "Diaphragm and alveoli",
+  "source": "B02 physical pp16-18 exercises 84-85; originally written school-aligned practice",
+  "listen": "When the diaphragm moves down, chest space increases and air enters.",
+  "asks": {
+    "guess": "Diaphragm down",
+    "try": "Where oxygen moves",
+    "fresh": "Exhalation diaphragm"
+  },
+  "names": {
+    "enter": "Enters",
+    "leave": "Leaves"
+  },
+  "scene": "g6sc-body-relay",
+  "set": {
+    "g6sc-body-relay": {
+      "mode": "lungs"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "lungs_guess",
+      "ask": "When the diaphragm moves down, will air enter or leave?",
+      "choices": {
+        "enter": "Air enters",
+        "leave": "Air leaves"
+      },
+      "free": true,
+      "next": "Move the diaphragm"
+    },
+    {
+      "name": "inhale",
+      "tap": {
+        "thing": "diaphragm",
+        "ask": "Tap the diaphragm to pull it downward."
+      },
+      "do": "diaphragm_down",
+      "say": "Air enters the nose (or mouth) and travels along the trachea. The trachea splits into bronchi, then bronchioles, ending in microscopic air sacs called alveoli. At the alveoli, oxygen passes into nearby blood vessels and carbon dioxide from blood passes into the air sacs to be breathed out. The diaphragm is a muscle below the lungs. When it contracts, it moves down and gives the chest more space. Air enters. Worked: A diaphragm model moves downward, lung space increases and air flows inside: inhalation.",
+      "next": "Exhale"
+    },
+    {
+      "name": "exhale",
+      "do": "diaphragm_up",
+      "say": "When it relaxes and moves back up, the chest space becomes smaller and air leaves. Fish collect dissolved oxygen from water using gills, while cats use lungs to breathe air.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "lungs_inhale",
+      "ask": "Oxygen moves from alveoli into:",
+      "choices": {
+        "a": "Blood",
+        "b": "The stomach",
+        "c": "Bones directly"
+      },
+      "right": "a",
+      "wrong": "Look at the alveoli swap box: oxygen moves into nearby blood vessels."
+    },
+    {
+      "name": "fresh",
+      "at": "lungs_exhale",
+      "ask": "During exhalation the diaphragm normally moves:",
+      "choices": {
+        "a": "Down while chest enlarges",
+        "b": "Up while chest space decreases",
+        "c": "To the wrist"
+      },
+      "right": "b",
+      "wrong": "Relaxing the diaphragm moves it up, making the chest space smaller."
+    }
+  ],
+  "later": {
+    "ask": "Fish obtain dissolved oxygen using:",
+    "say": "Fish obtain dissolved oxygen using what organ?",
+    "answer": [
+      [
+        "Gills.",
+        "Fish breathing organ"
+      ]
+    ],
+    "source": "B02 physical pp16-18 exercises 84-85; originally written school-aligned practice",
+    "choices": {
+      "a": "Gills",
+      "b": "The stomach",
+      "c": "Roots"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "body-relay-clinic",
+      "items": [
+        "g6t1-sc05-1",
+        "g6t1-sc05-2",
+        "g6t1-sc05-3"
+      ],
+      "label": "Body Relay Clinic"
+    }
+  ]
+}

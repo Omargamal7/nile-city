@@ -1,0 +1,170 @@
+{
+  "order": 412,
+  "subject": "ma",
+  "title": "Substitute a number for a letter",
+  "label": "Substitute a number for a letter",
+  "source": "Grade 6 Term 1 Maths. HW pp25–26; NOV p1 Q1; CW pp68–69; M p32–34. · Source-based practice, not exam questions.",
+  "listen": "Substitution means replace every occurrence of a letter with its given value. Put a negative replacement in brackets. Multiplication is often implied by adjacent number and letter. After replacing, evaluate with the normal order of operations.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "word-blocks",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "m²+2",
+          "m=5"
+        ],
+        "blocks": [
+          "25",
+          "+2"
+        ],
+        "result": "27"
+      },
+      "at": "words",
+      "ask": "If m=5, what does m stand for?",
+      "choices": {
+        "g0": "5",
+        "g1": "The answer"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "m²+2",
+          "m=5"
+        ],
+        "blocks": [
+          "25",
+          "+2"
+        ],
+        "result": "27"
+      },
+      "do": "turn",
+      "say": "Replace m by 5: 5²+2=25+2=27."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "3x+4",
+          "x=−2"
+        ],
+        "blocks": [
+          "3(−2)",
+          "+4"
+        ],
+        "result": "−2"
+      },
+      "do": "turn",
+      "say": "Put a negative replacement in brackets: 3(−2)+4=−6+4=−2."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Substitute a number for a letter"
+        ],
+        "blocks": [
+          "Replace the letter"
+        ]
+      },
+      "do": "turn",
+      "say": "Substitution means replace every occurrence of a letter with its given value. Put a negative replacement in brackets. Multiplication is often implied by adjacent number and letter. After replacing, evaluate with the normal order of operations.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "4x + 3; x = 2"
+        ],
+        "blocks": [
+          "11"
+        ]
+      },
+      "at": "words",
+      "ask": "4x+3 when x=2?",
+      "choices": {
+        "o0": "14",
+        "o1": "9",
+        "o2": "11",
+        "o3": "20"
+      },
+      "right": "o2",
+      "wrong": "Replace x by 2: 4×2+3=8+3=11.",
+      "then": {
+        "do": "turn",
+        "say": "Replace x by 2: 4×2+3=8+3=11."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "a² + 1; a = 3"
+        ],
+        "blocks": [
+          "10"
+        ]
+      },
+      "at": "words",
+      "ask": "a²+1 when a=3?",
+      "choices": {
+        "o0": "10",
+        "o1": "7",
+        "o2": "16",
+        "o3": "12"
+      },
+      "right": "o0",
+      "wrong": "Replace a by 3: 3×3+1=9+1=10.",
+      "then": {
+        "do": "turn",
+        "say": "Replace a by 3: 3×3+1=9+1=10."
+      }
+    }
+  ],
+  "later": {
+    "ask": "2t−5 when t=0?",
+    "answer": [
+      [
+        "−5",
+        "Replace t by 0: 2×0−5=−5."
+      ]
+    ],
+    "source": "Our own question based on HW pp25–26; NOV p1 Q1; CW pp68–69; M p32–34.",
+    "choices": {
+      "o0": "5",
+      "o1": "−5",
+      "o2": "0",
+      "o3": "2"
+    },
+    "right": "o1",
+    "say": "2t−5 when t=0?"
+  },
+  "games": [
+    {
+      "game": "machine-maker",
+      "items": [
+        "g6t1-m612-1",
+        "g6t1-m612-2",
+        "g6t1-m612-3"
+      ],
+      "label": "Substitute a number for a letter"
+    }
+  ]
+}

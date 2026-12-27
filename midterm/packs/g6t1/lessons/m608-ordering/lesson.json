@@ -1,0 +1,166 @@
+{
+  "order": 408,
+  "subject": "ma",
+  "title": "Compare and order on a line",
+  "label": "Compare and order on a line",
+  "source": "Grade 6 Term 1 Maths. HW required pp11,14–15,18–19; CW p37; M pp12,16 A Q2.4. · Source-based practice, not exam questions.",
+  "listen": "On a horizontal number line, right is greater. Among negatives, the one farther left is smaller, so −9<−2. Compare fractions by common denominator or exact decimal when convenient; compare decimals place by place. To find a rational between two, choose a point in the interval (the average always works).",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "number-line",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "number-line",
+      "set": {
+        "from": "-4",
+        "to": "-3",
+        "points": [
+          "-3.6",
+          "-3.5",
+          "-3.4"
+        ]
+      },
+      "at": "empty",
+      "ask": "Which is greater, −3.4 or −3.6?",
+      "choices": {
+        "g0": "−3.4",
+        "g1": "−3.6"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "number-line",
+      "set": {
+        "from": "-4",
+        "to": "-3",
+        "points": [
+          "-3.6",
+          "-3.5",
+          "-3.4"
+        ]
+      },
+      "do": "drop",
+      "say": "−3.6 < −3.5 < −3.4. The point farther to the right is greater."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "−3/4",
+          "−2/3"
+        ],
+        "blocks": [
+          "−9/12",
+          "<",
+          "−8/12"
+        ]
+      },
+      "do": "turn",
+      "say": "Use a common denominator to compare fractions exactly."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Compare and order on a line"
+        ],
+        "blocks": [
+          "Compare positions"
+        ]
+      },
+      "do": "turn",
+      "say": "On a horizontal number line, right is greater. Among negatives, the one farther left is smaller, so −9<−2. Compare fractions by common denominator or exact decimal when convenient; compare decimals place by place. To find a rational between two, choose a point in the interval (the average always works).",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "−8 and −3"
+        ],
+        "blocks": [
+          "<"
+        ]
+      },
+      "at": "words",
+      "ask": "−8 ___ −3:",
+      "choices": {
+        "o0": ">",
+        "o1": "=",
+        "o2": "<",
+        "o3": "cannot tell"
+      },
+      "right": "o2",
+      "wrong": "−8 lies farther left than −3. Farther left means smaller.",
+      "then": {
+        "do": "turn",
+        "say": "−8 lies farther left than −3. Farther left means smaller."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "−1.5 … −1.3"
+        ],
+        "blocks": [
+          "−1.4"
+        ]
+      },
+      "at": "words",
+      "ask": "Between −1.5 and −1.3?",
+      "choices": {
+        "o0": "−1.6",
+        "o1": "−1.4",
+        "o2": "−1.2",
+        "o3": "−1.5"
+      },
+      "right": "o1",
+      "wrong": "−1.4 falls between −1.5 and −1.3, neither endpoint included.",
+      "then": {
+        "do": "turn",
+        "say": "−1.4 falls between −1.5 and −1.3, neither endpoint included."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Smallest?",
+    "answer": [
+      [
+        "−2/3",
+        "−2/3 lies farther left than −1/4 and all nonnegative choices."
+      ]
+    ],
+    "source": "Our own question based on HW required pp11,14–15,18–19; CW p37; M pp12,16 A Q2.4.",
+    "choices": {
+      "o0": "0",
+      "o1": "1/2",
+      "o2": "−1/4",
+      "o3": "−2/3"
+    },
+    "right": "o3",
+    "say": "Smallest?"
+  },
+  "games": [
+    {
+      "game": "deep-blue-explorer",
+      "items": [
+        "g6t1-m608-1",
+        "g6t1-m608-2",
+        "g6t1-m608-3"
+      ],
+      "label": "Compare and order on a line"
+    }
+  ]
+}

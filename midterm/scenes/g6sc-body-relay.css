@@ -1,0 +1,4 @@
+.S-g6sc-body-relay{position:relative;width:100%;max-width:560px;margin:0 auto}
+.S-g6sc-body-relay svg{display:block;width:100%;height:auto;border-radius:14px}
+.S-g6sc-body-relay .pkPiece{transition:opacity .25s ease}
+@media(prefers-reduced-motion:reduce){.S-g6sc-body-relay .pkPiece,.S-g6sc-body-relay *{transition:none!important;animation:none!important}}

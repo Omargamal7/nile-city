@@ -1,0 +1,110 @@
+{
+  "order": 306,
+  "subject": "sc",
+  "title": "Follow food, not just the organ names",
+  "label": "Digestive path",
+  "source": "B02 physical pp20-22 exercises 86-87; originally written school-aligned practice",
+  "listen": "Food travels through the oesophagus, stomach, small intestine, and large intestine.",
+  "asks": {
+    "guess": "Food to blood directly?",
+    "try": "Main nutrient absorption",
+    "fresh": "Tube to stomach"
+  },
+  "names": {
+    "yes": "Directly",
+    "no": "Digested first"
+  },
+  "scene": "g6sc-gut-journey",
+  "set": {
+    "g6sc-gut-journey": {
+      "mode": "path"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "path_guess",
+      "ask": "After swallowing, does food go directly into the blood?",
+      "choices": {
+        "yes": "Yes, straight to blood",
+        "no": "No, it travels a food path first"
+      },
+      "free": true,
+      "next": "Follow the food"
+    },
+    {
+      "name": "swallow",
+      "tap": {
+        "thing": "bolus",
+        "ask": "Tap the food piece to move it down the food pipe."
+      },
+      "do": "swallow_food",
+      "say": "Digestion breaks larger food components into smaller forms the body can use. Teeth break food into pieces and saliva starts chemical digestion in the mouth. The food pipe (oesophagus/esophagus) moves food to the stomach, not the trachea. Worked: A swallowed piece moves through the oesophagus into the stomach. It is following the food path; the windpipe is the separate air path.",
+      "next": "To the stomach"
+    },
+    {
+      "name": "organs",
+      "do": "to_small_int",
+      "say": "The stomach mixes the food with digestive juices. The stomach is mainly in the person's upper-left abdomen, not necessarily the viewer's left. The small intestine continues digestion and takes most digested nutrients into the body.",
+      "next": "Large intestine"
+    },
+    {
+      "name": "water",
+      "do": "to_large_int",
+      "say": "The large intestine absorbs remaining water from leftover material. The rectum stores solid waste, which leaves through the anus. Cats and fish have differently arranged digestive systems but both digest food and absorb nutrients.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "path_small",
+      "ask": "Which organ is the main place nutrients are absorbed?",
+      "choices": {
+        "a": "Small intestine",
+        "b": "Rectum",
+        "c": "Trachea"
+      },
+      "right": "a",
+      "wrong": "Most digested nutrients enter the body in the small intestine."
+    },
+    {
+      "name": "fresh",
+      "at": "path_oesophagus",
+      "ask": "Which tube leads food specifically from the mouth to the stomach?",
+      "choices": {
+        "a": "Trachea",
+        "b": "Oesophagus",
+        "c": "Ureter"
+      },
+      "right": "b",
+      "wrong": "The trachea is for air. The oesophagus is the food pipe."
+    }
+  ],
+  "later": {
+    "ask": "What is the role of the large intestine in the binder?",
+    "say": "What is the role of the large intestine in the binder?",
+    "answer": [
+      [
+        "Absorbs water from remaining food material.",
+        "Large intestine role"
+      ]
+    ],
+    "source": "B02 physical pp20-22 exercises 86-87; originally written school-aligned practice",
+    "choices": {
+      "a": "Pumps blood",
+      "b": "Absorbs water from remaining food material",
+      "c": "Brings air into lungs"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "gut-journey",
+      "items": [
+        "g6t1-sc06-1",
+        "g6t1-sc06-2",
+        "g6t1-sc06-3"
+      ],
+      "label": "Gut Journey"
+    }
+  ]
+}
