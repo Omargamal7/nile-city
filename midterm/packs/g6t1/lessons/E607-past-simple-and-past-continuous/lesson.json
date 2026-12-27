@@ -4,23 +4,24 @@
   "title": "Past simple and past continuous",
   "label": "Paper 1 · Past simple and past continuous",
   "source": "Grammar and Sentence Structure booklet · p. 17, PDF page 21 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 20, PDF page 24; Grammar and Sentence Structure booklet · p. 21, PDF page 25; Grammar booklet, school model answers (all first term) · p. 20, PDF page 24 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-tense-lab",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "timeline",
+        "mode": "point",
+        "title": "Past actions",
         "labels": [
+          "Yesterday",
           "Past",
-          "Long action",
-          "Short action",
-          "Finished"
+          "Now"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Past simple and past continuous"
+        "before": [],
+        "after": [],
+        "event": "",
+        "variant": ""
       },
       "ask": "Let's explore past simple and past continuous. Which approach would you like?",
       "choices": {
@@ -33,85 +34,318 @@
     {
       "name": "show1",
       "set": {
-        "mode": "timeline",
+        "mode": "point",
+        "title": "Finished action",
         "labels": [
+          "Yesterday",
           "Past",
-          "Long action",
-          "Short action",
-          "Finished"
+          "Now"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Past simple and past continuous"
+        "before": [],
+        "after": [
+          "worked"
+        ],
+        "event": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "The past simple tense is for an action that happened and finished in the past: He worked hard yesterday.; Regular verbs: add -ed (looked), -d after e (smiled), -ied after consonant + y (studied), double the last letter after consonant-vowel-consonant (planned).; Irregular verbs follow no rules: go/went, do/did, have/had, buy/bought, catch/caught, run/ran.; Signal words: yesterday, last week, a month ago, in 2010."
+      "say": "The past simple tense is for an action that happened and finished in the past: He worked hard yesterday.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b2",
+      "set": {
+        "mode": "forms",
+        "title": "Regular verbs",
+        "labels": [],
+        "before": [
+          "look",
+          "smile",
+          "study",
+          "plan"
+        ],
+        "after": [
+          "looked",
+          "smiled",
+          "studied",
+          "planned"
+        ],
+        "event": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Regular verbs: add -ed (looked), -d after e (smiled), -ied after consonant + y (studied), double the last letter after consonant-vowel-consonant (planned).",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b3",
+      "set": {
+        "mode": "forms",
+        "title": "Irregular verbs",
+        "labels": [],
+        "before": [
+          "go",
+          "do",
+          "have",
+          "buy",
+          "catch",
+          "run"
+        ],
+        "after": [
+          "went",
+          "did",
+          "had",
+          "bought",
+          "caught",
+          "ran"
+        ],
+        "event": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Irregular verbs follow no rules: go/went, do/did, have/had, buy/bought, catch/caught, run/ran.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b4",
+      "set": {
+        "mode": "point",
+        "title": "Past time",
+        "labels": [
+          "Last week",
+          "Past",
+          "Now"
+        ],
+        "before": [],
+        "after": [],
+        "event": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Signal words: yesterday, last week, a month ago, in 2010.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Past",
-          "Long action",
-          "Short action",
-          "Finished"
+        "mode": "sentence",
+        "title": "Past negative",
+        "labels": [],
+        "before": [
+          "He",
+          "did not",
+          "go"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Past simple and past continuous"
+        "after": [
+          "He",
+          "didn’t",
+          "go"
+        ],
+        "event": "Yesterday",
+        "variant": ""
       },
       "do": "show",
-      "say": "Negative: did + not + verb: He didn't go to school yesterday.; Question: did + subject + verb: Did he go to school yesterday?; Be needs no helper: They weren't invited. Was he in the office yesterday?"
+      "say": "Negative: did + not + verb: He didn't go to school yesterday.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b2",
+      "set": {
+        "mode": "sentence",
+        "title": "Past question",
+        "labels": [],
+        "before": [
+          "He",
+          "went",
+          "?"
+        ],
+        "after": [
+          "Did he",
+          "go",
+          "?"
+        ],
+        "event": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Question: did + subject + verb: Did he go to school yesterday?",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b3",
+      "set": {
+        "mode": "forms",
+        "title": "Be in the past",
+        "labels": [],
+        "before": [
+          "They were",
+          "He was"
+        ],
+        "after": [
+          "They weren’t",
+          "Was he?"
+        ],
+        "event": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Be needs no helper: They weren't invited. Was he in the office yesterday?",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show3",
       "set": {
-        "mode": "timeline",
+        "mode": "interrupt",
+        "title": "Interrupted action",
         "labels": [
-          "Past",
-          "Long action",
-          "Short action",
-          "Finished"
+          "Working",
+          "Mum entered"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Past simple and past continuous"
+        "before": [],
+        "after": [
+          "was working"
+        ],
+        "event": "entry",
+        "variant": ""
       },
       "do": "show",
-      "say": "The past continuous tense is for:; a long action interrupted by a short one (past simple): When I was working, Mum entered.; two long actions at the same time: While I was cooking, my sister was watching TV.; a specific time in the past: The baby was crying at 6 o'clock yesterday.; Form: was / were + verb + ing. Signal words: when, while, as."
+      "say": "The past continuous tense is for: a long action interrupted by a short one (past simple): When I was working, Mum entered.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b2",
+      "set": {
+        "mode": "parallel",
+        "title": "Two actions",
+        "labels": [
+          "Cooking",
+          "Watching TV"
+        ],
+        "before": [],
+        "after": [],
+        "event": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "two long actions at the same time: While I was cooking, my sister was watching TV.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b3",
+      "set": {
+        "mode": "point",
+        "title": "At a past time",
+        "labels": [
+          "6 o’clock",
+          "Past",
+          "Now"
+        ],
+        "before": [],
+        "after": [
+          "was crying"
+        ],
+        "event": "baby",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "a specific time in the past: The baby was crying at 6 o'clock yesterday.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b4",
+      "set": {
+        "mode": "sentence",
+        "title": "Past continuous",
+        "labels": [],
+        "before": [
+          "was / were",
+          "verb",
+          "ing"
+        ],
+        "after": [
+          "was reading",
+          "were playing",
+          ""
+        ],
+        "event": "When · while · as",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Form: was / were + verb + ing. Signal words: when, while, as.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show4",
       "set": {
-        "mode": "timeline",
+        "mode": "interrupt",
+        "title": "The lights went out",
         "labels": [
-          "Past",
-          "Long action",
-          "Short action",
-          "Finished"
+          "Reading",
+          "Lights out"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Past simple and past continuous"
+        "before": [],
+        "after": [
+          "was reading"
+        ],
+        "event": "lights",
+        "variant": ""
       },
       "do": "show",
-      "say": "School answer: I was reading a book when the lights went out. The long action is reading. The short action is the lights going out."
+      "say": "School answer: I was reading a book when the lights went out. The long action is reading. The short action is the lights going out.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "mode": "interrupt",
+        "title": "Dinner and phone",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Dinner",
+          "Phone rang"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Past simple and past continuous"
+        "before": [],
+        "after": [
+          "were having"
+        ],
+        "event": "phone",
+        "variant": "practice"
       },
       "ask": "They ___ dinner when the phone rang. — Choose past continuous: dinner was already in progress when the phone rang.",
       "choices": {
@@ -131,16 +365,19 @@
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "mode": "point",
+        "title": "Football yesterday",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Yesterday",
+          "Past",
+          "Now"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Past simple and past continuous"
+        "before": [],
+        "after": [
+          "played"
+        ],
+        "event": "football",
+        "variant": "practice"
       },
       "ask": "We ___ football yesterday.",
       "choices": {

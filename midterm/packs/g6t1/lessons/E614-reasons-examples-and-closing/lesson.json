@@ -4,23 +4,29 @@
   "title": "Reasons, examples and closing",
   "label": "Paper 1 · Reasons, examples and closing",
   "source": "Writing Booklet, first term · p. 27, PDF page 29; Writing Booklet, first term · p. 31, PDF page 33 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 28, PDF page 30; Writing Booklet, first term · p. 32, PDF page 34; Prompt 3 classwork: Every Rose Has Its Thorns (social media) · PDF page 3 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 29, PDF page 31 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-essay",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "balance",
+        "title": "Two sides",
+        "slots": [
+          {
+            "role": "Body 1",
+            "lines": []
+          },
+          {
+            "role": "Body 2",
+            "lines": []
+          }
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "Let's explore reasons, examples and closing. Which approach would you like?",
       "choices": {
@@ -33,136 +39,605 @@
     {
       "name": "show1",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "balance",
+        "title": "One topic, two sides",
+        "slots": [
+          {
+            "role": "Body 1",
+            "lines": [
+              "Pros"
+            ]
+          },
+          {
+            "role": "Body 2",
+            "lines": [
+              "Cons"
+            ]
+          }
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "Body 1 gives the pros. Body 2 gives the cons of the same topic.; Each body paragraph has these parts in order:; topic sentence; reason; elaboration (explain the reason more); example; closing sentence; Use transition words so the reader can follow."
+      "say": "Body 1 gives the pros. Body 2 gives the cons of the same topic.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b2",
+      "set": {
+        "kind": "paragraph",
+        "title": "Build a body paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": []
+          },
+          {
+            "role": "Reason",
+            "lines": []
+          },
+          {
+            "role": "Elaborate",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Closing",
+            "lines": []
+          }
+        ],
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 2,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Each body paragraph has these parts in order:; topic sentence; reason; elaboration (explain the reason more); example; closing sentence; Use transition words so the reader can follow.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "assemble",
+        "title": "Model body paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Online exams"
+            ]
+          },
+          {
+            "role": "Reason",
+            "lines": [
+              "One click"
+            ]
+          },
+          {
+            "role": "Elaborate",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Closing",
+            "lines": []
+          }
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [
+          "Online exams",
+          "One click",
+          "Any location",
+          "Home, ill",
+          "Access"
+        ],
+        "targetSlot": 1,
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "From the model's organizer (pros): reason complete with a click of a button; elaboration complete from any location; example take exams from home when sick; closing sentence improve accessibility and convenience."
+      "say": "From the model's organizer (pros): reason complete with a click of a button",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b2",
+      "set": {
+        "kind": "assemble",
+        "title": "Model body paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Online exams"
+            ]
+          },
+          {
+            "role": "Reason",
+            "lines": [
+              "One click"
+            ]
+          },
+          {
+            "role": "Elaborate",
+            "lines": [
+              "Any location"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Closing",
+            "lines": []
+          }
+        ],
+        "strips": [
+          "Online exams",
+          "One click",
+          "Any location",
+          "Home, ill",
+          "Access"
+        ],
+        "targetSlot": 2,
+        "focus": 2,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "elaboration complete from any location",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b3",
+      "set": {
+        "kind": "assemble",
+        "title": "Model body paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Online exams"
+            ]
+          },
+          {
+            "role": "Reason",
+            "lines": [
+              "One click"
+            ]
+          },
+          {
+            "role": "Elaborate",
+            "lines": [
+              "Any location"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Home, ill"
+            ]
+          },
+          {
+            "role": "Closing",
+            "lines": []
+          }
+        ],
+        "strips": [
+          "Online exams",
+          "One click",
+          "Any location",
+          "Home, ill",
+          "Access"
+        ],
+        "targetSlot": 3,
+        "focus": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "example take exams from home when sick",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b4",
+      "set": {
+        "kind": "assemble",
+        "title": "Model body paragraph",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": [
+              "Online exams"
+            ]
+          },
+          {
+            "role": "Reason",
+            "lines": [
+              "One click"
+            ]
+          },
+          {
+            "role": "Elaborate",
+            "lines": [
+              "Any location"
+            ]
+          },
+          {
+            "role": "Example",
+            "lines": [
+              "Home, ill"
+            ]
+          },
+          {
+            "role": "Closing",
+            "lines": [
+              "Access"
+            ]
+          }
+        ],
+        "strips": [
+          "Online exams",
+          "One click",
+          "Any location",
+          "Home, ill",
+          "Access"
+        ],
+        "targetSlot": 4,
+        "focus": 4,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "closing sentence improve accessibility and convenience.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show3",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "review",
+        "title": "Essay conclusion",
+        "slots": [
+          {
+            "role": "Restate thesis",
+            "lines": [
+              "Same idea",
+              "New words"
+            ]
+          },
+          {
+            "role": "Call for action",
+            "lines": [
+              "Reader decides"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "The closing has two parts:; Restate the thesis: say the thesis again in different words.; Call for action: give the decision to the reader."
+      "say": "The closing has two parts:; Restate the thesis: say the thesis again in different words.; Call for action: give the decision to the reader.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show4",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "review",
+        "title": "A strong final move",
+        "slots": [
+          {
+            "role": "Model 1",
+            "lines": [
+              "Your court",
+              "Would you?"
+            ]
+          },
+          {
+            "role": "Model 2",
+            "lines": [
+              "Your verdict",
+              "Your choice?"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "Model closings from the school:; The ball is in your court. Would you undergo online exams?; The final verdict is yours. What will you choose?"
+      "say": "Model closings from the school:; The ball is in your court. Would you undergo online exams?; The final verdict is yours. What will you choose?",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show5",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "paragraph",
+        "title": "Connect the parts",
+        "slots": [
+          {
+            "role": "Topic",
+            "lines": []
+          },
+          {
+            "role": "Reason",
+            "lines": []
+          },
+          {
+            "role": "Elaborate",
+            "lines": []
+          },
+          {
+            "role": "Example",
+            "lines": []
+          },
+          {
+            "role": "Closing",
+            "lines": []
+          }
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 2,
+        "variant": ""
       },
       "do": "show",
-      "say": "Transition words link ideas. The booklet groups them:; giving pros and cons: First, To begin with, Second, Next, Another reason, Finally, Most importantly; elaborating: To elaborate, To illustrate, In other words, This means, Simply put; examples: For example, For instance, In particular, Specifically, In fact; presenting the cons: On the other hand, By contrast, On the contrary, Alternatively;"
+      "say": "Transition words link ideas. The booklet groups them:",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b2",
+      "set": {
+        "kind": "review",
+        "title": "Order ideas",
+        "slots": [
+          {
+            "role": "Begin",
+            "lines": [
+              "First",
+              "To begin with"
+            ]
+          },
+          {
+            "role": "Add",
+            "lines": [
+              "Next",
+              "Another reason"
+            ]
+          }
+        ],
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "giving pros and cons: First, To begin with, Second, Next, Another reason, Finally, Most importantly",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b3",
+      "set": {
+        "kind": "review",
+        "title": "Elaborate a reason",
+        "slots": [
+          {
+            "role": "Explain",
+            "lines": [
+              "In other words",
+              "This means"
+            ]
+          },
+          {
+            "role": "Clarify",
+            "lines": [
+              "Simply put"
+            ]
+          }
+        ],
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "elaborating: To elaborate, To illustrate, In other words, This means, Simply put",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b4",
+      "set": {
+        "kind": "review",
+        "title": "Give evidence",
+        "slots": [
+          {
+            "role": "Example",
+            "lines": [
+              "For example",
+              "For instance"
+            ]
+          },
+          {
+            "role": "Detail",
+            "lines": [
+              "In particular",
+              "Specifically"
+            ]
+          }
+        ],
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "examples: For example, For instance, In particular, Specifically, In fact",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b5",
+      "set": {
+        "kind": "balance",
+        "title": "Contrast the sides",
+        "slots": [
+          {
+            "role": "Pros",
+            "lines": [
+              "First"
+            ]
+          },
+          {
+            "role": "Cons",
+            "lines": [
+              "By contrast",
+              "Alternatively"
+            ]
+          }
+        ],
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "presenting the cons: On the other hand, By contrast, On the contrary, Alternatively",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show6",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "review",
+        "title": "Conclude ideas",
+        "slots": [
+          {
+            "role": "Close",
+            "lines": [
+              "In conclusion",
+              "To sum it up"
+            ]
+          },
+          {
+            "role": "Weigh both",
+            "lines": [
+              "All things",
+              "considered"
+            ]
+          }
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "concluding: In conclusion, To sum it up, All things considered, As can be seen"
+      "say": "concluding: In conclusion, To sum it up, All things considered, As can be seen",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show7",
       "set": {
-        "mode": "argument",
-        "labels": [
-          "Reason",
-          "Explain",
-          "Example",
-          "Close"
+        "kind": "balance",
+        "title": "Equivalent pairs",
+        "slots": [
+          {
+            "role": "Pros",
+            "lines": [
+              "Benefits",
+              "Merits"
+            ]
+          },
+          {
+            "role": "Cons",
+            "lines": [
+              "Drawbacks",
+              "Demerits"
+            ]
+          }
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "More expressions: benefits and drawbacks, pros and cons, merits and demerits, highlights and challenges, opponents and proponents, upside and downside."
+      "say": "More expressions: benefits and drawbacks, pros and cons, merits and demerits, highlights and challenges, opponents and proponents, upside and downside.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "balance",
+        "title": "Body paragraphs",
+        "slots": [
+          {
+            "role": "Body 1",
+            "lines": [
+              "Pros"
+            ]
+          },
+          {
+            "role": "Body 2",
+            "lines": [
+              "Cons"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 0,
+        "variant": "practice"
       },
       "ask": "What does Body paragraph 1 discuss?",
       "choices": {
@@ -181,16 +656,26 @@
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "review",
+        "title": "Essay closing",
+        "slots": [
+          {
+            "role": "Restate thesis",
+            "lines": [
+              "Same idea"
+            ]
+          },
+          {
+            "role": "Call for action",
+            "lines": [
+              "Reader decides"
+            ]
+          }
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Reasons, examples and closing"
+        "strips": [],
+        "targetSlot": -1,
+        "focus": 1,
+        "variant": "practice"
       },
       "ask": "Which sentence is a call for action?",
       "choices": {
