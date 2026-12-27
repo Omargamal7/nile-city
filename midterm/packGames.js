@@ -2,7 +2,8 @@
 // The introduction before a game belongs to the lessons of the first pack. Where a pack has none, the game opens at once.
 {
  // Under which subject a game stands, and what it is about, comes from its questions.
- for(const [k,{subject,topic}] of Object.entries(openPack.about)){
+ for(const [k,{subject,topic,title}] of Object.entries(openPack.about)){
+  titles[k]??=title||topic;
   const at=courseLook(subject);for(const d of districts)d.list=d.list.filter(x=>x!==k)
   districts[at].list.push(k);districts[at].name=openPack.subjects[subject].name;districts[at].tag=openPack.name;stories[k]={title:topic,topic:districts[at].name}
  }

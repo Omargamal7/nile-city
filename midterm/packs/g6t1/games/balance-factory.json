@@ -1,0 +1,193 @@
+{
+  "slug": "balance-factory",
+  "subject": "ma",
+  "topic": "Equations and inequalities",
+  "tiers": {
+    "1": {
+      "nameEn": "Explore",
+      "nameAr": "",
+      "count": 2
+    },
+    "2": {
+      "nameEn": "Practice",
+      "nameAr": "",
+      "count": 2
+    },
+    "3": {
+      "nameEn": "Challenge",
+      "nameAr": "",
+      "count": 2
+    }
+  },
+  "items": [
+    {
+      "prompt": "x+9=14.",
+      "options": [
+        "23",
+        "5",
+        "−5",
+        "9"
+      ],
+      "answer": 1,
+      "id": "g6t1-m615-1",
+      "tier": 1,
+      "type": "mcq",
+      "promptEn": "x+9=14.",
+      "hint": "14−9=5. Check: 5+9=14.",
+      "sourceLabel": "Grade 6 maths M615: HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "eq",
+        "values": [
+          1,
+          9,
+          14
+        ],
+        "label": "9 + □ = 14",
+        "kind": 0,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "3t=21.",
+      "options": [
+        "63",
+        "18",
+        "24",
+        "7"
+      ],
+      "answer": 3,
+      "id": "g6t1-m615-2",
+      "tier": 2,
+      "type": "mcq",
+      "promptEn": "3t=21.",
+      "hint": "21÷3=7. Check: 3×7=21.",
+      "sourceLabel": "Grade 6 maths M615: HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "eq",
+        "values": [
+          3,
+          0,
+          21
+        ],
+        "label": "3 × □ = 21",
+        "kind": 1,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "2y+4=16.",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 0,
+      "id": "g6t1-m615-3",
+      "tier": 3,
+      "type": "mcq",
+      "promptEn": "2y+4=16.",
+      "hint": "Subtract 4 from both sides, then divide by 2: (16−4)÷2=6.",
+      "sourceLabel": "Grade 6 maths M615: HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "eq",
+        "values": [
+          2,
+          4,
+          16
+        ],
+        "label": "2 × □ + 4 = 16",
+        "kind": 2,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "Which means x is less than or equal to 9?",
+      "options": [
+        "x<9",
+        "x≥9",
+        "x≤9",
+        "x>9"
+      ],
+      "answer": 2,
+      "id": "g6t1-m616-1",
+      "tier": 1,
+      "type": "mcq",
+      "promptEn": "Which means x is less than or equal to 9?",
+      "hint": "Less than or equal includes 9; values to its left also work.",
+      "sourceLabel": "Grade 6 maths M616: HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "ineq",
+        "values": [
+          9,
+          "≤",
+          "Q"
+        ],
+        "label": "x ≤ 9",
+        "kind": 0,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "Which is a solution to x<−3 in Z?",
+      "options": [
+        "−2",
+        "−3",
+        "3",
+        "−4"
+      ],
+      "answer": 3,
+      "id": "g6t1-m616-2",
+      "tier": 2,
+      "type": "mcq",
+      "promptEn": "Which is a solution to x<−3 in Z?",
+      "hint": "−4 is an integer below −3. −3 itself is excluded.",
+      "sourceLabel": "Grade 6 maths M616: HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "ineq",
+        "values": [
+          -3,
+          "<",
+          "Z"
+        ],
+        "label": "x < −3",
+        "kind": 1,
+        "variant": ""
+      }
+    },
+    {
+      "prompt": "Solve 2x≥10.",
+      "options": [
+        "x≥5",
+        "x≤5",
+        "x>20",
+        "x<5"
+      ],
+      "answer": 0,
+      "id": "g6t1-m616-3",
+      "tier": 3,
+      "type": "mcq",
+      "promptEn": "Solve 2x≥10.",
+      "hint": "Divide both sides by positive 2; x≥5. Five is included.",
+      "sourceLabel": "Grade 6 maths M616: HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5.",
+      "answerBasis": "derived",
+      "visual": {
+        "mode": "ineq",
+        "values": [
+          5,
+          "≥",
+          "N"
+        ],
+        "label": "2x ≥ 10",
+        "kind": 2,
+        "variant": ""
+      }
+    }
+  ],
+  "title": "Balance Factory"
+}

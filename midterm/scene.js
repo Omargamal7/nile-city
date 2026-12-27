@@ -44,5 +44,5 @@ function sceneLesson(o){
  }]))
  const cover=picture({scene:o.cover?.scene,set:o.cover?.set})
  lesson({...o,screens,steps:names.filter(x=>x!=='fresh').length,cover:()=>cover.c.cover(cover.set),
-  later:o.later&&{lines:[o.later.ask],mean:o.later.say,strips:o.later.answer.map(a=>[a.text,a.part,a.key]),names:o.later.answer.map(a=>a.part),source:o.later.source||''}})
+  later:o.later&&{lines:[o.later.ask],mean:o.later.say,strips:o.later.answer.map(a=>[a.text,a.part,a.key]),names:o.later.answer.map(a=>a.part),source:o.later.source||'',choices:o.later.choices,right:o.later.right}})
 }

@@ -1,0 +1,98 @@
+{
+  "order": 304,
+  "subject": "sc",
+  "title": "Air changes as we breathe",
+  "label": "Inhaled vs exhaled air",
+  "source": "B02 physical pp14-15 exercises 82-83; originally written school-aligned practice",
+  "listen": "Exhaled air still has oxygen, but less; it has more carbon dioxide.",
+  "asks": {
+    "guess": "Is exhaled air just CO₂?",
+    "try": "Compare exhaled air",
+    "fresh": "Gas still present"
+  },
+  "names": {
+    "only": "Just CO₂",
+    "mix": "Still a mix"
+  },
+  "scene": "g6sc-body-relay",
+  "set": {
+    "g6sc-body-relay": {
+      "mode": "breath"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "breath_guess",
+      "ask": "Is the air we breathe out just carbon dioxide?",
+      "choices": {
+        "only": "Yes, just carbon dioxide",
+        "mix": "No, it still has other gases"
+      },
+      "free": true,
+      "next": "Compare the bags"
+    },
+    {
+      "name": "explain",
+      "tap": {
+        "thing": "bag",
+        "ask": "Tap the exhaled air bag to compare the limewater."
+      },
+      "do": "compare_breath",
+      "say": "Inhaling brings air into the lungs; exhaling moves it back out. The body's cells need oxygen to release energy from food. Some of the oxygen that enters the lungs travels to the body, and carbon dioxide returns to the lungs. Exhaled air still has oxygen, but less than the air we inhaled; it has more carbon dioxide. A virtual comparison of two bags can reveal this. Gas detector tubes show the amount of each gas, while limewater goes milky faster with air containing more carbon dioxide. Respiration is not a word for the breathing movement alone: cells use oxygen and food to release usable energy. Worked: Two equal limewater samples are compared. The breath sample turns cloudy sooner, consistent with more carbon dioxide.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "breath_milky",
+      "ask": "Compared with room air, exhaled air normally contains:",
+      "choices": {
+        "a": "More oxygen and less CO₂",
+        "b": "Less oxygen and more CO₂",
+        "c": "No gases"
+      },
+      "right": "b",
+      "wrong": "Your body uses some oxygen and adds carbon dioxide."
+    },
+    {
+      "name": "fresh",
+      "at": "breath_milky",
+      "ask": "Which gas remains present in exhaled air, even though there is less of it?",
+      "choices": {
+        "a": "Oxygen",
+        "b": "No gas",
+        "c": "Water only"
+      },
+      "right": "a",
+      "wrong": "We do not use all the oxygen we inhale; some oxygen remains in exhaled air."
+    }
+  ],
+  "later": {
+    "ask": "Why does the body need oxygen?",
+    "say": "Why does the body need oxygen?",
+    "answer": [
+      [
+        "To release energy from food.",
+        "Why oxygen?"
+      ]
+    ],
+    "source": "B02 physical pp14-15 exercises 82-83; originally written school-aligned practice",
+    "choices": {
+      "a": "To release energy from food",
+      "b": "To turn food into bones instantly",
+      "c": "To fill air bags"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "body-relay-clinic",
+      "items": [
+        "g6t1-sc04-1",
+        "g6t1-sc04-2",
+        "g6t1-sc04-3"
+      ],
+      "label": "Body Relay Clinic"
+    }
+  ]
+}

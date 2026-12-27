@@ -1,0 +1,180 @@
+{
+  "order": 403,
+  "subject": "ma",
+  "title": "GCF and LCM are different jobs",
+  "label": "GCF and LCM are different jobs",
+  "source": "Grade 6 Term 1 Maths. HW pp3–4,6–8,10; CW pp7–8; OCT pp1–2 Q6–10; M pp2–4,7–8. · Source-based practice, not exam questions.",
+  "listen": "GCF is the greatest number that divides both; LCM is the smallest positive number that both divide. For GCF keep shared prime factors at the smaller multiplicity. For LCM keep all needed primes at the larger multiplicity. In a Venn diagram shared prime tokens sit inside the overlap; GCF is their product, LCM the product of every token. Relatively prime means GCF = 1, not necessarily both numbers prime.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "factor-tree",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "factor-tree",
+      "set": {
+        "trees": [
+          {
+            "n": 18,
+            "first": [
+              2,
+              9
+            ]
+          },
+          {
+            "n": 24,
+            "first": [
+              4,
+              6
+            ]
+          }
+        ]
+      },
+      "at": "root",
+      "ask": "Which task finds the greatest shared divisor?",
+      "choices": {
+        "g0": "GCF",
+        "g1": "LCM"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "factor-tree",
+      "set": {
+        "trees": [
+          {
+            "n": 18,
+            "first": [
+              2,
+              9
+            ]
+          },
+          {
+            "n": 24,
+            "first": [
+              4,
+              6
+            ]
+          }
+        ]
+      },
+      "do": "share",
+      "say": "18=2×3²; 24=2³×3. The shared factors give GCF 2×3=6."
+    },
+    {
+      "name": "show2",
+      "scene": "jump-line",
+      "set": {
+        "jumps": [
+          "6",
+          "8"
+        ],
+        "stop": "24"
+      },
+      "do": "jump",
+      "say": "Six and eight first meet at 24. LCM uses every necessary factor. For 18 and 24, LCM=72."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "GCF and LCM are different jobs"
+        ],
+        "blocks": [
+          "Sharing / meeting"
+        ]
+      },
+      "do": "turn",
+      "say": "GCF is the greatest number that divides both; LCM is the smallest positive number that both divide. For GCF keep shared prime factors at the smaller multiplicity. For LCM keep all needed primes at the larger multiplicity. In a Venn diagram shared prime tokens sit inside the overlap; GCF is their product, LCM the product of every token. Relatively prime means GCF = 1, not necessarily both numbers prime.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "28 and 42"
+        ],
+        "blocks": [
+          "14"
+        ]
+      },
+      "at": "words",
+      "ask": "GCF of 28 and 42?",
+      "choices": {
+        "o0": "7",
+        "o1": "28",
+        "o2": "14",
+        "o3": "84"
+      },
+      "right": "o2",
+      "wrong": "28 = 2² × 7, 42 = 2 × 3 × 7: shared 2 × 7 = 14.",
+      "then": {
+        "do": "turn",
+        "say": "28 = 2² × 7, 42 = 2 × 3 × 7: shared 2 × 7 = 14."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "12 and 18"
+        ],
+        "blocks": [
+          "36"
+        ]
+      },
+      "at": "words",
+      "ask": "LCM of 12 and 18?",
+      "choices": {
+        "o0": "6",
+        "o1": "36",
+        "o2": "24",
+        "o3": "216"
+      },
+      "right": "o1",
+      "wrong": "The first common positive multiple of 12 and 18 is 36, not their GCF.",
+      "then": {
+        "do": "turn",
+        "say": "The first common positive multiple of 12 and 18 is 36, not their GCF."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which pair is relatively prime?",
+    "answer": [
+      [
+        "8,9",
+        "8 and 9 share only factor 1, even though neither is prime."
+      ]
+    ],
+    "source": "Our own question based on HW pp3–4,6–8,10; CW pp7–8; OCT pp1–2 Q6–10; M pp2–4,7–8.",
+    "choices": {
+      "o0": "9,15",
+      "o1": "4,10",
+      "o2": "14,21",
+      "o3": "8,9"
+    },
+    "right": "o3",
+    "say": "Which pair is relatively prime?"
+  },
+  "games": [
+    {
+      "game": "cargo-kingdom",
+      "items": [
+        "g6t1-m603-1",
+        "g6t1-m603-2",
+        "g6t1-m603-3"
+      ],
+      "label": "GCF and LCM are different jobs"
+    }
+  ]
+}

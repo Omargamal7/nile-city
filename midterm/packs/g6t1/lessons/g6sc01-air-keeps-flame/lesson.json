@@ -1,0 +1,110 @@
+{
+  "order": 301,
+  "subject": "sc",
+  "title": "Air keeps a flame burning",
+  "label": "Combustion and oxygen",
+  "source": "B02 physical pp2-4 exercises 73-74; originally written school-aligned practice",
+  "listen": "A flame needs fuel, heat and oxygen.",
+  "asks": {
+    "guess": "Three identical candles",
+    "try": "Missing condition in sealed jar",
+    "fresh": "Open jar support"
+  },
+  "names": {
+    "open": "Open",
+    "gap": "Small gap",
+    "sealed": "Sealed"
+  },
+  "scene": "g6sc-air-chamber",
+  "set": {
+    "g6sc-air-chamber": {
+      "mode": "candles"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "open_guess",
+      "ask": "Three identical candles: one open, one in a jar with a small gap, one sealed. Which keeps burning?",
+      "choices": {
+        "open": "The open candle",
+        "gap": "The small-gap jar",
+        "sealed": "The sealed jar"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "explain",
+      "tap": {
+        "thing": "jar",
+        "ask": "Tap the sealed jar to watch what happens."
+      },
+      "do": "burn_compare",
+      "say": "A flame needs fuel, heat and oxygen. The fuel in a candle is wax. Oxygen enters from the surrounding air. The flame is a sign that the fuel is reacting with oxygen. Fresh air must keep reaching the flame; the used air must be replaced.",
+      "next": "What happens inside?"
+    },
+    {
+      "name": "worked",
+      "do": "reopen_air",
+      "say": "A closed jar starts with some oxygen, so the candle does not go out the instant the lid closes. Eventually too little oxygen remains to sustain the flame, even though there is still wax. A small gap supplies some fresh air and the flame is weaker than in the open setup. This is combustion — burning. A flame under a sealed jar fades while its wax still remains. We have not removed its fuel; the changing condition is the oxygen supply.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "sealed_out",
+      "ask": "What is the missing condition when a candle in a sealed jar goes out with wax still left?",
+      "choices": {
+        "a": "More wax",
+        "b": "Enough oxygen",
+        "c": "A larger candle"
+      },
+      "right": "b",
+      "wrong": {
+        "a": "Look at the wax. It is still there inside the sealed jar.",
+        "c": "The size of the candle does not replace the missing air gas."
+      },
+      "next": "Continue"
+    },
+    {
+      "name": "fresh",
+      "at": "open_burn",
+      "ask": "The same candle is in an open jar. What supports the flame?",
+      "choices": {
+        "a": "Fresh air",
+        "b": "Darkness",
+        "c": "A sealed lid"
+      },
+      "right": "a",
+      "wrong": "Fresh air brings oxygen to replace used air around the flame."
+    }
+  ],
+  "later": {
+    "ask": "Which three things are needed for combustion?",
+    "say": "Which three things are needed for combustion?",
+    "answer": [
+      [
+        "Fuel, oxygen, heat.",
+        "Combustion needs"
+      ]
+    ],
+    "source": "B02 physical pp2-4 exercises 73-74; originally written school-aligned practice",
+    "choices": {
+      "a": "Air, water, salt",
+      "b": "Fuel, oxygen, heat",
+      "c": "Fuel, ice, nitrogen"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "air-chamber-detective",
+      "items": [
+        "g6t1-sc01-1",
+        "g6t1-sc01-2",
+        "g6t1-sc01-3"
+      ],
+      "label": "Air Chamber Detective"
+    }
+  ]
+}

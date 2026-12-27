@@ -32,13 +32,14 @@ window.addEventListener('message',e=>{
 
 // ---------- From a lesson. games:[{game:'penalty-shootout',items:['g1-t1-01',…],label:'المفعول به'}] in the lesson's own file.
 const clubNames={'penalty-shootout':'Penalty Shootout','plural-crafting':'Plural Crafting','spot-the-foul':'Spot the Foul','egypt-treasure-map':'Treasure Map','era-draft-league':'Era Draft League','match-weather-report':'Match Weather','build-a-baller':'Build-a-Baller','team-doctor':'Team Doctor',kit:'Kit Room',mine:'Word Mine',egypt:'Egypt Craft',glitch:'Time Glitch',film:'Film Studio',cafe:'Nile Diner',pilot:'Rescue Egypt'}
+for(const [k,{topic,title}] of Object.entries(openPack.about))clubNames[k]??=title||topic
 const clubPack=k=>Object.hasOwn(bundles,k)?k:'tryouts'
 const lessonGames=o=>(o.games||[]).filter(g=>!['film','pilot'].includes(g.game)||!pilotSmall)
 function lessonDoor(o){
  const L=o.L,list=lessonGames(o)
  L.keep(d=>{d.at='door'});lessonPath.length=0;pairBeat=null
  pairScreen(3,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<div class="pkLines"><div class="pkBigText">Now use it in ${list.length>1?'a game':clubNames[list[0].game]}.</div></div><p class="pkSay" role="status"></p><div class="pkDo"></div>`,'pkDoor')
- pairOne('.pkDo').innerHTML=`<div class="pkMenu">${list.map((g,i)=>revBtn(clubNames[g.game]+(L.data.played?.[i]?' ✓':'')+' '+icon('next',19),`lessonGame('${o.id}',${i})`,i?'pill':'pill primary')).join('')}${revBtn('School question',`lessonStart('${o.id}','q1')`,'link tiny')}</div>`
+ pairOne('.pkDo').innerHTML=`<div class="pkMenu">${list.map((g,i)=>revBtn(clubNames[g.game]+(L.data.played?.[i]?' ✓':'')+' '+icon('next',19),`lessonGame('${o.id}',${i})`,i?'pill':'pill primary')).join('')}${o.school?.length?revBtn('School question',`lessonStart('${o.id}','q1')`,'link tiny'):revBtn('Back to lesson menu',`lessonStart('${o.id}','menu')`,'link tiny')}</div>`
 }
 // A round has at most eight questions. Where a lesson has more, the ones he does not know yet come first, and the next visit brings others.
 const lessonRound=g=>g.items.length<9||clubPack(g.game)==='tryouts'?g.items:g.items.slice().sort((a,b)=>clubBank.knows(g.game,a)-clubBank.knows(g.game,b)).slice(0,8)
@@ -48,6 +49,6 @@ function lessonGame(id,i){
  const over=()=>{keep(d=>{(d.played??={})[i]??=today()});L.to(o.school?.length?'q1':'menu')}
  if(g.game==='film'||g.game==='pilot'){clubCore({...g,back:()=>L.to('door')},over);return}
  revMain('pilot',`<section class="pair pkRoom"><iframe title="${clubNames[g.game]}" sandbox="allow-scripts"></iframe></section>`,o.subject)
- clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:lessonRound(g),label:g.label||clubNames[g.game]},saved:L.data.games?.[i]||null,on:{
+ clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:lessonRound(g),label:g.label||clubNames[g.game],after:o.school?.length?'Now the school question':'Back to lesson menu'},saved:L.data.games?.[i]||null,on:{
   progress:value=>keep(d=>{(d.games??={})[i]=value}),return:()=>L.to('door'),school:over}})
 }

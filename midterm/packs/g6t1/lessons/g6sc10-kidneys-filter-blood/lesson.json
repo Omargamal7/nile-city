@@ -1,0 +1,98 @@
+{
+  "order": 310,
+  "subject": "sc",
+  "title": "Kidneys filter blood",
+  "label": "Excretion pathway",
+  "source": "B02 physical pp31-32 exercises 96-97; originally written school-aligned practice",
+  "listen": "The kidneys make urine; the bladder stores it.",
+  "asks": {
+    "guess": "Where is urine made?",
+    "try": "Structure making urine",
+    "fresh": "Tube to bladder"
+  },
+  "names": {
+    "bladder": "Bladder",
+    "kidneys": "Kidneys"
+  },
+  "scene": "g6sc-body-relay",
+  "set": {
+    "g6sc-body-relay": {
+      "mode": "kidney"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "kidney_guess",
+      "ask": "Is urine made in the bladder or the kidneys?",
+      "choices": {
+        "bladder": "In the bladder",
+        "kidneys": "In the kidneys"
+      },
+      "free": true,
+      "next": "Filter the blood"
+    },
+    {
+      "name": "explain",
+      "tap": {
+        "thing": "kidney",
+        "ask": "Tap the kidneys to watch how wastes are filtered."
+      },
+      "do": "filter_blood",
+      "say": "As cells work, waste substances build up. Excretion removes metabolic wastes. The kidneys, two bean-shaped organs toward the back, filter blood, removing wastes such as urea and extra water and salts while helping maintain water and salt balance. Cleaned blood returns to the body's circulation. The kidneys make urine; the two ureters carry urine to the bladder, where it is stored. The urethra carries it out of the body. Carbon dioxide is another excreted waste but leaves through the lungs, not in the same urine pathway. Worked: Urine travels down a ureter from the kidney to the bladder. The bladder stores it but does not produce it.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "kidney_filter",
+      "ask": "Which structure makes urine?",
+      "choices": {
+        "a": "Urethra",
+        "b": "Kidney",
+        "c": "Bladder"
+      },
+      "right": "b",
+      "wrong": "The bladder only stores urine. The kidneys filter blood to make urine."
+    },
+    {
+      "name": "fresh",
+      "at": "kidney_filter",
+      "ask": "Which tube carries urine from a kidney to the bladder?",
+      "choices": {
+        "a": "Trachea",
+        "b": "Ureter",
+        "c": "Oesophagus"
+      },
+      "right": "b",
+      "wrong": "The two ureters connect the kidneys to the bladder."
+    }
+  ],
+  "later": {
+    "ask": "Which route removes carbon dioxide from the body?",
+    "say": "Which route removes carbon dioxide from the body?",
+    "answer": [
+      [
+        "Lungs.",
+        "CO₂ exit route"
+      ]
+    ],
+    "source": "B02 physical pp31-32 exercises 96-97; originally written school-aligned practice",
+    "choices": {
+      "a": "Lungs",
+      "b": "Ureter",
+      "c": "Rectum"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "body-relay-clinic",
+      "items": [
+        "g6t1-sc10-1",
+        "g6t1-sc10-2",
+        "g6t1-sc10-3"
+      ],
+      "label": "Body Relay Clinic"
+    }
+  ]
+}

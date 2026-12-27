@@ -1,0 +1,186 @@
+{
+  "order": 410,
+  "subject": "ma",
+  "title": "Read the parts of an expression",
+  "label": "Read the parts of an expression",
+  "source": "Grade 6 Term 1 Maths. HW required pp20–21; CW p45; NOV p1 Q3(b); M week6 supplementary, week7. · Source-based practice, not exam questions.",
+  "listen": "An expression names a value but doesn't make a claim. A variable is a letter representing a value; a coefficient is the numerical multiplier; a constant is a term without a variable. Terms are separated by addition/subtraction, including the sign. An equation has an equals sign; an inequality uses <,>,≤,≥. Like terms have the same variable part and powers.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "sort-cards",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "sort-cards",
+      "set": {
+        "cards": [
+          "5x",
+          "3",
+          "2x"
+        ],
+        "boxes": [
+          "Variable terms",
+          "Constant"
+        ],
+        "into": [
+          0,
+          1,
+          0
+        ]
+      },
+      "at": "pile",
+      "ask": "Which pieces of 5x+3+2x belong together?",
+      "choices": {
+        "g0": "5x and 2x",
+        "g1": "3 and 2x"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "sort-cards",
+      "set": {
+        "cards": [
+          "5x",
+          "3",
+          "2x"
+        ],
+        "boxes": [
+          "Variable terms",
+          "Constant"
+        ],
+        "into": [
+          0,
+          1,
+          0
+        ]
+      },
+      "do": "sort",
+      "say": "5x+3+2x has like terms 5x and 2x, plus constant 3."
+    },
+    {
+      "name": "show2",
+      "scene": "sort-cards",
+      "set": {
+        "cards": [
+          "3x+5",
+          "x+5=12",
+          "x>2"
+        ],
+        "boxes": [
+          "Expression",
+          "Equation",
+          "Inequality"
+        ],
+        "into": [
+          0,
+          1,
+          2
+        ]
+      },
+      "do": "sort",
+      "say": "An expression has no relation sign. An equation has equals; an inequality compares."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Read the parts of an expression"
+        ],
+        "blocks": [
+          "Terms"
+        ]
+      },
+      "do": "turn",
+      "say": "An expression names a value but doesn't make a claim. A variable is a letter representing a value; a coefficient is the numerical multiplier; a constant is a term without a variable. Terms are separated by addition/subtraction, including the sign. An equation has an equals sign; an inequality uses <,>,≤,≥. Like terms have the same variable part and powers.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "8y − 2"
+        ],
+        "blocks": [
+          "8"
+        ]
+      },
+      "at": "words",
+      "ask": "Coefficient of y in 8y−2?",
+      "choices": {
+        "o0": "−2",
+        "o1": "8",
+        "o2": "y",
+        "o3": "1"
+      },
+      "right": "o1",
+      "wrong": "8 multiplies y. −2 is the constant term.",
+      "then": {
+        "do": "turn",
+        "say": "8 multiplies y. −2 is the constant term."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Choose an equation"
+        ],
+        "blocks": [
+          "x=6"
+        ]
+      },
+      "at": "words",
+      "ask": "Which is an equation?",
+      "choices": {
+        "o0": "3x",
+        "o1": "4x+3",
+        "o2": "x=6",
+        "o3": "x<6"
+      },
+      "right": "o2",
+      "wrong": "An equation contains an equality sign; x = 6 makes a claim.",
+      "then": {
+        "do": "turn",
+        "say": "An equation contains an equality sign; x = 6 makes a claim."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which is like 7a?",
+    "answer": [
+      [
+        "−3a",
+        "−3a has the same variable and power as 7a; its coefficient differs."
+      ]
+    ],
+    "source": "Our own question based on HW required pp20–21; CW p45; NOV p1 Q3(b); M week6 supplementary, week7.",
+    "choices": {
+      "o0": "−3a",
+      "o1": "7b",
+      "o2": "7a²",
+      "o3": "7"
+    },
+    "right": "o0",
+    "say": "Which is like 7a?"
+  },
+  "games": [
+    {
+      "game": "machine-maker",
+      "items": [
+        "g6t1-m610-1",
+        "g6t1-m610-2",
+        "g6t1-m610-3"
+      ],
+      "label": "Read the parts of an expression"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "order": 420,
+  "subject": "ma",
+  "title": "Ask a statistical question, read a frequency table",
+  "label": "Ask a statistical question, read a frequency table",
+  "source": "Grade 6 Maths draft M620. HW required pp42–43; CW p134; M week12 pp53–55.",
+  "scene": "grade6-data-display",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "bars",
+        "values": [
+          4,
+          7,
+          3
+        ],
+        "label": "Fruit categories",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "bars",
+        "values": [
+          4,
+          7,
+          3
+        ],
+        "label": "Fruit categories",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A statistical question expects variability across responses. \"What time did today's lesson begin?\" has one exact answer; \"How many minutes did each pupil spend reading yesterday?\" has many possible answers. Data may be numerical (minutes) or categorical (favourite colour). Frequency is how many observations have a value/category. A bar graph has separate bars for categories."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "bars",
+        "values": [
+          4,
+          7,
+          3
+        ],
+        "label": "Fruit categories",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Favourite fruit: apple 4, mango 7, banana 3. The total is 4+7+3=14. Mango is most frequent. \"Favourite fruit\" is categorical data, even though counts are numbers.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "bars",
+        "values": [
+          2,
+          4,
+          3
+        ],
+        "label": "Answers from several pupils",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Which is a statistical question?",
+      "choices": {
+        "a": "What is 2+2?",
+        "b": "What is my name?",
+        "c": "How many books did each pupil read?",
+        "d": "How many days are in this week?"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "Book counts vary across pupils. The other questions have one fixed answer."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "bars",
+        "values": [
+          5,
+          6,
+          3
+        ],
+        "label": "Counts 5, 6, 3",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "Categories have counts 5,6,3. Total?",
+      "choices": {
+        "a": "14",
+        "b": "11",
+        "c": "15",
+        "d": "8"
+      },
+      "right": "a",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "5+6+3=14 observations."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Favourite colours are",
+    "answer": [
+      [
+        "categorical data",
+        "Colour names are categories; counts do not change the data type."
+      ]
+    ],
+    "source": "M620; HW required pp42–43; CW p134; M week12 pp53–55.",
+    "choices": {
+      "a": "continuous measurements",
+      "b": "categorical data",
+      "c": "fractions",
+      "d": "an equation"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "stadium-stats-studio",
+      "items": [
+        "g6t1-m620-1",
+        "g6t1-m620-2",
+        "g6t1-m620-3"
+      ],
+      "label": "Ask a statistical question, read a frequency table"
+    }
+  ]
+}

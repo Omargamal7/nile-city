@@ -1,0 +1,149 @@
+{
+  "order": 423,
+  "subject": "ma",
+  "title": "Mean as a balance point",
+  "label": "Mean as a balance point",
+  "source": "Grade 6 Maths draft M623. HW pp55–56; CW p180; M p63 A Q2.3/Q2.5, p64 B Q1.2/Q2.3, p65 C Q1.1–2.",
+  "scene": "grade6-data-display",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "mean",
+        "values": [
+          4,
+          12,
+          5
+        ],
+        "label": "Equal shares",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "mean",
+        "values": [
+          4,
+          12,
+          5
+        ],
+        "label": "Equal shares",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Mean is total divided by number of observations, not by how many different values there are. Imagine sharing all objects equally among participants or balancing equally weighted dots on a beam. The resulting equal share is the mean, which can be a decimal and needn't be one original value."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "mean",
+        "values": [
+          4,
+          12,
+          5
+        ],
+        "label": "Equal shares",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "4,12,5 pencils: total=21, count=3, mean=7. On a dot plot with values 2,4,8,10, equal pairs balance around 6; total=24, mean=6. A repeated value still counts every occurrence.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "mean",
+        "values": [
+          3,
+          7,
+          8
+        ],
+        "label": "Mean of 3,7,8",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Mean of 3,7,8?",
+      "choices": {
+        "a": "5",
+        "b": "6",
+        "c": "7",
+        "d": "18"
+      },
+      "right": "b",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "(3+7+8)÷3=6; all three trays receive six."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "mean",
+        "values": [
+          2,
+          2,
+          8
+        ],
+        "label": "Mean of 2,2,8",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "Mean of 2,2,8?",
+      "choices": {
+        "a": "5",
+        "b": "6",
+        "c": "4",
+        "d": "12"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "Count each 2, even though repeated: (2+2+8)÷3=4."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Four equal-weight observations total 30. Mean?",
+    "answer": [
+      [
+        "7.5",
+        "30÷4=7.5. A mean need not be a whole number."
+      ]
+    ],
+    "source": "M623; HW pp55–56; CW p180; M p63 A Q2.3/Q2.5, p64 B Q1.2/Q2.3, p65 C Q1.1–2.",
+    "choices": {
+      "a": "7.5",
+      "b": "8",
+      "c": "26",
+      "d": "120"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "stadium-stats-studio",
+      "items": [
+        "g6t1-m623-1",
+        "g6t1-m623-2",
+        "g6t1-m623-3"
+      ],
+      "label": "Mean as a balance point"
+    }
+  ]
+}

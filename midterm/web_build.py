@@ -53,8 +53,11 @@ def make(pack):
     version = hashlib.sha256((page + worker + ' '.join(order)).encode()).hexdigest()[:12]
     (site / 'index.html').write_text(page.replace('@VERSION@', version))
     (site / 'sw.js').write_text(worker.replace('@VERSION@', version).replace('@SOUNDS@', ' '.join(order)))
-    for f in ('manifest.webmanifest', 'icon-192.png', 'icon-512.png'):
+    for f in ('icon-192.png', 'icon-512.png'):
         shutil.copyfile(r / 'web' / f, site / f)
+    manifest=json.loads((r/'web'/'manifest.webmanifest').read_text())
+    manifest['description']='Lessons, games and revision for Grade '+str(load(pack)['grade'])
+    (site/'manifest.webmanifest').write_text(json.dumps(manifest,separators=(',',':')))
     for f in ('Nile-City-Two-Lessons.html', 'Read-me.txt', 'Coverage.csv'):
         if (out_dir(pack) / f).exists(): shutil.copyfile(out_dir(pack) / f, site / f)
     print('website', pack, version, (site / 'index.html').stat().st_size, 'bytes;', n, 'recordings,', len(order), 'files,', size, 'bytes')

@@ -1,0 +1,314 @@
+{
+  "subject": "sc",
+  "topic": "Breathing, lungs, heart, kidneys, and organ teamwork",
+  "rules": [
+    {
+      "title": "Exhaled air",
+      "text": "Exhaled air still has oxygen, just less than inhaled air, and it has more carbon dioxide.",
+      "source": "B02 physical pp14-15"
+    },
+    {
+      "title": "Lungs and diaphragm",
+      "text": "Diaphragm down = more chest space = air enters. Diaphragm up = less chest space = air leaves.",
+      "source": "B02 physical pp16-18"
+    },
+    {
+      "title": "Two heart loops",
+      "text": "Pulmonary circulation runs heart to lungs and back. Systemic circulation runs heart to body and back.",
+      "source": "B02 physical pp27-30"
+    },
+    {
+      "title": "Kidneys filter blood",
+      "text": "Kidneys make urine. Ureters carry it to the bladder to be stored. CO₂ leaves through the lungs.",
+      "source": "B02 physical pp31-32"
+    }
+  ],
+  "items": [
+    {
+      "id": "g6t1-sc04-1",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "breath_compare",
+      "prompt": "Compared with room air, exhaled air normally contains:",
+      "options": [
+        "More oxygen and less CO₂",
+        "Less oxygen and more CO₂",
+        "No gases"
+      ],
+      "answer": 1,
+      "hint": "Cells use some oxygen and send carbon dioxide back to the lungs.",
+      "wrongWhy": {
+        "0": "Your body takes in oxygen and releases CO₂, so exhaled air has less O₂ and more CO₂.",
+        "2": "Exhaled air is still a mixture of gases."
+      },
+      "sourceLabel": "B02 physical pp14-15 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc04-2",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "breath_o2_left",
+      "prompt": "Which gas remains present in exhaled air, even though there is less of it?",
+      "options": [
+        "Oxygen",
+        "No gas",
+        "Water only"
+      ],
+      "answer": 0,
+      "hint": "We do not use up all the oxygen we breathe in.",
+      "wrongWhy": {
+        "1": "Exhaled air contains nitrogen, oxygen, CO₂, and water vapour.",
+        "2": "Exhaled air contains gases as well as water vapour."
+      },
+      "sourceLabel": "B02 physical pp14-15 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc04-3",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "breath_energy",
+      "prompt": "Why does the body need oxygen?",
+      "options": [
+        "To release energy from food",
+        "To turn food into bones instantly",
+        "To fill air bags"
+      ],
+      "answer": 0,
+      "hint": "Cells use oxygen and food to release usable energy.",
+      "wrongWhy": {
+        "1": "Oxygen helps cells release energy from food, not turn it instantly into bones.",
+        "2": "Air bags are only a lab comparison tool, not why cells need oxygen."
+      },
+      "sourceLabel": "B02 physical pp14-15 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc05-1",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "alveoli_swap",
+      "prompt": "Oxygen moves from alveoli into:",
+      "options": [
+        "Blood",
+        "The stomach",
+        "Bones directly"
+      ],
+      "answer": 0,
+      "hint": "Alveoli are surrounded by tiny blood vessels for gas swap.",
+      "wrongWhy": {
+        "1": "The stomach is part of the digestive path, not gas exchange.",
+        "2": "Oxygen travels through blood to reach body tissues."
+      },
+      "sourceLabel": "B02 physical pp16-18 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc05-2",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "diaphragm_up",
+      "prompt": "During exhalation the diaphragm normally moves:",
+      "options": [
+        "Down while chest enlarges",
+        "Up while chest space decreases",
+        "To the wrist"
+      ],
+      "answer": 1,
+      "hint": "When the diaphragm relaxes, it rises and pushes air out.",
+      "wrongWhy": {
+        "0": "Moving down and enlarging the chest causes inhalation (air entering).",
+        "2": "The diaphragm stays right below the lungs."
+      },
+      "sourceLabel": "B02 physical pp16-18 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc05-3",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "fish_gills",
+      "prompt": "Fish obtain dissolved oxygen using:",
+      "options": [
+        "Gills",
+        "The stomach",
+        "Roots"
+      ],
+      "answer": 0,
+      "hint": "Cats use lungs for air; fish collect dissolved oxygen from water with this organ.",
+      "wrongWhy": {
+        "1": "The stomach digests food.",
+        "2": "Roots are plant parts, not fish organs."
+      },
+      "sourceLabel": "B02 physical pp16-18 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc09-1",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "heart_pulmonary",
+      "prompt": "Which circulation runs between heart and lungs?",
+      "options": [
+        "Systemic",
+        "Pulmonary",
+        "Digestive"
+      ],
+      "answer": 1,
+      "hint": "Pulmonary means lungs.",
+      "wrongWhy": {
+        "0": "Systemic circulation runs between the heart and the rest of the body.",
+        "2": "Digestive is the food pathway, not a blood circuit name."
+      },
+      "sourceLabel": "B02 physical pp27-30 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc09-2",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "heart_exercise",
+      "prompt": "During exercise, the heart usually pumps:",
+      "options": [
+        "Faster",
+        "Never at all",
+        "Only once"
+      ],
+      "answer": 0,
+      "hint": "Working muscles need more oxygen and blood delivered quickly.",
+      "wrongWhy": {
+        "1": "The heart keeps pumping continuously to keep cells supplied.",
+        "2": "A single beat would not supply working muscles."
+      },
+      "sourceLabel": "B02 physical pp27-30 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc09-3",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "heart_systemic",
+      "prompt": "Blood that leaves the left ventricle enters which circuit?",
+      "options": [
+        "Body circulation",
+        "Food pipe",
+        "Urinary tube"
+      ],
+      "answer": 0,
+      "hint": "Oxygen-rich blood leaves the left ventricle to travel around the body.",
+      "wrongWhy": {
+        "1": "The food pipe (oesophagus) carries food, not blood.",
+        "2": "Urinary tubes carry urine from kidneys, not blood from the heart."
+      },
+      "sourceLabel": "B02 physical pp27-30 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc10-1",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "kidney_filter",
+      "prompt": "Which structure makes urine?",
+      "options": [
+        "Urethra",
+        "Kidney",
+        "Bladder"
+      ],
+      "answer": 1,
+      "hint": "The two bean-shaped organs toward the back filter blood to produce urine.",
+      "wrongWhy": {
+        "0": "The urethra carries urine out of the body.",
+        "2": "The bladder stores urine; it does not make it."
+      },
+      "sourceLabel": "B02 physical pp31-32 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc10-2",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "ureter_tube",
+      "prompt": "Which tube carries urine from a kidney to the bladder?",
+      "options": [
+        "Trachea",
+        "Ureter",
+        "Oesophagus"
+      ],
+      "answer": 1,
+      "hint": "Two of these tubes connect the kidneys down to the bladder.",
+      "wrongWhy": {
+        "0": "The trachea carries air to the lungs.",
+        "2": "The oesophagus carries food to the stomach."
+      },
+      "sourceLabel": "B02 physical pp31-32 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc10-3",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "co2_lungs",
+      "prompt": "Which route removes carbon dioxide from the body?",
+      "options": [
+        "Lungs",
+        "Ureter",
+        "Rectum"
+      ],
+      "answer": 0,
+      "hint": "Carbon dioxide is breathed out, not passed out as urine or solid waste.",
+      "wrongWhy": {
+        "1": "The ureter carries urine from a kidney to the bladder.",
+        "2": "The rectum stores solid digestive waste."
+      },
+      "sourceLabel": "B02 physical pp31-32 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc11-1",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "organs_pair",
+      "prompt": "Which pair contributes nutrients and oxygen that blood carries?",
+      "options": [
+        "Intestines and lungs",
+        "Bladder and ribs",
+        "Hair and teeth"
+      ],
+      "answer": 0,
+      "hint": "One absorbs digested food and the other swaps gases with blood.",
+      "wrongWhy": {
+        "1": "The bladder stores urine and ribs protect chest organs.",
+        "2": "Teeth break food down mechanically; hair does not supply oxygen or nutrients to blood."
+      },
+      "sourceLabel": "B02 physical pp33-35 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc11-2",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "organs_ribs",
+      "prompt": "What protects the heart and lungs in the chest?",
+      "options": [
+        "Ribs",
+        "Villi",
+        "Stomata"
+      ],
+      "answer": 0,
+      "hint": "This curved cage of bones surrounds the chest organs.",
+      "wrongWhy": {
+        "1": "Villi are tiny finger-like folds inside the small intestine.",
+        "2": "Stomata are tiny pores on plant leaves."
+      },
+      "sourceLabel": "B02 physical pp33-35 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc11-3",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "organs_heart_role",
+      "prompt": "Which is the modern function of the heart?",
+      "options": [
+        "Pumps blood",
+        "Makes urine",
+        "Stores all food"
+      ],
+      "answer": 0,
+      "hint": "The muscular heart pumps continuously around both blood circuits.",
+      "wrongWhy": {
+        "1": "Kidneys make urine.",
+        "2": "The heart pumps blood; it does not store food."
+      },
+      "sourceLabel": "B02 physical pp33-35 · originally written practice"
+    }
+  ],
+  "title": "Body Relay Clinic"
+}

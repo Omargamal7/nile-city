@@ -1,0 +1,162 @@
+{
+  "order": 405,
+  "subject": "ma",
+  "title": "Fractions with a common denominator",
+  "label": "Fractions with a common denominator",
+  "source": "Grade 6 Term 1 Maths. HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1. · Source-based practice, not exam questions.",
+  "listen": "Denominators tell the size of each piece. Before adding or subtracting, make the pieces equal using the LCM of the denominators. Multiply numerator and denominator by the same number; that changes the name, not the amount. Add/subtract numerators only after denominators agree; simplify and convert improper fractions if helpful.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "jump-line",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "jump-line",
+      "set": {
+        "jumps": [
+          "3",
+          "4"
+        ],
+        "stop": "12"
+      },
+      "at": "start",
+      "ask": "Add sixths and quarters. What first?",
+      "choices": {
+        "g0": "Equal-size pieces",
+        "g1": "Add denominators"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "jump-line",
+      "set": {
+        "jumps": [
+          "3",
+          "4"
+        ],
+        "stop": "12"
+      },
+      "do": "jump",
+      "say": "The denominators 3 and 4 first meet at 12; now the pieces have the same size."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "5/6",
+          "minus 1/4"
+        ],
+        "blocks": [
+          "10/12",
+          "− 3/12"
+        ],
+        "result": "7/12"
+      },
+      "do": "turn",
+      "say": "5/6−1/4=10/12−3/12=7/12. Subtract numerators only once the denominators match."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Fractions with a common denominator"
+        ],
+        "blocks": [
+          "Common pieces"
+        ]
+      },
+      "do": "turn",
+      "say": "Denominators tell the size of each piece. Before adding or subtracting, make the pieces equal using the LCM of the denominators. Multiply numerator and denominator by the same number; that changes the name, not the amount. Add/subtract numerators only after denominators agree; simplify and convert improper fractions if helpful.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "4 and 6"
+        ],
+        "blocks": [
+          "12"
+        ]
+      },
+      "at": "words",
+      "ask": "LCM of denominators 4 and 6?",
+      "choices": {
+        "o0": "24",
+        "o1": "12",
+        "o2": "2",
+        "o3": "10"
+      },
+      "right": "o1",
+      "wrong": "4, 8, 12 and 6, 12 first meet at 12.",
+      "then": {
+        "do": "turn",
+        "say": "4, 8, 12 and 6, 12 first meet at 12."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "1/4 + 1/6"
+        ],
+        "blocks": [
+          "5/12"
+        ]
+      },
+      "at": "words",
+      "ask": "1/4+1/6=?",
+      "choices": {
+        "o0": "2/10",
+        "o1": "2/24",
+        "o2": "5/12",
+        "o3": "1/2"
+      },
+      "right": "o2",
+      "wrong": "1/4 = 3/12, 1/6 = 2/12. Add the numerators: 5/12.",
+      "then": {
+        "do": "turn",
+        "say": "1/4 = 3/12, 1/6 = 2/12. Add the numerators: 5/12."
+      }
+    }
+  ],
+  "later": {
+    "ask": "3 1/2−1 3/4=?",
+    "answer": [
+      [
+        "1 3/4",
+        "3 1/2 = 2 6/4; subtract 1 3/4 to get 1 3/4."
+      ]
+    ],
+    "source": "Our own question based on HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1.",
+    "choices": {
+      "o0": "2 1/4",
+      "o1": "1 1/4",
+      "o2": "2 3/4",
+      "o3": "1 3/4"
+    },
+    "right": "o3",
+    "say": "3 1/2−1 3/4=?"
+  },
+  "games": [
+    {
+      "game": "cargo-kingdom",
+      "items": [
+        "g6t1-m605-1",
+        "g6t1-m605-2",
+        "g6t1-m605-3"
+      ],
+      "label": "Fractions with a common denominator"
+    }
+  ]
+}

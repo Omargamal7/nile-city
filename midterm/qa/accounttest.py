@@ -283,7 +283,7 @@ def wait_for(page, expr, timeout=15000):
     diag = page.evaluate("() => ({ acct: NileAccount?.getState?.(), live: document.querySelector('#naLive')?.textContent, errs: [...document.querySelectorAll('.na-field-err')].map(e=>e.textContent).filter(Boolean) })")
     raise AssertionError(f'Timed out waiting for: {expr} | diag={diag}')
 
-def route_app(context, backend, html_bytes, extra_leaks):
+def route_app(context, backend, html_bytes, extra_leaks, grade6_bytes=None):
     def handler(route):
         u = route.request.url
         if u.startswith(API_G5) or u.startswith(API_G6):
@@ -292,6 +292,8 @@ def route_app(context, backend, html_bytes, extra_leaks):
             return backend.handle(route)
         if u == CANONICAL + '/' or u == CANONICAL + '/index.html':
             return route.fulfill(status=200, content_type='text/html; charset=utf-8', body=html_bytes)
+        if grade6_bytes is not None and u in (CANONICAL + '/g6t1/', CANONICAL + '/g6t1/index.html'):
+            return route.fulfill(status=200, content_type='text/html; charset=utf-8', body=grade6_bytes)
         if u.startswith(CANONICAL + '/'):
             # Don't register SW inside unit mock-API contexts (real SW tested in webtest.py).
             return route.abort()
@@ -405,11 +407,11 @@ def main():
         got_cred = page.evaluate("([pw, name]) => NileAccount.deriveCredential(pw, name, 5)", [unicode_pw, 'uni_test'])
         check('PBKDF2-SHA256 600k matches Begoodboy byte-for-byte (UTF-8)', got_cred == expected_cred, (got_cred, expected_cred))
 
-        # 3. Grade 6 UI copy does not imply Grade 6 curriculum exists.
+        # 3. Account choices clearly identify the currently displayed pack.
         page.locator('#naStatusBtn').click()
         page.locator('label[for="naGrade6"]').click()
         note_g6 = page.locator('#naGradeNote').inner_text()
-        check('Grade 6 note clarifies Grade 5 pack', 'Grade 5 learning pack' in note_g6 and 'not included' in note_g6, note_g6)
+        check('Grade 6 note clarifies current Grade 5 pack', 'Grade 5 learning pack' in note_g6 and 'matching grade' in note_g6, note_g6)
         page.locator('#nileAcctDialog .na-close').click()
 
         # 4. Login Grade 5 family child (synth-g5), check credentials:'omit' / token only in sessionStorage / no guest auto-upload.

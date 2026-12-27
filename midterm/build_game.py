@@ -56,7 +56,11 @@ sub(old,'"en-2-4-2":'+dump({'text':"The Equator is the widest circle of latitude
 sub('function home(){','function originalCity(){')
 sub('onclick="openStory(\'penalty-shootout\')">${icon(\'next\',20)} Try a penalty kick','onclick="home()">${icon(\'back\',20)} Nile City')
 sub('''<button class="pill" onclick="myShelf()">${icon('book',19)} My games</button></div></div>`''','''<button class="pill" onclick="myShelf()">${icon('book',19)} My games</button></div>${pilotHouse()}</div>`''')
-sub('const tracks={','const tracks='+dump(audio)[:-1]+(',' if audio else ''))
+# Do not ship or cache the old Grade 5 recorded activities in a non-first pack.
+if course['first']:
+ sub('const tracks={','const tracks='+dump(audio)[:-1]+(',' if audio else ''))
+else:
+ mark='const tracks=';at=base.index(mark)+len(mark);_,end=json.JSONDecoder().raw_decode(base[at:]);base=base[:at]+dump(audio)+base[at+end:]
 sub('Nile City Club · Grade 5</title>','Nile City · '+course['name']+'</title>')
 from pilot_build import bundles,course_source,lesson_css,pilot_sources
 sub('</style></head>',files('revision.css')+'\n'+''.join((P/s).with_suffix('.css').read_text()+'\n' for s in course['scripts'] if (P/s).with_suffix('.css').exists())+files('pilot.css pair.css coreGames.css account.css')+lesson_css()+'</style></head>')
@@ -65,7 +69,7 @@ sub('function notebook(){','function notebook(){if(document.querySelector(".revi
 sub('onclick="home()">${icon(\'back\')} Nile City','onclick="originalCity()">${icon(\'back\')} Nile City')
 # The framed games come from midterm/games now, not from the frozen file.
 mark='},bundles={';at=base.index(mark)+len(mark)-1;assert base.count(mark)==1
-old,end=json.JSONDecoder().raw_decode(base[at:]);new=bundles();assert new.keys()<=old.keys()
+old,end=json.JSONDecoder().raw_decode(base[at:]);new=bundles();assert not course['first'] or new.keys()<=old.keys()
 base=base[:at]+dump(new)+base[at+end:]
 def swap(name,source):
  # Puts a new function in the place of an old one.
@@ -101,6 +105,13 @@ sub('''`<path d="M46 ${y}H617M${x} 10V510" stroke="#b93a48" stroke-width="3.5" f
 sub("const ns=dn>0?'north'","pilotArrow(dn,de);const ns=dn>0?'north'")
 sub("$('#fly').hidden=true;$('#advice')","pilotDrop();$('#fly').hidden=true;$('#advice')")
 sub('<p>Pick a story to explore before you play.</p>',"<p>${openPack.stories?'Pick a story to explore before you play.':'Pick a game.'}</p>")
+# New packs have their own games, including a Maths game district rather than the legacy cafe route.
+sub("i===1?'teach(1)':'showClub('+i+')'", "openPack.stories&&i===1?'teach(1)':'showClub('+i+')'")
+sub('function sceneArt(k,n){',"""function sceneArt(k,n){
+ if(!openPack.first&&openPack.about[k]){
+  const lesson=Object.values(lessons).find(o=>o.games?.some(g=>g.game===k));
+  if(lesson)return '<div class="flatpic">'+lesson.cover()+'</div>';
+ }""")
 # At the end of the three games in the page he goes back to the 15 games, not to Learn Mode.
 sub('interest(2);home()">Switch game','interest(2);originalCity()">Switch game');sub('interest(3);home()">Stop for now','interest(3);originalCity()">Stop for now')
 # One backup for everything (saveCode.js).

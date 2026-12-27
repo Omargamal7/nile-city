@@ -1,0 +1,195 @@
+{
+  "subject": "sc",
+  "topic": "Digestive path, saliva starch test, villi, and the liver",
+  "rules": [
+    {
+      "title": "Food path vs air path",
+      "text": "Food travels down the oesophagus (not the trachea) to the stomach, small intestine, large intestine, and rectum.",
+      "source": "B02 physical pp20-22"
+    },
+    {
+      "title": "Saliva and starch",
+      "text": "Saliva helps break complex starch into simpler sugars. Iodine stays yellow-brown when most starch is broken down.",
+      "source": "B02 physical p23; R01 p1"
+    },
+    {
+      "title": "Villi and liver",
+      "text": "Finger-like villi expand absorption area in the small intestine. The liver makes bile to split fat into tiny droplets.",
+      "source": "B02 physical pp24-25"
+    }
+  ],
+  "items": [
+    {
+      "id": "g6t1-sc06-1",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "path_small",
+      "prompt": "Which organ is the main place nutrients are absorbed?",
+      "options": [
+        "Small intestine",
+        "Rectum",
+        "Trachea"
+      ],
+      "answer": 0,
+      "hint": "After digestion continues here, most nutrients enter the body through its inner wall.",
+      "wrongWhy": {
+        "1": "The rectum stores solid waste before it leaves.",
+        "2": "The trachea is the air pipe to the lungs."
+      },
+      "sourceLabel": "B02 physical pp20-22 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc06-2",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "path_oesophagus",
+      "prompt": "Which tube leads food specifically from the mouth to the stomach?",
+      "options": [
+        "Trachea",
+        "Oesophagus",
+        "Ureter"
+      ],
+      "answer": 1,
+      "hint": "It is the food pipe, separate from the windpipe.",
+      "wrongWhy": {
+        "0": "The trachea carries air to the lungs.",
+        "2": "The ureter carries urine from a kidney to the bladder."
+      },
+      "sourceLabel": "B02 physical pp20-22 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc06-3",
+      "tier": 1,
+      "type": "mcq",
+      "sceneKey": "path_large",
+      "prompt": "What is the role of the large intestine in the binder?",
+      "options": [
+        "Pumps blood",
+        "Absorbs water from remaining food material",
+        "Brings air into lungs"
+      ],
+      "answer": 1,
+      "hint": "After the small intestine absorbs most nutrients, leftover material moves here.",
+      "wrongWhy": {
+        "0": "The heart pumps blood.",
+        "2": "The trachea and lungs handle air."
+      },
+      "sourceLabel": "B02 physical pp20-22 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc07-1",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "saliva_yellow",
+      "prompt": "What did the official saliva-treated sample's yellow-brown iodine result indicate?",
+      "options": [
+        "Most starch was broken down",
+        "Starch was produced",
+        "Oxygen disappeared"
+      ],
+      "answer": 0,
+      "hint": "Blue-black means starch remains; yellow-brown means most starch is gone.",
+      "wrongWhy": {
+        "1": "If starch had been produced, iodine would turn dark blue-black.",
+        "2": "Iodine tests for starch, not oxygen."
+      },
+      "sourceLabel": "B02 physical p23; R01 p1 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc07-2",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "saliva_starch",
+      "prompt": "Which is the complex food substance being changed by saliva in this experiment?",
+      "options": [
+        "Starch",
+        "Carbon dioxide",
+        "Salt"
+      ],
+      "answer": 0,
+      "hint": "Saliva breaks this down into simpler sugars.",
+      "wrongWhy": {
+        "1": "Carbon dioxide is a gas.",
+        "2": "Iodine reacts with starch, not salt."
+      },
+      "sourceLabel": "B02 physical p23; R01 p1 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc07-3",
+      "tier": 2,
+      "type": "mcq",
+      "sceneKey": "saliva_mouth",
+      "prompt": "Where does digestion of starch begin?",
+      "options": [
+        "Bladder",
+        "Mouth",
+        "Lungs"
+      ],
+      "answer": 1,
+      "hint": "Saliva mixes with food as soon as you chew.",
+      "wrongWhy": {
+        "0": "The bladder stores urine.",
+        "2": "The lungs exchange gases."
+      },
+      "sourceLabel": "B02 physical p23; R01 p1 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc08-1",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "villi_surface",
+      "prompt": "Which feature increases the inner small intestine's absorption surface?",
+      "options": [
+        "Villi",
+        "Ribs",
+        "Teeth"
+      ],
+      "answer": 0,
+      "hint": "These tiny finger-like folds contain blood vessels.",
+      "wrongWhy": {
+        "1": "Ribs protect the heart and lungs in the chest.",
+        "2": "Teeth break food into pieces in the mouth."
+      },
+      "sourceLabel": "B02 physical pp24-25 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc08-2",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "liver_bile",
+      "prompt": "Which organ produces bile?",
+      "options": [
+        "Liver",
+        "Bladder",
+        "Heart"
+      ],
+      "answer": 0,
+      "hint": "Bile separates fat into tiny droplets for easier digestion and absorption.",
+      "wrongWhy": {
+        "1": "The bladder stores urine.",
+        "2": "The heart pumps blood."
+      },
+      "sourceLabel": "B02 physical pp24-25 · originally written practice"
+    },
+    {
+      "id": "g6t1-sc08-3",
+      "tier": 3,
+      "type": "mcq",
+      "sceneKey": "villi_absorb",
+      "prompt": "What does absorption mean?",
+      "options": [
+        "Nutrients passing from intestine into the body",
+        "Food being cut by teeth",
+        "Air moving into lungs"
+      ],
+      "answer": 0,
+      "hint": "Digested small molecules cross the intestinal wall into blood vessels.",
+      "wrongWhy": {
+        "1": "Cutting food with teeth is mechanical digestion in the mouth.",
+        "2": "Air moving into lungs is inhalation."
+      },
+      "sourceLabel": "B02 physical pp24-25 · originally written practice"
+    }
+  ],
+  "title": "Gut Journey"
+}

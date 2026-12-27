@@ -1,0 +1,98 @@
+{
+  "order": 311,
+  "subject": "sc",
+  "title": "Organs work together",
+  "label": "Body organ relay",
+  "source": "B02 physical pp33-35 exercises 98-99; originally written school-aligned practice",
+  "listen": "Organs have different jobs but cooperate through blood vessels.",
+  "asks": {
+    "guess": "Can the heart work alone?",
+    "try": "Nutrients and oxygen pair",
+    "fresh": "Chest protection"
+  },
+  "names": {
+    "yes": "Heart alone",
+    "no": "Needs other organs"
+  },
+  "scene": "g6sc-body-relay",
+  "set": {
+    "g6sc-body-relay": {
+      "mode": "organs"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "organs_guess",
+      "ask": "Can the heart supply useful oxygen and nutrients on its own?",
+      "choices": {
+        "yes": "Yes, on its own",
+        "no": "No, organs must cooperate"
+      },
+      "free": true,
+      "next": "See the rib cage"
+    },
+    {
+      "name": "explain",
+      "tap": {
+        "thing": "ribs",
+        "ask": "Tap the chest area to show what protects the heart and lungs."
+      },
+      "do": "show_ribs",
+      "say": "The body contains cooperating organs. In the chest, ribs protect the lungs and heart. In the abdomen, the stomach connects to the food pipe, the long small intestine lies below it, and the large intestine surrounds it. The kidneys lie farther back. The organs communicate through blood vessels: lungs supply oxygen, intestines absorb nutrients, the heart delivers blood, and kidneys filter wastes. Ancient Egyptian canopic jars were used for organs in mummification; the book describes the ancient belief that the heart held mind or soul, distinct from the modern explanation of the heart's pumping role. Food, water, activity and enough rest help the organs function; the binder gives molokhia as an Egyptian nutritious food example. Worked: A piece of food is digested and nutrients enter blood. Oxygen comes from lungs, and the heart pumps both to muscles. The organs perform different jobs but cooperate.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "organs_ribs",
+      "ask": "Which pair contributes nutrients and oxygen that blood carries?",
+      "choices": {
+        "a": "Intestines and lungs",
+        "b": "Bladder and ribs",
+        "c": "Hair and teeth"
+      },
+      "right": "a",
+      "wrong": "Intestines absorb nutrients and lungs supply oxygen."
+    },
+    {
+      "name": "fresh",
+      "at": "organs_ribs",
+      "ask": "What protects the heart and lungs in the chest?",
+      "choices": {
+        "a": "Ribs",
+        "b": "Villi",
+        "c": "Stomata"
+      },
+      "right": "a",
+      "wrong": "The rib cage protects the heart and lungs inside the chest."
+    }
+  ],
+  "later": {
+    "ask": "Which is the modern function of the heart?",
+    "say": "Which is the modern function of the heart?",
+    "answer": [
+      [
+        "Pumps blood.",
+        "Modern heart role"
+      ]
+    ],
+    "source": "B02 physical pp33-35 exercises 98-99; originally written school-aligned practice",
+    "choices": {
+      "a": "Pumps blood",
+      "b": "Makes urine",
+      "c": "Stores all food"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "body-relay-clinic",
+      "items": [
+        "g6t1-sc11-1",
+        "g6t1-sc11-2",
+        "g6t1-sc11-3"
+      ],
+      "label": "Body Relay Clinic"
+    }
+  ]
+}

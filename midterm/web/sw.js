@@ -1,7 +1,7 @@
 // Keeps the website on the device, so the game opens and speaks without internet.
 // web_build.py fills in the names between @ signs below. A changed list makes the browser fetch this file as a new version.
 const version='@VERSION@'
-const sounds='@SOUNDS@'.split(' ')
+const sounds='@SOUNDS@'.split(' ').filter(Boolean)
 const pageStore='@OWN@page-'+version,soundStore='@OWN@sounds'
 const root=new URL('./',self.location).href
 const small=['manifest.webmanifest','icon-192.png','icon-512.png']

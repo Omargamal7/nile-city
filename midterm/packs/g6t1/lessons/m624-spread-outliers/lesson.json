@@ -1,0 +1,158 @@
+{
+  "order": 424,
+  "subject": "ma",
+  "title": "Median, mode, range, outliers — choose a useful measure",
+  "label": "Median, mode, range, outliers — choose a useful measure",
+  "source": "Grade 6 Maths draft M624. HW pp55–60,78–85 final revision; CW pp191,198; M pp68–70 Q2.2, p70 C Q1.2.",
+  "scene": "grade6-data-display",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "spread",
+        "values": [
+          2,
+          4,
+          4,
+          5,
+          20
+        ],
+        "label": "Centre and spread",
+        "kind": 3,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "spread",
+        "values": [
+          2,
+          4,
+          4,
+          5,
+          20
+        ],
+        "label": "Centre and spread",
+        "kind": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Median is middle after sorting; mode is most frequent (possibly several or none); range is max−min. Outliers lie unusually far from the main cluster, not merely the biggest number. Mean uses every value and may shift greatly because of an outlier; median often describes a typical value better then. Range describes spread, not centre. Choose the measure based on what is asked."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "spread",
+        "values": [
+          2,
+          4,
+          4,
+          5,
+          20
+        ],
+        "label": "Centre and spread",
+        "kind": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "2,4,4,5,20: median=4, mode=4, range=20−2=18, mean=35/5=7. The 20 is isolated; median is more typical of the cluster. For 1,2,2,3,3, both 2 and 3 are modes.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "spread",
+        "values": [
+          6,
+          3,
+          10,
+          4
+        ],
+        "label": "Range",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Range of 6,3,10,4?",
+      "choices": {
+        "a": "10",
+        "b": "7",
+        "c": "6",
+        "d": "3"
+      },
+      "right": "b",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "Sort 3,4,6,10; range=10−3=7."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "spread",
+        "values": [
+          2,
+          5,
+          5,
+          6,
+          8
+        ],
+        "label": "Mode",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "Mode of 2,5,5,6,8?",
+      "choices": {
+        "a": "2",
+        "b": "8",
+        "c": "6",
+        "d": "5"
+      },
+      "right": "d",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "5 occurs twice, every other value once."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Travel times 10,11,12,13,60 minutes; best centre for typical travel time?",
+    "answer": [
+      [
+        "median 12",
+        "Median is 12. Mean=(10+11+12+13+60)÷5=21.2; the isolated 60 pulls it upward."
+      ]
+    ],
+    "source": "M624; HW pp55–60,78–85 final revision; CW pp191,198; M pp68–70 Q2.2, p70 C Q1.2.",
+    "choices": {
+      "a": "median 12",
+      "b": "range 50",
+      "c": "mean 21.2",
+      "d": "maximum 60"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "stadium-stats-studio",
+      "items": [
+        "g6t1-m624-1",
+        "g6t1-m624-2",
+        "g6t1-m624-3"
+      ],
+      "label": "Median, mode, range, outliers — choose a useful measure"
+    }
+  ]
+}

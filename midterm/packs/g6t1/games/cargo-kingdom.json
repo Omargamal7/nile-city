@@ -1,0 +1,512 @@
+{
+  "slug": "cargo-kingdom",
+  "subject": "ma",
+  "topic": "Divisibility, factors and fractions",
+  "tiers": {
+    "1": "First mission",
+    "2": "Build skill",
+    "3": "Challenge"
+  },
+  "rules": [
+    {
+      "title": "Try an answer",
+      "text": "Tap a control, see what it does, and read why. There is no penalty or timer."
+    }
+  ],
+  "items": [
+    {
+      "prompt": "Which is divisible by both 2 and 3?",
+      "options": [
+        "15",
+        "42",
+        "25",
+        "27"
+      ],
+      "answer": 1,
+      "hint": "42 is even and its digits add to 6, divisible by 3.",
+      "id": "g6t1-m601-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3.",
+      "visual": {
+        "lesson": 601,
+        "round": 1,
+        "input": "Candidate number / 2 and 3",
+        "mode": "div",
+        "given": [
+          2,
+          3
+        ],
+        "values": [
+          15,
+          42,
+          25,
+          27
+        ]
+      }
+    },
+    {
+      "prompt": "Is 235 divisible by 10?",
+      "options": [
+        "Yes",
+        "Only if divided by 5 first",
+        "No",
+        "Only if odd"
+      ],
+      "answer": 2,
+      "hint": "Only a number ending in 0 is divisible by 10. 235 ends in 5.",
+      "id": "g6t1-m601-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3.",
+      "visual": {
+        "lesson": 601,
+        "round": 2,
+        "input": "235 / 10",
+        "mode": "div",
+        "given": [
+          10
+        ],
+        "values": [
+          235
+        ]
+      }
+    },
+    {
+      "prompt": "Which is a factor of 56?",
+      "options": [
+        "9",
+        "6",
+        "10",
+        "7"
+      ],
+      "answer": 3,
+      "hint": "7 × 8 = 56, so dividing 56 by 7 leaves nothing.",
+      "id": "g6t1-m601-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3.",
+      "visual": {
+        "lesson": 601,
+        "round": 3,
+        "input": "56 / candidate factor",
+        "mode": "factor",
+        "given": [
+          56
+        ],
+        "values": [
+          9,
+          6,
+          10,
+          7
+        ]
+      }
+    },
+    {
+      "prompt": "Which is prime?",
+      "options": [
+        "1",
+        "21",
+        "17",
+        "27"
+      ],
+      "answer": 2,
+      "hint": "17 can make only 1 × 17; 1 itself is not prime.",
+      "id": "g6t1-m602-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp3–4,7,9; CW pp7–8; OCT p1 Q4–5; M p2 A Q2.1.",
+      "visual": {
+        "lesson": 602,
+        "round": 1,
+        "input": "Prime candidate",
+        "mode": "prime",
+        "given": [],
+        "values": [
+          1,
+          21,
+          17,
+          27
+        ]
+      }
+    },
+    {
+      "prompt": "Prime factorisation of 36?",
+      "options": [
+        "2²×3²",
+        "2×3",
+        "4×9",
+        "6²"
+      ],
+      "answer": 0,
+      "hint": "2 × 2 × 3 × 3 = 36; each factor is prime.",
+      "id": "g6t1-m602-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp3–4,7,9; CW pp7–8; OCT p1 Q4–5; M p2 A Q2.1.",
+      "visual": {
+        "lesson": 602,
+        "round": 2,
+        "input": "36 / factor tree",
+        "mode": "tree",
+        "given": [
+          36
+        ],
+        "values": [
+          [
+            2,
+            2,
+            3,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "prompt": "Which statement is true?",
+      "options": [
+        "1 is prime",
+        "2 is composite",
+        "all odd numbers are prime",
+        "2 is the only even prime"
+      ],
+      "answer": 3,
+      "hint": "Every other even number is divisible by 2 and itself; 2 alone is even and prime.",
+      "id": "g6t1-m602-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp3–4,7,9; CW pp7–8; OCT p1 Q4–5; M p2 A Q2.1.",
+      "visual": {
+        "lesson": 602,
+        "round": 3,
+        "input": "Even prime",
+        "mode": "prime",
+        "given": [
+          2
+        ],
+        "values": [
+          1,
+          2,
+          9,
+          2
+        ]
+      }
+    },
+    {
+      "prompt": "GCF of 28 and 42?",
+      "options": [
+        "7",
+        "28",
+        "14",
+        "84"
+      ],
+      "answer": 2,
+      "hint": "28 = 2² × 7, 42 = 2 × 3 × 7: shared 2 × 7 = 14.",
+      "id": "g6t1-m603-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp3–4,6–8,10; CW pp7–8; OCT pp1–2 Q6–10; M pp2–4,7–8.",
+      "visual": {
+        "lesson": 603,
+        "round": 1,
+        "input": "28 and 42",
+        "mode": "gcf",
+        "given": [
+          28,
+          42
+        ],
+        "values": [
+          7,
+          28,
+          14,
+          84
+        ]
+      }
+    },
+    {
+      "prompt": "LCM of 12 and 18?",
+      "options": [
+        "6",
+        "36",
+        "24",
+        "216"
+      ],
+      "answer": 1,
+      "hint": "The first common positive multiple of 12 and 18 is 36, not their GCF.",
+      "id": "g6t1-m603-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp3–4,6–8,10; CW pp7–8; OCT pp1–2 Q6–10; M pp2–4,7–8.",
+      "visual": {
+        "lesson": 603,
+        "round": 2,
+        "input": "12 and 18",
+        "mode": "lcm",
+        "given": [
+          12,
+          18
+        ],
+        "values": [
+          6,
+          36,
+          24,
+          216
+        ]
+      }
+    },
+    {
+      "prompt": "Which pair is relatively prime?",
+      "options": [
+        "9,15",
+        "4,10",
+        "14,21",
+        "8,9"
+      ],
+      "answer": 3,
+      "hint": "8 and 9 share only factor 1, even though neither is prime.",
+      "id": "g6t1-m603-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW pp3–4,6–8,10; CW pp7–8; OCT pp1–2 Q6–10; M pp2–4,7–8.",
+      "visual": {
+        "lesson": 603,
+        "round": 3,
+        "input": "Candidate pair",
+        "mode": "pair",
+        "given": [],
+        "values": [
+          [
+            9,
+            15
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            14,
+            21
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "prompt": "Factor 30+45 using GCF.",
+      "options": [
+        "15(2+3)",
+        "5(6+9)",
+        "3(10+15)",
+        "75(1+1)"
+      ],
+      "answer": 0,
+      "hint": "30 = 15 × 2 and 45 = 15 × 3. 15 is the greatest common factor.",
+      "id": "g6t1-m604-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required pp5,8,10; CW p12; M weeks1–2.",
+      "visual": {
+        "lesson": 604,
+        "round": 1,
+        "input": "30 + 45",
+        "mode": "groups",
+        "given": [
+          30,
+          45
+        ],
+        "values": [
+          15,
+          5,
+          3,
+          75
+        ]
+      }
+    },
+    {
+      "prompt": "21 oranges and 28 apples: greatest number of identical bags?",
+      "options": [
+        "4",
+        "7",
+        "14",
+        "49"
+      ],
+      "answer": 1,
+      "hint": "7 bags each get 3 oranges and 4 apples, none left.",
+      "id": "g6t1-m604-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required pp5,8,10; CW p12; M weeks1–2.",
+      "visual": {
+        "lesson": 604,
+        "round": 2,
+        "input": "21 oranges, 28 apples",
+        "mode": "groups",
+        "given": [
+          21,
+          28
+        ],
+        "values": [
+          4,
+          7,
+          14,
+          49
+        ]
+      }
+    },
+    {
+      "prompt": "Which expands to 40+56?",
+      "options": [
+        "4(10+12)",
+        "8(4+7)",
+        "8(5+7)",
+        "7(5+8)"
+      ],
+      "answer": 2,
+      "hint": "8 × 5 = 40 and 8 × 7 = 56. Multiply both terms.",
+      "id": "g6t1-m604-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required pp5,8,10; CW p12; M weeks1–2.",
+      "visual": {
+        "lesson": 604,
+        "round": 3,
+        "input": "40 + 56",
+        "mode": "expand",
+        "given": [],
+        "values": [
+          [
+            4,
+            10,
+            12
+          ],
+          [
+            8,
+            4,
+            7
+          ],
+          [
+            8,
+            5,
+            7
+          ],
+          [
+            7,
+            5,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "prompt": "LCM of denominators 4 and 6?",
+      "options": [
+        "24",
+        "12",
+        "2",
+        "10"
+      ],
+      "answer": 1,
+      "hint": "4, 8, 12 and 6, 12 first meet at 12.",
+      "id": "g6t1-m605-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1.",
+      "visual": {
+        "lesson": 605,
+        "round": 1,
+        "input": "4 and 6",
+        "mode": "lcm",
+        "given": [
+          4,
+          6
+        ],
+        "values": [
+          24,
+          12,
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "prompt": "1/4+1/6=?",
+      "options": [
+        "2/10",
+        "2/24",
+        "5/12",
+        "1/2"
+      ],
+      "answer": 2,
+      "hint": "1/4 = 3/12, 1/6 = 2/12. Add the numerators: 5/12.",
+      "id": "g6t1-m605-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1.",
+      "visual": {
+        "lesson": 605,
+        "round": 2,
+        "input": "1/4 + 1/6",
+        "mode": "fractions",
+        "given": [
+          3,
+          2,
+          12
+        ],
+        "values": [
+          "2/10",
+          "2/24",
+          "5/12",
+          "1/2"
+        ]
+      }
+    },
+    {
+      "prompt": "3 1/2−1 3/4=?",
+      "options": [
+        "2 1/4",
+        "1 1/4",
+        "2 3/4",
+        "1 3/4"
+      ],
+      "answer": 3,
+      "hint": "3 1/2 = 2 6/4; subtract 1 3/4 to get 1 3/4.",
+      "id": "g6t1-m605-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "Grade 6 Maths · HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1.",
+      "visual": {
+        "lesson": 605,
+        "round": 3,
+        "input": "3 1/2 − 1 3/4",
+        "mode": "fractions",
+        "given": [
+          14,
+          -7,
+          4
+        ],
+        "values": [
+          "2 1/4",
+          "1 1/4",
+          "2 3/4",
+          "1 3/4"
+        ]
+      }
+    }
+  ],
+  "title": "Cargo Kingdom"
+}

@@ -1,0 +1,170 @@
+{
+  "order": 414,
+  "subject": "ma",
+  "title": "Equivalent expressions",
+  "label": "Equivalent expressions",
+  "source": "Grade 6 Term 1 Maths. HW p27,77; CW p81; M p32 A Q2.3, p33 B Q2.5. · Source-based practice, not exam questions.",
+  "listen": "Equivalent expressions produce the same value for every allowed input. Combine like terms only; distribute a multiplier to **every** term in the bracket. Matching for one input alone does not prove equivalence. Constants add to constants; x terms add to x terms.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "word-blocks",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "2(x−3)",
+          "+4x"
+        ],
+        "blocks": [
+          "2x−6",
+          "+4x"
+        ],
+        "result": "6x−6"
+      },
+      "at": "words",
+      "ask": "Does matching at one input prove equivalence?",
+      "choices": {
+        "g0": "Yes",
+        "g1": "No"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "2(x−3)",
+          "+4x"
+        ],
+        "blocks": [
+          "2x−6",
+          "+4x"
+        ],
+        "result": "6x−6"
+      },
+      "do": "turn",
+      "say": "Distribute 2 to both terms inside the brackets, then combine 2x and 4x."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "4x+6",
+          "3(x+2)"
+        ],
+        "blocks": [
+          "4x+6",
+          "≠",
+          "3x+6"
+        ]
+      },
+      "do": "turn",
+      "say": "These expressions match at x=0 only. Equivalence means every allowed value matches."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Equivalent expressions"
+        ],
+        "blocks": [
+          "Same value"
+        ]
+      },
+      "do": "turn",
+      "say": "Equivalent expressions produce the same value for every allowed input. Combine like terms only; distribute a multiplier to **every** term in the bracket. Matching for one input alone does not prove equivalence. Constants add to constants; x terms add to x terms.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "5x + 2 + 3x"
+        ],
+        "blocks": [
+          "8x+2"
+        ]
+      },
+      "at": "words",
+      "ask": "Simplify 5x+2+3x.",
+      "choices": {
+        "o0": "10x",
+        "o1": "8x+2",
+        "o2": "8x²",
+        "o3": "2x+2"
+      },
+      "right": "o1",
+      "wrong": "Combine 5x and 3x; the constant 2 stays separate.",
+      "then": {
+        "do": "turn",
+        "say": "Combine 5x and 3x; the constant 2 stays separate."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "3(y − 4)"
+        ],
+        "blocks": [
+          "3y−12"
+        ]
+      },
+      "at": "words",
+      "ask": "Expand 3(y−4).",
+      "choices": {
+        "o0": "3y−4",
+        "o1": "y−12",
+        "o2": "3y−12",
+        "o3": "3y+12"
+      },
+      "right": "o2",
+      "wrong": "Multiply y and −4 by 3: 3y−12.",
+      "then": {
+        "do": "turn",
+        "say": "Multiply y and −4 by 3: 3y−12."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Are 2(x+5) and 2x+10 equivalent?",
+    "answer": [
+      [
+        "Yes",
+        "2(x+5)=2x+10 for every x, not merely one value."
+      ]
+    ],
+    "source": "Our own question based on HW p27,77; CW p81; M p32 A Q2.3, p33 B Q2.5.",
+    "choices": {
+      "o0": "Yes",
+      "o1": "Only at x=0",
+      "o2": "No",
+      "o3": "Only when x=5"
+    },
+    "right": "o0",
+    "say": "Are 2(x+5) and 2x+10 equivalent?"
+  },
+  "games": [
+    {
+      "game": "machine-maker",
+      "items": [
+        "g6t1-m614-1",
+        "g6t1-m614-2",
+        "g6t1-m614-3"
+      ],
+      "label": "Equivalent expressions"
+    }
+  ]
+}

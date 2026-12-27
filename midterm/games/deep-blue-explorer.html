@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Blue Explorer</title><style>
+*{box-sizing:border-box}body{margin:0;color:#edf8fa;background:#10263a;font:16px/1.3 system-ui,sans-serif}main{max-width:750px;margin:auto;padding:7px 10px}button{font:inherit;color:inherit;min-height:48px;cursor:pointer;border:1px solid #779aa7;border-radius:10px;background:#1a4053;padding:7px;overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ffe49d}button:disabled{cursor:default}.choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}.choice.yes{background:#205c47;border-color:#7ae4b5}.choice.no{background:#623941;border-color:#e8a0a8}#stage{display:block;width:100%;height:auto;max-height:225px;border:1px solid #55828c;border-radius:13px;background:#132d3c}h1{font-size:19px;margin:4px 0}#prompt{margin:7px 0;font-weight:750;line-height:1.24}#why{background:#163d4b;border-left:4px solid #ffdb8a;padding:9px;border-radius:6px;margin-top:8px}#next{width:100%;background:#36634f;margin-top:7px}#levels{display:flex;flex-direction:column;gap:6px}#rules{padding:7px}svg text{font:700 21px system-ui,sans-serif;fill:#eaf5f5;text-anchor:middle}svg .muted{fill:#a9cbd4;font-size:16px}svg .strong{fill:#ffe59e;font-size:23px}svg .tiny{font-size:14px}svg .chip{fill:#335567;stroke:#82aeb8;stroke-width:1.5}svg .good{fill:#2e785e}svg .bad{fill:#804b4b}svg .moving{animation:move .35s ease-out}@keyframes move{from{opacity:.2;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){svg .moving{animation:none}}[hidden]{display:none!important}@media(max-width:400px){main{padding:5px 7px}h1{font-size:16px}#stage{max-height:184px}.choice{font-size:15px}#prompt{font-size:16px}}
+</style></head><body><main><h1>Deep Blue Explorer</h1><div id="levels"><button class="tier-btn" data-tier="1">Level 1 — Explore</button><button class="tier-btn" data-tier="2">Level 2 — Connect</button><button class="tier-btn" data-tier="3">Level 3 — Challenge</button></div><div id="rules">Choose the answer to operate the scene. Your first choice will be shown, then you can see the explanation and continue. No timer or penalty.</div><section id="play"><svg id="stage" viewBox="0 0 560 300" role="img" aria-label="Interactive mathematics scene"></svg><div id="prompt"></div><div id="choices" class="choices"></div><div id="why" hidden></div><button id="next" hidden>Continue</button></section><section id="summary" hidden><h2>Round complete</h2><p id="status"></p><button id="again">Play again</button><button data-return>Return</button></section></main><script>
+'use strict';
+const D=clubQuestions,$=id=>document.getElementById(id);
+let level=1,round=[],n=0,marks=[],score=0;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=(x,y,t,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+esc(t)+'</text>';
+const R=(x,y,w,h,c='chip',rx=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" class="'+c+'"/>';
+const ln=(x,y,X,Y,color='#8db7c0',width=3)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"/>';
+const C=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
+const chip=(x,y,w,label,cls='chip')=>R(x,y,w,44,cls)+T(x+w/2,y+29,label);
+const frame=(caption,art)=>R(9,9,542,282,'chip',14)+T(280,36,caption,'strong')+art;
+const nums=a=>String(a).replace(/-/g,'−');
+function render(q,i){const {mode,given:g,values:v,input}=q.visual,ans=i===null?null:v[i],ok=i===q.answer;let art='';
+if(['family','fraction','denominator'].includes(mode)){
+ art+=T(280,64,input,'muted');
+ if(mode==='family'){
+ art+=R(30,86,500,183,'chip',20)+T(96,110,'Q','strong')+R(98,115,380,133,'chip',16)+T(150,139,'Z','strong')+R(179,148,265,82,'chip',12)+T(240,172,'N incl. 0','tiny')+R(306,185,123,35,'chip')+T(367,208,'C starts 1','tiny');
+ if(i!==null){let x=Number.isInteger(ans)?ans<0?145:ans===0?240:365:76,y=x===76?230:x===145?210:x===240?209:209;art+=C(x,y,21,ok?'#2e9877':'#99594f')+T(x,y+7,q.options[i],'tiny')}}
+ else if(mode==='fraction'){let val=i===null?0:Math.abs(ans),op=i===null?'?':q.options[i];art+=T(280,103,'Ten equal depth samples','muted');for(let j=0;j<10;j++)art+=R(31+j*50,123,46,75,j<Math.round(val*10)?'good':'chip',3);art+=T(280,242,op,'strong')}
+ else {art+=chip(220,90,120,'a')+ln(210,143,350,143)+chip(220,155,120,i===null?'?':ans, i!==null&&ans===0?'bad':'chip')+T(280,251,i===null?'Set the denominator':ans===0?'Cannot divide by 0':'A valid denominator','strong')}
+ return frame('Deep blue explorer • dive console',art);
+}
+const [lo,hi]=g.length>1&&typeof g[0]==='number'?g:[-10,10],Y=167,X=n=>42+Math.max(0,Math.min(1,(n-lo)/(hi-lo)))*476;
+art+=R(20,65,520,65,'chip')+T(280,90,input,'strong')+T(280,117,'Surface and depth: zero is the reference','muted')+ln(42,Y,518,Y);
+for(let j=0;j<=10;j++){let k=lo+(hi-lo)*j/10,x=X(k);art+=ln(x,Y-8,x,Y+10);if(j%2===0)art+=T(x,Y+30,nums(Math.round(k*100)/100),'tiny')}
+if(lo<=0&&hi>=0)art+=ln(X(0),Y-16,X(0),Y+13,'#f9d58a',3)+T(X(0),Y-20,'0','tiny');
+if(i!==null){const points=mode==='compare'?[g[2],g[3]]:mode==='distcompare'?[g[2],g[3]]:mode==='smallest'?v:mode==='interval'?[g[2],g[3],ans]:mode==='opposite'?[g[2],ans]:mode==='distance'||mode==='outside'?[g[2],0]:[ans];
+points.forEach((p,j)=>{let x=X(p);art+=C(x,Y,8,p===ans?'#ffdc8a':'#8fd7bd')+ln(x,Y-6,x,Y-35-(j%2)*20)+T(x,Y-42-(j%2)*20,nums(Number(p.toFixed(3))),'tiny')});if(mode.includes('distance')||mode==='outside'||mode==='distcompare'||mode==='opposite'){let p=points[0];art+=ln(X(0),215,X(p),215,'#f8d58a',5)+T((X(0)+X(p))/2,240,'Distance '+Math.abs(p),'tiny')}
+art+=T(280,269, 'Selected: '+q.options[i],'strong')}
+else art+=T(280,269,'Choose a beacon or navigation reading','muted');
+return frame('Deep blue explorer • dive console',art);
+}
+function begin(t){level=t;n=0;score=0;marks=[];round=club.pick(D.items,D.items.filter(x=>x.tier===t));if(!round.length)round=D.items;$('summary').hidden=true;$('play').hidden=false;show()}
+function show(){const q=round[n];$('prompt').textContent=q.prompt;$('why').hidden=true;$('next').hidden=true;$('stage').innerHTML=render(q,null);const opts=$('choices');opts.replaceChildren();const buttons=q.options.map((v,i)=>{const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=v;b.onclick=()=>choose(i,buttons,q);opts.append(b);return b});club.status({level,n,total:round.length,score,marks});club.ask(q.id,{right:[buttons[q.answer]],wrong:buttons.filter((_,i)=>i!==q.answer),see:[$('stage'),$('prompt')]});}
+function choose(i,buttons,q){const right=i===q.answer;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('yes');else if(j===i)b.classList.add('no')});marks[n]=right?'yes':'no';if(right)score++;club.answer(right);club.sfx(right?'right':'wrong');$('stage').innerHTML=render(q,i);const w=$('why');w.textContent=(right?'That works. ':'You selected '+q.options[i]+'. ')+q.hint;w.hidden=false;$('next').hidden=false;club.ready($('next'),w);club.status({level,n,total:round.length,score,marks});}
+$('next').onclick=()=>{n++;if(n<round.length)show();else{$('play').hidden=true;$('summary').hidden=false;$('status').textContent=score+' of '+round.length+' first answers correct. Every attempt is a chance to learn.';club.end($('summary'),{right:score,total:round.length})}};$('again').onclick=()=>begin(level);document.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>begin(Number(b.dataset.tier)));club.bar({name:'Deep Blue Explorer',levels:'#levels',rules:'#rules',gone:'h1'});begin(1);
+</script></body></html>

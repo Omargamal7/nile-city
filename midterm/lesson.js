@@ -20,6 +20,7 @@ function lesson(o){
    if(o.screens[at])o.screens[at](L)
    else if(at==='menu')lessonMenu(o)
    else if(at==='door')lessonDoor(o)
+   else if(at==='day'&&o.later?.choices)lessonRecall(o)
    else if(at==='day')lessonPaper(o,'day',o.later)
    else lessonPaper(o,+at.slice(1),o.school[at.slice(1)-1])
   },
@@ -83,6 +84,24 @@ function lesson(o){
  lessons[o.id]=o
 }
 function lessonStart(id,at){lessons[id].start(at)}
+
+// A Grade 6 recall is a short multiple-choice challenge, not a handwriting test.
+function lessonRecall(o){
+ const L=o.L,q=o.later,parts=q.choices
+ if(!parts||!Object.hasOwn(parts,q.right))throw Error('Invalid recall choices '+o.id)
+ L.screen(0,`<div class="pkPiece pkBack">${o.cover()}</div>`,`<h2>${q.lines[0]}</h2>`,'pkRecall')
+ const buttons=L.buttons(parts,'one')
+ lessonPath.splice(0,9,{right:buttons[q.right],wrong:Object.keys(buttons).filter(k=>k!==q.right).map(k=>buttons[k])})
+ for(const [k,b] of Object.entries(buttons))b.onclick=()=>{
+  L.keep(d=>{(d.day??={}).first??=(k===q.right?'right':k)})
+  if(k!==q.right){b.disabled=true;pairSay('Not quite. Try another choice.');return}
+  for(const v of Object.values(buttons))v.disabled=true
+  b.classList.add('pkRight');lessonPath.length=0;pairBeat=null
+  L.keep(d=>{(d.day??={}).date??=today()})
+  L.lines(`<h2>${q.lines[0]}</h2><p>${q.strips.map(x=>x[0]).join(' ')}</p>`)
+  pairNext('Done for today '+icon('next',19),()=>L.to('menu'))
+ }
+}
 
 // ---------- The school question, on paper. The first one goes strip by strip. In the others he writes first and opens a strip only if he needs it.
 function lessonPaper(o,n,q){

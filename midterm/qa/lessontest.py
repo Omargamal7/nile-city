@@ -25,7 +25,7 @@ def healthy(where):
   return out}""")
  assert not bad,(where,bad)
 def play(name,wrong,at='',again=False):
- ev(f"pairNoSound=false;pairRate=9;{'' if at else 'delete shelf().pilots;'}home()");healthy(name+' home')
+ ev(f"pairNoSound=false;pairRate=9;{'' if at else 'delete courseShelf().pilots;'}home()");healthy(name+' home')
  if at:ev(f"lessonStart('{ID}','{at}')")
  else:cl(f'[data-pilot="{ID}"]')
  seen=[];n=0
@@ -37,7 +37,7 @@ def play(name,wrong,at='',again=False):
   wait(60);healthy(name+' '+where);n+=1
   if save:page.screenshot(path=str(pics/f'{ID}-{name}-{n:02d}-{where}.png'),full_page=True)
   if where=='door' and ev("!!document.querySelector('.pkMenu button,.pkRoom iframe')"):   # the games behind the door: doortest.py
-   ev(f"lessonStart('{ID}','q1')");continue
+   ev(f"lessonStart('{ID}',lessons['{ID}'].school?.length?'q1':'menu')");continue
   if ev('lessonPath.length'):
    assert ev('!!lessonPath[0].right?.isConnected'),'The right button is not on the screen at '+where
    ev("""wrong=>{const p=lessonPath[0],w=p.wrong.filter(b=>!b.disabled);(wrong&&w.length&&p.right&&!p.right.classList.contains('pkLit')?w[0]:p.right).click()}""",wrong);wait(60);continue

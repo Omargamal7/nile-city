@@ -1,0 +1,170 @@
+{
+  "order": 409,
+  "subject": "ma",
+  "title": "Absolute value is distance",
+  "label": "Absolute value is distance",
+  "source": "Grade 6 Term 1 Maths. HW required p16; pp17–19 supporting; CW p40; M p20 A Q2.3, p21 B Q2.3. · Source-based practice, not exam questions.",
+  "listen": "Absolute value measures distance from zero; distance cannot be negative. absolute value of −5=5, absolute value of 5=5, absolute value of 0=0. A minus written outside the bars is not removed: −absolute value of 5=−5. Greater absolute value is not the same as greater signed number.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "number-line",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "number-line",
+      "set": {
+        "from": "-10",
+        "to": "10",
+        "points": [
+          "-9",
+          "-3"
+        ],
+        "stops": [
+          "0"
+        ]
+      },
+      "at": "empty",
+      "ask": "Which is greater distance from zero: −9 or −3?",
+      "choices": {
+        "g0": "−9",
+        "g1": "−3"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "number-line",
+      "set": {
+        "from": "-10",
+        "to": "10",
+        "points": [
+          "-9",
+          "-3"
+        ],
+        "stops": [
+          "0"
+        ]
+      },
+      "do": "drop",
+      "say": "−9 is less than −3, but its distance from zero is greater: nine instead of three."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "|−24|",
+          "÷ |6|"
+        ],
+        "blocks": [
+          "24",
+          "÷6"
+        ],
+        "result": "4"
+      },
+      "do": "turn",
+      "say": "Absolute value is nonnegative distance. absolute value of −24÷absolute value of 6=24÷6=4."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Absolute value is distance"
+        ],
+        "blocks": [
+          "Distance"
+        ]
+      },
+      "do": "turn",
+      "say": "Absolute value measures distance from zero; distance cannot be negative. absolute value of −5=5, absolute value of 5=5, absolute value of 0=0. A minus written outside the bars is not removed: −absolute value of 5=−5. Greater absolute value is not the same as greater signed number.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Distance from −12"
+        ],
+        "blocks": [
+          "12"
+        ]
+      },
+      "at": "words",
+      "ask": "absolute value of −12 = ?",
+      "choices": {
+        "o0": "−12",
+        "o1": "0",
+        "o2": "12",
+        "o3": "1/12"
+      },
+      "right": "o2",
+      "wrong": "The distance from −12 to 0 is 12 units.",
+      "then": {
+        "do": "turn",
+        "say": "The distance from −12 to 0 is 12 units."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "−|−7|"
+        ],
+        "blocks": [
+          "−7"
+        ]
+      },
+      "at": "words",
+      "ask": "−absolute value of −7=?",
+      "choices": {
+        "o0": "7",
+        "o1": "−7",
+        "o2": "0",
+        "o3": "−14"
+      },
+      "right": "o1",
+      "wrong": "The bars give 7, then the outside minus changes it to −7.",
+      "then": {
+        "do": "turn",
+        "say": "The bars give 7, then the outside minus changes it to −7."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which has the larger absolute value: −11 or 5?",
+    "answer": [
+      [
+        "−11",
+        "−11 is 11 units from zero; 5 is only 5 units away."
+      ]
+    ],
+    "source": "Our own question based on HW required p16; pp17–19 supporting; CW p40; M p20 A Q2.3, p21 B Q2.3.",
+    "choices": {
+      "o0": "5",
+      "o1": "equal",
+      "o2": "none",
+      "o3": "−11"
+    },
+    "right": "o3",
+    "say": "Which has the larger absolute value: −11 or 5?"
+  },
+  "games": [
+    {
+      "game": "deep-blue-explorer",
+      "items": [
+        "g6t1-m609-1",
+        "g6t1-m609-2",
+        "g6t1-m609-3"
+      ],
+      "label": "Absolute value is distance"
+    }
+  ]
+}

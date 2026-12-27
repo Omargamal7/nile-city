@@ -1,0 +1,144 @@
+{
+  "order": 419,
+  "subject": "ma",
+  "title": "Plot a relationship",
+  "label": "Plot a relationship",
+  "source": "Grade 6 Maths draft M619. HW pp38–41; CW p125; M week10, pp44–45.",
+  "scene": "grade6-coordinate-grid",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "grid",
+        "values": [
+          2,
+          5
+        ],
+        "label": "(2,5)",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "grid",
+        "values": [
+          2,
+          5
+        ],
+        "label": "(2,5)",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "In an ordered pair (x,y), move horizontally to x first, vertically to y second. Label axes and equal intervals; don't reverse the pair. Use the table to plot possible results. A constant rate produces points that lie on a straight line, but only connect points if the situation allows values between them."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "grid",
+        "values": [
+          2,
+          5
+        ],
+        "label": "(2,5)",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "y=2x+1 gives (0,1),(1,3),(2,5),(3,7). A point (2,5) means input 2 and output 5. If x counts cakes, fractional cake counts may not be allowed; dots suffice.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "grid",
+        "values": [
+          3,
+          7
+        ],
+        "label": "(3,7)",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "In (3,7) the y-coordinate is",
+      "choices": {
+        "a": "3",
+        "b": "7",
+        "c": "10",
+        "d": "4"
+      },
+      "right": "b",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "The second coordinate is y, 7; go across 3 then up 7."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "grid",
+        "values": [
+          2,
+          5
+        ],
+        "label": "y = 2x+1",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "Which pair satisfies y=2x+1?",
+      "choices": {
+        "a": "(3,5)",
+        "b": "(2,4)",
+        "c": "(2,5)",
+        "d": "(0,0)"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "At x=2, y=2×2+1=5; (2,5) fits."
+      }
+    }
+  ],
+  "later": {
+    "ask": "If x is number of pupils, what axes convention is correct?",
+    "answer": [
+      [
+        "x horizontal, y vertical",
+        "x is horizontal and y vertical; count data are isolated points."
+      ]
+    ],
+    "source": "M619; HW pp38–41; CW p125; M week10, pp44–45.",
+    "choices": {
+      "a": "x horizontal, y vertical",
+      "b": "both vertical",
+      "c": "y starts left regardless of x",
+      "d": "x always equals y"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "nile-airlift",
+      "items": [
+        "g6t1-m619-1",
+        "g6t1-m619-2",
+        "g6t1-m619-3"
+      ],
+      "label": "Plot a relationship"
+    }
+  ]
+}

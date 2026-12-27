@@ -1,0 +1,149 @@
+{
+  "order": 415,
+  "subject": "ma",
+  "title": "Find the missing value",
+  "label": "Find the missing value",
+  "source": "Grade 6 Maths draft M615. HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40.",
+  "scene": "grade6-coordinate-grid",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "eq",
+        "values": [
+          2,
+          3,
+          13
+        ],
+        "label": "2m + 3 = 13",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "eq",
+        "values": [
+          2,
+          3,
+          13
+        ],
+        "label": "2m + 3 = 13",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "An equation says two expressions have the same value. Solving finds the input that makes it true. Think of a balanced scale: do the same operation to both sides. Undo addition with subtraction, multiplication with division. Substitute back to verify."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "eq",
+        "values": [
+          2,
+          3,
+          13
+        ],
+        "label": "2m + 3 = 13",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "2m+3=13; subtract 3 from both sides → 2m=10; divide both sides by 2 → m=5; 2×5+3=13. x+4=6 gives x=2. \"x=15+8\" gives x=23.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "eq",
+        "values": [
+          1,
+          9,
+          14
+        ],
+        "label": "9 + □ = 14",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "x+9=14.",
+      "choices": {
+        "a": "23",
+        "b": "5",
+        "c": "−5",
+        "d": "9"
+      },
+      "right": "b",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "14−9=5. Check: 5+9=14."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "eq",
+        "values": [
+          3,
+          0,
+          21
+        ],
+        "label": "3 × □ = 21",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "3t=21.",
+      "choices": {
+        "a": "63",
+        "b": "18",
+        "c": "24",
+        "d": "7"
+      },
+      "right": "d",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "21÷3=7. Check: 3×7=21."
+      }
+    }
+  ],
+  "later": {
+    "ask": "2y+4=16.",
+    "answer": [
+      [
+        "6",
+        "Subtract 4 from both sides, then divide by 2: (16−4)÷2=6."
+      ]
+    ],
+    "source": "M615; HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40.",
+    "choices": {
+      "a": "6",
+      "b": "8",
+      "c": "10",
+      "d": "12"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "balance-factory",
+      "items": [
+        "g6t1-m615-1",
+        "g6t1-m615-2",
+        "g6t1-m615-3"
+      ],
+      "label": "Find the missing value"
+    }
+  ]
+}

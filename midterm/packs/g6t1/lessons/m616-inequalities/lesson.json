@@ -1,0 +1,149 @@
+{
+  "order": 416,
+  "subject": "ma",
+  "title": "Inequalities and solutions on a number line",
+  "label": "Inequalities and solutions on a number line",
+  "source": "Grade 6 Maths draft M616. HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5.",
+  "scene": "grade6-coordinate-grid",
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "ineq",
+        "values": [
+          -3,
+          "<",
+          "Z"
+        ],
+        "label": "x < −3",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Ready to explore?",
+      "choices": {
+        "yes": "Let me see",
+        "try": "Let's work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "ineq",
+        "values": [
+          -3,
+          "<",
+          "Z"
+        ],
+        "label": "x < −3",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "An inequality can have many solutions. < excludes the boundary and points to smaller values; ≤ includes the boundary. > and ≥ work to the right. If the domain is integers Z, mark only integer dots; if it is natural numbers N, negative values are excluded and zero is included by the school convention (CW p29). For all rational values, a ray with open or closed boundary is appropriate. When multiplying or dividing by a negative number, reverse the inequality sign; avoid that extension if not needed in the first example."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "ineq",
+        "values": [
+          -3,
+          "<",
+          "Z"
+        ],
+        "label": "x < −3",
+        "kind": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "x<−3 in Z: −4,−5,−6,...; −3 excluded. 3x>12 gives x>4, so in Z first solution 5. x≤9 includes 9.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "ineq",
+        "values": [
+          9,
+          "≤",
+          "Q"
+        ],
+        "label": "x ≤ 9",
+        "kind": 0,
+        "variant": ""
+      },
+      "ask": "Which means x is less than or equal to 9?",
+      "choices": {
+        "a": "x<9",
+        "b": "x≥9",
+        "c": "x≤9",
+        "d": "x>9"
+      },
+      "right": "c",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "Less than or equal includes 9; values to its left also work."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "ineq",
+        "values": [
+          -3,
+          "<",
+          "Z"
+        ],
+        "label": "x < −3",
+        "kind": 1,
+        "variant": ""
+      },
+      "ask": "Which is a solution to x<−3 in Z?",
+      "choices": {
+        "a": "−2",
+        "b": "−3",
+        "c": "3",
+        "d": "−4"
+      },
+      "right": "d",
+      "wrong": "Look carefully at the numbers and try the rule.",
+      "then": {
+        "do": "show",
+        "say": "−4 is an integer below −3. −3 itself is excluded."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Solve 2x≥10.",
+    "answer": [
+      [
+        "x≥5",
+        "Divide both sides by positive 2; x≥5. Five is included."
+      ]
+    ],
+    "source": "M616; HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5.",
+    "choices": {
+      "a": "x≥5",
+      "b": "x≤5",
+      "c": "x>20",
+      "d": "x<5"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "balance-factory",
+      "items": [
+        "g6t1-m616-1",
+        "g6t1-m616-2",
+        "g6t1-m616-3"
+      ],
+      "label": "Inequalities and solutions on a number line"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "order": 411,
+  "subject": "ma",
+  "title": "Translate words into algebra",
+  "label": "Translate words into algebra",
+  "source": "Grade 6 Term 1 Maths. HW pp20,22–24,65–66; CW p53; NOV p2 Q4–5; M p32 and p34. · Source-based practice, not exam questions.",
+  "listen": "Choose a symbol for the unknown. Translate each action: twice means multiply by 2; 5 less than n means n−5, not 5−n; total includes any starting amount. Parentheses show a group that is acted on together. A phrase with no claim becomes an expression; \"is\" in an equality statement becomes =.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "word-blocks",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Start with 30",
+          "10 each day"
+        ],
+        "blocks": [
+          "30",
+          "+",
+          "10s"
+        ]
+      },
+      "at": "words",
+      "ask": "Start with 30, add ten per day. What stays fixed?",
+      "choices": {
+        "g0": "30",
+        "g1": "Ten days"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Start with 30",
+          "10 each day"
+        ],
+        "blocks": [
+          "30",
+          "+",
+          "10s"
+        ]
+      },
+      "do": "turn",
+      "say": "Start with 30 pounds. Add 10 for each day s: 30+10s."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Three times",
+          "Sum of x and 4"
+        ],
+        "blocks": [
+          "3",
+          "(x+4)"
+        ],
+        "fence": 1
+      },
+      "do": "turn",
+      "say": "Three times the sum of x and 4 is 3(x+4). Parentheses keep the group together."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Translate words into algebra"
+        ],
+        "blocks": [
+          "Translate"
+        ]
+      },
+      "do": "turn",
+      "say": "Choose a symbol for the unknown. Translate each action: twice means multiply by 2; 5 less than n means n−5, not 5−n; total includes any starting amount. Parentheses show a group that is acted on together. A phrase with no claim becomes an expression; \"is\" in an equality statement becomes =.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "7 less than n"
+        ],
+        "blocks": [
+          "n−7"
+        ]
+      },
+      "at": "words",
+      "ask": "Seven less than n?",
+      "choices": {
+        "o0": "7−n",
+        "o1": "7n",
+        "o2": "n−7",
+        "o3": "n+7"
+      },
+      "right": "o2",
+      "wrong": "Start with n, then subtract 7. Order matters.",
+      "then": {
+        "do": "turn",
+        "say": "Start with n, then subtract 7. Order matters."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "20 + daily savings"
+        ],
+        "blocks": [
+          "20+6d"
+        ]
+      },
+      "at": "words",
+      "ask": "20 pounds to start; 6 pounds per day for d days?",
+      "choices": {
+        "o0": "26d",
+        "o1": "20+6d",
+        "o2": "20d+6",
+        "o3": "6(d+20)"
+      },
+      "right": "o1",
+      "wrong": "20 is the fixed starting amount, plus 6 for each day: 20+6d.",
+      "then": {
+        "do": "turn",
+        "say": "20 is the fixed starting amount, plus 6 for each day: 20+6d."
+      }
+    }
+  ],
+  "later": {
+    "ask": "\"Three times the sum of a and 2\"?",
+    "answer": [
+      [
+        "3(a+2)",
+        "Multiply the whole sum, including a and 2, by 3."
+      ]
+    ],
+    "source": "Our own question based on HW pp20,22–24,65–66; CW p53; NOV p2 Q4–5; M p32 and p34.",
+    "choices": {
+      "o0": "3a+2",
+      "o1": "a+6",
+      "o2": "3+a+2",
+      "o3": "3(a+2)"
+    },
+    "right": "o3",
+    "say": "\"Three times the sum of a and 2\"?"
+  },
+  "games": [
+    {
+      "game": "machine-maker",
+      "items": [
+        "g6t1-m611-1",
+        "g6t1-m611-2",
+        "g6t1-m611-3"
+      ],
+      "label": "Translate words into algebra"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+.S-g6sc-gut-journey{position:relative;width:100%;max-width:560px;margin:0 auto}
+.S-g6sc-gut-journey svg{display:block;width:100%;height:auto;border-radius:14px}
+.S-g6sc-gut-journey .pkPiece{transition:opacity .25s ease}
+@media(prefers-reduced-motion:reduce){.S-g6sc-gut-journey .pkPiece,.S-g6sc-gut-journey *{transition:none!important;animation:none!important}}

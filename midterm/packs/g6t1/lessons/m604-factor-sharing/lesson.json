@@ -1,0 +1,169 @@
+{
+  "order": 404,
+  "subject": "ma",
+  "title": "Factor a sum and share equally",
+  "label": "Factor a sum and share equally",
+  "source": "Grade 6 Term 1 Maths. HW required pp5,8,10; CW p12; M weeks1–2. · Source-based practice, not exam questions.",
+  "listen": "The distributive property says a(b+c)=ab+ac. We can reverse it: take the GCF outside brackets to simplify a sum. Grouping identical baskets uses GCF: the greatest number of equal baskets with no leftovers. Check both kinds of item fit the same number of groups.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "equal-piles",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "equal-piles",
+      "set": {
+        "a": 24,
+        "b": 36,
+        "mode": "groups",
+        "sizes": [
+          12
+        ],
+        "keep": 12,
+        "look": "shirts"
+      },
+      "at": "heap",
+      "ask": "Can equal baskets use every item?",
+      "choices": {
+        "g0": "Yes",
+        "g1": "No"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "equal-piles",
+      "set": {
+        "a": 24,
+        "b": 36,
+        "mode": "groups",
+        "sizes": [
+          12
+        ],
+        "keep": 12,
+        "look": "shirts"
+      },
+      "do": "pile",
+      "say": "24 packets and 36 cans can be shared in 12 equal baskets: 2 packets and 3 cans in each."
+    },
+    {
+      "name": "show2",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "18 + 24",
+          "Factor out 6"
+        ],
+        "blocks": [
+          "6",
+          "(3+4)"
+        ],
+        "result": "42",
+        "fence": 1
+      },
+      "do": "turn",
+      "say": "18+24 = 6(3+4)=42. Multiply the factor by each inside term."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Factor a sum and share equally"
+        ],
+        "blocks": [
+          "Equal groups"
+        ]
+      },
+      "do": "turn",
+      "say": "The distributive property says a(b+c)=ab+ac. We can reverse it: take the GCF outside brackets to simplify a sum. Grouping identical baskets uses GCF: the greatest number of equal baskets with no leftovers. Check both kinds of item fit the same number of groups.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "30 + 45"
+        ],
+        "blocks": [
+          "15(2+3)"
+        ]
+      },
+      "at": "words",
+      "ask": "Factor 30+45 using GCF.",
+      "choices": {
+        "o0": "15(2+3)",
+        "o1": "5(6+9)",
+        "o2": "3(10+15)",
+        "o3": "75(1+1)"
+      },
+      "right": "o0",
+      "wrong": "30 = 15 × 2 and 45 = 15 × 3. 15 is the greatest common factor.",
+      "then": {
+        "do": "turn",
+        "say": "30 = 15 × 2 and 45 = 15 × 3. 15 is the greatest common factor."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "21 oranges, 28 apples"
+        ],
+        "blocks": [
+          "7"
+        ]
+      },
+      "at": "words",
+      "ask": "21 oranges and 28 apples: greatest number of identical bags?",
+      "choices": {
+        "o0": "4",
+        "o1": "7",
+        "o2": "14",
+        "o3": "49"
+      },
+      "right": "o1",
+      "wrong": "7 bags each get 3 oranges and 4 apples, none left.",
+      "then": {
+        "do": "turn",
+        "say": "7 bags each get 3 oranges and 4 apples, none left."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which expands to 40+56?",
+    "answer": [
+      [
+        "8(5+7)",
+        "8 × 5 = 40 and 8 × 7 = 56. Multiply both terms."
+      ]
+    ],
+    "source": "Our own question based on HW required pp5,8,10; CW p12; M weeks1–2.",
+    "choices": {
+      "o0": "4(10+12)",
+      "o1": "8(4+7)",
+      "o2": "8(5+7)",
+      "o3": "7(5+8)"
+    },
+    "right": "o2",
+    "say": "Which expands to 40+56?"
+  },
+  "games": [
+    {
+      "game": "cargo-kingdom",
+      "items": [
+        "g6t1-m604-1",
+        "g6t1-m604-2",
+        "g6t1-m604-3"
+      ],
+      "label": "Factor a sum and share equally"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "order": 401,
+  "subject": "ma",
+  "title": "Divisible or not?",
+  "label": "Divisible or not?",
+  "source": "Grade 6 Term 1 Maths. HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3. · Source-based practice, not exam questions.",
+  "listen": "Divisibility means sharing a whole number into equal groups with nothing left. 24 is divisible by 6 because 24 ÷ 6 = 4 exactly. A factor divides a number exactly; a multiple is the result of multiplying. Six is a factor of 24, and 24 is a multiple of six. Check the final digit for 2 (0,2,4,6,8), 5 (0 or 5), 10 (0); add digits for 3 or 9; for 4 check the last two digits; for 6 check both 2 and 3. Start with these clues before dividing.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "A fresh case"
+  },
+  "names": {},
+  "scene": "equal-piles",
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "equal-piles",
+      "set": {
+        "a": 24,
+        "b": 12,
+        "sizes": [
+          6
+        ],
+        "keep": 6,
+        "look": "shirts"
+      },
+      "at": "heap",
+      "ask": "Does dividing 24 by 6 leave anything?",
+      "choices": {
+        "g0": "Nothing left",
+        "g1": "A remainder"
+      },
+      "free": true,
+      "next": "Let me see"
+    },
+    {
+      "name": "show1",
+      "scene": "equal-piles",
+      "set": {
+        "a": 24,
+        "b": 12,
+        "sizes": [
+          6
+        ],
+        "keep": 6,
+        "look": "shirts"
+      },
+      "do": "pile",
+      "say": "24 ÷ 6 = 4 exactly. Six is a factor of 24, and 24 is a multiple of six."
+    },
+    {
+      "name": "show2",
+      "scene": "number-parts",
+      "set": {
+        "n": "327",
+        "parts": [
+          "300",
+          "20",
+          "7"
+        ]
+      },
+      "do": "open",
+      "say": "To test 327 for 3, add the digits: 3+2+7=12. It is divisible by 3 but not 6 because it is odd."
+    },
+    {
+      "name": "rule",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Divisible or not?"
+        ],
+        "blocks": [
+          "Exact division"
+        ]
+      },
+      "do": "turn",
+      "say": "Divisibility means sharing a whole number into equal groups with nothing left. 24 is divisible by 6 because 24 ÷ 6 = 4 exactly. A factor divides a number exactly; a multiple is the result of multiplying. Six is a factor of 24, and 24 is a multiple of six. Check the final digit for 2 (0,2,4,6,8), 5 (0 or 5), 10 (0); add digits for 3 or 9; for 4 check the last two digits; for 6 check both 2 and 3. Start with these clues before dividing.",
+      "next": "Use it"
+    },
+    {
+      "name": "use",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "Candidate number / 2 and 3"
+        ],
+        "blocks": [
+          "42"
+        ]
+      },
+      "at": "words",
+      "ask": "Which is divisible by both 2 and 3?",
+      "choices": {
+        "o0": "15",
+        "o1": "42",
+        "o2": "25",
+        "o3": "27"
+      },
+      "right": "o1",
+      "wrong": "42 is even and its digits add to 6, divisible by 3.",
+      "then": {
+        "do": "turn",
+        "say": "42 is even and its digits add to 6, divisible by 3."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "word-blocks",
+      "set": {
+        "words": [
+          "235 / 10"
+        ],
+        "blocks": [
+          "No"
+        ]
+      },
+      "at": "words",
+      "ask": "Is 235 divisible by 10?",
+      "choices": {
+        "o0": "Yes",
+        "o1": "Only if divided by 5 first",
+        "o2": "No",
+        "o3": "Only if odd"
+      },
+      "right": "o2",
+      "wrong": "Only a number ending in 0 is divisible by 10. 235 ends in 5.",
+      "then": {
+        "do": "turn",
+        "say": "Only a number ending in 0 is divisible by 10. 235 ends in 5."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which is a factor of 56?",
+    "answer": [
+      [
+        "7",
+        "7 × 8 = 56, so dividing 56 by 7 leaves nothing."
+      ]
+    ],
+    "source": "Our own question based on HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3.",
+    "choices": {
+      "o0": "9",
+      "o1": "6",
+      "o2": "10",
+      "o3": "7"
+    },
+    "right": "o3",
+    "say": "Which is a factor of 56?"
+  },
+  "games": [
+    {
+      "game": "cargo-kingdom",
+      "items": [
+        "g6t1-m601-1",
+        "g6t1-m601-2",
+        "g6t1-m601-3"
+      ],
+      "label": "Divisible or not?"
+    }
+  ]
+}
