@@ -100,15 +100,20 @@
   }
  ],
  "later": {
-  "ask": "In the school grasshopper/frog/snake/eagle chain, the apex predator shown is:",
-  "say": "In the school grass, grasshopper, frog, snake and eagle chain, which organism is the apex predator shown?",
+  "ask": "In a food chain, grass feeds a rabbit and the rabbit feeds a fox. Which statement explains how energy from the grass can reach the fox?",
+  "say": "In a food chain, grass feeds a rabbit and the rabbit feeds a fox. Which statement explains how energy from the grass can reach the fox?",
   "choices": {
-   "a": "Grass",
-   "b": "Frog",
-   "c": "Eagle"
+   "a": "Energy passes from fox to rabbit and then to grass",
+   "b": "Energy passes from grass to rabbit and then to fox",
+   "c": "Grass receives energy by eating the rabbit"
   },
-  "right": "c",
-  "answer": [["Eagle", "Apex predator"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 7-1, pp. 50–51, exercises 109–110"
+  "right": "b",
+  "answer": [
+   [
+    "Energy passes from grass to rabbit and then to fox",
+    "Energy flows from the food organism toward its eater: grass to rabbit to fox."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 7-1, pp. 50–51, exercises 109–110 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

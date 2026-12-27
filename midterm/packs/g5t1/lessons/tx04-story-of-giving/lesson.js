@@ -1,7 +1,7 @@
 // The poet paints pictures with words. The poem: book page 40. School questions: sheet page 11.
 const chain=L=>L.full(land+loom(346,150)+shirt(490,150,1.15))+layer(L,'gap',gap)+layer(L,'cotton',cotton(182,150,1),false)+layer(L,'wet',wetLine,false)+layer(L,'thread',thread,false)
 const open=L=>{L.show('gap',1);['cotton','wet','thread'].forEach(k=>L.show(k,0));at(L,'cotton',0,0)}
-course({id:'tx04',order:114,title:'Can a river make a shirt?',label:'حِكَايَةُ عَطَاءٍ',page:'ar9',
+course({id:'tx04',order:114,title:'Can a river make a shirt?',label:'حِكَايَةُ عَطَاءٍ',page:'ar9',practicePages:["ar9","ar10","ar11","ar12","ar13"],
  cover:cover(river+cotton(120,120,1.1)+loom(280,110,.95)+shirt(450,110,1.2)),
  asks:{guess:'How does the river help?',use:'The paint on the banks',fresh:'The garden is a rainbow'},names:{water:'It waters a plant',weave:'It weaves the cloth',tins:'The hot sun',sky:'It has just rained there'},
  listen:'“The river does not weave. It waters the cotton, and cotton becomes clothes. The poet says it like a picture.”',

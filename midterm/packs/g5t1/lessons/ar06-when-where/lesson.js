@@ -14,7 +14,7 @@ const spots={front:[106,1,80],inside:[350,.62,152],above:[350,.5,-9]}
 const place=(L,k)=>{for(const x in spots)L.show('p'+x,x===k)}
 const set=(i,[ar,en])=>{const w=word(i);w.querySelector('b').textContent=ar;w.querySelector('small').textContent=en}
 
-lesson({id:'ar06',order:106,subject:'ar',title:'When? Where?',label:'ظَرْفَا الزَّمَانِ وَالْمَكَانِ',page:'ar26',
+lesson({id:'ar06',order:106,subject:'ar',title:'When? Where?',label:'ظَرْفَا الزَّمَانِ وَالْمَكَانِ',page:'ar26',practicePages:["ar26","ar28","ar29","ar31","ar33"],
  cover:()=>box('0 0 560 300',fieldAt('evening').replace('<svg ','<svg width="560" height="300" ')+farmer(130,170,1.05)+g(196,150,p('M0 0H44V38H0Z','#8a70ef')+p('M44 14 76-8M70-16 84 0','none',7)+p('M4 0Q22-26 40 0','none',5))),
  asks:{guess:'When the farmer waters',when:'The word for when',where:'The word for where',fresh:'The father'},names:{morning:'In the morning',night:'At night',who:'The tourists',to:'To Aswan',stop:'The bus stop',square:'The square',dad:'The father',work:'From work'},
  listen:'“This word tells when. That word tells where. Both get the line on top.”',

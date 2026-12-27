@@ -19,7 +19,7 @@ const WA='ُونَ',YA='ِينَ',lit=(...n)=>n.forEach(i=>light(i))
 const endings=L=>L.buttons({wa:'<span lang="ar">ـُونَ</span>',ya:'<span lang="ar">ـِينَ</span>'})
 const flip=i=>[word(i).querySelector('b'),[{transform:'scaleY(1)'},{transform:'scaleY(.05)',offset:.5},{transform:'scaleY(1)'}]]
 
-lesson({id:'ar04',order:104,subject:'ar',title:'One team, two endings',label:'جَمْعُ الْمُذَكَّرِ السَّالِمِ',page:'ar19',steps:5,
+lesson({id:'ar04',order:104,subject:'ar',title:'One team, two endings',label:'جَمْعُ الْمُذَكَّرِ السَّالِمِ',page:'ar19',practicePages:["ar13","ar17","ar18","ar19","ar20","ar22","ar33"],steps:5,
  cover:()=>box('0 0 560 300',hall.replace('<svg ','<svg width="560" height="300" ')+pairKit.person(110,166,2,false,'#335c9b','#1f3d6d')+[0,1,2].map(i=>teacher(270+i*104,166,1,i)+g(270+i*104,166,`<g transform="translate(-66 26)">${medal(66)}</g>`,.9)).join('')),
  asks:{guess:'Which ending when they get something',coach:'The coach and the players',officials:'The officials',fresh:'The pupil and the teachers',workers:'How many workers, by the ending',apples:'Which sign: the apples',plants:'Which sign: the plants',letters:'Which sign: the two letters',teachers:'Which sign: the teachers'},names:{two:'Exactly two',top:'The line on top',low:'The line below',yaa:'The yaa',wa:'ـُونَ',ya:'ـِينَ'},
  listen:'“They did it: waw. It landed on them: yaa. Ayni is two, eena is many.”',

@@ -11,7 +11,7 @@ const dim=(L,on)=>L.all('.ruW').forEach(w=>{w.classList.toggle('wait',on);w.clas
 const wet=(L,on)=>{L.show('green',on);L.show('water',0)}
 const name="<div class='ruName'><span lang='ar'>مَفْعُولٌ بِهِ</span>the one it lands on</div>"
 
-lesson({id:'ar01',order:101,subject:'ar',title:'Where does it land?',label:'الْمَفْعُولُ بِهِ',page:'ar13',steps:4,
+lesson({id:'ar01',order:101,subject:'ar',title:'Where does it land?',label:'الْمَفْعُولُ بِهِ',page:'ar13',practicePages:["ar13","ar23","ar26","ar28"],steps:4,
  cover:()=>box('0 0 560 300',sky+land+farmer(120,170,1.05)+g(170,150,can)+g(256,146,water)),
  asks:{guess:'Where the water landed',eat:'Which word gets the line',end:'How the word is written',fresh:'The new sentence',news:'Object first: which word gets the line'},
  names:{presenters:'The presenters',farmer:'On the farmer',child:'The child',teacher:'The teacher',u:'التُّفَّاحُ',i:'التُّفَّاحِ'},
