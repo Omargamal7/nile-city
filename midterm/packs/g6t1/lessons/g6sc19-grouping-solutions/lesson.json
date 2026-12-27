@@ -23,7 +23,12 @@
  "games": [
   {
    "game": "mystery-beaker-bench",
-   "items": ["g6t1-g6sc19-1", "g6t1-g6sc19-2", "g6t1-g6sc19-3", "g6t1-g6sc19-4"],
+   "items": [
+    "g6t1-g6sc19-1",
+    "g6t1-g6sc19-2",
+    "g6t1-g6sc19-3",
+    "g6t1-g6sc19-4"
+   ],
    "label": "Grouping solutions"
   }
  ],
@@ -47,8 +52,11 @@
   },
   {
    "name": "worked",
-   "tap": {"thing": "strips", "ask": "Tap the paired litmus strips to dip red and blue litmus together."},
-   "do": "testAcid",
+   "tap": {
+    "thing": "strips",
+    "ask": "Tap the paired litmus strips to dip red and blue litmus together."
+   },
+   "do": "testAll",
    "say": "Indicators group solutions safely without tasting. An acid turns blue litmus red while red stays red, as in lemon juice and vinegar. An alkali turns red litmus blue while blue stays blue, as in soapy water and baking soda solution. Neutral solutions like saltwater and distilled water change neither.",
    "next": "Try it"
   },
@@ -100,7 +108,12 @@
    "c": "Litmus"
   },
   "right": "b",
-  "answer": [["Water", "Solvent in saltwater"]],
+  "answer": [
+   [
+    "Water",
+    "Solvent in saltwater"
+   ]
+  ],
   "source": "Grade 6 Science School Binder (B02), Lesson 9-1, pp. 58–59, exercises 116–117"
  }
 }
