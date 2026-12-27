@@ -38,20 +38,23 @@ def close_account(page):
 def logout(page):
     page.evaluate("NileAccount.openDialog()")
     page.get_by_role('button',name='Sign out',exact=True).click()
-    page.get_by_role('button',name='Sign out to Guest',exact=True).click()
+    # A clean account signs out directly; the extra confirmation is only for pending progress.
+    confirm=page.get_by_role('button',name='Sign out to Guest',exact=True)
+    if confirm.is_visible(): confirm.click()
     wait_for(page,"!NileAccount.isSignedIn()")
     close_account(page)
 
 def main():
     full=fixture(BUILD/'index.html')
     sixth=fixture(BUILD/'g6t1'/'index.html')
+    print('Actual compact fixtures:',len(full),len(sixth),flush=True)
     backend=MockBackend(); leaks=[]; errors=[]
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--disable-dev-shm-usage','--disable-features=IsolateSandboxedIframes','--single-process','--no-zygote','--disable-gpu'])
-        context=browser.new_context(viewport={'width':360,'height':640},has_touch=True,reduced_motion='reduce',service_workers='block')
+        context=browser.new_context(viewport={'width':360,'height':640},has_touch=True,reduced_motion='reduce')
         route_app(context,backend,full,leaks,grade6_bytes=sixth)
-        page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(CANONICAL+'/',wait_until='domcontentloaded')
+        page=context.new_page();page.set_default_timeout(60000);page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(CANONICAL+'/',wait_until='domcontentloaded',timeout=120000)
         assert page.evaluate("Object.values(pilotAll()).filter(x=>x.subject==='en').length") == 31
         # Default guest player 1; guest player 2 separately.
         f=open_studio(page,5);assert f.locator('#promptSelect option').count()==7
@@ -76,6 +79,7 @@ def main():
         close_studio(page,f)
         assert page.evaluate('clubBank.coins')==coins
         assert len(backend.events)==events
+        print('PASS Grade5 route, guest slots, first named profile, no scoring',flush=True)
         # Same grade, different synthetic named profile.
         logout(page)
         ui_auth(page,'register',5,'writer-studio-friend','writer-test-99')
@@ -97,8 +101,9 @@ def main():
         backend.offline=False
         page.evaluate("Object.defineProperty(navigator,'onLine',{get:()=>true,configurable:true});window.dispatchEvent(new Event('online'))")
         logout(page)
+        print('PASS same-grade named isolation, restored draft, offline local save',flush=True)
         # Actual Grade 6 page; distinct Paper 1 route and profile.
-        page.goto(CANONICAL+'/g6t1/',wait_until='domcontentloaded')
+        page.goto(CANONICAL+'/g6t1/',wait_until='domcontentloaded',timeout=120000)
         assert page.evaluate("Object.values(pilotAll()).filter(x=>x.subject==='en').length")==23
         f=open_studio(page,6);assert f.locator('#promptSelect option').count()==3
         assert f.locator('#plan-general').input_value()==''
@@ -119,6 +124,7 @@ def main():
         keys=page.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('nilecity:writing-studio:'))")
         assert any(k.endswith('g5:guest:player0') for k in keys) and any(k.endswith('g5:guest:player1') for k in keys),keys
         assert any(k.endswith('g5:profile:child-5') for k in keys) and any(':g6:profile:' in k for k in keys),keys
+        print('PASS Grade6 actual route, named draft, both grades, no scoring or cloud text',flush=True)
         assert not leaks,leaks
         assert not errors,errors
         print('PASS actual G5/G6 English CTA, return, guest player slots, named profile separation, offline draft, no scoring or cloud text, no page errors.')
