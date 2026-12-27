@@ -55,13 +55,24 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
 @media(min-width:600px){main{padding:14px 18px}#scene{padding:14px 17px}#choices:not(.in-paper):not(.short){grid-template-columns:repeat(2,minmax(0,1fr))}.choice{min-height:52px}.scene-result{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#prompt{font-size:19px}}
 @media(max-width:400px){main{padding:6px 8px}.scene-head{margin-bottom:5px;padding-bottom:4px}#scene{padding:7px 9px 9px}#context{font-size:15px;line-height:1.33}#manuscript{font-size:17px;line-height:1.38}#prompt{font-size:16px;line-height:1.24;margin:6px 0}.choice{padding:5px 8px;font-size:15px;gap:7px;min-height:44px}#choices{gap:6px}#why{font-size:14px}.scene-result{gap:5px}}
 @media(prefers-reduced-motion:reduce){.reveal{animation:none}}
+
+/* A clue is a real, selectable phrase in the reading itself, not an extra quiz card. */
+#context.clue-hunt{line-height:1.85}
+#context .clue-chip{display:inline-block;vertical-align:middle;min-height:44px;padding:5px 8px;max-width:100%;border:2px solid #8b7658;border-radius:9px;background:#fffaf1;color:#263b45;font:750 15px/1.3 system-ui,sans-serif;white-space:normal;text-align:left;overflow-wrap:anywhere;box-shadow:0 2px 0 #cfb48a;margin:2px 1px}
+#context .clue-chip:focus-visible{outline:3px solid #206c70;outline-offset:2px}
+#context .clue-chip:hover{background:#f1e5c6;border-color:#536e72}
+#context .clue-found{background:#d9eedb;color:#214f41;border-bottom:2px solid #31856b;box-decoration-break:clone;padding:1px 2px}
+#context .clue-missed{background:#f9dfd5;color:#75342d;border-bottom:2px solid #ac665b;box-decoration-break:clone;padding:1px 2px}
+#scene[data-mode=clue] #prompt{margin:6px 0;font-size:16px}
+#scene[data-mode=clue] .scene-head{margin-bottom:4px}
+
 </style>
 </head>
 <body>
 <main>
 <h1>Reading Detective</h1>
 <div id="levels"><button type="button" class="tier-btn" data-tier="1">Level 1 · Explore</button><button type="button" class="tier-btn" data-tier="2">Level 2 · Connect</button><button type="button" class="tier-btn" data-tier="3">Level 3 · Challenge</button></div>
-<div id="rules">Inspect the reading file and choose the strongest answer or the exact line that supports your idea. After each choice, use the feedback to see why. No timer.</div>
+<div id="rules">Inspect the reading file. Some rounds begin with a clue hunt: tap the exact words, then choose the interpretation. Both steps count as one first attempt. Use the highlighted clue and explanation to see why. No timer.</div>
 <button id="paperTools" type="button">Choose another paper</button>
 <section id="paperPicker" aria-labelledby="paperHeading" hidden>
  <h2 id="paperHeading">Choose an A-Level paper</h2>
@@ -88,7 +99,7 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
 <script>
 'use strict';
 const $=id=>document.getElementById(id), DATA=clubQuestions, gameType='reading';
-let level=1,paper=null,round=[],n=0,score=0,marks=[],answered=false;
+let level=1,paper=null,round=[],n=0,score=0,marks=[],answered=false,clueState=null;
 const string=x=>typeof x==='string'?x:'';
 const norm=x=>string(x).trim().replace(/\s+/g,' ');
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
@@ -102,8 +113,45 @@ function fields(q){
   if(gap){prefix=context.slice(0,gap.index);suffix=context.slice(gap.index+gap[0].length);context=''}
  }
  const cloze=(mode==='edit'||mode==='vocab')&&gameType==='writing'&&(prefix!==''||suffix!=='');
- return {mode,context,prefix,suffix,cloze,evidence:string(v.evidence)};
+ return {mode,context,prefix,suffix,cloze,evidence:string(v.evidence),clue:clueFor(v.clue,context)};
 }
+
+function clueFor(c,context){
+ // Only author-supplied exact, unique, non-overlapping spans may be selectable.
+ if(!c||typeof c.ask!=='string'||typeof c.why!=='string'||!Array.isArray(c.options)||c.options.length<2||c.options.length>4||!Number.isInteger(c.answer)||c.answer<0||c.answer>=c.options.length)return null;
+ const spans=c.options.map((text,i)=>{const start=typeof text==='string'?context.indexOf(text):-1;return {text,i,start,end:start+(typeof text==='string'?text.length:0)}});
+ if(spans.some(x=>x.start<0||x.end<=x.start||context.indexOf(x.text,x.start+1)>=0))return null;
+ spans.sort((a,b)=>a.start-b.start);
+ if(spans.some((x,i)=>i&&x.start<spans[i-1].end))return null;
+ return {...c,spans}
+}
+function cluePassage(host,v,interactive,selection,chooseLine){
+ host.replaceChildren();host.classList.toggle('clue-hunt',interactive);
+ let at=0,buttons=[];
+ for(const x of v.clue.spans){
+  host.append(document.createTextNode(v.context.slice(at,x.start)));
+  if(interactive){
+   const b=node('button',x.text,'clue-chip');b.type='button';b.dataset.clueIndex=x.i;b.onclick=()=>chooseLine(x.i);host.append(b);buttons[x.i]=b;
+  }else if(x.i===v.clue.answer||x.i===selection){
+   host.append(node('mark',x.text,x.i===v.clue.answer?'clue-found':'clue-missed'));
+  }else host.append(document.createTextNode(x.text));
+  at=x.end;
+ }
+ host.append(document.createTextNode(v.context.slice(at)));return buttons
+}
+function showClue(q,v){
+ $('scene-label').textContent='Reading Detective';$('badge').textContent='Find a clue · 1/2';$('scene').dataset.mode='clue';
+ $('manuscript').hidden=true;$('manuscript').replaceChildren();$('choices').hidden=true;$('choices').replaceChildren();
+ $('scene').insertBefore($('prompt'),$('context'));$('prompt').textContent=v.clue.ask;
+ $('why').hidden=true;$('why').replaceChildren();$('result').hidden=true;$('result').replaceChildren();$('next').hidden=true;
+ let locked=false;
+ const buttons=cluePassage($('context'),v,true,null,i=>{
+  if(locked)return;locked=true;clueState={selected:i,good:i===v.clue.answer};
+  club.sfx(clueState.good?'right':'tap');showChoices(q,v,false);
+ });
+ updateBar();club.ask(q.id,{right:[buttons[v.clue.answer]],wrong:buttons.filter((_,i)=>i!==v.clue.answer),see:[$('scene'),$('prompt')]})
+}
+
 function compose(host,v,value,kind){
  host.replaceChildren();
  host.append(document.createTextNode(v.prefix));
@@ -162,9 +210,12 @@ function begin(t){
  if(round.length)show();else finish();
 }
 function show(){
- answered=false;
- const q=round[n],v=fields(q),[label,badge]=heading(v);
- $('scene-label').textContent=label;$('badge').textContent=badge;
+ answered=false;clueState=null;
+ const q=round[n],v=fields(q);if(v.clue){showClue(q,v);return}showChoices(q,v,true)
+}
+function showChoices(q,v,initial){
+ const [label,badge]=heading(v);
+ $('scene-label').textContent=clueState?'Reading Detective':label;$('badge').textContent=clueState?(clueState.good?'Clue found · 2/2':'Clue corrected · 2/2'):badge;
  const question=q.promptEn||q.prompt;
  const same=!!v.context&&norm(v.context)===norm(question);
  const generic=same&&!v.cloze&&['argument','sequence','edit'].includes(v.mode);
@@ -172,7 +223,8 @@ function show(){
  $('scene').dataset.mode=generic?'writing':v.mode;
  const clozeText=v.prefix+'___'+v.suffix;
  const sameCloze=v.cloze&&norm(question).replace(/_{2,}|\[blank\]/gi,'___')===norm(clozeText);
- revealContext($('context'),v.cloze&&(same||norm(v.context).replace(/_{2,}|\[blank\]/gi,'___')===norm(clozeText))?'':v.context,'');
+ $('context').classList.remove('clue-hunt');
+ if(clueState)cluePassage($('context'),v,false,clueState.selected);else revealContext($('context'),v.cloze&&(same||norm(v.context).replace(/_{2,}|\[blank\]/gi,'___')===norm(clozeText))?'':v.context,'');
  $('manuscript').hidden=!v.cloze;
  if(v.cloze)compose($('manuscript'),v,null,'');else $('manuscript').replaceChildren();
  const choices=$('choices');
@@ -192,14 +244,15 @@ function show(){
   b.append(tag,node('span',value,'text'));b.onclick=()=>choose(q,v,i,buttons);choices.append(b);return b;
  });
  updateBar();
- club.ask(q.id,{right:[buttons[q.answer]],wrong:buttons.filter((_,i)=>i!==q.answer),see:[$('scene'),$('prompt')]});
+ const probe={right:[buttons[q.answer]],wrong:buttons.filter((_,i)=>i!==q.answer),see:[$('scene'),$('prompt')]};
+ initial?club.ask(q.id,probe):club.step(probe);
 }
 function choose(q,v,i,buttons){
  if(answered)return;answered=true;
- const good=i===q.answer;
+ const good=i===q.answer,firstGood=good&&(!clueState||clueState.good);
  buttons.forEach(b=>b.disabled=true);
- marks[n]=good?'yes':'no';if(good)score++;
- club.answer(good);club.sfx(good?'right':'wrong');
+ marks[n]=firstGood?'yes':'no';if(firstGood)score++;
+ club.answer(firstGood);club.sfx(good?'right':'wrong');
  const result=$('result');result.hidden=false;
  const choice=q.options[i],best=q.options[q.answer];
  $('choices').hidden=true;
@@ -219,8 +272,9 @@ function choose(q,v,i,buttons){
   const label=!generic&&v.mode==='sequence'?'Next event':!generic&&v.mode==='argument'?'Best supporting line':v.mode==='edit'&&!generic?'Revised sentence':'Best fit';
   result.append(snippet(label,best,'best',v));
  }
- if(v.evidence&&$('context').textContent)revealContext($('context'),$('context').textContent,v.evidence);
- const why=$('why');why.append(node('strong',good?'That fits. ':'Look at the best fit. '),document.createTextNode(q.hint));
+ if(!clueState&&v.evidence&&$('context').textContent)revealContext($('context'),$('context').textContent,v.evidence);
+ const why=$('why');why.append(node('strong',good?(clueState&&!clueState.good?'Answer fits. Check the highlighted clue. ':'That fits. '):'Look at the best fit. '),document.createTextNode(q.hint));
+ if(clueState)why.append(node('div',v.clue.why,'clue-reason'));
  why.hidden=false;$('next').hidden=false;club.ready($('next'),why);updateBar();
 }
 function finish(){
