@@ -1,0 +1,86 @@
+[
+  {
+    "key": "g6sc05Airway",
+    "source": "midterm/packs/g6t1/lessons/g6sc05-lungs-gases-swap/lesson.json",
+    "old": null,
+    "text": "Air enters the nose (or mouth) and travels along the trachea. The trachea splits into bronchi, then bronchioles, ending in microscopic air sacs called alveoli.",
+    "sha256": "8b910b7236ad29a82a3d82b209844b2c346bad1042a01bb33319971b536159cc"
+  },
+  {
+    "key": "g6sc05Swap",
+    "source": "midterm/packs/g6t1/lessons/g6sc05-lungs-gases-swap/lesson.json",
+    "old": null,
+    "text": "At the alveoli, oxygen passes into nearby blood vessels and carbon dioxide from blood passes into the air sacs to be breathed out.",
+    "sha256": "7e1e53a23150daba47d3c9d151fa73bc20f7ee8960337455b54bd0f706bb4eb7"
+  },
+  {
+    "key": "g6sc05Inhale",
+    "source": "midterm/packs/g6t1/lessons/g6sc05-lungs-gases-swap/lesson.json",
+    "old": "Air enters the nose (or mouth) and travels along the trachea. The trachea splits into bronchi, then bronchioles, ending in microscopic air sacs called alveoli. At the alveoli, oxygen passes into nearby blood vessels and carbon dioxide from blood passes into the air sacs to be breathed out. The diaphragm is a muscle below the lungs. When it contracts, it moves down and gives the chest more space. Air enters. Worked: A diaphragm model moves downward, lung space increases and air flows inside: inhalation.",
+    "text": "The diaphragm is a muscle below the lungs. When it contracts, it moves down and gives the chest more space. Air enters. Worked: A diaphragm model moves downward, lung space increases and air flows inside: inhalation.",
+    "sha256": "71fe3b630e21f38fb11c9b01e613314d17cdd063ed9bd40f72da79f88443ec77"
+  },
+  {
+    "key": "g6sc05Exhale",
+    "source": "midterm/packs/g6t1/lessons/g6sc05-lungs-gases-swap/lesson.json",
+    "old": "When it relaxes and moves back up, the chest space becomes smaller and air leaves. Fish collect dissolved oxygen from water using gills, while cats use lungs to breathe air.",
+    "text": "When it relaxes and moves back up, the chest space becomes smaller and air leaves.",
+    "sha256": "5e948f4b0bda12f21cb551d96888ac5bc6763e10adec5347c00aad1c1166b658"
+  },
+  {
+    "key": "g6sc05Gills",
+    "source": "midterm/packs/g6t1/lessons/g6sc05-lungs-gases-swap/lesson.json",
+    "old": null,
+    "text": "Fish collect dissolved oxygen from water using gills, while cats use lungs to breathe air.",
+    "sha256": "a9e2eac76404ed4687a0e3359ce6a4c53f8c98a93900dec937e0c86be6db72af"
+  },
+  {
+    "key": "g6sc08Explain",
+    "source": "midterm/packs/g6t1/lessons/g6sc08-absorption-liver/lesson.json",
+    "old": "After digestion, small nutrients and water pass through the intestinal wall into the body; this is absorption. Most nutrient absorption takes place in the small intestine. Tiny finger-like villi provide much more surface and contain blood vessels. Many absorbed nutrients enter the blood and pass through the liver first. The liver processes and stores some nutrients and makes them available when the body needs them. It helps break down harmful substances for removal. The liver also produces bile: it separates fat into tiny droplets so digestion and absorption can happen more efficiently. Bile helps fat digestion, but does not digest fat completely by itself. Not all absorbed fats travel straight to the liver. For example, the villus-covered surface has more exposed area than a smooth wall of the same width, offering more places for nutrients to pass into the body.",
+    "text": "Absorption moves small digested nutrients and water through the intestinal wall into the body. Most nutrient absorption occurs in the small intestine. Finger-like villi contain blood vessels and expose more area than a smooth wall of equal width.",
+    "sha256": "d89d7724fa5bd8cb1250e252ab9e9b8ae7077ebd071473f7b8c76e3031e3d9f0"
+  },
+  {
+    "key": "g6sc08ExplainTap",
+    "source": "midterm/packs/g6t1/lessons/g6sc08-absorption-liver/lesson.json",
+    "old": "Tap the villi surface to inspect absorption and the liver.",
+    "text": "Tap the villi surface to see how nutrients enter the blood.",
+    "sha256": "dbdf3a03d2f2aaa945055f9a7ac67945ef279518917fd8a74b6d1c9c281d8cc1"
+  },
+  {
+    "key": "g6sc08Liver",
+    "source": "midterm/packs/g6t1/lessons/g6sc08-absorption-liver/lesson.json",
+    "old": null,
+    "text": "Many absorbed nutrients enter the blood and pass through the liver first. The liver processes and stores some nutrients and makes them available when the body needs them. It helps break down harmful substances for removal.",
+    "sha256": "e59848b198375a613219fd26636a6e1420b471ca8bbaead5cf778052cbe4c1f6"
+  },
+  {
+    "key": "g6sc08Bile",
+    "source": "midterm/packs/g6t1/lessons/g6sc08-absorption-liver/lesson.json",
+    "old": null,
+    "text": "The liver also produces bile: it separates fat into tiny droplets so digestion and absorption can happen more efficiently. Bile helps fat digestion, but does not digest fat completely by itself. Not all absorbed fats travel straight to the liver.",
+    "sha256": "7580108197524a0f79378eb2e88b444435451d1a444138258792228a47c2c861"
+  },
+  {
+    "key": "g6sc10Explain",
+    "source": "midterm/packs/g6t1/lessons/g6sc10-kidneys-filter-blood/lesson.json",
+    "old": "As cells work, waste substances build up. Excretion removes metabolic wastes. The kidneys, two bean-shaped organs toward the back, filter blood, removing wastes such as urea and extra water and salts while helping maintain water and salt balance. Cleaned blood returns to the body's circulation. The kidneys make urine; the two ureters carry urine to the bladder, where it is stored. The urethra carries it out of the body. Carbon dioxide is another excreted waste but leaves through the lungs, not in the same urine pathway. Worked: Urine travels down a ureter from the kidney to the bladder. The bladder stores it but does not produce it.",
+    "text": "Cells produce wastes as they work. Excretion removes metabolic wastes. The two bean-shaped kidneys toward the back filter blood, removing wastes such as urea and extra water and salts. They help maintain water and salt balance. Cleaned blood returns to the body’s circulation.",
+    "sha256": "aa072fe27ceed64743f9542969fca7d91d4cb40a879a9cc529faa3899e19693c"
+  },
+  {
+    "key": "g6sc10UrinePath",
+    "source": "midterm/packs/g6t1/lessons/g6sc10-kidneys-filter-blood/lesson.json",
+    "old": null,
+    "text": "The kidneys make urine; the two ureters carry urine to the bladder, where it is stored. The urethra carries it out of the body. Worked: Urine travels down a ureter from the kidney to the bladder. The bladder stores it but does not produce it.",
+    "sha256": "86a5eb140fc2d6487295129cdcefcbf40c9f7603dbad952973951a3d14da3f1d"
+  },
+  {
+    "key": "g6sc10Co2Exit",
+    "source": "midterm/packs/g6t1/lessons/g6sc10-kidneys-filter-blood/lesson.json",
+    "old": null,
+    "text": "Carbon dioxide is another excreted waste but leaves through the lungs, not in the same urine pathway.",
+    "sha256": "1537aa4a2941ba5cca0f5b85ac7057bf15ed7b38f2ad098a3c2eefd2d4cdac37"
+  }
+]

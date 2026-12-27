@@ -7,7 +7,7 @@ const coreId=()=>coreIds[game],coreSay=right=>{if(coreSaid)return;coreSaid=true;
  // The games' own functions stay as they are. Each is wrapped here.
  const was={record,finishItem,setupFrame,ending,start,showClub,toggleDish,fly,playTake,hint,example}
  record=(type,error=0)=>{
-  if(!complete){if(type===1)coreHelp=true;if(type===2){coreSound.sfx('wrong');coreSay(false)}}
+  if(!complete){if(type===1)coreHelp=true;if(type===2){if(coreId()==='film')arabicPractice.stop();coreSound.sfx('wrong');coreSay(false)}}
   was.record(type,error)
  }
  finishItem=()=>{if(coreId()==='film')arabicPractice.stop();coreSay(true);coreSound.sfx('right');was.finishItem()}
@@ -19,7 +19,7 @@ const coreId=()=>coreIds[game],coreSay=right=>{if(coreSaid)return;coreSaid=true;
    const back=$('.scene .intop .link');back.innerHTML=icon('back',19)+' Lesson';back.setAttribute('onclick','coreBack()')
    tools.firstElementChild.remove();$('.scene .after').remove()
   }else if(typeof houseStrip==='function')$('.scene .pre').insertAdjacentHTML('beforeend',houseStrip(coreId()))
-  if(coreId()==='film'){const h=$('#hint');if(h)h.hidden=true;arabicPractice.mount($('.scene .screen'),{text:()=>[$('#caption')?.textContent,$('.dialogue')?.textContent].filter(Boolean).join(' '),hint:'Ask why the character acted, not where or when.',onHint:()=>{if(!complete){coreHelp=true}},onChange:s=>{const rule=$('.scene .after button');if(rule)rule.hidden=!s.hints;if(!s.hints&&!complete)$('#advice').replaceChildren()}})}
+  if(coreId()==='film'){const h=$('#hint');if(h)h.hidden=true;arabicPractice.mount($('.scene .screen'),{text:()=>complete?'':[$('#caption')?.textContent,$('.dialogue')?.textContent].filter(Boolean).join(' '),choices:()=>complete?[]:document.querySelectorAll('#takes .choice'),hint:'Ask why the character acted, not where or when.',onHint:()=>{if(!complete){coreHelp=true}},onChange:s=>{const rule=$('.scene .after button');if(rule)rule.hidden=!s.hints;if(!s.hints&&!complete)$('#advice').replaceChildren()}})}
  }
  hint=()=>{if(coreId()==='film'){if(!complete&&arabicPractice.settings().hints){coreHelp=true;$('#advice').textContent='Ask why the character acted, not where or when.'}return}was.hint()}
  example=()=>{if(coreId()==='film'&&!arabicPractice.settings().hints)return;was.example()}

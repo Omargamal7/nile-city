@@ -33,24 +33,62 @@
       "next": "Move the diaphragm"
     },
     {
+      "name": "airway",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "airway"
+      },
+      "do": "focus",
+      "say": "Air enters the nose (or mouth) and travels along the trachea. The trachea splits into bronchi, then bronchioles, ending in microscopic air sacs called alveoli.",
+      "next": "Gas exchange"
+    },
+    {
+      "name": "swap",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "swap"
+      },
+      "do": "focus",
+      "say": "At the alveoli, oxygen passes into nearby blood vessels and carbon dioxide from blood passes into the air sacs to be breathed out.",
+      "next": "Breathe in"
+    },
+    {
       "name": "inhale",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "inhale"
+      },
       "tap": {
         "thing": "diaphragm",
         "ask": "Tap the diaphragm to pull it downward."
       },
-      "do": "diaphragm_down",
-      "say": "Air enters the nose (or mouth) and travels along the trachea. The trachea splits into bronchi, then bronchioles, ending in microscopic air sacs called alveoli. At the alveoli, oxygen passes into nearby blood vessels and carbon dioxide from blood passes into the air sacs to be breathed out. The diaphragm is a muscle below the lungs. When it contracts, it moves down and gives the chest more space. Air enters. Worked: A diaphragm model moves downward, lung space increases and air flows inside: inhalation.",
+      "do": "focus",
+      "say": "The diaphragm is a muscle below the lungs. When it contracts, it moves down and gives the chest more space. Air enters. Worked: A diaphragm model moves downward, lung space increases and air flows inside: inhalation.",
       "next": "Exhale"
     },
     {
       "name": "exhale",
-      "do": "diaphragm_up",
-      "say": "When it relaxes and moves back up, the chest space becomes smaller and air leaves. Fish collect dissolved oxygen from water using gills, while cats use lungs to breathe air.",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "exhale"
+      },
+      "do": "focus",
+      "say": "When it relaxes and moves back up, the chest space becomes smaller and air leaves.",
+      "next": "Fish and cats"
+    },
+    {
+      "name": "gills",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "gills"
+      },
+      "do": "focus",
+      "say": "Fish collect dissolved oxygen from water using gills, while cats use lungs to breathe air.",
       "next": "Try one"
     },
     {
       "name": "try",
-      "at": "lungs_inhale",
+      "at": "lungs_question",
       "ask": "Oxygen moves from alveoli into:",
       "choices": {
         "a": "Blood",
@@ -62,7 +100,7 @@
     },
     {
       "name": "fresh",
-      "at": "lungs_exhale",
+      "at": "lungs_guess",
       "ask": "During exhalation the diaphragm normally moves:",
       "choices": {
         "a": "Down while chest enlarges",
