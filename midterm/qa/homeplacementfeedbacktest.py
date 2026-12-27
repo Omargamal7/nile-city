@@ -13,7 +13,14 @@ CASES=[
     (360,640,'reduce',os.getenv('NILE_HOME_TEST_G5_URL',(ROOT/'midterm/build/index.html').as_uri())),
     (962,601,'no-preference',os.getenv('NILE_HOME_TEST_G6_URL',(ROOT/'midterm/build/g6t1/index.html').as_uri())),
 ]
-PROBE="""()=>{const mount=NileHomeEngine.mount;window.NileHomeEngine={...NileHomeEngine,mount(opts){return window.testHome=mount(opts)}}}"""
+PROBE="""()=>{const mount=NileHomeEngine.mount;window.NileHomeEngine={...NileHomeEngine,mount(opts){
+    const host={...opts.host,commit(kind,next,details){if(kind==='place'&&window.rejectPlacementOnce){
+        const mode=window.rejectPlacementOnce;window.rejectPlacementOnce=null;
+        if(mode==='throw')throw Error('synthetic host fault');
+        return {ok:false,reason:'raw-adapter-save-failure'};
+    }return opts.host.commit(kind,next,details)}};
+    return window.testHome=mount({...opts,host});
+}}}"""
 def btn(page,name):return page.get_by_role('button',name=name,exact=True)
 def state(page):return page.evaluate('clubBank.homeHost().snapshot()')
 def tap(page,kind,id=None,dest=None):
@@ -73,6 +80,13 @@ with sync_playwright() as pw:
         btn(page,'Cancel').tap();assert page.locator('.nh-placement').is_hidden()
         btn(page,'Armchair 1 ready to place').tap();assert state(page)['coins']==earned-35
         tap(page,'floor',dest=(sofa['x'],sofa['z']));feedback(page,'valid','Ready to place');shot(page,f'{w}-valid.png')
+        # Inject a rejected commit at the real engine adapter boundary, *after*
+        # a valid preview. The native button must not confuse this with overlap.
+        page.evaluate("mode=>window.rejectPlacementOnce=mode",'throw' if w==360 else 'reject')
+        btn(page,'Place').tap();feedback(page,'blocked','Could not save placement');shot(page,f'{w}-save-rejected.png')
+        refused=state(page);assert refused['coins']==earned-35 and refused['available']['home-chair']==1
+        assert not any(i['typeId']=='home-chair' for i in refused['state']['items'])
+        tap(page,'floor',dest=(sofa['x'],sofa['z']));feedback(page,'valid','Ready to place')
         btn(page,'Place').tap();assert page.locator('.nh-placement').is_hidden()
         placed=state(page);chair=next(i for i in placed['state']['items'] if i['typeId']=='home-chair');assert placed['available']['home-chair']==0 and placed['coins']==earned-35
         btn(page,'Hide catalog').tap();tap(page,'item',chair['instanceId']);btn(page,'Store').tap()
@@ -83,5 +97,5 @@ with sync_playwright() as pw:
         btn(page,'Clubhouse').tap();page.reload(wait_until='domcontentloaded',timeout=90000)
         restored=state(page);assert restored['coins']==finished['coins'] and restored['state']['items']==finished['state']['items']
         assert not errors,errors
-        print(f'PASS {w}x{h} {motion}: visible live status, contrast/44px, native invalid recovery, buy/cancel/re-place/store/reload, one charge',flush=True)
+        print(f'PASS {w}x{h} {motion}: visible live status, contrast/44px, native invalid + rejected-save recovery, buy/cancel/re-place/store/reload, one charge',flush=True)
         browser.close()

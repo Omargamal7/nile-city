@@ -51,6 +51,11 @@ jobs:
         run: |
           python3 -u midterm/qa/english_matrix.py
           python3 -u midterm/qa/englishtest.py
+      - name: Test source-linked Arabic parsing and narration in both formats
+        timeout-minutes: 15
+        run: |
+          python3 -u midterm/qa/arabicparsingtest.py
+          python3 -u midterm/qa/arabicvoicetest.py
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'

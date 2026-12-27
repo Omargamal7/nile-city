@@ -1,0 +1,299 @@
+{
+  "order": 106.2,
+  "subject": "ar",
+  "title": "Find the doer, then ask how or why",
+  "label": "المبتدأ والفاعل والحال",
+  "source": "School Arabic.pdf pp23–26 shared pupil passage; exact existing ar24–ar26 contextual parse models. No printed answer key.",
+  "page": "ar23",
+  "practicePages": [
+    "ar23",
+    "ar24",
+    "ar25",
+    "ar26"
+  ],
+  "scene": "sentence-tracks",
+  "listen": "The first noun is not always the grammatical doer of a later verb. Ask who acts, how the action happens, and why it happens.",
+  "asks": {
+    "guess": "Who does it?",
+    "use": "Find the hidden subject",
+    "apply": "How or why?",
+    "fresh": "Try another"
+  },
+  "names": {
+    "he": "هو",
+    "pupil": "التلميذ",
+    "lessons": "الدروس",
+    "reason": "مفعول لأجله",
+    "state": "حال",
+    "object": "مفعول به"
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "set": {
+        "before": [
+          "التلميذ الذكي",
+          "يذهب",
+          "للمدرسة"
+        ],
+        "fromLabel": "School passage · p. 23"
+      },
+      "at": "neutral",
+      "ask": "The bright pupil goes to school. Who is doing the action?",
+      "choices": {
+        "pupil": "The pupil",
+        "school": "The school"
+      },
+      "free": true,
+      "next": "Look for the hidden doer"
+    },
+    {
+      "name": "show",
+      "set": {
+        "before": [
+          "التلميذ الذكي",
+          "يذهب",
+          "للمدرسة"
+        ],
+        "after": [
+          "التلميذ",
+          "يذهب",
+          "هو"
+        ],
+        "actionIndex": 1,
+        "fromLabel": "جملة اسمية · noun first",
+        "toLabel": "Parts of the sentence",
+        "rolesAfter": [
+          "مبتدأ",
+          "فعل",
+          "فاعل مستتر"
+        ],
+        "mapping": [
+          0,
+          1,
+          1
+        ],
+        "actionLabel": "Find who does it"
+      },
+      "tap": {
+        "thing": "sentenceAction",
+        "ask": "Tap يذهب or Find who does it."
+      },
+      "do": "reorder",
+      "say": "التلميذ is the starting noun, the مبتدأ. The verb يذهب has a hidden subject, هو, meaning he. It refers back to the pupil, who is the person going.",
+      "next": "Ask how"
+    },
+    {
+      "name": "show2",
+      "set": {
+        "before": [
+          "يجلس",
+          "في الفصل",
+          "منتبهًا"
+        ],
+        "after": [
+          "يجلس",
+          "في الفصل",
+          "منتبهًا"
+        ],
+        "actionIndex": 2,
+        "fromLabel": "School passage · p. 23",
+        "toLabel": "How is he sitting?",
+        "rolesAfter": [
+          "فعل",
+          "جار ومجرور",
+          "حال"
+        ],
+        "mapping": [
+          0,
+          1,
+          2
+        ],
+        "actionLabel": "Show how he sits"
+      },
+      "tap": {
+        "thing": "sentenceAction",
+        "ask": "Tap منتبهًا or Show how he sits."
+      },
+      "do": "reorder",
+      "say": "He sits in the classroom attentively. في الفصل tells where; it starts with a preposition. منتبهًا describes his state while sitting: the الحال.",
+      "next": "Now ask why"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "before": [
+          "يذهب",
+          "للمدرسة",
+          "حبًّا للعلم"
+        ],
+        "after": [
+          "يذهب",
+          "حبًّا",
+          "للعلم"
+        ],
+        "actionIndex": 2,
+        "fromLabel": "School passage · p. 23",
+        "toLabel": "Why does he go?",
+        "rolesAfter": [
+          "فعل",
+          "مفعول لأجله",
+          "جار ومجرور"
+        ],
+        "mapping": [
+          0,
+          2,
+          2
+        ],
+        "actionLabel": "Show the reason"
+      },
+      "tap": {
+        "thing": "sentenceAction",
+        "ask": "Tap حبًّا للعلم or Show the reason."
+      },
+      "do": "reorder",
+      "say": "The boy goes because he loves learning. حبًّا answers why, not how. This is مفعول لأجله. Both الحال and مفعول لأجله can be منصوب, so meaning helps us choose.",
+      "next": "Use the clue"
+    },
+    {
+      "name": "use",
+      "set": {
+        "before": [
+          "ويذاكر",
+          "الدروس"
+        ],
+        "after": [
+          "يذاكر",
+          "هو",
+          "الدروس"
+        ],
+        "mapping": [
+          0,
+          0,
+          1
+        ],
+        "fromLabel": "School passage · p. 23",
+        "toLabel": "The doer is hidden",
+        "rolesAfter": [
+          "فعل",
+          "فاعل مستتر",
+          "مفعول به"
+        ]
+      },
+      "at": "neutral",
+      "ask": "In the passage about the pupil, what is the hidden subject of يذاكر?",
+      "choices": {
+        "he": "هو",
+        "pupil": "التلميذ",
+        "lessons": "الدروس"
+      },
+      "right": "he",
+      "wrong": {
+        "pupil": "The word التلميذ identifies the person in the passage, but the grammatical subject of this later verb is hidden.",
+        "lessons": "The lessons receive the action; they do not study."
+      },
+      "then": {
+        "do": "reorder",
+        "say": "هو is the hidden subject and it refers to the pupil. الدروس is the object: what he studies."
+      },
+      "next": "How or why?"
+    },
+    {
+      "name": "apply",
+      "set": {
+        "before": [
+          "يهتم بتحصيل العلم …",
+          "رغبة في نهضة بلده"
+        ],
+        "after": [
+          "يهتم",
+          "رغبة",
+          "في نهضة بلده"
+        ],
+        "mapping": [
+          0,
+          1,
+          1
+        ],
+        "fromLabel": "School passage · p. 26",
+        "toLabel": "Why does he care?",
+        "rolesAfter": [
+          "فعل",
+          "مفعول لأجله",
+          "جار ومجرور"
+        ]
+      },
+      "at": "neutral",
+      "ask": "In the school paragraph, he cares about learning for the progress of his country. What is the job of رغبة?",
+      "choices": {
+        "reason": "مفعول لأجله",
+        "state": "حال",
+        "object": "مفعول به"
+      },
+      "right": "reason",
+      "wrong": {
+        "state": "A حال describes how a person is during an action. رغبة here explains the reason for caring about learning.",
+        "object": "Ask what receives the action. رغبة tells the purpose here, not an object."
+      },
+      "then": {
+        "do": "reorder",
+        "say": "رغبة explains why he cares about learning. It is مفعول لأجله, not الحال."
+      }
+    },
+    {
+      "name": "fresh",
+      "set": {
+        "before": [
+          "يستمع",
+          "إلى شرح المعلم"
+        ],
+        "after": [
+          "يستمع",
+          "هو",
+          "إلى شرح المعلم"
+        ],
+        "mapping": [
+          0,
+          0,
+          1
+        ],
+        "fromLabel": "School passage · p. 24",
+        "toLabel": "The doer is hidden",
+        "rolesAfter": [
+          "فعل",
+          "فاعل مستتر",
+          "جار ومجرور"
+        ]
+      },
+      "at": "neutral",
+      "ask": "The pupil listens to the teacher's explanation. What is the hidden subject of يستمع?",
+      "choices": {
+        "he": "هو",
+        "teacher": "المعلم",
+        "explanation": "شرح"
+      },
+      "right": "he",
+      "wrong": "The pupil is the one who listens. Inside the verb, the subject is the hidden pronoun meaning he.",
+      "then": {
+        "do": "reorder",
+        "say": "هو is the hidden subject. It refers to the pupil, not the teacher."
+      }
+    }
+  ],
+  "later": {
+    "ask": "In يجلس في الفصل منتبهًا, which job does منتبهًا have?",
+    "choices": {
+      "state": "حال",
+      "reason": "مفعول لأجله",
+      "object": "مفعول به"
+    },
+    "right": "state",
+    "answer": [
+      [
+        "حال",
+        "How he is sitting"
+      ]
+    ],
+    "source": "Arabic.pdf p. 25 contextual parsing; existing bank model ar25."
+  }
+}

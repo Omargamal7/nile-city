@@ -21,5 +21,6 @@ run columns python3 midterm/qa/columnstest.py   # carrying: every piece is there
 run website python3 midterm/qa/webtest.py
 if [ -f midterm/clubhouse/home/engine/index.js ] && [ -f midterm/clubhouse/home/art/index.js ]; then
   run my-home python3 midterm/qa/hometest.py
+  run my-home-placement-feedback python3 midterm/qa/homeplacementfeedbacktest.py
 fi
 [ ! -e "$out/failed" ]

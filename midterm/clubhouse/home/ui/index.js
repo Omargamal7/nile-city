@@ -77,25 +77,41 @@
    else if(m==='avatar'){renderLook();setNote('Make your character your own.')}else setNote('Move with the joystick, or tap the floor.');
   }
   const zoneNames={living:'living room',bedroom:'bedroom',veranda:'veranda',garden:'garden',planting:'soil bed'};
-  function placementMessage(reason){
+  function placementMessage(reason,commitFailed=false){
    if(reason==='outside-allowed-zone'){
     const zones=(catalog[pending?.typeId]?.allowedZones||[]).map(z=>zoneNames[z]).filter(Boolean);
     if(zones.length===1)return 'Choose an open spot in the '+zones[0]+'.';
     if(zones.length)return 'Try an open spot in: '+zones.join(', ')+'.';
    }
    if(reason==='seat-access')return pending?.typeId==='home-swing'?'Leave a clear space in front of the swing.':'Leave a clear way to use the furniture.';
+   const saveFailure='Could not save placement. Tap the spot again or Cancel.';
    return ({
     'furniture-overlap':'That spot is occupied. Try beside the furniture.',
     'wall-clearance':'Too close to a wall. Move it a little away.',
     'avatar-clearance':'Your character is there. Try another spot.',
     'not-owned':'This item is no longer ready to place. Choose it again.',
     'action-active':'Your character is using this item. Try again after leaving it.',
-    'host-unavailable':'Could not save right now. Try again.',
+    'host-unavailable':saveFailure,
+    'host-error':saveFailure,
+    'async-host-not-supported':saveFailure,
+    'rejected':saveFailure,
+    'host-commit-threw':saveFailure,
+    'host-must-be-synchronous':saveFailure,
+    'commit-rejected':saveFailure,
+    'host-accepted-invalid-state':saveFailure,
+    'host-accepted-spatial-state-invalid':saveFailure,
+    'host-snapshot-failed':saveFailure,
     'missing-instance':'This item has moved. Choose it again.',
     'wrong-mode':'Open Furnish to place this item.',
     'serial-collision':'Could not place this item. Try another spot.',
-    'invalid-host-state':'Could not save this placement. Try again.'
-   })[reason]||'Choose a different open spot.';
+    'invalid-host-state':saveFailure,
+    'invalid-placement':'Choose an item and tap an open spot.',
+    'invalid-position':'Tap an open floor or garden spot.',
+    'unknown-item':'Choose an item from Furnish again.',
+    'type-mismatch':'Choose this item from Furnish again.',
+    'invalid-rotation':'Rotate the item or choose it again.',
+    'invalid-footprint':'Choose this item from Furnish again.'
+   })[reason]||(commitFailed?saveFailure:'Choose a different open spot.');
   }
   function placementActions(){
    // The live status is a separate row, never underneath the action buttons.
@@ -105,7 +121,7 @@
      if(!preview?.ok)return;
      const res=controller.place(preview);
      if(res!==false&&res?.ok!==false&&!res?.pending){stopPending();refreshCoins();renderCatalog();panel.hidden=false;setNote('Placed! It stays yours.');}
-     else if(res===false||res?.ok===false){preview={ok:false,reason:res?.reason,placement:preview?.placement};setNote(placementMessage(res?.reason));placementActions();}
+     else if(res===false||res?.ok===false){preview={ok:false,reason:res?.reason,placement:preview?.placement};setNote(placementMessage(res?.reason,true));placementActions();}
     },'nh-primary');
     place.setAttribute('aria-describedby','nh-placement-feedback');place.dataset.place='true';
     placementControls.append(place,button('Rotate',()=>{if(!pending)return;pending.r=(pending.r+1)%4;if(preview?.placement){pending.x=preview.placement.x;pending.z=preview.placement.z;doPreview(pending.x,pending.z)}else placementActions()}),button('Cancel',()=>{stopPending();panel.hidden=false;renderCatalog();setNote('Choose where to put your next item.');}));
@@ -127,7 +143,7 @@
    }
    acts.append(button('Close',()=>{acts.hidden=true;selected=null}));acts.hidden=false;
   }
-  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(pending?placementMessage(e.reason||e.code):e.message||e.text||e.reason);if(e.type==='camera-area'){for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
+  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(pending?placementMessage(e.reason||e.code,true):e.message||e.text||e.reason);if(e.type==='camera-area'){for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
   controller=engine.mount({THREE,canvas,layout,catalog,art,host,quality,emit});
   if(!controller)throw Error('Home engine did not mount');
   let jp=null,keys=new Set(),points=new Map(),moved=false;
