@@ -19,7 +19,7 @@ const whole=[
 const stage=L=>L.full(office)+L.piece('kid',one(boy),[96,74,180,212])+L.piece('head',one(teacher,0),[424,38,152,179])+L.piece('desk',desk,[280,0,560,300])+L.piece('env',env,[214,140,104,72])+L.piece('smile',smile,[330,16,92,82],{shown:false})+L.piece('huh',huh,[330,16,92,82],{shown:false})
 const face=(L,k)=>{L.show('smile',+(k==='smile'));L.show('huh',+(k==='huh'))}
 
-lesson({id:'ar09',order:109,subject:'ar',title:'A letter that gets a yes',label:'الرِّسَالَةُ الرَّسْمِيَّةُ',page:'ar7',steps:5,
+lesson({id:'ar09',order:109,subject:'ar',title:'A letter that gets a yes',label:'الرِّسَالَةُ الرَّسْمِيَّةُ',page:'ar7',practicePages:["ar7","ar8","ar14","ar31","ar32"],steps:5,
  cover:()=>box('0 0 560 300',office.replace('<svg ','<svg width="560" height="300" ')+boy(96,170,1.05)+teacher(430,124,.9,0)+p('M316 176H524V262H316Z','#b5764a',4)+p('M300 168H540V190H300Z','#a9683f',4)+g(210,120,p('M6 6H104V70H6Z','#fffdf4',4)+p('M6 6 55 44 104 6','none',4))),
  asks:{guess:'A better way to begin',first:'What comes first',where:'Where the reason goes',fresh:'What is missing',idea:'The words that open his idea'},names:{know:'You know that …',please:'Please say yes',hey:'Hey!',sir:'Dear Sir',hello:'The hello',thanks:'The thank you',start:'The start',mid:'The middle',last:'The end',name:'The name'},
  listen:'“Start: who it is for, a polite hello, what I want. Middle: why. End: please, thank you, my name.”',

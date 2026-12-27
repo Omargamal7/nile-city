@@ -1,5 +1,5 @@
 // As the way of sending changes, the wait gets shorter. The text: book pages 71 and 72. School questions: sheet pages 17 and 18.
-course({id:'tx07',order:117,title:'A letter jumps through time',label:'الرِّسَالَةُ عَبْرَ الزَّمَنِ',page:'ar17',
+course({id:'tx07',order:117,title:'A letter jumps through time',label:'الرِّسَالَةُ عَبْرَ الزَّمَنِ',page:'ar17',practicePages:["ar17","ar18","ar19","ar20"],
  cover:cover(hills+pigeon(150,90,1.4)+postman(320,130,1.05)+laptop(464,190,.95,paper(0,-9,.8))),
  asks:{guess:'Where does the note ride?',use:'The news must be fast',fresh:'The museum label'},names:{foot:'On its foot',beak:'In its beak',post:'Post a letter',months:'months'},
  listen:'“First a pigeon, then a postman, then email. Months became seconds.”',
