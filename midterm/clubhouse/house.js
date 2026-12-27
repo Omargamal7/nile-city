@@ -116,7 +116,7 @@
      <p>${escH(m.tell||'')}</p>
      <div class="hMFoot">
       <div class="hProg">${dots(m.at,m.n)}<small>${m.at} / ${m.n}</small></div>
-      <div class="hGive">${escH(giveText(m.give))}</div>
+      <div class="hGive">${escH(m.got?'Reward taken':giveText(m.give))}</div>
      </div>
      <div class="hMAct">
       ${m.ready?`<button type="button" class="hBtn hGold" onclick="houseClaim('${escH(m.id)}')">Take it</button>`:m.got?`<span class="hGot">Taken</span>`:''}

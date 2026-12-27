@@ -100,7 +100,7 @@ with sync_playwright() as pw:
   # Explanation milestones are independent of the daily game-answer cap.
   assert val(p,'shelf().house.day.coins')==0
   assert val(p,"clubBank.answer({game:'qa',id:'qa-reward',right:true,ms:3000})")==100
-  assert val(p,'clubBank.coins===400&&shelf().house.day.coins===100')
+  assert val(p,'clubBank.coins===400&&shelf().house.day.coins===5')
   assert not errors,errors;c.close()
   print('PASS guest Grade',grade,'deep link, real half, reload, wrong answer, repeat, other guest',flush=True)
  if os.getenv('REWARD_GUEST_ONLY'):

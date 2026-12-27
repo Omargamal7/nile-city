@@ -28,18 +28,28 @@ with sync_playwright() as pw:
     for grade,game,id in [(5,'kit','ar05'),(6,'cargo-kingdom','m615')]:
         url=CANONICAL+('/' if grade==5 else '/g6t1/');p.goto(url)
         assert p.evaluate('gradeGuestHost&&clubBank.coins===0')
-        p.evaluate("""([game,id])=>{let h=shelf().house;h.coins=137;h.day={date:today(),coins:149,q:{},games:{},run:0};h.q[clubBank.key(game,'historic')]={right:today()};h.day.q[clubBank.key(game,'historic')]=1;h.lessonAwards={[openPack.id+'/'+id]:{half:true}};saveClub()}""",[game,id])
-        assert p.evaluate('clubBank.coins===137&&shelf().house.day.coins===2980&&shelf().house.day.rewardRate===20')
-        p.evaluate('saveClub()');p.reload();assert p.evaluate('clubBank.coins===137&&shelf().house.day.coins===2980&&saveSound(shelf())')
+        p.evaluate("""([game,id])=>{let h=shelf().house;h.coins=137;h.day={date:today(),coins:149,q:{},games:{},run:0};h.q[clubBank.key(game,'historic')]={right:today()};h.day.q[clubBank.key(game,'historic')]=1;h.lessonAwards={[openPack.id+'/'+id]:{half:true}};h.m['any-daily-row-4']={n:4,ready:true,got:today(),date:today()};saveClub()}""",[game,id])
+        assert p.evaluate('clubBank.coins===137&&shelf().house.day.coins===149')
+        p.evaluate('saveClub()');p.reload();assert p.evaluate('clubBank.coins===137&&shelf().house.day.coins===149&&saveSound(shelf())')
+        assert not p.evaluate("clubBank.claim('any-daily-row-4')")
+        p.evaluate("houseOpen('missions');houseSetMFilter('*')")
+        taken=p.locator('.hMCard.hDone').filter(has_text='Four Straight')
+        assert taken.locator('.hGive').inner_text()=='Reward taken' and p.evaluate('clubBank.coins')==137
         assert p.evaluate("g=>clubBank.answer({game:g,id:'historic',right:true,ms:3000})",game)==0
         assert p.evaluate("g=>clubBank.answer({game:g,id:'last',right:true,ms:3000})",game)==20
         assert p.evaluate("g=>clubBank.answer({game:g,id:'cap',right:true,ms:3000})",game)==0
-        assert p.evaluate('clubBank.coins===157&&shelf().house.day.coins===3000')
+        assert p.evaluate('clubBank.coins===157&&shelf().house.day.coins===150')
         assert p.evaluate("id=>clubBank.lessonAward(id,'half')",id)==0
         assert p.evaluate("id=>clubBank.lessonAward(id,'finish')",id)==200
         assert p.evaluate("id=>clubBank.lessonAward(id,'finish')",id)==0
         p.evaluate("saveClub();shelf().house.day.date='2020-01-01'")
         assert p.evaluate("g=>clubBank.answer({game:g,id:'new',right:true,ms:3000})",game)==100
+        # A still-open old offline build adds legacy units and legacy wallet cash;
+        # its envelope remains fully compatible with the new cap accounting.
+        before=p.evaluate('clubBank.coins')
+        p.evaluate("""g=>{let h=shelf().house,k=clubBank.key(g,'old-client');h.day.coins+=3;h.coins+=3;h.day.q[k]=1;h.q[k]={right:today()};saveClub()}""",game)
+        p.reload();assert p.evaluate('clubBank.coins')==before+3 and p.evaluate('shelf().house.day.coins')==8
+        assert p.evaluate("g=>clubBank.answer({game:g,id:'old-client',right:true,ms:3000})",game)==0
         assert p.evaluate("g=>clubBank.answer({game:g,id:'miss',right:false,ms:3000})",game)==0
         assert p.evaluate("g=>clubBank.answer({game:g,id:'miss',right:true,ms:3000})",game)==60
         assert p.evaluate("g=>clubBank.answer({game:g,id:'quick',right:true,ms:50})",game)==0
@@ -60,9 +70,9 @@ with sync_playwright() as pw:
         # A new day has exactly 30 first-answer rewards, no extra at #31.
         p.evaluate("shelf().house.day.date='2020-01-01'")
         earned=p.evaluate("g=>Array.from({length:31},(_,i)=>clubBank.answer({game:g,id:'fresh-'+i,right:true,ms:3000}))",game)
-        assert earned==[100]*30+[0] and p.evaluate('shelf().house.day.coins')==3000
+        assert earned==[100]*30+[0] and p.evaluate('shelf().house.day.coins')==150
         assert p.evaluate('saveSound(shelf())')
-        print('PASS Grade',grade,'legacy wallet unchanged, cap migration/reload, old marker, all local payouts and mission/purchase guards',flush=True)
+        print('PASS Grade',grade,'legacy wallet and cap units unchanged/reload, old marker, all local payouts and mission/purchase guards',flush=True)
         # Account receipt is cumulative and already scaled server-side. Never multiply it.
         p.evaluate('home()');p.locator('#naStatusBtn').wait_for()
         ui_auth(p,'login',grade,'synth-g'+str(grade),'pass-g'+str(grade)+'-test')

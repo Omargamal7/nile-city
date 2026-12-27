@@ -4,16 +4,15 @@
 // and nothing he has can be lost.
 const clubBank=(()=>{
  const rewardRate=20,reward=n=>n*rewardRate
- const pay={first:reward(5),fixed:reward(3),recall:reward(10)},cap=reward(150),quick=1200          // coins; the most for one day from single answers; an answer faster than this pays nothing
+ // Daily allowance is stored in the same base units as older offline builds.
+ // The spendable award is multiplied only at payout: 150 units = 3,000 new coins.
+ const pay={first:5,fixed:3,recall:10},cap=150,quick=1200          // an answer faster than this pays nothing
  const listeners=new Set()
  const bank=()=>{
   const s=shelf(),b=s.house??={}
   // A new garden starts with a chicken, a sunflower and some grass, so there is something to do from the first minute.
   b.coins??=0;b.own??={chicken:1,sunflower:1,grass:4};b.put??={};b.wear??={};b.q??={};b.m??={};b.day??={}
-  if(b.day.date!==today())b.day={date:today(),coins:0,q:{},games:{},run:0,rewardRate}
-  // Upgrade only today's cap meter, never the actual saved/spendable wallet.
-  // A saved pre-upgrade 5 consumes the same activity allowance as a new 100.
-  if(b.day.rewardRate===undefined){b.day.coins=Math.min(150,Math.max(0,b.day.coins||0))*rewardRate;b.day.rewardRate=rewardRate}
+  if(b.day.date!==today())b.day={date:today(),coins:0,q:{},games:{},run:0}
   return b
  }
  const tell=what=>{saveClub();for(const f of listeners)f(what)}
@@ -37,7 +36,7 @@ const clubBank=(()=>{
    if(fair&&!again){
     if(q.right&&q.right<today()){why='recall';q.right=today()}
     else if(!q.right){why=q.miss?'fixed':'first';q.right=today()}
-    if(why){coins=Math.min(pay[why],Math.max(0,cap-b.day.coins));b.day.coins+=coins;b.coins+=coins;b.day.q[k]=1}
+    if(why){const units=Math.min(pay[why],Math.max(0,cap-b.day.coins));b.day.coins+=units;coins=reward(units);b.coins+=coins;b.day.q[k]=1}
    }
    if(!right)q.miss=today()
    for(const m of missions()){
