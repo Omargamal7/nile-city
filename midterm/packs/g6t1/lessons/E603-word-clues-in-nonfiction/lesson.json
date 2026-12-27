@@ -4,114 +4,183 @@
   "title": "Word clues in nonfiction",
   "label": "Paper 1 · Word clues in nonfiction",
   "source": "Wonders Nonfiction Booklet · p. 20, PDF page 23; Nonfiction Booklet, school model answers (to p. 26) · p. 19, PDF page 22 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-document",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Context",
-          "Clue",
-          "Meaning",
-          "Check"
+        "kind": "clue",
+        "title": "Untimely",
+        "context": [
+          "Clemente’s untimely death",
+          "at age 38"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Word clues in nonfiction"
+        "clueIndex": 1,
+        "tag": "Too soon"
       },
-      "ask": "Let's explore word clues in nonfiction. Which approach would you like?",
+      "ask": "Which nearby words help explain untimely?",
       "choices": {
-        "a": "See an example",
-        "b": "Work it out"
+        "a": "At age 38",
+        "b": "Clemente"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Context",
-          "Clue",
-          "Meaning",
-          "Check"
+        "kind": "clue",
+        "title": "Find the clue",
+        "context": [
+          "A difficult word",
+          "Nearby words help",
+          "Read the whole paragraph"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Word clues in nonfiction"
+        "clueIndex": 1,
+        "tag": "Use nearby clues"
       },
       "do": "show",
-      "say": "Context clues: words near a new word that help you find its meaning.; Paragraph clues: context clues found in the other sentences of the same paragraph.; Steps: find the bold word. Underline the words around it that help. Write the meaning."
+      "say": "Context clues are nearby words that help you work out meaning. Paragraph clues can be in another sentence in the same paragraph.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the nearby clue."
+      }
     },
     {
       "name": "show2",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Context",
-          "Clue",
-          "Meaning",
-          "Check"
+        "kind": "clue",
+        "title": "Untimely",
+        "context": [
+          "Clemente’s untimely death",
+          "at age 38"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Word clues in nonfiction"
+        "clueIndex": 1,
+        "tag": "Happening too soon"
       },
       "do": "show",
-      "say": "From the booklet: Clemente was a Pirate for 18 seasons until his untimely death at age 38 in a tragic plane crash.; The clue is at age 38. That is young. School answer: untimely means happening too soon.; Another: He was a man of integrity who stood by what he believed. School answer: strong moral principles."
+      "say": "The school example says Clemente’s untimely death was at age 38. Those words show it happened too soon.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the age clue."
+      }
+    },
+    {
+      "name": "show2B",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Integrity",
+        "context": [
+          "A man of integrity",
+          "who stood by what he believed"
+        ],
+        "clueIndex": 1,
+        "tag": "Strong moral principles"
+      },
+      "do": "show",
+      "say": "The school example says he was a man of integrity who stood by what he believed. Integrity means strong moral principles.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the phrase that explains integrity."
+      }
     },
     {
       "name": "show3",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Context",
-          "Clue",
-          "Meaning",
-          "Check"
+        "kind": "structure",
+        "title": "Similar meaning",
+        "events": [
+          "Determination",
+          "Persistence"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Word clues in nonfiction"
+        "tag": "Synonym",
+        "layout": "link"
       },
       "do": "show",
-      "say": "A synonym is a word with the same meaning. An antonym is a word with the opposite meaning.; Read the whole sentence first. Then put each choice in place of the bold word and check the meaning."
+      "say": "A synonym has a similar meaning. Read the sentence first and replace the word to check that the meaning stays.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the matching meaning."
+      }
+    },
+    {
+      "name": "show3B",
+      "at": "neutral",
+      "set": {
+        "kind": "structure",
+        "title": "Opposite meaning",
+        "events": [
+          "Spread out",
+          "Compress"
+        ],
+        "tag": "Antonym",
+        "layout": "compare"
+      },
+      "do": "show",
+      "say": "An antonym has the opposite meaning. Spread out is the opposite of compress in the Weather passage.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the opposite meanings."
+      }
     },
     {
       "name": "show4",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Context",
-          "Clue",
-          "Meaning",
-          "Check"
+        "kind": "clue",
+        "title": "Conserving",
+        "context": [
+          "Conserving the past",
+          "Protect plants and animals"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Word clues in nonfiction"
+        "clueIndex": 1,
+        "tag": "Saving and protecting"
       },
       "do": "show",
-      "say": "School answers:; Their motto is 'a vision for the future by conserving the past.' Conserving means saving and protecting.; Her determination and business skills made the school a success. A synonym of determination is persistence."
+      "say": "The school paragraph mentions conserving the past and laws that protect plants and animals. That clue shows conserving means saving and protecting.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the context phrase."
+      }
+    },
+    {
+      "name": "show4B",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Determination",
+        "context": [
+          "Her determination",
+          "made the school a success"
+        ],
+        "clueIndex": 1,
+        "tag": "Persistence"
+      },
+      "do": "show",
+      "say": "Her determination and business skills made the school a success. Determination means persistence: keeping on trying.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the context around the word."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "clue",
+        "title": "Powerhouse",
+        "context": [
+          "Clemente was a powerhouse.",
+          "He was a hard hitter."
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Word clues in nonfiction"
+        "clueIndex": 1,
+        "tag": "Strong, effective person"
       },
       "ask": "\"Clemente was a powerhouse. He was a hard hitter...\" What does powerhouse mean here?",
       "choices": {
@@ -121,26 +190,28 @@
         "d": "a leader of a team"
       },
       "right": "b",
-      "wrong": "The clue \"hard hitter\" shows he was strong. This is the school answer.",
+      "wrong": {
+        "a": "An electrical powerhouse is a different meaning. Hard hitter describes Clemente’s strength as a player.",
+        "c": "The passage describes a baseball player, not a building.",
+        "d": "The clue is hard hitter: it describes how strong and effective he was, not a leadership role."
+      },
       "then": {
         "do": "show",
-        "say": "The clue \"hard hitter\" shows he was strong. This is the school answer."
+        "say": "Hard hitter is the clue. Here powerhouse means a very strong and effective person."
       }
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "clue",
+        "title": "Determination",
+        "context": [
+          "Her determination",
+          "made the school a success"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Word clues in nonfiction"
+        "clueIndex": 1,
+        "tag": "Persistence"
       },
       "ask": "\"Her determination and business skills made the school a success.\" What is a synonym of determination?",
       "choices": {
@@ -150,10 +221,14 @@
         "d": "curiosity"
       },
       "right": "b",
-      "wrong": "The school answer is persistence.",
+      "wrong": {
+        "a": "Laziness is not a similar meaning. Determination describes persistent effort.",
+        "c": "Forgetfulness is about memory, not keeping on trying.",
+        "d": "Curiosity is wanting to know. Determination is continuing to work toward a goal."
+      },
       "then": {
         "do": "show",
-        "say": "The school answer is persistence."
+        "say": "Persistence is a synonym for determination. Both describe keeping on trying."
       }
     }
   ],

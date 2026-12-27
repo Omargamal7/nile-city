@@ -18,7 +18,7 @@ function art(){
    <rect x="2" y="221" width="10" height="10" transform="rotate(-15 7 226)"/><rect x="24" y="222" width="10" height="10"/>
    <rect x="-8" y="216" width="9" height="9"/><rect x="14" y="217" width="9" height="9"/>
   </g>
- <text x="0" y="262" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="800">Saltwater</text></g>
+ <text x="0" y="262" text-anchor="middle" fill="#e0f2fe" font-size="22" font-weight="800">Saltwater</text></g>
  <g transform="translate(396 0)">
   <path d="M-86 184L-68 232Q0 244 68 232L86 184Z" fill="#e0f2fe" fill-opacity=".18" stroke="#cbd5e1" stroke-width="3"/>
   <path id="edLiqB" style="transform-box:fill-box;transform-origin:center bottom" d="M-76 198Q0 206 76 198L64 230Q0 240-64 230Z" fill="#38bdf8" fill-opacity=".42"/>
@@ -27,7 +27,7 @@ function art(){
   </g>
   <g id="edGasOut" opacity="0" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5">
    <circle cx="-26" cy="148" r="5"/><circle cx="2" cy="132" r="5.5"/><circle cx="26" cy="144" r="5"/>
-  </g><g id="edVapB" opacity="0" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M-32 174c-6-14 6-24 0-38"/><path d="M0 170c-6-14 6-24 0-38"/><path d="M32 174c-6-14 6-24 0-38"/></g><text x="0" y="262" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="800">Sparkling water</text>
+  </g><g id="edVapB" opacity="0" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M-32 174c-6-14 6-24 0-38"/><path d="M0 170c-6-14 6-24 0-38"/><path d="M32 174c-6-14 6-24 0-38"/></g><text x="0" y="262" text-anchor="middle" fill="#e0f2fe" font-size="22" font-weight="800">Sparkling water</text>
  </g>`
 }
 function apply(L,set,k){

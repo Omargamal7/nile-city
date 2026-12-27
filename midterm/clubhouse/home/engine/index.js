@@ -20,7 +20,7 @@
     return a;
   }
   function poseForAction(actionId) {
-    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet', 'water'].includes(actionId) ? actionId : 'interact';
+    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet', 'water', 'cook'].includes(actionId) ? actionId : 'interact';
   }
   function deepFreeze(value) {
     if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
@@ -1189,6 +1189,7 @@
       if (manual.active) active = tickManual(dt) || active;
       if (path.length) active = tickPath(dt) || active;
       if (activeAction) active = tickAction(dt) || active;
+      if(active&&!quality.reducedMotion)for(const record of itemVisuals.values()){if(record.visual?.ambient&&record.root.visible)safeCall(record.visual.ambient.bind(record.visual),dt);}
       if(cameraAreaMode==='follow'&&(manual.active||path.length))updateCamera();
       if (dirty) render();
       if(manual.active||path.length||activeAction||dirty)requestFrame();else lastFrameTime=0;

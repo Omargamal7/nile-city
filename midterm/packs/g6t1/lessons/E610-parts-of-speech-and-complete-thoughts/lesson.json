@@ -4,23 +4,34 @@
   "title": "Parts of speech and complete thoughts",
   "label": "Paper 1 · Parts of speech and complete thoughts",
   "source": "Grammar and Sentence Structure booklet · p. 1, PDF page 5 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 2, PDF page 6 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-sentence-lab",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Word jobs",
-          "Subject",
-          "Predicate",
-          "Complete thought"
+        "kind": "roles",
+        "title": "Words have jobs",
+        "rows": [
+          [
+            "river",
+            "Noun"
+          ],
+          [
+            "moves",
+            "Verb"
+          ]
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "river",
+          "action"
+        ],
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "Let's explore parts of speech and complete thoughts. Which approach would you like?",
       "choices": {
@@ -28,107 +39,456 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-sentence-lab"
     },
     {
       "name": "show1",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Word jobs",
-          "Subject",
-          "Predicate",
-          "Complete thought"
+        "kind": "roles",
+        "title": "Name something",
+        "rows": [
+          [
+            "teacher",
+            "Noun"
+          ],
+          [
+            "freedom",
+            "Noun"
+          ]
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "person",
+          "thing"
+        ],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "Every word in a sentence has a job. The job is its part of speech.; Noun: names a person, place, thing or idea (teacher, freedom, wall).; Pronoun: used in place of a noun (I, he, them, his).; Verb: an action or a state of being (run, do, be, seem, like).; Adjective: describes a noun or pronoun (red, tall, interesting).; Adverb: describes a verb, adjective or adverb."
+      "say": "Every word in a sentence has a job. The job is its part of speech. Noun: names a person, place, thing or idea (teacher, freedom, wall).",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b2",
+      "set": {
+        "kind": "roles",
+        "title": "Person and action",
+        "rows": [
+          [
+            "he",
+            "Pronoun"
+          ],
+          [
+            "run",
+            "Verb"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "person",
+          "action"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Pronoun: used in place of a noun (I, he, them, his). Verb: an action or a state of being (run, do, be, seem, like).",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b3",
+      "set": {
+        "kind": "roles",
+        "title": "Describe words",
+        "rows": [
+          [
+            "red",
+            "Adjective"
+          ],
+          [
+            "quickly",
+            "Adverb"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "thing",
+          "action"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Adjective: describes a noun or pronoun (red, tall, interesting). Adverb: describes a verb, adjective or adverb.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Word jobs",
-          "Subject",
-          "Predicate",
-          "Complete thought"
+        "kind": "roles",
+        "title": "How and when",
+        "rows": [
+          [
+            "quickly",
+            "Adverb"
+          ],
+          [
+            "early",
+            "Adverb"
+          ],
+          [
+            "very",
+            "Adverb"
+          ]
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "action",
+          "time",
+          "thing"
+        ],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "It often tells how, when, where or how much (early, there, very, quickly, always).; Article: a, an, the.; Preposition: before a noun or pronoun to show place, time or direction (in, on, at).; Interjection: a word that shows strong feeling (Oh! Yay!)."
+      "say": "It often tells how, when, where or how much (early, there, very, quickly, always).",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b2",
+      "set": {
+        "kind": "roles",
+        "title": "Small linking words",
+        "rows": [
+          [
+            "the",
+            "Article"
+          ],
+          [
+            "in",
+            "Preposition"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "thing",
+          "place"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Article: a, an, the. Preposition: before a noun or pronoun to show place, time or direction (in, on, at).",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b3",
+      "set": {
+        "kind": "roles",
+        "title": "A strong feeling",
+        "rows": [
+          [
+            "Oh!",
+            "Interjection"
+          ],
+          [
+            "Yay!",
+            "Interjection"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "feeling",
+          "feeling"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Interjection: a word that shows strong feeling (Oh! Yay!).",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show3",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Word jobs",
-          "Subject",
-          "Predicate",
-          "Complete thought"
+        "kind": "roles",
+        "title": "The river",
+        "rows": [
+          [
+            "through",
+            "Preposition"
+          ],
+          [
+            "rushes",
+            "Verb"
+          ]
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "river",
+          "action"
+        ],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers for The Mountain River: prepositions through, around; verbs rushes, carries; adjectives powerful, small; nouns river, valleys; pronouns it, they; adverbs quickly, smoothly; conjunctions but, as."
+      "say": "School answers for The Mountain River: prepositions through, around; verbs rushes, carries",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b2",
+      "set": {
+        "kind": "roles",
+        "title": "Describe and name",
+        "rows": [
+          [
+            "powerful",
+            "Adjective"
+          ],
+          [
+            "river",
+            "Noun"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "river",
+          "river"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "adjectives powerful, small; nouns river, valleys",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b3",
+      "set": {
+        "kind": "roles",
+        "title": "Other word jobs",
+        "rows": [
+          [
+            "it",
+            "Pronoun"
+          ],
+          [
+            "quickly",
+            "Adverb"
+          ],
+          [
+            "but",
+            "Conjunction"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "river",
+          "action",
+          "thing"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "pronouns it, they; adverbs quickly, smoothly; conjunctions but, as.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show4",
       "set": {
-        "mode": "chain",
+        "kind": "join",
+        "title": "A complete thought",
+        "rows": [],
         "labels": [
-          "Word jobs",
-          "Subject",
-          "Predicate",
-          "Complete thought"
+          "Complete"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "before": [
+          "Subject",
+          "Predicate"
+        ],
+        "after": [
+          "Who?",
+          "Does what?",
+          "."
+        ],
+        "icons": [],
+        "focus": 2,
+        "variant": ""
       },
       "do": "show",
-      "say": "A sentence expresses a complete thought. A fragment does not.; A complete thought needs a subject (who or what) and a predicate (what the subject does).; A sentence begins with a capital letter and ends with an end mark: a period, a question mark or an exclamation point."
+      "say": "A sentence expresses a complete thought. A fragment does not. A complete thought needs a subject (who or what) and a predicate (what the subject does).",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show4b2",
+      "set": {
+        "kind": "join",
+        "title": "Sentence boundaries",
+        "rows": [],
+        "labels": [
+          "End mark"
+        ],
+        "before": [
+          "capital",
+          "words"
+        ],
+        "after": [
+          "Capital",
+          "thought",
+          "."
+        ],
+        "icons": [],
+        "focus": 2,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A sentence begins with a capital letter and ends with an end mark: a period, a question mark or an exclamation point.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show5",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Word jobs",
-          "Subject",
-          "Predicate",
-          "Complete thought"
+        "kind": "join",
+        "title": "Fragment to sentence",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Mayor",
+          "Family"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "after": [
+          "Mayor",
+          "joined",
+          "meeting",
+          "."
+        ],
+        "icons": [
+          "person"
+        ],
+        "focus": 3,
+        "variant": ""
       },
       "do": "show",
-      "say": "Fragment: the mayor and his family; Sentence: The mayor and his family joined the conference yesterday.; Subject: the mayor and his family. Predicate: joined the conference yesterday."
+      "say": "Fragment: the mayor and his family; Sentence: The mayor and his family joined the conference yesterday.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b2",
+      "set": {
+        "kind": "join",
+        "title": "Two sentence parts",
+        "rows": [],
+        "labels": [
+          "Complete"
+        ],
+        "before": [
+          "Mayor + family",
+          "joined conference"
+        ],
+        "after": [
+          "Subject",
+          "Predicate"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Subject: the mayor and his family. Predicate: joined the conference yesterday.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "roles",
+        "title": "Word job",
+        "rows": [
+          [
+            "smoothly",
+            "Adverb"
+          ]
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "river"
+        ],
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "\"The water moves smoothly around the large stones.\" What part of speech is smoothly?",
       "choices": {
@@ -142,22 +502,29 @@
       "then": {
         "do": "show",
         "say": "Smoothly tells how the water moves. The school answer lists it as an adverb."
-      }
+      },
+      "scene": "english-sentence-lab"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "roles",
+        "title": "Word job",
+        "rows": [
+          [
+            "through",
+            "Preposition"
+          ]
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Parts of speech and complete thoughts"
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "river"
+        ],
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "\"A powerful river quickly rushes through narrow valleys.\" What part of speech is through?",
       "choices": {
@@ -171,7 +538,8 @@
       "then": {
         "do": "show",
         "say": "The school answer lists through as a preposition."
-      }
+      },
+      "scene": "english-sentence-lab"
     }
   ],
   "later": {

@@ -1,0 +1,5 @@
+# My Home — optional cooking station
+
+A 180-coin cooking station adds cabinets, brass handles, a stone counter, sink/faucet, inset hob and a pan of colourful food. An optional Cook a meal action brings the avatar to the actual counter front, lets the child watch the avatar stir the pan, and shows gentle pan movement and a visible steam effect. Reduced motion freezes the effects, not the ability to cook. No actual flame, recipe timer, hunger, consumption of coins or ingredients, chores, stress, or penalty. This is a cooking role-play interaction; full recipe choice and food inventories are not implemented yet.
+
+The station uses the existing host purchase/place/store system, legal entry corridor, and unchanged save schema. `midterm/qa/homecooktest.py` exercises earned purchase, placement, actual touch, cooking pan motion versus reduced motion, joystick exit, store/re-place/reload. The 15-item representative renderer stress remains under both tested ceilings (15,000 triangles and 250 calls in four quadrants); physical target frame rate remains unmeasured.
