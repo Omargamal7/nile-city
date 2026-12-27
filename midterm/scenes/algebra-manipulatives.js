@@ -14,13 +14,13 @@
  const expr=(a,b,v)=>((a===1?'':a===-1?'−':F(a))+v)+(b?' '+sign(b):'');
  function tokens(x,y,count,label,c,cols=8,sz=28){
   let out='';for(let j=0;j<Math.min(Math.abs(count),24);j++){let q=x+(j%cols)*sz,t=y+Math.floor(j/cols)*sz;
-   out+=R(q,t,sz-2,sz-2,c,4,'#c9e5e5',.7)+T(q+(sz-2)/2,t+(sz-2)/2+5,label,Math.min(16,sz*.55),'#19384a');
+   out+=R(q,t,sz-2,sz-2,c,4,'#c9e5e5',.7);
   }return out;
  }
  function sum(s,k){const parts=terms(s.terms,s.v),xs=parts.map((_,i)=>80+i*150),n=parts.length,move=parts.filter(p=>p.a),constant=parts.filter(p=>!p.a),a=parts.reduce((n,p)=>n+p.a,0),b=parts.reduce((n,p)=>n+p.b,0);
   let out=panel('TERM CARDS')+T(280,83,s.source,25,gold);
   if(k===0){parts.forEach((p,i)=>out+=G('term'+i,box(xs[i],115,100,57,p.label,p.a?blue:pink)));return out}
-  out+=R(33,109,320,130,'#193d4d',11,blue,2)+R(371,109,154,130,'#193d4d',11,pink,2)+T(193,134,s.v+' terms',19,blue)+T(448,134,'Constants',19,pink);
+  out+=R(33,109,320,130,'#193d4d',11,blue,2)+R(371,109,154,130,'#193d4d',11,pink,2)+T(193,134,s.v+' tiles',22,blue)+T(448,134,b<0?'−1 units':'1 units',21,pink);
   let x=45;move.forEach(p=>{out+=box(x,145,100,35,p.label,blue);x+=108;});
   constant.forEach((p,i)=>out+=box(392,145+i*38,110,34,p.label,pink));
   if(k>=2){out+=tokens(53,197,a,s.v,blue,10,27);if(b)out+=tokens(390,197,b,b<0?'−1':'1',pink,5,24);}
@@ -36,9 +36,10 @@
   const words=s.words.length?s.words:[s.source],n=words.length,w=Math.min(240,470/n);words.forEach((v,i)=>{const x=280-n*w/2+i*w;out+=box(x+3,70,w-6,43,v,i?blue:gold);})
   if(k===0)return out+R(89,147,382,73,'#1e4054',10,'#6a8591')+T(280,191,'?',27,gold);
   if(group){
-   const g=Math.min(4,a),w=470/g;for(let i=0;i<g;i++){let x=45+i*w;out+=R(x+2,119,w-5,101,'#1d4154',9,blue,2)+T(x+w/2,143,'( '+v+' '+sign(b)+' )',18,blue);
+   const g=Math.min(4,a),w=470/g;for(let i=0;i<g;i++){let x=45+i*w;out+=R(x+2,119,w-5,101,'#1d4154',9,blue,2)+T(x+w/2,143,'( '+v+' '+sign(b)+' )',22,blue);
     out+=tokens(x+12,158,1,v,blue,1,22)+tokens(x+42,154,b,b<0?'−1':'1',pink,4,20);}
-   if(k>=2)out+=T(280,256,F(a)+'('+v+' '+sign(b)+')',26,mint);
+   out+=T(154,235,v+' tile',21,blue)+T(405,235,b<0?'−1 unit':'1 unit',21,pink);
+   if(k>=2)out+=T(280,269,F(a)+'('+v+' '+sign(b)+')',26,mint);
   }else{
    out+=box(43,134,145,58,s.variant==='minus'?v:F(b),gold)+T(220,172,s.variant==='minus'?'−':'+',31,gold)+box(265,134,252,58,s.variant==='minus'?F(-b):F(a)+' × '+v,blue);
    if(k===3)out+=T(280,254,s.variant==='minus'?v+' − '+F(-b):F(b)+' + '+(a===1?'':F(a))+v,25,mint);
@@ -54,11 +55,11 @@
   const [mul,constant,extra=0]=s.values,v=s.v,n=Math.max(1,Math.min(5,mul)),a=mul+extra,b=mul*constant;
   let out=panel('GROUPS AND TERMS')+T(280,83,s.source,25,gold);
   if(k===0)return out+box(155,130,250,65,'?',blue);
-  if(k===3){out+=R(30,106,260,126,'#193e52',10,blue,1.7)+R(307,106,222,126,'#193e52',10,pink,1.7)+T(160,132,s.v+' terms',20,blue)+T(416,132,'Constants',20,pink)+tokens(51,149,a,v,blue,7,29)+tokens(321,149,b,b<0?'−1':'1',pink,7,25)+T(280,269,expr(a,b,v),27,mint);return out}
+  if(k===3){out+=R(30,106,260,126,'#193e52',10,blue,1.7)+R(307,106,222,126,'#193e52',10,pink,1.7)+T(160,132,s.v+' tiles',22,blue)+T(416,132,b<0?'−1 units':'1 units',22,pink)+tokens(51,149,a,v,blue,7,29)+tokens(321,149,b,b<0?'−1':'1',pink,7,25)+T(280,269,expr(a,b,v),27,mint);return out}
   const step=470/n;
-  for(let i=0;i<n;i++){let x=44+i*step;out+=R(x+2,107,step-5,94,'#1b4860',10,blue,1.7)+T(x+step/2,131,'('+v+' '+sign(constant)+')',18,blue);
+  for(let i=0;i<n;i++){let x=44+i*step;out+=R(x+2,107,step-5,94,'#1b4860',10,blue,1.7)+T(x+step/2,131,'('+v+' '+sign(constant)+')',22,blue);
    out+=tokens(x+11,147,1,v,blue,1,24)+tokens(x+45,145,constant,constant<0?'−1':'1',pink,4,19);}
-  if(extra){out+=T(112,222,'+ '+F(extra)+v,19,blue)+tokens(183,203,extra,v,blue,7,23);}
+  if(extra){out+=T(112,222,'+ '+F(extra)+v,21,blue)+tokens(183,203,extra,v,blue,7,23);}else if(k===1)out+=T(156,232,v+' tile',21,blue)+T(407,232,constant<0?'−1 unit':'1 unit',21,pink);
   if(k>=2){out+=T(280,extra?261:235,expr(mul,mul*constant,v)+(extra?' + '+F(extra)+v:''),24,gold);}
   if(k===3)out+=T(280,269,expr(a,b,v),27,mint);
   return out;
