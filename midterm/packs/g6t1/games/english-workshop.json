@@ -43,7 +43,50 @@
         "mode": "edit",
         "context": "The family tradition continues every year. He ___ us every summer during school vacation.",
         "prefix": "The family tradition continues every year. He ",
-        "suffix": " us every summer during school vacation."
+        "suffix": " us every summer during school vacation.",
+        "repair": {
+          "group": "e605",
+          "label": "Present simple",
+          "kind": "fill",
+          "before": [
+            "The family tradition continues every year. He ",
+            "___",
+            " us every summer during school vacation."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The family tradition continues every year. He ",
+            "visits",
+            " us every summer during school vacation."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "The family tradition continues every year. He ",
+              "visits",
+              " us every summer during school vacation."
+            ],
+            [
+              "The family tradition continues every year. He ",
+              "is visiting",
+              " us every summer during school vacation."
+            ],
+            [
+              "The family tradition continues every year. He ",
+              "visited",
+              " us every summer during school vacation."
+            ],
+            [
+              "The family tradition continues every year. He ",
+              "has visited",
+              " us every summer during school vacation."
+            ]
+          ]
+        }
       }
     },
     {
@@ -89,7 +132,45 @@
         "mode": "edit",
         "context": "These days, he ___ play on Fridays.",
         "prefix": "These days, he ",
-        "suffix": " play on Fridays."
+        "suffix": " play on Fridays.",
+        "repair": {
+          "group": "e605",
+          "label": "Present simple",
+          "kind": "fill",
+          "before": [
+            "These days, he ",
+            "___",
+            " play on Fridays."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "These days, he ",
+            "does not",
+            " play on Fridays."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "These days, he ",
+              "do not",
+              " play on Fridays."
+            ],
+            [
+              "These days, he ",
+              "did not",
+              " play on Fridays."
+            ],
+            [
+              "These days, he ",
+              "does not",
+              " play on Fridays."
+            ]
+          ]
+        }
       }
     },
     {
@@ -114,7 +195,50 @@
         "mode": "edit",
         "context": "The students ______ in class at the moment.",
         "prefix": "The students ",
-        "suffix": " in class at the moment."
+        "suffix": " in class at the moment.",
+        "repair": {
+          "group": "e606",
+          "label": "Present continuous",
+          "kind": "fill",
+          "before": [
+            "The students ",
+            "___",
+            " in class at the moment."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The students ",
+            "are writing",
+            " in class at the moment."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "The students ",
+              "write",
+              " in class at the moment."
+            ],
+            [
+              "The students ",
+              "are writing",
+              " in class at the moment."
+            ],
+            [
+              "The students ",
+              "wrote",
+              " in class at the moment."
+            ],
+            [
+              "The students ",
+              "have written",
+              " in class at the moment."
+            ]
+          ]
+        }
       }
     },
     {
@@ -182,7 +306,50 @@
         "mode": "edit",
         "context": "They ___ dinner when the phone rang.",
         "prefix": "They ",
-        "suffix": " dinner when the phone rang."
+        "suffix": " dinner when the phone rang.",
+        "repair": {
+          "group": "e607",
+          "label": "Past tenses",
+          "kind": "fill",
+          "before": [
+            "They ",
+            "___",
+            " dinner when the phone rang."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "They ",
+            "were having",
+            " dinner when the phone rang."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "They ",
+              "had",
+              " dinner when the phone rang."
+            ],
+            [
+              "They ",
+              "were having",
+              " dinner when the phone rang."
+            ],
+            [
+              "They ",
+              "have",
+              " dinner when the phone rang."
+            ],
+            [
+              "They ",
+              "are having",
+              " dinner when the phone rang."
+            ]
+          ]
+        }
       }
     },
     {
@@ -206,7 +373,45 @@
         "mode": "edit",
         "context": "We ___ football yesterday.",
         "prefix": "We ",
-        "suffix": " football yesterday."
+        "suffix": " football yesterday.",
+        "repair": {
+          "group": "e607",
+          "label": "Past tenses",
+          "kind": "fill",
+          "before": [
+            "We ",
+            "___",
+            " football yesterday."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "We ",
+            "played",
+            " football yesterday."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "We ",
+              "played",
+              " football yesterday."
+            ],
+            [
+              "We ",
+              "are playing",
+              " football yesterday."
+            ],
+            [
+              "We ",
+              "have played",
+              " football yesterday."
+            ]
+          ]
+        }
       }
     },
     {
@@ -230,7 +435,45 @@
         "mode": "edit",
         "context": "While the rain ___, we stayed indoors.",
         "prefix": "While the rain ",
-        "suffix": ", we stayed indoors."
+        "suffix": ", we stayed indoors.",
+        "repair": {
+          "group": "e607",
+          "label": "Past tenses",
+          "kind": "fill",
+          "before": [
+            "While the rain ",
+            "___",
+            ", we stayed indoors."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "While the rain ",
+            "was falling",
+            ", we stayed indoors."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "While the rain ",
+              "falls",
+              ", we stayed indoors."
+            ],
+            [
+              "While the rain ",
+              "has fallen",
+              ", we stayed indoors."
+            ],
+            [
+              "While the rain ",
+              "was falling",
+              ", we stayed indoors."
+            ]
+          ]
+        }
       }
     },
     {
@@ -255,7 +498,50 @@
         "mode": "edit",
         "context": "My grandparents have lived in the same house ___ 1995.",
         "prefix": "My grandparents have lived in the same house ",
-        "suffix": " 1995."
+        "suffix": " 1995.",
+        "repair": {
+          "group": "e608",
+          "label": "Present perfect",
+          "kind": "fill",
+          "before": [
+            "My grandparents have lived in the same house ",
+            "___",
+            " 1995."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "My grandparents have lived in the same house ",
+            "since",
+            " 1995."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "My grandparents have lived in the same house ",
+              "since",
+              " 1995."
+            ],
+            [
+              "My grandparents have lived in the same house ",
+              "for",
+              " 1995."
+            ],
+            [
+              "My grandparents have lived in the same house ",
+              "yet",
+              " 1995."
+            ],
+            [
+              "My grandparents have lived in the same house ",
+              "already",
+              " 1995."
+            ]
+          ]
+        }
       }
     },
     {
@@ -280,7 +566,50 @@
         "mode": "edit",
         "context": "She ___ the invitation yet.",
         "prefix": "She ",
-        "suffix": " the invitation yet."
+        "suffix": " the invitation yet.",
+        "repair": {
+          "group": "e608",
+          "label": "Present perfect",
+          "kind": "fill",
+          "before": [
+            "She ",
+            "___",
+            " the invitation yet."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "She ",
+            "has not sent",
+            " the invitation yet."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "She ",
+              "did not send",
+              " the invitation yet."
+            ],
+            [
+              "She ",
+              "has not sent",
+              " the invitation yet."
+            ],
+            [
+              "She ",
+              "does not send",
+              " the invitation yet."
+            ],
+            [
+              "She ",
+              "is not sending",
+              " the invitation yet."
+            ]
+          ]
+        }
       }
     },
     {
@@ -303,7 +632,58 @@
       "lesson": "E608",
       "visual": {
         "mode": "edit",
-        "context": "___ you ever ___ a horse?"
+        "context": "___ you ever ___ a horse?",
+        "repair": {
+          "group": "e608",
+          "label": "Present perfect",
+          "kind": "pair",
+          "before": [
+            "___",
+            " you ever ",
+            "___",
+            " a horse?"
+          ],
+          "targets": [
+            0,
+            2
+          ],
+          "after": [
+            "Have",
+            " you ever ",
+            "ridden",
+            " a horse?"
+          ],
+          "changed": [
+            0,
+            2
+          ],
+          "attempts": [
+            [
+              "Did",
+              " you ever ",
+              "ride",
+              " a horse?"
+            ],
+            [
+              "Are",
+              " you ever ",
+              "riding",
+              " a horse?"
+            ],
+            [
+              "Have",
+              " you ever ",
+              "ridden",
+              " a horse?"
+            ],
+            [
+              "Do",
+              " you ever ",
+              "ride",
+              " a horse?"
+            ]
+          ]
+        }
       }
     },
     {
@@ -328,7 +708,50 @@
         "mode": "edit",
         "context": "Look at those clouds! It ___ rain soon.",
         "prefix": "Look at those clouds! It ",
-        "suffix": " rain soon."
+        "suffix": " rain soon.",
+        "repair": {
+          "group": "e609",
+          "label": "Future & conditionals",
+          "kind": "fill",
+          "before": [
+            "Look at those clouds! It ",
+            "___",
+            " rain soon."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Look at those clouds! It ",
+            "is going to",
+            " rain soon."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Look at those clouds! It ",
+              "is going to",
+              " rain soon."
+            ],
+            [
+              "Look at those clouds! It ",
+              "was going to",
+              " rain soon."
+            ],
+            [
+              "Look at those clouds! It ",
+              "has",
+              " rain soon."
+            ],
+            [
+              "Look at those clouds! It ",
+              "is",
+              " rain soon."
+            ]
+          ]
+        }
       }
     },
     {
@@ -351,7 +774,64 @@
       "lesson": "E609",
       "visual": {
         "mode": "edit",
-        "context": "If you ___ red and blue, you ___ purple."
+        "context": "If you ___ red and blue, you ___ purple.",
+        "repair": {
+          "group": "e609",
+          "label": "Future & conditionals",
+          "kind": "pair",
+          "before": [
+            "If you ",
+            "___",
+            " red and blue, you ",
+            "___",
+            " purple."
+          ],
+          "targets": [
+            1,
+            3
+          ],
+          "after": [
+            "If you ",
+            "mix",
+            " red and blue, you ",
+            "get",
+            " purple."
+          ],
+          "changed": [
+            1,
+            3
+          ],
+          "attempts": [
+            [
+              "If you ",
+              "mix",
+              " red and blue, you ",
+              "get",
+              " purple."
+            ],
+            [
+              "If you ",
+              "mixed",
+              " red and blue, you ",
+              "got",
+              " purple."
+            ],
+            [
+              "If you ",
+              "mix",
+              " red and blue, you ",
+              "will get",
+              " purple."
+            ],
+            [
+              "If you ",
+              "will mix",
+              " red and blue, you ",
+              "get",
+              " purple."
+            ]
+          ]
+        }
       }
     },
     {
@@ -374,7 +854,64 @@
       "lesson": "E609",
       "visual": {
         "mode": "edit",
-        "context": "If I ___, I ___ the test."
+        "context": "If I ___, I ___ the test.",
+        "repair": {
+          "group": "e609",
+          "label": "Future & conditionals",
+          "kind": "pair",
+          "before": [
+            "If I ",
+            "___",
+            ", I ",
+            "___",
+            " the test."
+          ],
+          "targets": [
+            1,
+            3
+          ],
+          "after": [
+            "If I ",
+            "study",
+            ", I ",
+            "will pass",
+            " the test."
+          ],
+          "changed": [
+            1,
+            3
+          ],
+          "attempts": [
+            [
+              "If I ",
+              "study",
+              ", I ",
+              "pass",
+              " the test."
+            ],
+            [
+              "If I ",
+              "study",
+              ", I ",
+              "will pass",
+              " the test."
+            ],
+            [
+              "If I ",
+              "studied",
+              ", I ",
+              "passed",
+              " the test."
+            ],
+            [
+              "If I ",
+              "will study",
+              ", I ",
+              "pass",
+              " the test."
+            ]
+          ]
+        }
       }
     },
     {
@@ -486,7 +1023,45 @@
       "lesson": "E611",
       "visual": {
         "mode": "edit",
-        "context": "Which ending makes a complex sentence? \"My family goes to the community theater ...\""
+        "context": "Which ending makes a complex sentence? \"My family goes to the community theater ...\"",
+        "repair": {
+          "group": "e611",
+          "label": "Sentence building",
+          "kind": "end",
+          "before": [
+            "My family goes to the community theater ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "My family goes to the community theater ",
+            "when a new production opens.",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "My family goes to the community theater ",
+              "on the weekend.",
+              ""
+            ],
+            [
+              "My family goes to the community theater ",
+              "when a new production opens.",
+              ""
+            ],
+            [
+              "My family goes to the community theater ",
+              "located in the school auditorium.",
+              ""
+            ]
+          ]
+        }
       }
     },
     {
@@ -508,7 +1083,28 @@
       "lesson": "E611",
       "visual": {
         "mode": "edit",
-        "context": "Which is the school's fix for \"I finished my homework I went to bed.\"?"
+        "context": "Which is the school's fix for \"I finished my homework I went to bed.\"?",
+        "repair": {
+          "group": "e611",
+          "label": "Sentence building",
+          "kind": "replace",
+          "before": [
+            "I finished my ",
+            "homework I",
+            " went to bed."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "I finished my ",
+            "homework, and I",
+            " went to bed."
+          ],
+          "changed": [
+            1
+          ]
+        }
       }
     },
     {
@@ -553,7 +1149,45 @@
         "mode": "edit",
         "context": "She is the woman ______ car was stolen last week.",
         "prefix": "She is the woman ",
-        "suffix": " car was stolen last week."
+        "suffix": " car was stolen last week.",
+        "repair": {
+          "group": "e612",
+          "label": "Relative clauses",
+          "kind": "fill",
+          "before": [
+            "She is the woman ",
+            "___",
+            " car was stolen last week."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "She is the woman ",
+            "whose",
+            " car was stolen last week."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "She is the woman ",
+              "whose",
+              " car was stolen last week."
+            ],
+            [
+              "She is the woman ",
+              "which",
+              " car was stolen last week."
+            ],
+            [
+              "She is the woman ",
+              "who",
+              " car was stolen last week."
+            ]
+          ]
+        }
       }
     },
     {
@@ -577,7 +1211,45 @@
         "mode": "edit",
         "context": "This is the café ______ we had lunch last week.",
         "prefix": "This is the café ",
-        "suffix": " we had lunch last week."
+        "suffix": " we had lunch last week.",
+        "repair": {
+          "group": "e612",
+          "label": "Relative clauses",
+          "kind": "fill",
+          "before": [
+            "This is the café ",
+            "___",
+            " we had lunch last week."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "This is the café ",
+            "where",
+            " we had lunch last week."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "This is the café ",
+              "where",
+              " we had lunch last week."
+            ],
+            [
+              "This is the café ",
+              "who",
+              " we had lunch last week."
+            ],
+            [
+              "This is the café ",
+              "when",
+              " we had lunch last week."
+            ]
+          ]
+        }
       }
     },
     {
@@ -602,7 +1274,50 @@
         "mode": "edit",
         "context": "December is the month ______ many people celebrate the New Year.",
         "prefix": "December is the month ",
-        "suffix": " many people celebrate the New Year."
+        "suffix": " many people celebrate the New Year.",
+        "repair": {
+          "group": "e612",
+          "label": "Relative clauses",
+          "kind": "fill",
+          "before": [
+            "December is the month ",
+            "___",
+            " many people celebrate the New Year."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "December is the month ",
+            "when",
+            " many people celebrate the New Year."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "December is the month ",
+              "where",
+              " many people celebrate the New Year."
+            ],
+            [
+              "December is the month ",
+              "when",
+              " many people celebrate the New Year."
+            ],
+            [
+              "December is the month ",
+              "who",
+              " many people celebrate the New Year."
+            ],
+            [
+              "December is the month ",
+              "whose",
+              " many people celebrate the New Year."
+            ]
+          ]
+        }
       }
     },
     {
@@ -1282,7 +1997,28 @@
       "lesson": "E611",
       "visual": {
         "mode": "edit",
-        "context": "The bus was late, we waited quietly."
+        "context": "The bus was late, we waited quietly.",
+        "repair": {
+          "group": "e611",
+          "label": "Sentence building",
+          "kind": "replace",
+          "before": [
+            "The bus was late",
+            ", we",
+            " waited quietly."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The bus was late",
+            ", so we",
+            " waited quietly."
+          ],
+          "changed": [
+            1
+          ]
+        }
       }
     },
     {
@@ -1304,7 +2040,27 @@
       "lesson": "E612",
       "visual": {
         "mode": "edit",
-        "context": "The singer won an award. Her sister plays the piano."
+        "context": "The singer won an award. Her sister plays the piano.",
+        "repair": {
+          "group": "e612",
+          "label": "Relative clauses",
+          "kind": "join",
+          "before": [
+            "The singer won an award. ",
+            "Her sister plays the piano."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The singer ",
+            "whose sister plays the piano",
+            " won an award."
+          ],
+          "changed": [
+            1
+          ]
+        }
       }
     },
     {
@@ -1326,7 +2082,27 @@
       "lesson": "E612",
       "visual": {
         "mode": "edit",
-        "context": "The robot is new. It carries boxes."
+        "context": "The robot is new. It carries boxes.",
+        "repair": {
+          "group": "e612",
+          "label": "Relative clauses",
+          "kind": "join",
+          "before": [
+            "The robot is new. ",
+            "It carries boxes."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The robot ",
+            "which carries boxes",
+            " is new."
+          ],
+          "changed": [
+            1
+          ]
+        }
       }
     },
     {
