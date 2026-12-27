@@ -76,6 +76,16 @@ const clubBank=(()=>{
    if(id)b.put[place]=id;else delete b.put[place]
    tell({event:'put',place,id});return true
   },
+  // Commit both ends together. No intermediate save with a missing piece.
+  moveFurniture(room,from,to){
+   const b=bank(),a=room+':'+from,z=room+':'+to
+   const fitsRoom=id=>things().some(t=>t.id===id&&t.kind==='place'&&t.room===room&&b.own[id]>0)
+   if(![from,to].every(i=>Number.isInteger(i)&&i>=1&&i<=12)||!fitsRoom(b.put[a])||(b.put[z]&&!fitsRoom(b.put[z])))return false
+   const item=b.put[a]
+   if(b.put[z])b.put[a]=b.put[z];else delete b.put[a]
+   b.put[z]=item
+   tell({event:'put',place:z,id:item});return true
+  },
   dress(slot,id){const b=bank();if(id&&!b.own[id])return false;if(id)b.wear[slot]=id;else delete b.wear[slot];tell({event:'wear',slot,id});return true}
  }
  return me
