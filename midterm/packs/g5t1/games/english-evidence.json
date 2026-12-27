@@ -64,7 +64,18 @@
       "hint": "Traditional stories are passed between generations and often carry a lesson.",
       "visual": {
         "mode": "comprehend",
-        "context": "The tale was told by grandparents to their children for generations."
+        "context": "The tale was told by grandparents to their children for generations.",
+        "clue": {
+          "ask": "Which words show the tale was passed down?",
+          "options": [
+            "The tale",
+            "was told by",
+            "grandparents to their children for generations"
+          ],
+          "answer": 2,
+          "why": "The generations tell us the story has been passed down."
+        },
+        "evidence": "grandparents to their children for generations"
       },
       "id": "g5t1-en-p2-e501-3",
       "tier": 3,
@@ -83,7 +94,18 @@
       "hint": "Setting tells where and when. The friends are characters and the bag is the problem.",
       "visual": {
         "mode": "comprehend",
-        "context": "On Monday afternoon, two friends searched the school garden for a lost bag."
+        "context": "On Monday afternoon, two friends searched the school garden for a lost bag.",
+        "clue": {
+          "ask": "Tap the words that tell WHERE the story happens.",
+          "options": [
+            "Monday afternoon",
+            "two friends",
+            "school garden"
+          ],
+          "answer": 2,
+          "why": "The garden is the place. Monday afternoon tells when."
+        },
+        "evidence": "school garden"
       },
       "id": "g5t1-en-p2-e502-1",
       "tier": 1,
@@ -102,7 +124,18 @@
       "hint": "The problem interrupts the plan; moving indoors is the solution.",
       "visual": {
         "mode": "comprehend",
-        "context": "A rainy afternoon ruined the picnic. A family moved indoors and ate together."
+        "context": "A rainy afternoon ruined the picnic. A family moved indoors and ate together.",
+        "clue": {
+          "ask": "Tap the words that show what went wrong.",
+          "options": [
+            "A rainy afternoon",
+            "ruined the picnic",
+            "moved indoors and ate together"
+          ],
+          "answer": 1,
+          "why": "The ruined picnic is the problem; moving indoors is part of the solution."
+        },
+        "evidence": "ruined the picnic"
       },
       "id": "g5t1-en-p2-e502-2",
       "tier": 2,
@@ -140,7 +173,18 @@
       "hint": "I and my mark a narrator who is in the story.",
       "visual": {
         "mode": "comprehend",
-        "context": "I packed my bag and hurried to the bus stop. My friend waved from the window."
+        "context": "I packed my bag and hurried to the bus stop. My friend waved from the window.",
+        "clue": {
+          "ask": "Which words show the narrator is part of the story?",
+          "options": [
+            "I packed my bag",
+            "hurried to the bus stop",
+            "waved from the window"
+          ],
+          "answer": 0,
+          "why": "I and my tell us the narrator is speaking about their own experience."
+        },
+        "evidence": "I packed my bag"
       },
       "id": "g5t1-en-p2-e503-1",
       "tier": 1,
@@ -159,7 +203,18 @@
       "hint": "She keeps trying after a setback; that is determination.",
       "visual": {
         "mode": "comprehend",
-        "context": "A runner fell, stood up, tied her shoe and finished the race."
+        "context": "A runner fell, stood up, tied her shoe and finished the race.",
+        "clue": {
+          "ask": "Which action shows the runner kept trying?",
+          "options": [
+            "A runner",
+            "fell",
+            "stood up, tied her shoe and finished the race"
+          ],
+          "answer": 2,
+          "why": "Finishing after a fall is evidence of determination."
+        },
+        "evidence": "stood up, tied her shoe and finished the race"
       },
       "id": "g5t1-en-p2-e503-2",
       "tier": 2,
@@ -197,7 +252,18 @@
       "hint": "Hiding suggests worry; stepping forward and speaking clearly shows confidence.",
       "visual": {
         "mode": "comprehend",
-        "context": "At first she hid behind the curtain. After rehearsing, she stepped forward and spoke clearly."
+        "context": "At first she hid behind the curtain. After rehearsing, she stepped forward and spoke clearly.",
+        "clue": {
+          "ask": "Tap the evidence that she is more confident at the end.",
+          "options": [
+            "hid behind the curtain",
+            "After rehearsing",
+            "stepped forward and spoke clearly"
+          ],
+          "answer": 2,
+          "why": "Stepping forward and speaking clearly shows the change."
+        },
+        "evidence": "stepped forward and spoke clearly"
       },
       "id": "g5t1-en-p2-e503-4",
       "tier": 1,
@@ -216,7 +282,18 @@
       "hint": "The whole story shows how working together solves a problem.",
       "visual": {
         "mode": "comprehend",
-        "context": "A group could not finish alone. They shared their ideas and completed the task together."
+        "context": "A group could not finish alone. They shared their ideas and completed the task together.",
+        "clue": {
+          "ask": "Tap what the group did to solve the problem.",
+          "options": [
+            "A group",
+            "could not finish alone",
+            "shared their ideas and completed the task together"
+          ],
+          "answer": 2,
+          "why": "Sharing ideas and completing the task together supports the theme."
+        },
+        "evidence": "shared their ideas and completed the task together"
       },
       "id": "g5t1-en-p2-e504-1",
       "tier": 1,
@@ -235,7 +312,18 @@
       "hint": "Hesitated is a clue that she did not want to enter.",
       "visual": {
         "mode": "vocab",
-        "context": "She was reluctant to enter the dark room; she hesitated at the door."
+        "context": "She was reluctant to enter the dark room; she hesitated at the door.",
+        "clue": {
+          "ask": "Tap the clue that helps you understand reluctant.",
+          "options": [
+            "reluctant",
+            "dark room",
+            "hesitated at the door"
+          ],
+          "answer": 2,
+          "why": "Hesitating shows she was not eager to enter."
+        },
+        "evidence": "hesitated at the door"
       },
       "id": "g5t1-en-p2-e504-2",
       "tier": 2,
@@ -273,7 +361,18 @@
       "hint": "Gray skies and no smiles help infer dark and sad.",
       "visual": {
         "mode": "vocab",
-        "context": "The park was gloomy after the storm; the sky was gray and no one smiled."
+        "context": "The park was gloomy after the storm; the sky was gray and no one smiled.",
+        "clue": {
+          "ask": "Which phrase best explains the gloomy feeling?",
+          "options": [
+            "The park",
+            "after the storm",
+            "the sky was gray and no one smiled"
+          ],
+          "answer": 2,
+          "why": "The gray sky and lack of smiles give the meaning."
+        },
+        "evidence": "the sky was gray and no one smiled"
       },
       "id": "g5t1-en-p2-e504-4",
       "tier": 1,
@@ -292,7 +391,18 @@
       "hint": "Like compares the runner’s speed to a rocket.",
       "visual": {
         "mode": "comprehend",
-        "context": "The runner dashed like a rocket."
+        "context": "The runner dashed like a rocket.",
+        "clue": {
+          "ask": "Tap the words that make the comparison.",
+          "options": [
+            "runner",
+            "dashed",
+            "like a rocket"
+          ],
+          "answer": 2,
+          "why": "Like connects the runner's speed to the rocket."
+        },
+        "evidence": "like a rocket"
       },
       "id": "g5t1-en-p2-e505-1",
       "tier": 1,
@@ -330,7 +440,18 @@
       "hint": "Wind is given a human action, whispering.",
       "visual": {
         "mode": "comprehend",
-        "context": "The wind whispered through the leaves."
+        "context": "The wind whispered through the leaves.",
+        "clue": {
+          "ask": "Which action is normally done by a person?",
+          "options": [
+            "wind",
+            "whispered",
+            "leaves"
+          ],
+          "answer": 1,
+          "why": "Whispering is a human action given to the wind."
+        },
+        "evidence": "whispered"
       },
       "id": "g5t1-en-p2-e505-3",
       "tier": 3,
@@ -349,7 +470,18 @@
       "hint": "Crash imitates the sound of breaking.",
       "visual": {
         "mode": "comprehend",
-        "context": "Crash! The vase hit the floor."
+        "context": "Crash! The vase hit the floor.",
+        "clue": {
+          "ask": "Tap the word that imitates a sound.",
+          "options": [
+            "Crash!",
+            "vase",
+            "floor"
+          ],
+          "answer": 0,
+          "why": "Crash imitates the noise of the vase breaking."
+        },
+        "evidence": "Crash!"
       },
       "id": "g5t1-en-p2-e505-4",
       "tier": 1,
@@ -387,7 +519,18 @@
       "hint": "It explains a real topic with facts and a diagram.",
       "visual": {
         "mode": "comprehend",
-        "context": "A passage explains how solar panels make electricity and has a labeled diagram."
+        "context": "A passage explains how solar panels make electricity and has a labeled diagram.",
+        "clue": {
+          "ask": "Tap the phrase that tells us the article explains a real process.",
+          "options": [
+            "A passage",
+            "explains how solar panels make electricity",
+            "labeled diagram"
+          ],
+          "answer": 1,
+          "why": "Explaining a real process is a feature of expository text."
+        },
+        "evidence": "explains how solar panels make electricity"
       },
       "id": "g5t1-en-p1-e551-1",
       "tier": 1,
@@ -501,7 +644,18 @@
       "hint": "2001 is the earliest date.",
       "visual": {
         "mode": "comprehend",
-        "context": "A builder learned carpentry in 2001, opened a shop in 2010, and trained students in 2015."
+        "context": "A builder learned carpentry in 2001, opened a shop in 2010, and trained students in 2015.",
+        "clue": {
+          "ask": "Tap the earliest date.",
+          "options": [
+            "2001",
+            "2010",
+            "2015"
+          ],
+          "answer": 0,
+          "why": "2001 comes before the other two dates."
+        },
+        "evidence": "2001"
       },
       "id": "g5t1-en-p1-e552-3",
       "tier": 3,
@@ -558,7 +712,18 @@
       "hint": "The root means live or dwell.",
       "visual": {
         "mode": "vocab",
-        "context": "Root habitare means to live. The inhabitants of the village met in the hall."
+        "context": "Root habitare means to live. The inhabitants of the village met in the hall.",
+        "clue": {
+          "ask": "Find the meaning of the Latin root.",
+          "options": [
+            "to live",
+            "inhabitants",
+            "met in the hall"
+          ],
+          "answer": 0,
+          "why": "Habitare means to live; inhabitants are people who live in a place."
+        },
+        "evidence": "to live"
       },
       "id": "g5t1-en-p1-e553-2",
       "tier": 2,
@@ -577,7 +742,18 @@
       "hint": "Portare points to carrying or moving people and goods.",
       "visual": {
         "mode": "vocab",
-        "context": "Root portare means to carry. The city improved its transportation."
+        "context": "Root portare means to carry. The city improved its transportation.",
+        "clue": {
+          "ask": "Find the meaning of the Latin root.",
+          "options": [
+            "to carry",
+            "The city",
+            "transportation"
+          ],
+          "answer": 0,
+          "why": "Portare means to carry. Transportation carries people or goods."
+        },
+        "evidence": "to carry"
       },
       "id": "g5t1-en-p1-e553-3",
       "tier": 3,
@@ -596,7 +772,18 @@
       "hint": "Solar comes from the idea of the sun.",
       "visual": {
         "mode": "vocab",
-        "context": "Root sol means sun. A solar heater warms water."
+        "context": "Root sol means sun. A solar heater warms water.",
+        "clue": {
+          "ask": "Find the meaning of the root sol.",
+          "options": [
+            "sun",
+            "solar heater",
+            "warms water"
+          ],
+          "answer": 0,
+          "why": "Sol means sun."
+        },
+        "evidence": "sun"
       },
       "id": "g5t1-en-p1-e553-4",
       "tier": 1,
@@ -653,7 +840,18 @@
       "hint": "Like compares the circular motion to wheels.",
       "visual": {
         "mode": "comprehend",
-        "context": "The machines spun around like wheels."
+        "context": "The machines spun around like wheels.",
+        "clue": {
+          "ask": "Tap the words that make the comparison.",
+          "options": [
+            "The machines",
+            "spun around",
+            "like wheels"
+          ],
+          "answer": 2,
+          "why": "Like introduces the comparison."
+        },
+        "evidence": "like wheels"
       },
       "id": "g5t1-en-p1-e554-1",
       "tier": 1,
@@ -672,7 +870,17 @@
       "hint": "A field cannot welcome with human arms; a human action is assigned.",
       "visual": {
         "mode": "comprehend",
-        "context": "The empty field welcomed visitors with open arms."
+        "context": "The empty field welcomed visitors with open arms.",
+        "clue": {
+          "ask": "Tap the human behaviour attributed to the field.",
+          "options": [
+            "empty field",
+            "welcomed visitors with open arms"
+          ],
+          "answer": 1,
+          "why": "Welcoming with open arms describes the field as if it were human."
+        },
+        "evidence": "welcomed visitors with open arms"
       },
       "id": "g5t1-en-p1-e554-2",
       "tier": 2,
@@ -980,7 +1188,18 @@
       "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. B06 nonfiction PDF p20 author point of view, printed p37 comparison; teacher model 893080. · Original derived practice.",
       "visual": {
         "mode": "comprehend",
-        "context": "The author describes a town’s residents as making a remarkable effort to rebuild together after a storm."
+        "context": "The author describes a town’s residents as making a remarkable effort to rebuild together after a storm.",
+        "clue": {
+          "ask": "Tap the words that reveal the author's positive attitude.",
+          "options": [
+            "town’s residents",
+            "remarkable effort",
+            "after a storm"
+          ],
+          "answer": 1,
+          "why": "Remarkable is approving language, not just a factual description."
+        },
+        "evidence": "remarkable effort"
       },
       "paper": 1
     },
@@ -999,7 +1218,18 @@
       "hint": "Remake in a new way is the context clue explaining reinvent.",
       "visual": {
         "mode": "vocab",
-        "context": "A town decided to rebuild and remake itself in a new way. It would reinvent its community."
+        "context": "A town decided to rebuild and remake itself in a new way. It would reinvent its community.",
+        "clue": {
+          "ask": "Tap the nearby words that explain reinvent.",
+          "options": [
+            "A town",
+            "rebuild and remake itself in a new way",
+            "reinvent its community"
+          ],
+          "answer": 1,
+          "why": "The phrase defines reinvent in ordinary words."
+        },
+        "evidence": "rebuild and remake itself in a new way"
       },
       "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
     },
@@ -1018,7 +1248,18 @@
       "hint": "From one place to another suggests sending or transferring signals.",
       "visual": {
         "mode": "vocab",
-        "context": "Computers help with transmitting signals from one place to another."
+        "context": "Computers help with transmitting signals from one place to another.",
+        "clue": {
+          "ask": "Tap the clue that explains transmitting.",
+          "options": [
+            "Computers",
+            "transmitting signals",
+            "from one place to another"
+          ],
+          "answer": 2,
+          "why": "Moving a signal from one place to another means sending it."
+        },
+        "evidence": "from one place to another"
       },
       "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
     },
@@ -1037,7 +1278,18 @@
       "hint": "Amazed is the nearby clue for astonishing.",
       "visual": {
         "mode": "vocab",
-        "context": "The beautiful view was astonishing; everyone was amazed by it."
+        "context": "The beautiful view was astonishing; everyone was amazed by it.",
+        "clue": {
+          "ask": "Tap the clue that explains astonishing.",
+          "options": [
+            "The beautiful view",
+            "astonishing",
+            "everyone was amazed by it"
+          ],
+          "answer": 2,
+          "why": "Amazed tells us the view was surprising and impressive."
+        },
+        "evidence": "everyone was amazed by it"
       },
       "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
     },
@@ -1056,7 +1308,18 @@
       "hint": "Destroyed means torn down, the opposite of built.",
       "visual": {
         "mode": "vocab",
-        "context": "Some buildings were built again after others were knocked down."
+        "context": "Some buildings were built again after others were knocked down.",
+        "clue": {
+          "ask": "Tap the action that is opposite to building.",
+          "options": [
+            "Some buildings",
+            "built again",
+            "knocked down"
+          ],
+          "answer": 2,
+          "why": "Knocking something down is the opposite of building it."
+        },
+        "evidence": "knocked down"
       },
       "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
     },
