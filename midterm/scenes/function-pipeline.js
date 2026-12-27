@@ -20,11 +20,11 @@
   out+=T(280,84,flowers?'7 flowers / bouquet':pencils?'7 EGP / pencil':label(a,b),25,gold);
   const inputs=flowers?(show?'Bouquets':'?'):pencils?'Pencils':role?(show?'x':'?'):'x',output=flowers?(show?'Flowers':'?'):pencils?'EGP':role?(show?'y':'?'):'y';
   out+=R(23,112,124,100,'#1b4057',11,'#619bb0')+R(206,102,148,120,'#1a5267',13,'#82b7c2')+R(413,112,124,100,'#1b4057',11,'#619bb0');
-  out+=T(85,137,inputs,19,blue)+T(280,127,'× '+F(a),22,gold)+T(280,185,b?' '+(b>0?'+ '+F(b):'− '+F(-b)):'',23,b?pink:gold)+T(475,137,flowers&&k===0?'?':output,19,mint);
+  out+=T(85,137,inputs,21,blue)+T(280,127,'× '+F(a),22,gold)+T(280,185,b?' '+(b>0?'+ '+F(b):'− '+F(-b)):'',23,b?pink:gold)+T(475,137,flowers&&k===0?'?':output,21,mint);
   out+=arrow(149,166,200,166)+arrow(359,166,410,166);
   if((role||flowers)&&k===0)out+=chip(85,174,'?',blue,82);else out+=G('input',chip(85,174,F(x),blue,82));
   if(k===0)out+=G('token',C(159,166,7,blue));
-  if(k>=1)out+=T(280,153,F(a)+' × '+F(x),18,'#d8f4ff')+T(280,218,F(prod),21,gold);
+  if(k>=1)out+=T(280,153,F(a)+' × '+F(x),20,'#d8f4ff')+T(280,218,F(prod),21,gold);
   if(k>=2)out+=chip(475,174,F(y),mint,82);else out+=chip(475,174,'?',mint,82);
   if(k===3)out+=T(280,263,F(a)+' × '+F(x)+(b>0?' + '+F(b):b<0?' − '+F(-b):'')+' = '+F(y),24,mint);
   return out;
@@ -33,12 +33,12 @@
   let a=s.a,b=s.b,inputs=s.inputs,find=s.variant==='find';
   if(s.variant==='contrast'&&k>=2){a=s.other[0];b=s.other[1];inputs=s.other.slice(2);}
   let out=board('RULE TABLE'),n=inputs.length,step=Math.min(106,416/n),x0=114;
-  out+=R(34,99,69,42,'#1d536c',7)+T(68,126,'x',22,blue)+R(34,148,69,42,'#1d536c',7)+T(68,175,'y',22,mint);
+  out+=R(34,94,69,42,'#1d536c',7)+T(68,121,'x',22,blue)+R(34,160,69,42,'#1d536c',7)+T(68,187,'y',22,mint);
   let raw=inputs.map(i=>a*i+b);
   for(let i=0;i<n;i++){let x=x0+i*step,known=find||k>=2||k===1&&i===0;
-   out+=R(x,99,step-6,42,'#25546e',6,blue)+T(x+(step-6)/2,126,F(inputs[i]),22,blue);
-   out+=R(x,148,step-6,42,known?'#256050':'#244556',6,known?mint:'#587b88')+T(x+(step-6)/2,175,known?F(raw[i]):'?',22,known?mint:pale);
-   if(k>=2&&i<n-1){out+=T(x+step-3,143,'+'+F(inputs[i+1]-inputs[i]),13,blue);out+=T(x+step-3,207,(raw[i+1]-raw[i]>=0?'+':'')+F(raw[i+1]-raw[i]),15,gold);}
+   out+=R(x,94,step-6,42,'#25546e',6,blue)+T(x+(step-6)/2,121,F(inputs[i]),22,blue);
+   out+=R(x,160,step-6,42,known?'#256050':'#244556',6,known?mint:'#587b88')+T(x+(step-6)/2,187,known?F(raw[i]):'?',22,known?mint:pale);
+   if(k>=2&&i<n-1){out+=T(x+step-3,154,'+'+F(inputs[i+1]-inputs[i]),20,blue);out+=T(x+step-3,226,(raw[i+1]-raw[i]>=0?'+':'')+F(raw[i+1]-raw[i]),20,gold);}
   }
   if(!find||k>=2)out+=T(280,83,label(a,b),24,gold);
   if(k===1&&find)out+=T(280,83,'x = 0',22,gold);
@@ -49,14 +49,14 @@
   const x=s.inputs[0],y=s.inputs[1],points=s.variant==='series'?s.points:[[x,y]],series=s.variant==='series',hidden=s.variant==='check';
   const maxX=Math.max(4,...points.map(p=>p[0])),maxY=Math.max(7,...points.map(p=>p[1])),d=Math.min(26,190/Math.max(maxX,maxY)),gx=n=>76+n*d,gy=n=>256-n*d;
   let out=board('COORDINATE GRID');
-  for(let i=0;i<=maxX;i++)out+=L(gx(i),gy(0),gx(i),gy(maxY),'#42677c',1.1)+T(gx(i),279,i,15);
-  for(let i=1;i<=maxY;i++)out+=L(gx(0),gy(i),gx(maxX),gy(i),'#42677c',1.1)+T(58,gy(i)+5,i,15);
-  out+=arrow(gx(0),gy(0),gx(maxX)+15,gy(0),pale)+arrow(gx(0),gy(0),gx(0),gy(maxY)-14,pale)+T(gx(maxX)+20,279,'x',17,blue)+T(49,gy(maxY)-3,'y',17,mint);
+  for(let i=0;i<=maxX;i++)out+=L(gx(i),gy(0),gx(i),gy(maxY),'#42677c',1.1)+T(gx(i),279,i,20);
+  for(let i=1;i<=maxY;i++)out+=L(gx(0),gy(i),gx(maxX),gy(i),'#42677c',1.1)+T(58,gy(i)+6,i,20);
+  out+=arrow(gx(0),gy(0),gx(maxX)+15,gy(0),pale)+arrow(gx(0),gy(0),gx(0),gy(maxY)-14,pale)+T(gx(maxX)+23,279,'x',21,blue)+T(36,gy(maxY)-8,'y',21,mint);
   const sx=408;
   if(series){
-   out+=R(338,74,194,179,'#1d4055',10,'#6293a3')+T(387,100,'x',18,blue)+T(483,100,'y',18,mint);
+   out+=R(338,74,194,179,'#1d4055',10,'#6293a3')+T(387,100,'x',21,blue)+T(483,100,'y',21,mint);
    points.forEach(([u,v],i)=>{const y0=120+i*32,reveal=k>=2||k===1&&i<2;
-    out+=R(351,y0-16,72,27,'#285972',5)+T(387,y0+3,u,19,blue)+R(447,y0-16,72,27,'#285972',5)+T(483,y0+3,reveal?v:'?',19,mint);
+    out+=R(351,y0-16,72,27,'#285972',5)+T(387,y0+5,u,21,blue)+R(447,y0-16,72,27,'#285972',5)+T(483,y0+5,reveal?v:'?',21,mint);
     if(reveal)out+=G('point'+i,C(gx(u),gy(v),6.5,i===2?gold:mint));
    });
   }else{
