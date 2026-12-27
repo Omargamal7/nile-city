@@ -353,7 +353,7 @@
     const mTerr = mkMat(THREE, tr, PAL.terracotta, 0.82), mInd = mkMat(THREE, tr, PAL.indigo, 0.84);
     const mSage = mkMat(THREE, tr, PAL.sage, 0.84), mOchre = mkMat(THREE, tr, PAL.ochre, 0.82);
     const leg = (x, z, h, rt) => { addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(rt || 0.024, (rt || 0.024) * 0.72, h, 8)), mWal, x, h / 2, z, 0, 0, 0, sh, sh); addMesh(THREE, root, tr.g(new THREE.CylinderGeometry((rt || 0.024) * 0.74, (rt || 0.024) * 0.72, 0.04, 8)), mBrass, x, 0.02, z, 0, 0, 0, false, false); };
-    let interactions = [], stateFn = () => {};
+    let interactions = [], stateFn = () => {}, ambientFn;
     if (typeId !== 'home-rug') addShadow(THREE,tr,root,w*1.34,d*1.4,.95);
     if (typeId === 'home-sofa') {
       [[-w / 2 + 0.14, -d / 2 + 0.14], [w / 2 - 0.14, -d / 2 + 0.14], [-w / 2 + 0.14, d / 2 - 0.14], [w / 2 - 0.14, d / 2 - 0.14]].forEach(p => leg(p[0], p[1], 0.18, 0.03));
@@ -547,6 +547,34 @@
       };
       interactions=[{id:'water',approach:{x:0,z:d/2+.48},pose:{x:0,y:0,z:d/2+.43,facing:Math.PI},durationMs:3200,loop:false}];
       batchStatic(THREE,tr,plants,false);
+    } else if(typeId==='home-sphynx'){
+      // An optional companion with a cosy home base. All motion fits the reserved footprint.
+      const skin=mkMat(THREE,tr,0xc69d8d,.76),inner=mkMat(THREE,tr,0xa36d63,.85),eye=mkMat(THREE,tr,0x8eb9a0,.42),pupil=mkMat(THREE,tr,0x304043,.56),nose=mkMat(THREE,tr,0x854f51,.72),bed=mkMat(THREE,tr,0x678f88,.92,0,{map:mkTex(THREE,tr,'fabric',64,64,2,2)});
+      addMesh(THREE,root,bevel(THREE,tr,.98,.075,.78,.12,q),mWal,0,.0375,-.04,0,0,0,sh,sh);
+      addMesh(THREE,root,upholstery(THREE,tr,.92,.12,.72,q),bed,0,.12,-.04,0,0,0,sh,sh);
+      const cat=new THREE.Group(),head=new THREE.Group(),tail=new THREE.Group(),legs=[];cat.name="SphynxCompanion";head.name="SphynxHead";tail.name="SphynxTail";root.add(cat);cat.add(head,tail);head.position.set(0,.38,.22);tail.position.set(0,.29,-.23);
+      const ell=(g,mat,r,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{const m=addMesh(THREE,g,tr.g(new THREE.SphereGeometry(r,r>=.12?9:6,r>=.12?6:4)),mat,x,y,z,rx,ry,rz,false,false);m.scale.set(sx,sy,sz);return m};
+      ell(cat,skin,.22,0,.25,-.035,.61,.61,1.24);ell(cat,skin,.125,0,.31,.16,.72,1.0,.78);ell(head,skin,.151,0,.07,.01,.88,1.04,.83);
+      for(const side of [-1,1]){
+        const e=addMesh(THREE,head,tr.g(new THREE.ConeGeometry(.071,.22,5)),skin,side*.105,.185,-.008,0,0,-side*.33,false,false);e.scale.z=.65;
+        const ie=addMesh(THREE,head,tr.g(new THREE.ConeGeometry(.050,.14,5)),inner,side*.11,.186,.025,0,0,-side*.33,false,false);ie.scale.z=.52;
+        ell(head,eye,.035,side*.057,.091,.111,1,.68,.38);ell(head,pupil,.017,side*.057,.091,.123,.46,1,.4);
+        ell(head,skin,.05,side*.034,.025,.117,1,.66,.63);
+      }
+      ell(head,nose,.025,0,.043,.145,1,.78,.48);ell(head,inner,.03,0,.008,.118,1,.38,.45);
+      for(const side of [-1,1])for(const zz of [-.18,.13]){const leg=new THREE.Group();leg.position.set(side*.101,.22,zz);cat.add(leg);ell(leg,skin,.045,0,-.085,0,.83,2.0,.82);ell(leg,skin,.043,0,-.177,.014,.89,.5,1.22);legs.push(leg)}
+      const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.07,-.16),new THREE.Vector3(.05,.23,-.21),new THREE.Vector3(.095,.29,-.14)]);
+      addMesh(THREE,tail,tr.g(new THREE.TubeGeometry(curve,7,.025,5,false)),skin,0,0,0,0,0,0,false,false);
+      batchStatic(THREE,tr,cat,true);cat.position.set(0,.14,-.08);
+      let time=0,petting=false;
+      const applyCat=(active,dt)=>{const still=!!quality?.reducedMotion;if(dt&&!still)time+=dt;const t=still?0:time;
+        cat.position.set(active?0:Math.sin(t*.65)*.12,.14,active?.13:-.08+Math.cos(t*.65)*.06);
+        cat.rotation.y=active?0:Math.sin(t*.65)*.48;head.rotation.x=active?-.12+Math.sin(t*3.4)*.12:Math.sin(t*1.3)*.07;tail.rotation.y=Math.sin(t*(active?3.1:1.8))*.38;
+        legs.forEach((l,i)=>{l.rotation.x=active?0:Math.sin(t*5.2+(i%2)*Math.PI)*.17});
+      };
+      stateFn=(st,dt)=>{petting=!!(st&&st.id==='pet'&&['enter','loop'].includes(st.phase));applyCat(petting,dt||0)};
+      ambientFn=dt=>{if(!petting&&!quality?.reducedMotion)applyCat(false,dt)};
+      interactions=[{id:'pet',approach:{x:0,z:d/2+.475},pose:{x:0,y:0,z:d/2+.475,facing:Math.PI},durationMs:0,loop:true}];
     } else if (typeId === 'home-plant') {
       for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3; addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.03, 0.28, 0.03)), mWal, Math.cos(a) * 0.16, 0.14, Math.sin(a) * 0.16, 0, -a, 0, sh, sh); }
       addMesh(THREE, root, tr.g(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0.21, 0.2), new THREE.Vector2(0.18, 0.36), new THREE.Vector2(0.2, 0.38)], 12)), mTerr, 0, 0.16, 0, 0, 0, 0, sh, sh);
@@ -607,7 +635,7 @@
       addMesh(THREE, root, bevel(THREE, tr, w, 0.5, d, 0.02, q), mWal, 0, 0.25, 0, 0, 0, 0, sh, sh);
     }
     batchStatic(THREE,tr,root,false);
-    return { root, interactions, setState: stateFn, dispose: () => tr.dispose(root) };
+    return { root, interactions, setState: stateFn, ...(ambientFn?{ambient:ambientFn}:{}), dispose: () => tr.dispose(root) };
   }
   function createAvatar(THREE, look, quality) {
     const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
@@ -722,6 +750,8 @@
       } else if (pose === 'tea') {
         const sip = (Math.sin(t * 1.4) * 0.5 + 0.5) * pw;
         trx = 0.06 * pw; rax = -(0.65 + sip * 0.45) * pw; rfx = -(1.1 + sip * 0.65) * pw; lax = -0.25 * pw; lfx = -0.5 * pw;
+      }else if(pose==='pet'){
+        const p=(quality&&quality.reducedMotion)?0:Math.sin(t*3.4);by=-.46*pw;trx=.47*pw;hrx=.22*pw;ltx=-.91*pw;rtx=-.91*pw;lkx=1.58*pw;rkx=1.58*pw;rax=(-.72+p*.18)*pw;rfx=-.34*pw;lax=-.35*pw;lfx=-.78*pw;
       }else if(pose==='water'){
         trx=.13*pw;rax=-.82*pw;rfx=-.65*pw;lax=-.30*pw;lfx=-.35*pw;
         can.rotation.x=-.45+((quality&&quality.reducedMotion)?0:Math.sin(t*2.0)*.08);
