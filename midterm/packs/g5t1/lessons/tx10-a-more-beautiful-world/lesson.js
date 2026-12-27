@@ -1,6 +1,6 @@
 // Each culture brings something of its own. The text: book pages 102 and 103. School questions: sheet pages 23, 24 and 30.
 const start=L=>{['c','k','j'].forEach(k=>at(L,k,0,0));L.show('frame',0)}
-course({id:'tx10',order:120,title:'What makes the world beautiful?',label:'كَيْفَ يُصْبِحُ الْعَالَمُ أَجْمَلَ؟',page:'ar23',
+course({id:'tx10',order:120,title:'What makes the world beautiful?',label:'كَيْفَ يُصْبِحُ الْعَالَمُ أَجْمَلَ؟',page:'ar23',practicePages:["ar23","ar24","ar25","ar30"],
  cover:cover(stalls+cloth(100,146,1.1)+kimono(280,150,1.1)+jug(460,156,1.1)),
  asks:{guess:'Can they make one picture?',use:'Two classes, two skills',fresh:'Who helps the new cook?'},names:{yes:'Yes',no:'No, too different',same:'Everyone makes the same pot',one:'Only the baker'},
  listen:'“Every culture has its own customs, clothes, language and things it makes. Together they make something more beautiful.”',

@@ -1,5 +1,5 @@
 // Everyone has a flower inside. The text: book pages 117 and 118. School questions: sheet pages 26 and 32.
-course({id:'tx11',order:121,title:'Which flower is the best?',label:'حَائِرٌ أَمَامَ مَحَلِّ الزُّهُورِ',page:'ar26',
+course({id:'tx11',order:121,title:'Which flower is the best?',label:'حَائِرٌ أَمَامَ مَحَلِّ الزُّهُورِ',page:'ar26',practicePages:["ar26","ar27","ar28","ar32"],
  cover:cover(shop+pots([[214,'rose'],[280,'daisy'],[346,'rose'],[412,'daisy'],[476,'rose']])+boy(80,152,1.1)),
  asks:{guess:'Is one of them wrong?',use:'Two talents on the pitch',fresh:'One comic, two friends'},names:{no:'No, both are fine',yes:'Yes, one is wrong',shoot:'Both practise shooting',draw:'Both draw'},
  listen:'“The flowers do not fight about who is best. I look after my own talent, and I respect the talent of others.”',
