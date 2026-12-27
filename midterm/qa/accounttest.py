@@ -839,7 +839,7 @@ def main():
         p413.locator('#nileAcctDialog .na-close').click()
         rev_before_413 = backend.saves[(5, 'child-5')]['revision']
         backend.force_save_error = ('status', 413, {'error': 'Oversized payload'})
-        p413.evaluate("shelf().mid = { notes: { big: 'x'.repeat(2000) } }; saveClub(); NileAccount.syncNow()")
+        p413.evaluate("revData().notes.big = 'x'.repeat(2000); saveClub(); NileAccount.syncNow()")
         wait_for(p413, "NileAccount.getState().state === 'too-large'")
         req_413 = [r for r in backend.requests if r['method'] == 'POST' and r['sub'] == 'save' and r['body']['baseRevision'] == rev_before_413][-1]
         mid_413 = req_413['body']['mutationId']
@@ -882,7 +882,7 @@ def main():
         psf.locator('#naStatusBtn').click()
         psf.get_by_role('button', name='Sign out', exact=True).click()
         check('sign-out warns before discarding storage-failed changes', 'Discard unsaved & sign out' in psf.locator('#nileAcctDialog').inner_text())
-        psf.evaluate("Storage.prototype.setItem = window._origSet")
+        psf.evaluate("() => { Storage.prototype.setItem = window._origSet; }")
         ctx_sf.close()
 
         # 20. Guest storage-full in-memory fallback survives login/logout without uploading guest data!
@@ -1201,6 +1201,161 @@ def main():
             src_txt = (ROOT / 'midterm' / fp).read_text(encoding='utf-8')
             check(f'{fp} has no underscore event actions',
                   not re.search(r"action:\s*'[a-z]+_[a-z_]+'", src_txt))
+
+        # 29. Coordinator Round 3: journal recovery across reload, cross-profile isolation, both resolution directions + export buttons.
+        ctx_jr = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
+        route_app(ctx_jr, backend, full_html_web, leaks)
+        pjr = ctx_jr.new_page()
+        pjr.goto(CANONICAL + '/', wait_until='domcontentloaded')
+        # Seed a divergent journal for g6/child-6 BEFORE logging into g5/child-5!
+        pjr.evaluate("""() => {
+            const j6 = {
+                v: 1, tabId: 'other-g6-tab',
+                profile: { id: 'child-6', grade: 6, name: 'Synth G6', role: 'child' },
+                revision: 1, highestServerRev: 1, seq: 3,
+                envelope: { version: 1, core: null, all: { house: { coins: 99, own: {}, put: {}, wear: {}, q: {}, m: {}, day: { date: today(), coins: 0, q: {}, games: {}, run: 0 } } } },
+                events: [], sentEventIds: [], pending: null, at: Math.floor(Date.now()/1000), writtenAt: Date.now()
+            };
+            localStorage.setItem('nileAccount.v1.tab.old-g6.g6.child-6', JSON.stringify(j6));
+        }""")
+        ui_auth(pjr, 'login', 5, 'synth-g5', 'pass-g5-test')
+        wait_for(pjr, "NileAccount.isSignedIn() && NileAccount.getState().state === 'synced'")
+        pjr.locator('#nileAcctDialog .na-close').click()
+        check('journal discovery strictly ignores other-profile journals', pjr.evaluate("NileAccount.getState().state === 'synced' && !!localStorage.getItem('nileAccount.v1.tab.old-g6.g6.child-6')"))
+        ctx_jr.set_offline(True)
+        pjr.evaluate("window.dispatchEvent(new Event('offline'))")
+        jr_base = pjr.evaluate('clubBank.coins')
+        # Create overlapping tab divergence -> shared cache gets jr_base+5, tab journal gets jr_base+10 + event.
+        pjr.evaluate("""(base) => {
+            const k = 'nileAccount.v1.cache.g5.child-5';
+            const c = JSON.parse(localStorage.getItem(k));
+            c.writer = 'jr-tab2';
+            c.seq = (c.seq || 0) + 1;
+            c.writtenAt = Date.now() + 1000;
+            c.envelope.all.house.coins = base + 5;
+            localStorage.setItem(k, JSON.stringify(c));
+            clubBank.answer({game:'kit', id:'jr-keep-a', right:true, ms:3000});
+            clubBank.answer({game:'kit', id:'jr-keep-b', right:true, ms:3000});
+            NileAccount.recordEvent({id:'ev-jrec-keep', kind:'lesson', action:'completed', code:'lesson:ar03', label:'Journal Keep'});
+        }""", jr_base)
+        # Immediate reload: recovered journal MUST re-surface tab-conflict with shared cache untouched (jr_base+5)!
+        pjr.reload(wait_until='domcontentloaded')
+        wait_for(pjr, "NileAccount.isSignedIn() && NileAccount.getState().state === 'tab-conflict'")
+        check('reload re-presents divergent journal conflict without overwriting shared cache',
+              pjr.evaluate("clubBank.coins") == jr_base + 5
+              and pjr.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).envelope.all.house.coins") == jr_base + 5)
+        pjr.locator('#naStatusBtn').click()
+        check('recovered tab-conflict offers Export other tab backup button',
+              pjr.get_by_role('button', name='Export other tab backup').is_visible())
+        pjr.get_by_role('button', name='Keep this tab’s progress').click()
+        pjr.get_by_role('button', name='Yes, keep this tab').click()
+        wait_for(pjr, "NileAccount.getState().state !== 'tab-conflict'")
+        pjr.locator('#nileAcctDialog .na-close').click()
+        check('Keep after reload preserves shared cache coins, safety-backups journal coins, unions event, clears journal',
+              pjr.evaluate("""(base) => {
+                  const c = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5'));
+                  const leftG5 = Object.keys(localStorage).some(x => x.startsWith('nileAccount.v1.tab.') && x.endsWith('.g5.child-5'));
+                  return c.envelope.all.house.coins === base + 5
+                      && c.backupSafety?.envelope?.all?.house?.coins === base + 10
+                      && c.events.some(e => e.id === 'ev-jrec-keep')
+                      && !leftG5;
+              }""", jr_base))
+        # Opposite direction after immediate reload: Load other tab's progress!
+        pjr.evaluate("""(base) => {
+            const k = 'nileAccount.v1.cache.g5.child-5';
+            const c = JSON.parse(localStorage.getItem(k));
+            const j = {
+                v: 1, tabId: 'jr-load-tab',
+                profile: { id: 'child-5', grade: 5, name: 'Synth G5', role: 'child' },
+                revision: c.revision, highestServerRev: c.highestServerRev || c.revision, seq: (c.seq || 0) + 2,
+                envelope: JSON.parse(JSON.stringify(c.envelope)),
+                events: [{ id: 'ev-jrec-load', kind: 'lesson', action: 'completed', code: 'lesson:ar05', label: 'Journal Load' }],
+                sentEventIds: [], pending: null, at: Math.floor(Date.now()/1000), writtenAt: Date.now() + 2000
+            };
+            j.envelope.all.house.coins = base + 15;
+            localStorage.setItem('nileAccount.v1.tab.jr-load-tab.g5.child-5', JSON.stringify(j));
+        }""", jr_base)
+        pjr.reload(wait_until='domcontentloaded')
+        wait_for(pjr, "NileAccount.isSignedIn() && NileAccount.getState().state === 'tab-conflict'")
+        pjr.locator('#naStatusBtn').click()
+        pjr.get_by_role('button', name='Load other tab’s progress').click()
+        pjr.get_by_role('button', name='Yes, load other tab').click()
+        wait_for(pjr, "NileAccount.getState().state !== 'tab-conflict'")
+        pjr.locator('#nileAcctDialog .na-close').click()
+        check('Load other after reload adopts journal coins, safety-backups shared cache, unions event, clears journal',
+              pjr.evaluate("""(base) => {
+                  const c = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5'));
+                  const leftG5 = Object.keys(localStorage).some(x => x.startsWith('nileAccount.v1.tab.') && x.endsWith('.g5.child-5'));
+                  return clubBank.coins === base + 15
+                      && c.envelope.all.house.coins === base + 15
+                      && c.backupSafety?.envelope?.all?.house?.coins === base + 5
+                      && c.events.some(e => e.id === 'ev-jrec-load')
+                      && !leftG5;
+              }""", jr_base))
+        ctx_jr.close()
+
+        # 30. Coordinator Round 3: local-only export + storage full MUST block Replace cloud (no cloud POST!).
+        ctx_rg = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
+        route_app(ctx_rg, backend, full_html_web, leaks)
+        prg = ctx_rg.new_page()
+        prg.goto(CANONICAL + '/', wait_until='domcontentloaded')
+        ui_auth(prg, 'login', 5, 'synth-g5', 'pass-g5-test')
+        wait_for(prg, "NileAccount.isSignedIn() && NileAccount.getState().state === 'synced'")
+        prg.locator('#nileAcctDialog .na-close').click()
+        rec_rg = backend.saves[(5, 'child-5')]
+        rec_rg['revision'] += 1
+        rec_rg['data'] = json.loads(json.dumps(rec_rg['data']))
+        rec_rg['data']['all']['house']['coins'] = 88
+        rec_rg['updatedAt'] = int(time.time())
+        prg.evaluate("clubBank.answer({game:'kit', id:'rg-local', right:true, ms:3000}); NileAccount.syncNow()")
+        wait_for(prg, "NileAccount.getState().state === 'conflict'")
+        prg.locator('#naStatusBtn').click()
+        wait_for(prg, "!!document.querySelector('button.na-btn-danger') && !document.querySelector('button.na-btn-danger').disabled")
+        # Now simulate storage full before export -> local export MUST NOT unlock Replace cloud!
+        prg.evaluate("""() => {
+            window._origSetRg = Storage.prototype.setItem;
+            Storage.prototype.setItem = function(k, v) {
+                if (k.startsWith('nileAccount.v1.cache.')) throw new DOMException('Full', 'QuotaExceededError');
+                return window._origSetRg.call(this, k, v);
+            };
+        }""")
+        posts_before_rg = backend.save_attempts
+        prg.get_by_role('button', name='1. Export local backup first').click()
+        check('local-only export with storage full keeps Replace cloud disabled and sends ZERO POSTs',
+              prg.get_by_role('button', name='3. Replace cloud with this device').is_disabled()
+              and backend.save_attempts == posts_before_rg)
+        prg.get_by_role('button', name='Export cloud copy').click()
+        check('Export cloud copy explicitly records remoteExportedRevision for displayed revision',
+              not prg.get_by_role('button', name='3. Replace cloud with this device').is_disabled()
+              and backend.save_attempts == posts_before_rg)
+        prg.evaluate("() => { Storage.prototype.setItem = window._origSetRg; }")
+        ctx_rg.close()
+
+        # 31. Coordinator Round 3: flushSave fails closed if persisting pending.attempted=true fails (ZERO POST save!).
+        ctx_fa = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
+        route_app(ctx_fa, backend, full_html_web, leaks)
+        pfa = ctx_fa.new_page()
+        pfa.goto(CANONICAL + '/', wait_until='domcontentloaded')
+        ui_auth(pfa, 'login', 5, 'synth-g5', 'pass-g5-test')
+        wait_for(pfa, "NileAccount.isSignedIn() && NileAccount.getState().state === 'synced'")
+        pfa.locator('#nileAcctDialog .na-close').click()
+        pfa.evaluate("clubBank.answer({game:'kit', id:'fa-pend', right:true, ms:3000})")
+        fa_coins = pfa.evaluate('clubBank.coins')
+        pfa.evaluate("""() => {
+            window._origSetFa = Storage.prototype.setItem;
+            Storage.prototype.setItem = function(k, v) {
+                if (k.startsWith('nileAccount.v1.cache.')) throw new DOMException('Full', 'QuotaExceededError');
+                return window._origSetFa.call(this, k, v);
+            };
+        }""")
+        attempts_before_fa = backend.save_attempts
+        pfa.evaluate("NileAccount.syncNow()")
+        pfa.wait_for_timeout(200)
+        check('flushSave fails closed with ZERO POSTs when attempted write fails and retains in-memory snapshot',
+              backend.save_attempts == attempts_before_fa
+              and pfa.evaluate("NileAccount.getState().localWriteFailed === true && NileAccount.getState().state === 'error' && clubBank.coins === " + str(fa_coins)))
+        pfa.evaluate("() => { Storage.prototype.setItem = window._origSetFa; }")
+        ctx_fa.close()
 
         ctx2.close()
         ctx.close()
