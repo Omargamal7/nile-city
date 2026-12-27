@@ -1,5 +1,5 @@
 // Lake, cloud, rain, soil, green plant and animal showing gas exchange and separately toggled evaporation, transpiration, condensation and precipitation.
-const box=(v,b)=>pairKit.box(v,b,'aria-hidden="true"')
+const box=(v,b)=>pairKit.box(v,'<g stroke="none">'+b+'</g>','aria-hidden="true"')
 const cycleTap=box('0 0 100 100','<circle cx="50" cy="50" r="34" fill="#0ea5e9" fill-opacity=".28" stroke="#38bdf8" stroke-width="4"/><path d="M50 26c-12 16-14 26 0 38c14-12 12-22 0-38z" fill="#7dd3fc"/>')
 function art(){
  return `<defs>
@@ -37,8 +37,8 @@ function art(){
  <g id="awAir" opacity="0">
   <path d="M376 146C404 132 426 132 444 148" stroke="#6ee7b7" stroke-width="3.5" fill="none"/><polygon points="440,141 450,152 436,152" fill="#6ee7b7"/>
   <path d="M442 184C418 198 396 198 374 184" stroke="#fdba74" stroke-width="3.5" fill="none"/><polygon points="378,191 368,180 382,180" fill="#fdba74"/>
-  <text x="410" y="128" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="12" font-weight="800">O₂</text>
-  <text x="410" y="212" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="12" font-weight="800">CO₂</text><g id="awGasTokens" opacity="0"><circle id="awG0" cx="376" cy="146" r="5" fill="#6ee7b7"/><circle id="awG1" cx="442" cy="184" r="5" fill="#fdba74"/></g>
+  <text x="410" y="128" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="15" font-weight="800">O₂</text>
+  <text x="410" y="212" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="15" font-weight="800">CO₂</text><g id="awGasTokens" opacity="0"><circle id="awG0" cx="376" cy="146" r="5" fill="#6ee7b7"/><circle id="awG1" cx="442" cy="184" r="5" fill="#fdba74"/></g>
  </g>`
 }
 function apply(L,set,k){
@@ -52,7 +52,7 @@ function apply(L,set,k){
 scene('air-water-exchange',{
  set:{},
  things:['drop'],
- draw:L=>L.full(art())+L.piece('drop',cycleTap,[498,52,96,96],{tap:'Water drop switch',also:'disabled'}),
+ draw:L=>L.full('<g stroke="none">'+art()+'</g>')+L.piece('drop',cycleTap,[498,52,96,96],{tap:'Water drop switch',also:'disabled'}),
  states:Object.fromEntries(['calm','air','evap','transp','condense','precip','full'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   exchangeAir:{from:'calm',to:'air',ms:2700,play:L=>[[L.one('#awAir'),[{opacity:0},{opacity:1,offset:.3},{opacity:1}],0,2700],[L.one('#awGasTokens'),[{opacity:0},{opacity:1,offset:.2},{opacity:0,offset:.95},{opacity:0}],700,2700],[L.one('#awG0'),[{transform:'translate(0,0)'},{transform:'translate(68px,-2px)'}],700,2700],[L.one('#awG1'),[{transform:'translate(0,0)'},{transform:'translate(-68px,2px)'}],700,2700]]},
