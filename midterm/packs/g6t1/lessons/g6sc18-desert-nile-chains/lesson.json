@@ -1,0 +1,111 @@
+{
+ "order": 318,
+ "subject": "sc",
+ "title": "Desert and Nile food chains",
+ "label": "Desert and Nile chains",
+ "source": "Grade 6 Science School Binder (B02), Lesson 8-1, pp. 53–56, exercises 114–115",
+ "listen": "Both desert and Nile ecosystems start with producers at the base of the food pyramid, and Wadi al-Hitan whale fossils show today's desert was once marine.",
+ "asks": {
+  "guess": "His guess on whether a dry desert ecosystem needs producers",
+  "use": "Producer level in the binder's Nile example",
+  "fresh": "What Wadi al-Hitan fossil whales help show"
+ },
+ "names": {
+  "yes": "Yes, producers form the base in deserts too",
+  "no": "No, desert chains start without producers",
+  "a": "Crocodile",
+  "b": "Nile perch",
+  "c": "Algae and water plants",
+  "fa": "Ancient marine life in what is now desert",
+  "fb": "That whales live in the desert today",
+  "fc": "That food chains do not exist"
+ },
+ "games": [
+  {
+   "game": "wild-nile",
+   "items": ["g6t1-g6sc18-1", "g6t1-g6sc18-2", "g6t1-g6sc18-3", "g6t1-g6sc18-4", "g6t1-g6sc18-5"],
+   "label": "Desert and Nile chains"
+  }
+ ],
+ "scene": "nile-desert-chains",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "bare",
+   "ask": "Does a desert ecosystem need producers even though it is dry?",
+   "choices": {
+    "yes": "Yes, desert chains still start with producers",
+    "no": "No, dry deserts work without producers"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "worked",
+   "do": "buildBase",
+   "say": "The feeding pattern works in both land and water ecosystems. Desert shrubs and grasses are producers on land, while algae and water plants are producers in the Nile. A food pyramid puts producers at its base."
+  },
+  {
+   "name": "show",
+   "do": "stackLevels",
+   "say": "In the desert chain, grasshoppers and jerboas eat plants, and fennec foxes and Egyptian vultures are top carnivores. In the Nile model, tilapia or shrimp eat water plants, Nile perch are secondary consumers, and Nile crocodiles are top carnivores."
+  },
+  {
+   "name": "go1",
+   "tap": {"thing": "lens", "ask": "Tap the time lens to see how Wadi al-Hitan changed over time."},
+   "do": "seaToDesert",
+   "say": "Wadi al-Hitan, the Valley of the Whales, holds marine whale fossils in rock that is desert today, showing that environments change over long ages.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "bare",
+   "ask": "In the binder's Nile example, what belongs at the producer level?",
+   "choices": {
+    "a": "Crocodile",
+    "b": "Nile perch",
+    "c": "Algae and water plants"
+   },
+   "right": "c",
+   "wrong": {
+    "a": "Nile crocodiles occur as top carnivores in the binder's Nile chain, not producers.",
+    "b": "Nile perch are carnivorous fish at a higher consumer level; algae and water plants make food at the base."
+   },
+   "then": {
+    "do": "buildBase",
+    "say": "Algae and water plants belong at the producer base of the binder's Nile food chain."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "ancientSea",
+   "ask": "What do Wadi al-Hitan fossil whales help show?",
+   "choices": {
+    "fa": "Ancient marine life in what is now desert",
+    "fb": "That whales live in the desert today",
+    "fc": "That food chains do not exist"
+   },
+   "right": "fa",
+   "wrong": {
+    "fb": "Whales are marine animals and do not live on dry desert sand today; their fossils remain from an ancient sea.",
+    "fc": "Food chains operated in ancient seas and operate in deserts today; the fossils show the environment changed."
+   },
+   "then": {
+    "do": "seaToDesert",
+    "say": "Wadi al-Hitan whale fossils are evidence of ancient marine life in an area that later became desert."
+   }
+  }
+ ],
+ "later": {
+  "ask": "Which organism is a primary consumer in the binder's desert example?",
+  "say": "Which organism is a primary consumer in the binder's desert example?",
+  "choices": {
+   "a": "Grasshopper",
+   "b": "Shrub",
+   "c": "Grass"
+  },
+  "right": "a",
+  "answer": [["Grasshopper", "Desert primary consumer"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 8-1, pp. 53–56, exercises 114–115"
+ }
+}

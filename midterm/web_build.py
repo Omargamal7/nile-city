@@ -57,6 +57,9 @@ def make(pack):
         shutil.copyfile(r / 'web' / f, site / f)
     manifest=json.loads((r/'web'/'manifest.webmanifest').read_text())
     manifest['description']='Lessons, games and revision for Grade '+str(load(pack)['grade'])
+    if pack != START:
+        manifest['name']='Nile City · Grade '+str(load(pack)['grade'])
+        manifest['short_name']='Nile City G'+str(load(pack)['grade'])
     (site/'manifest.webmanifest').write_text(json.dumps(manifest,separators=(',',':')))
     for f in ('Nile-City-Two-Lessons.html', 'Read-me.txt', 'Coverage.csv'):
         if (out_dir(pack) / f).exists(): shutil.copyfile(out_dir(pack) / f, site / f)

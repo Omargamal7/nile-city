@@ -1,0 +1,117 @@
+{
+ "order": 317,
+ "subject": "sc",
+ "title": "Living things exchange air and water",
+ "label": "Air and water cycles",
+ "source": "Grade 6 Science School Binder (B02), Lesson 7-2, p. 52, exercises 111–113",
+ "listen": "Gases and water circulate between living things and their surroundings through gas exchange, evaporation, transpiration, condensation and precipitation.",
+ "asks": {
+  "guess": "His guess on whether water in a plant leaves the water cycle forever",
+  "use": "Process forming liquid droplets from water vapour",
+  "fresh": "Process releasing water vapour from leaves"
+ },
+ "names": {
+  "gone": "Yes, it leaves the water cycle forever",
+  "reused": "No, it circulates and is reused",
+  "a": "Condensation",
+  "b": "Inhalation",
+  "c": "Combustion",
+  "fa": "Transpiration",
+  "fb": "Circulation",
+  "fc": "Digestion"
+ },
+ "games": [
+  {
+   "game": "wild-nile",
+   "items": ["g6t1-g6sc17-1", "g6t1-g6sc17-2", "g6t1-g6sc17-3", "g6t1-g6sc17-4", "g6t1-g6sc17-5"],
+   "label": "Air and water cycles"
+  }
+ ],
+ "scene": "air-water-exchange",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "calm",
+   "ask": "Does water in a plant leave the water cycle forever?",
+   "choices": {
+    "gone": "Yes, it leaves the cycle forever",
+    "reused": "No, it returns and is reused"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "show",
+   "do": "exchangeAir",
+   "say": "Materials circulate between organisms and their surroundings. Animals use oxygen and release carbon dioxide; green plants use carbon dioxide during photosynthesis, releasing oxygen, while also respiring."
+  },
+  {
+   "name": "worked",
+   "tap": {"thing": "drop", "ask": "Tap the water drop to release water vapour from the plant and lake."},
+   "do": "liftWater",
+   "say": "Water evaporates into the air from oceans, rivers or lakes and leaves plants through transpiration. Water vapour leaving a leaf enters the air as part of the water cycle."
+  },
+  {
+   "name": "go1",
+   "do": "makeCloud",
+   "say": "High in the air, water vapour cools and condenses into tiny liquid droplets that form clouds."
+  },
+  {
+   "name": "go2",
+   "scene": "water-cycle",
+   "do": "rain",
+   "say": "Precipitation returns water from clouds to Earth, where roots can absorb water from soil again. Water is reused, whereas food chains show energy transfer from producers to consumers.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "transp",
+   "ask": "Which process forms liquid droplets from water vapour?",
+   "choices": {
+    "a": "Condensation",
+    "b": "Inhalation",
+    "c": "Combustion"
+   },
+   "right": "a",
+   "wrong": {
+    "b": "Inhalation is breathing air in, not changing water vapour into liquid droplets.",
+    "c": "Combustion is burning; water vapour changing into liquid droplets is condensation."
+   },
+   "then": {
+    "do": "makeCloud",
+    "say": "Condensation forms liquid droplets from water vapour, such as when clouds form."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "air",
+   "ask": "What releases water vapour from leaves?",
+   "choices": {
+    "fa": "Transpiration",
+    "fb": "Circulation",
+    "fc": "Digestion"
+   },
+   "right": "fa",
+   "wrong": {
+    "fb": "Circulation moves blood inside an animal's body; leaves release water vapour by transpiration.",
+    "fc": "Digestion breaks down food; plant leaves release water vapour into the air through transpiration."
+   },
+   "then": {
+    "do": "liftWater",
+    "say": "Transpiration releases water vapour from plant leaves into the air."
+   }
+  }
+ ],
+ "later": {
+  "ask": "Which process returns water from clouds to Earth's surface?",
+  "say": "Which process returns water from clouds to Earth's surface?",
+  "choices": {
+   "a": "Precipitation",
+   "b": "Dissolving salt",
+   "c": "Excretion"
+  },
+  "right": "a",
+  "answer": [["Precipitation", "Return from clouds"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 7-2, p. 52, exercises 111–113"
+ }
+}

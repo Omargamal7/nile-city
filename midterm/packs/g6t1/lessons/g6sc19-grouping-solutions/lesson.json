@@ -1,0 +1,106 @@
+{
+ "order": 319,
+ "subject": "sc",
+ "title": "Grouping solutions",
+ "label": "Grouping solutions",
+ "source": "Grade 6 Science School Binder (B02), Lesson 9-1, pp. 58–59, exercises 116–117",
+ "listen": "A solution has a solute dissolved in a solvent; paired red and blue litmus strips group solutions into acidic, neutral and alkaline without tasting.",
+ "asks": {
+  "guess": "His guess on whether two clear liquids are necessarily in the same group",
+  "use": "Grouping a solution where red litmus turns blue and blue stays blue",
+  "fresh": "Grouping a solution where both litmus strips keep their starting colours"
+ },
+ "names": {
+  "same": "Yes, clear liquids belong to the same group",
+  "diff": "No, clear liquids can belong to different groups",
+  "a": "Acidic",
+  "b": "Neutral",
+  "c": "Alkaline",
+  "fa": "Neutral",
+  "fb": "Acidic",
+  "fc": "Alkaline"
+ },
+ "games": [
+  {
+   "game": "mystery-beaker-bench",
+   "items": ["g6t1-g6sc19-1", "g6t1-g6sc19-2", "g6t1-g6sc19-3", "g6t1-g6sc19-4"],
+   "label": "Grouping solutions"
+  }
+ ],
+ "scene": "litmus-cups",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "clump",
+   "ask": "We can see two clear liquids. Are they necessarily in the same group?",
+   "choices": {
+    "same": "Yes, clear liquids are always in the same group",
+    "diff": "No, appearance alone cannot group them"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "show",
+   "do": "dissolve",
+   "say": "A solution is a mixture in which a solute dissolves in a solvent. In saltwater, salt is the solute and water is the solvent, forming a uniform solution that looks the same throughout."
+  },
+  {
+   "name": "worked",
+   "tap": {"thing": "strips", "ask": "Tap the paired litmus strips to dip red and blue litmus together."},
+   "do": "testAcid",
+   "say": "Indicators group solutions safely without tasting. An acid turns blue litmus red while red stays red, as in lemon juice and vinegar. An alkali turns red litmus blue while blue stays blue, as in soapy water and baking soda solution. Neutral solutions like saltwater and distilled water change neither.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "clean",
+   "ask": "In a solution, red litmus turns blue and blue stays blue. Which group?",
+   "choices": {
+    "a": "Acidic",
+    "b": "Neutral",
+    "c": "Alkaline"
+   },
+   "right": "c",
+   "wrong": {
+    "a": "An acidic solution turns blue litmus red so both strips end up red, not blue.",
+    "b": "A neutral solution changes neither strip, so red litmus would stay red rather than turning blue."
+   },
+   "then": {
+    "do": "testAlkali",
+    "say": "Red litmus turning blue while blue stays blue shows an alkaline solution."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "clean",
+   "ask": "Both strips stay their starting colours. Which group?",
+   "choices": {
+    "fa": "Neutral",
+    "fb": "Acidic",
+    "fc": "Alkaline"
+   },
+   "right": "fa",
+   "wrong": {
+    "fb": "An acidic solution changes blue litmus to red rather than leaving both strips unchanged.",
+    "fc": "An alkaline solution changes red litmus to blue rather than leaving both strips unchanged."
+   },
+   "then": {
+    "do": "testNeutral",
+    "say": "When neither red nor blue litmus changes colour, the solution is neutral."
+   }
+  }
+ ],
+ "later": {
+  "ask": "In a saltwater solution, which is the solvent?",
+  "say": "In a saltwater solution, which substance is the solvent?",
+  "choices": {
+   "a": "Salt",
+   "b": "Water",
+   "c": "Litmus"
+  },
+  "right": "b",
+  "answer": [["Water", "Solvent in saltwater"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 9-1, pp. 58–59, exercises 116–117"
+ }
+}

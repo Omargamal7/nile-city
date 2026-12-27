@@ -1,0 +1,106 @@
+{
+ "order": 321,
+ "subject": "sc",
+ "title": "Aqueous solutions and metal reactions",
+ "label": "Aqueous metal reactions",
+ "source": "Grade 6 Science School Binder (B02), Lesson 10-1, pp. 65, 66, 68, exercises 121–122",
+ "listen": "An aqueous solution has water as its solvent; in the virtual dilute hydrochloric acid comparison, aluminium and iron react releasing hydrogen bubbles while gold resists.",
+ "asks": {
+  "guess": "His guess on whether every shiny metal reacts alike",
+  "use": "Meaning of aqueous in a solution",
+  "fresh": "Gas named in the aluminium and dilute hydrochloric acid example"
+ },
+ "names": {
+  "alike": "Yes, all shiny metals react the same way",
+  "differ": "No, metals can differ in how they react",
+  "a": "Water is the solvent",
+  "b": "Only metals can be present",
+  "c": "It contains no liquid",
+  "fa": "Oxygen",
+  "fb": "Hydrogen",
+  "fc": "Nitrogen"
+ },
+ "games": [
+  {
+   "game": "mystery-beaker-bench",
+   "items": ["g6t1-g6sc21-1", "g6t1-g6sc21-2", "g6t1-g6sc21-3", "g6t1-g6sc21-4"],
+   "label": "Aqueous metal reactions"
+  }
+ ],
+ "scene": "metal-acid-tubes",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "before",
+   "ask": "Does every shiny metal react alike?",
+   "choices": {
+    "alike": "Yes, every shiny metal reacts alike",
+    "differ": "No, metals differ in how readily they react"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "worked",
+   "tap": {"thing": "compare", "ask": "Tap to run the symbolic on-screen comparison."},
+   "do": "react",
+   "say": "An aqueous solution has water as its solvent. Metals often look shiny and conduct heat and electricity well, yet differ in reactivity. In this virtual observation, dilute hydrochloric acid reacts with aluminium and iron or steel wool: hydrogen gas bubbles form, surfaces change and pieces get smaller."
+  },
+  {
+   "name": "show",
+   "do": "contrastGold",
+   "say": "The reacting metal has changed rather than simply vanished. By contrast, gold resists dilute hydrochloric acid in the binder's example, helping explain why ancient Egyptian gold objects kept their shine.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "before",
+   "ask": "What does “aqueous” tell you about a solution?",
+   "choices": {
+    "a": "Water is the solvent",
+    "b": "Only metals can be present",
+    "c": "It contains no liquid"
+   },
+   "right": "a",
+   "wrong": {
+    "b": "Many different solutes such as salts or gases can dissolve in water, not only metals.",
+    "c": "An aqueous solution is a liquid mixture in which water is the solvent."
+   },
+   "then": {
+    "do": "react",
+    "say": "An aqueous solution is one in which water is the solvent."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "before",
+   "ask": "Which gas does the book name in the aluminium/acid example?",
+   "choices": {
+    "fa": "Oxygen",
+    "fb": "Hydrogen",
+    "fc": "Nitrogen"
+   },
+   "right": "fb",
+   "wrong": {
+    "fa": "Oxygen is released in plant photosynthesis, whereas the binder identifies the gas in the aluminium and dilute hydrochloric acid reaction as hydrogen.",
+    "fc": "The binder names hydrogen, not nitrogen, as the gas bubbling in the aluminium and acid observation."
+   },
+   "then": {
+    "do": "react",
+    "say": "The binder identifies the gas bubbles in the aluminium and dilute hydrochloric acid observation as hydrogen."
+   }
+  }
+ ],
+ "later": {
+  "ask": "Which named metal is shown resisting the acid in the school example?",
+  "say": "Which named metal is shown resisting the acid in the school example?",
+  "choices": {
+   "a": "Iron",
+   "b": "Aluminium",
+   "c": "Gold"
+  },
+  "right": "c",
+  "answer": [["Gold", "Acid-resistant metal"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 10-1, pp. 65, 66, 68, exercises 121–122"
+ }
+}

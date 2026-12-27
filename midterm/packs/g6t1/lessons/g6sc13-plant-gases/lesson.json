@@ -1,0 +1,116 @@
+{
+ "order": 313,
+ "subject": "sc",
+ "title": "Plant gases by day and night",
+ "label": "Plant gases day and night",
+ "source": "Grade 6 Science School Binder (B02), Lesson 5-2, pp. 40–41, exercises 103–105",
+ "listen": "Photosynthesis needs light, while respiration continues in both day and night; in good daylight photosynthesis usually exceeds respiration.",
+ "asks": {
+  "guess": "His guess on whether plants stop respiring during the day",
+  "use": "Which process continues in both daylight and darkness",
+  "fresh": "Carbon dioxide change in the daylight bag example"
+ },
+ "names": {
+  "stop": "Yes, plants stop respiring in daylight",
+  "keep": "No, plants keep respiring in daylight too",
+  "a": "Respiration",
+  "b": "Photosynthesis without light",
+  "c": "Neither",
+  "fa": "Increases",
+  "fb": "Decreases",
+  "fc": "Becomes all oxygen"
+ },
+ "games": [
+  {
+   "game": "greenhouse-architect",
+   "items": ["g6t1-g6sc13-1", "g6t1-g6sc13-2", "g6t1-g6sc13-3", "g6t1-g6sc13-4"],
+   "label": "Plant gases by day and night"
+  }
+ ],
+ "scene": "plant-day-night",
+ "set": {"plant-day-night": {"bag": false, "bars": "hidden"}},
+ "steps": [
+  {
+   "name": "guess",
+   "at": "day",
+   "ask": "Do plants stop respiring during the day?",
+   "choices": {
+    "stop": "Yes, respiration stops in daylight",
+    "keep": "No, respiration continues in daylight"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "show",
+   "do": "dayFlow",
+   "say": "There are two processes. Photosynthesis needs light, consuming carbon dioxide and producing oxygen while making food. Respiration takes place continuously, in both day and night, using oxygen and releasing carbon dioxide."
+  },
+  {
+   "name": "go1",
+   "tap": {"thing": "sky", "ask": "Tap the sky switch to compare daylight with darkness."},
+   "do": "toNight",
+   "say": "In sufficient daylight photosynthesis usually exceeds respiration, so overall carbon dioxide goes in and oxygen comes out. In darkness photosynthesis stops while respiration continues."
+  },
+  {
+   "name": "worked",
+   "set": {"bag": true, "bars": "shown"},
+   "do": "bagSun",
+   "say": "In the school bag observation, about an hour in sunlight increases the measured oxygen percentage and decreases carbon dioxide percentage. The plant released oxygen faster than respiration used it.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "night",
+   "ask": "Which process continues in both daylight and darkness?",
+   "choices": {
+    "a": "Respiration",
+    "b": "Photosynthesis without light",
+    "c": "Neither"
+   },
+   "right": "a",
+   "wrong": {
+    "b": "Photosynthesis needs light, so it stops in darkness while respiration keeps going.",
+    "c": "Living plants do not stop exchanging gases at night; respiration continues day and night."
+   },
+   "oops": {"c": "oopsStop"},
+   "then": {
+    "do": "dayFlow",
+    "say": "Respiration takes place continuously in both daylight and darkness."
+   }
+  },
+  {
+   "name": "fresh",
+   "set": {"bag": true, "bars": "shown"},
+   "at": "bagBefore",
+   "ask": "In the school's daylight bag example, what happens to carbon dioxide percentage?",
+   "choices": {
+    "fa": "Increases",
+    "fb": "Decreases",
+    "fc": "Becomes all oxygen"
+   },
+   "right": "fb",
+   "wrong": {
+    "fa": "In sunlight photosynthesis uses carbon dioxide faster than respiration releases it, so carbon dioxide decreases.",
+    "fc": "Air in the bag remains a mixture of gases; carbon dioxide percentage decreases rather than turning into all oxygen."
+   },
+   "oops": {"fa": "oopsCO2"},
+   "then": {
+    "do": "bagSun",
+    "say": "In the daylight bag observation, the measured carbon dioxide percentage decreases as oxygen rises."
+   }
+  }
+ ],
+ "later": {
+  "ask": "Why does net oxygen release often occur in good daylight?",
+  "say": "Why does net oxygen release often occur in good daylight?",
+  "choices": {
+   "a": "Photosynthesis releases more oxygen than respiration consumes",
+   "b": "Respiration completely stops",
+   "c": "Roots produce nitrogen"
+  },
+  "right": "a",
+  "answer": [["Photosynthesis releases more oxygen than respiration consumes", "Why net oxygen rises"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 5-2, pp. 40–41, exercises 103–105"
+ }
+}

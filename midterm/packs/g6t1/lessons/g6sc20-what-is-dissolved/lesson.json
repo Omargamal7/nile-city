@@ -1,0 +1,106 @@
+{
+ "order": 320,
+ "subject": "sc",
+ "title": "What is dissolved?",
+ "label": "What is dissolved?",
+ "source": "Grade 6 Science School Binder (B02), Lesson 9-2, pp. 60–63, exercises 118–120",
+ "listen": "Evaporation changes liquid water into water vapour; dissolved solids like salt leave crystals behind while dissolved gases like carbon dioxide escape.",
+ "asks": {
+  "guess": "His guess on whether dissolved salt disappears when water evaporates",
+  "use": "What remains in the book's saltwater evaporation example",
+  "fresh": "Dissolved gas in the book's sparkling-water example"
+ },
+ "names": {
+  "gone": "Yes, the salt disappears with the water",
+  "stays": "No, the dissolved salt remains behind",
+  "a": "Salt crystals",
+  "b": "More liquid water than started",
+  "c": "A metal spoon",
+  "fa": "Nitrogen only",
+  "fb": "Carbon dioxide",
+  "fc": "Solid salt"
+ },
+ "games": [
+  {
+   "game": "mystery-beaker-bench",
+   "items": ["g6t1-g6sc20-1", "g6t1-g6sc20-2", "g6t1-g6sc20-3", "g6t1-g6sc20-4"],
+   "label": "What is dissolved?"
+  }
+ ],
+ "scene": "evaporation-dishes",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "full",
+   "ask": "If the water in saltwater evaporates, does the salt disappear too?",
+   "choices": {
+    "gone": "Yes, the salt disappears into the air too",
+    "stays": "No, the salt remains in the dish"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "worked",
+   "tap": {"thing": "air", "ask": "Tap the evaporation control to let liquid water turn into water vapour."},
+   "do": "drySalt",
+   "say": "Evaporation changes liquid water into water vapour. In the saltwater dish, white salt crystals remain after water leaves, and the baking-soda example also leaves solid residue. Historically, white alkaline natron was used for its water-absorbing property."
+  },
+  {
+   "name": "show",
+   "do": "releaseGas",
+   "say": "Carbonated sparkling water contains dissolved carbon dioxide gas. As the gas escapes into the air, no solid residue remains. The book also reports no solid for its dilute hydrochloric acid and dilute ammonia examples; an evaporation result gives evidence about a tested solution and helps monitor Nile water quality.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "full",
+   "ask": "What remains in the book's saltwater evaporation example?",
+   "choices": {
+    "a": "Salt crystals",
+    "b": "More liquid water than started",
+    "c": "A metal spoon"
+   },
+   "right": "a",
+   "wrong": {
+    "b": "Evaporation changes liquid water into water vapour, so the liquid water leaves rather than increasing.",
+    "c": "Only the dissolved salt that was inside the saltwater remains as white crystals in the dish."
+   },
+   "then": {
+    "do": "drySalt",
+    "say": "Dissolved salt remains behind as white crystals after the water changes to vapour."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "saltDry",
+   "ask": "What dissolved gas is in the book's sparkling-water example?",
+   "choices": {
+    "fa": "Nitrogen only",
+    "fb": "Carbon dioxide",
+    "fc": "Solid salt"
+   },
+   "right": "fb",
+   "wrong": {
+    "fa": "The binder's carbonated sparkling-water example contains dissolved carbon dioxide gas.",
+    "fc": "Solid salt is a solid solute that leaves crystals; carbonated water holds dissolved carbon dioxide gas."
+   },
+   "then": {
+    "do": "releaseGas",
+    "say": "Carbonated sparkling water contains dissolved carbon dioxide gas, which escapes into the air leaving no solid residue."
+   }
+  }
+ ],
+ "later": {
+  "ask": "What is evaporation?",
+  "say": "What is evaporation?",
+  "choices": {
+   "a": "Gas becoming solid",
+   "b": "Liquid water becoming water vapour",
+   "c": "Food becoming nutrients"
+  },
+  "right": "b",
+  "answer": [["Liquid water becoming water vapour", "Meaning of evaporation"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 9-2, pp. 60–63, exercises 118–120"
+ }
+}

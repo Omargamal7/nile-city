@@ -1,0 +1,114 @@
+{
+ "order": 316,
+ "subject": "sc",
+ "title": "Food-chain arrows",
+ "label": "Food-chain arrows",
+ "source": "Grade 6 Science School Binder (B02), Lesson 7-1, pp. 50–51, exercises 109–110",
+ "listen": "An arrow in a food chain points from the food toward the organism eating it, showing energy transfer from producer to consumers.",
+ "asks": {
+  "guess": "His guess on whether a food-chain arrow points toward food or eater",
+  "use": "Identifying the producer in leaves -> caterpillar -> bird",
+  "fresh": "Meaning of the arrow from grasshopper to frog in wheat -> grasshopper -> frog"
+ },
+ "names": {
+  "food": "Toward the food",
+  "eater": "Toward the eater",
+  "a": "Bird",
+  "b": "Leaves (plant)",
+  "c": "Caterpillar",
+  "fa": "Frog gets energy by eating the grasshopper",
+  "fb": "Grasshopper eats the frog",
+  "fc": "They are the same animal"
+ },
+ "games": [
+  {
+   "game": "wild-nile",
+   "items": ["g6t1-g6sc16-1", "g6t1-g6sc16-2", "g6t1-g6sc16-3", "g6t1-g6sc16-4", "g6t1-g6sc16-5"],
+   "label": "Food-chain arrows"
+  }
+ ],
+ "scene": "food-energy-arrows",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "mystery",
+   "ask": "Does the arrow in a food chain point toward the food or toward the eater?",
+   "choices": {
+    "food": "Toward the food",
+    "eater": "Toward the eater"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "show",
+   "do": "showArrows",
+   "say": "All living organisms need energy. Producers such as green plants make their own food using light. Herbivores eat plants as primary consumers, and a carnivore eating a primary consumer is a secondary consumer in that chain."
+  },
+  {
+   "name": "worked",
+   "tap": {"thing": "energy", "ask": "Tap the energy token to move food energy along the arrows."},
+   "do": "passEnergy",
+   "say": "An arrow represents energy moving from food to the organism eating it: grass to grasshopper to frog to snake to eagle. In grass to grasshopper to frog, the frog receives energy by eating the grasshopper."
+  },
+  {
+   "name": "go1",
+   "do": "topLink",
+   "say": "The eagle is the top or apex predator in this pictured chain. Organisms depend on one another, so a missing link can affect others in the chain.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "set": {"chain": "leaves3"},
+   "at": "arrows",
+   "ask": "In a pictured chain of leaves → caterpillar → bird, which is its producer?",
+   "choices": {
+    "a": "Bird",
+    "b": "Leaves (plant)",
+    "c": "Caterpillar"
+   },
+   "right": "b",
+   "wrong": {
+    "a": "The bird eats the caterpillar in this chain, so it is a consumer rather than the producer.",
+    "c": "The caterpillar eats leaves as a primary consumer; green plant leaves make food using light."
+   },
+   "then": {
+    "do": "passEnergy",
+    "say": "Leaves come from a green plant producer that makes its own food using light."
+   }
+  },
+  {
+   "name": "fresh",
+   "set": {"chain": "wheat3"},
+   "at": "mystery",
+   "ask": "In wheat → grasshopper → frog, the arrow from grasshopper to frog means:",
+   "choices": {
+    "fa": "Frog gets energy by eating the grasshopper",
+    "fb": "Grasshopper eats the frog",
+    "fc": "They are the same animal"
+   },
+   "right": "fa",
+   "wrong": {
+    "fb": "A food-chain arrow points from the food toward the eater, not backward from eater to food.",
+    "fc": "Grasshoppers and frogs are different organisms at primary and secondary consumer levels in this chain."
+   },
+   "oops": {"fb": "oopsBack"},
+   "then": {
+    "do": "showArrows",
+    "say": "The arrow points from grasshopper to frog because energy moves to the frog when it eats the grasshopper."
+   }
+  }
+ ],
+ "later": {
+  "ask": "In the school grasshopper/frog/snake/eagle chain, the apex predator shown is:",
+  "say": "In the school grass, grasshopper, frog, snake and eagle chain, which organism is the apex predator shown?",
+  "choices": {
+   "a": "Grass",
+   "b": "Frog",
+   "c": "Eagle"
+  },
+  "right": "c",
+  "answer": [["Eagle", "Apex predator"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 7-1, pp. 50–51, exercises 109–110"
+ }
+}

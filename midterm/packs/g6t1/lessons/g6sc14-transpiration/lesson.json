@@ -1,0 +1,111 @@
+{
+ "order": 314,
+ "subject": "sc",
+ "title": "Transpiration",
+ "label": "Transpiration",
+ "source": "Grade 6 Science School Binder (B02), Lesson 6-1, pp. 43–44, exercises 106–107",
+ "listen": "Plants release water vapour through leaf pores called stomata in transpiration; released vapour condenses into droplets inside a clear bag.",
+ "asks": {
+  "guess": "His guess on a clear bag around a leafy plant in sunlight",
+  "use": "Structures through which water vapour mainly escapes",
+  "fresh": "Name of water-vapour release from plants"
+ },
+ "names": {
+  "drops": "Water droplets collect inside the bag",
+  "dry": "Nothing changes inside the bag",
+  "a": "Stomata",
+  "b": "Villi",
+  "c": "Gills",
+  "fa": "Digestion",
+  "fb": "Transpiration",
+  "fc": "Combustion"
+ },
+ "games": [
+  {
+   "game": "greenhouse-architect",
+   "items": ["g6t1-g6sc14-1", "g6t1-g6sc14-2", "g6t1-g6sc14-3", "g6t1-g6sc14-4"],
+   "label": "Transpiration"
+  }
+ ],
+ "scene": "leaf-bag-vapour",
+ "steps": [
+  {
+   "name": "guess",
+   "at": "start",
+   "ask": "What will a clear bag around a leafy plant look like after time in sunlight?",
+   "choices": {
+    "drops": "Water droplets collect on the bag",
+    "dry": "The inside of the bag stays completely dry"
+   },
+   "free": true,
+   "next": "Let me see"
+  },
+  {
+   "name": "show",
+   "tap": {"thing": "bag", "ask": "Tap the clear bag to trace water moving up and out of the leaves."},
+   "do": "escape",
+   "say": "Roots absorb water, which moves through the stem into leaves. Some water changes to water vapour and escapes into the air: this is transpiration."
+  },
+  {
+   "name": "go1",
+   "do": "zoomPores",
+   "say": "Water vapour escapes mainly through tiny pores called stomata, especially on leaf undersides. Pores can open and close to control water loss, and the binder models daytime opening and nighttime closing."
+  },
+  {
+   "name": "worked",
+   "do": "condense",
+   "say": "Evaporating water helps cool a plant and helps move water and minerals upward. The bag around the leafy plant collects droplets when released water vapour condenses, while the leafless comparison shows none.",
+   "next": "Try it"
+  },
+  {
+   "name": "use",
+   "at": "flowing",
+   "ask": "Through which structures does water vapour mainly escape from leaves?",
+   "choices": {
+    "a": "Stomata",
+    "b": "Villi",
+    "c": "Gills"
+   },
+   "right": "a",
+   "wrong": {
+    "b": "Villi are part of animal digestion, not pores on plant leaves.",
+    "c": "Gills help aquatic animals exchange gases in water; leaves release water vapour through tiny pores called stomata."
+   },
+   "then": {
+    "do": "zoomPores",
+    "say": "Water vapour mainly escapes through tiny leaf pores called stomata."
+   }
+  },
+  {
+   "name": "fresh",
+   "at": "flowing",
+   "ask": "What is the name of water-vapour release from plants?",
+   "choices": {
+    "fa": "Digestion",
+    "fb": "Transpiration",
+    "fc": "Combustion"
+   },
+   "right": "fb",
+   "wrong": {
+    "fa": "Digestion breaks down food in animals; releasing water vapour from leaves is transpiration.",
+    "fc": "Combustion is burning; water leaving plant leaves as water vapour is called transpiration."
+   },
+   "then": {
+    "do": "condense",
+    "say": "Releasing water vapour from plants is called transpiration."
+   }
+  }
+ ],
+ "later": {
+  "ask": "Which can transpiration help do?",
+  "say": "Which can transpiration help do?",
+  "choices": {
+   "a": "Cool the plant",
+   "b": "Stop all water movement",
+   "c": "Turn roots into flowers"
+  },
+  "right": "a",
+  "answer": [["Cool the plant", "Role of transpiration"]],
+  "source": "Grade 6 Science School Binder (B02), Lesson 6-1, pp. 43–44, exercises 106–107"
+ }
+}
