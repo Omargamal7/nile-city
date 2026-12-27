@@ -20,7 +20,7 @@
     return a;
   }
   function poseForAction(actionId) {
-    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet', 'water'].includes(actionId) ? actionId : 'interact';
+    return ['sit', 'rest', 'read', 'tea', 'interact', 'swing', 'swim', 'soak', 'pet', 'water', 'cook'].includes(actionId) ? actionId : 'interact';
   }
   function deepFreeze(value) {
     if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
@@ -138,7 +138,15 @@
     const groundPoint = new THREE.Vector3();
 
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.level !== 'low', alpha: true, powerPreference: 'low-power' });
+      // The actual scene canvas is the only WebGL context we allocate. A failed
+      // renderer is distinct from a later art/state error (the UI explains each).
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.level !== 'low', alpha: true, powerPreference: 'low-power' });
+      } catch (error) {
+        const failure = new Error('My Home renderer could not start WebGL 2');
+        failure.code = 'webgl-unavailable';
+        throw failure;
+      }
       renderer.setPixelRatio(renderDpr);
       if (THREE.SRGBColorSpace && 'outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
       if (THREE.ACESFilmicToneMapping != null && 'toneMapping' in renderer) renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -162,8 +170,18 @@
       updateCamera();
       resize();
     } catch (error) {
+      // Initialization is not a normal close: do not commit a partial avatar or
+      // touch saved state. Release anything already allocated before retry.
+      disposed = true;
+      if (frameHandle) { caf(frameHandle); frameHandle = 0; }
+      for (const record of itemVisuals.values()) disposeItemVisual(record);
+      itemVisuals.clear();
+      if (avatarVisual && typeof avatarVisual.dispose === 'function') safeCall(avatarVisual.dispose.bind(avatarVisual));
+      if (world && typeof world.dispose === 'function') safeCall(world.dispose.bind(world));
       if (renderer && renderer.dispose) safeCall(renderer.dispose.bind(renderer));
-      throw new Error('NileHomeEngine could not initialise WebGL/art: ' + error.message);
+      if (renderer && renderer.forceContextLoss) safeCall(renderer.forceContextLoss.bind(renderer));
+      if (error?.code === 'webgl-unavailable') throw error;
+      throw new Error('NileHomeEngine could not initialise WebGL/art: ' + (error?.message || String(error)));
     }
 
     function emitStatus(code, extra = {}) {
@@ -1128,7 +1146,7 @@
         const a = action.seatApproach, b = action.seatPoint;
         if (action.phase === 'enter') {
           const t=smooth(action.phaseElapsed/ENTER_MS);
-          avatarRoot.position.set(a.x+(b.x-a.x)*t,action.poseY*t,a.z+(b.z-a.z)*t);
+          avatarRoot.position.set(a.x+(b.x-a.x)*t,action.poseY*t+(action.interaction?.entryLift||0)*Math.sin(Math.PI*t),a.z+(b.z-a.z)*t);
         } else if(action.phase==='loop'){
           const pendulum=action.interaction?.pendulum,item=acceptedState.items.find(i=>i.instanceId===action.instanceId);
           if(action.actionId==='swing'&&pendulum&&item){
@@ -1136,11 +1154,17 @@
             const angle=amplitude*Math.sin(t*TAU/2.5);action.swingAngle=angle;
             const pos=Core.itemLocalToWorld(item,{x:0,z:-pendulum.length*Math.sin(angle)});
             avatarRoot.position.set(pos.x,pendulum.pivotY-pendulum.length*Math.cos(angle),pos.z);
+          }else if(action.actionId==='swim'&&action.interaction?.swimMotion&&item&&!quality.reducedMotion){
+            const p=(action.elapsed+dt*1000)/1000*TAU/4.8,mm=action.interaction.swimMotion;
+            const x=mm.x*Math.sin(p),z=mm.z*Math.sin(p*2);action.motionX=x;action.motionZ=z;
+            const v=Core.itemLocalToWorld(item,{x,z});avatarRoot.position.set(v.x,action.poseY,v.z);
+            const tangent=Core.rotateLocal(mm.x*Math.cos(p),2*mm.z*Math.cos(2*p),item.r);
+            setHeading(tangent.x,tangent.z,dt);
           }else avatarRoot.position.set(b.x,action.poseY,b.z);
         } else if(action.phase==='exit'){
           const f=action.exitFrom||{x:b.x,y:action.poseY,z:b.z},t=smooth(action.phaseElapsed/EXIT_MS);
           action.swingAngle=(action.swingExitAngle||0)*(1-t);
-          avatarRoot.position.set(f.x+(a.x-f.x)*t,f.y*(1-t),f.z+(a.z-f.z)*t);
+          avatarRoot.position.set(f.x+(a.x-f.x)*t,f.y*(1-t)+(action.interaction?.entryLift||0)*Math.sin(Math.PI*t),f.z+(a.z-f.z)*t);
         }
       }
       if (action.phase === 'enter' && action.phaseElapsed >= ENTER_MS) {
@@ -1160,7 +1184,7 @@
         return !!result.pending;
       }
       const visual = itemVisuals.get(action.instanceId);
-      if (visual && visual.visual && typeof visual.visual.setState === 'function') safeCall(visual.visual.setState.bind(visual.visual), {id:action.actionId,phase:action.phase,swingAngle:action.swingAngle||0},dt);
+      if (visual && visual.visual && typeof visual.visual.setState === 'function') safeCall(visual.visual.setState.bind(visual.visual), {id:action.actionId,phase:action.phase,swingAngle:action.swingAngle||0,motionX:action.motionX||0,motionZ:action.motionZ||0},dt);
       animateAvatar(dt, 0);
       dirty = true;
       return true;
@@ -1183,6 +1207,7 @@
       if (manual.active) active = tickManual(dt) || active;
       if (path.length) active = tickPath(dt) || active;
       if (activeAction) active = tickAction(dt) || active;
+      if(active&&!quality.reducedMotion)for(const record of itemVisuals.values()){if(record.visual?.ambient&&record.root.visible)safeCall(record.visual.ambient.bind(record.visual),dt);}
       if(cameraAreaMode==='follow'&&(manual.active||path.length))updateCamera();
       if (dirty) render();
       if(manual.active||path.length||activeAction||dirty)requestFrame();else lastFrameTime=0;

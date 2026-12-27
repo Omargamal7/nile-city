@@ -4,23 +4,21 @@
   "title": "Read a story with clues",
   "label": "Paper 2 · Read a story with clues",
   "source": "Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 21, PDF page 24 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 3, PDF page 6; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28; Wonders Fiction Booklet · p. 63, PDF page 66 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 61, PDF page 64; Wonders Fiction Booklet · p. 62, PDF page 65; Wonders Fiction Booklet · p. 63, PDF page 66; Wonders Fiction Booklet · p. 64, PDF page 67 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-story-clues",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "story",
+        "title": "Story clues",
+        "kind": "document",
         "labels": [
-          "Story",
-          "Clue",
-          "Meaning",
-          "Inference"
+          "Read the context"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Use nearby words",
+        "variant": "practice",
+        "start": 25
       },
       "ask": "Let's explore read a story with clues. Which approach would you like?",
       "choices": {
@@ -28,124 +26,263 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-story-clues"
     },
     {
       "name": "show1",
+      "scene": "english-story-clues",
       "set": {
-        "mode": "story",
+        "title": "Context clues",
+        "kind": "document",
         "labels": [
-          "Story",
-          "Clue",
-          "Meaning",
-          "Inference"
+          "Nearby words"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Find the meaning",
+        "variant": "",
+        "start": 25
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "Some questions ask what a word means, or for its antonym. Use the context clues in the sentence."
     },
     {
       "name": "show2",
+      "scene": "english-story-clues",
       "set": {
-        "mode": "story",
+        "title": "The loud thud",
+        "kind": "thud",
         "labels": [
-          "Story",
-          "Clue",
-          "Meaning",
-          "Inference"
+          "Bang"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Sound clue",
+        "variant": "",
+        "start": 25
       },
       "do": "show",
-      "say": "School answers:; Alex's backpack landed with a loud thud on the table. Thud means bang.; An antonym for allies is enemies.; So absorbed was he that he didn't hear the footsteps: absorbed means involved."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: Alex's backpack landed with a loud thud on the table. Thud means bang."
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-story-clues",
+      "set": {
+        "title": "Opposite meanings",
+        "kind": "allies",
+        "labels": [
+          "Allies",
+          "Enemies"
+        ],
+        "tag": "Antonym",
+        "variant": "",
+        "start": 25
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "An antonym for allies is enemies."
+    },
+    {
+      "name": "show2b3",
+      "scene": "english-story-clues",
+      "set": {
+        "title": "Absorbed in a book",
+        "kind": "absorbed",
+        "labels": [
+          "Involved"
+        ],
+        "tag": "Missed the footsteps",
+        "variant": "",
+        "start": 25
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "So absorbed was he that he didn't hear the footsteps: absorbed means involved."
     },
     {
       "name": "show3",
+      "scene": "english-story-clues",
       "set": {
-        "mode": "story",
+        "title": "Figures of speech",
+        "kind": "document",
         "labels": [
-          "Story",
-          "Clue",
-          "Meaning",
-          "Inference"
+          "Word pictures"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Sound and meaning",
+        "variant": "",
+        "start": 25
       },
       "do": "show",
-      "say": "The fiction booklet uses the same figures of speech as the nonfiction booklet: simile, metaphor, personification, hyperbole, alliteration, onomatopoeia, idiom, imagery, oxymoron.; In a story, an idiom is explained by what the character means."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The fiction booklet uses the same figures of speech as the nonfiction booklet: simile, metaphor, personification, hyperbole, alliteration, onomatopoeia, idiom, imagery, oxymoron."
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-story-clues",
+      "set": {
+        "title": "Read an idiom",
+        "kind": "document",
+        "labels": [
+          "Meaning"
+        ],
+        "tag": "Not the literal words",
+        "variant": "",
+        "start": 25
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "In a story, an idiom is explained by what the character means."
     },
     {
       "name": "show4",
+      "scene": "english-story-clues",
       "set": {
-        "mode": "story",
+        "title": "Move with the times",
+        "kind": "car",
         "labels": [
-          "Story",
-          "Clue",
-          "Meaning",
-          "Inference"
+          "Accept new ideas"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Adapt to change",
+        "variant": "",
+        "start": 25
       },
       "do": "show",
-      "say": "School answer: Abraham says We've got to move with the times! It means People should accept and adapt to new ideas and inventions.; In the model exam, Hattie says It's no use crying over spilled milk after a fire. It means: do not be sad about something you cannot change."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answer: Abraham says We've got to move with the times! It means People should accept and adapt to new ideas and inventions."
+    },
+    {
+      "name": "show4b2",
+      "scene": "english-story-clues",
+      "set": {
+        "title": "Spilled milk",
+        "kind": "milk",
+        "labels": [
+          "Cannot change it"
+        ],
+        "tag": "Do not stay sad",
+        "variant": "",
+        "start": 25
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "In the model exam, Hattie says It's no use crying over spilled milk after a fire. It means: do not be sad about something you cannot change."
     },
     {
       "name": "show5",
+      "scene": "english-story-clues",
       "set": {
-        "mode": "story",
+        "title": "On the Porch",
+        "kind": "document",
         "labels": [
-          "Story",
-          "Clue",
-          "Meaning",
-          "Inference"
+          "Reading: 10"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Find evidence",
+        "variant": "",
+        "start": 25
       },
       "do": "show",
-      "say": "The fiction model exam is On the Porch (booklet p. 61 to 64). Reading is out of 10.; Question kinds: the genre, details from a paragraph, a character's personality, idiom meaning, figurative language, cause and effect, and why a character did something."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The fiction model exam is On the Porch (booklet p. 61 to 64). Reading is out of 10."
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-story-clues",
+      "set": {
+        "title": "Read for evidence",
+        "kind": "linefinder",
+        "labels": [
+          "Find clue"
+        ],
+        "tag": "",
+        "variant": "",
+        "start": 25
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Question kinds: the genre, details from a paragraph, a character's personality, idiom meaning, figurative language, cause and effect, and why a character did something."
     },
     {
       "name": "show6",
+      "scene": "english-story-clues",
       "set": {
-        "mode": "story",
+        "title": "Hattie: lines 25–30",
+        "kind": "linefinder",
         "labels": [
-          "Story",
-          "Clue",
-          "Meaning",
-          "Inference"
+          "Find action"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "",
+        "variant": "",
+        "start": 25
       },
       "do": "show",
-      "say": "Example: What do Hattie's actions during the grass fire and after tell you about her personality? (Refer to lines 25 to 30) Go to lines 25 to 30. Find what she did. Then name the trait."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Example: What do Hattie's actions during the grass fire and after tell you about her personality? (Refer to lines 25 to 30)"
+    },
+    {
+      "name": "show6b2",
+      "scene": "english-story-clues",
+      "set": {
+        "title": "Action shows trait",
+        "kind": "linefinder",
+        "labels": [
+          "Name trait"
+        ],
+        "tag": "",
+        "variant": "",
+        "start": 25
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Go to lines 25 to 30. Find what she did. Then name the trait."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "title": "Opposite meanings",
+        "kind": "allies",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Allies",
+          "Enemies"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Antonym",
+        "variant": "practice",
+        "start": 25
       },
       "ask": "Jaguar's allies help him fight. When the insects sting them, those allies run away. — \"Painfully stung, all of Jaguar's allies ran away.\" What is an antonym for allies?",
       "choices": {
@@ -159,22 +296,21 @@
       "then": {
         "do": "show",
         "say": "Allies are helpers, so the opposite is enemies. School answer: d."
-      }
+      },
+      "scene": "english-story-clues"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "title": "Move with the times",
+        "kind": "car",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Accept new ideas"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a story with clues"
+        "tag": "Adapt to change",
+        "variant": "practice",
+        "start": 25
       },
       "ask": "Abraham was suspicious of automobiles. After discovering the engine, he welcomes progress and repeats the phrase. — What does Abraham mean when he says “We’ve got to move with the times!”?",
       "choices": {
@@ -188,7 +324,8 @@
       "then": {
         "do": "show",
         "say": "Abraham repeats Bob’s earlier phrase after his change of mind. The school question asks what Abraham means: accept and adapt to new ideas and inventions."
-      }
+      },
+      "scene": "english-story-clues"
     }
   ],
   "later": {
@@ -215,7 +352,10 @@
         "g6t1-en-p2-e618-1",
         "g6t1-en-p2-e618-2",
         "g6t1-en-p2-e618-3",
-        "g6t1-en-p2-e618-4"
+        "g6t1-en-p2-e618-4",
+        "g6t1-en-p2-e618-simile",
+        "g6t1-en-p2-e618-metaphor",
+        "g6t1-en-p2-e618-onomatopoeia"
       ],
       "label": "Paper 2 · Read a story with clues"
     }

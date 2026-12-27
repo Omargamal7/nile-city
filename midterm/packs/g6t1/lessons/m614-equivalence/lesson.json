@@ -151,22 +151,22 @@
     }
   ],
   "later": {
-    "ask": "Are 2(x+5) and 2x+10 equivalent?",
+    "ask": "Which expression is equivalent to 4(2x−3)+x?",
     "answer": [
       [
-        "Yes",
-        "2(x+5)=2x+10 for every x, not merely one value."
+        "9x−12",
+        "Distribute 4 to both terms: 8x−12+x. Combine like terms to get 9x−12."
       ]
     ],
-    "source": "Our own question based on HW p27,77; CW p81; M p32 A Q2.3, p33 B Q2.5.",
+    "source": "Our own question based on HW p27,77; CW p81; M p32 A Q2.3, p33 B Q2.5. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "Yes",
-      "o1": "Only at x=0",
-      "o2": "No",
-      "o3": "Only when x=5"
+      "a": "9x−3",
+      "b": "8x−12",
+      "c": "9x−12",
+      "d": "9x+12"
     },
-    "right": "o0",
-    "say": "Are 2(x+5) and 2x+10 equivalent?"
+    "right": "c",
+    "say": "Which expression is equivalent to 4(2x−3)+x?"
   },
   "games": [
     {

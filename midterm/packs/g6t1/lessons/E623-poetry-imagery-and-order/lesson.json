@@ -4,23 +4,29 @@
   "title": "Poetry imagery and order",
   "label": "Paper 2 · Poetry imagery and order",
   "source": "Ministry Poetry sheet, school model answers · PDF page 4 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 5 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 6 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-poetry-desk",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "Poetry pictures",
+        "kind": "imagery",
+        "icons": [
+          "flower",
+          "bird"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "labels": [
+          "Little flower",
+          "Little bird"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": "practice"
       },
       "ask": "Let's explore poetry imagery and order. Which approach would you like?",
       "choices": {
@@ -28,141 +34,578 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-poetry-desk"
     },
     {
       "name": "show1",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "A describing word",
+        "kind": "imagery",
+        "icons": [
+          "flower",
+          "bird"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "labels": [
+          "Little flower",
+          "Little bird"
+        ],
+        "words": [],
+        "tag": "Adjective + noun",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "An adjective describes a noun. The poet uses adjectives to describe the things God made."
     },
     {
       "name": "show2",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "Little flower",
+        "kind": "imagery",
+        "icons": [
+          "flower"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "labels": [
+          "Little flower"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers:; little flower; little bird; glowing colors; tiny wings; purple-headed mountain; cold wind; pleasant summer sun; ripe fruits"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: little flower"
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Little bird",
+        "kind": "imagery",
+        "icons": [
+          "bird"
+        ],
+        "labels": [
+          "Little bird"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "little bird"
+    },
+    {
+      "name": "show2b3",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Glowing colors",
+        "kind": "imagery",
+        "icons": [
+          "flower"
+        ],
+        "labels": [
+          "Glowing colors"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "glowing colors"
+    },
+    {
+      "name": "show2b4",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Tiny wings",
+        "kind": "imagery",
+        "icons": [
+          "wings"
+        ],
+        "labels": [
+          "Tiny wings"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "tiny wings"
+    },
+    {
+      "name": "show2b5",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Purple-headed mountain",
+        "kind": "imagery",
+        "icons": [
+          "mountain"
+        ],
+        "labels": [
+          "Purple-headed"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "purple-headed mountain"
+    },
+    {
+      "name": "show2b6",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Cold wind",
+        "kind": "imagery",
+        "icons": [
+          "winter"
+        ],
+        "labels": [
+          "Cold wind"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "cold wind"
+    },
+    {
+      "name": "show2b7",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Pleasant summer sun",
+        "kind": "imagery",
+        "icons": [
+          "summer"
+        ],
+        "labels": [
+          "Pleasant summer sun"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "pleasant summer sun"
+    },
+    {
+      "name": "show2b8",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Ripe fruits",
+        "kind": "imagery",
+        "icons": [
+          "fruit"
+        ],
+        "labels": [
+          "Ripe fruits"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "ripe fruits"
     },
     {
       "name": "show3",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "Pictures in the mind",
+        "kind": "imagery",
+        "icons": [
+          "mountain",
+          "flower"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "labels": [
+          "Mountain",
+          "Flower"
+        ],
+        "words": [],
+        "tag": "Imagery",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "Imagery in a poem creates pictures in the reader's mind.; The adjectives help you see the picture, for example purple-headed mountain and glowing colors."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Imagery in a poem creates pictures in the reader's mind."
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Adjectives make images",
+        "kind": "imagery",
+        "icons": [
+          "mountain",
+          "flower"
+        ],
+        "labels": [
+          "Purple-headed",
+          "Glowing colors"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The adjectives help you see the picture, for example purple-headed mountain and glowing colors."
     },
     {
       "name": "show4",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "Number the lines",
+        "kind": "order",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "All things bright",
+          "All creatures great",
+          "All things wise",
+          "The Lord God"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "variant": ""
       },
       "do": "show",
-      "say": "One question asks you to number the lines of the first two verses in the correct order.; Learn the first two verses by heart so you can do this."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "One question asks you to number the lines of the first two verses in the correct order."
+    },
+    {
+      "name": "show4b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Recall the next verse",
+        "kind": "order",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "Each little flower",
+          "Each little bird",
+          "He made their glowing",
+          "He made their tiny"
+        ],
+        "tag": "",
+        "start": 5,
+        "groups": [],
+        "shuffle": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Learn the first two verses by heart so you can do this."
     },
     {
       "name": "show5",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "School order: 1–4",
+        "kind": "order",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "All things bright",
+          "All creatures great",
+          "All things wise",
+          "The Lord God"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "variant": ""
       },
       "do": "show",
-      "say": "School answer order: 1 All things bright and beautiful, 2 All creatures great and small, 3 All things wise and wonderful, 4 The Lord God made them all, 5 Each little flower that opens, 6 Each little bird that sings, 7 He made their glowing colors, 8 He made their tiny wings."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answer order: 1 All things bright and beautiful, 2 All creatures great and small, 3 All things wise and wonderful, 4 The Lord God made them all,"
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "School order: 5–8",
+        "kind": "order",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "Each little flower",
+          "Each little bird",
+          "He made their glowing",
+          "He made their tiny"
+        ],
+        "tag": "",
+        "start": 5,
+        "groups": [],
+        "shuffle": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "5 Each little flower that opens, 6 Each little bird that sings, 7 He made their glowing colors, 8 He made their tiny wings."
     },
     {
       "name": "show6",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "Find the line",
+        "kind": "verse",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "The purple-headed",
+          "The river running",
+          "The sunset, and",
+          "That brightens up"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "Some questions ask about details in verses 3 and 4. Find the line that answers it."
     },
     {
       "name": "show7",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "tiny wings",
-          "purple-headed",
-          "river",
-          "ripe fruit"
+        "title": "At the mountain base",
+        "kind": "imagery",
+        "icons": [
+          "river"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "labels": [
+          "The river"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers:; What is at the bottom of the mountain? the river; What happens early in the morning? The sun rises and brightens the sky.; What time of year is it? It is summer.; Where are the ripe fruits? in the garden"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: What is at the bottom of the mountain? the river"
+    },
+    {
+      "name": "show7b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Early morning",
+        "kind": "imagery",
+        "icons": [
+          "sunrise"
+        ],
+        "labels": [
+          "Sun rises"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "What happens early in the morning? The sun rises and brightens the sky."
+    },
+    {
+      "name": "show7b3",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Time of year",
+        "kind": "imagery",
+        "icons": [
+          "summer"
+        ],
+        "labels": [
+          "Summer"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "What time of year is it? It is summer."
+    },
+    {
+      "name": "show7b4",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Where are the fruits?",
+        "kind": "imagery",
+        "icons": [
+          "fruit"
+        ],
+        "labels": [
+          "In the garden"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Where are the ripe fruits? in the garden"
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "title": "Find the adjective",
+        "kind": "imagery",
+        "icons": [
+          "mountain"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "labels": [
+          "Purple-headed"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": "practice"
       },
       "ask": "The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky; — Which adjective does the poet use to describe the mountain?",
       "choices": {
@@ -176,22 +619,27 @@
       "then": {
         "do": "show",
         "say": "School answer: purple-headed mountain."
-      }
+      },
+      "scene": "english-poetry-desk"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "title": "Find the adjective",
+        "kind": "imagery",
+        "icons": [
+          "wings"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Poetry imagery and order"
+        "labels": [
+          "Tiny wings"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": "practice"
       },
       "ask": "Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings. — Which adjective does the poet use to describe the wings?",
       "choices": {
@@ -205,7 +653,8 @@
       "then": {
         "do": "show",
         "say": "School answer: tiny wings."
-      }
+      },
+      "scene": "english-poetry-desk"
     }
   ],
   "later": {

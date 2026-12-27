@@ -48,11 +48,14 @@ with sync_playwright() as pw:
    p.wait_for_timeout(60)
   return seen
  steps=['guess','part','whole','side','use'];said=play(False);check('the English lesson: five steps, then done',said==steps+['menu'],said)
+ check('the first completed explanation earns 15 coins',ev('clubBank.coins')==20,ev('clubBank.coins'))
  check('it is finished without a school question, and nothing is due today',ev("!!lessonData('sc02').finished&&!lessonDue('sc02')"))
  said=play(True);check('a wrong tap brings one fresh case',said==steps+['fresh','menu'],said)
+ check('repeating the explanation earns no duplicate coins',ev('clubBank.coins')==20,ev('clubBank.coins'))
  ev("lessonStart('sc02','part')");p.click('#ball');p.wait_for_selector('.pair .pkGo');ev("document.querySelector('.pair [aria-label=Again]').click()")
  check('Again brings the button back',bool(p.wait_for_selector('.pair .pkGo')))
  said=play(True,'sc03');check('another lesson on the same scene, with other words',said==['guess','roll','use','fresh','menu'],said)
+ check('the second completed explanation earns 15 coins',ev('clubBank.coins')==35,ev('clubBank.coins'))
  ev("lessonData('sc02').finished='2020-01-01'");check('the question for another day is due',ev("lessonDue('sc02')"))
  ev("lessonStart('sc02')");p.wait_for_timeout(300);look('learn-day')
  for _ in range(12):
@@ -62,7 +65,7 @@ with sync_playwright() as pw:
  check('and it is done once',ev("!!lessonData('sc02').day.date&&!lessonDue('sc02')"))
  ev("houseOpen('missions')");check('only missions of its games',set(ev("clubBank.missions().map(m=>m.game)"))=={'*','penalty-shootout'});look('missions')
  check('the backup holds the pack',ev("Object.keys(readCode('x\\n'+saveCode()).all.packs).join()")=='sample')
- p.goto(U,timeout=30000);check('the first pack has the same coins',ev('clubBank.coins')==5)
+ p.goto(U,timeout=30000);check('the first pack has the same coins',ev('clubBank.coins')==35,ev('clubBank.coins'))
  check('no lesson, exam or question of the sample there',ev("!shelf().pilots?.sc01&&!shelf().pilots?.sc02&&!revData().marks['sc1-0']&&!clubBank.knows('penalty-shootout','sample-1')&&Object.keys(shelf().packs).join()==='sample'"))
  check('no errors',not errors,errors);b.close()
 # The website with two packs: a link leads from one to the other, each keeps its own files, and both open without internet.

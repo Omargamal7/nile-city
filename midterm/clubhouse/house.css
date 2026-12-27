@@ -127,3 +127,10 @@
 
 /* My Home entry is only rendered when the new engine and art bundle are ready. */
 .hMyHomeEntry{width:100%;margin:.7rem 0;background:#24464a;color:#fff4da}.hMyHomeEntry strong{font-size:1.25rem}
+
+/* A failed 3D renderer must leave a useful, accessible route back to play. */
+.house .hHomeFallback{max-width:490px;margin:clamp(10px,3vh,32px) auto;padding:18px 16px;background:#fffdf7;border:2.5px solid #24464a;border-radius:22px;box-shadow:0 5px 0 #24464a;display:grid;justify-items:center;gap:11px;text-align:center}
+.house .hHomeFallbackBadge{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#dce9de;border:1px solid #9cb7a9;font-size:38px;line-height:1}
+.house .hHomeFallback h2{color:#24464a}.house .hHomeFallback p{font-size:16px;line-height:1.45;max-width:38ch}
+.house .hHomeFallbackSafe{background:#e7f0df;border:1px solid #b9ceb0;padding:8px 10px;border-radius:12px;font-weight:700;color:#24464a}
+.house .hHomeFallbackActions{width:100%;display:grid;gap:8px}.house .hHomeFallbackActions .hBtn{width:100%;min-height:48px}.house .hHomeFallbackActions button:focus-visible{outline:3px solid #267e8b;outline-offset:3px}

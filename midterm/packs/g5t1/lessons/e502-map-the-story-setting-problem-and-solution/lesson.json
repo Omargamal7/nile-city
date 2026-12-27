@@ -11,201 +11,175 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "Character",
-          "A child"
-        ],
-        [
-          "Setting",
-          "At a rainy park"
-        ]
+      "kind": "device",
+      "title": "Story map",
+      "icons": [
+        "person",
+        "school",
+        "box"
       ],
-      "given": 2
+      "labels": [
+        "Who",
+        "Where",
+        "Problem"
+      ],
+      "tag": "Story elements"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Map the story: setting, problem and solution"
-          ],
-          [
-            "Discover",
-            "A child"
-          ]
+        "kind": "device",
+        "title": "Read a story",
+        "icons": [
+          "person",
+          "school"
         ],
-        "given": 1
+        "labels": [
+          "Character",
+          "Where?"
+        ],
+        "tag": "Story clues"
       },
-      "at": "closed",
-      "ask": "Which description might fit “Character”?",
+      "ask": "Which clue tells us who acts in a story?",
       "choices": {
-        "g0": "A child",
-        "g1": "At a rainy park"
+        "a": "The character",
+        "b": "The place"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Character",
-            "A child"
-          ]
+        "kind": "device",
+        "title": "Meet Maddie",
+        "icons": [
+          "person",
+          "pet"
         ],
-        "given": 0
+        "labels": [
+          "Maddie",
+          "Lost pets"
+        ],
+        "tag": "Character"
       },
-      "do": "reveal",
-      "say": "Character: A child."
+      "do": "show",
+      "say": "A character is who acts in the story. Maddie is the main character in the school passage.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the character."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Setting",
-            "At a rainy park"
-          ]
+        "kind": "device",
+        "title": "Maddie’s setting",
+        "icons": [
+          "school",
+          "cloud"
         ],
-        "given": 0
+        "labels": [
+          "New Bern",
+          "Hurricane"
+        ],
+        "tag": "Where and when"
       },
-      "do": "reveal",
-      "say": "Setting: At a rainy park."
+      "do": "show",
+      "say": "A setting tells where and when. Maddie lives in New Bern, North Carolina, during the hurricane and its aftermath.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the setting clues."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Problem",
-            "A lost key"
-          ]
+        "kind": "device",
+        "title": "The problem",
+        "icons": [
+          "dog",
+          "box"
         ],
-        "given": 0
+        "labels": [
+          "Lost pets",
+          "Need food"
+        ],
+        "tag": "The problem"
       },
-      "do": "reveal",
-      "say": "Problem: A lost key."
+      "do": "show",
+      "say": "The problem is what needs to be solved. Many pets were separated from their families after the storm, and their shelter needed food.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the problem."
+      }
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Solution",
-            "Search under the bench"
-          ]
+        "kind": "structure",
+        "title": "Maddie’s plan",
+        "events": [
+          "Makes a poster",
+          "Classmates donate food",
+          "Delivers boxes to shelter"
         ],
-        "given": 0
+        "tag": "The solution",
+        "layout": "time"
       },
-      "do": "reveal",
-      "say": "Solution: Search under the bench."
-    },
-    {
-      "name": "rule1",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "A character is who acts in the story."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "A character is who acts in the story."
-    },
-    {
-      "name": "rule2",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "A setting shows where and when it happens."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "A setting shows where and when it happens."
-    },
-    {
-      "name": "rule3",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "The problem is what must be solved."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "The problem is what must be solved."
-    },
-    {
-      "name": "rule4",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "The solution is how the character makes the problem better."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "The solution is how the character makes the problem better."
+      "do": "show",
+      "say": "Maddie makes a poster, asks classmates for pet food and takes the donations to the shelter. That is how the problem is solved.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the plan in order."
+      }
     },
     {
       "name": "rule5",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Follow the events in order."
-          ]
+        "kind": "structure",
+        "title": "Story events",
+        "events": [
+          "Storm: pets lost",
+          "Food collection",
+          "Shelter receives food"
         ],
-        "given": 0
+        "tag": "Beginning to ending",
+        "layout": "time"
       },
-      "do": "reveal",
-      "say": "Follow the events in order."
+      "do": "show",
+      "say": "Follow the events in order: the storm leaves pets homeless, Maddie gathers donations, then the shelter receives food.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the story order."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "On Monday afternoon, two friends searched the school garden for a lost bag."
-          ],
-          [
-            "Answer",
-            "A school garden, Monday afternoon"
-          ]
+        "kind": "clue",
+        "title": "Find the setting",
+        "context": [
+          "On Monday afternoon",
+          "In the school garden",
+          "Two friends searched."
         ],
-        "given": 1
+        "clueIndex": 1,
+        "tag": "Setting: where and when"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "On Monday afternoon, two friends searched the school garden for a lost bag. — What is the setting?",
       "choices": {
         "o0": "Two friends",
@@ -213,29 +187,28 @@
         "o2": "The lost bag"
       },
       "right": "o1",
-      "wrong": "Setting tells where and when. The friends are characters and the bag is the problem.",
+      "wrong": {
+        "o0": "Two friends are the characters. Setting is where and when they act.",
+        "o2": "The lost bag is the problem, not the place or time."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Setting tells where and when. The friends are characters and the bag is the problem."
+        "do": "show",
+        "say": "The setting is the school garden on Monday afternoon: where and when the action takes place."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A rainy afternoon ruined the picnic. A family moved indoors and ate together."
-          ],
-          [
-            "Answer",
-            "The rain ruined the picnic."
-          ]
+        "kind": "structure",
+        "title": "The picnic",
+        "events": [
+          "Rain ruined the picnic.",
+          "The family ate indoors."
         ],
-        "given": 1
+        "tag": "Problem: rain ruined picnic",
+        "layout": "link"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A rainy afternoon ruined the picnic. A family moved indoors and ate together. — What is the problem?",
       "choices": {
         "o0": "The rain ruined the picnic.",
@@ -243,10 +216,13 @@
         "o2": "It was an afternoon."
       },
       "right": "o0",
-      "wrong": "The problem interrupts the plan; moving indoors is the solution.",
+      "wrong": {
+        "o1": "Eating indoors is the solution, what the family did after the rain.",
+        "o2": "Afternoon tells when the story happens, not the problem."
+      },
       "then": {
-        "do": "reveal",
-        "say": "The problem interrupts the plan; moving indoors is the solution."
+        "do": "show",
+        "say": "The rain ruining the picnic is the problem. Moving indoors is how the family solves it."
       }
     }
   ],

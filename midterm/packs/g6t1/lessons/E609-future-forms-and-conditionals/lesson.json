@@ -4,23 +4,25 @@
   "title": "Future forms and conditionals",
   "label": "Paper 1 · Future forms and conditionals",
   "source": "Grammar and Sentence Structure booklet · p. 31, PDF page 35; Grammar booklet, school model answers (all first term) · p. 31, PDF page 35 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 26, PDF page 30; Grammar booklet, school model answers (all first term) · p. 26, PDF page 30 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 27, PDF page 31; Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-time-choices",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "timeline",
+        "kind": "future",
+        "title": "Looking ahead",
         "labels": [
-          "Condition",
-          "If",
-          "Truth",
-          "Future"
+          "Clouds",
+          "Rain"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "cloud",
+          "cloud"
+        ],
+        "result": "",
+        "variant": ""
       },
       "ask": "Let's explore future forms and conditionals. Which approach would you like?",
       "choices": {
@@ -28,107 +30,406 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-time-choices"
     },
     {
       "name": "show1",
       "set": {
-        "mode": "timeline",
+        "kind": "future",
+        "title": "Decision now",
         "labels": [
-          "Condition",
-          "If",
-          "Truth",
-          "Future"
+          "Rain",
+          "Umbrella"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "cloud",
+          "umbrella"
+        ],
+        "result": "will get",
+        "variant": ""
       },
       "do": "show",
-      "say": "Use will + verb for:; a decision made at the moment: It's raining! I will get an umbrella.; promises, offers, threats: I will call you when I arrive.; predictions: I'm sure you will love this movie.; formal statements: The president will visit the city next week.; Use be going to + verb for:; planned future actions: I'm going to study medicine at university.; predictions based on evidence: Look at those clouds! It's going to rain."
+      "say": "Use will + verb for: a decision made at the moment: It's raining! I will get an umbrella.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b2",
+      "set": {
+        "kind": "future",
+        "title": "A promise",
+        "labels": [
+          "Before",
+          "Call"
+        ],
+        "icons": [
+          "phone",
+          "phone"
+        ],
+        "result": "will call",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "promises, offers, threats: I will call you when I arrive.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b3",
+      "set": {
+        "kind": "tokens",
+        "title": "A prediction",
+        "before": [
+          "You",
+          "…",
+          "love it"
+        ],
+        "after": [
+          "You",
+          "will",
+          "love it"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
+      },
+      "do": "show",
+      "say": "predictions: I'm sure you will love this movie.",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b4",
+      "set": {
+        "kind": "future",
+        "title": "Announced visit",
+        "labels": [
+          "Plan",
+          "Visit"
+        ],
+        "icons": [
+          "calendar",
+          "calendar"
+        ],
+        "result": "will visit",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "formal statements: The president will visit the city next week.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b5",
+      "set": {
+        "kind": "future",
+        "title": "A planned action",
+        "labels": [
+          "Plan",
+          "Study"
+        ],
+        "icons": [
+          "calendar",
+          "book"
+        ],
+        "result": "going to study",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Use be going to + verb for: planned future actions: I'm going to study medicine at university.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b6",
+      "set": {
+        "kind": "future",
+        "title": "Visible evidence",
+        "labels": [
+          "Clouds",
+          "Rain"
+        ],
+        "icons": [
+          "cloud",
+          "cloud"
+        ],
+        "result": "going to rain",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "predictions based on evidence: Look at those clouds! It's going to rain.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "timeline",
+        "kind": "condition",
+        "title": "A general truth",
         "labels": [
-          "Condition",
-          "If",
-          "Truth",
-          "Future"
+          "Heat",
+          "Melts"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "ice",
+          "ice"
+        ],
+        "result": "If… present",
+        "variant": ""
       },
       "do": "show",
-      "say": "Type 0 is for general truths and scientific facts.; Form: If + present simple, present simple.; If the sentence starts with the result, do not add a comma between the two parts."
+      "say": "Type 0 is for general truths and scientific facts. Form: If + present simple, present simple.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b2",
+      "set": {
+        "kind": "tokens",
+        "title": "Result first",
+        "before": [
+          "If",
+          "cause",
+          ",",
+          "result"
+        ],
+        "after": [
+          "Result",
+          "if",
+          "cause"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
+      },
+      "do": "show",
+      "say": "If the sentence starts with the result, do not add a comma between the two parts.",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show3",
       "set": {
-        "mode": "timeline",
+        "kind": "condition",
+        "title": "Heat and water",
         "labels": [
-          "Condition",
-          "If",
-          "Truth",
-          "Future"
+          "Heat",
+          "Boils"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "water",
+          "water"
+        ],
+        "result": "If… boils",
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: If you heat water, it boils.; School answers: If you mix red and blue, you get purple. If you heat ice, it melts."
+      "say": "From the booklet: If you heat water, it boils.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b2",
+      "set": {
+        "kind": "condition",
+        "title": "Mix two colours",
+        "labels": [
+          "Red + blue",
+          "Purple"
+        ],
+        "icons": [
+          "colors",
+          "colors"
+        ],
+        "result": "If… get purple",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "School answers: If you mix red and blue, you get purple.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b3",
+      "set": {
+        "kind": "condition",
+        "title": "Warm the ice",
+        "labels": [
+          "Ice",
+          "Water"
+        ],
+        "icons": [
+          "ice",
+          "ice"
+        ],
+        "result": "If… melts",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "If you heat ice, it melts.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show4",
       "set": {
-        "mode": "timeline",
+        "kind": "condition",
+        "title": "Possible future",
         "labels": [
-          "Condition",
-          "If",
-          "Truth",
-          "Future"
+          "Study",
+          "Pass"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "book",
+          "exam"
+        ],
+        "result": "If… will pass",
+        "variant": ""
       },
       "do": "show",
-      "say": "Type 1 is for something that can happen in the future if a condition is met.; Form: If + present simple, will + verb.; If the sentence starts with the result, do not add a comma: You will pass the exam if you study hard."
+      "say": "Type 1 is for something that can happen in the future if a condition is met. Form: If + present simple, will + verb.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show4b2",
+      "set": {
+        "kind": "tokens",
+        "title": "Result first",
+        "before": [
+          "If",
+          "you study",
+          ",",
+          "…"
+        ],
+        "after": [
+          "You",
+          "will pass",
+          "if",
+          "you study"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
+      },
+      "do": "show",
+      "say": "If the sentence starts with the result, do not add a comma: You will pass the exam if you study hard.",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show5",
       "set": {
-        "mode": "timeline",
+        "kind": "condition",
+        "title": "Study then exam",
         "labels": [
-          "Condition",
-          "If",
-          "Truth",
-          "Future"
+          "Study",
+          "Pass"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "book",
+          "exam"
+        ],
+        "result": "will pass",
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: If you study hard, you will pass the exam.; School answer: If she goes to work late, she won't attend the meeting."
+      "say": "From the booklet: If you study hard, you will pass the exam.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b2",
+      "set": {
+        "kind": "condition",
+        "title": "Late arrival",
+        "labels": [
+          "Late",
+          "Miss it"
+        ],
+        "icons": [
+          "bus",
+          "calendar"
+        ],
+        "result": "won’t attend",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "School answer: If she goes to work late, she won't attend the meeting.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "kind": "future",
+        "title": "Look at the sky",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Clouds",
+          "Rain"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "cloud",
+          "cloud"
+        ],
+        "result": "going to rain",
+        "variant": "practice"
       },
       "ask": "Look at those clouds! It ___ rain soon. — Choose the school’s future form for a prediction based on visible evidence.",
       "choices": {
@@ -142,22 +443,25 @@
       "then": {
         "do": "show",
         "say": "The clouds are visible evidence, so the school rule uses be going to."
-      }
+      },
+      "scene": "english-time-choices"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "kind": "condition",
+        "title": "Mix the colours",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "Red + blue",
+          "Purple"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Future forms and conditionals"
+        "icons": [
+          "colors",
+          "colors"
+        ],
+        "result": "mix → get",
+        "variant": "practice"
       },
       "ask": "If you ___ red and blue, you ___ purple. — Choose the zero conditional for a general fact.",
       "choices": {
@@ -171,7 +475,8 @@
       "then": {
         "do": "show",
         "say": "Zero conditional describes general truths using present simple in both clauses."
-      }
+      },
+      "scene": "english-time-choices"
     }
   ],
   "later": {

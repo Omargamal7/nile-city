@@ -7,17 +7,17 @@
     "1": {
       "nameEn": "Explore",
       "nameAr": "",
-      "count": 13
+      "count": 16
     },
     "2": {
       "nameEn": "Practice",
       "nameAr": "",
-      "count": 11
+      "count": 17
     },
     "3": {
       "nameEn": "Challenge",
       "nameAr": "",
-      "count": 12
+      "count": 17
     }
   },
   "items": [
@@ -109,7 +109,18 @@
       "lesson": "E602",
       "visual": {
         "mode": "comprehend",
-        "context": "Bethune was born in 1875, attended school, then opened her own school in Florida. By 1923 it had become a college."
+        "context": "Bethune was born in 1875, attended school, then opened her own school in Florida. By 1923 it had become a college.",
+        "clue": {
+          "ask": "Tap the earliest date in Bethune's life sequence.",
+          "options": [
+            "1875",
+            "Florida",
+            "1923"
+          ],
+          "answer": 0,
+          "why": "Dates in increasing time order help identify chronology."
+        },
+        "evidence": "1875"
       }
     },
     {
@@ -132,7 +143,18 @@
       "lesson": "E602",
       "visual": {
         "mode": "comprehend",
-        "context": "The passage calls Bethune a successful educator and among the most prominent leaders of her time."
+        "context": "The passage calls Bethune a successful educator and among the most prominent leaders of her time.",
+        "clue": {
+          "ask": "Tap the evaluative words that show admiration.",
+          "options": [
+            "The passage calls Bethune",
+            "a successful educator and among the most prominent leaders",
+            "of her time"
+          ],
+          "answer": 1,
+          "why": "Successful and prominent express the writer's admiration."
+        },
+        "evidence": "a successful educator and among the most prominent leaders"
       }
     },
     {
@@ -177,7 +199,17 @@
       "lesson": "E603",
       "visual": {
         "mode": "vocab",
-        "context": "\"Clemente was a powerhouse. He was a hard hitter...\" What does powerhouse mean here?"
+        "context": "\"Clemente was a powerhouse. He was a hard hitter...\" What does powerhouse mean here?",
+        "clue": {
+          "ask": "Tap the words that explain why Clemente is called a powerhouse.",
+          "options": [
+            "Clemente was a powerhouse",
+            "hard hitter"
+          ],
+          "answer": 1,
+          "why": "A hard hitter needs strength; the context explains powerhouse."
+        },
+        "evidence": "hard hitter"
       }
     },
     {
@@ -223,7 +255,18 @@
       "lesson": "E603",
       "visual": {
         "mode": "vocab",
-        "context": "\"Humidity is the amount of water in the air. The air always has water in it, even though we cannot always see it.\" What does humidity most likely mean?"
+        "context": "\"Humidity is the amount of water in the air. The air always has water in it, even though we cannot always see it.\" What does humidity most likely mean?",
+        "clue": {
+          "ask": "Tap the exact definition of humidity.",
+          "options": [
+            "the amount of water in the air",
+            "always has water in it",
+            "cannot always see it"
+          ],
+          "answer": 0,
+          "why": "The first phrase directly defines humidity."
+        },
+        "evidence": "the amount of water in the air"
       }
     },
     {
@@ -246,7 +289,18 @@
       "lesson": "E604",
       "visual": {
         "mode": "comprehend",
-        "context": "The wind whispered secrets through the trees."
+        "context": "The wind whispered secrets through the trees.",
+        "clue": {
+          "ask": "Tap the human action assigned to the wind.",
+          "options": [
+            "The wind",
+            "whispered secrets",
+            "through the trees"
+          ],
+          "answer": 1,
+          "why": "Whispering secrets is an action associated with people."
+        },
+        "evidence": "whispered secrets"
       }
     },
     {
@@ -334,7 +388,17 @@
       "lesson": "E616",
       "visual": {
         "mode": "comprehend",
-        "context": "Tiny Cricket and the insects defeat Jaguar after he underestimates them."
+        "context": "Tiny Cricket and the insects defeat Jaguar after he underestimates them.",
+        "clue": {
+          "ask": "Tap the event that shows a small character can overcome a powerful rival.",
+          "options": [
+            "Tiny Cricket and the insects defeat Jaguar",
+            "after he underestimates them"
+          ],
+          "answer": 0,
+          "why": "Small creatures defeating Jaguar supplies evidence for the folktale's lesson."
+        },
+        "evidence": "Tiny Cricket and the insects defeat Jaguar"
       }
     },
     {
@@ -356,7 +420,18 @@
       "lesson": "E616",
       "visual": {
         "mode": "comprehend",
-        "context": "The made-up characters Bob and his uncle debate an automobile in 1915, when cars are new to their town."
+        "context": "The made-up characters Bob and his uncle debate an automobile in 1915, when cars are new to their town.",
+        "clue": {
+          "ask": "Tap the date and object that establish the historical setting.",
+          "options": [
+            "The made-up characters Bob and his uncle",
+            "an automobile in 1915",
+            "cars are new to their town"
+          ],
+          "answer": 1,
+          "why": "The automobile and year anchor the invented story in a real historical period."
+        },
+        "evidence": "an automobile in 1915"
       }
     },
     {
@@ -402,7 +477,18 @@
       "lesson": "E616",
       "visual": {
         "mode": "comprehend",
-        "context": "Cricket chirps despite Jaguar's repeated threats. Jaguar declares war; afterwards the insects fight and defeat him."
+        "context": "Cricket chirps despite Jaguar's repeated threats. Jaguar declares war; afterwards the insects fight and defeat him.",
+        "clue": {
+          "ask": "Tap the turning-point event in the plot.",
+          "options": [
+            "Cricket chirps despite Jaguar's repeated threats",
+            "Jaguar declares war",
+            "afterwards the insects fight and defeat him"
+          ],
+          "answer": 1,
+          "why": "The declaration of war raises the conflict to its peak."
+        },
+        "evidence": "Jaguar declares war"
       }
     },
     {
@@ -490,7 +576,18 @@
       "lesson": "E618",
       "visual": {
         "mode": "vocab",
-        "context": "Jaguar's allies help him fight. When the insects sting them, those allies run away."
+        "context": "Jaguar's allies help him fight. When the insects sting them, those allies run away.",
+        "clue": {
+          "ask": "Tap the clue that explains what allies do.",
+          "options": [
+            "help him fight",
+            "When the insects sting them",
+            "run away"
+          ],
+          "answer": 0,
+          "why": "Allies help someone, so their opposite is enemies."
+        },
+        "evidence": "help him fight"
       }
     },
     {
@@ -513,7 +610,18 @@
       "lesson": "E618",
       "visual": {
         "mode": "vocab",
-        "context": "Abraham was suspicious of automobiles. After discovering the engine, he welcomes progress and repeats the phrase."
+        "context": "Abraham was suspicious of automobiles. After discovering the engine, he welcomes progress and repeats the phrase.",
+        "clue": {
+          "ask": "Tap the words showing Abraham's changed view.",
+          "options": [
+            "Abraham was suspicious of automobiles",
+            "After discovering the engine",
+            "he welcomes progress and repeats the phrase"
+          ],
+          "answer": 2,
+          "why": "Welcoming progress shows he has adapted to a new idea."
+        },
+        "evidence": "he welcomes progress and repeats the phrase"
       }
     },
     {
@@ -536,7 +644,18 @@
       "lesson": "E618",
       "visual": {
         "mode": "vocab",
-        "context": "After their house burns down, Hattie comforts Edward. Instead of staying upset, she plans and helps build a bigger house."
+        "context": "After their house burns down, Hattie comforts Edward. Instead of staying upset, she plans and helps build a bigger house.",
+        "clue": {
+          "ask": "Tap what Hattie does instead of regretting the loss.",
+          "options": [
+            "their house burns down",
+            "Hattie comforts Edward",
+            "she plans and helps build a bigger house"
+          ],
+          "answer": 2,
+          "why": "Planning a new house shows she acts rather than dwelling on the loss."
+        },
+        "evidence": "she plans and helps build a bigger house"
       }
     },
     {
@@ -559,7 +678,18 @@
       "lesson": "E618",
       "visual": {
         "mode": "vocab",
-        "context": "Hattie remembers the life she shared with Edward. The writer says these memories greeted her."
+        "context": "Hattie remembers the life she shared with Edward. The writer says these memories greeted her.",
+        "clue": {
+          "ask": "Tap the phrase that describes memories as if they were human.",
+          "options": [
+            "Hattie remembers",
+            "the life she shared with Edward",
+            "memories greeted her"
+          ],
+          "answer": 2,
+          "why": "Greeted is a human action given to memories."
+        },
+        "evidence": "memories greeted her"
       }
     },
     {
@@ -669,7 +799,18 @@
       "lesson": "E623",
       "visual": {
         "mode": "comprehend",
-        "context": "The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky;"
+        "context": "The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky;",
+        "clue": {
+          "ask": "Tap the line containing the mountain's description.",
+          "options": [
+            "The purple-headed mountain",
+            "The river running by",
+            "The sunset, and the morning"
+          ],
+          "answer": 0,
+          "why": "Purple-headed describes the mountain."
+        },
+        "evidence": "The purple-headed mountain"
       }
     },
     {
@@ -692,7 +833,18 @@
       "lesson": "E623",
       "visual": {
         "mode": "comprehend",
-        "context": "Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings."
+        "context": "Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings.",
+        "clue": {
+          "ask": "Tap the phrase describing the wings.",
+          "options": [
+            "little flower",
+            "glowing colors",
+            "tiny wings"
+          ],
+          "answer": 2,
+          "why": "Tiny modifies wings."
+        },
+        "evidence": "tiny wings"
       }
     },
     {
@@ -889,7 +1041,18 @@
       "lesson": "E603",
       "visual": {
         "mode": "comprehend",
-        "context": "People spread out over the field. They did not stand close together."
+        "context": "People spread out over the field. They did not stand close together.",
+        "clue": {
+          "ask": "Tap the explanation of spread out.",
+          "options": [
+            "People",
+            "over the field",
+            "They did not stand close together"
+          ],
+          "answer": 2,
+          "why": "Not standing close together explains what spread out means."
+        },
+        "evidence": "They did not stand close together"
       }
     },
     {
@@ -955,7 +1118,17 @@
       "lesson": "E604",
       "visual": {
         "mode": "comprehend",
-        "context": "I have told you a million times."
+        "context": "I have told you a million times.",
+        "clue": {
+          "ask": "Tap the exaggerated phrase.",
+          "options": [
+            "I have told you",
+            "a million times"
+          ],
+          "answer": 1,
+          "why": "A million is not a literal count; it exaggerates."
+        },
+        "evidence": "a million times"
       }
     },
     {
@@ -1044,6 +1217,141 @@
       "visual": {
         "mode": "comprehend",
         "context": "Choose a phrase that joins apparently opposite meanings."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e601-narrative",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which nonfiction genre best fits this account?",
+      "promptEn": "Which nonfiction genre best fits this account?",
+      "options": [
+        "biography",
+        "expository text",
+        "narrative nonfiction",
+        "autobiography"
+      ],
+      "answer": 2,
+      "hint": "Narrative nonfiction tells a true experience as a narrative while giving factual information. A biography instead centers on a person's life and achievements.",
+      "sourceLabel": "Begoodboy Grade 6 English / B07-nonfiction-booklet.pdf, printed p.2 / PDF p.5 — school definition; original derived practice scenario, not a school exam question or posted school key.",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E601",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A visitor recounts her real trip to a nature reserve, telling true events in story order and explaining what she saw.",
+        "clue": {
+          "ask": "Tap the words that show this is a real experience told as a story.",
+          "options": [
+            "A visitor",
+            "telling true events in story order",
+            "explaining what she saw"
+          ],
+          "answer": 1,
+          "why": "True events told in story order identify a factual narrative."
+        },
+        "evidence": "telling true events in story order"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-simile",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which figure of speech is used?",
+      "promptEn": "Which figure of speech is used?",
+      "options": [
+        "metaphor",
+        "simile",
+        "onomatopoeia",
+        "personification"
+      ],
+      "answer": 1,
+      "hint": "As bright as the sun compares her smile with the sun using as, so it is a simile.",
+      "sourceLabel": "Begoodboy Grade 6 English / B03-fiction-booklet.pdf, printed p.3 / PDF p.6 — exact school booklet example and definition; derived recognition practice, not an official exam question.",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Her smile was as bright as the sun.",
+        "clue": {
+          "ask": "Tap the words that make the comparison.",
+          "options": [
+            "Her smile",
+            "as bright as the sun"
+          ],
+          "answer": 1,
+          "why": "As introduces the comparison."
+        },
+        "evidence": "as bright as the sun"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-metaphor",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which figure of speech is used?",
+      "promptEn": "Which figure of speech is used?",
+      "options": [
+        "personification",
+        "simile",
+        "metaphor",
+        "onomatopoeia"
+      ],
+      "answer": 2,
+      "hint": "The classroom is described as a zoo without like or as: a metaphor suggesting noisy, unruly activity.",
+      "sourceLabel": "Begoodboy Grade 6 English / B03-fiction-booklet.pdf, printed p.3 / PDF p.6 — exact school booklet example and definition; derived recognition practice, not an official exam question.",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The classroom was a zoo after the teacher left.",
+        "clue": {
+          "ask": "Tap the words that say one thing is another.",
+          "options": [
+            "The classroom",
+            "was a zoo",
+            "after the teacher left"
+          ],
+          "answer": 1,
+          "why": "Was a zoo gives the classroom another identity, rather than using like or as."
+        },
+        "evidence": "was a zoo"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-onomatopoeia",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which figure of speech is used?",
+      "promptEn": "Which figure of speech is used?",
+      "options": [
+        "simile",
+        "onomatopoeia",
+        "idiom",
+        "metaphor"
+      ],
+      "answer": 1,
+      "hint": "Ticked imitates the sound of a clock, so it is onomatopoeia.",
+      "sourceLabel": "Begoodboy Grade 6 English / B03-fiction-booklet.pdf, printed p.3 / PDF p.6 — exact school booklet example and definition; derived recognition practice, not an official exam question.",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The clock ticked steadily on the wall.",
+        "clue": {
+          "ask": "Tap the word that imitates a sound.",
+          "options": [
+            "clock",
+            "ticked",
+            "wall"
+          ],
+          "answer": 1,
+          "why": "Ticked echoes a clock's ticking sound."
+        },
+        "evidence": "ticked"
       }
     }
   ],

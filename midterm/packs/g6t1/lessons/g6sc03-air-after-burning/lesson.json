@@ -49,7 +49,7 @@
     },
     {
       "name": "try",
-      "at": "lime_milky",
+      "at": "lime_clear",
       "ask": "Which change is expected during candle combustion?",
       "choices": {
         "a": "Oxygen rises, CO₂ falls",
@@ -61,7 +61,7 @@
     },
     {
       "name": "fresh",
-      "at": "lime_milky",
+      "at": "lime_clear",
       "ask": "Which test result indicates carbon dioxide in the described experiment?",
       "choices": {
         "a": "Limewater becomes milky",
@@ -73,21 +73,21 @@
     }
   ],
   "later": {
-    "ask": "Which book example makes electricity using sunlight directly rather than combustion?",
-    "say": "Which book example makes electricity using sunlight directly rather than combustion?",
+    "ask": "Two model lights give the same light output: one uses a solar panel in sunlight and the other uses a simulated gas-burning generator. Which uses oxygen in combustion while it operates?",
+    "say": "Two model lights give the same light output: one uses a solar panel in sunlight and the other uses a simulated gas-burning generator. Which uses oxygen in combustion while it operates?",
     "answer": [
       [
-        "Benban solar plant.",
-        "Solar example"
+        "The gas-burning generator only",
+        "The simulated gas-burning generator uses combustion, which consumes oxygen; a solar panel changes sunlight into electricity directly."
       ]
     ],
-    "source": "B02 physical pp7-12 exercises 78-81; originally written school-aligned practice",
+    "source": "B02 physical pp7-12 exercises 78-81; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Bellows",
-      "b": "Benban solar plant",
-      "c": "Candle"
+      "a": "The solar panel only",
+      "b": "Both must burn fuel",
+      "c": "The gas-burning generator only"
     },
-    "right": "b"
+    "right": "c"
   },
   "games": [
     {

@@ -34,12 +34,36 @@
     },
     {
       "name": "explain",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "filter"
+      },
       "tap": {
         "thing": "kidney",
         "ask": "Tap the kidneys to watch how wastes are filtered."
       },
-      "do": "filter_blood",
-      "say": "As cells work, waste substances build up. Excretion removes metabolic wastes. The kidneys, two bean-shaped organs toward the back, filter blood, removing wastes such as urea and extra water and salts while helping maintain water and salt balance. Cleaned blood returns to the body's circulation. The kidneys make urine; the two ureters carry urine to the bladder, where it is stored. The urethra carries it out of the body. Carbon dioxide is another excreted waste but leaves through the lungs, not in the same urine pathway. Worked: Urine travels down a ureter from the kidney to the bladder. The bladder stores it but does not produce it.",
+      "do": "focus",
+      "say": "Cells produce wastes as they work. Excretion removes metabolic wastes. The two bean-shaped kidneys toward the back filter blood, removing wastes such as urea and extra water and salts. They help maintain water and salt balance. Cleaned blood returns to the body’s circulation.",
+      "next": "Follow the urine"
+    },
+    {
+      "name": "urinePath",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "urine"
+      },
+      "do": "focus",
+      "say": "The kidneys make urine; the two ureters carry urine to the bladder, where it is stored. The urethra carries it out of the body. Worked: Urine travels down a ureter from the kidney to the bladder. The bladder stores it but does not produce it.",
+      "next": "Another waste"
+    },
+    {
+      "name": "co2Exit",
+      "scene": "g6sc-focused-body",
+      "set": {
+        "mode": "co2"
+      },
+      "do": "focus",
+      "say": "Carbon dioxide is another excreted waste but leaves through the lungs, not in the same urine pathway.",
       "next": "Try one"
     },
     {
@@ -68,21 +92,21 @@
     }
   ],
   "later": {
-    "ask": "Which route removes carbon dioxide from the body?",
-    "say": "Which route removes carbon dioxide from the body?",
+    "ask": "In a virtual urinary-system model, urine has just left a kidney. Which route takes it out of the body in the correct order?",
+    "say": "In a virtual urinary-system model, urine has just left a kidney. Which route takes it out of the body in the correct order?",
     "answer": [
       [
-        "Lungs.",
-        "CO₂ exit route"
+        "Ureter, bladder, urethra",
+        "A ureter carries urine from the kidney to the bladder, where it is stored; the urethra carries it out."
       ]
     ],
-    "source": "B02 physical pp31-32 exercises 96-97; originally written school-aligned practice",
+    "source": "B02 physical pp31-32 exercises 96-97; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Lungs",
-      "b": "Ureter",
-      "c": "Rectum"
+      "a": "Bladder, ureter, kidney",
+      "b": "Ureter, bladder, urethra",
+      "c": "Urethra, lung, bladder"
     },
-    "right": "a"
+    "right": "b"
   },
   "games": [
     {

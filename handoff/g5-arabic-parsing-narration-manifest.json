@@ -1,0 +1,1576 @@
+{
+  "source_commit": "55b6a105c23a04b16c3859f01ccd9b98b2ca97f0",
+  "native_approval": "Owner heard all 21 unique exact ClArTTS snippets and replied all correct; root verified reply. Exact native MP3 hashes reused, no Arabic rerender.",
+  "model_provenance": {
+    "arabic": "ClArTTS authors/MBZUAI CC BY 4.0, downloaded exact model SHA256 51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
+    "english": "Kristin public-domain model SHA256 5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+    "arabic_attribution": "ClArTTS authors / MBZUAI, ClArTTS dataset CC BY 4.0 (https://www.clartts.com/ ; https://huggingface.co/datasets/MBZUAI/ClArTTS), Piper Voices ar_JO-clartts-medium https://huggingface.co/rhasspy/piper-voices/tree/main/ar/ar_JO/clartts/medium (official weights pinned).",
+    "english_attribution": "Kristin model trainer Bryce Beattie public-domain model (https://brycebeattie.com/files/tts/ ; https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium)."
+  },
+  "entries": [
+    {
+      "key": "en-pilot-ar11Guess",
+      "source_text": "This sentence means the two boys write the lesson. What is the first word?",
+      "source_sha256": "7c2898494e0ec22dcfd5c182755933e9992b968438417359f3585177ca082b03",
+      "kind": "en",
+      "sha256": "849b1e5cd08e6545dab056e14a5794f02efbba7c16ed8f90a757dcd2dd5e5b33",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "849b1e5cd08e6545dab056e14a5794f02efbba7c16ed8f90a757dcd2dd5e5b33"
+        }
+      ],
+      "duration_sec": 6.0693,
+      "peak_dbfs": -0.13,
+      "rms_dbfs": -18.45,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 30920
+    },
+    {
+      "key": "en-pilot-ar11Show",
+      "source_text": "Move the action to the start. Before the explicit noun subject, write يكتب, not يكتبان. The two boys are still two.",
+      "source_sha256": "adb07acc00971b5ea3618a413f26f7afb2c3aebd7f2a53450e710de36c3b1a37",
+      "kind": "mixed",
+      "sha256": "53c4da1c6f414f2c9895fe9ed4da53a4dfb8c3dc33549d612d6baf046e709394",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "Move the action to the start. Before the explicit noun subject, write ",
+          "phonemes": [
+            "mˈuːv ðɪʲ ˈakʃən tə ðə stˈɑːt.",
+            "bɪfˌɔː ðɪʲ ɛksplˈɪsɪt nˈaʊn sˈʌbdʒɛkt, ɹˈaɪt"
+          ],
+          "decoded_pcm_sha256": "b94ced6b4506aca5a6d1c3ff9b19b0e506cd14ea3f7903166296b2d5fc6ab550",
+          "start_sample": 1984,
+          "samples": 129604
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "يكتب",
+          "review_id": "01",
+          "sha256": "d4db060da8de69a80a7ed0136eb6153a546852df80483a100c2ae4b213f45d6c",
+          "speech_only": "يَكْتُبُ",
+          "start_sample": 133352,
+          "samples": 29769
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ", not ",
+          "phonemes": [
+            "nˈɒt"
+          ],
+          "decoded_pcm_sha256": "2422a08a88afbd9b8015220541769cdd7ab3bd777a060ab716ff4b0771168aa3",
+          "start_sample": 164885,
+          "samples": 45056
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "يكتبان",
+          "review_id": "02",
+          "sha256": "549f75235ad207b09aa0957f1172d1eb402ff66e1169f2c0ca2c4cafd81be2f1",
+          "speech_only": "يَكْتُبَانِ",
+          "start_sample": 211705,
+          "samples": 33353
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ". The two boys are still two.",
+          "phonemes": [
+            "ðə tˈuː bˈɔɪz ɑː stˈɪl tˈuː."
+          ],
+          "decoded_pcm_sha256": "3e9967d7816143d2a9839e336b42ff7d2af3b1803acf3e50dd5d0490ec08736e",
+          "start_sample": 246822,
+          "samples": 51107
+        }
+      ],
+      "duration_sec": 13.8732,
+      "peak_dbfs": -0.55,
+      "rms_dbfs": -18.92,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 69973
+    },
+    {
+      "key": "en-pilot-ar11ShowTap",
+      "source_text": "Tap the word meaning they write, or Move the verb below.",
+      "source_sha256": "408333c8818ad658ab0536f3965abd8bcf887e3ce2023f244cbdc62e9bc3f85a",
+      "kind": "en",
+      "sha256": "3775d42e6b0b42722791a80d6c6c368a73d60a677987fe7802f02074795b99d6",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "3775d42e6b0b42722791a80d6c6c368a73d60a677987fe7802f02074795b99d6"
+        }
+      ],
+      "duration_sec": 4.1071,
+      "peak_dbfs": -3.7,
+      "rms_dbfs": -17.01,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 21124
+    },
+    {
+      "key": "en-pilot-ar11Show2",
+      "source_text": "The same happens with many teachers. The verb comes first and stays singular. The teachers keep their plural ending.",
+      "source_sha256": "771887d31976607b60e0d6e711286b475f7d3fffd43ee72c013825a3111d3458",
+      "kind": "en",
+      "sha256": "f26a6e8d5b6fea38974c9de3ca12c811b594de54ae7abd55463b3f5a73845c90",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "f26a6e8d5b6fea38974c9de3ca12c811b594de54ae7abd55463b3f5a73845c90"
+        }
+      ],
+      "duration_sec": 9.3666,
+      "peak_dbfs": -2.0,
+      "rms_dbfs": -18.48,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 47377
+    },
+    {
+      "key": "en-pilot-ar11Show2Tap",
+      "source_text": "Tap the helping verb or Move the verb.",
+      "source_sha256": "f702724be699c8aa99926413461b45e7fedea8deef7f45f882beaba7096414ee",
+      "kind": "en",
+      "sha256": "8f676d718e051c41fc4e39d7c5f8fc4756709b4e720a290f4167825f1a59ad92",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "8f676d718e051c41fc4e39d7c5f8fc4756709b4e720a290f4167825f1a59ad92"
+        }
+      ],
+      "duration_sec": 2.5978,
+      "peak_dbfs": -3.81,
+      "rms_dbfs": -17.6,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 13548
+    },
+    {
+      "key": "en-pilot-ar11Use",
+      "source_text": "Change this into a verb sentence. Which keeps the two doctors but puts the singular action first?",
+      "source_sha256": "72886f94526a7ced4bcf6ce8e547762cfde265addf74d59262e833bfb919c914",
+      "kind": "en",
+      "sha256": "70c00ee55f9d0b92e78a114a9b1fd2a15415b9f1c9e2ffef329dcc523fa8e78b",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "70c00ee55f9d0b92e78a114a9b1fd2a15415b9f1c9e2ffef329dcc523fa8e78b"
+        }
+      ],
+      "duration_sec": 7.4625,
+      "peak_dbfs": -1.18,
+      "rms_dbfs": -18.81,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 37842
+    },
+    {
+      "key": "en-pilot-ar11UseNoWrong",
+      "source_text": "The two doctors come after the verb, so the verb should be singular here. The noun still shows two.",
+      "source_sha256": "8ecd0c273ccd83fa995465ed2a0291d56eb23f42ef5fb31f4b357a137038e930",
+      "kind": "en",
+      "sha256": "7adf0950580c76879d61fd5358e7f3312170c84ee72481796aaae26fcffe90c9",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "7adf0950580c76879d61fd5358e7f3312170c84ee72481796aaae26fcffe90c9"
+        }
+      ],
+      "duration_sec": 8.3449,
+      "peak_dbfs": -1.24,
+      "rms_dbfs": -18.56,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 42283
+    },
+    {
+      "key": "en-pilot-ar11UseNoNoun",
+      "source_text": "That sentence starts with the doctors. Put the action first.",
+      "source_sha256": "51e9965aff34cd49820f464703c3a8127444ea32db6cc26972fd64ae89899eb7",
+      "kind": "en",
+      "sha256": "c4ce47c489314d648221a78798f3a4651ff896315c892b60ab1d601a9a100464",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "c4ce47c489314d648221a78798f3a4651ff896315c892b60ab1d601a9a100464"
+        }
+      ],
+      "duration_sec": 5.1637,
+      "peak_dbfs": -1.25,
+      "rms_dbfs": -18.19,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 26348
+    },
+    {
+      "key": "en-pilot-ar11UseThen",
+      "source_text": "The action comes first. The two doctors are the subject; the patient is the object. Notice the endings in the model.",
+      "source_sha256": "175b0f8843ef47327ded4e01f0b8c1e451c5c60879b5c9fae0d12bfed3754f2c",
+      "kind": "en",
+      "sha256": "ab18ab8ac563a72744c508467486b13bd8f94dfafa1fa133f8edf2fba2378b02",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "ab18ab8ac563a72744c508467486b13bd8f94dfafa1fa133f8edf2fba2378b02"
+        }
+      ],
+      "duration_sec": 9.6801,
+      "peak_dbfs": -0.93,
+      "rms_dbfs": -19.05,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 48944
+    },
+    {
+      "key": "en-pilot-ar11Fresh",
+      "source_text": "The astronauts board the vehicle. Change the noun-first sentence into a verb-first sentence.",
+      "source_sha256": "1a2d84af7fce29c493a260a278e551f9a7f490e793b98ccf8b6ec5e3d44a5ab2",
+      "kind": "en",
+      "sha256": "3ecb670e946e7a92fe8a9ae3c07f9c4426c4bb5bd67065c885954cc10fcb8441",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "3ecb670e946e7a92fe8a9ae3c07f9c4426c4bb5bd67065c885954cc10fcb8441"
+        }
+      ],
+      "duration_sec": 7.6599,
+      "peak_dbfs": -0.49,
+      "rms_dbfs": -18.03,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 38887
+    },
+    {
+      "key": "en-pilot-ar11FreshNo",
+      "source_text": "Look at which part starts the sentence. The explicit subject after the verb carries its number.",
+      "source_sha256": "f6abc753ce50757eddd8a54521d2e4dbd51d586a96648405d0710dda095ef4d8",
+      "kind": "en",
+      "sha256": "1ca70216778c48e574d8da514e99fc651c4ff69b801ab28ce1af45cbde5642a7",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "1ca70216778c48e574d8da514e99fc651c4ff69b801ab28ce1af45cbde5642a7"
+        }
+      ],
+      "duration_sec": 7.2535,
+      "peak_dbfs": -2.5,
+      "rms_dbfs": -18.85,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 36797
+    },
+    {
+      "key": "en-pilot-ar11FreshThen",
+      "source_text": "The action is now first. The astronauts still do it, and the vehicle is what they board.",
+      "source_sha256": "1ef1c7c13648fa0f4cdaba68ec3fd0090fc2e2154e62880947ac7ca1e967a5fa",
+      "kind": "en",
+      "sha256": "9d50247160aa5fa63bc34dfa1e487e39095335fa3c882d806b33dd87c100d93e",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "9d50247160aa5fa63bc34dfa1e487e39095335fa3c882d806b33dd87c100d93e"
+        }
+      ],
+      "duration_sec": 7.2419,
+      "peak_dbfs": -1.54,
+      "rms_dbfs": -18.26,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 36797
+    },
+    {
+      "key": "en-pilot-ar11Later",
+      "source_text": "Which is the verb-first version of الطالب يكتب الواجب?",
+      "source_sha256": "466c34a5a779b3163a6b12858812b1dde2fcf94f7bd6d551b7f5b119006bc5d8",
+      "kind": "mixed",
+      "sha256": "914c178ee0a1b2b62555131f9043ed54490fea505d878ed0691b46c9bf5aa93f",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "Which is the verb-first version of ",
+          "phonemes": [
+            "wˌɪtʃ ɪz ðə vˈɜːbfˈɜːst vˈɜːʃən ɒv"
+          ],
+          "decoded_pcm_sha256": "2b0f49fad5908aaab9c54c52f1a31e3735b266c3dfc69d92f6120f92fd47f303",
+          "start_sample": 1984,
+          "samples": 49634
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "الطالب يكتب الواجب",
+          "review_id": "03",
+          "sha256": "b43847c076b1c90785b1f2291896f8237db48b92398726952d5e7d1d965551bb",
+          "speech_only": "الطَّالِبُ يَكْتُبُ الْوَاجِبَ",
+          "start_sample": 53382,
+          "samples": 56649
+        }
+      ],
+      "duration_sec": 5.3501,
+      "peak_dbfs": -2.32,
+      "rms_dbfs": -19.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 27263
+    },
+    {
+      "key": "en-pilot-ar11LaterA",
+      "source_text": "يكتب الطالب الواجب",
+      "source_sha256": "caeee493dec6f3ff7797453de0a21abb79b92ac27218a4c475295851f120b2cc",
+      "kind": "ar",
+      "sha256": "2bca7ab1fbb526e2e91cf77cd25cd318a0187ee0cfb61c74f2b66ab7b0ce5608",
+      "segments": [
+        {
+          "language": "ar",
+          "kind": "exact owner-approved file copied unchanged",
+          "source": "يكتب الطالب الواجب",
+          "review_id": "04",
+          "sha256": "2bca7ab1fbb526e2e91cf77cd25cd318a0187ee0cfb61c74f2b66ab7b0ce5608",
+          "speech_only": "يَكْتُبُ الطَّالِبُ الْوَاجِبَ"
+        }
+      ],
+      "duration_sec": 2.327,
+      "peak_dbfs": -3.29,
+      "rms_dbfs": -19.56,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
+      "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
+      "bytes": 12242
+    },
+    {
+      "key": "en-pilot-ar12Guess",
+      "source_text": "The bright pupil goes to school. Who is doing the action?",
+      "source_sha256": "a422a6612e417629fe874f5358106925d5528860652a176ef0a6f80df0ba9c20",
+      "kind": "en",
+      "sha256": "ceb01711a4c91ad2bc6f6980b341673be6dd1c56a4f92d8073d5b7d8787737e7",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "ceb01711a4c91ad2bc6f6980b341673be6dd1c56a4f92d8073d5b7d8787737e7"
+        }
+      ],
+      "duration_sec": 4.7109,
+      "peak_dbfs": -2.76,
+      "rms_dbfs": -18.74,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 24128
+    },
+    {
+      "key": "en-pilot-ar12Show",
+      "source_text": "التلميذ is the starting noun, the مبتدأ. The verb يذهب has a hidden subject, هو, meaning he. It refers back to the pupil, who is the person going.",
+      "source_sha256": "8a0c9d1b4149e24e60d6e4b6272f60ed5caf8dd73916cf64e860eed69a8f0cf5",
+      "kind": "mixed",
+      "sha256": "7a71d98efd9eac1d1bc23bb915cdab29728fdcd3d856c5f007d91ae33ba76f98",
+      "segments": [
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "التلميذ",
+          "review_id": "05",
+          "sha256": "b83283b5732b306afc38d1e4acac16924cfb208a7a29582dc1c89ab880a9cfb3",
+          "speech_only": "التِّلْمِيذُ",
+          "start_sample": 1984,
+          "samples": 32879
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " is the starting noun, the ",
+          "phonemes": [
+            "ɪz ðə stˈɑːtɪŋ nˈaʊn, ðə"
+          ],
+          "decoded_pcm_sha256": "690ec68d0ebd994e30fcdd0edc7ff0255203a66048bfc3383ba00cc7ef1c8a30",
+          "start_sample": 36627,
+          "samples": 50364
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "مبتدأ",
+          "review_id": "06",
+          "sha256": "6e4567442ae9a005f37c20baf2feb518fb92bac6b875eba6576fa54341713908",
+          "speech_only": "مُبْتَدَأ",
+          "start_sample": 88755,
+          "samples": 25967
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ". The verb ",
+          "phonemes": [
+            "ðə vˈɜːb"
+          ],
+          "decoded_pcm_sha256": "547f0439f5e302a13f812b2a59d8506714226a627d96a9238cbbe6d242bf6c58",
+          "start_sample": 116486,
+          "samples": 19968
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "يذهب",
+          "review_id": "07",
+          "sha256": "0eb7b8f879d085a4bb0d5c057b556822b38e779fb6680f47db1ab4e7c131625b",
+          "speech_only": "يَذْهَبُ",
+          "start_sample": 138218,
+          "samples": 31817
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " has a hidden subject, ",
+          "phonemes": [
+            "hɐz ɐ hˈɪdən sˈʌbdʒɛkt, "
+          ],
+          "decoded_pcm_sha256": "61647e4eabb1d951d45612f66be87a0709da6b1aed114dddae157f915c0c085a",
+          "start_sample": 171799,
+          "samples": 35527
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "هو",
+          "review_id": "08",
+          "sha256": "4fbc0bc4a9ec3a8fb5ca6b8222b3b02b7df658beb726056f62092d085e119c76",
+          "speech_only": "هو",
+          "start_sample": 209090,
+          "samples": 24905
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ", meaning he. It refers back to the pupil, who is the person going.",
+          "phonemes": [
+            "mˈiːnɪŋ hiː.",
+            "ɪt ɹɪfˈɜːz bˈak tə ðə pjˈuːpəl, hˌuː ɪz ðə pˈɜːsən ɡˈəʊɪŋ."
+          ],
+          "decoded_pcm_sha256": "d453dc22de72849a6ad4a2d3493f5003b484f8893254d52efda88784fc753770",
+          "start_sample": 235759,
+          "samples": 112713
+        }
+      ],
+      "duration_sec": 16.1637,
+      "peak_dbfs": -1.39,
+      "rms_dbfs": -18.92,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 81336
+    },
+    {
+      "key": "en-pilot-ar12ShowTap",
+      "source_text": "Tap يذهب or Find who does it.",
+      "source_sha256": "b9c7e5eb3f792e8f96a4a3b778c63cdebf521127c76d1800793fb6f2ea689338",
+      "kind": "mixed",
+      "sha256": "dd83de833459095aa9a6f9856614671050ef91221ebad7cf00c3c610dc9ac2b8",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "Tap ",
+          "phonemes": [
+            "tˈap"
+          ],
+          "decoded_pcm_sha256": "63133fd90731d5ab0464f78f687e1f0d58ae37f5b8250b7cb6083f89b9fc781a",
+          "start_sample": 1984,
+          "samples": 16896
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "يذهب",
+          "review_id": "07",
+          "sha256": "0eb7b8f879d085a4bb0d5c057b556822b38e779fb6680f47db1ab4e7c131625b",
+          "speech_only": "يَذْهَبُ",
+          "start_sample": 20644,
+          "samples": 31817
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " or Find who does it.",
+          "phonemes": [
+            "ɔː fˈaɪnd hˌuː dˈʌz ɪt."
+          ],
+          "decoded_pcm_sha256": "295de9bc11284a8ed7ce48ea80087d6f56b6ec85c0376c0e6249db935582274b",
+          "start_sample": 54225,
+          "samples": 35579
+        }
+      ],
+      "duration_sec": 4.4327,
+      "peak_dbfs": -1.32,
+      "rms_dbfs": -20.07,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 22691
+    },
+    {
+      "key": "en-pilot-ar12Show2",
+      "source_text": "He sits in the classroom attentively. في الفصل tells where; it starts with a preposition. منتبهًا describes his state while sitting: the الحال.",
+      "source_sha256": "f88098c5dc9c30f890690f07e10a1fc347737304dac7116aa6ae3d6f6d405395",
+      "kind": "mixed",
+      "sha256": "660af3f2319fc6076b2a230f8688b9747d9bde13963f755e8f7ad1b6399e0a29",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "He sits in the classroom attentively. ",
+          "phonemes": [
+            "hiː sˈɪts ɪnðə klˈasɹuːm ɐtˈɛntɪvli."
+          ],
+          "decoded_pcm_sha256": "167ffa822b7998b984ead051bd8659afcce0f2aeeb02a809d10698cf26c9a084",
+          "start_sample": 1984,
+          "samples": 50080
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "في الفصل",
+          "review_id": "09",
+          "sha256": "57a66fe9507531aa4caa1d6648be2dc75e963e8b252e388fce09280f35c4223d",
+          "speech_only": "فِي الْفَصْلِ",
+          "start_sample": 53828,
+          "samples": 26953
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " tells where; it starts with a preposition. ",
+          "phonemes": [
+            "tˈɛlz wˈeə; ɪt stˈɑːts wɪð ɐ pɹˌɛpəzˈɪʃən."
+          ],
+          "decoded_pcm_sha256": "e1dba673fece39bf187e34381b2e7e5cc8b3651019d25b2a761b2157dfc85c23",
+          "start_sample": 82545,
+          "samples": 66816
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "منتبهًا",
+          "review_id": "10",
+          "sha256": "519bb9c21dd000df8e4bb1884078ade12af2cd143f4f17c7b7d811d5dd29b059",
+          "speech_only": "مُنْتَبِهًا",
+          "start_sample": 151125,
+          "samples": 34121
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " describes his state while sitting: the ",
+          "phonemes": [
+            "dɪskɹˈaɪbz hɪz stˈeɪt wˌaɪl sˈɪtɪŋ: ðə"
+          ],
+          "decoded_pcm_sha256": "a6faa5e59c0cb78fd813d725a091198cc77d9c9c54a62565d0bcc7e37f180a41",
+          "start_sample": 187010,
+          "samples": 54816
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "الحال",
+          "review_id": "11",
+          "sha256": "d2724d264ec1cb935a1899c24b4e4b778cca97e247c2d8b801ebd668ecafd90e",
+          "speech_only": "الْحَال",
+          "start_sample": 243590,
+          "samples": 25673
+        }
+      ],
+      "duration_sec": 12.5715,
+      "peak_dbfs": -2.2,
+      "rms_dbfs": -19.01,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 63442
+    },
+    {
+      "key": "en-pilot-ar12Show2Tap",
+      "source_text": "Tap منتبهًا or Show how he sits.",
+      "source_sha256": "561d2ffad490e8a21529328de926e087423944651a29134f0f5e84adc2ef0465",
+      "kind": "mixed",
+      "sha256": "b04750d1e735eb1ce7bb1912e79e95e43d79706e288f912bbe297160298de9d5",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "Tap ",
+          "phonemes": [
+            "tˈap"
+          ],
+          "decoded_pcm_sha256": "5c68493c6cb0e287ffa7995d210bb6959846d1c79c918d331b8fe572b31b6e70",
+          "start_sample": 1984,
+          "samples": 17920
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "منتبهًا",
+          "review_id": "10",
+          "sha256": "519bb9c21dd000df8e4bb1884078ade12af2cd143f4f17c7b7d811d5dd29b059",
+          "speech_only": "مُنْتَبِهًا",
+          "start_sample": 21668,
+          "samples": 34121
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " or Show how he sits.",
+          "phonemes": [
+            "ɔː ʃˈəʊ hˌaʊ hiː sˈɪts."
+          ],
+          "decoded_pcm_sha256": "4873c0ca58191de35e619db306f7c7ac7dcff32f9daa585f5667b7e25cc5f222",
+          "start_sample": 57553,
+          "samples": 33964
+        }
+      ],
+      "duration_sec": 4.5104,
+      "peak_dbfs": -4.03,
+      "rms_dbfs": -19.29,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 23083
+    },
+    {
+      "key": "en-pilot-ar12Show3",
+      "source_text": "The boy goes because he loves learning. حبًّا answers why, not how. This is مفعول لأجله. Both الحال and مفعول لأجله can be منصوب, so meaning helps us choose.",
+      "source_sha256": "f17d37b513f1bcd5bf6a5ba888276a6502dd0a7cb6dba74944338b348a00b00e",
+      "kind": "mixed",
+      "sha256": "bca0a1e885262666d7901da7b1881c0f9c5a405d9715223a137129713c00274a",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "The boy goes because he loves learning. ",
+          "phonemes": [
+            "ðə bˈɔɪ ɡəʊz bɪkˈɒz hiː lˈʌvz lˈɜːnɪŋ."
+          ],
+          "decoded_pcm_sha256": "00b05cf66bc3f464794441127dae3c925d1059adc907cc45bc5dbde84b4e1738",
+          "start_sample": 1984,
+          "samples": 52992
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "حبًّا",
+          "review_id": "12",
+          "sha256": "c867695c5df669ffadd29454ae094aefe844793efc84595fea94d8fae3e6995b",
+          "speech_only": "حُبًّا",
+          "start_sample": 56740,
+          "samples": 23881
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " answers why, not how. This is ",
+          "phonemes": [
+            "ˈansəz wˈaɪ, nˌɒt hˈaʊ.",
+            "ðɪs ɪz"
+          ],
+          "decoded_pcm_sha256": "fda0216e71cd2572e041b5ec9d258ff9ba0d2c88f78b8a57f66285367ae9cb83",
+          "start_sample": 82385,
+          "samples": 78968
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "مفعول لأجله",
+          "review_id": "13",
+          "sha256": "211c8bdf63fdd6d3283950a1055ee73da5ac132aafd81e5d3747b74d636b2a9b",
+          "speech_only": "مَفْعُول لِأَجْلِهِ",
+          "start_sample": 163117,
+          "samples": 39791
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ". Both ",
+          "phonemes": [
+            "bˈəʊθ"
+          ],
+          "decoded_pcm_sha256": "dffed88c8bcf5f6430668008f86f310892bb9beb736e90f888874499355e99b5",
+          "start_sample": 204672,
+          "samples": 59056
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "الحال",
+          "review_id": "11",
+          "sha256": "d2724d264ec1cb935a1899c24b4e4b778cca97e247c2d8b801ebd668ecafd90e",
+          "speech_only": "الْحَال",
+          "start_sample": 265492,
+          "samples": 25673
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " and ",
+          "phonemes": [
+            "and"
+          ],
+          "decoded_pcm_sha256": "8c5cbc15fcee1c3346edeafd0e8c28e44f750f317b50ea91eee20e9d5c2310db",
+          "start_sample": 292929,
+          "samples": 13824
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "مفعول لأجله",
+          "review_id": "13",
+          "sha256": "211c8bdf63fdd6d3283950a1055ee73da5ac132aafd81e5d3747b74d636b2a9b",
+          "speech_only": "مَفْعُول لِأَجْلِهِ",
+          "start_sample": 308517,
+          "samples": 39791
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " can be ",
+          "phonemes": [
+            "kan bˈiː"
+          ],
+          "decoded_pcm_sha256": "d953125bc13bcea7509b7ad5181b4c00c499066debd8857feaec34ac4005716b",
+          "start_sample": 350072,
+          "samples": 20736
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "منصوب",
+          "review_id": "14",
+          "sha256": "0ecf801cefdf6df948ce4f8057819602db528e8bc2b7ab12cabb87b857ac1c47",
+          "speech_only": "مَنْصُوب",
+          "start_sample": 372572,
+          "samples": 27465
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ", so meaning helps us choose.",
+          "phonemes": [
+            "sˌəʊ mˈiːnɪŋ hˈɛlps ˌʌs tʃˈuːz."
+          ],
+          "decoded_pcm_sha256": "8a8c26929acdb6b841a3013add59732954f48ec46a6371481cd431e76f415efa",
+          "start_sample": 401801,
+          "samples": 45955
+        }
+      ],
+      "duration_sec": 20.6664,
+      "peak_dbfs": -1.81,
+      "rms_dbfs": -17.99,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 103932
+    },
+    {
+      "key": "en-pilot-ar12Show3Tap",
+      "source_text": "Tap حبًّا للعلم or Show the reason.",
+      "source_sha256": "9360603a64501bebe747e31cf7b2134d3f77dc6efe031ba8468ff4bab463c28b",
+      "kind": "mixed",
+      "sha256": "539bd95f39310fece08717ee1f49e116d0e0ac76b1e15f319c661ee28aaa3018",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "Tap ",
+          "phonemes": [
+            "tˈap"
+          ],
+          "decoded_pcm_sha256": "af7c58ea502008d4422b0e5b22bc9765451da9f633e03ff04c15ac170d303dbb",
+          "start_sample": 1984,
+          "samples": 17152
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "حبًّا للعلم",
+          "review_id": "15",
+          "sha256": "53a2a66d322be1efa6e526ac095dfcd61ee1aa0800d6a98f347c4abfc8ddf794",
+          "speech_only": "حُبًّا لِلْعِلْمِ",
+          "start_sample": 20900,
+          "samples": 38729
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " or Show the reason.",
+          "phonemes": [
+            "ɔː ʃˈəʊ ðə ɹˈiːzən."
+          ],
+          "decoded_pcm_sha256": "4fa9a9822ebb6fd71b1c2637fee141299e27bb5dd8c603426d52985c2572cf2e",
+          "start_sample": 61393,
+          "samples": 32699
+        }
+      ],
+      "duration_sec": 4.6272,
+      "peak_dbfs": -1.71,
+      "rms_dbfs": -19.01,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 23736
+    },
+    {
+      "key": "en-pilot-ar12Use",
+      "source_text": "In the passage about the pupil, what is the hidden subject of يذاكر?",
+      "source_sha256": "98680e2c78fc531f12f90ec0edb499e37e96ec38cd5f145c7cb414d653630419",
+      "kind": "mixed",
+      "sha256": "8639694a15ee9bbd38aaa0405e9e3eb81175b52f19ca7d707ca135a900f4d9dd",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "In the passage about the pupil, what is the hidden subject of ",
+          "phonemes": [
+            "ɪnðə pˈasɪdʒ ɐbˌaʊt ðə pjˈuːpəl, wˌɒt ɪz ðə hˈɪdən sˈʌbdʒɛkt ɒv"
+          ],
+          "decoded_pcm_sha256": "3d9fbcd9d9ad6dd9a66f97e5825ccffc556dc4c2fb6ed00c4e5e0b438f8286be",
+          "start_sample": 1984,
+          "samples": 88313
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "يذاكر",
+          "review_id": "16",
+          "sha256": "ada33f128c8e83922f3c4167375832a01d502ef4d38a565d7916fffa68aedf59",
+          "speech_only": "يُذَاكِرُ",
+          "start_sample": 92061,
+          "samples": 31817
+        }
+      ],
+      "duration_sec": 5.978,
+      "peak_dbfs": -1.77,
+      "rms_dbfs": -18.7,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 30397
+    },
+    {
+      "key": "en-pilot-ar12UseNoPupil",
+      "source_text": "The word التلميذ identifies the person in the passage, but the grammatical subject of this later verb is hidden.",
+      "source_sha256": "47f3265cc67226d58c98caa2a19834df7b62b796965a1969f8074cc1d236bfd5",
+      "kind": "mixed",
+      "sha256": "6bef9de2754bff02f14fb5f659c62b31d7a0af37c21c644a8e1f685e72c41f8a",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "The word ",
+          "phonemes": [
+            "ðə wˈɜːd"
+          ],
+          "decoded_pcm_sha256": "2ff85574bb0b3b3128435d12a44a87c1099852a2e8ea86e22ba24c08b072ea48",
+          "start_sample": 1984,
+          "samples": 18432
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "التلميذ",
+          "review_id": "05",
+          "sha256": "b83283b5732b306afc38d1e4acac16924cfb208a7a29582dc1c89ab880a9cfb3",
+          "speech_only": "التِّلْمِيذُ",
+          "start_sample": 22180,
+          "samples": 32879
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " identifies the person in the passage, but the grammatical subject of this later verb is hidden.",
+          "phonemes": [
+            "aɪdˈɛntɪfˌaɪz ðə pˈɜːsən ɪnðə pˈasɪdʒ, bˌʌt ðə ɡɹɐmˈatɪkəl sˈʌbdʒɛkt ɒv ðɪs lˈeɪtə vˈɜːb ɪz hˈɪdən."
+          ],
+          "decoded_pcm_sha256": "b348bd2e3180e3e67fa262afe9cbfbf0ee1ff1d3ff5c87b983073294863acae4",
+          "start_sample": 56823,
+          "samples": 139623
+        }
+      ],
+      "duration_sec": 9.2691,
+      "peak_dbfs": -2.35,
+      "rms_dbfs": -18.71,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 46854
+    },
+    {
+      "key": "en-pilot-ar12UseNoLessons",
+      "source_text": "The lessons receive the action; they do not study.",
+      "source_sha256": "46f64eb6ac82b6343806239b4269192dc5e1538e5c6c42ca50a557acd840fc73",
+      "kind": "en",
+      "sha256": "f2979b8fe0ef088871fb1fea7abb3d741727c47a4d795b21170a521020dc8186",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "f2979b8fe0ef088871fb1fea7abb3d741727c47a4d795b21170a521020dc8186"
+        }
+      ],
+      "duration_sec": 4.0511,
+      "peak_dbfs": -1.03,
+      "rms_dbfs": -18.05,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 20863
+    },
+    {
+      "key": "en-pilot-ar12UseThen",
+      "source_text": "هو is the hidden subject and it refers to the pupil. الدروس is the object: what he studies.",
+      "source_sha256": "f091b4c798c2afe25fedda1e617e1f04c3498c5bce47d7e18e98d30fa81d10b7",
+      "kind": "mixed",
+      "sha256": "7c151ca4b1579f87aab8f56a8cb1cc07245053732367abcbbded23da4b8cb2f9",
+      "segments": [
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "هو",
+          "review_id": "08",
+          "sha256": "4fbc0bc4a9ec3a8fb5ca6b8222b3b02b7df658beb726056f62092d085e119c76",
+          "speech_only": "هو",
+          "start_sample": 1984,
+          "samples": 24905
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " is the hidden subject and it refers to the pupil. ",
+          "phonemes": [
+            "ɪz ðə hˈɪdən sˈʌbdʒɛkt and ɪt ɹɪfˈɜːz tə ðə pjˈuːpəl."
+          ],
+          "decoded_pcm_sha256": "0aa11eba213d4b6d5ae3131cec3e161b5af0490b32669cbc2873bdf3b79b1106",
+          "start_sample": 28653,
+          "samples": 67840
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "الدروس",
+          "review_id": "17",
+          "sha256": "ea04019987b7cf5e4afdfe5f50553a427e5c2263f38c8109798032c0483b813a",
+          "speech_only": "الدُّرُوسَ",
+          "start_sample": 98257,
+          "samples": 24649
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " is the object: what he studies.",
+          "phonemes": [
+            "ɪz ðɪʲ ˈɒbdʒɛkt: wˌɒt hiː stˈʌdiz."
+          ],
+          "decoded_pcm_sha256": "68efece5a75615985305d05aee229ceae605a7fa55e00c503ea41f60134e5613",
+          "start_sample": 124670,
+          "samples": 49261
+        }
+      ],
+      "duration_sec": 8.248,
+      "peak_dbfs": -1.06,
+      "rms_dbfs": -18.04,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 41761
+    },
+    {
+      "key": "en-pilot-ar12Apply",
+      "source_text": "In the school paragraph, he cares about learning for the progress of his country. What is the job of رغبة?",
+      "source_sha256": "9aa6a3ed95147a9dbaf366b42e4c035b4a9c00087d1108fa7d7099fba92a401e",
+      "kind": "mixed",
+      "sha256": "1e0809ebefa6dde919dcecebeafabd778b38c6c83ef5520256ed44b4f8483ea1",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "In the school paragraph, he cares about learning for the progress of his country. What is the job of ",
+          "phonemes": [
+            "ɪnðə skˈuːl pˈaɹəɡɹˌaf, hiː kˈeəz ɐbˌaʊt lˈɜːnɪŋ fəðə pɹˈəʊɡɹɛs ɒv hɪz kˈʌntɹi.",
+            "wˌɒt ɪz ðə dʒˈɒb ɒv"
+          ],
+          "decoded_pcm_sha256": "d69ab2638ea7f748312a0b3c65db3585689b8c024d8f37fd5a04e18a88c7bf74",
+          "start_sample": 1984,
+          "samples": 154097
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "رغبة",
+          "review_id": "18",
+          "sha256": "86297e2f456781083d6f6f95e5ddd92ff8f339610cb5c8c00236c5531b9c7a72",
+          "speech_only": "رَغْبَةً",
+          "start_sample": 157845,
+          "samples": 28271
+        }
+      ],
+      "duration_sec": 8.8006,
+      "peak_dbfs": -1.7,
+      "rms_dbfs": -19.24,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 44503
+    },
+    {
+      "key": "en-pilot-ar12ApplyNoState",
+      "source_text": "A حال describes how a person is during an action. رغبة here explains the reason for caring about learning.",
+      "source_sha256": "053a96831a615af394421b8126d95d4d9062e9f6cc85b8f14571f7cdf3d43c08",
+      "kind": "mixed",
+      "sha256": "594420845f52baa1be48ce3afe03e4bb56c22a9db8ab2ad7a3fcf2d9e1308e6c",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "A ",
+          "phonemes": [
+            "ˈeɪ"
+          ],
+          "decoded_pcm_sha256": "7a6e8f6adb841f686eade8a2bece910244e79daf6af0ca448eed8911e1fd0fa4",
+          "start_sample": 1984,
+          "samples": 15360
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "حال",
+          "review_id": "19",
+          "sha256": "2a4425c400dd2810e3bd9b4dead51f87f62c861467421a0ca4d898371503064f",
+          "speech_only": "حَال",
+          "start_sample": 19108,
+          "samples": 23113
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " describes how a person is during an action. ",
+          "phonemes": [
+            "dɪskɹˈaɪbz hˌaʊ ɐ pˈɜːsən ɪz djˈʊəɹɪŋ ɐn ˈakʃən."
+          ],
+          "decoded_pcm_sha256": "d40de049873dbe0ae2e6bae4ff2337335490076fc4f0f0692d78fe6e8c0d622a",
+          "start_sample": 43985,
+          "samples": 62531
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "رغبة",
+          "review_id": "18",
+          "sha256": "86297e2f456781083d6f6f95e5ddd92ff8f339610cb5c8c00236c5531b9c7a72",
+          "speech_only": "رَغْبَةً",
+          "start_sample": 108280,
+          "samples": 28271
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " here explains the reason for caring about learning.",
+          "phonemes": [
+            "hˈiəɹ ɛksplˈeɪnz ðə ɹˈiːzən fɔː kˈeəɹɪŋ ɐbˌaʊt lˈɜːnɪŋ."
+          ],
+          "decoded_pcm_sha256": "62f97b27ba2b5048d8d18821ec93847f0181b75e12273ddfec16ba4fad62c7f6",
+          "start_sample": 138315,
+          "samples": 71827
+        }
+      ],
+      "duration_sec": 9.8902,
+      "peak_dbfs": -2.3,
+      "rms_dbfs": -18.21,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 49989
+    },
+    {
+      "key": "en-pilot-ar12ApplyNoObject",
+      "source_text": "Ask what receives the action. رغبة tells the purpose here, not an object.",
+      "source_sha256": "be23095df402ec41961c3d015572331b95c474b3223c1754ecc3fb2e43d8461b",
+      "kind": "mixed",
+      "sha256": "346e92f1e292d8b19054a5d7c23dcd8285d20decbb0ba3198b6eda25bce621fd",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "Ask what receives the action. ",
+          "phonemes": [
+            "ˈask wɒt ɹɪsˈiːvz ðɪʲ ˈakʃən."
+          ],
+          "decoded_pcm_sha256": "ad4ccebd49642ea534d2e27f45da68c698244b08f756337c60aaed049cf9671b",
+          "start_sample": 1984,
+          "samples": 52224
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "رغبة",
+          "review_id": "18",
+          "sha256": "86297e2f456781083d6f6f95e5ddd92ff8f339610cb5c8c00236c5531b9c7a72",
+          "speech_only": "رَغْبَةً",
+          "start_sample": 55972,
+          "samples": 28271
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " tells the purpose here, not an object.",
+          "phonemes": [
+            "tˈɛlz ðə pˈɜːpəs hˈiə, nˌɒt ɐn ˈɒbdʒɛkt."
+          ],
+          "decoded_pcm_sha256": "45dcbd6d5ae35ab84a87964c4be228c00423ef3c8575d929fd7c700a91d5a114",
+          "start_sample": 86007,
+          "samples": 67412
+        }
+      ],
+      "duration_sec": 7.3178,
+      "peak_dbfs": -1.08,
+      "rms_dbfs": -18.87,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 37189
+    },
+    {
+      "key": "en-pilot-ar12ApplyThen",
+      "source_text": "رغبة explains why he cares about learning. It is مفعول لأجله, not الحال.",
+      "source_sha256": "b4812e3595726e77d6c3078f1b98e168eb6a537017b8338d403443c40aa849cc",
+      "kind": "mixed",
+      "sha256": "75406b6a7e3078087a46b9349bbc34b0f6fd24b3674d181138dcff214df6a812",
+      "segments": [
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "رغبة",
+          "review_id": "18",
+          "sha256": "86297e2f456781083d6f6f95e5ddd92ff8f339610cb5c8c00236c5531b9c7a72",
+          "speech_only": "رَغْبَةً",
+          "start_sample": 1984,
+          "samples": 28271
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " explains why he cares about learning. It is ",
+          "phonemes": [
+            "ɛksplˈeɪnz wˌaɪ hiː kˈeəz ɐbˌaʊt lˈɜːnɪŋ.",
+            "ɪt ˈɪz"
+          ],
+          "decoded_pcm_sha256": "9817e96ff63d554ff593dd906f449d1535afca7a265632bbb57f2418e49401b0",
+          "start_sample": 32019,
+          "samples": 89359
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "مفعول لأجله",
+          "review_id": "13",
+          "sha256": "211c8bdf63fdd6d3283950a1055ee73da5ac132aafd81e5d3747b74d636b2a9b",
+          "speech_only": "مَفْعُول لِأَجْلِهِ",
+          "start_sample": 123142,
+          "samples": 39791
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ", not ",
+          "phonemes": [
+            "nˈɒt"
+          ],
+          "decoded_pcm_sha256": "c1a829c37cba6573bc391a7407074f12ad503f937204eb0b8bbbf271394ba55a",
+          "start_sample": 164697,
+          "samples": 42810
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "الحال",
+          "review_id": "11",
+          "sha256": "d2724d264ec1cb935a1899c24b4e4b778cca97e247c2d8b801ebd668ecafd90e",
+          "speech_only": "الْحَال",
+          "start_sample": 209271,
+          "samples": 25673
+        }
+      ],
+      "duration_sec": 11.0151,
+      "peak_dbfs": -2.78,
+      "rms_dbfs": -18.11,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 55605
+    },
+    {
+      "key": "en-pilot-ar12Fresh",
+      "source_text": "The pupil listens to the teacher's explanation. What is the hidden subject of يستمع?",
+      "source_sha256": "9e2f69e00967eb632d0f323ba448c509ca3f20f3199feb2ad0520edac3b4e507",
+      "kind": "mixed",
+      "sha256": "df4244738f6322ddcd58ec94fd221e7342614b9bcfd4f82286bac19985f770c1",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "The pupil listens to the teacher's explanation. What is the hidden subject of ",
+          "phonemes": [
+            "ðə pjˈuːpəl lˈɪsənz tə ðə tˈiːtʃəz ɛksplɐnˈeɪʃən.",
+            "wˌɒt ɪz ðə hˈɪdən sˈʌbdʒɛkt ɒv"
+          ],
+          "decoded_pcm_sha256": "9888214c5109862dc0d070326df1764df143d82867371b5ee3b084518a0bd364",
+          "start_sample": 1984,
+          "samples": 112043
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "يستمع",
+          "review_id": "20",
+          "sha256": "dd4c382a7d3192b8129502543348c3b84e6993563c7a253f60b38fcfbe69525a",
+          "speech_only": "يَسْتَمِعُ",
+          "start_sample": 115791,
+          "samples": 33865
+        }
+      ],
+      "duration_sec": 7.1471,
+      "peak_dbfs": -1.29,
+      "rms_dbfs": -18.7,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 36275
+    },
+    {
+      "key": "en-pilot-ar12FreshNo",
+      "source_text": "The pupil is the one who listens. Inside the verb, the subject is the hidden pronoun meaning he.",
+      "source_sha256": "658b65e42d5992e47614559b336b3383cc5ddb61ef9e6d10ba021d9ae0e9e38f",
+      "kind": "en",
+      "sha256": "19c76c30b737f5780071026634f5bd23f2793db9a0e2a5fdefbdfb4978b1b3f8",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "exact previously rendered approved clip",
+          "sha256": "19c76c30b737f5780071026634f5bd23f2793db9a0e2a5fdefbdfb4978b1b3f8"
+        }
+      ],
+      "duration_sec": 7.9172,
+      "peak_dbfs": -2.92,
+      "rms_dbfs": -17.57,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 40193
+    },
+    {
+      "key": "en-pilot-ar12FreshThen",
+      "source_text": "هو is the hidden subject. It refers to the pupil, not the teacher.",
+      "source_sha256": "41b25c5c6697fb98bd4ced9e2aac811211397a1b2d3fb27f9340a8dc7ae67e17",
+      "kind": "mixed",
+      "sha256": "536a037700f0ff4cac87d2422d6071f359eb9ba3cdb87ab2c1f3316196b5b2c1",
+      "segments": [
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "هو",
+          "review_id": "08",
+          "sha256": "4fbc0bc4a9ec3a8fb5ca6b8222b3b02b7df658beb726056f62092d085e119c76",
+          "speech_only": "هو",
+          "start_sample": 1984,
+          "samples": 24905
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " is the hidden subject. It refers to the pupil, not the teacher.",
+          "phonemes": [
+            "ɪz ðə hˈɪdən sˈʌbdʒɛkt.",
+            "ɪt ɹɪfˈɜːz tə ðə pjˈuːpəl, nˌɒt ðə tˈiːtʃə."
+          ],
+          "decoded_pcm_sha256": "41e1b09000c14362a067793df398d896169c69d3ca6f6b8e71f05dd2e42049f9",
+          "start_sample": 28653,
+          "samples": 109435
+        }
+      ],
+      "duration_sec": 6.6225,
+      "peak_dbfs": -1.87,
+      "rms_dbfs": -19.16,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 33663
+    },
+    {
+      "key": "en-pilot-ar12Later",
+      "source_text": "In يجلس في الفصل منتبهًا, which job does منتبهًا have?",
+      "source_sha256": "f19bed81e07e6a5d633bd64d155d3d1f109519911785154c28b1a2fbb44166c4",
+      "kind": "mixed",
+      "sha256": "734446f8de046568aeec6f40a224b9d80c709d4b6fecae670f55b1bf789d4cea",
+      "segments": [
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": "In ",
+          "phonemes": [
+            "ˈɪn"
+          ],
+          "decoded_pcm_sha256": "47429969ad5130a06f98e0867c8bf0db89107c16dfd4a339e14bce00948b545e",
+          "start_sample": 1984,
+          "samples": 16640
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "يجلس في الفصل منتبهًا",
+          "review_id": "21",
+          "sha256": "fc0304b7d8e7b068eaa5300501a982758847b02b3449b05e813e9f4cc64fb967",
+          "speech_only": "يَجْلِسُ فِي الْفَصْلِ مُنْتَبِهًا",
+          "start_sample": 20388,
+          "samples": 55369
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": ", which job does ",
+          "phonemes": [
+            "wˌɪtʃ dʒˈɒb dˈʌz"
+          ],
+          "decoded_pcm_sha256": "cf02d02de757c5ed2c72dede9dcdcc4e964016c08621a011d2f027dbf1259cac",
+          "start_sample": 77521,
+          "samples": 31730
+        },
+        {
+          "language": "ar",
+          "kind": "exact owner-approved MP3 decoded; no rerender/filter",
+          "source": "منتبهًا",
+          "review_id": "10",
+          "sha256": "519bb9c21dd000df8e4bb1884078ade12af2cd143f4f17c7b7d811d5dd29b059",
+          "speech_only": "مُنْتَبِهًا",
+          "start_sample": 111015,
+          "samples": 34121
+        },
+        {
+          "language": "en",
+          "kind": "Kristin newly rendered English fragment",
+          "source": " have?",
+          "phonemes": [
+            "hˈav?"
+          ],
+          "decoded_pcm_sha256": "0c041637d5b2f9e1d8e7a2f88f284334639f1232a71743b56bffab8d9627e1a4",
+          "start_sample": 146900,
+          "samples": 16896
+        }
+      ],
+      "duration_sec": 7.7884,
+      "peak_dbfs": -2.05,
+      "rms_dbfs": -19.01,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 39540
+    },
+    {
+      "key": "en-pilot-ar12LaterA",
+      "source_text": "حال",
+      "source_sha256": "9c224ec49d9620c43d4f08df6494f855957ff485246aa5e12a23071f73e86324",
+      "kind": "ar",
+      "sha256": "2a4425c400dd2810e3bd9b4dead51f87f62c861467421a0ca4d898371503064f",
+      "segments": [
+        {
+          "language": "ar",
+          "kind": "exact owner-approved file copied unchanged",
+          "source": "حال",
+          "review_id": "19",
+          "sha256": "2a4425c400dd2810e3bd9b4dead51f87f62c861467421a0ca4d898371503064f",
+          "speech_only": "حَال"
+        }
+      ],
+      "duration_sec": 1.0482,
+      "peak_dbfs": -2.65,
+      "rms_dbfs": -19.2,
+      "sample_rate": 22050,
+      "channels": 1,
+      "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
+      "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
+      "bytes": 5842
+    }
+  ],
+  "english_review": "14 original exact English-only recordings reused; 12 blind normalized exact, one only two/too homophone in prior English QC, one previously ambiguous phrase Or Move included in the private listening sheet and owner confirmed it was correct as heard. New English fragments generated from exact English source strings and checked phoneme IDs; not separately human-certified. Blind audio-only English extraction ASR: 9/18 normalized exact, 9 non-exact/inconclusive (isolated fragments/homophones; e.g. noun→non ASR but source phoneme nˈaʊn, not→nˈɒt). No ASR claimed as proof of pronunciation.",
+  "mixed_english_asr": [
+    {
+      "key": "en-pilot-ar11Show",
+      "expected_english_only": "Move the action to the start. Before the explicit noun subject, write , not . The two boys are still two.",
+      "blind_asr": "Move the action to the start, before the explicit non-subject. Right. Nons. The two boys are still two.",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar11Later",
+      "expected_english_only": "Which is the verb-first version of",
+      "blind_asr": "which is the verb first version of.",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12Show",
+      "expected_english_only": "is the starting noun, the . The verb has a hidden subject, , meaning he. It refers back to the pupil, who is the person going.",
+      "blind_asr": "is the starting noun, the verb has a hidden subject, meaning he, it refers back to the pupil, who is the person going.",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar12ShowTap",
+      "expected_english_only": "Tap or Find who does it.",
+      "blind_asr": "Tap, or find who does it.",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12Show2",
+      "expected_english_only": "He sits in the classroom attentively. tells where; it starts with a preposition. describes his state while sitting: the",
+      "blind_asr": "He sits in a class from attentively, tells where it starts with a preposition, describes his state while sitting at the...",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar12Show2Tap",
+      "expected_english_only": "Tap or Show how he sits.",
+      "blind_asr": "Tap, or show how he sits.",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12Show3",
+      "expected_english_only": "The boy goes because he loves learning. answers why, not how. This is . Both and can be , so meaning helps us choose.",
+      "blind_asr": "The boy goes because he loves learning, answers why, not how. This it is. First, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then, then",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar12Show3Tap",
+      "expected_english_only": "Tap or Show the reason.",
+      "blind_asr": "tab, or show the reason.",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar12Use",
+      "expected_english_only": "In the passage about the pupil, what is the hidden subject of",
+      "blind_asr": "in the passage about the pupil. What is the hidden subject of?",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12UseNoPupil",
+      "expected_english_only": "The word identifies the person in the passage, but the grammatical subject of this later verb is hidden.",
+      "blind_asr": "The word identifies the person in the passage, but the grammatical subject of this later verb is hidden.",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12UseThen",
+      "expected_english_only": "is the hidden subject and it refers to the pupil. is the object: what he studies.",
+      "blind_asr": "is the hidden subject and it refers to the pupil, is the object to what he studies.",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar12Apply",
+      "expected_english_only": "In the school paragraph, he cares about learning for the progress of his country. What is the job of",
+      "blind_asr": "In the school paragraph, he cares about learning for the progress of his country, what is the job of?",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12ApplyNoState",
+      "expected_english_only": "A describes how a person is during an action. here explains the reason for caring about learning.",
+      "blind_asr": "A, describes how person is during an action, here explains the reason for caring about learning.",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar12ApplyNoObject",
+      "expected_english_only": "Ask what receives the action. tells the purpose here, not an object.",
+      "blind_asr": "Ask what receives the action. Tells the purpose here. Not an object.",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12ApplyThen",
+      "expected_english_only": "explains why he cares about learning. It is , not",
+      "blind_asr": "Explains what he cares about learning. It did is... Nance la la la.",
+      "normalized_exact": false
+    },
+    {
+      "key": "en-pilot-ar12Fresh",
+      "expected_english_only": "The pupil listens to the teacher's explanation. What is the hidden subject of",
+      "blind_asr": "The pupil listens to the teacher's explanation, what is the hidden subject of?",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12FreshThen",
+      "expected_english_only": "is the hidden subject. It refers to the pupil, not the teacher.",
+      "blind_asr": "is the hidden subject, it refers to the pupil, not the teacher.",
+      "normalized_exact": true
+    },
+    {
+      "key": "en-pilot-ar12Later",
+      "expected_english_only": "In , which job does have?",
+      "blind_asr": "in, which job does, have.",
+      "normalized_exact": true
+    }
+  ],
+  "note": "Arabic-only exact approved MP3 unchanged; mixed speech decodes each approved native MP3 in full, no Arabic rerender or filtering, joins new English PCM and re-encodes combined MP3. Source printed Arabic and lesson text unchanged. No old Kareem newly rendered or copied into new assets."
+}

@@ -132,7 +132,7 @@ function showPlay(){
  revMain('play',`<div class="scene quiz">${revTop('midLesson(rid)','Lesson',revSheet(17))}
  <article class="screen"><div class="spread"><span class="tag">${revNames[rs]} · ${rIndex+1} / ${a.items.length}</span>${revBtn('Jump to','revPick()','link tiny')}</div>
  <div class="road">${a.items.map((_,j)=>`<i class="${j===rIndex?'now':v.marks[rid+'-'+j]?'passed':''}"></i>`).join('')}</div>
- <div class="quizgrid ${map?'withmap':''}">${map}<div><div class="row hearq">${revVoice('ar-'+q,'Question')}${revBtn('Words','midWords()','link tiny')}</div>
+ <div class="quizgrid ${map?'withmap':''}">${map}<div><div class="row hearq">${rs==='ar'?'':revVoice('ar-'+q,'Question')}${revBtn('Words','midWords()','link tiny')}</div>
  ${AR(rh(x[0]),'qText')}
  ${revCards[a.help?.[rIndex]]?revBtn("Show me how · "+revCards[a.help[rIndex]][1],"openCoach('"+a.help[rIndex]+"')","pill tiny coachAsk"):''}
  ${a.help?.[rIndex]==='dict'?`<div class="coachShelf">${revVoice('ar-dict-'+key,'Play practice sentence','pill primary')}<p>Listen, write, then compare. This is a practice sentence. Your teacher may use a different one.</p></div>`:''}
@@ -141,24 +141,26 @@ function showPlay(){
  <div id="checkmsg" aria-live="polite"></div>${playerControls(false)}</article>
  <div class="spread revFoot">${revBtn(icon('back',17)+' Back','revPos?stepRev(-1):midLesson(rid)','link')}
  ${revBtn('Next '+icon('next',18),'skipRev()','pill primary goNext')}</div></div>`)
+ if(rs==='ar')arabicPractice.mount($('.hearq'),{text:x[0],key:'mid-ar-'+q,choices:x.length===4?()=>document.querySelectorAll('.ansbox .ans'):null,hint:()=>a.cue?.[rIndex]||'Read the question again. Find the key instruction before you choose.',onHint:()=>{revGuided=true;(v.peek??={})[key]=true;saveClub()},onChange:s=>{document.querySelectorAll('.hearq>button,.coachAsk').forEach(b=>b.hidden=!s.hints);if(!s.hints&&!revDone)$('#checkmsg').replaceChildren()}})
  document.querySelector('.goNext').innerHTML='Skip '+icon('next',18)
 }
 function midWords(){
+ if(rs==='ar'&&rView==='play'&&!arabicPractice.settings().hints)return;
  popup('Word guide',`<div class="words">${revPage().words.map(([word,meaning],i)=>`<button class="gloss wordAudio" onclick="reading('mid-ar-${rid}-w${i}',this)"><span class="wordPlay">${speaker()}</span>${AR(rh(word))}<strong>${rh(meaning)}</strong></button>`).join('')}</div>${playerControls(false)}`)
 }
 function pickRev(b,i){
  if(revDone)return
- stopVoice()
+ if(rs==='ar')arabicPractice.stop();stopVoice()
  if(i===0){b.classList.add('yes');answerRev(true);return}
  revMiss=true;b.disabled=true;b.classList.add('no')
  const v=revData();v.later[revKey()]=true;v.peek=v.peek||{};v.peek[revKey()]=true;saveClub()
  const x=revPage().items[rIndex]
- $('#checkmsg').innerHTML=`<p class="notice">Try once more. ${rh(x[2])}</p>${revVoice('en-'+rid+'-q'+rIndex,'English clue')}`
+ $('#checkmsg').innerHTML=rs==='ar'?`<p class="notice">Try once more.${arabicPractice.settings().hints?' Read the instruction and compare the choices again.':''}</p>`:`<p class="notice">Try once more. ${rh(x[2])}</p>${revVoice('en-'+rid+'-q'+rIndex,'English clue')}`
  $('#checkmsg').scrollIntoView({block:'nearest'})
 }
 function answerRev(marked){
  if(revDone)return
- stopVoice();revDone=true
+ if(rs==='ar')arabicPractice.stop();stopVoice();revDone=true
  const v=revData(),key=revKey(),x=revPage().items[rIndex]
  if(!v.marks[key])v.marks[key]=marked?(revMiss||revGuided?2:1):3
  if(!revMiss)delete v.later[key]
@@ -192,6 +194,7 @@ function coachMenu(a){
  return topics.length?`<details class="coachShelf"><summary>Show me how · ${topics.length} short lessons</summary><div class="row">${topics.map(t=>revBtn(revCards[t][1],"openCoach('"+t+"')")).join('')}</div></details>`:''
 }
 function openCoach(t){
+ if(rs==='ar'&&rView==='play'&&!arabicPractice.settings().hints&&!revDone)return;
  if(rView==='play'&&!revDone){
   revGuided=true
   const v=revData();(v.peek ||= {})[revKey()]=true;saveClub()

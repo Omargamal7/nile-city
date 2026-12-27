@@ -11,171 +11,225 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "Sound",
-          "Crack!"
-        ],
-        [
-          "Dialogue",
-          "“Wait!”"
-        ]
+      "kind": "device",
+      "title": "Story hooks",
+      "icons": [
+        "cloud",
+        "speech"
       ],
-      "given": 2
+      "labels": [
+        "Sound",
+        "Dialogue"
+      ],
+      "tag": "An opening"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Hooks, setting, mood and voice"
-          ],
-          [
-            "Discover",
-            "Crack!"
-          ]
+        "kind": "device",
+        "title": "A story begins",
+        "icons": [
+          "cloud",
+          "sound"
         ],
-        "given": 1
+        "labels": [
+          "Storm",
+          "Sound"
+        ],
+        "tag": "Hook"
       },
-      "at": "closed",
-      "ask": "Which description might fit “Sound”?",
+      "ask": "Which opening can grab a reader’s attention?",
       "choices": {
-        "g0": "Crack!",
-        "g1": "“Wait!”"
+        "a": "A sudden sound",
+        "b": "The end"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Sound",
-            "Crack!"
-          ]
+        "kind": "clue",
+        "title": "Sound hook",
+        "context": [
+          "Crack! Lightning split the sky."
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "Starts with a sound"
       },
-      "do": "reveal",
-      "say": "Sound: Crack!."
+      "do": "show",
+      "say": "A hook grabs attention. A sound hook begins with a sound, such as Crack! Lightning split the sky.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the opening sound."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Dialogue",
-            "“Wait!”"
-          ]
+        "kind": "clue",
+        "title": "Dialogue hook",
+        "context": [
+          "“Wait!” whispered a friend."
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "Starts with dialogue"
       },
-      "do": "reveal",
-      "say": "Dialogue: “Wait!”."
+      "do": "show",
+      "say": "A dialogue hook begins with someone speaking. This short practice opening starts with Wait! whispered a friend.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the spoken words."
+      }
+    },
+    {
+      "name": "show2B",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Question hook",
+        "context": [
+          "What is hiding in the cave?"
+        ],
+        "clueIndex": 0,
+        "tag": "Starts with a question"
+      },
+      "do": "show",
+      "say": "A question hook makes the reader wonder what will happen next. What is hiding in the cave?",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the question."
+      }
+    },
+    {
+      "name": "show2C",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "-ing action hook",
+        "context": [
+          "Climbing the stone tower",
+          "I felt nervous."
+        ],
+        "clueIndex": 0,
+        "tag": "An -ing action"
+      },
+      "do": "show",
+      "say": "A gerund action hook begins with an -ing action. Climbing the stone tower, I felt nervous.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the opening action."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Setting",
-            "An empty street at dusk"
-          ]
+        "kind": "clue",
+        "title": "Setting hook",
+        "context": [
+          "An empty street at dusk."
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "Where and when"
       },
-      "do": "reveal",
-      "say": "Setting: An empty street at dusk."
+      "do": "show",
+      "say": "A setting hook describes where and when a story starts. An empty street at dusk sets the scene.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the setting clue."
+      }
     },
     {
-      "name": "rule1",
-      "scene": "e5-learning-map",
+      "name": "show3B",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "A hook grabs attention."
-          ]
+        "kind": "clue",
+        "title": "Flashback hook",
+        "context": [
+          "Last summer, I got lost."
         ],
-        "given": 0
+        "clueIndex": 0,
+        "tag": "A memory from the past"
       },
-      "do": "reveal",
-      "say": "A hook grabs attention."
-    },
-    {
-      "name": "rule2",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "You can open with sound, dialogue, a question, an -ing action, a setting or a flashback."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "You can open with sound, dialogue, a question, an -ing action, a setting or a flashback."
+      "do": "show",
+      "say": "A flashback hook starts by remembering something from the past. Last summer, I got lost.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the time clue."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Describe where and when, then show the characters."
-          ]
+        "kind": "structure",
+        "title": "Set the scene",
+        "events": [
+          "An empty street",
+          "At dusk",
+          "Two friends approach"
         ],
-        "given": 0
+        "tag": "Where, when and who",
+        "layout": "describe"
       },
-      "do": "reveal",
-      "say": "Describe where and when, then show the characters."
+      "do": "show",
+      "say": "A good introduction shows where and when the events happen and who is involved.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the scene details."
+      }
     },
     {
       "name": "rule4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Mood is the feeling created for the reader; voice is the writer’s style."
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "First day",
+            "body": [
+              "I could not stop smiling."
+            ],
+            "tag": "Cheerful"
+          },
+          {
+            "title": "First day",
+            "body": [
+              "I felt nervous as thunder roared."
+            ],
+            "tag": "Tense"
+          }
         ],
-        "given": 0
+        "selected": 0
       },
-      "do": "reveal",
-      "say": "Mood is the feeling created for the reader; voice is the writer’s style."
+      "do": "show",
+      "say": "Mood is the feeling a story creates for the reader. Voice is the writer’s style. Compare a cheerful and tense first day of school.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the contrasting ways of telling it."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "You are writing a story about a storm at sea."
-          ],
-          [
-            "Answer",
-            "Crash! A huge wave struck the boat."
-          ]
-        ],
-        "given": 1
+        "kind": "edit",
+        "title": "Storm at sea",
+        "beforeText": "Opening sentence",
+        "afterText": "Crash! A huge wave struck the boat.",
+        "chip": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "You are writing a story about a storm at sea. — Choose the sound hook.",
       "choices": {
         "o0": "Crash! A huge wave struck the boat.",
@@ -183,29 +237,26 @@
         "o2": "The end."
       },
       "right": "o0",
-      "wrong": "Crash is an immediate sound, inviting the reader into the event.",
+      "wrong": {
+        "o1": "We were on a boat tells the setting but does not begin with a sound.",
+        "o2": "The end is a closing, not an attention-grabbing opening."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Crash is an immediate sound, inviting the reader into the event."
+        "do": "show",
+        "say": "Crash! begins with a sound. The wave striking the boat immediately places us in the action."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Write an exciting opening about exploring a cave."
-          ],
-          [
-            "Answer",
-            "“Stop! I heard something,” whispered a friend."
-          ]
-        ],
-        "given": 1
+        "kind": "edit",
+        "title": "Exploring a cave",
+        "beforeText": "Opening sentence",
+        "afterText": "“Stop! I heard something,” whispered a friend.",
+        "chip": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Write an exciting opening about exploring a cave. — Choose a dialogue hook.",
       "choices": {
         "o0": "The cave was big.",
@@ -213,10 +264,13 @@
         "o2": "It ended happily."
       },
       "right": "o1",
-      "wrong": "Spoken dialogue introduces action and tension immediately.",
+      "wrong": {
+        "o0": "The cave was big describes the setting, not spoken words.",
+        "o2": "It ended happily belongs to an ending, not dialogue at the start."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Spoken dialogue introduces action and tension immediately."
+        "do": "show",
+        "say": "The friend’s spoken warning begins the story with dialogue."
       }
     }
   ],

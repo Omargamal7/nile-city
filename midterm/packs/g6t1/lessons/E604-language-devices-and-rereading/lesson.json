@@ -4,216 +4,337 @@
   "title": "Language devices and rereading",
   "label": "Paper 1 · Language devices and rereading",
   "source": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 3, PDF page 6 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 4, PDF page 7 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 4, PDF page 7 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 49, PDF page 52; Wonders Nonfiction Booklet · p. 50, PDF page 53; Wonders Nonfiction Booklet · p. 51, PDF page 54; Wonders Nonfiction Booklet · p. 52, PDF page 55 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-document",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "As bright as the sun",
+        "icons": [
+          "smile",
+          "sun"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Smile",
+          "Sun"
+        ],
+        "tag": "Simile"
       },
-      "ask": "Let's explore language devices and rereading. Which approach would you like?",
+      "ask": "Is the smile really the Sun, or is the writer comparing them?",
       "choices": {
-        "a": "See an example",
-        "b": "Work it out"
+        "a": "Comparing them",
+        "b": "It really is the Sun"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "As bright as the sun",
+        "icons": [
+          "smile",
+          "sun"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Smile",
+          "Sun"
+        ],
+        "tag": "Simile"
       },
       "do": "show",
-      "say": "Figurative language: words used in a special way, not with their plain meaning, to make a picture or a comparison.; Simile: a direct comparison between two unlike things using the words like or as.; Metaphor: a direct comparison between two unlike things without like or as. It says one thing is another thing."
+      "say": "Figurative language uses words in a special way to create an image or comparison. A simile compares unlike things using like or as.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the comparison."
+      }
+    },
+    {
+      "name": "show1B",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Like a sleeping giant",
+        "context": [
+          "Like a sleeping giant",
+          "Mount St. Helens lay still."
+        ],
+        "clueIndex": 0,
+        "tag": "Simile"
+      },
+      "do": "show",
+      "say": "The school passage compares Mount St. Helens to a sleeping giant using like. It is a simile, not an actual giant.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the comparison word."
+      }
     },
     {
       "name": "show2",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "The classroom was a zoo",
+        "icons": [
+          "classroom",
+          "zoo"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Classroom",
+          "Zoo"
+        ],
+        "tag": "Metaphor"
       },
       "do": "show",
-      "say": "Simile from the booklet: Her smile was as bright as the sun.; Metaphor from the booklet: The classroom was a zoo after the teacher left. The classroom was not really a zoo. It was very noisy.; From Mount St. Helens: Like a sleeping giant, Mount St. Helens lay still is a simile (it uses like)."
+      "say": "A metaphor says one thing is another without like or as. The classroom was a zoo means it was noisy and chaotic, not a real zoo.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the figurative comparison."
+      }
     },
     {
       "name": "show3",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "The wind whispered",
+        "icons": [
+          "wind",
+          "whisper"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Wind",
+          "Human action"
+        ],
+        "tag": "Personification"
       },
       "do": "show",
-      "say": "Personification: giving human qualities or actions to objects, animals, or ideas.; Hyperbole: an extreme exaggeration. It is not meant to be true. It makes a strong impression."
+      "say": "Personification gives a human quality or action to something nonhuman. The wind whispered; people whisper, not the wind literally.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the human action."
+      }
     },
     {
       "name": "show4",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "I could eat a horse",
+        "icons": [
+          "plate",
+          "horse"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Hunger",
+          "Horse"
+        ],
+        "tag": "Hyperbole"
       },
       "do": "show",
-      "say": "Personification: The wind whispered secrets through the trees. Wind cannot whisper. People whisper.; Hyperbole: I'm so hungry I could eat a horse. The speaker cannot really eat a horse. The speaker means I am very hungry."
+      "say": "Hyperbole is extreme exaggeration for emphasis. I could eat a horse means I am very hungry; it is not meant literally.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the exaggerated comparison."
+      }
     },
     {
       "name": "show5",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "soundwords",
+        "title": "Repeated sound",
+        "events": [
+          "Peter",
+          "Piper",
+          "picked",
+          "peppers"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "prefix": 1,
+        "tag": "Alliteration"
       },
       "do": "show",
-      "say": "Alliteration: the same beginning consonant sound repeated in words that are close together.; Onomatopoeia: a word that copies the sound it names, for example cuckoo and sizzle."
+      "say": "Alliteration repeats the same beginning consonant sound in nearby words. Peter, Piper, picked and peppers repeat the p sound.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the repeated sound."
+      }
     },
     {
       "name": "show6",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "Words imitate sounds",
+        "icons": [
+          "clock",
+          "fire"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Ticked",
+          "Crackled"
+        ],
+        "tag": "Onomatopoeia"
       },
       "do": "show",
-      "say": "Alliteration: Peter Piper picked a peck of pickled peppers. (the p sound repeats); Onomatopoeia: The clock ticked steadily on the wall. The fire crackled as the logs burned."
+      "say": "Onomatopoeia uses a word that imitates the sound it names. The clock ticked and the fire crackled are school examples.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the sound examples."
+      }
     },
     {
       "name": "show7",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "Under the weather",
+        "icons": [
+          "cloud",
+          "sick"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Literal",
+          "Feeling sick"
+        ],
+        "tag": "Idiom"
       },
       "do": "show",
-      "say": "Idiom: a phrase whose meaning cannot be understood from the meaning of each word.; Imagery: describing words that use the five senses (sight, sound, smell, taste, touch) to make a picture in the reader's mind.; Oxymoron: two words with opposite meanings put together."
+      "say": "An idiom has a meaning different from the literal words. Under the weather means feeling sick, not literally standing under the weather.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the intended meaning."
+      }
     },
     {
       "name": "show8",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "device",
+        "title": "A pine woodland",
+        "icons": [
+          "wind",
+          "pine",
+          "sound"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Touch",
+          "Smell",
+          "Sound"
+        ],
+        "tag": "Imagery"
       },
       "do": "show",
-      "say": "Idiom: He's feeling under the weather. It means he is feeling sick.; Imagery: The crisp, cool air bit at her exposed skin, carrying the sweet scent of pine needles (touch and smell).; Oxymoron: deafening silence, silent scream."
+      "say": "Imagery uses descriptive language to appeal to the senses. The school example gives cool air, the sweet scent of pine needles and rustling leaves.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the senses."
+      }
+    },
+    {
+      "name": "show8B",
+      "at": "neutral",
+      "set": {
+        "kind": "device",
+        "title": "Deafening silence",
+        "icons": [
+          "speaker",
+          "quiet"
+        ],
+        "labels": [
+          "Deafening",
+          "Silence"
+        ],
+        "tag": "Oxymoron"
+      },
+      "do": "show",
+      "say": "An oxymoron puts apparently opposite words together. Deafening silence stresses how intense the quiet is.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the contrasting meanings."
+      }
     },
     {
       "name": "show9",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
+        "kind": "clue",
+        "title": "Weather: lines 15–20",
+        "context": [
+          "Humidity is water in the air.",
+          "Clouds, rain and snow",
+          "all have to do with humidity."
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "clueIndex": 1,
+        "tag": "Reread the cited lines"
       },
       "do": "show",
-      "say": "The model exam passage is An Overview of the Weather (booklet p. 49 to 52). The teacher asked the class to read it.; The directions say: use the reread strategy to check for understanding. Reread means read a part again when it is not clear.; Some questions say (Refer to lines 15 to 20). Go back to those lines. The answer is there."
+      "say": "The Weather model exam asks you to reread. If a question cites lines 15 to 20, return to that exact part of the passage.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the cited evidence."
+      }
     },
     {
       "name": "show10",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
+        "kind": "features",
+        "title": "Weather factors",
         "labels": [
-          "Language",
-          "Comparison",
-          "Sound",
-          "Picture"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+          "Temperature",
+          "Humidity",
+          "Wind speed and direction",
+          "Air pressure"
+        ]
       },
       "do": "show",
-      "say": "Question kinds in the model exam:; text features (headings, factual information); facts from a paragraph (the four main factors of weather); word meaning in context (humidity, forecast); an antonym (spread out); why the author made a comparison (a crowded room and air pressure); how subheadings help the reader"
+      "say": "The passage names four weather factors: temperature, humidity, wind speed and direction, and air pressure. Use the headings to find facts.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the information groups."
+      }
+    },
+    {
+      "name": "show10B",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Forecast",
+        "context": [
+          "A forecast for a week",
+          "Helps you set future plans"
+        ],
+        "clueIndex": 1,
+        "tag": "Predicts future weather"
+      },
+      "do": "show",
+      "say": "The model exam asks word meanings, antonyms, comparisons and headings. The forecast for a week helps you plan ahead: it predicts future weather.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the clue about future plans."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "device",
+        "title": "The wind whispered",
+        "icons": [
+          "wind",
+          "whisper"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Wind",
+          "Whisper"
+        ],
+        "tag": "Personification"
       },
       "ask": "The wind whispered secrets through the trees. — Which figure of speech is in \"The wind whispered secrets through the trees\"?",
       "choices": {
@@ -223,26 +344,31 @@
         "d": "hyperbole"
       },
       "right": "b",
-      "wrong": "Wind cannot whisper. Giving a human action to a thing is personification (book definition).",
+      "wrong": {
+        "a": "A simile compares things using like or as; this sentence gives wind a human action.",
+        "c": "Alliteration repeats a beginning consonant sound, but the main device here is wind being given the human action whisper.",
+        "d": "Hyperbole is extreme exaggeration. The key clue here is a human action given to wind."
+      },
       "then": {
         "do": "show",
-        "say": "Wind cannot whisper. Giving a human action to a thing is personification (book definition)."
+        "say": "Personification: whispering is a human action, given to the wind in this sentence."
       }
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "device",
+        "title": "The fire crackled",
+        "icons": [
+          "fire",
+          "sound"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Language devices and rereading"
+        "labels": [
+          "Fire",
+          "Crackled"
+        ],
+        "tag": "Onomatopoeia"
       },
       "ask": "\"The fire crackled as the logs burned.\" The word crackled is onomatopoeia.",
       "choices": {
@@ -250,10 +376,12 @@
         "b": "False"
       },
       "right": "a",
-      "wrong": "The booklet gives this sentence as an onomatopoeia example: crackled copies the sound.",
+      "wrong": {
+        "b": "Crackled imitates the sound of the burning logs. This is onomatopoeia."
+      },
       "then": {
         "do": "show",
-        "say": "The booklet gives this sentence as an onomatopoeia example: crackled copies the sound."
+        "say": "True. Crackled imitates the sound it names."
       }
     }
   ],

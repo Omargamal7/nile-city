@@ -95,7 +95,7 @@ function polishedFloorTexture(T, tr, kind, w, h, repX, repY) {
 
 // Local, deterministic surface artwork. Each floor is one textured quad, not hundreds of tile meshes.
 // Texture coordinates cover the whole zone, so metres retain the same pattern scale in every room.
-function homeZoneSurface(T,tr,z) {
+function homeZoneSurface(T,tr,z,walls=[]) {
   if(typeof document==='undefined')return null;
   const w=z.xMax-z.xMin,d=z.zMax-z.zMin, isBed=z.id==='bedroom',out=z.id==='veranda',garden=z.id==='garden';
   const c=document.createElement('canvas');c.width=768;c.height=Math.max(128,Math.round(768*d/w));const x=c.getContext('2d');if(!x)return null;
@@ -158,7 +158,7 @@ function homeZoneSurface(T,tr,z) {
   }else{
     x.fillStyle='#b3a384';x.fillRect(0,0,W,H);
     const n=Math.max(1,Math.round(w/.75)),m=Math.max(1,Math.round(d/.75)),tw=W/n,th=H/m;
-    for(let j=0;j<m;j++)for(let i=0;i<n;i++){drawTile(i*tw,j*th,tw,th,[234,216,180]);if((i+j)%2===0){x.fillStyle='#b3a28b';x.fillRect(i*tw+tw-2,j*th+th-2,4,4)}}
+    for(let j=0;j<m;j++)for(let i=0;i<n;i++){drawTile(i*tw,j*th,tw,th,[221,203,169]);if((i+j)%2===0){x.fillStyle='#b3a28b';x.fillRect(i*tw+tw-2,j*th+th-2,4,4)}}
     x.strokeStyle='#80664a';x.lineWidth=.025*sc;x.strokeRect(.19*sc,.19*sy,W-.38*sc,H-.38*sy);
     x.strokeStyle='#ae8153';x.lineWidth=.025*sc;x.strokeRect(.25*sc,.25*sy,W-.50*sc,H-.50*sy);
   }
@@ -166,11 +166,30 @@ function homeZoneSurface(T,tr,z) {
   if(!out&&!garden){
     const edges=[[0,0,0,H*.085,0,0,W,H*.085],[0,H,0,H*.94,0,H*.94,W,H*.06],[0,0,W*.055,0,0,0,W*.055,H],[W,0,W*.945,0,W*.945,0,W*.055,H]];
     for(const [a,b,e,f,l,t,ww,hh] of edges){let g=x.createLinearGradient(a,b,e,f);g.addColorStop(0,'rgba(63,40,23,.24)');g.addColorStop(1,'rgba(63,40,23,0)');x.fillStyle=g;x.fillRect(l,t,ww,hh);}
-    // A hint of daylight with pane divisions baked into floor texture rather than a GPU shadow pass.
-    x.save();x.translate(W*.63,H*.17);x.transform(1,.25,-.36,1,0,0);
-    const sun=x.createLinearGradient(0,0,0,H*.28);sun.addColorStop(0,'rgba(255,248,196,.25)');sun.addColorStop(1,'rgba(255,248,196,0)');
-    x.fillStyle=sun;for(const i of [0,1])for(const j of [0,1])x.fillRect(i*W*.085,j*H*.135,W*.08,H*.13);
-    x.restore();
+    // Baked daylight: project each real opening into its adjacent interior zone.
+    // Four softly edged panes respect the window's actual width and mullions;
+    // no added meshes, shadow passes, hit surfaces or collision changes.
+    const cx=(z.xMin+z.xMax)/2,cz=(z.zMin+z.zMax)/2;
+    const inside=(px,pz)=>px>z.xMin+.025&&px<z.xMax-.025&&pz>z.zMin+.025&&pz<z.zMax-.025;
+    for(const wall of walls){
+      const dx=wall.b.x-wall.a.x,dz=wall.b.z-wall.a.z,L=Math.hypot(dx,dz);if(!L)continue;
+      const tx=dx/L,tz=dz/L,mx=(wall.a.x+wall.b.x)/2,mz=(wall.a.z+wall.b.z)/2;
+      const sign=((cx-mx)*-tz+(cz-mz)*tx)>=0?1:-1,nx=-tz*sign,nz=tx*sign;
+      for(const o of wall.openings||[]){
+        if(o.bottom<=.10||o.width<.2||o.height<.2)continue;
+        const wx=wall.a.x+tx*(o.offset+o.width/2),wz=wall.a.z+tz*(o.offset+o.width/2);
+        if(!inside(wx+nx*.20,wz+nz*.20)||inside(wx-nx*.20,wz-nz*.20))continue;
+        const direct=nx>.6,depth0=o.bottom*1.08,depth1=(o.bottom+o.height)*1.30,skew=tx*.34+tz*.19;
+        const point=(u,v)=>[(wx+tx*((u-.5)*o.width+v*skew)+nx*v-z.xMin)*sc,(wz+tz*((u-.5)*o.width+v*skew)+nz*v-z.zMin)*sy];
+        const patch=(u0,u1,v0,v1)=>{const p=[point(u0,v0),point(u1,v0),point(u1,v1),point(u0,v1)];x.beginPath();x.moveTo(...p[0]);for(const xy of p.slice(1))x.lineTo(...xy);x.closePath();x.fill()};
+        const a=point(.5,depth0),b=point(.5,depth1);
+        x.save();x.filter='blur(5px)';x.fillStyle=direct?'rgba(250,221,155,.24)':'rgba(250,228,174,.18)';patch(-.045,1.045,depth0-.10,depth1+.14);x.restore();
+        const ray=x.createLinearGradient(...a,...b);ray.addColorStop(0,direct?'rgba(255,246,198,.88)':'rgba(255,242,190,.75)');ray.addColorStop(.68,direct?'rgba(255,243,184,.65)':'rgba(255,240,185,.52)');ray.addColorStop(1,'rgba(255,239,192,.16)');
+        x.save();x.filter='blur(1.8px)';x.fillStyle=ray;
+        for(const [u0,u1] of [[.035,.483],[.517,.965]])for(const [v0,v1] of [[depth0,depth0+(depth1-depth0)*.48],[depth0+(depth1-depth0)*.52,depth1]])patch(u0,u1,v0,v1);
+        x.restore();
+      }
+    }
 
   }
   const t=tr.t(new T.CanvasTexture(c));if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
@@ -190,18 +209,27 @@ function homeCurtains(T,tr,group,op,side){
   const sgn=side<0?-1:1,span=op.e-op.s, height=op.t-op.b;
   if(span<.65||height<.5||typeof document==='undefined')return;
   const rod=tr.m(new T.MeshStandardMaterial({color:0x8e653c,roughness:.48,metalness:.35}));
-  const linen=tr.m(new T.MeshStandardMaterial({color:0xf0dbc0,roughness:.97,side:T.DoubleSide}));
+  // Shared tiny linen map for each existing curtain: soft pleat highlights,
+  // a woven vertical thread pattern and an embroidered warm hem.
+  const cache=tr._hc||(tr._hc={});
+  if(!cache.curtainMap){const c=document.createElement('canvas');c.width=64;c.height=128;const x=c.getContext('2d');if(x){
+    const g=x.createLinearGradient(0,0,64,0);for(let i=0;i<=14;i++)g.addColorStop(i/14,i%2?'#c9b08a':'#f4e0bc');x.fillStyle=g;x.fillRect(0,0,64,128);
+    for(let v=0;v<128;v+=3){x.fillStyle='rgba(119,96,62,.09)';x.fillRect(0,v,64,1)}for(let u=0;u<64;u+=4){x.fillStyle='rgba(255,247,224,.16)';x.fillRect(u,0,1,128)}
+    x.fillStyle='#b49b72';x.fillRect(0,118,64,2);x.fillStyle='#f7e7c6';x.fillRect(0,121,64,2);
+    const t=tr.t(new T.CanvasTexture(c));if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;t.anisotropy=2;cache.curtainMap=t;
+  }}
+  const linen=tr.m(new T.MeshStandardMaterial({color:cache.curtainMap?0xffffff:0xf0dbc0,map:cache.curtainMap||null,roughness:.97,side:T.DoubleSide}));
   const beam=new T.Mesh(tr.g(new T.CylinderGeometry(.018,.018,span+.31,8)),rod);beam.rotation.z=Math.PI/2;beam.position.set((op.s+op.e)/2,op.t+.07,sgn*.17);group.add(beam);
   for(const direction of [-1,1]){
     const width=Math.min(.30,span*.21),ax=direction<0?op.s-.13:op.e+.13-width;
-    const pos=[],idx=[],cols=8,rows=2;
+    const pos=[],uv=[],idx=[],cols=8,rows=2;
     for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
       const u=i/cols,v=j/rows,fold=Math.sin(u*Math.PI*7)*.024;
       const taper=Math.sin(v*Math.PI)*.045;
-      pos.push(ax+u*width+direction*taper,op.t+.035-v*(height+.23),sgn*(.145+fold));
+      pos.push(ax+u*width+direction*taper,op.t+.035-v*(height+.23),sgn*(.145+fold));uv.push(u,1-v);
     }
     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*(cols+1)+i;idx.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1)}
-    const geo=tr.g(new T.BufferGeometry());geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+    const geo=tr.g(new T.BufferGeometry());geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
     const curtain=new T.Mesh(geo,linen);curtain.raycast=()=>{};group.add(curtain);
   }
 }

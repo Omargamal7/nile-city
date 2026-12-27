@@ -401,6 +401,15 @@ function drawEpCover(s){
 
 // ==================== REGISTER SCENE ====================
 scene('equal-piles',{
+ // G6's opt-in legend mirrors the actual visible badges. The existing
+ // Grade5 art stays unchanged; no trial result is exposed in the heap state.
+ labels:(L,s,state)=>{
+  const stage=L.one('.pkStage');if(!stage)return [];
+  const matrix=stage.querySelector('.pkBack svg')?.getScreenCTM(),scale=matrix?Math.hypot(matrix.c,matrix.d):Math.min(stage.clientWidth/560,stage.clientHeight/300),{cfg}=buildEpPlan(s);
+  if(state!=='piled')return 15.5*scale<13.02?[[String(cfg.a),String(cfg.b)]]:[];
+  const tried=[...new Set([...cfg.sizes,cfg.keep])];
+  return 14.5*scale<13.02?[tried.map(n=>n+' '+(cfg.a%n===0&&cfg.b%n===0?'✓':'✕'))]:[];
+ },
  set:{a:20,b:28,sizes:[2,4,5],keep:4,mode:'piles',look:'shirts'},
  things:['piles'],
  draw:(L,s)=>L.full('<g stroke="none">'+drawEpBack(EP,s)+'</g>')+

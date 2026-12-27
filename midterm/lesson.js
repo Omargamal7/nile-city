@@ -16,7 +16,7 @@ function lesson(o){
   // Go to a screen, to q1, q2 (the school questions), to day (another day) or to menu.
   to(at){
    if(!o.screens[at]&&!/^(q\d|day|menu|door)$/.test(at))throw Error('No screen called '+at)
-   L.keep(d=>{d.at=at;d.opened??=today()});lessonPath.length=0;pairBeat=null
+   L.keep(d=>{lessonReward.transition(o.id,d,at);d.at=at;d.opened??=today()});lessonPath.length=0;pairBeat=null
    if(o.screens[at])o.screens[at](L)
    else if(at==='menu')lessonMenu(o)
    else if(at==='door')lessonDoor(o)
@@ -122,15 +122,18 @@ function lesson(o){
   },
   // The end of the lesson. The first time through stays on record; later times are kept beside it.
   // A lesson without a school question (Science, Maths) is finished here. So its question for another day comes the next day.
-  record(){let evId='';L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-'+o.id+'-'+today()+'-'+Math.random().toString(36).slice(2,10);evId=d.run.evId;d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()});if(typeof NileAccount==='object'&&evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:'+o.id,label:o.title})},
+  record(){let evId='';L.keep(d=>{lessonReward.finish(o.id,d);d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-'+o.id+'-'+today()+'-'+Math.random().toString(36).slice(2,10);evId=d.run.evId;d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()});if(typeof NileAccount==='object'&&evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:'+o.id,label:o.title})},
   finish(){L.record();L.to(lessonGames(o).length?'door':o.school?.length?'q1':'menu')}
  }
  o.start=at=>{
   pairNow=me;pairNoSound=false
+  const explicit=at
   if(at==='again'){L.keep(d=>{d.run={}});at=first}
   const d=L.data
   if(!at&&/^q\d/.test(d.at)&&!o.school?.[d.at.slice(1)-1])d.at=first
-  L.to(at||(lessonDue(o.id)?'day':o.screens[d.at]||/^(q\d|menu)$/.test(d.at)||(d.at==='door'&&lessonGames(o).length)?d.at:first))
+  const target=at||(lessonDue(o.id)?'day':o.screens[d.at]||/^(q\d|menu)$/.test(d.at)||(d.at==='door'&&lessonGames(o).length)?d.at:first)
+  lessonReward.begin(o.id,d,first,target,explicit,o.steps||3)
+  L.to(target)
  }
  lessons[o.id]=o
 }
@@ -142,8 +145,11 @@ function lessonRecall(o){
  if(!parts||!Object.hasOwn(parts,q.right))throw Error('Invalid recall choices '+o.id)
  L.screen(0,`<div class="pkPiece pkBack">${o.cover()}</div>`,`<h2>${q.lines[0]}</h2>`,'pkRecall')
  const buttons=L.buttons(parts,'one')
+ const isArabic=o.subject==='ar'
+ if(isArabic)arabicPractice.mount(pairOne('.pkLines'),{text:()=>q.lines[0],key:q.mean?.startsWith('en-')?'mid-en-pilot-'+q.mean.slice(3):null,choices:()=>pairAll('.lsPicks button'),uniformChoices:true})
  lessonPath.splice(0,9,{right:buttons[q.right],wrong:Object.keys(buttons).filter(k=>k!==q.right).map(k=>buttons[k])})
  for(const [k,b] of Object.entries(buttons))b.onclick=()=>{
+  if(isArabic)arabicPractice.stop()
   L.keep(d=>{(d.day??={}).first??=(k===q.right?'right':k)})
   if(k!==q.right){b.disabled=true;pairSay('Not quite. Try another choice.');return}
   for(const v of Object.values(buttons))v.disabled=true
@@ -159,7 +165,8 @@ function lessonPaper(o,n,q){
  const L=o.L,day=n==='day',names=q.names||q.strips.map((_,i)=>'Part '+(i+1)),a={...q,names,ticks:q.ticks||names,plain:true}
  const sheet=`${q.page?`<div class="pkSheet"><small>${openPack.subjects[o.subject].sheet} · page ${q.page}</small>${q.lines.map(l=>`<p ${tongue(l)}>«${l.replace(/ ([:.؟])$/,'\u00a0$1')}»</p>`).join('')}</div>`:`<div class="pkLine pkBig ruText" ${tongue((q.lines||[]).join())}>${(q.lines||[]).join('<br>')}</div>`}`
  const stage=q.stage?`<div class="pkStage pkLow">${q.stage()}</div>`:''
- const paper=(top,work)=>{lessonPath.length=0;pairPaper(top,work)}
+ const isArabic=o.subject==='ar';
+ const paper=(top,work)=>{if(isArabic)arabicPractice.stop();lessonPath.length=0;pairPaper(top,work);if(isArabic&&work.includes(sheet))arabicPractice.mount(pairOne('.pkLines'),{text:(q.lines||[]).join(' '),key:q.hear?.startsWith('ar-')?'mid-ar-pilot-'+q.hear.slice(3):null,hint:'Read the school question carefully and identify what it asks you to do.',onChange:s=>{pairAll('.pkStrip.pkClosed').forEach(b=>b.hidden=!s.hints)}})}
  const last=()=>{
   if(day)L.keep(d=>{(d.day??={}).date??=today()});else if(n===o.school.length)L.keep(d=>{d.finished??=today()})
   paper('','')
@@ -175,20 +182,24 @@ function lessonPaper(o,n,q){
   pairSay('Write it on your paper. Tap a strip only if you need it.');pairBeat=null
   pairAll('.pkStrip').forEach(b=>b.onclick=()=>{
    const i=+b.dataset.i
-   if(b.classList.contains('pkClosed')){b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);L.keep(d=>{const s=day?(d.day??={}):(d.school[n]??={});s.strips=[...new Set([...(s.strips||[]),i])]})}
+   if(b.classList.contains('pkClosed')){if(isArabic&&!arabicPractice.settings().hints)return;b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);L.keep(d=>{const s=day?(d.day??={}):(d.school[n]??={});s.strips=[...new Set([...(s.strips||[]),i])]})}
    else if(b.classList.toggle('pkCovered'))return
    pairSay('Hear it. Say it. Tap it to cover it. Then write it.');pairDo(()=>pairHearStrip(a,i))
   })
   pairNext('Compare '+icon('next',19),last)
  }
  paper(stage,sheet);pairNext('Next '+icon('next',19),write)
- pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
+ if(!isArabic)pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
 }
 function lessonMenu(o){
  const L=o.L,d=L.data,page=!pilotSmall&&!!revBank[o.page]
+ // Source-verified Arabic practice pages are optional. Keep the established page
+ // link when no list exists, and expose each listed valid page once in the full build.
+ const pages=!pilotSmall&&o.subject==='ar'&&Array.isArray(o.practicePages)?[...new Set([o.page,...o.practicePages])].filter(k=>typeof k==='string'&&/^ar\d+$/.test(k)&&revBank[k]?.items?.length):[]
+ const examLinks=pages.length?pages.map((k,i)=>['Practice exam page '+k.slice(2),`midLesson('${k}');beginPlay(0)`,i?'pill':'pill primary']):page?[['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary']]:[]
  pairScreen(0,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<h2>${o.menu||o.title}</h2>
  <p>${lessonDue(o.id)?'Your new challenge is ready.':d.day?.date?'You did the challenge. Say it to someone at home.':o.later?'A new challenge comes on another day.':''}</p>
- <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],page&&['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary'],...lessonGames(o).map((g,i)=>[clubNames[g.game],`lessonGame('${o.id}',${i})`,'pill']),o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')
+ <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],...examLinks,...lessonGames(o).map((g,i)=>[clubNames[g.game],`lessonGame('${o.id}',${i})`,'pill']),o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')
  pairBeat=null
 }
 

@@ -11,41 +11,28 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-vocab-world",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-vocab-world",
     "set": {
-      "cards": [
-        [
-          "overflowing trash bins",
-          "bins that are too full and spilling"
-        ],
-        [
-          "rumbling engines",
-          "deep, loud sounds from running vehicles"
-        ]
-      ],
-      "given": 2
+      "title": "overflowing trash bins",
+      "tag": "Too full and spilling",
+      "illustration": "overflow",
+      "fx": "shift"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Prompt 1 vocabulary: a neighbourhood cleanup"
-          ],
-          [
-            "Discover",
-            "bins that are too full and spilling"
-          ]
-        ],
-        "given": 1
+        "title": "",
+        "tag": "Too full and spilling",
+        "illustration": "overflow",
+        "fx": "shift",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “overflowing trash bins”?",
       "choices": {
         "g0": "bins that are too full and spilling",
@@ -56,96 +43,100 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "overflowing trash bins",
-            "bins that are too full and spilling"
-          ]
-        ],
-        "given": 0
+        "title": "overflowing trash bins",
+        "tag": "Too full and spilling",
+        "illustration": "overflow",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "overflowing trash bins means bins that are too full and spilling."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "overflowing trash bins means bins that are too full and spilling. Rubbish spills out of a bin."
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "rumbling engines",
-            "deep, loud sounds from running vehicles"
-          ]
-        ],
-        "given": 0
+        "title": "rumbling engines",
+        "tag": "Deep engine sounds",
+        "illustration": "rumble",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "rumbling engines means deep, loud sounds from running vehicles."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "rumbling engines means deep, loud sounds from running vehicles. The truck engine shakes and rumbles."
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "deafening noise",
-            "a sound so loud that it nearly hurts"
-          ]
-        ],
-        "given": 0
+        "title": "deafening noise",
+        "tag": "Extremely loud",
+        "illustration": "deafen",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "deafening noise means a sound so loud that it nearly hurts."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "deafening noise means a sound so loud that it nearly hurts. The noise makes someone cover their ears."
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "put on a thinking cap",
-            "think carefully to solve a problem"
-          ]
-        ],
-        "given": 0
+        "title": "put on a thinking cap",
+        "tag": "Think carefully",
+        "illustration": "think",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "put on a thinking cap means think carefully to solve a problem."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "put on a thinking cap means think carefully to solve a problem. It is an idiom: the person is thinking, not wearing a real cap."
     },
     {
       "name": "show5",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "roll up your sleeves",
-            "get ready to work hard and help"
-          ]
-        ],
-        "given": 0
+        "title": "roll up your sleeves",
+        "tag": "Ready to work",
+        "illustration": "sleeves",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "roll up your sleeves means get ready to work hard and help."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "roll up your sleeves means get ready to work hard and help. It is an idiom for preparing to help with hard work."
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The park was messy with ___ scattered near the path."
-          ],
-          [
-            "Answer",
-            "overflowing trash bins"
-          ]
-        ],
-        "given": 1
+        "title": "overflowing trash bins",
+        "tag": "Too full and spilling",
+        "illustration": "overflow",
+        "fx": "shift",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The park was messy with ___ scattered near the path. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "sparkling stars",
@@ -155,27 +146,21 @@
       "right": "o2",
       "wrong": "overflowing trash bins: bins that are too full and spilling.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "overflowing trash bins: bins that are too full and spilling."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The sound of ___ from the waiting trucks filled the street."
-          ],
-          [
-            "Answer",
-            "rumbling engines"
-          ]
-        ],
-        "given": 1
+        "title": "rumbling engines",
+        "tag": "Deep engine sounds",
+        "illustration": "rumble",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The sound of ___ from the waiting trucks filled the street. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "rumbling engines",
@@ -185,7 +170,7 @@
       "right": "o0",
       "wrong": "rumbling engines: deep, loud sounds from running vehicles.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "rumbling engines: deep, loud sounds from running vehicles."
       }
     }

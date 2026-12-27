@@ -5,12 +5,12 @@ let coreSince=0,coreHelp=false,coreSaid=true,corePart=null
 const coreId=()=>coreIds[game],coreSay=right=>{if(coreSaid)return;coreSaid=true;clubBank.answer({game:coreId(),id:'item-'+id,right,help:coreHelp,ms:Math.round(performance.now()-coreSince)})}
 {
  // The games' own functions stay as they are. Each is wrapped here.
- const was={record,finishItem,setupFrame,ending,start,showClub,toggleDish,fly,playTake}
+ const was={record,finishItem,setupFrame,ending,start,showClub,toggleDish,fly,playTake,hint,example}
  record=(type,error=0)=>{
-  if(!complete){if(type===1)coreHelp=true;if(type===2){coreSound.sfx('wrong');coreSay(false)}}
+  if(!complete){if(type===1)coreHelp=true;if(type===2){if(coreId()==='film')arabicPractice.stop();coreSound.sfx('wrong');coreSay(false)}}
   was.record(type,error)
  }
- finishItem=()=>{coreSay(true);coreSound.sfx('right');was.finishItem()}
+ finishItem=()=>{if(coreId()==='film')arabicPractice.stop();coreSay(true);coreSound.sfx('right');was.finishItem()}
  setupFrame=()=>{
   was.setupFrame();coreSince=performance.now();coreHelp=false;coreSaid=repeat
   const tools=$('.scene .tools')
@@ -19,10 +19,14 @@ const coreId=()=>coreIds[game],coreSay=right=>{if(coreSaid)return;coreSaid=true;
    const back=$('.scene .intop .link');back.innerHTML=icon('back',19)+' Lesson';back.setAttribute('onclick','coreBack()')
    tools.firstElementChild.remove();$('.scene .after').remove()
   }else if(typeof houseStrip==='function')$('.scene .pre').insertAdjacentHTML('beforeend',houseStrip(coreId()))
+  if(coreId()==='film'){const h=$('#hint');if(h)h.hidden=true;arabicPractice.mount($('.scene .screen'),{text:()=>complete?'':[$('#caption')?.textContent,$('.dialogue')?.textContent].filter(Boolean).join(' '),choices:()=>complete?[]:document.querySelectorAll('#takes .choice'),hint:'Ask why the character acted, not where or when.',onHint:()=>{if(!complete){coreHelp=true}},onChange:s=>{const rule=$('.scene .after button');if(rule)rule.hidden=!s.hints;if(!s.hints&&!complete)$('#advice').replaceChildren()}})}
  }
+ hint=()=>{if(coreId()==='film'){if(!complete&&arabicPractice.settings().hints){coreHelp=true;$('#advice').textContent='Ask why the character acted, not where or when.'}return}was.hint()}
+ example=()=>{if(coreId()==='film'&&!arabicPractice.settings().hints)return;was.example()}
  start=(i,again=false)=>{corePart=null;was.start(i,again)}
  showClub=i=>{corePart=null;was.showClub(i)}
  ending=(early=false)=>{
+  if(coreId()==='film')arabicPractice.stop();
   if(!early){
    coreSound.sfx('win');clubBank.done({game:coreId()})
    if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round-complete',code:'game:'+coreId(),label:g?.title||coreId(),correct:freshWins,total:seq.length})

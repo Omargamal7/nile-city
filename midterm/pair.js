@@ -7,6 +7,62 @@ const pairKeep=change=>{change(pairData());saveClub()}
 // Which lesson is on the screen. The weather lesson (sky.js) uses the same clock, screens and strips.
 const pairMe={k:'a',title:'Who gets the thanks?',subject:'ar',data:pairData,foot:()=>revBtn('Kit Room','pairRoom()','link tiny')+revBtn('Play the lesson again','pairRestart()','link tiny')}
 let pairNow=pairMe
+// Explanation rewards follow real forward lesson transitions, never screen
+// numbers in a deep link. Only a primary Next click arms a transition.
+// The trail is stored with the per-pack lesson, the award flags with its
+// owner's bank; the caller's ordinary save commits both and the coins.
+const lessonReward=(()=>{
+ let s=null
+ const owner=()=>s&&s.owner===shelf()&&s.data===pairNow.data()&&s.pack===openPack.id
+ const current=(id,d)=>owner()&&s.id===id&&s.data===d
+ const begin=(id,d,first,at,explicit,steps)=>{
+  const old=d.rewardTrail,normal=!explicit||explicit===first||explicit==='again'
+  s={id,data:d,owner:shelf(),pack:openPack.id,steps:steps||3,n:0,initial:true,ready:false,active:false,notice:0,halfNotice:0}
+  // Old completed explanations are not paid retroactively. A pre-feature
+  // partial needs to begin at the first screen, not jump directly to the end.
+  if(clubBank.lessonAwardState(id).finish||((d.first||d.finished)&&!old))return
+  // A new, ineligible direct jump may set the old progress record later;
+  // keep a zero trail so a subsequent genuine start can still earn once.
+  if(!old)d.rewardTrail={at:first,done:0}
+  if(!normal)return
+  if(at===first)d.rewardTrail={at:first,done:0}
+  else if(!old||old.at!==at||d.at!==at||!Number.isInteger(old.done)||old.done<0||old.done>s.steps)return
+  s.active=true
+ }
+ const pay=(d,finish=false)=>{
+  const t=d.rewardTrail,half=Math.ceil(s.steps/2)
+  if(t.done>=half)s.halfNotice+=clubBank.lessonAward(s.id,'half')
+  if(finish){s.notice=clubBank.lessonAward(s.id,'finish');s.active=false}
+ }
+ const advance=(id,d,at,finish=false)=>{
+  if(!current(id,d))return
+  if(s.initial){s.initial=false;return}
+  if(!s.active)return
+  const t=d.rewardTrail
+  if(!s.ready||!t||t.at!==d.at||s.n<1||s.n>s.steps||s.n>t.done+1){s.active=false;return}
+  s.ready=false
+  if(finish&&(s.n!==s.steps||t.done<s.steps-1)){s.active=false;return}
+  t.done=Math.max(t.done,s.n);t.at=finish?'done':at
+  pay(d,finish);s.n=0
+ }
+ return {
+  begin,
+  transition:(id,d,at)=>advance(id,d,at,false),
+  finish:(id,d)=>advance(id,d,'done',true),
+  disarm(){if(owner())s.ready=false},
+  arm(){if(owner()&&s.active)s.ready=true},
+  screen(n){if(owner()&&s.active){s.n=n;if(n<1||n>s.steps||n>s.data.rewardTrail.done+1)s.active=false}},
+  panel(){
+   if(!owner())return ''
+   if(s.notice)return '<div class="pkReward pkRewardWin" role="status"><span aria-hidden="true">●</span> Lesson complete! <strong>+'+s.notice+' coins</strong> · Clubhouse: '+clubBank.coins+'</div>'
+   if(!s.active||!s.n)return ''
+   const a=clubBank.lessonAwardState(s.id)
+   if(a.finish)return ''
+   return '<div class="pkReward'+(s.halfNotice?' pkRewardWin':'')+'" role="status"><span aria-hidden="true">●</span> '+(a.half?'<strong>+5 earned</strong> · ':'Halfway <strong>+5</strong> · ')+'Finish <strong>+10 coins</strong></div>'
+  }
+ }
+})()
+
 const pairStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---------- One clock. The voice moves the pictures, and only one thing plays at a time.
@@ -122,19 +178,21 @@ const pairPic=name=>pairKit.box(...pairKit.parts[name],'aria-hidden="true"')
 const pairTurtle='<svg viewBox="0 0 32 24" width="29" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17Q6 5 15 5 23 5 24 17ZM12 6 10 17M18 6 20 17M7 11H23M24 14Q30 13 30 9 28 6 25 9M8 17V21M21 17V21"/></svg>'
 const pairLoop='<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12A8 8 0 1 1 17.500 6.200M18 2V7H13"/></svg>'
 function pairScreen(n,stage,work,kind=''){
+ lessonReward.screen(n)
  revMain('pilot',`<section class="pair ${kind} L-${pairNow.k}"><header class="pkTop">${revBtn(icon('back',17)+' Learn Mode','home()','link')}
  ${n?`<span class="pkSteps" role="img" aria-label="Screen ${n} of ${pairNow.steps||3}">${Array.from({length:pairNow.steps||3},(_,i)=>i+1).map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')}</span>`:'<span></span>'}
  <span class="pkTools"><button aria-label="Again" title="Again" onclick="pairAgain()">${pairLoop}</button><button id="pairSlow" aria-label="Slower" title="Slower" aria-pressed="${pairRate<1}" onclick="pairSlower()">${pairTurtle}</button></span></header>
- <h1 class="pkHide" tabindex="-1">${pairNow.title}</h1>${stage}<div class="pkWork">${work}</div></section>`,pairNow.subject)
+ <h1 class="pkHide" tabindex="-1">${pairNow.title}</h1>${stage}<div class="pkWork">${lessonReward.panel()}${work}</div></section>`,pairNow.subject)
  pairOne('h1').focus({preventScroll:true})
 }
 const pairBasics='<div class="pkLines"></div><p class="pkSay" role="status"></p><div class="pkDo"></div>'
 // One big button for the next step, and sometimes a small one.
 function pairNext(label,go,small,goSmall){
+ lessonReward.disarm()
  const box=pairOne('.pkDo')
  box.innerHTML=(label?`<button class="pill primary pkGo">${label}</button>`:'')+(small?`<button class="pill tiny pkMore">${small}</button>`:'')
- if(label)pairOne('.pkGo').onclick=go
- if(small)pairOne('.pkMore').onclick=goSmall
+ if(label)pairOne('.pkGo').onclick=e=>{lessonReward.arm();go?.(e)}
+ if(small){const b=pairOne('.pkMore'),support=pairNow.k==='a'&&/^(q[123]|day)$/.test(pairData().at)&&/I am stuck|I need my first lines/i.test(small);if(support){b.classList.add('apPairHelp');b.hidden=!arabicPractice.settings().hints;b.onclick=()=>{if(arabicPractice.settings().hints)goSmall()}}else b.onclick=goSmall}
 }
 // The stage is 560 by 300. Every piece is its own picture, placed by its middle, so it can slide.
 function pairPiece(id,body,[x,y,w,h],{tap,shown=true,also=''}={}){
@@ -169,7 +227,7 @@ pairScreens.hear=()=>{
   await pairPlay('en-pairWho')
  })
 }
-function pairTo(at){pairKeep(d=>{d.at=at});pairScreens[at]()}
+function pairTo(at){pairKeep(d=>{if(at==='door')lessonReward.finish('pair',d);else lessonReward.transition('pair',d,at);d.at=at});pairScreens[at]()}
 
 // ---------- Screen 2. Turn the thanks round
 const pairLines={
@@ -528,6 +586,10 @@ const pairSheet=(page,line,task='')=>`<div class="pkSheet"><small>Arabic sheet �
 const pairFoot=()=>`<footer class="pkFoot">${pairNow.foot()}</footer>`
 function pairPaper(stage,work,kind=''){
  pairScreen(0,stage,`<div class="pkLines">${work}</div><p class="pkSay" role="status"></p><div class="pkDo"></div>${pairFoot()}`,'pkPaper '+kind)
+ if(pairNow.k==='a'&&/^(q[123]|day)$/.test(pairData().at)&&/[\u0600-\u06FF]/.test(work)){
+  const at=pairData().at,initial=!!pairOne('.pkSheet'),key=initial?({q1:'mid-ar-pilot-pairSentence',q2:'mid-ar-pilot-aq1',q3:'mid-ar-pilot-aq2'}[at]||null):null;
+  arabicPractice.mount(pairOne('.pkLines'),{text:()=>pairOne('.pkLine,.pkSheet')?.textContent||'',key,hint:'Identify the word and its role in the sentence before writing its ending.',onChange:s=>{pairAll('.pkStrip.pkClosed,.apPairHelp').forEach(b=>b.hidden=!s.hints)}})
+ }
 }
 // The two students stand on red and the two messages on white, as in the sentence.
 function pairWriters(){
@@ -584,9 +646,7 @@ pairScreens.q1=()=>{
  pairPaper('',pairSheet(17,'كتب <u>الطالبان</u> رسالتَين','أعرب ما تحته خط.'))
  pairNext('Next '+icon('next',19),who)
  pairDo(async()=>{
-  const task=pairOne('.pkTaskLine');task.classList.remove('on')
-  await pairPlay('ar-pairSentence',{lead:300,tail:300,say:''})
-  task.classList.add('on');await pairPlay('en-pairMeans')
+  const task=pairOne('.pkTaskLine');task.classList.add('on');
  })
 }
 pairScreens.q2=()=>{
@@ -597,7 +657,7 @@ pairScreens.q2=()=>{
   pairSay('Write the new line under your first one. Tap a strip only if you need it.')
   pairAll('.pkStrip').forEach(b=>b.onclick=()=>{
    const i=+b.dataset.i
-   if(b.classList.contains('pkClosed')){b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);pairKeep(d=>{const q=d.school[2]??={};q.strips=[...new Set([...(q.strips||[]),i])]})}
+   if(b.classList.contains('pkClosed')){if(!arabicPractice.settings().hints)return;b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);pairKeep(d=>{const q=d.school[2]??={};q.strips=[...new Set([...(q.strips||[]),i])]})}
    else if(b.classList.toggle('pkCovered'))return
    pairSay('Hear it. Say it. Tap it to cover it. Then write it.')
    pairDo(()=>pairHearStrip(a,i))
@@ -620,7 +680,7 @@ pairScreens.q2=()=>{
  }
  pairPaper('',pairSheet(18,'كتب الطالبان <u>رسالتَينِ</u>'))
  pairNext('Next '+icon('next',19),other)
- pairDo(()=>pairPlay('ar-aq1',{lead:300,say:''}))
+ // The school question is read only when the pupil taps Read aloud.
 }
 pairScreens.q3=()=>{
  const a=pairAnswers.did,moved=()=>{pairPut('letters',330)}
@@ -636,7 +696,7 @@ pairScreens.q3=()=>{
   pairDo(()=>pairPlay('en-pairMine',go))
  }
  pairNext('Next '+icon('next',19),write)
- pairDo(async()=>{await pairPlay('ar-aq2',{lead:300,say:''});await pairWait(400,{lead:1600,...go})})
+ pairDo(()=>pairWait(400,{lead:1600,...go}))
 }
 pairScreens.menu=()=>{
  const d=pairData()
@@ -691,8 +751,8 @@ pairScreens.day=()=>{
  pairSay('One trophy.');pairNext('Now two '+icon('next',19),first);pairBeat=null
 }
 
-function pairStart(at){pairNow=pairMe;pairNoSound=false;pairTo(at||(pairDue()?'day':pairData().at))}
-function pairRestart(){pairKeep(d=>{d.run={}});pairTo('hear')}
+function pairStart(at){pairNow=pairMe;pairNoSound=false;const d=pairData(),target=at||(pairDue()?'day':d.at);lessonReward.begin('pair',d,'hear',target,at,3);pairTo(target)}
+function pairRestart(){pairNow=pairMe;pairKeep(d=>{d.run={};lessonReward.begin('pair',d,'hear','hear','again',3)});pairTo('hear')}
 
 // ---------- For the adult
 function pairNotes(){

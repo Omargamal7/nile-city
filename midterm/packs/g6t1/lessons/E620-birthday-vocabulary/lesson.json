@@ -4,23 +4,18 @@
   "title": "Birthday vocabulary",
   "label": "Paper 2 · Birthday vocabulary",
   "source": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 37, PDF page 40; Fiction Booklet, school model answers (to p. 36) · p. 35, PDF page 38 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-g6-vocab-world",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Birthday",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Birthday vocabulary"
+        "title": "Birthday vocabulary",
+        "icon": "memories",
+        "label": "Explore meanings",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "Let's explore birthday vocabulary. Which approach would you like?",
       "choices": {
@@ -28,90 +23,239 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "show1",
+      "scene": "english-g6-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Birthday",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Birthday vocabulary"
+        "title": "Pressure to impress",
+        "icon": "pressure",
+        "label": "Feeling stressed",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "pressure to impress: feeling stressed because you want others to like you or think highly of you; create memories: to do things that will be remembered in the future; strengthen bonds: to make relationships closer or stronger; show appreciation: to express thanks for someone's actions or efforts; exclusion: feeling left out when others are included and you are not; feel valued: to feel recognized, respected, and important to others"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "pressure to impress: feeling stressed because you want others to like you or think highly of you"
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "Create memories",
+        "icon": "memories",
+        "label": "Remember together",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "create memories: to do things that will be remembered in the future"
+    },
+    {
+      "name": "show1b3",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "Strengthen bonds",
+        "icon": "bonds",
+        "label": "Closer relationships",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "strengthen bonds: to make relationships closer or stronger"
+    },
+    {
+      "name": "show1b4",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "Show appreciation",
+        "icon": "thanks",
+        "label": "Express thanks",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "show appreciation: to express thanks for someone's actions or efforts"
+    },
+    {
+      "name": "show1b5",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "Exclusion",
+        "icon": "exclusion",
+        "label": "Left out",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "exclusion: feeling left out when others are included and you are not"
+    },
+    {
+      "name": "show1b6",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "Feel valued",
+        "icon": "valued",
+        "label": "Recognized and respected",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "feel valued: to feel recognized, respected, and important to others"
     },
     {
       "name": "show2",
+      "scene": "english-g6-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Birthday",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Birthday vocabulary"
+        "title": "A thank-you note",
+        "icon": "thanks",
+        "label": "Show appreciation",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "School answer: A heartfelt thank-you note is a good way to show appreciation."
     },
     {
       "name": "show3",
+      "scene": "english-g6-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Birthday",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Birthday vocabulary"
+        "title": "Cost an arm and a leg",
+        "icon": "cost",
+        "label": "Very expensive",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "cost an arm and a leg: to be very expensive; count your blessings: to focus on and be thankful for the good things in your life; owe someone a debt of gratitude: to feel very thankful to someone for their help; a pain in the neck: something or someone very annoying"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "cost an arm and a leg: to be very expensive"
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "Count your blessings",
+        "icon": "blessings",
+        "label": "Be thankful",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "count your blessings: to focus on and be thankful for the good things in your life"
+    },
+    {
+      "name": "show3b3",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "A debt of gratitude",
+        "icon": "gratitude",
+        "label": "Thankful for help",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "owe someone a debt of gratitude: to feel very thankful to someone for their help"
+    },
+    {
+      "name": "show3b4",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "A pain in the neck",
+        "icon": "slow",
+        "label": "Very annoying",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "a pain in the neck: something or someone very annoying"
     },
     {
       "name": "show4",
+      "scene": "english-g6-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Birthday",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Birthday vocabulary"
+        "title": "The luxury car",
+        "icon": "costcar",
+        "label": "Very expensive",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers: That luxury car cost an arm and a leg, but he bought it anyway. Sometimes, dealing with a slow computer is really a pain in the neck."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: That luxury car cost an arm and a leg, but he bought it anyway."
+    },
+    {
+      "name": "show4b2",
+      "scene": "english-g6-vocab-world",
+      "set": {
+        "title": "A slow computer",
+        "icon": "slow",
+        "label": "Very annoying",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Sometimes, dealing with a slow computer is really a pain in the neck."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Birthday vocabulary"
+        "title": "Group project",
+        "icon": "exclusion",
+        "label": "Exclusion",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "The student experienced ______ when he was not invited to join the group project.",
       "choices": {
@@ -125,22 +269,18 @@
       "then": {
         "do": "show",
         "say": "Exclusion is feeling left out. School answer."
-      }
+      },
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Birthday vocabulary"
+        "title": "Family time",
+        "icon": "bonds",
+        "label": "Strengthen bonds",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "Spending quality time together can ______ in a family.",
       "choices": {
@@ -154,7 +294,8 @@
       "then": {
         "do": "show",
         "say": "Strengthen bonds means to make relationships closer. School answer."
-      }
+      },
+      "scene": "english-g6-vocab-world"
     }
   ],
   "later": {

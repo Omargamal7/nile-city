@@ -16,7 +16,7 @@ def tactile(p,wrong=False):
  assert min(target[2:])>=43.5,target
  p.touchscreen.tap(*target[:2])
 def game(p,id,wrong):
- p.evaluate("(id)=>{pairRate=99;lessonStart(id,'again')}",id)
+ p.evaluate("(id)=>{pairRate=99;lessonStart(id,'again');pairNoSound=true}",id)
  seen=[]
  for _ in range(160):
   p.wait_for_timeout(50)
@@ -53,11 +53,16 @@ with sync_playwright() as pw:
   p.locator('.lsPicks button').first.wait_for();tactile(p)
   p.wait_for_timeout(400);assert p.evaluate('(id)=>!!lessonData(id).day?.date',id)
   p.emulate_media(reduced_motion='no-preference')
-  p.evaluate("(id)=>{pairRate=1;lessonStart(id,'show')}",id);p.locator('#sentenceAction').tap()
+  p.evaluate("(id)=>{pairRate=1;lessonStart(id,'show');pairNoSound=true}",id);p.locator('#sentenceAction').tap()
   p.locator('.track-result:not([hidden])').wait_for()
   assert p.evaluate("Array.from(document.querySelectorAll('.track-result .track-token')).some(e=>e.getAnimations().length>0)")
   p.locator('.pair .pkGo').wait_for(timeout=35000);contained(p)
   p.emulate_media(reduced_motion='reduce')
+  for page in ([4,5,6] if id=='ar11' else [23,24,25,26]):
+   p.evaluate("id=>lessonStart(id,'menu')",id)
+   p.get_by_role('button',name='Practice exam page '+str(page),exact=True).tap()
+   p.locator('.quiz .qText').first.wait_for()
+   assert p.evaluate("rid")==f'ar{page}' and p.locator('.apPractice').count()==1
  assert not errors,errors
  b.close()
 print('PASS both Arabic parsing lessons: native touch, wrong/right, replay, recall, movement and stage fit')

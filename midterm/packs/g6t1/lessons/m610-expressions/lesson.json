@@ -167,22 +167,22 @@
     }
   ],
   "later": {
-    "ask": "Which is like 7a?",
+    "ask": "In the expression −3p+7+2p, which term is a constant?",
     "answer": [
       [
-        "−3a",
-        "−3a has the same variable and power as 7a; its coefficient differs."
+        "7",
+        "A constant contains no variable. Seven is the only term that does not contain p."
       ]
     ],
-    "source": "Our own question based on HW required pp20–21; CW p45; NOV p1 Q3(b); M week6 supplementary, week7.",
+    "source": "Our own question based on HW required pp20–21; CW p45; NOV p1 Q3(b); M week6 supplementary, week7. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "−3a",
-      "o1": "7b",
-      "o2": "7a²",
-      "o3": "7"
+      "a": "−3p",
+      "b": "p",
+      "c": "7",
+      "d": "2p"
     },
-    "right": "o0",
-    "say": "Which is like 7a?"
+    "right": "c",
+    "say": "In the expression −3p+7+2p, which term is a constant?"
   },
   "games": [
     {

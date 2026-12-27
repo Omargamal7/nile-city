@@ -11,171 +11,179 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "Like a rocket",
-          "Simile"
-        ],
-        [
-          "The road is a ribbon",
-          "Metaphor"
-        ]
+      "kind": "device",
+      "title": "Figures of speech",
+      "icons": [
+        "runner",
+        "rocket"
       ],
-      "given": 2
+      "labels": [
+        "Runner",
+        "Rocket"
+      ],
+      "tag": "Simile"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Five figures of speech"
-          ],
-          [
-            "Discover",
-            "Simile"
-          ]
+        "kind": "device",
+        "title": "Like a rocket",
+        "icons": [
+          "runner",
+          "rocket"
         ],
-        "given": 1
+        "labels": [
+          "Runner",
+          "Rocket"
+        ],
+        "tag": "Simile"
       },
-      "at": "closed",
-      "ask": "Which description might fit “Like a rocket”?",
+      "ask": "Is the runner actually a rocket, or are two things compared?",
       "choices": {
-        "g0": "Simile",
-        "g1": "Metaphor"
+        "a": "Compared",
+        "b": "Actually a rocket"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Like a rocket",
-            "Simile"
-          ]
+        "kind": "device",
+        "title": "Like a frightened rabbit",
+        "icons": [
+          "runner",
+          "rabbit"
         ],
-        "given": 0
+        "labels": [
+          "Adam",
+          "Rabbit"
+        ],
+        "tag": "Simile"
       },
-      "do": "reveal",
-      "say": "Like a rocket: Simile."
+      "do": "show",
+      "say": "A simile compares unlike things using like or as. The school example says Adam bolted like a frightened rabbit.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the comparison."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "The road is a ribbon",
-            "Metaphor"
-          ]
+        "kind": "device",
+        "title": "The sun is a gleaming pearl",
+        "icons": [
+          "sun",
+          "pearl"
         ],
-        "given": 0
+        "labels": [
+          "Sun",
+          "Pearl"
+        ],
+        "tag": "Metaphor"
       },
-      "do": "reveal",
-      "say": "The road is a ribbon: Metaphor."
+      "do": "show",
+      "say": "A metaphor says one thing is another without like or as. The school example calls the sun a gleaming pearl.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the figurative comparison."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "The wind whispered",
-            "Personification"
-          ]
+        "kind": "device",
+        "title": "The flame danced",
+        "icons": [
+          "candle",
+          "dancer"
         ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "The wind whispered: Personification."
-    },
-    {
-      "name": "rule1",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Simile compares using like or as; metaphor says one thing is another."
-          ]
+        "labels": [
+          "Flame",
+          "Dancing"
         ],
-        "given": 0
+        "tag": "Personification"
       },
-      "do": "reveal",
-      "say": "Simile compares using like or as; metaphor says one thing is another."
-    },
-    {
-      "name": "rule2",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Personification gives a nonhuman thing human actions or feelings."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Personification gives a nonhuman thing human actions or feelings."
+      "do": "show",
+      "say": "Personification gives a nonhuman thing a human action. The school example says the candle flame danced in the wind.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the human action."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Onomatopoeia echoes a sound."
-          ]
+        "kind": "device",
+        "title": "Splash!",
+        "icons": [
+          "splash",
+          "sound"
         ],
-        "given": 0
+        "labels": [
+          "Water",
+          "Sound word"
+        ],
+        "tag": "Onomatopoeia"
       },
-      "do": "reveal",
-      "say": "Onomatopoeia echoes a sound."
+      "do": "show",
+      "say": "Onomatopoeia is a word that sounds like what it names. Splash! sounds like water splashing; it helps readers hear the action in their minds.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the sound example."
+      }
     },
     {
       "name": "rule4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "An idiom has a special nonliteral meaning."
-          ]
+        "kind": "device",
+        "title": "Spilled the beans",
+        "icons": [
+          "beans",
+          "speech"
         ],
-        "given": 0
+        "labels": [
+          "Literal",
+          "Told the secret"
+        ],
+        "tag": "Idiom"
       },
-      "do": "reveal",
-      "say": "An idiom has a special nonliteral meaning."
+      "do": "show",
+      "say": "An idiom has a special nonliteral meaning. Amanda spilled the beans means she told someone the secret, not that beans fell.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the intended meaning."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The runner dashed like a rocket."
-          ],
-          [
-            "Answer",
-            "Simile"
-          ]
+        "kind": "device",
+        "title": "Dashed like a rocket",
+        "icons": [
+          "runner",
+          "rocket"
         ],
-        "given": 1
+        "labels": [
+          "Runner",
+          "Rocket"
+        ],
+        "tag": "Simile"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The runner dashed like a rocket. — Name the figure of speech.",
       "choices": {
         "o0": "Metaphor",
@@ -183,29 +191,31 @@
         "o2": "Idiom"
       },
       "right": "o1",
-      "wrong": "Like compares the runner’s speed to a rocket.",
+      "wrong": {
+        "o0": "A metaphor says one thing is another without like or as. This phrase uses like.",
+        "o2": "An idiom has a special nonliteral phrase meaning; here the word like makes a comparison."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Like compares the runner’s speed to a rocket."
+        "do": "show",
+        "say": "A simile uses like or as. The runner’s speed is compared to a rocket."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The road was a silver ribbon."
-          ],
-          [
-            "Answer",
-            "Metaphor"
-          ]
+        "kind": "device",
+        "title": "The road was a ribbon",
+        "icons": [
+          "road",
+          "ribbon"
         ],
-        "given": 1
+        "labels": [
+          "Road",
+          "Ribbon"
+        ],
+        "tag": "Metaphor"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The road was a silver ribbon. — Name the figure of speech.",
       "choices": {
         "o0": "Metaphor",
@@ -213,10 +223,13 @@
         "o2": "Simile"
       },
       "right": "o0",
-      "wrong": "The road is described as a ribbon without like or as.",
+      "wrong": {
+        "o1": "Onomatopoeia imitates a sound. This phrase compares the road to a ribbon.",
+        "o2": "A simile would compare using like or as. This says the road was a ribbon."
+      },
       "then": {
-        "do": "reveal",
-        "say": "The road is described as a ribbon without like or as."
+        "do": "show",
+        "say": "Metaphor: the writer says the road was a ribbon without like or as, to describe its appearance."
       }
     }
   ],

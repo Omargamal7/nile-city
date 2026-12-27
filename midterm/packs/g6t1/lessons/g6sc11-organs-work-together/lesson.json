@@ -44,7 +44,7 @@
     },
     {
       "name": "try",
-      "at": "organs_ribs",
+      "at": "organs_question",
       "ask": "Which pair contributes nutrients and oxygen that blood carries?",
       "choices": {
         "a": "Intestines and lungs",
@@ -56,7 +56,7 @@
     },
     {
       "name": "fresh",
-      "at": "organs_ribs",
+      "at": "organs_guess",
       "ask": "What protects the heart and lungs in the chest?",
       "choices": {
         "a": "Ribs",
@@ -68,19 +68,19 @@
     }
   ],
   "later": {
-    "ask": "Which is the modern function of the heart?",
-    "say": "Which is the modern function of the heart?",
+    "ask": "In an organ-system model, digestion and breathing work, but blood cannot be pumped to a leg muscle. Why will the muscle lack needed supplies?",
+    "say": "In an organ-system model, digestion and breathing work, but blood cannot be pumped to a leg muscle. Why will the muscle lack needed supplies?",
     "answer": [
       [
-        "Pumps blood.",
-        "Modern heart role"
+        "The muscle cannot receive enough nutrients and oxygen through blood",
+        "The digestive system supplies nutrients and the respiratory system supplies oxygen; the circulatory system must carry both to working cells."
       ]
     ],
-    "source": "B02 physical pp33-35 exercises 98-99; originally written school-aligned practice",
+    "source": "B02 physical pp33-35 exercises 98-99; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Pumps blood",
-      "b": "Makes urine",
-      "c": "Stores all food"
+      "a": "The muscle cannot receive enough nutrients and oxygen through blood",
+      "b": "The stomach normally pumps oxygen straight to the leg",
+      "c": "The lungs normally make nutrients from water"
     },
     "right": "a"
   },
