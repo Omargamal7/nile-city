@@ -1,4 +1,4 @@
-.S-g6sc-air-chamber{position:relative;width:100%;max-width:560px;margin:0 auto}
+.S-g6sc-air-chamber{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
 .S-g6sc-air-chamber svg{display:block;width:100%;height:auto;border-radius:14px}
 .S-g6sc-air-chamber .pkPiece{transition:opacity .25s ease}
 @media(prefers-reduced-motion:reduce){.S-g6sc-air-chamber .pkPiece,.S-g6sc-air-chamber *{transition:none!important;animation:none!important}}
@@ -6,3 +6,4 @@
 .S-g6sc-air-chamber button.pkPiece{z-index:2;padding:0;border:0;background:transparent;box-shadow:none;touch-action:manipulation}
 .S-g6sc-air-chamber button.pkPiece:disabled{pointer-events:none;visibility:hidden;opacity:0!important}
 .S-g6sc-air-chamber button.pkPiece.pkLit:before{inset:2px}
+.S-g6sc-air-chamber button.pkPiece svg{display:block;width:100%;height:100%;pointer-events:none}
