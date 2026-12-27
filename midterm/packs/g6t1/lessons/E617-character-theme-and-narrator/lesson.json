@@ -4,23 +4,24 @@
   "title": "Character, theme and narrator",
   "label": "Paper 2 · Character, theme and narrator",
   "source": "Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-fiction-lab",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Character",
-          "Evidence",
-          "Narrator",
-          "Theme"
+        "kind": "genre",
+        "title": "Read the character",
+        "icons": [
+          "greeting"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Friendly"
+        ],
+        "tag": "Action shows trait",
+        "stage": 0,
+        "variant": "practice"
       },
       "ask": "Let's explore character, theme and narrator. Which approach would you like?",
       "choices": {
@@ -28,124 +29,356 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-fiction-lab"
     },
     {
       "name": "show1",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Character",
-          "Evidence",
-          "Narrator",
-          "Theme"
+        "kind": "genre",
+        "title": "Character traits",
+        "icons": [
+          "greeting"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Friendly"
+        ],
+        "tag": "Inside qualities",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "A character trait is a word that describes what a character is like inside (for example friendly, caring, helpful).; Name the trait. Then give a detail from the story that shows it."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "A character trait is a word that describes what a character is like inside (for example friendly, caring, helpful)."
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Find the evidence",
+        "icons": [
+          "origami"
+        ],
+        "labels": [
+          "Helpful"
+        ],
+        "tag": "Action shows trait",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Name the trait. Then give a detail from the story that shows it."
     },
     {
       "name": "show2",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Character",
-          "Evidence",
-          "Narrator",
-          "Theme"
+        "kind": "genre",
+        "title": "Sophia greets Alex",
+        "icons": [
+          "greeting"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Friendly / caring"
+        ],
+        "tag": "She helps him feel at ease",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "School answer about Sophia in Smart Start: She is friendly and caring because she introduces herself and tries to make Alex feel comfortable.; Another: She is helpful and encouraging because she shows Alex how origami can help him understand math."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answer about Sophia in Smart Start: She is friendly and caring because she introduces herself and tries to make Alex feel comfortable."
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Sophia teaches Alex",
+        "icons": [
+          "origami"
+        ],
+        "labels": [
+          "Helpful"
+        ],
+        "tag": "Encourages learning",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Another: She is helpful and encouraging because she shows Alex how origami can help him understand math."
     },
     {
       "name": "show3",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
+        "kind": "genre",
+        "title": "The main message",
+        "icons": [
+          "cricket",
+          "victory"
+        ],
         "labels": [
-          "Character",
-          "Evidence",
-          "Narrator",
+          "Events",
           "Theme"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "tag": "A lesson",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "The theme is the main message or lesson of the story.; Questions say: Infer the main theme and cite text evidence in support. Infer means work it out from clues. Text evidence means words copied from the story."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The theme is the main message or lesson of the story."
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Infer the theme",
+        "icons": [
+          "cricket",
+          "victory"
+        ],
+        "labels": [
+          "Clues",
+          "Message"
+        ],
+        "tag": "Evidence supports it",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Questions say: Infer the main theme and cite text evidence in support. Infer means work it out from clues. Text evidence means words copied from the story."
     },
     {
       "name": "show4",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Character",
-          "Evidence",
-          "Narrator",
-          "Theme"
+        "kind": "genre",
+        "title": "Cricket and Jaguar",
+        "icons": [
+          "victory"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Size is not strength"
+        ],
+        "tag": "Small can matter",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers:; The Cricket and the Jaguar: Size does not determine strength, and no enemy is too small to matter. Evidence: There is no such thing as a small enemy.; Smart Start: Learning can become enjoyable when it connects to your interests."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: The Cricket and the Jaguar: Size does not determine strength, and no enemy is too small to matter. Evidence: There is no such thing as a small enemy."
+    },
+    {
+      "name": "show4b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Smart Start",
+        "icons": [
+          "origami"
+        ],
+        "labels": [
+          "Enjoy learning"
+        ],
+        "tag": "Connect to interests",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Smart Start: Learning can become enjoyable when it connects to your interests."
     },
     {
       "name": "show5",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Character",
-          "Evidence",
-          "Narrator",
-          "Theme"
+        "kind": "genre",
+        "title": "Who tells the story?",
+        "icons": [
+          "oral"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Narrator"
+        ],
+        "tag": "Voice telling events",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "The narrator is the voice that tells the story.; A character's point of view is how that character sees things.; Look at the describing words the narrator uses for each character."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The narrator is the voice that tells the story."
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Character viewpoint",
+        "icons": [
+          "greeting"
+        ],
+        "labels": [
+          "Point of view"
+        ],
+        "tag": "How they see events",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "A character's point of view is how that character sees things."
+    },
+    {
+      "name": "show5b3",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Describe characters",
+        "icons": [
+          "cricket",
+          "threat"
+        ],
+        "labels": [
+          "Cricket",
+          "Jaguar"
+        ],
+        "tag": "Compare the words",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Look at the describing words the narrator uses for each character."
     },
     {
       "name": "show6",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Character",
-          "Evidence",
-          "Narrator",
-          "Theme"
+        "kind": "genre",
+        "title": "Narrator favours Cricket",
+        "icons": [
+          "cricket",
+          "threat"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Joyful",
+          "Cranky"
+        ],
+        "tag": "Words show preference",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "School answer: the narrator favours Cricket. Cricket is described as happy, content, joyful, and triumphant, while Jaguar is bossy, cranky, and smug.; In The Fearsome Machine, Abraham does not trust the automobile and Bob welcomes it. School answer for the main message: People can change their opinions when they are willing to learn about new ideas."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answer: the narrator favours Cricket. Cricket is described as happy, content, joyful, and triumphant, while Jaguar is bossy, cranky, and smug."
+    },
+    {
+      "name": "show6b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Different opinions",
+        "icons": [
+          "car"
+        ],
+        "labels": [
+          "Abraham and Bob"
+        ],
+        "tag": "Trust vs doubt",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "In The Fearsome Machine, Abraham does not trust the automobile and Bob welcomes it."
+    },
+    {
+      "name": "show6b3",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Opinions can change",
+        "icons": [
+          "history",
+          "car"
+        ],
+        "labels": [
+          "Old ideas",
+          "New ideas"
+        ],
+        "tag": "Willing to learn",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answer for the main message: People can change their opinions when they are willing to learn about new ideas."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "genre",
+        "title": "Story message",
+        "icons": [
+          "victory"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Theme"
+        ],
+        "tag": "Main message or lesson",
+        "stage": 0,
+        "variant": "practice"
       },
       "ask": "The theme of a story is its main message or lesson.",
       "choices": {
@@ -157,22 +390,24 @@
       "then": {
         "do": "show",
         "say": "The school answers give each theme as the story's lesson, for example \"Size does not determine strength.\""
-      }
+      },
+      "scene": "english-fiction-lab"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "genre",
+        "title": "Character evidence",
+        "icons": [
+          "greeting"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Character, theme and narrator"
+        "labels": [
+          "Kind action"
+        ],
+        "tag": "Action shows trait",
+        "stage": 0,
+        "variant": "practice"
       },
       "ask": "Which is the best evidence of a kind character?",
       "choices": {
@@ -185,7 +420,8 @@
       "then": {
         "do": "show",
         "say": "A trait describes behaviour; helping someone is evidence of kindness."
-      }
+      },
+      "scene": "english-fiction-lab"
     }
   ],
   "later": {
