@@ -39,8 +39,17 @@ else if(mode==='expand'){
  art+=T(280,67,input,'strong');
  let a=chosen??[0,0,0];for(let j=0;j<2;j++){let x=42+j*254,w=222;art+=R(x,103,w,105,'chip')+T(x+w/2,143,i===null?'?':a[0]+' × '+a[j+1])+T(x+w/2,181,i===null?'?':a[0]*a[j+1],'strong')}
  art+=T(280,255,i===null?'Open both cargo compartments':'Both compartments expand','muted')}
-else {let [a,b,d]=g;const strip=(y,val)=>{let h=38,w=480/Math.max(1,d);return Array.from({length:d},(_,k)=>'<rect x="'+(40+k*w)+'" y="'+y+'" width="'+(w-1)+'" height="'+h+'" fill="'+(k<Math.abs(val)%d||Math.abs(val)>=d?'#eabc70':'#223d4a')+'" stroke="#82aeb8"/>').join('')};
- art+=T(280,60,input,'muted')+strip(76,a)+strip(132,b)+T(280,208,i===null?'Choose matching piece sizes':'Selected: '+q.options[i],'strong');if(i!==null)art+=T(280,259,'Common denominator '+d,'muted')}
+else {
+ const [a,b,d]=g,A=Math.abs(a),B=Math.abs(b),res=a+b,units=Math.ceil(Math.max(A,B,Math.abs(res))/d),gcd=(x,y)=>y?gcd(y,x%y):x;
+ // Before a response, show the original simplified fraction quantities, not the common-denominator conversion.
+ // Afterwards every whole remains visible, and each bar is split into the exact same-size pieces.
+ const strip=(y,val,den,col)=>{let out='',w=405/Math.max(1,units),cell=w/den;
+  for(let u=0;u<units;u++){for(let j=0;j<den;j++){let k=u*den+j,x=121+u*w+j*cell;out+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(1,cell-0.8)+'" height="27" fill="'+(k<val?col:'#223d4a')+'" stroke="#82aeb8" stroke-width=".65"/>';}out+=ln(121+u*w,y-3,121+u*w,y+30,'#d5e3e8',1.5)}return out};
+ const da=gcd(A,d),db=gcd(B,d),aDen=i===null?d/da:d,bDen=i===null?d/db:d,aNum=i===null?A/da:A,bNum=i===null?B/db:B;
+ art+=T(280,69,input,'strong')+T(70,116,aNum+'/'+aDen,'muted')+strip(96,aNum,aDen,'#9bd8e9')+T(70,169,(b<0?'−':'+')+bNum+'/'+bDen,'muted')+strip(149,bNum,bDen,'#f3c48b');
+ if(i===null){art+=T(280,236,'Choose the result','strong');}
+ else{art+=T(70,222,res+'/'+d,'muted')+strip(202,Math.abs(res),d,'#8de0ba')+T(280,268,'Your choice: '+q.options[i],good?'strong':'muted');}
+}
 return frame('Cargo kingdom • working dock',art);
 }
 function begin(t){level=t;n=0;score=0;marks=[];round=club.pick(D.items,D.items.filter(x=>x.tier===t));if(!round.length)round=D.items;$('summary').hidden=true;$('play').hidden=false;show()}
