@@ -30,6 +30,13 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
           bash midterm/qa/before_publish.sh
+      - name: Test account isolation and cloud sync with mock API
+        timeout-minutes: 20
+        env:
+          LC_ALL: C.UTF-8
+        run: |
+          cp Nile-City-Two-Lessons.html midterm/build/
+          python3 -u midterm/qa/accounttest.py
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'

@@ -320,10 +320,16 @@ def ui_auth(page, mode, grade, username, password):
 def main():
     assert (SITE / 'index.html').exists(), 'Run python3 midterm/web_build.py first'
     assert (BUILD / 'Nile-City-Two-Lessons.html').exists(), 'Run python3 build.py first'
-    # Use the actual website build (13.6 MB, already has connect-src CSP & sw.js).
-    full_html_web = (SITE / 'index.html').read_text(encoding='utf-8').encode('utf-8')
-    # Small build: keep exact JS/HTML/CSS/validators, replace huge base64 MP3 blobs with empty strings for fast CDP routing.
-    lite_raw = (BUILD / 'Nile-City-Two-Lessons.html').read_text(encoding='utf-8')
+    # Use exact website JS/HTML/CSS/validators and CSP. This mock account suite
+    # does not inspect embedded revision-paper bitmap contents; avoid sending >7MB
+    # through each Playwright mocked navigation (real paper rendering is covered by
+    # before_publish.sh, and the file:// navigation below still uses the full build).
+    pixel = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+qX2cAAAAASUVORK5CYII='
+    def compact_bitmaps(html):
+        return re.sub(r'data:image/[^;]+;base64,[A-Za-z0-9+/=]{1000,}', pixel, html)
+    full_html_web = compact_bitmaps((SITE / 'index.html').read_text(encoding='utf-8')).encode('utf-8')
+    # Small build: keep exact JS/HTML/CSS/validators; trim large image and audio payloads for CDP routing.
+    lite_raw = compact_bitmaps((BUILD / 'Nile-City-Two-Lessons.html').read_text(encoding='utf-8'))
     lite_raw = re.sub(r'"audio":"[A-Za-z0-9+/=]{1000,}"', '"audio":""', lite_raw)
     lite_html_web = lite_raw.replace(
         "media-src data:;",
@@ -1025,14 +1031,16 @@ def main():
         pag = ctx_ag.new_page()
         pag.goto(CANONICAL + '/', wait_until='domcontentloaded')
         pag.locator('#naStatusBtn').click()
-        pag.locator('#naPassword').fill('secret-pw-123')
+        pag.locator('#naPassword').fill('pass-g5-test')
         pag.locator('.na-pw-toggle').click()
         check('Show password switched input type to text', pag.evaluate("document.getElementById('naPassword').type === 'text'"))
         pag.locator('#naUsername').fill('synth-g5')
         backend.hold_next_login = True
         pag.locator('#nileAcctDialog button[type="submit"]').click()
         check('password field cleared immediately even while type=text', pag.evaluate("!document.getElementById('naPassword').value"))
-        pag.wait_for_timeout(500)
+        for _ in range(100):
+            if backend.held_logins: break
+            pag.wait_for_timeout(100)
         assert backend.held_logins, 'expected held login response'
         # Close dialog via Guest tab before login resolves -> delayed response MUST NOT activate or save session!
         pag.locator('.na-tabs').get_by_role('button', name='Guest', exact=True).click()
@@ -1046,7 +1054,9 @@ def main():
         pag.fill('#naPassword', 'pass-g5-test')
         backend.hold_next_login = True
         pag.locator('#nileAcctDialog button[type="submit"]').click()
-        pag.wait_for_timeout(500)
+        for _ in range(100):
+            if backend.held_logins: break
+            pag.wait_for_timeout(100)
         assert backend.held_logins, 'expected second held login'
         pag.locator('label[for="naGrade6"]').click()
         backend.release_held_logins()
@@ -1068,7 +1078,14 @@ def main():
         # First save commits rev+1 on server, aborting response so client keeps pending.attempted=true
         backend.force_save_error = ('commit_then_abort',)
         pha.evaluate("clubBank.answer({game:'kit', id:'ha-lost-ack', right:true, ms:3000}); NileAccount.syncNow()")
-        pha.wait_for_timeout(350)
+        # Wait for the simulated committed-but-lost ACK, then hold offline so the
+        # automatic retry cannot settle it while the import dialog is exercised.
+        for _ in range(100):
+            if rec_ha['revision'] == base_rev_ha + 1 and backend.force_save_error is None: break
+            pha.wait_for_timeout(50)
+        assert rec_ha['revision'] == base_rev_ha + 1 and backend.force_save_error is None
+        ctx_ha.set_offline(True)
+        wait_for(pha, "JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).pending?.attempted === true")
         lost_mid = pha.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).pending.mutationId")
         lost_base = pha.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).pending.baseRevision")
         assert lost_mid, 'expected attempted pending mutationId after lost ack'
@@ -1085,7 +1102,7 @@ def main():
         pha.get_by_role('button', name='Yes, import into Synth G5').click()
         pha.locator('#nileAcctDialog .na-close').click()
         check('applyImportedEnvelope preserves attempted pending mutationId/baseRevision',
-              pha.evaluate("([m, b]) => { const p = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).pending; return !!p && p.attempted === true && p.mutationId === m && p.baseRevision === b; }", [lost_mid, lost_base]))
+              pha.evaluate("([m, b]) => { const c = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')), p = c.pending; return !!p && p.attempted === true && p.mutationId === m && p.baseRevision === b && c.envelope.all.house.coins===44 && p.data.all.house.coins!==44; }", [lost_mid, lost_base]))
         # Now advance server to rev+2 (coins=66) and inform client via cache highestServerRev so next ack is historical!
         rec_ha['revision'] += 1
         rec_ha['data'] = json.loads(json.dumps(rec_ha['data']))
@@ -1104,7 +1121,8 @@ def main():
             const c = JSON.parse(localStorage.getItem(k));
             c.highestServerRev = high;
             c.revision = base;
-            c.pending = { mutationId: mid, baseRevision: base, seq: c.seq, data: c.envelope, attempted: true, createdAt: Math.floor(Date.now()/1000) };
+            const data=c.pending.data; c.envelope=data;
+            c.pending = { mutationId: mid, baseRevision: base, seq: c.seq, data, attempted: true, createdAt: Math.floor(Date.now()/1000) };
             c.dirty = true;
             localStorage.setItem(k, JSON.stringify(c));
         }""", [target_high, lost_mid, lost_base])
