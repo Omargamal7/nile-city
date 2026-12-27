@@ -23,7 +23,12 @@
  "games": [
   {
    "game": "greenhouse-architect",
-   "items": ["g6t1-g6sc15-1", "g6t1-g6sc15-2", "g6t1-g6sc15-3", "g6t1-g6sc15-4"],
+   "items": [
+    "g6t1-g6sc15-1",
+    "g6t1-g6sc15-2",
+    "g6t1-g6sc15-3",
+    "g6t1-g6sc15-4"
+   ],
    "label": "The path of water"
   }
  ],
@@ -42,7 +47,10 @@
   },
   {
    "name": "show",
-   "tap": {"thing": "dye", "ask": "Tap the coloured water beaker to trace water from the root hairs."},
+   "tap": {
+    "thing": "dye",
+    "ask": "Tap the coloured water beaker to trace water from the root hairs."
+   },
    "do": "absorb",
    "say": "Root hairs take up water from the soil. Xylem vessels are narrow connected tubes carrying water and dissolved minerals upward from the roots."
   },
@@ -58,7 +66,7 @@
   },
   {
    "name": "go2",
-   "do": "recover",
+   "do": "recoverNile",
    "say": "Plant cells become firm when they have enough water, so a wilted plant may recover when watered. Along the Nile, tall papyrus stems have strong water paths and broad lotus leaves catch light.",
    "next": "Try it"
   },
@@ -110,7 +118,12 @@
    "c": "Flower → soil → root"
   },
   "right": "b",
-  "answer": [["Root → stem → leaf", "Path of water"]],
+  "answer": [
+   [
+    "Root → stem → leaf",
+    "Path of water"
+   ]
+  ],
   "source": "Grade 6 Science School Binder (B02), Lesson 6-2, pp. 45–48, exercise 108"
  }
 }
