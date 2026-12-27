@@ -145,8 +145,11 @@ function lessonRecall(o){
  if(!parts||!Object.hasOwn(parts,q.right))throw Error('Invalid recall choices '+o.id)
  L.screen(0,`<div class="pkPiece pkBack">${o.cover()}</div>`,`<h2>${q.lines[0]}</h2>`,'pkRecall')
  const buttons=L.buttons(parts,'one')
+ const isArabic=o.subject==='ar'
+ if(isArabic)arabicPractice.mount(pairOne('.pkLines'),{text:()=>q.lines[0],key:q.mean?.startsWith('en-')?'mid-en-pilot-'+q.mean.slice(3):null,choices:()=>pairAll('.lsPicks button'),uniformChoices:true})
  lessonPath.splice(0,9,{right:buttons[q.right],wrong:Object.keys(buttons).filter(k=>k!==q.right).map(k=>buttons[k])})
  for(const [k,b] of Object.entries(buttons))b.onclick=()=>{
+  if(isArabic)arabicPractice.stop()
   L.keep(d=>{(d.day??={}).first??=(k===q.right?'right':k)})
   if(k!==q.right){b.disabled=true;pairSay('Not quite. Try another choice.');return}
   for(const v of Object.values(buttons))v.disabled=true

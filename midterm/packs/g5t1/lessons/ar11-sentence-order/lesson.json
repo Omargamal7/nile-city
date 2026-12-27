@@ -1,0 +1,207 @@
+{
+  "order": 106.1,
+  "subject": "ar",
+  "title": "Move the action to the beginning",
+  "label": "الجملة الاسمية والجملة الفعلية",
+  "source": "School revision Arabic.pdf pages 4–6, question 2(a). Existing ar4–ar6 model answers, not a printed school key.",
+  "page": "ar4",
+  "practicePages": [
+    "ar4",
+    "ar5",
+    "ar6"
+  ],
+  "scene": "sentence-tracks",
+  "listen": "A noun sentence begins with a noun. A verb sentence begins with a verb. When the explicit subject comes after the verb in these examples, the verb is singular.",
+  "asks": {
+    "guess": "Which starts it?",
+    "use": "Move the action",
+    "fresh": "Try another sentence"
+  },
+  "names": {
+    "noun": "A noun sentence",
+    "verb": "A verb sentence",
+    "correct": "The verb before its subject",
+    "wrong": "The plural verb before its subject"
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "set": {
+        "before": [
+          "الولدان",
+          "يكتبان",
+          "الدرس"
+        ],
+        "fromLabel": "Read from right to left"
+      },
+      "at": "neutral",
+      "ask": "This sentence means the two boys write the lesson. What is the first word?",
+      "choices": {
+        "noun": "الولدان — the two boys",
+        "verb": "يكتبان — they write"
+      },
+      "free": true,
+      "next": "See the word order"
+    },
+    {
+      "name": "show",
+      "set": {
+        "before": [
+          "الولدان",
+          "يكتبان",
+          "الدرس"
+        ],
+        "after": [
+          "يَكْتُبُ",
+          "الْوَلَدَانِ",
+          "الدَّرْسَ"
+        ],
+        "actionIndex": 1,
+        "fromLabel": "جملة اسمية · noun first",
+        "toLabel": "جملة فعلية · verb first",
+        "actionLabel": "Move the verb",
+        "rolesBefore": [
+          "noun",
+          "verb",
+          "object"
+        ],
+        "rolesAfter": [
+          "verb",
+          "subject",
+          "object"
+        ]
+      },
+      "tap": {
+        "thing": "sentenceAction",
+        "ask": "Tap the word meaning they write, or Move the verb below."
+      },
+      "do": "reorder",
+      "say": "Move the action to the start. Before the explicit noun subject, write يكتب, not يكتبان. The two boys are still two.",
+      "next": "Try a different number"
+    },
+    {
+      "name": "show2",
+      "set": {
+        "before": [
+          "المعلّمون",
+          "يساعدون",
+          "الطلاب"
+        ],
+        "after": [
+          "يُسَاعِدُ",
+          "الْمُعَلِّمُونَ",
+          "الطُّلَّابَ"
+        ],
+        "actionIndex": 1,
+        "fromLabel": "جملة اسمية · noun first",
+        "toLabel": "جملة فعلية · verb first",
+        "actionLabel": "Move the verb",
+        "rolesBefore": [
+          "noun",
+          "verb",
+          "object"
+        ],
+        "rolesAfter": [
+          "verb",
+          "subject",
+          "object"
+        ]
+      },
+      "tap": {
+        "thing": "sentenceAction",
+        "ask": "Tap the helping verb or Move the verb."
+      },
+      "do": "reorder",
+      "say": "The same happens with many teachers. The verb comes first and stays singular. The teachers keep their plural ending.",
+      "next": "Use it yourself"
+    },
+    {
+      "name": "use",
+      "set": {
+        "before": [
+          "الطبيبان",
+          "يعالجان",
+          "المريض"
+        ],
+        "after": [
+          "يُعَالِجُ",
+          "الطَّبِيبَانِ",
+          "الْمَرِيضَ"
+        ],
+        "fromLabel": "School revision · p. 5",
+        "toLabel": "جملة فعلية",
+        "rolesAfter": [
+          "verb",
+          "subject",
+          "object"
+        ]
+      },
+      "at": "neutral",
+      "ask": "Change this into a verb sentence. Which keeps the two doctors but puts the singular action first?",
+      "choices": {
+        "correct": "يعالج الطبيبان المريض",
+        "wrong": "يعالجان الطبيبان المريض",
+        "noun": "الطبيبان يعالجان المريض"
+      },
+      "right": "correct",
+      "wrong": {
+        "wrong": "The two doctors come after the verb, so the verb should be singular here. The noun still shows two.",
+        "noun": "That sentence starts with the doctors. Put the action first."
+      },
+      "then": {
+        "do": "reorder",
+        "say": "The action comes first. The two doctors are the subject; the patient is the object. Notice the endings in the model."
+      }
+    },
+    {
+      "name": "fresh",
+      "set": {
+        "before": [
+          "رجال الفضاء",
+          "يركبون",
+          "المركبة"
+        ],
+        "after": [
+          "يَرْكَبُ",
+          "رِجَالُ الْفَضَاءِ",
+          "الْمَرْكَبَةَ"
+        ],
+        "fromLabel": "School revision · p. 5",
+        "toLabel": "جملة فعلية",
+        "rolesAfter": [
+          "verb",
+          "subject",
+          "object"
+        ]
+      },
+      "at": "neutral",
+      "ask": "The astronauts board the vehicle. Change the noun-first sentence into a verb-first sentence.",
+      "choices": {
+        "correct": "يركب رجال الفضاء المركبة",
+        "wrong": "يركبون رجال الفضاء المركبة",
+        "noun": "رجال الفضاء يركبون المركبة"
+      },
+      "right": "correct",
+      "wrong": "Look at which part starts the sentence. The explicit subject after the verb carries its number.",
+      "then": {
+        "do": "reorder",
+        "say": "The action is now first. The astronauts still do it, and the vehicle is what they board."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which is the verb-first version of الطالب يكتب الواجب?",
+    "choices": {
+      "correct": "يكتب الطالب الواجب",
+      "wrong": "الطالب يكتب الواجب"
+    },
+    "right": "correct",
+    "answer": [
+      [
+        "يكتب الطالب الواجب",
+        "Verb first"
+      ]
+    ],
+    "source": "Arabic.pdf p. 6 question 2(a); existing ar6 model."
+  }
+}
