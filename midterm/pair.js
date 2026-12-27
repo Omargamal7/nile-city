@@ -58,7 +58,7 @@ const lessonReward=(()=>{
    if(!s.active||!s.n)return ''
    const a=clubBank.lessonAwardState(s.id)
    if(a.finish)return ''
-   return '<div class="pkReward'+(s.halfNotice?' pkRewardWin':'')+'" role="status"><span aria-hidden="true">●</span> '+(a.half?'<strong>+5 earned</strong> · ':'Halfway <strong>+5</strong> · ')+'Finish <strong>+10 coins</strong></div>'
+   return '<div class="pkReward'+(s.halfNotice?' pkRewardWin':'')+'" role="status"><span aria-hidden="true">●</span> '+(a.half?(s.halfNotice?'<strong>+'+s.halfNotice+' earned</strong> · ':'<strong>Halfway earned</strong> · '):'Halfway <strong>+'+clubBank.lessonRewardAmount('half')+'</strong> · ')+'Finish <strong>+'+clubBank.lessonRewardAmount('finish')+' coins</strong></div>'
   }
  }
 })()

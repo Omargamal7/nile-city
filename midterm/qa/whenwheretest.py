@@ -66,7 +66,7 @@ with sync_playwright() as pw:
   print(w,h,'standalone wrong-first x3, no reveal before correct, persisted game result',state(f)['games']['mineWhenWhere'],flush=True)
   if w==360:
    f.locator('#end-again').tap();f.wait_for_selector('.wwMode');f.locator('.wwMode').tap();f=play(f,p,w,None,False)
-   assert p.evaluate('clubBank.coins')>=9
+   assert p.evaluate('clubBank.coins')>=180
    print('Replay first correct, bank',p.evaluate('clubBank.coins'),flush=True)
   c.close()
  # Route only in browser memory, not committed; test shared lesson door after future integration.

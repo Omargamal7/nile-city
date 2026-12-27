@@ -30,15 +30,15 @@ def finish_route(p,id,base,wrong=False,stop_half=False,expect=True):
   if not seen or at!=seen[-1]:seen.append(at)
   coins=val(p,'clubBank.coins')
   if expect:
-   assert coins in [base,base+5,base+15],(id,at,coins,base)
-   if coins==base+5:
+   assert coins in [base,base+100,base+300],(id,at,coins,base)
+   if coins==base+100:
     half=True
     assert p.locator('.pkReward').count()==1 and 'Finish' in p.locator('.pkReward').inner_text(),id
     if os.getenv('REWARD_PICS') and not half_pic:
      p.screenshot(path=str(Path(os.environ['REWARD_PICS'])/f'{id}-half.png'));half_pic=True
     if stop_half:return seen
-   if coins==base+15:
-    assert '+10 coins' in p.locator('.pkReward').inner_text(),id
+   if coins==base+300:
+    assert '+200 coins' in p.locator('.pkReward').inner_text(),id
     if os.getenv('REWARD_PICS') and not finish_pic:
      p.screenshot(path=str(Path(os.environ['REWARD_PICS'])/f'{id}-finish.png'));finish_pic=True
   else:assert coins==base,(id,at,coins,base)
@@ -47,7 +47,7 @@ def finish_route(p,id,base,wrong=False,stop_half=False,expect=True):
   elif p.locator('.pair .pkGo').count():native(p,'.pair .pkGo')
  else:raise AssertionError((id,seen))
  assert at in ('door','menu','q1'),(id,seen)
- assert val(p,'clubBank.coins')==base+(15 if expect else 0),(id,seen,val(p,'clubBank.coins'))
+ assert val(p,'clubBank.coins')==base+(300 if expect else 0),(id,seen,val(p,'clubBank.coins'))
  return seen
 def ledger(p,key,expected):
  assert p.evaluate("k=>shelf().house?.lessonAwards?.[k]||{}",key)==expected,(key,p.evaluate("shelf().house"))
@@ -59,7 +59,7 @@ def legacy_pair(p):
  ready(p,'!pairTape');tap('.pair [data-who=players]');go();go();go()
  ready(p,'!!document.querySelector(".pkParts")')
  tap('.pkParts [data-i="1"]');tap('.pkParts [data-i="2"]');go()
- assert val(p,'clubBank.coins')==5 and val(p,'pairData().rewardTrail.done')==2
+ assert val(p,'clubBank.coins')==100 and val(p,'pairData().rewardTrail.done')==2
  for _ in range(2):
   ready(p,'!pairTape')
   k=val(p,"pairData().run.order.find(x=>!pairData().run.built.includes(x))")
@@ -67,7 +67,7 @@ def legacy_pair(p):
   for c in ('ان' if k=='arrive' else 'ين'):tap(f'.pair [data-letter="{c}"]:not(:disabled)')
   go();go()
  go()
- assert val(p,"pairData().at==='door'&&clubBank.coins===15"),val(p,'pairData()')
+ assert val(p,"pairData().at==='door'&&clubBank.coins===300"),val(p,'pairData()')
  ledger(p,'g5t1/pair',{'half':True,'finish':True})
  print('PASS old dual lesson native halfway + finish',flush=True)
 with sync_playwright() as pw:
@@ -84,23 +84,23 @@ with sync_playwright() as pw:
   # A new genuine pass earns halfway and can resume after an offline reload.
   start(p,id,'again');finish_route(p,id,0,stop_half=True)
   ledger(p,f'g{grade}t1/{id}',{'half':True})
-  p.reload(timeout=60000);assert val(p,'clubBank.coins')==5
+  p.reload(timeout=60000);assert val(p,'clubBank.coins')==100
   start(p,id);finish_route(p,id,0,wrong=True);ledger(p,f'g{grade}t1/{id}',{'half':True,'finish':True})
   assert val(p,'saveSound(shelf())')
-  start(p,id,'again');finish_route(p,id,15,expect=False)
+  start(p,id,'again');finish_route(p,id,300,expect=False)
   p.evaluate('switchPlayer(1)');assert val(p,'clubBank.coins')==0;ledger(p,f'g{grade}t1/{id}',{})
   if grade==5:legacy_pair(p)
-  p.evaluate('switchPlayer(0)');assert val(p,'clubBank.coins')==15
+  p.evaluate('switchPlayer(0)');assert val(p,'clubBank.coins')==300
   # A legacy completed record without new reward metadata must not pay on replay.
   oldid='ar07' if grade==5 else 'm616'
   p.evaluate("(id)=>{let d=lessonData(id);d.first={result:'alone',date:today()};d.finished=today();saveClub()}",oldid)
   assert val(p,'saveSound(shelf())')
-  start(p,oldid,'again');finish_route(p,oldid,15,expect=False)
+  start(p,oldid,'again');finish_route(p,oldid,300,expect=False)
   ledger(p,f'g{grade}t1/{oldid}',{})
   # Explanation milestones are independent of the daily game-answer cap.
   assert val(p,'shelf().house.day.coins')==0
-  assert val(p,"clubBank.answer({game:'qa',id:'qa-reward',right:true,ms:3000})")==5
-  assert val(p,'clubBank.coins===20&&shelf().house.day.coins===5')
+  assert val(p,"clubBank.answer({game:'qa',id:'qa-reward',right:true,ms:3000})")==100
+  assert val(p,'clubBank.coins===400&&shelf().house.day.coins===100')
   assert not errors,errors;c.close()
   print('PASS guest Grade',grade,'deep link, real half, reload, wrong answer, repeat, other guest',flush=True)
  if os.getenv('REWARD_GUEST_ONLY'):
@@ -118,19 +118,19 @@ with sync_playwright() as pw:
   start(p,id);finish_route(p,id,0,stop_half=True)
   wait_for(p,'!NileAccount.getState().dirty',timeout=30000)
   partial=backend.saves[(grade,pid)]['data']['all']
-  assert partial['house']['coins']==5 and partial['house']['lessonAwards'][f'g{grade}t1/{id}']=={'half':True}
+  assert partial['house']['coins']==100 and partial['house']['lessonAwards'][f'g{grade}t1/{id}']=={'half':True}
   p.reload(wait_until='domcontentloaded',timeout=60000)
   wait_for(p,f"NileAccount.isSignedIn()&&NileAccount.getProfile()?.id==='{pid}'")
-  assert val(p,'clubBank.coins')==5
+  assert val(p,'clubBank.coins')==100
   start(p,id);finish_route(p,id,0,wrong=grade==6)
   wait_for(p,'!NileAccount.getState().dirty',timeout=30000)
-  saved=backend.saves[(grade,pid)]['data']['all'];assert saved['house']['coins']==15
+  saved=backend.saves[(grade,pid)]['data']['all'];assert saved['house']['coins']==300
   assert saved['house']['lessonAwards'][f'g{grade}t1/{id}']=={'half':True,'finish':True}
   assert val(p,'saveSound(shelf())')
   p.reload(wait_until='domcontentloaded',timeout=60000)
   wait_for(p,f"NileAccount.isSignedIn()&&NileAccount.getProfile()?.id==='{pid}'")
-  assert val(p,'clubBank.coins')==15
-  start(p,id,'again');finish_route(p,id,15,expect=False)
+  assert val(p,'clubBank.coins')==300
+  start(p,id,'again');finish_route(p,id,300,expect=False)
   print('PASS cloud Grade',grade,'stable profile reward persisted and replay refused after reload',flush=True)
   if grade==5:
    p.evaluate('NileAccount.signOut()');wait_for(p,'!NileAccount.isSignedIn()')
@@ -139,8 +139,8 @@ with sync_playwright() as pw:
    if p.locator('#nileAcctDialog').is_visible():p.locator('#nileAcctDialog .na-close').click()
    assert val(p,'clubBank.coins')==0;ledger(p,'g5t1/'+id,{})
    p.evaluate('NileAccount.signOut()');wait_for(p,'!NileAccount.isSignedIn()')
- assert backend.saves[(5,'child-5')]['data']['all']['house']['coins']==15
- assert backend.saves[(6,'child-6')]['data']['all']['house']['coins']==15
+ assert backend.saves[(5,'child-5')]['data']['all']['house']['coins']==300
+ assert backend.saves[(6,'child-6')]['data']['all']['house']['coins']==300
  assert not errors and not leaks,(errors,leaks)
  b.close()
 print('PASS explanation reward integration')
