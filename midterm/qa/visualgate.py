@@ -19,7 +19,7 @@ AUDIT=r'''(exceptions=[])=>{
  const label=(e)=>norm(e.textContent||'').slice(0,160);
  const record=(type,e,data)=>bad.push({type,text:label(e),...data});
  const checkContrast=(e,fg,bg)=>{const ratio=contrast(fg,bg);if(ratio===null){seen.unresolvedContrast++;return}seen.contrast++;if(ratio<4.5)record('contrast',e,{ratio:+ratio.toFixed(2)})};
- const body=[...root.querySelectorAll('.pkSay,.lsPicks button,.pkGo,.pkMore,.pkLines p,.pkLines h2,.pkLines li,.pkSceneHit span,.g6SceneBusy,.choice,.question,.context,.prompt,.clueText,.feedback,.explanation,#context,#manuscript,#prompt,#why,#result')].filter(e=>!(e instanceof SVGElement)&&visible(e)&&label(e));
+ const body=[...root.querySelectorAll('.pkSay,.lsPicks button,.pkGo,.pkMore,.pkLines p,.pkLines h2,.pkLines li,.pkSceneHit span,.g6SceneBusy,.choice,.clue-chip,.question,.context,.prompt,.clueText,.feedback,.explanation,#context,#manuscript,#prompt,#why,#result')].filter(e=>!(e instanceof SVGElement)&&visible(e)&&label(e));
  const equivalent=body.filter(e=>parseFloat(getComputedStyle(e).fontSize)>=16).map(e=>norm(e.textContent||''));
  // Exact authored equivalents must be present in current visible diagram art,
  // not an unseen upcoming answer or a stale label from a prior state.

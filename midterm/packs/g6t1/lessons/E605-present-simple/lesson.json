@@ -4,131 +4,392 @@
   "title": "Present simple",
   "label": "Paper 1 · Present simple",
   "source": "Grammar and Sentence Structure booklet · p. 10, PDF page 14 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-grammar",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "timeline",
+        "kind": "calendar",
+        "title": "Every week",
         "labels": [
-          "Routine",
-          "Subject",
-          "Base verb",
-          "S / es"
+          "M",
+          "T",
+          "W",
+          "T",
+          "F"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present simple"
+        "tag": "A repeated routine"
       },
-      "ask": "Let's explore present simple. Which approach would you like?",
+      "ask": "Which is a regular habit?",
       "choices": {
-        "a": "See an example",
-        "b": "Work it out"
+        "a": "Going to school on school days",
+        "b": "An action happening once right now"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
+      "at": "neutral",
       "set": {
-        "mode": "timeline",
+        "kind": "calendar",
+        "title": "Every week",
         "labels": [
-          "Routine",
-          "Subject",
-          "Base verb",
-          "S / es"
+          "M",
+          "T",
+          "W",
+          "T",
+          "F"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present simple"
+        "tag": "A repeated routine"
       },
       "do": "show",
-      "say": "The present simple tense is for:; habits: I go to school five days a week.; routines: He reads 10 pages daily.; facts: They have a big house.; timetables: The train arrives at five o'clock.; Signal words (time expressions): always, usually, often, sometimes, rarely, never, daily, once a week, twice a week, every day, every week."
+      "say": "Present simple describes habits and routines: I go to school every school day.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the school week."
+      }
+    },
+    {
+      "name": "show1B",
+      "at": "neutral",
+      "set": {
+        "kind": "facts",
+        "title": "A fact",
+        "before": [
+          "Earth",
+          "moves",
+          "around",
+          "the Sun."
+        ],
+        "icons": [
+          "orbit"
+        ],
+        "tag": "A fact"
+      },
+      "do": "show",
+      "say": "It describes facts: Earth moves around the Sun.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the orbit."
+      }
+    },
+    {
+      "name": "show1C",
+      "at": "neutral",
+      "set": {
+        "kind": "facts",
+        "title": "A timetable",
+        "before": [
+          "The train",
+          "arrives",
+          "at five."
+        ],
+        "icons": [
+          "clock"
+        ],
+        "tag": "A timetable"
+      },
+      "do": "show",
+      "say": "It also describes timetables: the train arrives at five o’clock.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the clock."
+      }
+    },
+    {
+      "name": "show1D",
+      "at": "neutral",
+      "set": {
+        "kind": "calendar",
+        "title": "Time expressions",
+        "labels": [
+          "M",
+          "T",
+          "W",
+          "T",
+          "F"
+        ],
+        "tag": "Every school day"
+      },
+      "do": "show",
+      "say": "Signal words can include always, usually, often, sometimes, rarely and never. We also use daily, once or twice a week, and every day or week."
     },
     {
       "name": "show2",
+      "at": "neutral",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Routine",
-          "Subject",
-          "Base verb",
-          "S / es"
+        "kind": "tokens",
+        "title": "Change the subject",
+        "before": [
+          "They",
+          "play"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present simple"
+        "after": [
+          "He",
+          "plays"
+        ],
+        "chip": "He + s",
+        "focus": 0,
+        "afterLabel": ""
       },
       "do": "show",
-      "say": "With a singular subject (he, she, it, one person or thing), add s, es or ies to the verb.; s with most verbs: He plays tennis every week.; es with verbs ending in sh, ch, x, o or s: He brushes his hair.; ies with consonant + y (cross out the y): She studies hard before exams.; With a plural subject, I and you, use the verb with no s: They work hard daily.; Irregular: be becomes am, is, are. Have becomes have, has."
+      "say": "With he, she or it, the present simple usually adds s. They play becomes He plays.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the new subject and ending."
+      }
+    },
+    {
+      "name": "show2B",
+      "at": "neutral",
+      "set": {
+        "kind": "tokens",
+        "title": "Add es",
+        "before": [
+          "brush"
+        ],
+        "after": [
+          "brushes"
+        ],
+        "chip": "+ es",
+        "focus": 0,
+        "afterLabel": ""
+      },
+      "do": "show",
+      "say": "Add es after sh, ch, x, o or s. Watch brush become brushes.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the ending."
+      }
+    },
+    {
+      "name": "show2C",
+      "at": "neutral",
+      "set": {
+        "kind": "tokens",
+        "title": "Change y to ies",
+        "before": [
+          "study"
+        ],
+        "after": [
+          "studies"
+        ],
+        "chip": "y → ies",
+        "focus": 0,
+        "afterLabel": ""
+      },
+      "do": "show",
+      "say": "When a verb ends with a consonant plus y, replace y with ies: study becomes studies.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the spelling change."
+      }
+    },
+    {
+      "name": "show2D",
+      "at": "neutral",
+      "set": {
+        "kind": "tokens",
+        "title": "Add s",
+        "before": [
+          "play"
+        ],
+        "after": [
+          "plays"
+        ],
+        "chip": "+ s",
+        "focus": 0,
+        "afterLabel": ""
+      },
+      "do": "show",
+      "say": "Most other verbs add s. Play ends with a vowel before y, so it becomes plays, not plaies.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the ending."
+      }
     },
     {
       "name": "show3",
+      "at": "neutral",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Routine",
-          "Subject",
-          "Base verb",
-          "S / es"
+        "kind": "tokens",
+        "title": "Match the subject",
+        "before": [
+          "The student",
+          "writes"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present simple"
+        "after": [
+          "The students",
+          "write"
+        ],
+        "chip": "Plural",
+        "focus": 0,
+        "afterLabel": ""
       },
       "do": "show",
-      "say": "Subject-verb agreement: the verb matches the subject.; The student writes an essay daily. (singular); The students write an essay daily. (plural)"
+      "say": "Match the verb to the subject. The student writes; the students write. I, you and plural subjects use the base verb.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the subject change."
+      }
+    },
+    {
+      "name": "show3B",
+      "at": "neutral",
+      "set": {
+        "kind": "examples",
+        "title": "Irregular be",
+        "examples": [
+          [
+            "I",
+            "am"
+          ],
+          [
+            "He",
+            "is"
+          ],
+          [
+            "They",
+            "are"
+          ]
+        ]
+      },
+      "do": "show",
+      "say": "Be is irregular: I am, he is, they are. Have is irregular too: I have, he has.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the missing forms."
+      }
+    },
+    {
+      "name": "show3C",
+      "at": "neutral",
+      "set": {
+        "kind": "examples",
+        "title": "Have or has?",
+        "examples": [
+          [
+            "I",
+            "have"
+          ],
+          [
+            "He",
+            "has"
+          ],
+          [
+            "They",
+            "have"
+          ]
+        ]
+      },
+      "do": "show",
+      "say": "Have changes to has for he, she or it.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the missing forms."
+      }
     },
     {
       "name": "show4",
+      "at": "neutral",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Routine",
-          "Subject",
-          "Base verb",
-          "S / es"
+        "kind": "tokens",
+        "title": "Make it negative",
+        "before": [
+          "She",
+          "works"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Present simple"
+        "after": [
+          "She",
+          "does not",
+          "work"
+        ],
+        "chip": "does not",
+        "focus": 1,
+        "afterLabel": ""
       },
       "do": "show",
-      "say": "Negative: do not + verb (plural, I, you). Does not + verb (singular). The verb has no s.; Question: do + subject + verb. Does + subject + verb.; The verb be needs no helper: She isn't responsible. Is he responsible?"
+      "say": "For negatives, use do not with I, you and plural subjects. Use does not with he, she or it. The main verb returns to its base form.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the helper."
+      }
     },
     {
-      "name": "show5",
+      "name": "show4B",
+      "at": "neutral",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Routine",
-          "Subject",
-          "Base verb",
-          "S / es"
+        "kind": "tokens",
+        "title": "Make a question",
+        "before": [
+          "She",
+          "works"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Present simple"
+        "after": [
+          "Does",
+          "she",
+          "work?"
+        ],
+        "chip": "Does",
+        "focus": 0,
+        "afterLabel": ""
       },
       "do": "show",
-      "say": "From the booklet: I don't like chocolate. She doesn't work on Fridays. Do you like chocolate? When does she work?"
+      "say": "For questions, put do or does before the subject and keep the main verb in base form.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the question helper."
+      }
+    },
+    {
+      "name": "show4C",
+      "at": "neutral",
+      "set": {
+        "kind": "tokens",
+        "title": "Be needs no helper",
+        "before": [
+          "She",
+          "is",
+          "ready"
+        ],
+        "after": [
+          "Is",
+          "she",
+          "ready?"
+        ],
+        "chip": "Is",
+        "focus": 1,
+        "afterLabel": ""
+      },
+      "do": "show",
+      "say": "Be needs no do or does: She is ready becomes Is she ready? For a negative, She is not ready.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the verb."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "tokens",
+        "title": "Every summer",
+        "before": [
+          "He",
+          "___",
+          "us"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present simple"
+        "after": [
+          "He",
+          "visits",
+          "us"
+        ],
+        "chip": "",
+        "focus": -1,
+        "afterLabel": ""
       },
       "ask": "The family tradition continues every year. He ___ us every summer during school vacation. — Choose the present simple for a habit that still happens.",
       "choices": {
@@ -138,26 +399,30 @@
         "d": "has visited"
       },
       "right": "a",
-      "wrong": "The recurring habit now uses present simple; uncle is singular, so visits.",
+      "wrong": {
+        "b": "Is visiting describes an action in progress, not the regular summer habit here.",
+        "c": "Visited describes past time. The prompt says this tradition continues.",
+        "d": "Has visited describes a past-to-present experience. Here the recurring habit calls for present simple."
+      },
       "then": {
         "do": "show",
-        "say": "The recurring habit now uses present simple; uncle is singular, so visits."
+        "say": "The family tradition repeats every summer. He is singular, so visit takes s: visits."
       }
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "kind": "calendar",
+        "title": "A daily routine",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "M",
+          "T",
+          "W",
+          "T",
+          "F"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present simple"
+        "tag": "Repeated days"
       },
       "ask": "Which sentence uses present simple for a routine?",
       "choices": {
@@ -166,10 +431,13 @@
         "c": "She walked yesterday."
       },
       "right": "a",
-      "wrong": "A repeated routine takes the present simple.",
+      "wrong": {
+        "b": "Is walking tells us what is happening now, not a daily routine.",
+        "c": "Walked describes yesterday, not a current repeated routine."
+      },
       "then": {
         "do": "show",
-        "say": "A repeated routine takes the present simple."
+        "say": "She walks to school daily. Daily shows a routine, and with she, walk takes s."
       }
     }
   ],

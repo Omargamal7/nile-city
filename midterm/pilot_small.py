@@ -1,7 +1,7 @@
 from asset_order import ordered
 from pathlib import Path
 import base64,json
-from packs import ID,P,lite_page
+from packs import ID,P,lite_page,load as pack_load
 from pilot_build import bundles,course_source,lesson_css,pilot_sources,r
 root=r.parent
 n=root/'nile'
@@ -9,10 +9,14 @@ def snippet(s,start,end):
  return s[s.index(start):s.index(end,s.index(start)+len(start))]
 def load(s):return (n/s).read_text()
 a=load('app.js')
+# Same pack-aware grade and title as the full entry, without changing the legacy source file.
+for old,new in [('<span class="tag">Grade 5</span>','<span class="tag">Grade ${openPack.grade}</span>'),("document.title=(game<0?'Nile City':g.title)+' · Grade 5'","document.title=(game<0?'Nile City':g.title)+' · '+openPack.name")]:
+ assert a.count(old)==1,old
+ a=a.replace(old,new)
 rev=(r/'revision.js').read_text()
 club=(root/'comparison/club.js').read_text()
 assets=(n/'shell.html').read_text()
-head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · Learn Mode').replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+(r/'account.css').read_text()+lesson_css()+'</style>')
+head=assets[:assets.index("const ink=")].replace('Nile City · Grade 5','Nile City · '+pack_load()['name']).replace('</style>',(r/'revision.css').read_text()+(r/'pilot.css').read_text()+(r/'pair.css').read_text()+(r/'account.css').read_text()+lesson_css()+'</style>')
 foot=assets[assets.rindex('</script>'):]
 audio={'mid-'+p.stem:{'audio':base64.b64encode(p.read_bytes()).decode()} for p in ordered((P/'audio').glob('*-pilot-*.mp3'), 'pilot')}
 js='\n'.join([load('art.js'),

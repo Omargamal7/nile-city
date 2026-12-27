@@ -33,18 +33,32 @@ def frame(p):
 def health(p,errors,where):
  assert not errors,(where,errors[:4])
  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),where
+def answer_question(f,item,wrong=False):
+ # Recheck each active stage, including the second-stage options after finding a clue.
+ check_taps(f,item)
+ dims=f.evaluate('[innerWidth,innerHeight]');where=f'English {item} {dims[0]}x{dims[1]}'
+ visual.check(f,where+' ready')
+ clue=f.locator('.clue-chip').count()>0
+ if clue:
+  assert not f.evaluate('club.probe.said') and f.locator('#context mark').count()==0
+  native_tap(f,'club.probe.wrong[0]' if wrong else 'club.probe.right[0]')
+  until(f,'!club.probe.said && !!club.probe.right?.length')
+  assert f.locator('.clue-chip').count()==0 and f.locator('#context .clue-found').count()==1
+  assert f.locator('#context .clue-missed').count()==int(wrong)
+  check_taps(f,item+' answer')
+  visual.check(f,where+' clue→answer')
+  native_tap(f,'club.probe.right[0]')
+ else:
+  native_tap(f,'club.probe.wrong[0]' if wrong else 'club.probe.right[0]')
+  until(f,'club.probe.said || !!club.probe.right?.length')
+  if not f.evaluate('club.probe.said'):native_tap(f,'club.probe.right[0]')
+ until(f,'club.probe.said && !!club.probe.next || !!club.probe.over')
+ visual.check(f,where+' feedback')
+ if f.evaluate('!!club.probe.next'):native_tap(f,'club.probe.next')
 def play_questions(f,want,wrong=False):
  for n,item in enumerate(want):
   until(f,'club.probe.id==='+json.dumps(item))
-  visual.check(f,f'linked English {item} ready')
-  if wrong and n==0:
-   native_tap(f,'club.probe.wrong[0]')
-   until(f,'club.probe.said || !!club.probe.right?.length')
-   if not f.evaluate('club.probe.said'):native_tap(f,'club.probe.right[0]')
-  else:native_tap(f,'club.probe.right[0]')
-  until(f,'club.probe.said && !!club.probe.next || !!club.probe.over')
-  visual.check(f,f'linked English {item} feedback')
-  if f.evaluate('!!club.probe.next'):native_tap(f,'club.probe.next')
+  answer_question(f,item,wrong=wrong and n==0)
  until(f,'!!club.probe.over')
 def lesson_play(p,k,wrong):
  p.evaluate("(k)=>{pairRate=24;lessonStart(k,'again')}",k)
@@ -134,18 +148,12 @@ with sync_playwright() as pw:
       if f.evaluate('!!club.probe.over'):break
       until(f,'!!club.probe.id && !club.probe.said')
       assert f.evaluate('club.probe.id') in legal,(grade,paper,f.evaluate('club.probe.id'))
-      item=f.evaluate('club.probe.id');visual.check(f,f'English {grade} {slug} paper{paper} {w}x{h} {item} ready')
-      native_tap(f,'club.probe.wrong[0]' if i==0 else 'club.probe.right[0]')
-      until(f,'club.probe.said || !!club.probe.right?.length')
-      if not f.evaluate('club.probe.said'):native_tap(f,'club.probe.right[0]')
-      until(f,'!!club.probe.next || !!club.probe.over')
-      visual.check(f,f'English {grade} {slug} paper{paper} {w}x{h} {item} feedback')
-      if f.evaluate('!!club.probe.next'):native_tap(f,'club.probe.next')
+      answer_question(f,f.evaluate('club.probe.id'),wrong=i==0)
      else:raise AssertionError('standalone game never ended')
      health(p,errors,(grade,slug,paper,w,h))
    print('PASS',grade,'both games both papers at',w,h,flush=True)
-  # Lesson typography at the smallest phone and both tablet orientations, not
-  # just the earlier 390px linked-route run. Avoid rerunning linked game banks.
+  # Every lesson at smallest phone, both tablet orientations and desktop;
+  # avoid duplicating linked game banks already exercised above.
   for w,h in ((360,640),(800,1280),(1024,768),(1366,768)):
    p.set_viewport_size({'width':w,'height':h})
    for k in sorted(data):

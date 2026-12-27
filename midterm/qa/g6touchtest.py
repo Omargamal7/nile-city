@@ -19,11 +19,15 @@ ARGS=['--no-sandbox','--disable-dev-shm-usage','--disable-features=IsolateSandbo
 if os.getenv('SINGLE_PROCESS'):ARGS+=['--single-process','--no-zygote','--disable-gpu']
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=ARGS)
- p=b.new_page(viewport={'width':360,'height':640},has_touch=True,reduced_motion='reduce')
- errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined})")
- p.goto((ROOT/'midterm/build/g6t1/index.html').as_uri(),timeout=30000)
- p.wait_for_function('()=>typeof lessons==="object"&&Object.keys(lessons).length>=46')
+ errors=[]
+ def open_page(w,h):
+  q=b.new_page(viewport={'width':w,'height':h},has_touch=True,reduced_motion='no-preference' if w==1024 else 'reduce')
+  q.on('pageerror',lambda e:errors.append(str(e)))
+  q.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined})")
+  q.goto((ROOT/'midterm/build/g6t1/index.html').as_uri(),timeout=30000)
+  q.wait_for_function('()=>typeof lessons==="object"&&Object.keys(lessons).length>=46')
+  return q
+ p=None
  def tap(expr,where):
   r=p.evaluate('''()=>{const b=('''+expr+''');if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')throw Error('missing action');
     b.scrollIntoView({block:'center',inline:'center'});const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,e=document.elementFromPoint(x,y);
@@ -33,11 +37,14 @@ with sync_playwright() as pw:
  def wait_ready():
   p.wait_for_function("""()=>lessonPath.length>0||!!document.querySelector('.pair .pkGo')||!!document.querySelector('.pair .pkMenu')""",timeout=20000)
  for w,h in SIZES:
-  p.set_viewport_size({'width':w,'height':h})
-  # In one landscape run exercise real animated frames as well as reduced-motion paths.
-  p.emulate_media(reduced_motion='no-preference' if w==1024 else 'reduce')
   stage_count=fallback_count=replays=marked=0
-  for k,d in sorted(data.items()):
+  for index,(k,d) in enumerate(sorted(data.items())):
+   # Bound renderer memory across long offline lesson batches. All actions and
+   # persistence assertions for an individual full route still run in one page;
+   # separate existing tests cover reload/account continuity.
+   if index%12==0:
+    if p:p.close()
+    p=open_page(w,h)
    if os.getenv('G6_TOUCH_PROGRESS'):print('Route',w,h,k,flush=True)
    p.evaluate('k=>{clearRoom();home();pairRate=80;lessonStart(k,"again");pairNoSound=true}',k)
    expected={s['name']:s for s in d['steps']}
@@ -54,6 +61,10 @@ with sync_playwright() as pw:
     assert not errors,(w,h,k,at,errors)
     where=f'{w}x{h} {k} {at}'
     visual.check(p,where+' '+('ready' if probe else 'feedback'))
+    if s.get('scene')=='g6sc-focused-body' and s.get('do') and not probe:
+     p.evaluate('window.scrollTo(0,0)')
+     fit=p.evaluate("()=>[...document.querySelectorAll('.pkGo,.pkMore')].map(b=>b.getBoundingClientRect().bottom<=innerHeight+2)")
+     assert len(fit)==2 and all(fit),(where,'focused Next/Replay must fit initial viewport',fit)
     if probe and probe['scene']:
      assert s.get('do') and not s.get('choices') and at not in started,where
      assert p.evaluate('document.querySelector(".pkStage").dataset.sceneAction')=='ready'
