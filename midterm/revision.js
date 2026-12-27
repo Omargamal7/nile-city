@@ -141,7 +141,7 @@ function showPlay(){
  <div id="checkmsg" aria-live="polite"></div>${playerControls(false)}</article>
  <div class="spread revFoot">${revBtn(icon('back',17)+' Back','revPos?stepRev(-1):midLesson(rid)','link')}
  ${revBtn('Next '+icon('next',18),'skipRev()','pill primary goNext')}</div></div>`)
- if(rs==='ar')arabicPractice.mount($('.hearq'),{text:x[0],key:'mid-ar-'+q,hint:()=>a.cue?.[rIndex]||'Read the question again. Find the key instruction before you choose.',onHint:()=>{revGuided=true;(v.peek??={})[key]=true;saveClub()},onChange:s=>{document.querySelectorAll('.hearq>button,.coachAsk').forEach(b=>b.hidden=!s.hints);if(!s.hints&&!revDone)$('#checkmsg').replaceChildren()}})
+ if(rs==='ar')arabicPractice.mount($('.hearq'),{text:x[0],key:'mid-ar-'+q,choices:x.length===4?()=>document.querySelectorAll('.ansbox .ans'):null,hint:()=>a.cue?.[rIndex]||'Read the question again. Find the key instruction before you choose.',onHint:()=>{revGuided=true;(v.peek??={})[key]=true;saveClub()},onChange:s=>{document.querySelectorAll('.hearq>button,.coachAsk').forEach(b=>b.hidden=!s.hints);if(!s.hints&&!revDone)$('#checkmsg').replaceChildren()}})
  document.querySelector('.goNext').innerHTML='Skip '+icon('next',18)
 }
 function midWords(){
