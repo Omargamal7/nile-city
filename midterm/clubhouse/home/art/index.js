@@ -97,6 +97,32 @@
     const mesh = addMesh(T, parent, geo, m, 0, 0.0025, 0, -Math.PI / 2, 0, 0, false, false);
     if (!tex) mesh.scale.set(w, d, 1);
   }
+  // Coordinator: batch only static opaque siblings of the same material and visibility group.
+  // Dynamic steam, book, avatar limbs, lights, transparent glazing and cutaway groups stay independent.
+  function batchStatic(T,tr,parent,recurse=false) {
+    if (recurse) [...parent.children].forEach(c=>{if(c.isGroup)batchStatic(T,tr,c,true)});
+    const groups=new Map();
+    for(const m of [...parent.children]){
+      if(!m.isMesh || m.userData.noBatch || Array.isArray(m.material) || !m.material || m.material.transparent || !m.geometry?.attributes?.position || !m.geometry.attributes.normal || !m.geometry.attributes.uv)continue;
+      const key=m.material.uuid+':'+m.castShadow+':'+m.receiveShadow;
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(m);
+    }
+    for(const members of groups.values()){
+      if(members.length<2)continue;
+      let count=0;const parts=[];
+      for(const m of members){
+        m.updateMatrix();
+        let g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();
+        g.applyMatrix4(m.matrix);parts.push(g);count+=g.attributes.position.count;
+      }
+      const pos=new Float32Array(count*3),norm=new Float32Array(count*3),uv=new Float32Array(count*2);
+      let i=0;for(const g of parts){let n=g.attributes.position.count;pos.set(g.attributes.position.array,i*3);norm.set(g.attributes.normal.array,i*3);uv.set(g.attributes.uv.array,i*2);i+=n;g.dispose();}
+      const merged=tr.g(new T.BufferGeometry());merged.setAttribute('position',new T.BufferAttribute(pos,3));merged.setAttribute('normal',new T.BufferAttribute(norm,3));merged.setAttribute('uv',new T.BufferAttribute(uv,2));merged.computeBoundingSphere();
+      const first=members[0],mesh=new T.Mesh(merged,first.material);mesh.castShadow=first.castShadow;mesh.receiveShadow=first.receiveShadow;
+      parent.remove(...members);parent.add(mesh);
+    }
+  }
   function createWorld(THREE, layout, quality) {
     const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
     const zones = (layout && layout.zones) || [], walls = (layout && layout.walls) || [];
@@ -117,7 +143,13 @@
       const tex = mkTex(THREE, tr, isBed ? 'wood' : 'travertine', 256, 256, Math.max(1, zw / 2.2), Math.max(1, zd / 2.2));
       const fm = mkMat(THREE, tr, isOut ? PAL.veranda : isBed ? 0xd2b38c : 0xe3d5bc, isOut ? 0.84 : isBed ? 0.62 : 0.54, 0, { map: tex });
       addMesh(THREE, root, tr.g(new THREE.BoxGeometry(zw, 0.08, zd)), fm, cx, -0.04, cz, 0, 0, 0, false, sh);
-      if (!isOut) addMesh(THREE, root, tr.g(new THREE.BoxGeometry(zw - 0.16, 0.003, zd - 0.16)), mkMat(THREE, tr, PAL.brass, 0.45, 0.4, { transparent: true, opacity: 0.18 }), cx, 0.001, cz, 0, 0, 0, false, false);
+      if (!isOut) {
+        const inset=mkMat(THREE,tr,0xaa926c,.72);
+        for(const sign of [-1,1]) {
+          addMesh(THREE,root,tr.g(new THREE.BoxGeometry(zw-.18,.002,.025)),inset,cx,.002,cz+sign*(zd/2-.10));
+          addMesh(THREE,root,tr.g(new THREE.BoxGeometry(.025,.002,zd-.18)),inset,cx+sign*(zw/2-.10),.002,cz);
+        }
+      }
     });
     const cutables = [];
     const hasEdge = (ax, az, bx, bz) => {
@@ -207,6 +239,7 @@
         cutables.push({ upper, mx: (e[0] + e[2]) / 2, mz: (e[1] + e[3]) / 2, nx: -dz / len, nz: dx / len, isOuter: true });
       });
     });
+    if (quality && quality.artOwnLights) {
     const hemi = new THREE.HemisphereLight(0xfff1d8, 0x8a6846, 0.85); root.add(hemi);
     const key = new THREE.DirectionalLight(0xffdfb0, 1.35); key.position.set(midX - 7, 13, midZ + 9);
     key.target.position.set(midX, 0, midZ); root.add(key, key.target);
@@ -217,6 +250,8 @@
       key.shadow.bias = -0.0005;
     }
     const fill = new THREE.DirectionalLight(0x9fbcd6, 0.45); fill.position.set(midX + 9, 6, midZ - 6); root.add(fill);
+    }
+    batchStatic(THREE,tr,root,true);
     function setView(info) {
       if (!info) return;
       let vx = 0, vz = 1, ox = midX, oz = midZ;
@@ -247,9 +282,14 @@
     if (typeId === 'home-sofa') {
       [[-w / 2 + 0.14, -d / 2 + 0.14], [w / 2 - 0.14, -d / 2 + 0.14], [-w / 2 + 0.14, d / 2 - 0.14], [w / 2 - 0.14, d / 2 - 0.14]].forEach(p => leg(p[0], p[1], 0.18, 0.03));
       addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.24, 0, 0, 0, 0, sh, sh);
-      addMesh(THREE, root, bevel(THREE, tr, w - 0.26, 0.14, d - 0.2, 0.04, q), mLin, 0, SEAT_Y - 0.07, 0.09, 0, 0, 0, sh, sh);
-      addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.56, 0.18, 0.04, q), mLin, 0, 0.58, -d / 2 + 0.11, -0.08, 0, 0, sh, sh);
-      [-1, 1].forEach(s => { addMesh(THREE, root, bevel(THREE, tr, 0.14, 0.36, d - 0.04, 0.035, q), mLin, s * (w / 2 - 0.07), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, bevel(THREE, tr, 0.3, 0.28, 0.12, 0.05, q), s < 0 ? mTerr : mInd, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
+      const sofaVelvet=mkMat(THREE,tr,0x477d79,.93), sofaPiping=mkMat(THREE,tr,0x9ac6ad,.86);
+      for(const side of [-1,1]){
+        addMesh(THREE,root,bevel(THREE,tr,(w-.27)/2-.018,.14,d-.2,.045,q),sofaVelvet,side*(w-.27)/4,SEAT_Y-.07,.09,0,0,0,sh,sh);
+        addMesh(THREE,root,tr.g(new THREE.BoxGeometry((w-.27)/2-.06,.008,.014)),sofaPiping,side*(w-.27)/4,SEAT_Y-.004,d/2-.07,0,0,0,sh,false);
+      }
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.56, 0.18, 0.04, q), sofaVelvet, 0, 0.58, -d / 2 + 0.11, -0.08, 0, 0, sh, sh);
+      [-1, 1].forEach(s => { addMesh(THREE, root, bevel(THREE, tr, 0.14, 0.36, d - 0.04, 0.035, q), sofaVelvet, s * (w / 2 - 0.07), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, bevel(THREE, tr, 0.3, 0.28, 0.12, 0.05, q), s < 0 ? mTerr : mInd, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
+      for(const side of [-1,1])addMesh(THREE,root,bevel(THREE,tr,(w-.26)/2-.025,.32,.12,.04,q),sofaPiping,side*(w-.26)/4,.68,-d/2+.22,-.08,0,0,sh,sh);
       interactions = [
         { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.30 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.14, facing: 0 }, durationMs: 0, loop: true }
       ];
@@ -275,7 +315,7 @@
       for (let i = 0; i < 3; i++) addMesh(THREE, steam, tr.g(new THREE.SphereGeometry(0.024 + i * 0.006, 6, 5)), sm, -0.05, 0.65 + i * 0.06, 0, 0, 0, 0, false, false);
       steam.visible = false; root.add(steam); let tS = 0;
       stateFn = (st, dt) => {
-        const on = st === true || st === 'tea' || (st && typeof st === 'object' && (st.active || st.state === 'tea'));
+        const on = st === true || st === 'tea' || (st && typeof st === 'object' && (st.active || st.state === 'tea' || (st.id==='tea' && (st.phase==='enter'||st.phase==='loop'))));
         steam.visible = !!on;
         if (on) { tS += dt || 0.016; steam.children.forEach((p, i) => { const f = (tS * 0.8 + i / 3) % 1; p.position.set(-0.05 + Math.sin(tS * 2 + i) * 0.02, 0.64 + f * 0.2, Math.cos(tS * 2 + i) * 0.015); p.scale.setScalar(0.6 + f * 0.9); }); }
       };
@@ -291,6 +331,8 @@
       addMesh(THREE, root, bevel(THREE, tr, w, 0.07, d, 0.015, q), mWal, 0, 0.335, 0, 0, 0, 0, sh, sh);
       addMesh(THREE, root, bevel(THREE, tr, w - 0.06, 0.09, d - 0.06, 0.03, q), mInd, 0, SEAT_Y - 0.045, 0, 0, 0, 0, sh, sh);
       [-1, 1].forEach(s => addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.065, 0.065, d * 0.68, 10)), mOchre, s * (w / 2 - 0.12), SEAT_Y + 0.065, 0, Math.PI / 2, 0, 0, sh, sh));
+      for(const x of [-w*.43,w*.43])addMesh(THREE,root,bevel(THREE,tr,.062,.43,.062,.012,q),mWal,x,.61,-d/2+.05,0,0,0,sh,sh);
+      for(let k=0;k<3;k++)addMesh(THREE,root,bevel(THREE,tr,w-.08,.07,.048,.012,q),k===2?mWal:mOchre,0,.55+k*.10,-d/2+.06,0,0,0,sh,sh);
       interactions = [
         { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.48 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.04, facing: 0 }, durationMs: 0, loop: true }
       ];
@@ -316,11 +358,15 @@
       addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.13, 0.21, 0.34, 14, 1, true)), mShade, 0, 1.54, 0, 0, 0, 0, false, false);
       addMesh(THREE, root, tr.g(new THREE.SphereGeometry(0.045, 8, 6)), mBulb, 0, 1.48, 0, 0, 0, 0, false, false);
       const pt = new THREE.PointLight(0xffcb80, 1.5, 4.5, 2); pt.position.set(0, 1.48, 0); root.add(pt);
-      let on = true;
+      let on = true, lastTogglePhase = '';
       const apply = () => { mShade.emissiveIntensity = on ? 0.85 : 0.02; mBulb.emissiveIntensity = on ? 2.0 : 0.0; pt.intensity = on ? 1.5 : 0; };
       stateFn = st => {
         if (st === undefined || st === null) return;
-        on = typeof st === 'boolean' ? st : typeof st === 'string' ? !/off|idle|false/i.test(st) : ('on' in st ? !!st.on : 'active' in st ? !!st.active : 'toggled' in st ? !!st.toggled : !/off/i.test(String(st.state || '')));
+        if(typeof st==='object' && st.id==='toggle'){
+          if(st.phase==='enter' && lastTogglePhase!=='enter')on=!on;
+          lastTogglePhase=st.phase||'';apply();return;
+        }
+        if(typeof st==='boolean')on=st;else if(typeof st==='object' && 'on' in st)on=!!st.on;else if(typeof st==='string' && /^(on|off)$/i.test(st))on=st.toLowerCase()==='on';
         apply();
       };
       interactions = [{ id: 'toggle', approach: { x: 0, z: d / 2 + 0.48 }, pose: { x: 0, y: 0, z: d / 2 + 0.42, facing: Math.PI }, durationMs: 650, loop: false }];
@@ -339,7 +385,7 @@
         }
         if (row === 1 || row === 3) addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.045, 0.06, 0.16, 10)), mBrass, w * 0.28, sy + 0.095, 0.02, 0, 0, 0, sh, false);
       }
-      stateFn = st => { const a = !!(st && (st === true || st === 'read' || st.active || st.state === 'read')); if (books[2]) books[2].position.z = a ? 0.11 : 0.02; };
+      if(books[2])books[2].userData.noBatch=true; stateFn = st => { const a = !!(st && (st === true || st === 'read' || st.active || st.state === 'read' || (st.id==='read' && (st.phase==='enter'||st.phase==='loop')))); if (books[2]) books[2].position.z = a ? 0.11 : 0.02; };
       interactions = [{ id: 'read', approach: { x: 0, z: d / 2 + 0.52 }, pose: { x: 0, y: 0, z: d / 2 + 0.46, facing: Math.PI }, durationMs: 5000, loop: true }];
     } else if (typeId === 'home-rug') {
       const tex = mkTex(THREE, tr, 'rug', 512, 256);
@@ -349,6 +395,7 @@
     } else {
       addMesh(THREE, root, bevel(THREE, tr, w, 0.5, d, 0.02, q), mWal, 0, 0.25, 0, 0, 0, 0, sh, sh);
     }
+    batchStatic(THREE,tr,root,false);
     return { root, interactions, setState: stateFn, dispose: () => tr.dispose(root) };
   }
   function createAvatar(THREE, look, quality) {
@@ -364,10 +411,10 @@
     };
     setLook(look);
     const body = new THREE.Group(), hips = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group();
-    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y = 0.43;
+    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y = 0.43; torso.scale.x=1.10; head.scale.set(1.25,1.18,1.16);
     body.add(hips); hips.add(torso); torso.add(head); root.add(body);
     addMesh(THREE, hips, tr.g(new THREE.BoxGeometry(0.26, 0.14, 0.17)), mPants, 0, 0.03, 0, 0, 0, 0, sh, sh);
-    addMesh(THREE, torso, tr.g(new THREE.BoxGeometry(0.30, 0.38, 0.18)), mShirt, 0, 0.19, 0, 0, 0, 0, sh, sh);
+    addMesh(THREE, torso, bevel(THREE,tr,0.30,0.38,0.18,.035,q), mShirt, 0, 0.19, 0, 0, 0, 0, sh, sh);
     addMesh(THREE, head, tr.g(new THREE.CylinderGeometry(0.052, 0.06, 0.1, 8)), mSkin, 0, 0.03, 0, 0, 0, 0, sh, sh);
     const skull = addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.118, 12, 10)), mSkin, 0, 0.16, 0, 0, 0, 0, sh, sh); skull.scale.set(0.95, 1.06, 0.98);
     addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.124, 12, 9)), mHair, 0, 0.19, -0.02, 0, 0, 0, sh, false);
