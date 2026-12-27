@@ -1,0 +1,253 @@
+{
+  "order": 560,
+  "subject": "en",
+  "title": "Apostrophes, colon and semicolon",
+  "label": "Apostrophes, colon and semicolon",
+  "source": "School A-Level Paper I; Grammar booklet pp.38–44; revision D/F/G/H pp.4–8; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "An apostrophe marks missing letters in a contraction or possession. Singular possession normally adds apostrophe-s; plural nouns ending in s add apostrophe after s. A colon can introduce a list after a complete statement. A semicolon can join two closely related complete sentences.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "cannot",
+          "can’t"
+        ],
+        [
+          "the girls’ bags",
+          "Plural possession"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Apostrophes, colon and semicolon"
+          ],
+          [
+            "Discover",
+            "can’t"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “cannot”?",
+      "choices": {
+        "g0": "can’t",
+        "g1": "Plural possession"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "cannot",
+            "can’t"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "cannot: can’t."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "the girls’ bags",
+            "Plural possession"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "the girls’ bags: Plural possession."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "List",
+            "Colon"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "List: Colon."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "An apostrophe marks missing letters in a contraction or possession."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "An apostrophe marks missing letters in a contraction or possession."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Singular possession normally adds apostrophe-s; plural nouns ending in s add apostrophe after s."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Singular possession normally adds apostrophe-s; plural nouns ending in s add apostrophe after s."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A colon can introduce a list after a complete statement."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A colon can introduce a list after a complete statement."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A semicolon can join two closely related complete sentences."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A semicolon can join two closely related complete sentences."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "We ___ go outside because it is raining."
+          ],
+          [
+            "Answer",
+            "can’t"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "We ___ go outside because it is raining. — Choose the contraction.",
+      "choices": {
+        "o0": "cant",
+        "o1": "can’t",
+        "o2": "can,t"
+      },
+      "right": "o1",
+      "wrong": "The apostrophe replaces the missing letters of cannot.",
+      "then": {
+        "do": "reveal",
+        "say": "The apostrophe replaces the missing letters of cannot."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The two ___ bags were beside the door."
+          ],
+          [
+            "Answer",
+            "girls’"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The two ___ bags were beside the door. — Choose plural possession.",
+      "choices": {
+        "o0": "girl’s",
+        "o1": "girls’",
+        "o2": "girls"
+      },
+      "right": "o1",
+      "wrong": "Two girls means plural possessive, apostrophe after the s.",
+      "then": {
+        "do": "reveal",
+        "say": "Two girls means plural possessive, apostrophe after the s."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The ___ bicycle belonged to one boy. — Choose singular possession.",
+    "say": "The ___ bicycle belonged to one boy. — Choose singular possession.",
+    "choices": {
+      "o0": "boys",
+      "o1": "boys’",
+      "o2": "boy’s"
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "boy’s",
+        "One boy owns it: boy’s."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.38–44; revision D/F/G/H pp.4–8; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e560-1",
+        "g5t1-en-p1-e560-2",
+        "g5t1-en-p1-e560-3",
+        "g5t1-en-p1-e560-4",
+        "g5t1-en-p1-e560-5"
+      ],
+      "label": "Apostrophes, colon and semicolon"
+    }
+  ]
+}

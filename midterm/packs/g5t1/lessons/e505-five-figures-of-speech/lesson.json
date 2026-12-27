@@ -1,0 +1,253 @@
+{
+  "order": 505,
+  "subject": "en",
+  "title": "Five figures of speech",
+  "label": "Five figures of speech",
+  "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained.",
+  "listen": "Simile compares using like or as; metaphor says one thing is another. Personification gives a nonhuman thing human actions or feelings. Onomatopoeia echoes a sound. An idiom has a special nonliteral meaning.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Like a rocket",
+          "Simile"
+        ],
+        [
+          "The road is a ribbon",
+          "Metaphor"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Five figures of speech"
+          ],
+          [
+            "Discover",
+            "Simile"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Like a rocket”?",
+      "choices": {
+        "g0": "Simile",
+        "g1": "Metaphor"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Like a rocket",
+            "Simile"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Like a rocket: Simile."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "The road is a ribbon",
+            "Metaphor"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The road is a ribbon: Metaphor."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "The wind whispered",
+            "Personification"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The wind whispered: Personification."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Simile compares using like or as; metaphor says one thing is another."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Simile compares using like or as; metaphor says one thing is another."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Personification gives a nonhuman thing human actions or feelings."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Personification gives a nonhuman thing human actions or feelings."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Onomatopoeia echoes a sound."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Onomatopoeia echoes a sound."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "An idiom has a special nonliteral meaning."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "An idiom has a special nonliteral meaning."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The runner dashed like a rocket."
+          ],
+          [
+            "Answer",
+            "Simile"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The runner dashed like a rocket. — Name the figure of speech.",
+      "choices": {
+        "o0": "Metaphor",
+        "o1": "Simile",
+        "o2": "Idiom"
+      },
+      "right": "o1",
+      "wrong": "Like compares the runner’s speed to a rocket.",
+      "then": {
+        "do": "reveal",
+        "say": "Like compares the runner’s speed to a rocket."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The road was a silver ribbon."
+          ],
+          [
+            "Answer",
+            "Metaphor"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The road was a silver ribbon. — Name the figure of speech.",
+      "choices": {
+        "o0": "Metaphor",
+        "o1": "Onomatopoeia",
+        "o2": "Simile"
+      },
+      "right": "o0",
+      "wrong": "The road is described as a ribbon without like or as.",
+      "then": {
+        "do": "reveal",
+        "say": "The road is described as a ribbon without like or as."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The wind whispered through the leaves. — Name the figure of speech.",
+    "say": "The wind whispered through the leaves. — Name the figure of speech.",
+    "choices": {
+      "o0": "Idiom",
+      "o1": "Personification",
+      "o2": "Simile"
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "Personification",
+        "Wind is given a human action, whispering."
+      ]
+    ],
+    "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p2-e505-1",
+        "g5t1-en-p2-e505-2",
+        "g5t1-en-p2-e505-3",
+        "g5t1-en-p2-e505-4",
+        "g5t1-en-p2-e505-5"
+      ],
+      "label": "Five figures of speech"
+    }
+  ]
+}

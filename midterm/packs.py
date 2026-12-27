@@ -38,11 +38,11 @@ def load(i=None):
     for g in games: need((r / 'games' / (g + '.html')).exists(), 'games/' + g + '.json has no game of that name')
     need(set(c.get('games', [])) <= set(FIXED), 'games lists only ' + ', '.join(FIXED))
     looks = [v.get('look', s) for s, v in c['subjects'].items()]
-    need(set(looks) <= {'ar', 'ma', 'ss', 'sc'} and len(set(looks)) == len(looks), 'a subject is ar, ma, ss or sc, or borrows one of these looks with "look". No look twice')
+    need(set(looks) <= {'ar', 'ma', 'ss', 'sc', 'en'} and len(set(looks)) == len(looks), 'a subject is ar, ma, ss, sc or en, or borrows one of these looks with "look". No look twice')
     c['about'] = {}
     for g in games:
         q = json.loads((p / 'games' / (g + '.json')).read_text())
-        if c.get('stories'): continue
+        if c.get('stories') and q.get('subject') != 'en': continue
         assert q.get('subject') in c['subjects'] and q.get('topic'), f'packs/{i}/games/{g}.json: "subject" (from pack.json) and "topic" are missing'
         c['about'][g] = {'subject': q['subject'], 'topic': q['topic'], 'title': q.get('title', q['topic'])}
     c['id'] = i; c['name'] = f"Grade {c['grade']} · Term {c['term']}"

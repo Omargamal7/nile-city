@@ -1,0 +1,222 @@
+{
+  "order": 564,
+  "subject": "en",
+  "title": "First conditional: real future possibilities",
+  "label": "First conditional: real future possibilities",
+  "source": "School A-Level Paper I; Grammar booklet pp.67–69; revision J; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "Use first conditional for a real future possibility: if + present simple, will + base verb in the result. The if-clause can come first; when it does, place a comma after the clause. The result can also come first.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "If-clause",
+          "If it rains"
+        ],
+        [
+          "Result",
+          "we will stay inside"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "First conditional: real future possibilities"
+          ],
+          [
+            "Discover",
+            "If it rains"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “If-clause”?",
+      "choices": {
+        "g0": "If it rains",
+        "g1": "we will stay inside"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "If-clause",
+            "If it rains"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "If-clause: If it rains."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Result",
+            "we will stay inside"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Result: we will stay inside."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Use first conditional for a real future possibility: if + present simple, will + base verb in the result."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use first conditional for a real future possibility: if + present simple, will + base verb in the result."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The if-clause can come first; when it does, place a comma after the clause."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The if-clause can come first; when it does, place a comma after the clause."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The result can also come first."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The result can also come first."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "If it ___ tomorrow, we will stay indoors."
+          ],
+          [
+            "Answer",
+            "rains"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "If it ___ tomorrow, we will stay indoors. — Complete the if-clause.",
+      "choices": {
+        "o0": "will rain",
+        "o1": "rains",
+        "o2": "rained"
+      },
+      "right": "o1",
+      "wrong": "A first conditional if-clause uses present simple.",
+      "then": {
+        "do": "reveal",
+        "say": "A first conditional if-clause uses present simple."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "If you study, you ___ do well."
+          ],
+          [
+            "Answer",
+            "will"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "If you study, you ___ do well. — Complete the result.",
+      "choices": {
+        "o0": "will",
+        "o1": "did",
+        "o2": "are"
+      },
+      "right": "o0",
+      "wrong": "The result uses will plus a base verb.",
+      "then": {
+        "do": "reveal",
+        "say": "The result uses will plus a base verb."
+      }
+    }
+  ],
+  "later": {
+    "ask": "A real future possibility and its result. — Which is a correct first conditional?",
+    "say": "A real future possibility and its result. — Which is a correct first conditional?",
+    "choices": {
+      "o0": "If we leave early, we will catch the bus.",
+      "o1": "If we will leave early, we catch the bus.",
+      "o2": "If we left early, we catches the bus."
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "If we leave early, we will catch the bus.",
+        "Present simple after if; will + base verb in the result."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.67–69; revision J; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e564-1",
+        "g5t1-en-p1-e564-2",
+        "g5t1-en-p1-e564-3",
+        "g5t1-en-p1-e564-4"
+      ],
+      "label": "First conditional: real future possibilities"
+    }
+  ]
+}

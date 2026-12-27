@@ -1,0 +1,285 @@
+{
+  "order": 558,
+  "subject": "en",
+  "title": "Past continuous and interrupted actions",
+  "label": "Past continuous and interrupted actions",
+  "source": "School A-Level Paper I; Grammar booklet pp.13–21; revision A pp.1–2; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "Past continuous uses was/were plus -ing for action in progress at a past time. Past simple shows a finished event or the interruption. While can show an ongoing action; when can introduce a short event. Use was for I/he/she/it and were for you/we/they.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-plot-mountain",
+    "set": {
+      "stages": [
+        [
+          "Before",
+          "Action in progress"
+        ],
+        [
+          "When",
+          "Short event interrupts"
+        ],
+        [
+          "After",
+          "The event is finished"
+        ]
+      ],
+      "focus": 2,
+      "look": "timeline"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Past continuous and interrupted actions"
+          ],
+          [
+            "Discover",
+            "Was walking"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Long action”?",
+      "choices": {
+        "g0": "Was walking",
+        "g1": "Rain started"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Before",
+            "Action in progress"
+          ],
+          [
+            "When",
+            "Short event interrupts"
+          ],
+          [
+            "After",
+            "The event is finished"
+          ]
+        ],
+        "focus": 0,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Long action: Was walking."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Before",
+            "Action in progress"
+          ],
+          [
+            "When",
+            "Short event interrupts"
+          ],
+          [
+            "After",
+            "The event is finished"
+          ]
+        ],
+        "focus": 1,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Short event: Rain started."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Before",
+            "Action in progress"
+          ],
+          [
+            "When",
+            "Short event interrupts"
+          ],
+          [
+            "After",
+            "The event is finished"
+          ]
+        ],
+        "focus": 2,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Together: When it started to rain."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Past continuous uses was/were plus -ing for action in progress at a past time."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Past continuous uses was/were plus -ing for action in progress at a past time."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Past simple shows a finished event or the interruption."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Past simple shows a finished event or the interruption."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "While can show an ongoing action; when can introduce a short event."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "While can show an ongoing action; when can introduce a short event."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Use was for I/he/she/it and were for you/we/they."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use was for I/he/she/it and were for you/we/they."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "At eight last night, we ___ dinner."
+          ],
+          [
+            "Answer",
+            "were eating"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "At eight last night, we ___ dinner. — Which was in progress?",
+      "choices": {
+        "o0": "were eating",
+        "o1": "eat",
+        "o2": "eats"
+      },
+      "right": "o0",
+      "wrong": "The specified past moment calls for were + eating.",
+      "then": {
+        "do": "reveal",
+        "say": "The specified past moment calls for were + eating."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "I was cycling when I ___ the bell."
+          ],
+          [
+            "Answer",
+            "heard"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "I was cycling when I ___ the bell. — Pick the interruption.",
+      "choices": {
+        "o0": "hear",
+        "o1": "heard",
+        "o2": "was hear"
+      },
+      "right": "o1",
+      "wrong": "The completed short event uses past simple.",
+      "then": {
+        "do": "reveal",
+        "say": "The completed short event uses past simple."
+      }
+    }
+  ],
+  "later": {
+    "ask": "While she ___ her room, the phone rang. — Finish the ongoing action.",
+    "say": "While she ___ her room, the phone rang. — Finish the ongoing action.",
+    "choices": {
+      "o0": "cleaned every day",
+      "o1": "was cleaning",
+      "o2": "is cleaning"
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "was cleaning",
+        "The room-cleaning was in progress when the phone rang."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.13–21; revision A pp.1–2; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e558-1",
+        "g5t1-en-p1-e558-2",
+        "g5t1-en-p1-e558-3",
+        "g5t1-en-p1-e558-4",
+        "g5t1-en-p1-e558-5"
+      ],
+      "label": "Past continuous and interrupted actions"
+    }
+  ]
+}

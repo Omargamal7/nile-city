@@ -1,0 +1,203 @@
+{
+  "order": 610,
+  "subject": "en",
+  "title": "Parts of speech and complete thoughts",
+  "label": "Paper 1 · Parts of speech and complete thoughts",
+  "source": "Grammar and Sentence Structure booklet · p. 1, PDF page 5 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 2, PDF page 6 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Word jobs",
+          "Subject",
+          "Predicate",
+          "Complete thought"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "ask": "Let's explore parts of speech and complete thoughts. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Word jobs",
+          "Subject",
+          "Predicate",
+          "Complete thought"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "do": "show",
+      "say": "Every word in a sentence has a job. The job is its part of speech.; Noun: names a person, place, thing or idea (teacher, freedom, wall).; Pronoun: used in place of a noun (I, he, them, his).; Verb: an action or a state of being (run, do, be, seem, like).; Adjective: describes a noun or pronoun (red, tall, interesting).; Adverb: describes a verb, adjective or adverb."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Word jobs",
+          "Subject",
+          "Predicate",
+          "Complete thought"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "do": "show",
+      "say": "It often tells how, when, where or how much (early, there, very, quickly, always).; Article: a, an, the.; Preposition: before a noun or pronoun to show place, time or direction (in, on, at).; Interjection: a word that shows strong feeling (Oh! Yay!)."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Word jobs",
+          "Subject",
+          "Predicate",
+          "Complete thought"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "do": "show",
+      "say": "School answers for The Mountain River: prepositions through, around; verbs rushes, carries; adjectives powerful, small; nouns river, valleys; pronouns it, they; adverbs quickly, smoothly; conjunctions but, as."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Word jobs",
+          "Subject",
+          "Predicate",
+          "Complete thought"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "do": "show",
+      "say": "A sentence expresses a complete thought. A fragment does not.; A complete thought needs a subject (who or what) and a predicate (what the subject does).; A sentence begins with a capital letter and ends with an end mark: a period, a question mark or an exclamation point."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Word jobs",
+          "Subject",
+          "Predicate",
+          "Complete thought"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "do": "show",
+      "say": "Fragment: the mayor and his family; Sentence: The mayor and his family joined the conference yesterday.; Subject: the mayor and his family. Predicate: joined the conference yesterday."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "ask": "\"The water moves smoothly around the large stones.\" What part of speech is smoothly?",
+      "choices": {
+        "a": "adjective",
+        "b": "adverb",
+        "c": "noun",
+        "d": "preposition"
+      },
+      "right": "b",
+      "wrong": "Smoothly tells how the water moves. The school answer lists it as an adverb.",
+      "then": {
+        "do": "show",
+        "say": "Smoothly tells how the water moves. The school answer lists it as an adverb."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Parts of speech and complete thoughts"
+      },
+      "ask": "\"A powerful river quickly rushes through narrow valleys.\" What part of speech is through?",
+      "choices": {
+        "a": "preposition",
+        "b": "verb",
+        "c": "pronoun",
+        "d": "adjective"
+      },
+      "right": "a",
+      "wrong": "The school answer lists through as a preposition.",
+      "then": {
+        "do": "show",
+        "say": "The school answer lists through as a preposition."
+      }
+    }
+  ],
+  "later": {
+    "ask": "\"the mayor and his family\" is a fragment.",
+    "answer": [
+      [
+        "True",
+        "It has a subject but no predicate, so it is not a complete thought (booklet example)."
+      ]
+    ],
+    "source": "Grammar and Sentence Structure booklet · p. 2, PDF page 6 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e610-1",
+        "g6t1-en-p1-e610-2",
+        "g6t1-en-p1-e610-3"
+      ],
+      "label": "Paper 1 · Parts of speech and complete thoughts"
+    }
+  ]
+}

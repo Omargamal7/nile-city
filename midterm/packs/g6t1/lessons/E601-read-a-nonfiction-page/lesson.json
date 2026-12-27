@@ -1,0 +1,221 @@
+{
+  "order": 601,
+  "subject": "en",
+  "title": "Read a nonfiction page",
+  "label": "Paper 1 · Read a nonfiction page",
+  "source": "Wonders Nonfiction Booklet · p. 2, PDF page 5 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Wonders Nonfiction Booklet · p. 50, PDF page 53; Wonders Nonfiction Booklet · p. 52, PDF page 55 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 18, PDF page 21; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Genres",
+          "Expository",
+          "Life stories",
+          "Reports"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "ask": "Let's explore read a nonfiction page. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Genres",
+          "Expository",
+          "Life stories",
+          "Reports"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "do": "show",
+      "say": "Nonfiction: writing about real facts, real people and real events.; The booklet lists five nonfiction genres. A genre is a type of writing.; Expository text: writing that explains, describes, or gives information about a topic clearly and logically.; Biography: a chronological order of a person's life and achievements.; Autobiography: a person's life and achievements, written by that same person.;"
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Genres",
+          "Expository",
+          "Life stories",
+          "Reports"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "do": "show",
+      "say": "Narrative nonfiction: a narrative that gives factual information about a topic. It may tell one person's experience.; News: reports on current events, issues, and updates, near you or around the world."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Genres",
+          "Expository",
+          "Life stories",
+          "Reports"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "do": "show",
+      "say": "A feature is a part you can see that shows the genre.; The school answers name these expository text features:; photos and captions (a caption is the words that explain a photo); headings and subheadings (titles over each part); factual information; Subheadings organize the information into different topics."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Genres",
+          "Expository",
+          "Life stories",
+          "Reports"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "do": "show",
+      "say": "School answer for Deserts and People: it is expository because It has photos and captions and It has headings.; In the model exam, the subheadings Temperature, Humidity, Wind Speed and Direction, and Air Pressure each start a new topic."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Genres",
+          "Expository",
+          "Life stories",
+          "Reports"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "do": "show",
+      "say": "A biography tells the true story of a real person's life.; The school answer gives two biography features:; It is the true story of a person's life written by someone other than the subject.; It focuses on a certain time period and parts of the person's life, such as important contributions or specific challenges.; The subject is the person the biography is about."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Genres",
+          "Expository",
+          "Life stories",
+          "Reports"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "do": "show",
+      "say": "School answer about Roberto Clemente: The genre is biography because the passage tells about the real life, achievements, challenges of Clemente."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "ask": "Which genre is a person's life and achievements, written by that same person?",
+      "choices": {
+        "a": "biography",
+        "b": "autobiography",
+        "c": "news",
+        "d": "expository text"
+      },
+      "right": "b",
+      "wrong": "The booklet says an autobiography is a person's life and achievements written by that person (book definition).",
+      "then": {
+        "do": "show",
+        "say": "The booklet says an autobiography is a person's life and achievements written by that person (book definition)."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a nonfiction page"
+      },
+      "ask": "Page outline: Deserts and People. Subheading: People: Part of the Problem. Photo caption: aerial view of housing near a desert area. — Which two features show that \"Deserts and People\" is an expository text? Pick the pair from the school answer.",
+      "choices": {
+        "a": "photos and captions; headings",
+        "b": "a diagram; a map",
+        "c": "characters; dialogue"
+      },
+      "right": "a",
+      "wrong": "The school answer circles \"It has photos and captions\" and \"It has headings.\"",
+      "then": {
+        "do": "show",
+        "say": "The school answer circles \"It has photos and captions\" and \"It has headings.\""
+      }
+    }
+  ],
+  "later": {
+    "ask": "The Weather passage has separate subheadings: Temperature; Humidity; Wind Speed and Direction; Air Pressure. — How do the subheadings (Temperature, Humidity, Wind Speed and Direction, Air Pressure) help the reader?",
+    "answer": [
+      [
+        "They organize the information into different topics.",
+        "Each subheading starts a new topic of the passage (worked out from the passage and the expository features)."
+      ]
+    ],
+    "source": "Wonders Nonfiction Booklet · p. 52, PDF page 55 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "They tell a story in order.",
+      "b": "They summarize the ending.",
+      "c": "They give opinions.",
+      "d": "They organize the information into different topics."
+    },
+    "right": "d"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p1-e601-1",
+        "g6t1-en-p1-e601-2",
+        "g6t1-en-p1-e601-3"
+      ],
+      "label": "Paper 1 · Read a nonfiction page"
+    }
+  ]
+}

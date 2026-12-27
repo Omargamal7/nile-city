@@ -1,0 +1,188 @@
+{
+  "order": 612,
+  "subject": "en",
+  "title": "Relative clauses",
+  "label": "Paper 1 · Relative clauses",
+  "source": "Grammar and Sentence Structure booklet · p. 61, PDF page 65; Grammar booklet, school model answers (all first term) · p. 61, PDF page 65 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Present Perfect and Relative Pronouns sheet, school model answers · p. 1, PDF page 1; Present Perfect and Relative Pronouns sheet, school model answers · p. 2, PDF page 2 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Noun",
+          "Relative clause",
+          "Who / which",
+          "Whose / where"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Relative clauses"
+      },
+      "ask": "Let's explore relative clauses. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Noun",
+          "Relative clause",
+          "Who / which",
+          "Whose / where"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Relative clauses"
+      },
+      "do": "show",
+      "say": "A relative pronoun starts a relative clause. The clause tells more about a noun.; who: for people; which: for things, objects and animals; that: can be used instead of who or which; whose: replaces a possessive (his, her, its, their) for people, animals or things; when: for time; where: for place"
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Noun",
+          "Relative clause",
+          "Who / which",
+          "Whose / where"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Relative clauses"
+      },
+      "do": "show",
+      "say": "From the booklet: A doctor is a person who cures patients. This is the pet which I bought yesterday. This is the hospital where my aunt works."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Noun",
+          "Relative clause",
+          "Who / which",
+          "Whose / where"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Relative clauses"
+      },
+      "do": "show",
+      "say": "Step 1: find the word that is the same in both sentences.; Step 2: replace the second one (he, it, her, there, then) with the right relative pronoun.; Step 3: put the clause right after the noun it describes."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Noun",
+          "Relative clause",
+          "Who / which",
+          "Whose / where"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Relative clauses"
+      },
+      "do": "show",
+      "say": "School answers:; The girl won the spelling competition. Her mother is a teacher. becomes The girl whose mother is a teacher won the spelling competition.; The library is very popular. We study there after school. becomes The library where we study after school is very popular.; I remember the afternoon. We received our exam results then. becomes I remember the afternoon when we received our exam results."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Relative clauses"
+      },
+      "ask": "She is the woman ______ car was stolen last week.",
+      "choices": {
+        "a": "whose",
+        "b": "which",
+        "c": "who"
+      },
+      "right": "a",
+      "wrong": "Whose replaces a possessive (her car). School answer.",
+      "then": {
+        "do": "show",
+        "say": "Whose replaces a possessive (her car). School answer."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Relative clauses"
+      },
+      "ask": "This is the café ______ we had lunch last week.",
+      "choices": {
+        "a": "where",
+        "b": "who",
+        "c": "when"
+      },
+      "right": "a",
+      "wrong": "A café is a place, so where. School answer.",
+      "then": {
+        "do": "show",
+        "say": "A café is a place, so where. School answer."
+      }
+    }
+  ],
+  "later": {
+    "ask": "December is the month ______ many people celebrate the New Year.",
+    "answer": [
+      [
+        "when",
+        "A month is a time, so when. School answer."
+      ]
+    ],
+    "source": "Present Perfect and Relative Pronouns sheet, school model answers · p. 1, PDF page 1 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "where",
+      "b": "when",
+      "c": "who",
+      "d": "whose"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e612-1",
+        "g6t1-en-p1-e612-2",
+        "g6t1-en-p1-e612-3",
+        "g6t1-en-p1-e612-review1",
+        "g6t1-en-p1-e612-review2"
+      ],
+      "label": "Paper 1 · Relative clauses"
+    }
+  ]
+}

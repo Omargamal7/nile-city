@@ -1,0 +1,229 @@
+{
+  "order": 704,
+  "subject": "en",
+  "title": "Sports and free time vocabulary",
+  "label": "Paper 2 · Sports and free time vocabulary",
+  "source": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 33, PDF page 36 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 33, PDF page 36; Fiction Booklet, school model answers (to p. 36) · p. 32, PDF page 35 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Sports",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "ask": "Let's explore sports and free time vocabulary. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Sports",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "do": "show",
+      "say": "The vocabulary in the exam is the Vocabulary for Writing pages of the fiction booklet. There are three word lists, one for each writing prompt.; In the fiction model exam, vocabulary is out of 10. It has three kinds of questions: fill in the gaps from a box, choose the correct answer, and true or false."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Sports",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "do": "show",
+      "say": "boost: to increase or improve something, making it stronger or better; reduce: to make something smaller, less, or lower; expense: the amount of money needed to buy or do something; play a vital role: to have an important part in something; opponents: people who disagree with, compete against, or fight against something; proponents: supporters, advocates; time-consuming: taking a lot of time to complete;"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Sports",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "do": "show",
+      "say": "physical exhaustion: extreme tiredness of the body after a lot of activity"
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Sports",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "do": "show",
+      "say": "School answer: After running for three hours without a break, he collapsed from physical exhaustion."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Sports",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "do": "show",
+      "say": "An idiom does not mean what each word says. Learn the whole meaning.; give it your all: to try as hard as you can; push oneself too hard: to make yourself do more than your body or mind can handle, often leading to stress, exhaustion, or injury"
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Sports",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "do": "show",
+      "say": "School answers: She decided to give it her all during the final match. Tammy pushed herself too hard during training and ended up injuring her ankle."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "ask": "Good communication skills ______ in building strong relationships.",
+      "choices": {
+        "a": "reduce",
+        "b": "proponents",
+        "c": "opponents",
+        "d": "play a vital role"
+      },
+      "right": "d",
+      "wrong": "Play a vital role means to have an important part. School answer: d.",
+      "then": {
+        "do": "show",
+        "say": "Play a vital role means to have an important part. School answer: d."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Sports and free time vocabulary"
+      },
+      "ask": "Drinking enough water can ______ your energy and focus.",
+      "choices": {
+        "a": "boost",
+        "b": "give it your all",
+        "c": "expense",
+        "d": "opponents"
+      },
+      "right": "a",
+      "wrong": "Boost means to increase or improve. School answer: a.",
+      "then": {
+        "do": "show",
+        "say": "Boost means to increase or improve. School answer: a."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The critics were ______ of the new strategy.",
+    "answer": [
+      [
+        "opponents",
+        "Critics are against something, so they are opponents. School answer: a."
+      ]
+    ],
+    "source": "Fiction Booklet, school model answers (to p. 36) · p. 32, PDF page 35 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "opponents",
+      "b": "reduce",
+      "c": "expense",
+      "d": "increase productivity"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p2-e619-1",
+        "g6t1-en-p2-e619-2",
+        "g6t1-en-p2-e619-3",
+        "g6t1-en-p2-e619-4",
+        "g6t1-en-p2-e619-review1",
+        "g6t1-en-p2-e619-review2",
+        "g6t1-en-p2-e619-review3",
+        "g6t1-en-p2-e619-review4",
+        "g6t1-en-p2-e619-review5",
+        "g6t1-en-p2-e619-review6"
+      ],
+      "label": "Paper 2 · Sports and free time vocabulary"
+    }
+  ]
+}

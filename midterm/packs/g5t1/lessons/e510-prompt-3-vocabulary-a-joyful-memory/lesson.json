@@ -1,0 +1,223 @@
+{
+  "order": 510,
+  "subject": "en",
+  "title": "Prompt 3 vocabulary: a joyful memory",
+  "label": "Prompt 3 vocabulary: a joyful memory",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "sunlight danced on the grass means light moved gently across the ground. laughter echoed in the air means happy laughing sounds carried around. green trees swayed slowly means trees moved gently in the breeze. walking down memory lane means remembering good times in the past. grinning from ear to ear means smiling widely with joy.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "sunlight danced on the grass",
+          "light moved gently across the ground"
+        ],
+        [
+          "laughter echoed in the air",
+          "happy laughing sounds carried around"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Prompt 3 vocabulary: a joyful memory"
+          ],
+          [
+            "Discover",
+            "light moved gently across the ground"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “sunlight danced on the grass”?",
+      "choices": {
+        "g0": "light moved gently across the ground",
+        "g1": "happy laughing sounds carried around"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "sunlight danced on the grass",
+            "light moved gently across the ground"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "sunlight danced on the grass means light moved gently across the ground."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "laughter echoed in the air",
+            "happy laughing sounds carried around"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "laughter echoed in the air means happy laughing sounds carried around."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "green trees swayed slowly",
+            "trees moved gently in the breeze"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "green trees swayed slowly means trees moved gently in the breeze."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "walking down memory lane",
+            "remembering good times in the past"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "walking down memory lane means remembering good times in the past."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "grinning from ear to ear",
+            "smiling widely with joy"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "grinning from ear to ear means smiling widely with joy."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "As clouds passed slowly, ___ in the garden."
+          ],
+          [
+            "Answer",
+            "sunlight danced on the grass"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "As clouds passed slowly, ___ in the garden. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "sunlight danced on the grass",
+        "o1": "dark clouds gathered",
+        "o2": "the wreck creaked"
+      },
+      "right": "o0",
+      "wrong": "sunlight danced on the grass: light moved gently across the ground.",
+      "then": {
+        "do": "reveal",
+        "say": "sunlight danced on the grass: light moved gently across the ground."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The children were playing, and ___ around the field."
+          ],
+          [
+            "Answer",
+            "laughter echoed in the air"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The children were playing, and ___ around the field. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "deafening engines",
+        "o1": "laughter echoed in the air",
+        "o2": "rotting wood"
+      },
+      "right": "o1",
+      "wrong": "laughter echoed in the air: happy laughing sounds carried around.",
+      "then": {
+        "do": "reveal",
+        "say": "laughter echoed in the air: happy laughing sounds carried around."
+      }
+    }
+  ],
+  "later": {
+    "ask": "A soft breeze blew, and the ___ beside the path. — Choose the word or phrase that fits.",
+    "say": "A soft breeze blew, and the ___ beside the path. — Choose the word or phrase that fits.",
+    "choices": {
+      "o0": "trash bins overflowed",
+      "o1": "shipwreck sank",
+      "o2": "green trees swayed slowly"
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "green trees swayed slowly",
+        "green trees swayed slowly: trees moved gently in the breeze."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e510-1",
+        "g5t1-en-p2-e510-2",
+        "g5t1-en-p2-e510-3",
+        "g5t1-en-p2-e510-4",
+        "g5t1-en-p2-e510-5"
+      ],
+      "label": "Prompt 3 vocabulary: a joyful memory"
+    }
+  ]
+}

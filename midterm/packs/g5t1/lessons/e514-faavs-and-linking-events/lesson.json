@@ -1,0 +1,366 @@
+{
+  "order": 514,
+  "subject": "en",
+  "title": "FAAVS and linking events",
+  "label": "FAAVS and linking events",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "FAAVS means Figurative language, Adverbs, Adjectives, Verbs and Sense words. Show feelings through actions, and use transitional words to link events in order. Use past tense verbs for a past narrative.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-plot-mountain",
+    "set": {
+      "stages": [
+        [
+          "F",
+          "Figurative language"
+        ],
+        [
+          "A",
+          "Adverbs"
+        ],
+        [
+          "A",
+          "Adjectives"
+        ],
+        [
+          "V",
+          "Strong verbs"
+        ],
+        [
+          "S",
+          "Sense words"
+        ]
+      ],
+      "focus": 2,
+      "look": "timeline"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "FAAVS and linking events"
+          ],
+          [
+            "Discover",
+            "Figurative language"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “F”?",
+      "choices": {
+        "g0": "Figurative language",
+        "g1": "Adverbs"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "F",
+            "Figurative language"
+          ],
+          [
+            "A",
+            "Adverbs"
+          ],
+          [
+            "A",
+            "Adjectives"
+          ],
+          [
+            "V",
+            "Strong verbs"
+          ],
+          [
+            "S",
+            "Sense words"
+          ]
+        ],
+        "focus": 0,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "F: Figurative language."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "F",
+            "Figurative language"
+          ],
+          [
+            "A",
+            "Adverbs"
+          ],
+          [
+            "A",
+            "Adjectives"
+          ],
+          [
+            "V",
+            "Strong verbs"
+          ],
+          [
+            "S",
+            "Sense words"
+          ]
+        ],
+        "focus": 1,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "A: Adverbs."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "F",
+            "Figurative language"
+          ],
+          [
+            "A",
+            "Adverbs"
+          ],
+          [
+            "A",
+            "Adjectives"
+          ],
+          [
+            "V",
+            "Strong verbs"
+          ],
+          [
+            "S",
+            "Sense words"
+          ]
+        ],
+        "focus": 2,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "A: Adjectives."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "F",
+            "Figurative language"
+          ],
+          [
+            "A",
+            "Adverbs"
+          ],
+          [
+            "A",
+            "Adjectives"
+          ],
+          [
+            "V",
+            "Strong verbs"
+          ],
+          [
+            "S",
+            "Sense words"
+          ]
+        ],
+        "focus": 3,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "V: Strong verbs."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "F",
+            "Figurative language"
+          ],
+          [
+            "A",
+            "Adverbs"
+          ],
+          [
+            "A",
+            "Adjectives"
+          ],
+          [
+            "V",
+            "Strong verbs"
+          ],
+          [
+            "S",
+            "Sense words"
+          ]
+        ],
+        "focus": 4,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "S: Sense words."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "FAAVS means Figurative language, Adverbs, Adjectives, Verbs and Sense words."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "FAAVS means Figurative language, Adverbs, Adjectives, Verbs and Sense words."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Show feelings through actions, and use transitional words to link events in order."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Show feelings through actions, and use transitional words to link events in order."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Use past tense verbs for a past narrative."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use past tense verbs for a past narrative."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The athlete ___ across the field."
+          ],
+          [
+            "Answer",
+            "sprinted"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The athlete ___ across the field. — Choose a strong verb instead of “went quickly.”",
+      "choices": {
+        "o0": "sprinted",
+        "o1": "was",
+        "o2": "looked"
+      },
+      "right": "o0",
+      "wrong": "Sprinted shows a precise fast action.",
+      "then": {
+        "do": "reveal",
+        "say": "Sprinted shows a precise fast action."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Improve: “The child was scared.”"
+          ],
+          [
+            "Answer",
+            "The child clenched the torch with shaking hands."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Improve: “The child was scared.” — Which detail shows fear without naming it?",
+      "choices": {
+        "o0": "The child clenched the torch with shaking hands.",
+        "o1": "The child was very scared.",
+        "o2": "The child had a torch."
+      },
+      "right": "o0",
+      "wrong": "Shaking hands and clutching a torch show fear through action.",
+      "then": {
+        "do": "reveal",
+        "say": "Shaking hands and clutching a torch show fear through action."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Add a sensory detail to a picnic story. — Which sentence uses a sense of smell?",
+    "say": "Add a sensory detail to a picnic story. — Which sentence uses a sense of smell?",
+    "choices": {
+      "o0": "A warm smell of fresh bread filled the air.",
+      "o1": "The basket was large.",
+      "o2": "They walked quickly."
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "A warm smell of fresh bread filled the air.",
+        "The smell of bread lets the reader imagine being there."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e514-1",
+        "g5t1-en-p2-e514-2",
+        "g5t1-en-p2-e514-3",
+        "g5t1-en-p2-e514-4",
+        "g5t1-en-p2-e514-5"
+      ],
+      "label": "FAAVS and linking events"
+    }
+  ]
+}

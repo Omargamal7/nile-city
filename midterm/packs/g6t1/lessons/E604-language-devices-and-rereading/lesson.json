@@ -1,0 +1,293 @@
+{
+  "order": 604,
+  "subject": "en",
+  "title": "Language devices and rereading",
+  "label": "Paper 1 · Language devices and rereading",
+  "source": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 3, PDF page 6 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 4, PDF page 7 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 4, PDF page 7 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Nonfiction Booklet · p. 49, PDF page 52; Wonders Nonfiction Booklet · p. 50, PDF page 53; Wonders Nonfiction Booklet · p. 51, PDF page 54; Wonders Nonfiction Booklet · p. 52, PDF page 55 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "ask": "Let's explore language devices and rereading. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Figurative language: words used in a special way, not with their plain meaning, to make a picture or a comparison.; Simile: a direct comparison between two unlike things using the words like or as.; Metaphor: a direct comparison between two unlike things without like or as. It says one thing is another thing."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Simile from the booklet: Her smile was as bright as the sun.; Metaphor from the booklet: The classroom was a zoo after the teacher left. The classroom was not really a zoo. It was very noisy.; From Mount St. Helens: Like a sleeping giant, Mount St. Helens lay still is a simile (it uses like)."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Personification: giving human qualities or actions to objects, animals, or ideas.; Hyperbole: an extreme exaggeration. It is not meant to be true. It makes a strong impression."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Personification: The wind whispered secrets through the trees. Wind cannot whisper. People whisper.; Hyperbole: I'm so hungry I could eat a horse. The speaker cannot really eat a horse. The speaker means I am very hungry."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Alliteration: the same beginning consonant sound repeated in words that are close together.; Onomatopoeia: a word that copies the sound it names, for example cuckoo and sizzle."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Alliteration: Peter Piper picked a peck of pickled peppers. (the p sound repeats); Onomatopoeia: The clock ticked steadily on the wall. The fire crackled as the logs burned."
+    },
+    {
+      "name": "show7",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Idiom: a phrase whose meaning cannot be understood from the meaning of each word.; Imagery: describing words that use the five senses (sight, sound, smell, taste, touch) to make a picture in the reader's mind.; Oxymoron: two words with opposite meanings put together."
+    },
+    {
+      "name": "show8",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Idiom: He's feeling under the weather. It means he is feeling sick.; Imagery: The crisp, cool air bit at her exposed skin, carrying the sweet scent of pine needles (touch and smell).; Oxymoron: deafening silence, silent scream."
+    },
+    {
+      "name": "show9",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "The model exam passage is An Overview of the Weather (booklet p. 49 to 52). The teacher asked the class to read it.; The directions say: use the reread strategy to check for understanding. Reread means read a part again when it is not clear.; Some questions say (Refer to lines 15 to 20). Go back to those lines. The answer is there."
+    },
+    {
+      "name": "show10",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Language",
+          "Comparison",
+          "Sound",
+          "Picture"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "do": "show",
+      "say": "Question kinds in the model exam:; text features (headings, factual information); facts from a paragraph (the four main factors of weather); word meaning in context (humidity, forecast); an antonym (spread out); why the author made a comparison (a crowded room and air pressure); how subheadings help the reader"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "ask": "The wind whispered secrets through the trees. — Which figure of speech is in \"The wind whispered secrets through the trees\"?",
+      "choices": {
+        "a": "simile",
+        "b": "personification",
+        "c": "alliteration",
+        "d": "hyperbole"
+      },
+      "right": "b",
+      "wrong": "Wind cannot whisper. Giving a human action to a thing is personification (book definition).",
+      "then": {
+        "do": "show",
+        "say": "Wind cannot whisper. Giving a human action to a thing is personification (book definition)."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Language devices and rereading"
+      },
+      "ask": "\"The fire crackled as the logs burned.\" The word crackled is onomatopoeia.",
+      "choices": {
+        "a": "True",
+        "b": "False"
+      },
+      "right": "a",
+      "wrong": "The booklet gives this sentence as an onomatopoeia example: crackled copies the sound.",
+      "then": {
+        "do": "show",
+        "say": "The booklet gives this sentence as an onomatopoeia example: crackled copies the sound."
+      }
+    }
+  ],
+  "later": {
+    "ask": "A comparison using like or as is a…",
+    "answer": [
+      [
+        "simile",
+        "A simile explicitly compares two things using like or as."
+      ]
+    ],
+    "source": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "simile",
+      "b": "metaphor",
+      "c": "hyperbole"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p1-e604-1",
+        "g6t1-en-p1-e604-2",
+        "g6t1-en-p1-e604-3",
+        "g6t1-en-p1-e604-review1",
+        "g6t1-en-p1-e604-review2",
+        "g6t1-en-p1-e604-review3",
+        "g6t1-en-p1-e604-review4",
+        "g6t1-en-p1-e604-review5",
+        "g6t1-en-p1-e604-review6"
+      ],
+      "label": "Paper 1 · Language devices and rereading"
+    }
+  ]
+}

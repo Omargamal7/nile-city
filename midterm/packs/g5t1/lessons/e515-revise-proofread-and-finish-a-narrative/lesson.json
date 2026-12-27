@@ -1,0 +1,364 @@
+{
+  "order": 515,
+  "subject": "en",
+  "title": "Revise, proofread and finish a narrative",
+  "label": "Revise, proofread and finish a narrative",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "Plan before drafting. Revise for better details and order, then proofread spelling, punctuation and grammar. The school model expects a catchy title and about 250–300 words in four paragraphs; this game practices decisions, not full handwriting or automatic essay scoring.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-plot-mountain",
+    "set": {
+      "stages": [
+        [
+          "Plan",
+          "Ideas and events"
+        ],
+        [
+          "Draft",
+          "Write the story"
+        ],
+        [
+          "Revise",
+          "Improve details"
+        ],
+        [
+          "Proofread",
+          "Check language"
+        ],
+        [
+          "Final",
+          "Publish"
+        ]
+      ],
+      "focus": 2,
+      "look": "timeline"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Revise, proofread and finish a narrative"
+          ],
+          [
+            "Discover",
+            "Ideas and events"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Plan”?",
+      "choices": {
+        "g0": "Ideas and events",
+        "g1": "Write the story"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Plan",
+            "Ideas and events"
+          ],
+          [
+            "Draft",
+            "Write the story"
+          ],
+          [
+            "Revise",
+            "Improve details"
+          ],
+          [
+            "Proofread",
+            "Check language"
+          ],
+          [
+            "Final",
+            "Publish"
+          ]
+        ],
+        "focus": 0,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Plan: Ideas and events."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Plan",
+            "Ideas and events"
+          ],
+          [
+            "Draft",
+            "Write the story"
+          ],
+          [
+            "Revise",
+            "Improve details"
+          ],
+          [
+            "Proofread",
+            "Check language"
+          ],
+          [
+            "Final",
+            "Publish"
+          ]
+        ],
+        "focus": 1,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Draft: Write the story."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Plan",
+            "Ideas and events"
+          ],
+          [
+            "Draft",
+            "Write the story"
+          ],
+          [
+            "Revise",
+            "Improve details"
+          ],
+          [
+            "Proofread",
+            "Check language"
+          ],
+          [
+            "Final",
+            "Publish"
+          ]
+        ],
+        "focus": 2,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Revise: Improve details."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Plan",
+            "Ideas and events"
+          ],
+          [
+            "Draft",
+            "Write the story"
+          ],
+          [
+            "Revise",
+            "Improve details"
+          ],
+          [
+            "Proofread",
+            "Check language"
+          ],
+          [
+            "Final",
+            "Publish"
+          ]
+        ],
+        "focus": 3,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Proofread: Check language."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Plan",
+            "Ideas and events"
+          ],
+          [
+            "Draft",
+            "Write the story"
+          ],
+          [
+            "Revise",
+            "Improve details"
+          ],
+          [
+            "Proofread",
+            "Check language"
+          ],
+          [
+            "Final",
+            "Publish"
+          ]
+        ],
+        "focus": 4,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Final: Publish."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Plan before drafting."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Plan before drafting."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Revise for better details and order, then proofread spelling, punctuation and grammar."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Revise for better details and order, then proofread spelling, punctuation and grammar."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The school model expects a catchy title and about 250–300 words in four paragraphs; this game practices decisions, not full handwriting or automatic essay scoring."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The school model expects a catchy title and about 250–300 words in four paragraphs; this game practices decisions, not full handwriting or automatic essay scoring."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A first draft says, “We went there and had fun.”"
+          ],
+          [
+            "Answer",
+            "Add a specific setting and sensory detail."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A first draft says, “We went there and had fun.” — Which change is revising?",
+      "choices": {
+        "o0": "Add a specific setting and sensory detail.",
+        "o1": "Erase the title.",
+        "o2": "Count only the punctuation marks."
+      },
+      "right": "o0",
+      "wrong": "Revising improves the ideas and details, not merely surface errors.",
+      "then": {
+        "do": "reveal",
+        "say": "Revising improves the ideas and details, not merely surface errors."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Fix the punctuation and capital letter."
+          ],
+          [
+            "Answer",
+            "We arrived early."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Fix the punctuation and capital letter. — Choose the corrected sentence.",
+      "choices": {
+        "o0": "we arrived early",
+        "o1": "We arrived early.",
+        "o2": "we arrived early?"
+      },
+      "right": "o1",
+      "wrong": "A statement begins with a capital letter and ends with a full stop.",
+      "then": {
+        "do": "reveal",
+        "say": "A statement begins with a capital letter and ends with a full stop."
+      }
+    }
+  ],
+  "later": {
+    "ask": "You have finished the four paragraphs. — What belongs in the final check?",
+    "say": "You have finished the four paragraphs. — What belongs in the final check?",
+    "choices": {
+      "o0": "Add a new unrelated conflict.",
+      "o1": "Check the title, order, spelling and ending.",
+      "o2": "Remove the resolution."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "Check the title, order, spelling and ending.",
+        "Check organisation and language before handing in the final story."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e515-1",
+        "g5t1-en-p2-e515-2",
+        "g5t1-en-p2-e515-3"
+      ],
+      "label": "Revise, proofread and finish a narrative"
+    }
+  ]
+}

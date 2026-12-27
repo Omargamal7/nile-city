@@ -1,0 +1,268 @@
+{
+  "order": 553,
+  "subject": "en",
+  "title": "Latin roots unlock word meanings",
+  "label": "Latin roots unlock word meanings",
+  "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. Additional source checks: B06 nonfiction PDF p25 (vert) and p47 (man), and school model answers 893080.",
+  "listen": "A root carries a word’s main meaning. The school table uses moliri (build), habitare (live), portare (carry), sol (sun), sumere (take) and donare (give). The school also asks vert (turn) in converts and man (hand) in manual. Use the root and the surrounding sentence together. Also use nearby context clues: reinvent means remake, transmitting means sending or transferring, astonishing means amazing, and destroyed is an antonym of built.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "portare",
+          "carry → transportation"
+        ],
+        [
+          "sol",
+          "sun → solar"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Latin roots unlock word meanings"
+          ],
+          [
+            "Discover",
+            "carry → transportation"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “portare”?",
+      "choices": {
+        "g0": "carry → transportation",
+        "g1": "sun → solar"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "portare",
+            "carry → transportation"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A root carries a word’s main meaning."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "sol",
+            "sun → solar"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The school table uses moliri (build), habitare (live), portare (carry), sol (sun), sumere (take) and donare (give)."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "donare",
+            "give → donated"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use the root and the surrounding sentence together."
+    },
+    {
+      "name": "go4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "vert",
+            "turn → converts"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Vert means turn. Convert means change one form into another."
+    },
+    {
+      "name": "go5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "man",
+            "hand → manual"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Man means hand. A manual tool is operated by hand rather than powered by electricity."
+    },
+    {
+      "name": "context1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Reinvent",
+            "Remake in a new way"
+          ],
+          [
+            "Transmitting",
+            "Sending or transferring"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use the words near an unfamiliar word: remake explains reinvent; sending signals explains transmitting."
+    },
+    {
+      "name": "context2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Astonishing",
+            "Amazing or surprising"
+          ],
+          [
+            "Built",
+            "Opposite: destroyed"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Astonishing means amazing or surprising. An antonym means the opposite, as built and destroyed."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Root moliri means to build. The damaged building was demolished."
+          ],
+          [
+            "Answer",
+            "Torn down"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Root moliri means to build. The damaged building was demolished. — What does “demolished” mean?",
+      "choices": {
+        "o0": "Painted carefully",
+        "o1": "Torn down",
+        "o2": "Carried home"
+      },
+      "right": "o1",
+      "wrong": "Demolished means destroy or tear down something built.",
+      "then": {
+        "do": "reveal",
+        "say": "Demolished means destroy or tear down something built."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Root habitare means to live. The inhabitants of the village met in the hall."
+          ],
+          [
+            "Answer",
+            "People who live there"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Root habitare means to live. The inhabitants of the village met in the hall. — Who are the inhabitants?",
+      "choices": {
+        "o0": "People who live there",
+        "o1": "Visitors on a plane",
+        "o2": "People who sell books"
+      },
+      "right": "o0",
+      "wrong": "The root means live or dwell.",
+      "then": {
+        "do": "reveal",
+        "say": "The root means live or dwell."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Root portare means to carry. The city improved its transportation. — What is transportation?",
+    "say": "Root portare means to carry. The city improved its transportation. — What is transportation?",
+    "choices": {
+      "o0": "A way to carry people or goods",
+      "o1": "A type of tree",
+      "o2": "A place to sleep"
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "A way to carry people or goods",
+        "Portare points to carrying or moving people and goods."
+      ]
+    ],
+    "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p1-e553-1",
+        "g5t1-en-p1-e553-2",
+        "g5t1-en-p1-e553-3",
+        "g5t1-en-p1-e553-4",
+        "g5t1-en-p1-e553-5",
+        "g5t1-en-p1-e553-6",
+        "g5t1-en-p1-e553-7",
+        "g5t1-en-p1-e553-8",
+        "g5t1-en-p1-e553-9",
+        "g5t1-en-p1-e553-10",
+        "g5t1-en-p1-e553-11",
+        "g5t1-en-p1-e553-12"
+      ],
+      "label": "Latin roots unlock word meanings"
+    }
+  ]
+}

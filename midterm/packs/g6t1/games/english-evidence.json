@@ -1,0 +1,1051 @@
+{
+  "slug": "english-evidence",
+  "subject": "en",
+  "title": "Reading Detective",
+  "topic": "A-Level readings, vocabulary and poetry",
+  "tiers": {
+    "1": {
+      "nameEn": "Explore",
+      "nameAr": "",
+      "count": 13
+    },
+    "2": {
+      "nameEn": "Practice",
+      "nameAr": "",
+      "count": 11
+    },
+    "3": {
+      "nameEn": "Challenge",
+      "nameAr": "",
+      "count": 12
+    }
+  },
+  "items": [
+    {
+      "id": "g6t1-en-p1-e601-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which genre is a person's life and achievements, written by that same person?",
+      "promptEn": "Which genre is a person's life and achievements, written by that same person?",
+      "options": [
+        "biography",
+        "autobiography",
+        "news",
+        "expository text"
+      ],
+      "answer": 1,
+      "hint": "The booklet says an autobiography is a person's life and achievements written by that person (book definition).",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 2, PDF page 5 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E601",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Which genre is a person's life and achievements, written by that same person?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e601-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which two features show that \"Deserts and People\" is an expository text? Pick the pair from the school answer.",
+      "promptEn": "Which two features show that \"Deserts and People\" is an expository text? Pick the pair from the school answer.",
+      "options": [
+        "photos and captions; headings",
+        "a diagram; a map",
+        "characters; dialogue"
+      ],
+      "answer": 0,
+      "hint": "The school answer circles \"It has photos and captions\" and \"It has headings.\"",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E601",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Page outline: Deserts and People. Subheading: People: Part of the Problem. Photo caption: aerial view of housing near a desert area."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e601-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "How do the subheadings (Temperature, Humidity, Wind Speed and Direction, Air Pressure) help the reader?",
+      "promptEn": "How do the subheadings (Temperature, Humidity, Wind Speed and Direction, Air Pressure) help the reader?",
+      "options": [
+        "They tell a story in order.",
+        "They summarize the ending.",
+        "They give opinions.",
+        "They organize the information into different topics."
+      ],
+      "answer": 3,
+      "hint": "Each subheading starts a new topic of the passage (worked out from the passage and the expository features).",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 52, PDF page 55 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E601",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The Weather passage has separate subheadings: Temperature; Humidity; Wind Speed and Direction; Air Pressure."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e602-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "How is the passage about Mary McLeod Bethune organized?",
+      "promptEn": "How is the passage about Mary McLeod Bethune organized?",
+      "options": [
+        "problem and solution",
+        "cause and effect",
+        "chronological order",
+        "compare and contrast"
+      ],
+      "answer": 2,
+      "hint": "The school answer is chronological order: her life is told in time order.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Bethune was born in 1875, attended school, then opened her own school in Florida. By 1923 it had become a college."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e602-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "How does the author feel about Mary McLeod Bethune?",
+      "promptEn": "How does the author feel about Mary McLeod Bethune?",
+      "options": [
+        "Bethune's work was not important.",
+        "Bethune is an inspiring leader.",
+        "He criticizes Bethune and makes fun of her.",
+        "He is unsure whether Bethune made a difference."
+      ],
+      "answer": 1,
+      "hint": "This is the school answer.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The passage calls Bethune a successful educator and among the most prominent leaders of her time."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e602-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which structure tells events in time order?",
+      "promptEn": "Which structure tells events in time order?",
+      "options": [
+        "chronological order",
+        "cause and effect",
+        "compare and contrast"
+      ],
+      "answer": 0,
+      "hint": "The booklet distinguishes chronology as time order.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Which structure tells events in time order?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "\"Clemente was a powerhouse. He was a hard hitter...\" What does powerhouse mean here?",
+      "promptEn": "\"Clemente was a powerhouse. He was a hard hitter...\" What does powerhouse mean here?",
+      "options": [
+        "a place where electricity is made",
+        "a very strong and effective person",
+        "a famous building",
+        "a leader of a team"
+      ],
+      "answer": 1,
+      "hint": "The clue \"hard hitter\" shows he was strong. This is the school answer.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 25, PDF page 28 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "vocab",
+        "context": "\"Clemente was a powerhouse. He was a hard hitter...\" What does powerhouse mean here?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "\"Her determination and business skills made the school a success.\" What is a synonym of determination?",
+      "promptEn": "\"Her determination and business skills made the school a success.\" What is a synonym of determination?",
+      "options": [
+        "laziness",
+        "persistence",
+        "forgetfulness",
+        "curiosity"
+      ],
+      "answer": 1,
+      "hint": "The school answer is persistence.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "vocab",
+        "context": "\"Her determination and business skills made the school a success.\" What is a synonym of determination?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "\"Humidity is the amount of water in the air. The air always has water in it, even though we cannot always see it.\" What does humidity most likely mean?",
+      "promptEn": "\"Humidity is the amount of water in the air. The air always has water in it, even though we cannot always see it.\" What does humidity most likely mean?",
+      "options": [
+        "how heavy the air is",
+        "the temperature of the air",
+        "the amount of moisture in the air",
+        "the speed of the wind"
+      ],
+      "answer": 2,
+      "hint": "The next words give the meaning: the amount of water in the air (worked out from the context clue in the passage).",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 50, PDF page 53 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "vocab",
+        "context": "\"Humidity is the amount of water in the air. The air always has water in it, even though we cannot always see it.\" What does humidity most likely mean?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which figure of speech is in \"The wind whispered secrets through the trees\"?",
+      "promptEn": "Which figure of speech is in \"The wind whispered secrets through the trees\"?",
+      "options": [
+        "simile",
+        "personification",
+        "alliteration",
+        "hyperbole"
+      ],
+      "answer": 1,
+      "hint": "Wind cannot whisper. Giving a human action to a thing is personification (book definition).",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The wind whispered secrets through the trees."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-2",
+      "tier": 2,
+      "type": "tf",
+      "prompt": "\"The fire crackled as the logs burned.\" The word crackled is onomatopoeia.",
+      "promptEn": "\"The fire crackled as the logs burned.\" The word crackled is onomatopoeia.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "The booklet gives this sentence as an onomatopoeia example: crackled copies the sound.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 4, PDF page 7 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "\"The fire crackled as the logs burned.\" The word crackled is onomatopoeia."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "A comparison using like or as is a…",
+      "promptEn": "A comparison using like or as is a…",
+      "options": [
+        "simile",
+        "metaphor",
+        "hyperbole"
+      ],
+      "answer": 0,
+      "hint": "A simile explicitly compares two things using like or as.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A comparison using like or as is a…"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e616-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which genre is set in the past, with made-up characters but real historical settings or events?",
+      "promptEn": "Which genre is set in the past, with made-up characters but real historical settings or events?",
+      "options": [
+        "fantasy",
+        "historical fiction",
+        "myth",
+        "tall tale"
+      ],
+      "answer": 1,
+      "hint": "This is the booklet's definition of historical fiction.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 2, PDF page 5 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 2,
+      "lesson": "E616",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Which genre is set in the past, with made-up characters but real historical settings or events?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e616-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which folktale feature can you infer from this plot?",
+      "promptEn": "Which folktale feature can you infer from this plot?",
+      "options": [
+        "It teaches a lesson.",
+        "It is a true life story written by someone else.",
+        "It is set in an actual past time and place."
+      ],
+      "answer": 0,
+      "hint": "The plot shows that size does not determine strength. This is the lesson the school answer identifies.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E616",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Tiny Cricket and the insects defeat Jaguar after he underestimates them."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e616-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which feature shows that \"The Fearsome Machine\" is historical fiction?",
+      "promptEn": "Which feature shows that \"The Fearsome Machine\" is historical fiction?",
+      "options": [
+        "It has talking animals.",
+        "It is fictional with accurate and believable historical details.",
+        "It reports a real person's achievements."
+      ],
+      "answer": 1,
+      "hint": "This is one of the two school answers (the other is \"It has made-up characters\").",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E616",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The made-up characters Bob and his uncle debate an automobile in 1915, when cars are new to their town."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e616-4",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "In the plot chart, which part is \"the peak of the problem\"?",
+      "promptEn": "In the plot chart, which part is \"the peak of the problem\"?",
+      "options": [
+        "exposition",
+        "rising action",
+        "climax",
+        "resolution"
+      ],
+      "answer": 2,
+      "hint": "The school chart says Climax: The Peak of the Problem.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 9, PDF page 12 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E616",
+      "visual": {
+        "mode": "comprehend",
+        "context": "In the plot chart, which part is \"the peak of the problem\"?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e616-5",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "\"Jaguar declares war on all crickets.\" Which plot element is this in the school chart?",
+      "promptEn": "\"Jaguar declares war on all crickets.\" Which plot element is this in the school chart?",
+      "options": [
+        "exposition",
+        "climax",
+        "falling action",
+        "resolution"
+      ],
+      "answer": 1,
+      "hint": "The school chart puts this under Climax.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 9, PDF page 12 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E616",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Cricket chirps despite Jaguar's repeated threats. Jaguar declares war; afterwards the insects fight and defeat him."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e617-1",
+      "tier": 1,
+      "type": "tf",
+      "prompt": "The theme of a story is its main message or lesson.",
+      "promptEn": "The theme of a story is its main message or lesson.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "The school answers give each theme as the story's lesson, for example \"Size does not determine strength.\"",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E617",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The theme of a story is its main message or lesson."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e617-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which is the best evidence of a kind character?",
+      "promptEn": "Which is the best evidence of a kind character?",
+      "options": [
+        "She helped a new pupil find his classroom.",
+        "She had a blue bag.",
+        "She sat beside a window."
+      ],
+      "answer": 0,
+      "hint": "A trait describes behaviour; helping someone is evidence of kindness.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E617",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Which is the best evidence of a kind character?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e617-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "What tells the story?",
+      "promptEn": "What tells the story?",
+      "options": [
+        "the setting",
+        "the title",
+        "the narrator"
+      ],
+      "answer": 2,
+      "hint": "The narrator is the voice telling the story.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E617",
+      "visual": {
+        "mode": "comprehend",
+        "context": "What tells the story?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "\"Painfully stung, all of Jaguar's allies ran away.\" What is an antonym for allies?",
+      "promptEn": "\"Painfully stung, all of Jaguar's allies ran away.\" What is an antonym for allies?",
+      "options": [
+        "supporters",
+        "friends",
+        "helpers",
+        "enemies"
+      ],
+      "answer": 3,
+      "hint": "Allies are helpers, so the opposite is enemies. School answer: d.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "vocab",
+        "context": "Jaguar's allies help him fight. When the insects sting them, those allies run away."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What does Abraham mean when he says “We’ve got to move with the times!”?",
+      "promptEn": "What does Abraham mean when he says “We’ve got to move with the times!”?",
+      "options": [
+        "People should keep using old ways.",
+        "People should stop using automobiles.",
+        "People should use only horses.",
+        "People should accept and adapt to new ideas and inventions."
+      ],
+      "answer": 3,
+      "hint": "Abraham repeats Bob’s earlier phrase after his change of mind. The school question asks what Abraham means: accept and adapt to new ideas and inventions.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · B03-fiction-booklet.pdf, story passage PDF page 26; speaker attribution clarified from the text.",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "vocab",
+        "context": "Abraham was suspicious of automobiles. After discovering the engine, he welcomes progress and repeats the phrase."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "What does \"It's no use crying over spilled milk\" mean in the way Hattie used it?",
+      "promptEn": "What does \"It's no use crying over spilled milk\" mean in the way Hattie used it?",
+      "options": [
+        "She wanted more milk.",
+        "Don't be sad about something you can't change.",
+        "Be careful next time.",
+        "Milk is hard to clean up."
+      ],
+      "answer": 1,
+      "hint": "Hattie says it after the fire destroyed the house, and then she plans a new one. Worked out from the passage (no school key posted for the model exam).",
+      "sourceLabel": "Wonders Fiction Booklet · p. 63, PDF page 66 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "vocab",
+        "context": "After their house burns down, Hattie comforts Edward. Instead of staying upset, she plans and helps build a bigger house."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-4",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "\"Memories of their life together greeted Hattie ever since Edward's death...\" What kind of figurative language is used?",
+      "promptEn": "\"Memories of their life together greeted Hattie ever since Edward's death...\" What kind of figurative language is used?",
+      "options": [
+        "simile",
+        "metaphor",
+        "personification",
+        "hyperbole"
+      ],
+      "answer": 2,
+      "hint": "Memories cannot greet. A human action is given to an idea, so it is personification (book definition). The booklet prints option a as \"smile\"; it means simile.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 63, PDF page 66; Wonders Nonfiction Booklet · p. 3, PDF page 6 [B07-nonfiction-booklet.pdf; B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "vocab",
+        "context": "Hattie remembers the life she shared with Edward. The writer says these memories greeted her."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e622-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which word rhymes with \"sings\" in the poem?",
+      "promptEn": "Which word rhymes with \"sings\" in the poem?",
+      "options": [
+        "wings",
+        "flower",
+        "colors"
+      ],
+      "answer": 0,
+      "hint": "School answer: sings and wings.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E622",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Which word rhymes with \"sings\" in the poem?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e622-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which word rhymes with \"sky\" in the poem?",
+      "promptEn": "Which word rhymes with \"sky\" in the poem?",
+      "options": [
+        "by",
+        "sun",
+        "small"
+      ],
+      "answer": 0,
+      "hint": "School answer: sky and by.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E622",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Which word rhymes with \"sky\" in the poem?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e622-3",
+      "tier": 3,
+      "type": "tf",
+      "prompt": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular.",
+      "promptEn": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "hint": "The school model marks the scheme irregular. Compare the rhyme pattern across verses; the school treats it as changing.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E622",
+      "visual": {
+        "mode": "comprehend",
+        "context": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e622-4",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which pair of words rhymes with \"fruit\"?",
+      "promptEn": "Which pair of words rhymes with \"fruit\"?",
+      "options": [
+        "flute, suit",
+        "bun, fun",
+        "late, eight"
+      ],
+      "answer": 0,
+      "hint": "School answer: flute, suit.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 7 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E622",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Which pair of words rhymes with \"fruit\"?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e623-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which adjective does the poet use to describe the mountain?",
+      "promptEn": "Which adjective does the poet use to describe the mountain?",
+      "options": [
+        "purple-headed",
+        "tiny",
+        "ripe",
+        "pleasant"
+      ],
+      "answer": 0,
+      "hint": "School answer: purple-headed mountain.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 4 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E623",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky;"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e623-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which adjective does the poet use to describe the wings?",
+      "promptEn": "Which adjective does the poet use to describe the wings?",
+      "options": [
+        "glowing",
+        "tiny",
+        "cold",
+        "little"
+      ],
+      "answer": 1,
+      "hint": "School answer: tiny wings.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 4 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E623",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e623-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Where are the ripe fruits?",
+      "promptEn": "Where are the ripe fruits?",
+      "options": [
+        "in the garden",
+        "on the mountain",
+        "by the river"
+      ],
+      "answer": 0,
+      "hint": "School answer: in the garden.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 6 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E623",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The cold wind in the winter, / The pleasant summer sun, / The ripe fruits in the garden, / He made them every one."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e623-4",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which line comes second in the poem?",
+      "promptEn": "Which line comes second in the poem?",
+      "options": [
+        "All creatures great and small,",
+        "All things wise and wonderful,",
+        "The Lord God made them all."
+      ],
+      "answer": 0,
+      "hint": "School order: line 2 is \"All creatures great and small,\".",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 5 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E623",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Recall the opening verse, starting with “All things bright and beautiful,”."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e623-5",
+      "tier": 2,
+      "type": "tf",
+      "prompt": "Imagery in a poem creates pictures in the reader's mind.",
+      "promptEn": "Imagery in a poem creates pictures in the reader's mind.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "This is the sheet's definition of imagery.",
+      "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 4 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E623",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Imagery in a poem creates pictures in the reader's mind."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e602-extra4",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Tap the sentence that best shows the author's positive view of Bethune.",
+      "promptEn": "Tap the sentence that best shows the author's positive view of Bethune.",
+      "options": [
+        "Bethune was born in South Carolina.",
+        "She was among the most prominent leaders of her time.",
+        "She moved to Florida."
+      ],
+      "answer": 1,
+      "hint": "All three are details, but only the second directly evaluates her importance. This supports the author's admiration.",
+      "sourceLabel": "Begoodboy B07-nonfiction-booklet.pdf, Mary McLeod Bethune, PDF page 24 (school model answer, p.22 / PDF 25) · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "evidence",
+        "context": "Three lines from a short, adapted biography excerpt:"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-extra4",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Tap the sentence that explains the meaning of humidity.",
+      "promptEn": "Tap the sentence that explains the meaning of humidity.",
+      "options": [
+        "Wind can move clouds.",
+        "Humidity is the amount of water in the air.",
+        "The air may become warmer."
+      ],
+      "answer": 1,
+      "hint": "A definition clue immediately tells what humidity means, instead of leaving us to guess.",
+      "sourceLabel": "Begoodboy B07-nonfiction-booklet.pdf, An Overview of the Weather, model exam p.49–52 / PDF 52–55 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "evidence",
+        "context": "Weather reporter: find a definition clue in the short adapted passage."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e617-extra4",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Tap the evidence that best supports the inference that Sophia is helpful.",
+      "promptEn": "Tap the evidence that best supports the inference that Sophia is helpful.",
+      "options": [
+        "Alex had brought his backpack.",
+        "Sophia showed Alex how origami could help with maths.",
+        "The pupils attended Smart Start after school."
+      ],
+      "answer": 1,
+      "hint": "Showing Alex another way to understand maths is an action that demonstrates helpfulness.",
+      "sourceLabel": "Begoodboy B03-fiction-booklet.pdf, Smart Start, school model answers p.19 / PDF 22 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E617",
+      "visual": {
+        "mode": "evidence",
+        "context": "Three short adapted story details:"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e602-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What is the main idea?",
+      "promptEn": "What is the main idea?",
+      "options": [
+        "How plants survive dry deserts",
+        "The colour of every desert",
+        "How to build a house"
+      ],
+      "answer": 0,
+      "hint": "Each detail explains how plants survive in a dry environment.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Desert plants store water. Some have deep roots, and others have waxy leaves that reduce water loss."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e602-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "What is the author’s purpose?",
+      "promptEn": "What is the author’s purpose?",
+      "options": [
+        "To entertain with fiction",
+        "To explain how weather works",
+        "To advertise a raincoat"
+      ],
+      "answer": 1,
+      "hint": "The article informs and explains real weather factors.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A weather article explains temperature, humidity, wind and air pressure and how each affects weather."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which word is an antonym of spread out?",
+      "promptEn": "Which word is an antonym of spread out?",
+      "options": [
+        "Separated",
+        "Gathered",
+        "Widened"
+      ],
+      "answer": 1,
+      "hint": "Gathered means brought close together, the opposite of spread out.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 20, PDF page 23; Nonfiction Booklet, school model answers (to p. 26) · p. 19, PDF page 22 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "comprehend",
+        "context": "People spread out over the field. They did not stand close together."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which sentence is the best paragraph clue for untimely?",
+      "promptEn": "Which sentence is the best paragraph clue for untimely?",
+      "options": [
+        "He wore a blue uniform.",
+        "His life ended much sooner than expected.",
+        "He played baseball."
+      ],
+      "answer": 1,
+      "hint": "Sooner than expected directly explains the meaning of untimely.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 20, PDF page 23; Nonfiction Booklet, school model answers (to p. 26) · p. 19, PDF page 22 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "evidence",
+        "context": "Three details from an adapted biography: a player died at a young age."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which figure is used?",
+      "promptEn": "Which figure is used?",
+      "options": [
+        "Metaphor",
+        "Alliteration",
+        "Idiom"
+      ],
+      "answer": 0,
+      "hint": "It says the bus is a tin, without like or as, to show crowding.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The crowded bus was a tin of sardines."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which figure is used?",
+      "promptEn": "Which figure is used?",
+      "options": [
+        "Personification",
+        "Hyperbole",
+        "Simile"
+      ],
+      "answer": 1,
+      "hint": "A million is an exaggerated number, not literal.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "I have told you a million times."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review3",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which figure is used?",
+      "promptEn": "Which figure is used?",
+      "options": [
+        "Hyperbole",
+        "Metaphor",
+        "Alliteration"
+      ],
+      "answer": 2,
+      "hint": "The starting b sound repeats.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Bright birds briskly bobbed beside the brook."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review4",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What does the idiom mean?",
+      "promptEn": "What does the idiom mean?",
+      "options": [
+        "It had sugar.",
+        "It was easy.",
+        "It was a meal."
+      ],
+      "answer": 1,
+      "hint": "A piece of cake means something easy.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "We solved the first problem; it was a piece of cake."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review5",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which detail creates imagery through smell?",
+      "promptEn": "Which detail creates imagery through smell?",
+      "options": [
+        "It opened at nine.",
+        "The sweet scent of spices filled the lane.",
+        "It had five stalls."
+      ],
+      "answer": 1,
+      "hint": "The scent appeals to the reader’s sense of smell.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A writer describes a market."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review6",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which phrase is an oxymoron?",
+      "promptEn": "Which phrase is an oxymoron?",
+      "options": [
+        "Deafening silence",
+        "Green leaf",
+        "Fast train"
+      ],
+      "answer": 0,
+      "hint": "Deafening suggests very loud sound, while silence is no sound.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Choose a phrase that joins apparently opposite meanings."
+      }
+    }
+  ],
+  "grade": 6
+}

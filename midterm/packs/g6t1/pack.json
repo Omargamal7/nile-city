@@ -60,6 +60,21 @@
         ]
       ],
       "pages": []
+    },
+    "en": {
+      "name": "A-Level English",
+      "sheet": "A-Level English",
+      "groups": [
+        [
+          601,
+          "Paper 1"
+        ],
+        [
+          701,
+          "Paper 2"
+        ]
+      ],
+      "pages": []
     }
   },
   "games": [],
