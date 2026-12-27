@@ -71,7 +71,15 @@
         "a": "Nitrogen does not support ordinary burning.",
         "b": "Carbon dioxide puts the flame out."
       },
-      "next": "Continue"
+      "next": "Continue",
+      "oops": {
+        "a": "test_nitrogen",
+        "b": "test_co2"
+      },
+      "then": {
+        "do": "test_oxygen",
+        "say": "Oxygen supports ordinary burning and is needed for respiration."
+      }
     },
     {
       "name": "fresh",

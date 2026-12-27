@@ -69,15 +69,16 @@
     },
     {
       "name": "show2",
-      "scene": "jump-line",
+      "scene": "factor-workbench",
       "set": {
-        "jumps": [
-          "6",
-          "8"
+        "mode": "multiple",
+        "values": [
+          6,
+          8
         ],
-        "stop": "24"
+        "variant": ""
       },
-      "do": "jump",
+      "do": "show",
       "say": "Six and eight first meet at 24. LCM uses every necessary factor. For 18 and 24, LCM=72."
     },
     {
@@ -97,16 +98,16 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "28 and 42"
+        "mode": "shared",
+        "values": [
+          28,
+          42
         ],
-        "blocks": [
-          "14"
-        ]
+        "variant": ""
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "GCF of 28 and 42?",
       "choices": {
         "o0": "7",
@@ -117,22 +118,22 @@
       "right": "o2",
       "wrong": "28 = 2² × 7, 42 = 2 × 3 × 7: shared 2 × 7 = 14.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "28 = 2² × 7, 42 = 2 × 3 × 7: shared 2 × 7 = 14."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "12 and 18"
+        "mode": "multiple",
+        "values": [
+          12,
+          18
         ],
-        "blocks": [
-          "36"
-        ]
+        "variant": ""
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "LCM of 12 and 18?",
       "choices": {
         "o0": "6",
@@ -143,7 +144,7 @@
       "right": "o1",
       "wrong": "The first common positive multiple of 12 and 18 is 36, not their GCF.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "The first common positive multiple of 12 and 18 is 36, not their GCF."
       }
     }

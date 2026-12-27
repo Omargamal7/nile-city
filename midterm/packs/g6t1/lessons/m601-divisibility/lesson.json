@@ -15,17 +15,16 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "equal-piles",
+      "scene": "factor-workbench",
       "set": {
-        "a": 24,
-        "b": 12,
-        "sizes": [
+        "mode": "divide",
+        "values": [
+          24,
           6
         ],
-        "keep": 6,
-        "look": "shirts"
+        "variant": ""
       },
-      "at": "heap",
+      "at": "neutral",
       "ask": "Does dividing 24 by 6 leave anything?",
       "choices": {
         "g0": "Nothing left",
@@ -36,31 +35,29 @@
     },
     {
       "name": "show1",
-      "scene": "equal-piles",
+      "scene": "factor-workbench",
       "set": {
-        "a": 24,
-        "b": 12,
-        "sizes": [
+        "mode": "divide",
+        "values": [
+          24,
           6
         ],
-        "keep": 6,
-        "look": "shirts"
+        "variant": ""
       },
-      "do": "pile",
+      "do": "show",
       "say": "24 ÷ 6 = 4 exactly. Six is a factor of 24, and 24 is a multiple of six."
     },
     {
       "name": "show2",
-      "scene": "number-parts",
+      "scene": "factor-workbench",
       "set": {
-        "n": "327",
-        "parts": [
-          "300",
-          "20",
-          "7"
-        ]
+        "mode": "digits",
+        "values": [
+          327
+        ],
+        "variant": ""
       },
-      "do": "open",
+      "do": "show",
       "say": "To test 327 for 3, add the digits: 3+2+7=12. It is divisible by 3 but not 6 because it is odd."
     },
     {
@@ -80,16 +77,15 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "Candidate number / 2 and 3"
+        "mode": "digits",
+        "values": [
+          42
         ],
-        "blocks": [
-          "42"
-        ]
+        "variant": "choice"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Which is divisible by both 2 and 3?",
       "choices": {
         "o0": "15",
@@ -100,22 +96,21 @@
       "right": "o1",
       "wrong": "42 is even and its digits add to 6, divisible by 3.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "42 is even and its digits add to 6, divisible by 3."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "235 / 10"
+        "mode": "digits",
+        "values": [
+          235
         ],
-        "blocks": [
-          "No"
-        ]
+        "variant": "ten"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Is 235 divisible by 10?",
       "choices": {
         "o0": "Yes",
@@ -126,7 +121,7 @@
       "right": "o2",
       "wrong": "Only a number ending in 0 is divisible by 10. 235 ends in 5.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "Only a number ending in 0 is divisible by 10. 235 ends in 5."
       }
     }

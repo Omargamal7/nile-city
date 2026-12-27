@@ -23,7 +23,7 @@
   "steps": [
     {
       "name": "guess",
-      "at": "villi_show",
+      "at": "villi_ready",
       "ask": "Does a meal stay in the stomach to feed every body cell?",
       "choices": {
         "yes": "Yes, stays in stomach",

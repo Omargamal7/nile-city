@@ -15,24 +15,17 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "sort-cards",
+      "scene": "fraction-family-workbench",
       "set": {
-        "cards": [
+        "mode": "family",
+        "values": [
           "−6",
           "0",
           "3/4"
         ],
-        "boxes": [
-          "Integer",
-          "Rational non-integer"
-        ],
-        "into": [
-          0,
-          0,
-          1
-        ]
+        "variant": ""
       },
-      "at": "pile",
+      "at": "neutral",
       "ask": "Can a negative whole-step number be rational?",
       "choices": {
         "g0": "Yes",
@@ -43,41 +36,31 @@
     },
     {
       "name": "show1",
-      "scene": "sort-cards",
+      "scene": "fraction-family-workbench",
       "set": {
-        "cards": [
+        "mode": "family",
+        "values": [
           "−6",
           "0",
           "3/4"
         ],
-        "boxes": [
-          "Integer",
-          "Rational non-integer"
-        ],
-        "into": [
-          0,
-          0,
-          1
-        ]
+        "variant": ""
       },
-      "do": "sort",
+      "do": "show",
       "say": "Integers include negatives and zero. Three quarters is rational, not an integer. Natural numbers N include zero; counting C starts at one."
     },
     {
       "name": "show2",
-      "scene": "word-blocks",
+      "scene": "fraction-family-workbench",
       "set": {
-        "words": [
-          "−2.75",
-          "As a fraction"
+        "mode": "decimal",
+        "values": [
+          -275,
+          100
         ],
-        "blocks": [
-          "−275/100",
-          "−11/4"
-        ],
-        "result": ""
+        "variant": ""
       },
-      "do": "turn",
+      "do": "show",
       "say": "−2.75=−275/100=−11/4, so it is rational but not an integer."
     },
     {
@@ -97,16 +80,18 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "fraction-family-workbench",
       "set": {
-        "words": [
-          "Integer / whole number"
+        "mode": "family",
+        "values": [
+          "−4",
+          "0",
+          "3/4",
+          "8"
         ],
-        "blocks": [
-          "−4"
-        ]
+        "variant": "choice"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Which is an integer but not a whole number?",
       "choices": {
         "o0": "3/4",
@@ -117,22 +102,22 @@
       "right": "o1",
       "wrong": "−4 is an integer, but whole numbers start at zero.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "−4 is an integer, but whole numbers start at zero."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "fraction-family-workbench",
       "set": {
-        "words": [
-          "−0.6"
+        "mode": "decimal",
+        "values": [
+          -6,
+          10
         ],
-        "blocks": [
-          "−3/5"
-        ]
+        "variant": ""
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "−0.6 in simplest fractional form?",
       "choices": {
         "o0": "−6/100",
@@ -143,7 +128,7 @@
       "right": "o2",
       "wrong": "−0.6 is −6/10 = −3/5. Keep the minus sign.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "−0.6 is −6/10 = −3/5. Keep the minus sign."
       }
     }

@@ -53,20 +53,16 @@
     },
     {
       "name": "show2",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "18 + 24",
-          "Factor out 6"
+        "mode": "groups",
+        "values": [
+          18,
+          24
         ],
-        "blocks": [
-          "6",
-          "(3+4)"
-        ],
-        "result": "42",
-        "fence": 1
+        "variant": "sum"
       },
-      "do": "turn",
+      "do": "show",
       "say": "18+24 = 6(3+4)=42. Multiply the factor by each inside term."
     },
     {
@@ -86,16 +82,16 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "30 + 45"
+        "mode": "groups",
+        "values": [
+          30,
+          45
         ],
-        "blocks": [
-          "15(2+3)"
-        ]
+        "variant": "sum"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Factor 30+45 using GCF.",
       "choices": {
         "o0": "15(2+3)",
@@ -106,22 +102,22 @@
       "right": "o0",
       "wrong": "30 = 15 × 2 and 45 = 15 × 3. 15 is the greatest common factor.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "30 = 15 × 2 and 45 = 15 × 3. 15 is the greatest common factor."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "21 oranges, 28 apples"
+        "mode": "groups",
+        "values": [
+          21,
+          28
         ],
-        "blocks": [
-          "7"
-        ]
+        "variant": ""
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "21 oranges and 28 apples: greatest number of identical bags?",
       "choices": {
         "o0": "4",
@@ -132,7 +128,7 @@
       "right": "o1",
       "wrong": "7 bags each get 3 oranges and 4 apples, none left.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "7 bags each get 3 oranges and 4 apples, none left."
       }
     }
