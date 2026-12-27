@@ -15,15 +15,16 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "jump-line",
+      "scene": "fraction-family-workbench",
       "set": {
-        "jumps": [
-          "3",
-          "4"
+        "mode": "meet",
+        "values": [
+          6,
+          4
         ],
-        "stop": "12"
+        "variant": ""
       },
-      "at": "start",
+      "at": "neutral",
       "ask": "Add sixths and quarters. What first?",
       "choices": {
         "g0": "Equal-size pieces",
@@ -34,32 +35,32 @@
     },
     {
       "name": "show1",
-      "scene": "jump-line",
+      "scene": "fraction-family-workbench",
       "set": {
-        "jumps": [
-          "3",
-          "4"
+        "mode": "meet",
+        "values": [
+          3,
+          4
         ],
-        "stop": "12"
+        "variant": ""
       },
-      "do": "jump",
+      "do": "show",
       "say": "The denominators 3 and 4 first meet at 12; now the pieces have the same size."
     },
     {
       "name": "show2",
-      "scene": "word-blocks",
+      "scene": "fraction-family-workbench",
       "set": {
-        "words": [
-          "5/6",
-          "minus 1/4"
+        "mode": "fraction",
+        "values": [
+          5,
+          6,
+          1,
+          4
         ],
-        "blocks": [
-          "10/12",
-          "− 3/12"
-        ],
-        "result": "7/12"
+        "variant": "minus"
       },
-      "do": "turn",
+      "do": "show",
       "say": "5/6−1/4=10/12−3/12=7/12. Subtract numerators only once the denominators match."
     },
     {
@@ -79,16 +80,16 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "fraction-family-workbench",
       "set": {
-        "words": [
-          "4 and 6"
+        "mode": "meet",
+        "values": [
+          4,
+          6
         ],
-        "blocks": [
-          "12"
-        ]
+        "variant": ""
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "LCM of denominators 4 and 6?",
       "choices": {
         "o0": "24",
@@ -99,22 +100,24 @@
       "right": "o1",
       "wrong": "4, 8, 12 and 6, 12 first meet at 12.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "4, 8, 12 and 6, 12 first meet at 12."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "fraction-family-workbench",
       "set": {
-        "words": [
-          "1/4 + 1/6"
+        "mode": "fraction",
+        "values": [
+          1,
+          4,
+          1,
+          6
         ],
-        "blocks": [
-          "5/12"
-        ]
+        "variant": "plus"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "1/4+1/6=?",
       "choices": {
         "o0": "2/10",
@@ -125,7 +128,7 @@
       "right": "o2",
       "wrong": "1/4 = 3/12, 1/6 = 2/12. Add the numerators: 5/12.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "1/4 = 3/12, 1/6 = 2/12. Add the numerators: 5/12."
       }
     }
