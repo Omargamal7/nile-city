@@ -120,6 +120,12 @@ def pilot_sources(audio,small=False):
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
  js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','door.js','ruleKit.js','textKit.js','scene.js')]
+ # The unscored writing studio only ships with a supported full English pack.
+ # Its offline HTML is JSON-escaped (including closing script tags) and its
+ # parent adapter keeps draft text outside the synced competitive save envelope.
+ studio=not small and 'en' in c['subjects'] and int(c['grade']) in (5,6)
+ js+=['const writingStudioHTML='+text((r/'writing'/'studio.html').read_text() if studio else None)+';']
+ if studio:js.append((r/'writing'/'host.js').read_text())
  if used_scenes():js+=[(SCENES/f).read_text() for f in ('scienceKit.js','mathsKit.js')]
  for n in used_scenes():
   code=(SCENES/(n+'.js')).read_text()
