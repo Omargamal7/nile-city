@@ -162,7 +162,7 @@
         "d": "tall tale"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "This is the booklet's definition of historical fiction.",
       "then": {
         "do": "show",
         "say": "This is the booklet's definition of historical fiction."
@@ -183,22 +183,22 @@
         "selected": 0,
         "heading": "Fiction genres and plot"
       },
-      "ask": "Which feature shows that \"The Cricket and the Jaguar\" is a folktale?",
+      "ask": "Tiny Cricket and the insects defeat Jaguar after he underestimates them. — Which folktale feature can you infer from this plot?",
       "choices": {
         "a": "It teaches a lesson.",
         "b": "It is a true life story written by someone else.",
         "c": "It is set in an actual past time and place."
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The plot shows that size does not determine strength. This is the lesson the school answer identifies.",
       "then": {
         "do": "show",
-        "say": "The school answer circles \"It teaches a lesson\" and \"It is passed down from generation to generation.\""
+        "say": "The plot shows that size does not determine strength. This is the lesson the school answer identifies."
       }
     }
   ],
   "later": {
-    "ask": "Which feature shows that \"The Fearsome Machine\" is historical fiction?",
+    "ask": "The made-up characters Bob and his uncle debate an automobile in 1915, when cars are new to their town. — Which feature shows that \"The Fearsome Machine\" is historical fiction?",
     "answer": [
       [
         "It is fictional with accurate and believable historical details.",

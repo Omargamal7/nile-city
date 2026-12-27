@@ -130,7 +130,7 @@
         "selected": 0,
         "heading": "Present simple"
       },
-      "ask": "My uncle ______ us every summer during the school vacation.",
+      "ask": "The family tradition continues every year. He ___ us every summer during school vacation. — Choose the present simple for a habit that still happens.",
       "choices": {
         "a": "visits",
         "b": "is visiting",
@@ -138,10 +138,10 @@
         "d": "has visited"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The recurring habit now uses present simple; uncle is singular, so visits.",
       "then": {
         "do": "show",
-        "say": "\"Every summer\" is a habit, so present simple with s for a singular subject (worked out from the booklet rule; the sheet's answers are not posted yet)."
+        "say": "The recurring habit now uses present simple; uncle is singular, so visits."
       }
     },
     {
@@ -166,7 +166,7 @@
         "c": "She walked yesterday."
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "A repeated routine takes the present simple.",
       "then": {
         "do": "show",
         "say": "A repeated routine takes the present simple."
@@ -174,14 +174,14 @@
     }
   ],
   "later": {
-    "ask": "Choose the correct negative: He ___ play on Fridays.",
+    "ask": "These days, he ___ play on Fridays. — Choose the present simple negative for a current habit.",
     "answer": [
       [
         "does not",
-        "With he/she/it, use does not + base verb."
+        "Current habit: he takes does not plus the base verb."
       ]
     ],
-    "source": "Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "source": "Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer) · original derived practice adapted from source (not school-key transcript)",
     "choices": {
       "a": "do not",
       "b": "did not",

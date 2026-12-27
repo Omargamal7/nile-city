@@ -171,7 +171,7 @@
         "c": "the call for action"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Body 1 is the pros. Body 2 is the cons (booklet).",
       "then": {
         "do": "show",
         "say": "Body 1 is the pros. Body 2 is the cons (booklet)."
@@ -199,7 +199,7 @@
         "c": "For example, an ill student can take an exam from home."
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "A call for action puts the decision in the reader's hands (booklet model closing).",
       "then": {
         "do": "show",
         "say": "A call for action puts the decision in the reader's hands (booklet model closing)."

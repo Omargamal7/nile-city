@@ -121,7 +121,7 @@
         "d": "a leader of a team"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The clue \"hard hitter\" shows he was strong. This is the school answer.",
       "then": {
         "do": "show",
         "say": "The clue \"hard hitter\" shows he was strong. This is the school answer."
@@ -150,7 +150,7 @@
         "d": "curiosity"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The school answer is persistence.",
       "then": {
         "do": "show",
         "say": "The school answer is persistence."
@@ -181,7 +181,9 @@
         "g6t1-en-p1-e603-1",
         "g6t1-en-p1-e603-2",
         "g6t1-en-p1-e603-3",
-        "g6t1-en-p1-e603-extra4"
+        "g6t1-en-p1-e603-extra4",
+        "g6t1-en-p1-e603-review1",
+        "g6t1-en-p1-e603-review2"
       ],
       "label": "Paper 1 · Word clues in nonfiction"
     }

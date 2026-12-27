@@ -223,7 +223,7 @@
         "d": "although"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "FANBOYS: for, and, nor, but, or, yet, so. The others are subordinating conjunctions (book rule).",
       "then": {
         "do": "show",
         "say": "FANBOYS: for, and, nor, but, or, yet, so. The others are subordinating conjunctions (book rule)."
@@ -251,7 +251,7 @@
         "c": "located in the school auditorium."
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "It is a clause with a subject and a verb. School answer: b.",
       "then": {
         "do": "show",
         "say": "It is a clause with a subject and a verb. School answer: b."
@@ -281,7 +281,9 @@
         "g6t1-en-p1-e611-1",
         "g6t1-en-p1-e611-2",
         "g6t1-en-p1-e611-3",
-        "g6t1-en-p1-e611-4"
+        "g6t1-en-p1-e611-4",
+        "g6t1-en-p1-e611-review1",
+        "g6t1-en-p1-e611-review2"
       ],
       "label": "Paper 1 · Clauses and sentence building"
     }

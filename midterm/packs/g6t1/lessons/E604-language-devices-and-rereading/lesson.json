@@ -164,7 +164,7 @@
         "heading": "Language devices and rereading"
       },
       "do": "show",
-      "say": "Idiom: He's feeling under the weather. It means he is feeling sick.; Imagery: The crisp, cool air bit at her exposed skin, carrying the sweet scent of pine needles (touch and smell).; Oxymoron: deafening silence, small crowd, silent scream."
+      "say": "Idiom: He's feeling under the weather. It means he is feeling sick.; Imagery: The crisp, cool air bit at her exposed skin, carrying the sweet scent of pine needles (touch and smell).; Oxymoron: deafening silence, silent scream."
     },
     {
       "name": "show9",
@@ -215,7 +215,7 @@
         "selected": 0,
         "heading": "Language devices and rereading"
       },
-      "ask": "Which figure of speech is in \"The wind whispered secrets through the trees\"?",
+      "ask": "The wind whispered secrets through the trees. — Which figure of speech is in \"The wind whispered secrets through the trees\"?",
       "choices": {
         "a": "simile",
         "b": "personification",
@@ -223,7 +223,7 @@
         "d": "hyperbole"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Wind cannot whisper. Giving a human action to a thing is personification (book definition).",
       "then": {
         "do": "show",
         "say": "Wind cannot whisper. Giving a human action to a thing is personification (book definition)."
@@ -250,7 +250,7 @@
         "b": "False"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The booklet gives this sentence as an onomatopoeia example: crackled copies the sound.",
       "then": {
         "do": "show",
         "say": "The booklet gives this sentence as an onomatopoeia example: crackled copies the sound."
@@ -279,7 +279,13 @@
       "items": [
         "g6t1-en-p1-e604-1",
         "g6t1-en-p1-e604-2",
-        "g6t1-en-p1-e604-3"
+        "g6t1-en-p1-e604-3",
+        "g6t1-en-p1-e604-review1",
+        "g6t1-en-p1-e604-review2",
+        "g6t1-en-p1-e604-review3",
+        "g6t1-en-p1-e604-review4",
+        "g6t1-en-p1-e604-review5",
+        "g6t1-en-p1-e604-review6"
       ],
       "label": "Paper 1 · Language devices and rereading"
     }

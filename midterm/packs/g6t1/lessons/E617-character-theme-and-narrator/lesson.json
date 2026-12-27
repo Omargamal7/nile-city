@@ -153,7 +153,7 @@
         "b": "False"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The school answers give each theme as the story's lesson, for example \"Size does not determine strength.\"",
       "then": {
         "do": "show",
         "say": "The school answers give each theme as the story's lesson, for example \"Size does not determine strength.\""
@@ -181,7 +181,7 @@
         "c": "She sat beside a window."
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "A trait describes behaviour; helping someone is evidence of kindness.",
       "then": {
         "do": "show",
         "say": "A trait describes behaviour; helping someone is evidence of kindness."

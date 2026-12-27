@@ -155,7 +155,7 @@
         "d": "quick thinking"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Moderation means not too much or too little (booklet definition).",
       "then": {
         "do": "show",
         "say": "Moderation means not too much or too little (booklet definition)."
@@ -183,7 +183,7 @@
         "c": "moderation"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The booklet defines get carried away as becoming too involved or excited.",
       "then": {
         "do": "show",
         "say": "The booklet defines get carried away as becoming too involved or excited."
@@ -212,7 +212,14 @@
       "items": [
         "g6t1-en-p2-e621-1",
         "g6t1-en-p2-e621-2",
-        "g6t1-en-p2-e621-3"
+        "g6t1-en-p2-e621-3",
+        "g6t1-en-p2-e621-review1",
+        "g6t1-en-p2-e621-review2",
+        "g6t1-en-p2-e621-review3",
+        "g6t1-en-p2-e621-review4",
+        "g6t1-en-p2-e621-review5",
+        "g6t1-en-p2-e621-review6",
+        "g6t1-en-p2-e621-review7"
       ],
       "label": "Paper 2 · Video games vocabulary and context"
     }

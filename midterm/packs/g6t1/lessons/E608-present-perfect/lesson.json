@@ -147,16 +147,18 @@
         "selected": 0,
         "heading": "Present perfect"
       },
-      "ask": "\"My grandparents have lived in the same house ___ 1995.\" The missing word is since.",
+      "ask": "My grandparents have lived in the same house ___ 1995. — Choose the missing time word.",
       "choices": {
-        "a": "True",
-        "b": "False"
+        "a": "since",
+        "b": "for",
+        "c": "yet",
+        "d": "already"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "1995 is a starting point, so since.",
       "then": {
         "do": "show",
-        "say": "1995 is a starting point, so since. School answer."
+        "say": "1995 is a starting point, so since."
       }
     },
     {
@@ -174,30 +176,30 @@
         "selected": 0,
         "heading": "Present perfect"
       },
-      "ask": "Sarah ______ the invitation yet.",
+      "ask": "She ___ the invitation yet. — Choose the present perfect negative used in the school grammar rule.",
       "choices": {
-        "a": "didn't send",
-        "b": "hasn't sent",
-        "c": "doesn't send",
-        "d": "isn't sending"
+        "a": "did not send",
+        "b": "has not sent",
+        "c": "does not send",
+        "d": "is not sending"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The present perfect negative is has not plus the past participle sent.",
       "then": {
         "do": "show",
-        "say": "Yet in a negative sentence goes with the present perfect. School answer: hasn't sent."
+        "say": "The present perfect negative is has not plus the past participle sent."
       }
     }
   ],
   "later": {
-    "ask": "______ you ever ______ a horse?",
+    "ask": "___ you ever ___ a horse? — Choose the present perfect form for a life-experience question.",
     "answer": [
       [
         "Have / ridden",
-        "Ever goes with the present perfect: have + past participle (worked out from the booklet rule; the sheet's answers are not posted yet)."
+        "Have and the past participle ridden form the present perfect."
       ]
     ],
-    "source": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 2, PDF page 2; Grammar and Sentence Structure booklet · p. 49, PDF page 53 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "source": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 2, PDF page 2; Grammar and Sentence Structure booklet · p. 49, PDF page 53 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
     "choices": {
       "a": "Did / ride",
       "b": "Are / riding",

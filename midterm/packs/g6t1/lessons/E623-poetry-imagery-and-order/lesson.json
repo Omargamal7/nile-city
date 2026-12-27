@@ -164,7 +164,7 @@
         "selected": 0,
         "heading": "Poetry imagery and order"
       },
-      "ask": "Which adjective does the poet use to describe the mountain?",
+      "ask": "The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky; — Which adjective does the poet use to describe the mountain?",
       "choices": {
         "a": "purple-headed",
         "b": "tiny",
@@ -172,7 +172,7 @@
         "d": "pleasant"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "School answer: purple-headed mountain.",
       "then": {
         "do": "show",
         "say": "School answer: purple-headed mountain."
@@ -193,7 +193,7 @@
         "selected": 0,
         "heading": "Poetry imagery and order"
       },
-      "ask": "Which adjective does the poet use to describe the wings?",
+      "ask": "Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings. — Which adjective does the poet use to describe the wings?",
       "choices": {
         "a": "glowing",
         "b": "tiny",
@@ -201,7 +201,7 @@
         "d": "little"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "School answer: tiny wings.",
       "then": {
         "do": "show",
         "say": "School answer: tiny wings."
@@ -209,7 +209,7 @@
     }
   ],
   "later": {
-    "ask": "Where are the ripe fruits?",
+    "ask": "The cold wind in the winter, / The pleasant summer sun, / The ripe fruits in the garden, / He made them every one. — Where are the ripe fruits?",
     "answer": [
       [
         "in the garden",

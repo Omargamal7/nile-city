@@ -147,7 +147,7 @@
         "selected": 0,
         "heading": "Read a story with clues"
       },
-      "ask": "\"Painfully stung, all of Jaguar's allies ran away.\" What is an antonym for allies?",
+      "ask": "Jaguar's allies help him fight. When the insects sting them, those allies run away. — \"Painfully stung, all of Jaguar's allies ran away.\" What is an antonym for allies?",
       "choices": {
         "a": "supporters",
         "b": "friends",
@@ -155,7 +155,7 @@
         "d": "enemies"
       },
       "right": "d",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Allies are helpers, so the opposite is enemies. School answer: d.",
       "then": {
         "do": "show",
         "say": "Allies are helpers, so the opposite is enemies. School answer: d."
@@ -176,7 +176,7 @@
         "selected": 0,
         "heading": "Read a story with clues"
       },
-      "ask": "What does \"We’ve got to move with the times!\" mean?",
+      "ask": "Abraham was suspicious of automobiles. After discovering the engine, he welcomes progress and repeats the phrase. — What does Abraham mean when he says “We’ve got to move with the times!”?",
       "choices": {
         "a": "People should keep using old ways.",
         "b": "People should stop using automobiles.",
@@ -184,15 +184,15 @@
         "d": "People should accept and adapt to new ideas and inventions."
       },
       "right": "d",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Abraham repeats Bob’s earlier phrase after his change of mind. The school question asks what Abraham means: accept and adapt to new ideas and inventions.",
       "then": {
         "do": "show",
-        "say": "In the passage Bob says this to Abraham. It means accepting and adapting to new ideas and inventions. The source model gives that interpretation."
+        "say": "Abraham repeats Bob’s earlier phrase after his change of mind. The school question asks what Abraham means: accept and adapt to new ideas and inventions."
       }
     }
   ],
   "later": {
-    "ask": "What does \"It's no use crying over spilled milk\" mean in the way Hattie used it?",
+    "ask": "After their house burns down, Hattie comforts Edward. Instead of staying upset, she plans and helps build a bigger house. — What does \"It's no use crying over spilled milk\" mean in the way Hattie used it?",
     "answer": [
       [
         "Don't be sad about something you can't change.",

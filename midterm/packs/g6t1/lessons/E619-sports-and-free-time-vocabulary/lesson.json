@@ -155,7 +155,7 @@
         "d": "play a vital role"
       },
       "right": "d",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Play a vital role means to have an important part. School answer: d.",
       "then": {
         "do": "show",
         "say": "Play a vital role means to have an important part. School answer: d."
@@ -184,7 +184,7 @@
         "d": "opponents"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Boost means to increase or improve. School answer: a.",
       "then": {
         "do": "show",
         "say": "Boost means to increase or improve. School answer: a."
@@ -215,7 +215,13 @@
         "g6t1-en-p2-e619-1",
         "g6t1-en-p2-e619-2",
         "g6t1-en-p2-e619-3",
-        "g6t1-en-p2-e619-4"
+        "g6t1-en-p2-e619-4",
+        "g6t1-en-p2-e619-review1",
+        "g6t1-en-p2-e619-review2",
+        "g6t1-en-p2-e619-review3",
+        "g6t1-en-p2-e619-review4",
+        "g6t1-en-p2-e619-review5",
+        "g6t1-en-p2-e619-review6"
       ],
       "label": "Paper 2 · Sports and free time vocabulary"
     }

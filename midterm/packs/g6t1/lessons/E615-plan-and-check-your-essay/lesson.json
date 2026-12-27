@@ -222,7 +222,7 @@
         "c": "Write a conclusion only"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The writing booklet recommends planning arguments and counterarguments in the organizer first.",
       "then": {
         "do": "show",
         "say": "The writing booklet recommends planning arguments and counterarguments in the organizer first."
@@ -250,7 +250,7 @@
         "c": "Ideas and Content"
       },
       "right": "c",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The school rubric allocates 8 marks to Ideas and Content.",
       "then": {
         "do": "show",
         "say": "The school rubric allocates 8 marks to Ideas and Content."

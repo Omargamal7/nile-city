@@ -121,7 +121,7 @@
         "d": "have written"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "\"At the moment\" signals the present continuous. School answer: are writing.",
       "then": {
         "do": "show",
         "say": "\"At the moment\" signals the present continuous. School answer: are writing."
@@ -148,7 +148,7 @@
         "b": "False"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Smell (a sense) is a stative verb here, so no -ing. The school answer chooses \"The flower smells nice.\"",
       "then": {
         "do": "show",
         "say": "Smell (a sense) is a stative verb here, so no -ing. The school answer chooses \"The flower smells nice.\""

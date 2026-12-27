@@ -45,7 +45,7 @@
         "heading": "Build the balanced essay"
       },
       "do": "show",
-      "say": "An argumentative essay is also called a pros and cons essay.; It looks at both sides of a topic in a balanced way, with facts. The writer does not take sides.; Pros = in favor of the topic. Cons = against the topic."
+      "say": "In the school’s writing booklet, an argumentative essay uses the balanced pros-and-cons format.; It looks at both sides of a topic in a balanced way, with facts. The writer does not take sides.; Pros = in favor of the topic. Cons = against the topic."
     },
     {
       "name": "show2",
@@ -62,7 +62,7 @@
         "heading": "Build the balanced essay"
       },
       "do": "show",
-      "say": "The essay has four paragraphs and 200 to 250 words.; Introduction: general statement + thesis statement; Body 1: pros; Body 2: cons; Closing: restate the thesis + strong closing (call for action); The booklet says the style is semi-formal and impersonal (not about yourself)."
+      "say": "The school’s essay model requires four paragraphs and 200 to 250 words.; Introduction: general statement + thesis statement; Body 1: pros; Body 2: cons; Closing: restate the thesis + strong closing (call for action); The booklet says the style is semi-formal and impersonal (not about yourself)."
     },
     {
       "name": "show3",
@@ -130,14 +130,14 @@
         "selected": 0,
         "heading": "Build the balanced essay"
       },
-      "ask": "How many paragraphs does an argumentative essay have?",
+      "ask": "How many paragraphs are required by the school’s balanced essay format?",
       "choices": {
         "a": "three",
         "b": "four",
         "c": "five"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The booklet says argumentative essays are organized into four paragraphs.",
       "then": {
         "do": "show",
         "say": "The booklet says argumentative essays are organized into four paragraphs."
@@ -165,7 +165,7 @@
         "c": "restated thesis and call for action"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The booklet says the introduction must include a general statement and a thesis statement.",
       "then": {
         "do": "show",
         "say": "The booklet says the introduction must include a general statement and a thesis statement."
@@ -173,14 +173,14 @@
     }
   ],
   "later": {
-    "ask": "An argumentative essay should have 200 to 250 words.",
+    "ask": "In the school’s balanced-essay format, the target is 200 to 250 words.",
     "answer": [
       [
         "True",
         "The booklet gives a word count of 200-250 words."
       ]
     ],
-    "source": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "source": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
     "choices": {
       "a": "True",
       "b": "False"

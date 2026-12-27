@@ -319,22 +319,22 @@
       "id": "g6t1-en-p2-e616-2",
       "tier": 2,
       "type": "mcq",
-      "prompt": "Which feature shows that \"The Cricket and the Jaguar\" is a folktale?",
-      "promptEn": "Which feature shows that \"The Cricket and the Jaguar\" is a folktale?",
+      "prompt": "Which folktale feature can you infer from this plot?",
+      "promptEn": "Which folktale feature can you infer from this plot?",
       "options": [
         "It teaches a lesson.",
         "It is a true life story written by someone else.",
         "It is set in an actual past time and place."
       ],
       "answer": 0,
-      "hint": "The school answer circles \"It teaches a lesson\" and \"It is passed down from generation to generation.\"",
-      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "school",
+      "hint": "The plot shows that size does not determine strength. This is the lesson the school answer identifies.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 2,
       "lesson": "E616",
       "visual": {
         "mode": "comprehend",
-        "context": "School folktale: tiny Cricket and the insects defeat Jaguar. The tale ends with a lesson about not underestimating others."
+        "context": "Tiny Cricket and the insects defeat Jaguar after he underestimates them."
       }
     },
     {
@@ -497,8 +497,8 @@
       "id": "g6t1-en-p2-e618-2",
       "tier": 2,
       "type": "mcq",
-      "prompt": "What does \"We’ve got to move with the times!\" mean?",
-      "promptEn": "What does \"We’ve got to move with the times!\" mean?",
+      "prompt": "What does Abraham mean when he says “We’ve got to move with the times!”?",
+      "promptEn": "What does Abraham mean when he says “We’ve got to move with the times!”?",
       "options": [
         "People should keep using old ways.",
         "People should stop using automobiles.",
@@ -506,14 +506,14 @@
         "People should accept and adapt to new ideas and inventions."
       ],
       "answer": 3,
-      "hint": "In the passage Bob says this to Abraham. It means accepting and adapting to new ideas and inventions. The source model gives that interpretation.",
+      "hint": "Abraham repeats Bob’s earlier phrase after his change of mind. The school question asks what Abraham means: accept and adapt to new ideas and inventions.",
       "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · B03-fiction-booklet.pdf, story passage PDF page 26; speaker attribution clarified from the text.",
       "answerBasis": "school",
       "paper": 2,
       "lesson": "E618",
       "visual": {
         "mode": "vocab",
-        "context": "Bob welcomes the automobile and explains why it helps him reach patients sooner. Abraham distrusts the new machine."
+        "context": "Abraham was suspicious of automobiles. After discovering the engine, he welcomes progress and repeats the phrase."
       }
     },
     {
@@ -610,21 +610,21 @@
       "id": "g6t1-en-p2-e622-3",
       "tier": 3,
       "type": "tf",
-      "prompt": "The rhyming scheme of \"All Things Bright and Beautiful\" is regular.",
-      "promptEn": "The rhyming scheme of \"All Things Bright and Beautiful\" is regular.",
+      "prompt": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular.",
+      "promptEn": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular.",
       "options": [
         "True",
         "False"
       ],
       "answer": 1,
-      "hint": "The school answer circles \"The rhyming scheme isn't regular.\"",
+      "hint": "The school model marks the scheme irregular. Compare the rhyme pattern across verses; the school treats it as changing.",
       "sourceLabel": "Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
       "answerBasis": "school",
       "paper": 2,
       "lesson": "E622",
       "visual": {
         "mode": "comprehend",
-        "context": "The rhyming scheme of \"All Things Bright and Beautiful\" is regular."
+        "context": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular."
       }
     },
     {
@@ -825,6 +825,227 @@
         "mode": "evidence",
         "context": "Three short adapted story details:"
       }
+    },
+    {
+      "id": "g6t1-en-p1-e602-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What is the main idea?",
+      "promptEn": "What is the main idea?",
+      "options": [
+        "How plants survive dry deserts",
+        "The colour of every desert",
+        "How to build a house"
+      ],
+      "answer": 0,
+      "hint": "Each detail explains how plants survive in a dry environment.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Desert plants store water. Some have deep roots, and others have waxy leaves that reduce water loss."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e602-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "What is the author’s purpose?",
+      "promptEn": "What is the author’s purpose?",
+      "options": [
+        "To entertain with fiction",
+        "To explain how weather works",
+        "To advertise a raincoat"
+      ],
+      "answer": 1,
+      "hint": "The article informs and explains real weather factors.",
+      "sourceLabel": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E602",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A weather article explains temperature, humidity, wind and air pressure and how each affects weather."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which word is an antonym of spread out?",
+      "promptEn": "Which word is an antonym of spread out?",
+      "options": [
+        "Separated",
+        "Gathered",
+        "Widened"
+      ],
+      "answer": 1,
+      "hint": "Gathered means brought close together, the opposite of spread out.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 20, PDF page 23; Nonfiction Booklet, school model answers (to p. 26) · p. 19, PDF page 22 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "comprehend",
+        "context": "People spread out over the field. They did not stand close together."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e603-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which sentence is the best paragraph clue for untimely?",
+      "promptEn": "Which sentence is the best paragraph clue for untimely?",
+      "options": [
+        "He wore a blue uniform.",
+        "His life ended much sooner than expected.",
+        "He played baseball."
+      ],
+      "answer": 1,
+      "hint": "Sooner than expected directly explains the meaning of untimely.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 20, PDF page 23; Nonfiction Booklet, school model answers (to p. 26) · p. 19, PDF page 22 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E603",
+      "visual": {
+        "mode": "evidence",
+        "context": "Three details from an adapted biography: a player died at a young age."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which figure is used?",
+      "promptEn": "Which figure is used?",
+      "options": [
+        "Metaphor",
+        "Alliteration",
+        "Idiom"
+      ],
+      "answer": 0,
+      "hint": "It says the bus is a tin, without like or as, to show crowding.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The crowded bus was a tin of sardines."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which figure is used?",
+      "promptEn": "Which figure is used?",
+      "options": [
+        "Personification",
+        "Hyperbole",
+        "Simile"
+      ],
+      "answer": 1,
+      "hint": "A million is an exaggerated number, not literal.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "I have told you a million times."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review3",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which figure is used?",
+      "promptEn": "Which figure is used?",
+      "options": [
+        "Hyperbole",
+        "Metaphor",
+        "Alliteration"
+      ],
+      "answer": 2,
+      "hint": "The starting b sound repeats.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Bright birds briskly bobbed beside the brook."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review4",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What does the idiom mean?",
+      "promptEn": "What does the idiom mean?",
+      "options": [
+        "It had sugar.",
+        "It was easy.",
+        "It was a meal."
+      ],
+      "answer": 1,
+      "hint": "A piece of cake means something easy.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "We solved the first problem; it was a piece of cake."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review5",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which detail creates imagery through smell?",
+      "promptEn": "Which detail creates imagery through smell?",
+      "options": [
+        "It opened at nine.",
+        "The sweet scent of spices filled the lane.",
+        "It had five stalls."
+      ],
+      "answer": 1,
+      "hint": "The scent appeals to the reader’s sense of smell.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A writer describes a market."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e604-review6",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which phrase is an oxymoron?",
+      "promptEn": "Which phrase is an oxymoron?",
+      "options": [
+        "Deafening silence",
+        "Green leaf",
+        "Fast train"
+      ],
+      "answer": 0,
+      "hint": "Deafening suggests very loud sound, while silence is no sound.",
+      "sourceLabel": "Wonders Nonfiction Booklet · p. 3, PDF page 6; Wonders Nonfiction Booklet · p. 39, PDF page 42 [B07-nonfiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E604",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Choose a phrase that joins apparently opposite meanings."
+      }
     }
-  ]
+  ],
+  "grade": 6
 }

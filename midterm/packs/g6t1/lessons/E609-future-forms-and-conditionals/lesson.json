@@ -130,16 +130,18 @@
         "selected": 0,
         "heading": "Future forms and conditionals"
       },
-      "ask": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
+      "ask": "Look at those clouds! It ___ rain soon. — Choose the school’s future form for a prediction based on visible evidence.",
       "choices": {
-        "a": "True",
-        "b": "False"
+        "a": "is going to",
+        "b": "was going to",
+        "c": "has",
+        "d": "is"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The clouds are visible evidence, so the school rule uses be going to.",
       "then": {
         "do": "show",
-        "say": "A prediction from evidence (the clouds) uses be going to. School answer."
+        "say": "The clouds are visible evidence, so the school rule uses be going to."
       }
     },
     {
@@ -157,7 +159,7 @@
         "selected": 0,
         "heading": "Future forms and conditionals"
       },
-      "ask": "If you ______ (mix) red and blue, you ______ (get) purple.",
+      "ask": "If you ___ red and blue, you ___ purple. — Choose the zero conditional for a general fact.",
       "choices": {
         "a": "mix / get",
         "b": "mixed / got",
@@ -165,22 +167,22 @@
         "d": "will mix / get"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Zero conditional describes general truths using present simple in both clauses.",
       "then": {
         "do": "show",
-        "say": "A scientific fact uses type 0: present simple in both parts. School answer: mix, get."
+        "say": "Zero conditional describes general truths using present simple in both clauses."
       }
     }
   ],
   "later": {
-    "ask": "If I ______ (study), I ______ (pass) the test.",
+    "ask": "If I ___, I ___ the test. — Choose the first conditional for a possible future result.",
     "answer": [
       [
         "study / will pass",
-        "A possible future result uses type 1: if + present simple, will + verb. School answer."
+        "First conditional uses if + present simple and will + base verb."
       ]
     ],
-    "source": "Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "source": "Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
     "choices": {
       "a": "study / pass",
       "b": "study / will pass",

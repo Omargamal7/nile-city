@@ -205,7 +205,7 @@
         "c": "colors"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "School answer: sings and wings.",
       "then": {
         "do": "show",
         "say": "School answer: sings and wings."
@@ -233,7 +233,7 @@
         "c": "small"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "School answer: sky and by.",
       "then": {
         "do": "show",
         "say": "School answer: sky and by."
@@ -241,11 +241,11 @@
     }
   ],
   "later": {
-    "ask": "The rhyming scheme of \"All Things Bright and Beautiful\" is regular.",
+    "ask": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular.",
     "answer": [
       [
         "False",
-        "The school answer circles \"The rhyming scheme isn't regular.\""
+        "The school model marks the scheme irregular. Compare the rhyme pattern across verses; the school treats it as changing."
       ]
     ],
     "source": "Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",

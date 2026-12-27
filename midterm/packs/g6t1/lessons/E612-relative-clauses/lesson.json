@@ -120,7 +120,7 @@
         "c": "who"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Whose replaces a possessive (her car). School answer.",
       "then": {
         "do": "show",
         "say": "Whose replaces a possessive (her car). School answer."
@@ -148,7 +148,7 @@
         "c": "when"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "A café is a place, so where. School answer.",
       "then": {
         "do": "show",
         "say": "A café is a place, so where. School answer."
@@ -178,7 +178,9 @@
       "items": [
         "g6t1-en-p1-e612-1",
         "g6t1-en-p1-e612-2",
-        "g6t1-en-p1-e612-3"
+        "g6t1-en-p1-e612-3",
+        "g6t1-en-p1-e612-review1",
+        "g6t1-en-p1-e612-review2"
       ],
       "label": "Paper 1 · Relative clauses"
     }

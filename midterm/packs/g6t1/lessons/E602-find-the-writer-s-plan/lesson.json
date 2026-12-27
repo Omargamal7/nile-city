@@ -147,7 +147,7 @@
         "selected": 0,
         "heading": "Find the writer's plan"
       },
-      "ask": "How is the passage about Mary McLeod Bethune organized?",
+      "ask": "Bethune was born in 1875, attended school, then opened her own school in Florida. By 1923 it had become a college. — How is the passage about Mary McLeod Bethune organized?",
       "choices": {
         "a": "problem and solution",
         "b": "cause and effect",
@@ -155,7 +155,7 @@
         "d": "compare and contrast"
       },
       "right": "c",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The school answer is chronological order: her life is told in time order.",
       "then": {
         "do": "show",
         "say": "The school answer is chronological order: her life is told in time order."
@@ -176,7 +176,7 @@
         "selected": 0,
         "heading": "Find the writer's plan"
       },
-      "ask": "How does the author feel about Mary McLeod Bethune?",
+      "ask": "The passage calls Bethune a successful educator and among the most prominent leaders of her time. — How does the author feel about Mary McLeod Bethune?",
       "choices": {
         "a": "Bethune's work was not important.",
         "b": "Bethune is an inspiring leader.",
@@ -184,7 +184,7 @@
         "d": "He is unsure whether Bethune made a difference."
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "This is the school answer.",
       "then": {
         "do": "show",
         "say": "This is the school answer."
@@ -214,7 +214,9 @@
         "g6t1-en-p1-e602-1",
         "g6t1-en-p1-e602-2",
         "g6t1-en-p1-e602-3",
-        "g6t1-en-p1-e602-extra4"
+        "g6t1-en-p1-e602-extra4",
+        "g6t1-en-p1-e602-review1",
+        "g6t1-en-p1-e602-review2"
       ],
       "label": "Paper 1 · Find the writer's plan"
     }

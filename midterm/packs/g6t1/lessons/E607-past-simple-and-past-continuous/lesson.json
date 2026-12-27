@@ -113,7 +113,7 @@
         "selected": 0,
         "heading": "Past simple and past continuous"
       },
-      "ask": "They ______ dinner when the phone rang.",
+      "ask": "They ___ dinner when the phone rang. — Choose past continuous: dinner was already in progress when the phone rang.",
       "choices": {
         "a": "had",
         "b": "were having",
@@ -121,10 +121,10 @@
         "d": "are having"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "The dinner was already in progress; were having is the past continuous.",
       "then": {
         "do": "show",
-        "say": "A long past action interrupted by a short one uses the past continuous. School answer: were having."
+        "say": "The dinner was already in progress; were having is the past continuous."
       }
     },
     {
@@ -149,7 +149,7 @@
         "c": "have played"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Yesterday is a finished time, so use the past simple.",
       "then": {
         "do": "show",
         "say": "Yesterday is a finished time, so use the past simple."

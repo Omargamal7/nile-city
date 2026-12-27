@@ -121,7 +121,7 @@
         "d": "show appreciation"
       },
       "right": "b",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Exclusion is feeling left out. School answer.",
       "then": {
         "do": "show",
         "say": "Exclusion is feeling left out. School answer."
@@ -150,7 +150,7 @@
         "d": "feel valued"
       },
       "right": "a",
-      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "wrong": "Strengthen bonds means to make relationships closer. School answer.",
       "then": {
         "do": "show",
         "say": "Strengthen bonds means to make relationships closer. School answer."
@@ -182,7 +182,12 @@
         "g6t1-en-p2-e620-2",
         "g6t1-en-p2-e620-3",
         "g6t1-en-p2-e620-4",
-        "g6t1-en-p2-e620-5"
+        "g6t1-en-p2-e620-5",
+        "g6t1-en-p2-e620-review1",
+        "g6t1-en-p2-e620-review2",
+        "g6t1-en-p2-e620-review3",
+        "g6t1-en-p2-e620-review4",
+        "g6t1-en-p2-e620-review5"
       ],
       "label": "Paper 2 · Birthday vocabulary"
     }

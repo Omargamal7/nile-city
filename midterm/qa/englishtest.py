@@ -83,6 +83,7 @@ with sync_playwright() as pw:
   assert p.locator('#pS-en').count()==1
   assert {p.locator('#pEn-0').inner_text(),p.locator('#pEn-1').inner_text()}=={'Paper 1','Paper 2'}
   for k,v in sorted(data.items()):
+   if os.getenv('ENGLISH_LESSONS') and k not in os.environ['ENGLISH_LESSONS'].split():continue
    assert v['later']['right'] in v['later']['choices']
    assert v.get('games'),k
    p.set_viewport_size({'width':390,'height':664})
@@ -91,10 +92,12 @@ with sync_playwright() as pw:
     health(p,errors,k)
     for j,g in enumerate(v['games']):
      if j:p.evaluate("(k)=>lessonStart(k,'door')",k)
+     want=p.evaluate('([k,j])=>lessonRound(lessons[k].games[j])',[k,j])
+     assert len(want)==min(8,len(g['items'])) and set(want)<=set(g['items']),(k,want,g['items'])
      p.locator('.pkMenu button').nth(j).click();f=frame(p)
      until(f,'!!club.probe.id')
-     assert f.evaluate('club.part.items')==g['items'],k
-     check_taps(f,k);play_questions(f,g['items'],wrong=wrong)
+     assert f.evaluate('club.part.items')==want,k
+     check_taps(f,k);play_questions(f,want,wrong=wrong)
      f.locator('.cbSchool').click()
      until(p,'lessonData('+json.dumps(k)+').at==="menu"')
      assert p.evaluate('([k,j])=>!!lessonData(k).played?.[j]',[k,j])

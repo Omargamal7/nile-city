@@ -25,8 +25,8 @@
       "id": "g6t1-en-p1-e605-1",
       "tier": 1,
       "type": "mcq",
-      "prompt": "My uncle ______ us every summer during the school vacation.",
-      "promptEn": "My uncle ______ us every summer during the school vacation.",
+      "prompt": "Choose the present simple for a habit that still happens.",
+      "promptEn": "Choose the present simple for a habit that still happens.",
       "options": [
         "visits",
         "is visiting",
@@ -34,16 +34,16 @@
         "has visited"
       ],
       "answer": 0,
-      "hint": "\"Every summer\" is a habit, so present simple with s for a singular subject (worked out from the booklet rule; the sheet's answers are not posted yet).",
-      "sourceLabel": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 1, PDF page 1; Grammar and Sentence Structure booklet · p. 10, PDF page 14 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "book",
+      "hint": "The recurring habit now uses present simple; uncle is singular, so visits.",
+      "sourceLabel": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 1, PDF page 1; Grammar and Sentence Structure booklet · p. 10, PDF page 14 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E605",
       "visual": {
         "mode": "edit",
-        "context": "My uncle ______ us every summer during the school vacation.",
-        "prefix": "My uncle ",
-        "suffix": " us every summer during the school vacation."
+        "context": "The family tradition continues every year. He ___ us every summer during school vacation.",
+        "prefix": "The family tradition continues every year. He ",
+        "suffix": " us every summer during school vacation."
       }
     },
     {
@@ -72,23 +72,23 @@
       "id": "g6t1-en-p1-e605-3",
       "tier": 3,
       "type": "mcq",
-      "prompt": "Choose the correct negative: He ___ play on Fridays.",
-      "promptEn": "Choose the correct negative: He ___ play on Fridays.",
+      "prompt": "Choose the present simple negative for a current habit.",
+      "promptEn": "Choose the present simple negative for a current habit.",
       "options": [
         "do not",
         "did not",
         "does not"
       ],
       "answer": 2,
-      "hint": "With he/she/it, use does not + base verb.",
-      "sourceLabel": "Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "hint": "Current habit: he takes does not plus the base verb.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer) · original derived practice adapted from source (not school-key transcript)",
       "answerBasis": "derived",
       "paper": 1,
       "lesson": "E605",
       "visual": {
         "mode": "edit",
-        "context": "Choose the correct negative: He ___ play on Fridays.",
-        "prefix": "Choose the correct negative: He ",
+        "context": "These days, he ___ play on Fridays.",
+        "prefix": "These days, he ",
         "suffix": " play on Fridays."
       }
     },
@@ -164,8 +164,8 @@
       "id": "g6t1-en-p1-e607-1",
       "tier": 1,
       "type": "mcq",
-      "prompt": "They ______ dinner when the phone rang.",
-      "promptEn": "They ______ dinner when the phone rang.",
+      "prompt": "Choose past continuous: dinner was already in progress when the phone rang.",
+      "promptEn": "Choose past continuous: dinner was already in progress when the phone rang.",
       "options": [
         "had",
         "were having",
@@ -173,14 +173,14 @@
         "are having"
       ],
       "answer": 1,
-      "hint": "A long past action interrupted by a short one uses the past continuous. School answer: were having.",
-      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 20, PDF page 24 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "school",
+      "hint": "The dinner was already in progress; were having is the past continuous.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 20, PDF page 24 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E607",
       "visual": {
         "mode": "edit",
-        "context": "They ______ dinner when the phone rang.",
+        "context": "They ___ dinner when the phone rang.",
         "prefix": "They ",
         "suffix": " dinner when the phone rang."
       }
@@ -237,47 +237,49 @@
       "id": "g6t1-en-p1-e608-1",
       "tier": 1,
       "type": "tf",
-      "prompt": "\"My grandparents have lived in the same house ___ 1995.\" The missing word is since.",
-      "promptEn": "\"My grandparents have lived in the same house ___ 1995.\" The missing word is since.",
+      "prompt": "Choose the missing time word.",
+      "promptEn": "Choose the missing time word.",
       "options": [
-        "True",
-        "False"
+        "since",
+        "for",
+        "yet",
+        "already"
       ],
       "answer": 0,
-      "hint": "1995 is a starting point, so since. School answer.",
-      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 48, PDF page 52 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "school",
+      "hint": "1995 is a starting point, so since.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 48, PDF page 52 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E608",
       "visual": {
         "mode": "edit",
-        "context": "\"My grandparents have lived in the same house ___ 1995.\" The missing word is since.",
-        "prefix": "\"My grandparents have lived in the same house ",
-        "suffix": " 1995.\" The missing word is since."
+        "context": "My grandparents have lived in the same house ___ 1995.",
+        "prefix": "My grandparents have lived in the same house ",
+        "suffix": " 1995."
       }
     },
     {
       "id": "g6t1-en-p1-e608-2",
       "tier": 2,
       "type": "mcq",
-      "prompt": "Sarah ______ the invitation yet.",
-      "promptEn": "Sarah ______ the invitation yet.",
+      "prompt": "Choose the present perfect negative used in the school grammar rule.",
+      "promptEn": "Choose the present perfect negative used in the school grammar rule.",
       "options": [
-        "didn't send",
-        "hasn't sent",
-        "doesn't send",
-        "isn't sending"
+        "did not send",
+        "has not sent",
+        "does not send",
+        "is not sending"
       ],
       "answer": 1,
-      "hint": "Yet in a negative sentence goes with the present perfect. School answer: hasn't sent.",
-      "sourceLabel": "Present Perfect and Relative Pronouns sheet, school model answers · p. 3, PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "school",
+      "hint": "The present perfect negative is has not plus the past participle sent.",
+      "sourceLabel": "Present Perfect and Relative Pronouns sheet, school model answers · p. 3, PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E608",
       "visual": {
         "mode": "edit",
-        "context": "Sarah ______ the invitation yet.",
-        "prefix": "Sarah ",
+        "context": "She ___ the invitation yet.",
+        "prefix": "She ",
         "suffix": " the invitation yet."
       }
     },
@@ -285,8 +287,8 @@
       "id": "g6t1-en-p1-e608-3",
       "tier": 3,
       "type": "mcq",
-      "prompt": "______ you ever ______ a horse?",
-      "promptEn": "______ you ever ______ a horse?",
+      "prompt": "Choose the present perfect form for a life-experience question.",
+      "promptEn": "Choose the present perfect form for a life-experience question.",
       "options": [
         "Did / ride",
         "Are / riding",
@@ -294,45 +296,47 @@
         "Do / ride"
       ],
       "answer": 2,
-      "hint": "Ever goes with the present perfect: have + past participle (worked out from the booklet rule; the sheet's answers are not posted yet).",
-      "sourceLabel": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 2, PDF page 2; Grammar and Sentence Structure booklet · p. 49, PDF page 53 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "book",
+      "hint": "Have and the past participle ridden form the present perfect.",
+      "sourceLabel": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 2, PDF page 2; Grammar and Sentence Structure booklet · p. 49, PDF page 53 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E608",
       "visual": {
         "mode": "edit",
-        "context": "______ you ever ______ a horse?"
+        "context": "___ you ever ___ a horse?"
       }
     },
     {
       "id": "g6t1-en-p1-e609-1",
       "tier": 1,
       "type": "tf",
-      "prompt": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
-      "promptEn": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
+      "prompt": "Choose the school’s future form for a prediction based on visible evidence.",
+      "promptEn": "Choose the school’s future form for a prediction based on visible evidence.",
       "options": [
-        "True",
-        "False"
+        "is going to",
+        "was going to",
+        "has",
+        "is"
       ],
       "answer": 0,
-      "hint": "A prediction from evidence (the clouds) uses be going to. School answer.",
-      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 31, PDF page 35 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "school",
+      "hint": "The clouds are visible evidence, so the school rule uses be going to.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 31, PDF page 35 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E609",
       "visual": {
         "mode": "edit",
-        "context": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
-        "prefix": "\"Look at those clouds! It ",
-        "suffix": " rain soon.\" The school answer is \"is going to\"."
+        "context": "Look at those clouds! It ___ rain soon.",
+        "prefix": "Look at those clouds! It ",
+        "suffix": " rain soon."
       }
     },
     {
       "id": "g6t1-en-p1-e609-2",
       "tier": 2,
       "type": "mcq",
-      "prompt": "If you ______ (mix) red and blue, you ______ (get) purple.",
-      "promptEn": "If you ______ (mix) red and blue, you ______ (get) purple.",
+      "prompt": "Choose the zero conditional for a general fact.",
+      "promptEn": "Choose the zero conditional for a general fact.",
       "options": [
         "mix / get",
         "mixed / got",
@@ -340,22 +344,22 @@
         "will mix / get"
       ],
       "answer": 0,
-      "hint": "A scientific fact uses type 0: present simple in both parts. School answer: mix, get.",
-      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 26, PDF page 30 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "school",
+      "hint": "Zero conditional describes general truths using present simple in both clauses.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 26, PDF page 30 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E609",
       "visual": {
         "mode": "edit",
-        "context": "If you ______ (mix) red and blue, you ______ (get) purple."
+        "context": "If you ___ red and blue, you ___ purple."
       }
     },
     {
       "id": "g6t1-en-p1-e609-3",
       "tier": 3,
       "type": "mcq",
-      "prompt": "If I ______ (study), I ______ (pass) the test.",
-      "promptEn": "If I ______ (study), I ______ (pass) the test.",
+      "prompt": "Choose the first conditional for a possible future result.",
+      "promptEn": "Choose the first conditional for a possible future result.",
       "options": [
         "study / pass",
         "study / will pass",
@@ -363,14 +367,14 @@
         "will study / pass"
       ],
       "answer": 1,
-      "hint": "A possible future result uses type 1: if + present simple, will + verb. School answer.",
-      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "school",
+      "hint": "First conditional uses if + present simple and will + base verb.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E609",
       "visual": {
         "mode": "edit",
-        "context": "If I ______ (study), I ______ (pass) the test."
+        "context": "If I ___, I ___ the test."
       }
     },
     {
@@ -605,8 +609,8 @@
       "id": "g6t1-en-p1-e613-1",
       "tier": 1,
       "type": "mcq",
-      "prompt": "How many paragraphs does an argumentative essay have?",
-      "promptEn": "How many paragraphs does an argumentative essay have?",
+      "prompt": "How many paragraphs are required by the school’s balanced essay format?",
+      "promptEn": "How many paragraphs are required by the school’s balanced essay format?",
       "options": [
         "three",
         "four",
@@ -614,13 +618,13 @@
       ],
       "answer": 1,
       "hint": "The booklet says argumentative essays are organized into four paragraphs.",
-      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "book",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E613",
       "visual": {
         "mode": "argument",
-        "context": "How many paragraphs does an argumentative essay have?"
+        "context": "How many paragraphs are required by the school’s balanced essay format?"
       }
     },
     {
@@ -649,42 +653,42 @@
       "id": "g6t1-en-p1-e613-3",
       "tier": 3,
       "type": "tf",
-      "prompt": "An argumentative essay should have 200 to 250 words.",
-      "promptEn": "An argumentative essay should have 200 to 250 words.",
+      "prompt": "In the school’s balanced-essay format, the target is 200 to 250 words.",
+      "promptEn": "In the school’s balanced-essay format, the target is 200 to 250 words.",
       "options": [
         "True",
         "False"
       ],
       "answer": 0,
       "hint": "The booklet gives a word count of 200-250 words.",
-      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "book",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E613",
       "visual": {
         "mode": "argument",
-        "context": "An argumentative essay should have 200 to 250 words."
+        "context": "In the school’s balanced-essay format, the target is 200 to 250 words."
       }
     },
     {
       "id": "g6t1-en-p1-e613-4",
       "tier": 1,
       "type": "tf",
-      "prompt": "In an argumentative essay, the writer presents the facts neutrally, without taking sides.",
-      "promptEn": "In an argumentative essay, the writer presents the facts neutrally, without taking sides.",
+      "prompt": "In the school’s balanced pros-and-cons essay, the writer presents facts neutrally without taking a side.",
+      "promptEn": "In the school’s balanced pros-and-cons essay, the writer presents facts neutrally without taking a side.",
       "options": [
         "True",
         "False"
       ],
       "answer": 0,
       "hint": "The booklet says the facts are presented neutrally without taking sides.",
-      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-      "answerBasis": "book",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+      "answerBasis": "derived",
       "paper": 1,
       "lesson": "E613",
       "visual": {
         "mode": "argument",
-        "context": "In an argumentative essay, the writer presents the facts neutrally, without taking sides."
+        "context": "In the school’s balanced pros-and-cons essay, the writer presents facts neutrally without taking a side."
       }
     },
     {
@@ -1236,6 +1240,527 @@
         "mode": "argument",
         "context": "Your balanced essay has considered the benefits and drawbacks of sports during the school year."
       }
+    },
+    {
+      "id": "g6t1-en-p1-e611-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which is a compound-complex sentence?",
+      "promptEn": "Which is a compound-complex sentence?",
+      "options": [
+        "Although it rained, we played, and our friends watched.",
+        "We played outside.",
+        "When it rained, we went home."
+      ],
+      "answer": 0,
+      "hint": "Although it rained is dependent; we played and our friends watched are independent.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 3, PDF page 7; Parts of Speech and Compound Sentences sheet, school model answers · p. 1, PDF page 1; Parts of Speech and Compound Sentences sheet, school model answers · p. 2, PDF page 2 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf; R04-parts-of-speech-compound-answers.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E611",
+      "visual": {
+        "mode": "edit",
+        "context": "Look for two independent clauses and one dependent clause."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e611-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose a correct fix for this comma splice.",
+      "promptEn": "Choose a correct fix for this comma splice.",
+      "options": [
+        "The bus was late, so we waited quietly.",
+        "The bus, was late we waited quietly.",
+        "The bus was late we, waited quietly."
+      ],
+      "answer": 0,
+      "hint": "Two complete thoughts need a conjunction after the comma, or separate sentences.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 3, PDF page 7; Parts of Speech and Compound Sentences sheet, school model answers · p. 1, PDF page 1; Parts of Speech and Compound Sentences sheet, school model answers · p. 2, PDF page 2 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf; R04-parts-of-speech-compound-answers.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E611",
+      "visual": {
+        "mode": "edit",
+        "context": "The bus was late, we waited quietly."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e612-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Join the sentences with a relative pronoun.",
+      "promptEn": "Join the sentences with a relative pronoun.",
+      "options": [
+        "The singer whose sister plays the piano won an award.",
+        "The singer who sister plays piano won an award.",
+        "The singer which sister plays piano won an award."
+      ],
+      "answer": 0,
+      "hint": "Whose replaces her and introduces possession.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 61, PDF page 65; Grammar booklet, school model answers (all first term) · p. 61, PDF page 65 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E612",
+      "visual": {
+        "mode": "edit",
+        "context": "The singer won an award. Her sister plays the piano."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e612-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Join the sentences with a relative pronoun.",
+      "promptEn": "Join the sentences with a relative pronoun.",
+      "options": [
+        "The robot where carries boxes is new.",
+        "The robot which carries boxes is new.",
+        "The robot whose carries boxes is new."
+      ],
+      "answer": 1,
+      "hint": "Which is appropriate for things; the clause describes the robot.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 61, PDF page 65; Grammar booklet, school model answers (all first term) · p. 61, PDF page 65 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E612",
+      "visual": {
+        "mode": "edit",
+        "context": "The robot is new. It carries boxes."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "boost",
+        "reduce",
+        "create memories"
+      ],
+      "answer": 1,
+      "hint": "reduce: make smaller or lower.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "Walking to school can ___ the cost of travel.",
+        "prefix": "Walking to school can ",
+        "suffix": " the cost of travel."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "opponent",
+        "memory",
+        "expense"
+      ],
+      "answer": 2,
+      "hint": "expense: money needed for something.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "Buying sports equipment can be a large ___ for a family.",
+        "prefix": "Buying sports equipment can be a large ",
+        "suffix": " for a family."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-review3",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "time-consuming",
+        "cheerful",
+        "effortless"
+      ],
+      "answer": 0,
+      "hint": "time-consuming: taking a lot of time.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "Training for hours every day can be ___ for pupils.",
+        "prefix": "Training for hours every day can be ",
+        "suffix": " for pupils."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-review4",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "excitement",
+        "physical exhaustion",
+        "pressure to impress"
+      ],
+      "answer": 1,
+      "hint": "physical exhaustion: extreme bodily tiredness.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "After a long race, the runner felt ___ and needed rest.",
+        "prefix": "After a long race, the runner felt ",
+        "suffix": " and needed rest."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-review5",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "count your blessings",
+        "unwind",
+        "give it your all"
+      ],
+      "answer": 2,
+      "hint": "give it your all: try as hard as you can.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "The coach said, “Keep trying and ___ during the final match.”",
+        "prefix": "The coach said, “Keep trying and ",
+        "suffix": " during the final match.”"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-review6",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "pushing herself too hard",
+        "taking a rest",
+        "drinking water"
+      ],
+      "answer": 0,
+      "hint": "push oneself too hard: do more than your body or mind can safely handle.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "An athlete should avoid ___ without rest.",
+        "prefix": "An athlete should avoid ",
+        "suffix": " without rest."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "encouragement",
+        "gratitude",
+        "pressure to impress"
+      ],
+      "answer": 2,
+      "hint": "pressure to impress: stress from wanting others to think highly of you.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "Buying costly decorations to please guests may create ___ for the host.",
+        "prefix": "Buying costly decorations to please guests may create ",
+        "suffix": " for the host."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "create memories",
+        "reduce expenses",
+        "disagree"
+      ],
+      "answer": 0,
+      "hint": "create memories: do things that will be remembered.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "A family celebration can help everyone ___ to treasure later.",
+        "prefix": "A family celebration can help everyone ",
+        "suffix": " to treasure later."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-review3",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "feel excluded",
+        "show appreciation",
+        "give it your all"
+      ],
+      "answer": 1,
+      "hint": "show appreciation: express thanks for someone’s help.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "Writing a thank-you note is a good way to ___ for a gift.",
+        "prefix": "Writing a thank-you note is a good way to ",
+        "suffix": " for a gift."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-review4",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "had no reason to thank her",
+        "wanted to complain",
+        "owed her a debt of gratitude"
+      ],
+      "answer": 2,
+      "hint": "owe someone a debt of gratitude: feel very grateful for their help.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "After my friend helped me, I felt I ___ for all the support.",
+        "prefix": "After my friend helped me, I felt I ",
+        "suffix": " for all the support."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-review5",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "a pain in the neck",
+        "a delight",
+        "a vital role"
+      ],
+      "answer": 0,
+      "hint": "a pain in the neck: something or someone very annoying.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "A computer that freezes every minute is ___ when I need to work.",
+        "prefix": "A computer that freezes every minute is ",
+        "suffix": " when I need to work."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-review1",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "addiction",
+        "advantage",
+        "expense"
+      ],
+      "answer": 0,
+      "hint": "addiction: strong dependence on a habit that is hard to stop.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "When someone cannot stop gaming even when it harms daily life, it may be an ___ rather than a hobby.",
+        "prefix": "When someone cannot stop gaming even when it harms daily life, it may be an ",
+        "suffix": " rather than a hobby."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-review2",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "creativity",
+        "aggression",
+        "moderation"
+      ],
+      "answer": 1,
+      "hint": "aggression: hostile or violent behaviour.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "Shouting threats at other players is a form of ___ rather than friendly play.",
+        "prefix": "Shouting threats at other players is a form of ",
+        "suffix": " rather than friendly play."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-review3",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "exclusion",
+        "exhaustion",
+        "problem-solving skills"
+      ],
+      "answer": 2,
+      "hint": "problem-solving skills: ability to find solutions to difficult situations.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "Puzzle games can improve ___ by making players find solutions.",
+        "prefix": "Puzzle games can improve ",
+        "suffix": " by making players find solutions."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-review4",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "develop quick thinking",
+        "create memories",
+        "count blessings"
+      ],
+      "answer": 0,
+      "hint": "develop quick thinking: improve the ability to make fast decisions.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "A game requiring rapid choices can help players ___ without guessing randomly.",
+        "prefix": "A game requiring rapid choices can help players ",
+        "suffix": " without guessing randomly."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-review5",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "reduce creativity",
+        "enhance hand-eye coordination",
+        "show appreciation"
+      ],
+      "answer": 1,
+      "hint": "enhance hand-eye coordination: improve using hands and eyes together.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "Moving a controller in response to visual targets can ___ with practice.",
+        "prefix": "Moving a controller in response to visual targets can ",
+        "suffix": " with practice."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-review6",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "cause exhaustion",
+        "reduce ideas",
+        "encourage creativity"
+      ],
+      "answer": 2,
+      "hint": "encourage creativity: inspire imaginative and original thinking.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "A building game can ___ by allowing players to design original houses.",
+        "prefix": "A building game can ",
+        "suffix": " by allowing players to design original houses."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-review7",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the word or expression that fits.",
+      "promptEn": "Choose the word or expression that fits.",
+      "options": [
+        "a great way to unwind",
+        "a pain in the neck",
+        "an expense"
+      ],
+      "answer": 0,
+      "hint": "a great way to unwind: a good way to relax and relieve stress.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · original derived practice (not school-key transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "After finishing homework, listening to calm music can be ___ for a few minutes.",
+        "prefix": "After finishing homework, listening to calm music can be ",
+        "suffix": " for a few minutes."
+      }
     }
-  ]
+  ],
+  "grade": 6
 }
