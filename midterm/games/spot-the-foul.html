@@ -2513,7 +2513,7 @@
         updateScoreboard();
         startShotClock();
         const all=[...el.optionsGrid.children];
-        club.ask(item.id,{right:all.filter((b,i)=>state.renderedOptions[i].origIdx===item.answer),wrong:all.filter((b,i)=>state.renderedOptions[i].origIdx!==item.answer),see:[document.querySelector(".court-viewport"),el.qPrompt,...(state.showTrans?[el.qPromptEn]:[])]});
+        club.ask(item.id,{readChoices:all,right:all.filter((b,i)=>state.renderedOptions[i].origIdx===item.answer),wrong:all.filter((b,i)=>state.renderedOptions[i].origIdx!==item.answer),see:[document.querySelector(".court-viewport"),el.qPrompt,...(state.showTrans?[el.qPromptEn]:[])]});
       }
 
       function unlockBadge(badgeId) {
