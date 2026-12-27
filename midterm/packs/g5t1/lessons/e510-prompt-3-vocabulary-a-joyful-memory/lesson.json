@@ -11,41 +11,28 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-vocab-world",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-vocab-world",
     "set": {
-      "cards": [
-        [
-          "sunlight danced on the grass",
-          "light moved gently across the ground"
-        ],
-        [
-          "laughter echoed in the air",
-          "happy laughing sounds carried around"
-        ]
-      ],
-      "given": 2
+      "title": "sunlight danced on the grass",
+      "tag": "Gentle moving light",
+      "illustration": "sunlight",
+      "fx": "shift"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Prompt 3 vocabulary: a joyful memory"
-          ],
-          [
-            "Discover",
-            "light moved gently across the ground"
-          ]
-        ],
-        "given": 1
+        "title": "",
+        "tag": "Gentle moving light",
+        "illustration": "sunlight",
+        "fx": "shift",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “sunlight danced on the grass”?",
       "choices": {
         "g0": "light moved gently across the ground",
@@ -56,96 +43,100 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "sunlight danced on the grass",
-            "light moved gently across the ground"
-          ]
-        ],
-        "given": 0
+        "title": "sunlight danced on the grass",
+        "tag": "Gentle moving light",
+        "illustration": "sunlight",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "sunlight danced on the grass means light moved gently across the ground."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "sunlight danced on the grass means light moved gently across the ground. Sunlight seems to dance as it moves over the grass."
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "laughter echoed in the air",
-            "happy laughing sounds carried around"
-          ]
-        ],
-        "given": 0
+        "title": "laughter echoed in the air",
+        "tag": "Laughter carries around",
+        "illustration": "laugh",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "laughter echoed in the air means happy laughing sounds carried around."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "laughter echoed in the air means happy laughing sounds carried around. The happy sounds spread through the air."
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "green trees swayed slowly",
-            "trees moved gently in the breeze"
-          ]
-        ],
-        "given": 0
+        "title": "green trees swayed slowly",
+        "tag": "Moves with the breeze",
+        "illustration": "sway",
+        "fx": "sway"
       },
-      "do": "reveal",
-      "say": "green trees swayed slowly means trees moved gently in the breeze."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "green trees swayed slowly means trees moved gently in the breeze. The trees bend gently as the wind blows."
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "walking down memory lane",
-            "remembering good times in the past"
-          ]
-        ],
-        "given": 0
+        "title": "walking down memory lane",
+        "tag": "Remember good times",
+        "illustration": "memory",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "walking down memory lane means remembering good times in the past."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "walking down memory lane means remembering good times in the past. It is an idiom for looking back at enjoyable memories."
     },
     {
       "name": "show5",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "grinning from ear to ear",
-            "smiling widely with joy"
-          ]
-        ],
-        "given": 0
+        "title": "grinning from ear to ear",
+        "tag": "Very wide smile",
+        "illustration": "grin",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "grinning from ear to ear means smiling widely with joy."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "grinning from ear to ear means smiling widely with joy. A broad smile shows great joy."
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "As clouds passed slowly, ___ in the garden."
-          ],
-          [
-            "Answer",
-            "sunlight danced on the grass"
-          ]
-        ],
-        "given": 1
+        "title": "sunlight danced on the grass",
+        "tag": "Gentle moving light",
+        "illustration": "sunlight",
+        "fx": "shift",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "As clouds passed slowly, ___ in the garden. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "sunlight danced on the grass",
@@ -155,27 +146,21 @@
       "right": "o0",
       "wrong": "sunlight danced on the grass: light moved gently across the ground.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "sunlight danced on the grass: light moved gently across the ground."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The children were playing, and ___ around the field."
-          ],
-          [
-            "Answer",
-            "laughter echoed in the air"
-          ]
-        ],
-        "given": 1
+        "title": "laughter echoed in the air",
+        "tag": "Laughter carries around",
+        "illustration": "laugh",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The children were playing, and ___ around the field. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "deafening engines",
@@ -185,7 +170,7 @@
       "right": "o1",
       "wrong": "laughter echoed in the air: happy laughing sounds carried around.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "laughter echoed in the air: happy laughing sounds carried around."
       }
     }

@@ -11,41 +11,28 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-vocab-world",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-vocab-world",
     "set": {
-      "cards": [
-        [
-          "dull",
-          "boring or lacking colour"
-        ],
-        [
-          "determined",
-          "not giving up on a goal"
-        ]
-      ],
-      "given": 2
+      "title": "dull",
+      "tag": "Lacking colour",
+      "illustration": "dull",
+      "fx": "pulse"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Prompt 1 vocabulary: describing change"
-          ],
-          [
-            "Discover",
-            "boring or lacking colour"
-          ]
-        ],
-        "given": 1
+        "title": "",
+        "tag": "Lacking colour",
+        "illustration": "dull",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “dull”?",
       "choices": {
         "g0": "boring or lacking colour",
@@ -56,96 +43,100 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "dull",
-            "boring or lacking colour"
-          ]
-        ],
-        "given": 0
+        "title": "dull",
+        "tag": "Lacking colour",
+        "illustration": "dull",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "dull means boring or lacking colour."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "dull means boring or lacking colour. Compare the same park before and after its colour fades."
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "determined",
-            "not giving up on a goal"
-          ]
-        ],
-        "given": 0
+        "title": "determined",
+        "tag": "Not giving up",
+        "illustration": "determined",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "determined means not giving up on a goal."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "determined means not giving up on a goal. The person keeps going past an obstacle toward a goal."
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "beaming",
-            "smiling brightly with joy"
-          ]
-        ],
-        "given": 0
+        "title": "beaming",
+        "tag": "Smiling brightly",
+        "illustration": "beaming",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "beaming means smiling brightly with joy."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "beaming means smiling brightly with joy. Joy shows on the face."
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "vibrant",
-            "full of life, energy and colour"
-          ]
-        ],
-        "given": 0
+        "title": "vibrant",
+        "tag": "Full of colour and life",
+        "illustration": "vibrant",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "vibrant means full of life, energy and colour."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "vibrant means full of life, energy and colour. The same dull park becomes colourful and lively."
     },
     {
       "name": "show5",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "chaos",
-            "complete mess or confusion"
-          ]
-        ],
-        "given": 0
+        "title": "chaos",
+        "tag": "Complete confusion",
+        "illustration": "chaos",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "chaos means complete mess or confusion."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "chaos means complete mess or confusion. The orderly cars turn into a crowded mess."
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The empty, grey playground looked ___ before we painted it."
-          ],
-          [
-            "Answer",
-            "dull"
-          ]
-        ],
-        "given": 1
+        "title": "dull",
+        "tag": "Lacking colour",
+        "illustration": "dull",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The empty, grey playground looked ___ before we painted it. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "dull",
@@ -155,27 +146,21 @@
       "right": "o0",
       "wrong": "dull: boring or lacking colour.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "dull: boring or lacking colour."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Even when the work was tiring, she remained ___ to finish."
-          ],
-          [
-            "Answer",
-            "determined"
-          ]
-        ],
-        "given": 1
+        "title": "determined",
+        "tag": "Not giving up",
+        "illustration": "determined",
+        "fx": "shift",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Even when the work was tiring, she remained ___ to finish. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "gloomy",
@@ -185,7 +170,7 @@
       "right": "o1",
       "wrong": "determined: not giving up on a goal.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "determined: not giving up on a goal."
       }
     }
