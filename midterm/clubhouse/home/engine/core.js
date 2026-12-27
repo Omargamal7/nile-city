@@ -159,6 +159,21 @@
       }
     }
 
+    // Leisure seating reserves an entry corridor, not just a decoration footprint.
+    // Existing saves are validated structurally; the placement UI prevents new blockages.
+    if(!world.skipAvatarClearance){
+      const oldItems=world.state.items||[],id=existing?existing.instanceId:'__placement_preview__';
+      const items=[...oldItems.filter(i=>i.instanceId!==id),{instanceId:id,typeId,x:request.x,z:request.z,r}];
+      const trial={...world,state:{...world.state,items}};
+      for(const i of items){
+        const access=world.catalog[i.typeId]?.access;
+        if(!access)continue;
+        const stand=itemLocalToWorld(i,access),seat=itemLocalToWorld(i,{x:0,z:0});
+        if(!canOccupy(stand.x,stand.z,trial,{radius:DEFAULT_RADIUS})||
+           !segmentClear(stand,seat,trial,{radius:DEFAULT_RADIUS,ignoreInstanceId:i.instanceId}))
+          return {...result,reason:'seat-access',placement};
+      }
+    }
     return { ok: true, reason: null, placement };
   }
 

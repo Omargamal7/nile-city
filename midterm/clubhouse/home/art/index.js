@@ -6,7 +6,7 @@
   const SPECS = {
     'home-sofa': [2.0, 0.9], 'home-bed': [1.7, 2.1], 'home-table': [1.1, 0.65],
     'home-chair': [0.85, 0.85], 'home-bench': [1.6, 0.65], 'home-plant': [0.65, 0.65],
-    'home-lamp': [0.45, 0.45], 'home-shelf': [1.2, 0.45], 'home-rug': [2.1, 1.5]
+    'home-lamp': [0.45, 0.45], 'home-shelf': [1.2, 0.45], 'home-rug': [2.1, 1.5], 'home-swing':[1.65,1.65]
   };
   const PAL = {
     walnut: 0x5c3c24, darkWood: 0x3f2918, brass: 0xc99f4c, plaster: 0xefe5d3,
@@ -369,6 +369,45 @@
       interactions = [
         { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.48 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.04, facing: 0 }, durationMs: 0, loop: true }
       ];
+    } else if(typeId==='home-swing'){
+      // The frame and moving seat are independent. A single authoritative swingAngle
+      // from the engine drives both seat and avatar, so neither drifts or clips.
+      const frameMat=mkMat(THREE,tr,0x926b42,.72),capMat=mkMat(THREE,tr,0x325f63,.72);
+      const ropeMat=mkMat(THREE,tr,0xb8a07a,.9),cushionMat=mkMat(THREE,tr,0x3d8080,.88);
+      const pivotY=1.92,seatY=.46,L=pivotY-seatY;
+      const bar=(p,a,b,radius,mat,segments=10)=>{
+        const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),v=bv.clone().sub(av);
+        const m=addMesh(THREE,p,tr.g(new THREE.CylinderGeometry(radius,radius,v.length(),segments)),mat,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,0,0,0,sh,sh);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return m;
+      };
+      const half=w/2-.10,depth=d/2-.10;
+      for(const sign of [-1,1]){
+        for(const zz of [-depth,depth]){
+          bar(root,[sign*half,.055,zz],[sign*half,pivotY,0],.048,frameMat);
+          addMesh(THREE,root,bevel(THREE,tr,.14,.07,.14,.018,q),mWal,sign*half,.035,zz,0,0,0,sh,sh);
+        }
+        bar(root,[sign*half,.80,-.42],[sign*half,.80,.42],.029,frameMat);
+        addMesh(THREE,root,tr.g(new THREE.SphereGeometry(.065,8,6)),capMat,sign*half,pivotY,0,0,0,0,false,false);
+      }
+      bar(root,[-half-.05,pivotY,0],[half+.05,pivotY,0],.055,frameMat);
+      const pendulum=new THREE.Group();pendulum.position.y=pivotY;pendulum.userData.homeSwingPivot=true;root.add(pendulum);
+      for(const x of [-.27,.27]){
+        // Each suspension forks to the front and back of the seat.
+        addMesh(THREE,root,tr.g(new THREE.TorusGeometry(.044,.010,6,12)),mBrass,x,pivotY-.025,0,0,Math.PI/2,0,false,false);
+        bar(pendulum,[x,-.05,0],[x,-L+.025,.17],.014,ropeMat,7);
+        bar(pendulum,[x,-.05,0],[x,-L+.025,-.17],.014,ropeMat,7);
+      }
+      addMesh(THREE,pendulum,bevel(THREE,tr,.69,.085,.40,.02,q),mWal,0,-L-.065,0,0,0,0,sh,sh);
+      addMesh(THREE,pendulum,bevel(THREE,tr,.64,.065,.35,.025,q),cushionMat,0,-L-.032,0,0,0,0,sh,sh);
+      for(const side of [-1,1]){
+        addMesh(THREE,pendulum,bevel(THREE,tr,.032,.22,.032,.006,q),frameMat,side*.30,-L+.09,-.17,0,0,0,sh,sh);
+        addMesh(THREE,pendulum,bevel(THREE,tr,.032,.18,.032,.006,q),frameMat,side*.30,-L+.07,.16,0,0,0,sh,sh);
+        addMesh(THREE,pendulum,bevel(THREE,tr,.044,.035,.35,.008,q),mWal,side*.30,-L+.15,0,0,0,0,sh,sh);
+      }
+      addMesh(THREE,pendulum,bevel(THREE,tr,.62,.21,.055,.014,q),cushionMat,0,-L+.135,-.18,-.10,0,0,sh,sh);
+      stateFn=st=>{pendulum.rotation.x=st&&st.id==='swing'&&Number.isFinite(st.swingAngle)?clamp(st.swingAngle,-.27,.27):0};
+      interactions=[{id:'swing',approach:{x:0,z:1.30},pose:{x:0,y:seatY,z:0,facing:0},pendulum:{pivotY,length:L},durationMs:0,loop:true}];
+      batchStatic(THREE,tr,pendulum,false);
     } else if (typeId === 'home-plant') {
       for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3; addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.03, 0.28, 0.03)), mWal, Math.cos(a) * 0.16, 0.14, Math.sin(a) * 0.16, 0, -a, 0, sh, sh); }
       addMesh(THREE, root, tr.g(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0.21, 0.2), new THREE.Vector2(0.18, 0.36), new THREE.Vector2(0.2, 0.38)], 12)), mTerr, 0, 0.16, 0, 0, 0, 0, sh, sh);
@@ -520,7 +559,7 @@
         by = Math.abs(Math.sin(wp)) * 0.032; ltx = Math.sin(wp) * sw; rtx = -ltx;
         lkx = Math.max(0, -Math.cos(wp)) * 0.55; rkx = Math.max(0, Math.cos(wp)) * 0.55;
         lax = -ltx * 0.8; rax = ltx * 0.8; lfx = -0.35; rfx = -0.35; trY = Math.sin(wp) * 0.08;
-      } else if (pose === 'sit') {
+      } else if (pose === 'sit'||pose==='swing') {
         by = -0.81 * pw; trx = -0.08 * pw;
         ltx = -1.55 * pw; rtx = -1.55 * pw; lkx = 1.55 * pw; rkx = 1.55 * pw;
         lax = -0.5 * pw; rax = -0.5 * pw; lfx = -0.8 * pw; rfx = -0.8 * pw;
@@ -535,7 +574,7 @@
       } else if (pose === 'interact') {
         trx = 0.1 * pw; rax = -1.2 * pw; rfx = -0.35 * pw;
       } else { lax = br * 2; rax = -br * 2; }
-      cup.visible=pose==='tea';book.visible=pose==='read';footShadow.visible=pose!=='sit'&&pose!=='rest';
+      cup.visible=pose==='tea';book.visible=pose==='read';footShadow.visible=pose!=='sit'&&pose!=='rest'&&pose!=='swing';
       damp(body.position, 'y', by, a); damp(body.position, 'z', bz, a); damp(body.rotation, 'x', brx, a);
       damp(torso.rotation, 'x', trx, a); damp(torso.rotation, 'y', trY, a); damp(head.rotation, 'x', hrx, a);
       damp(L.th.rotation, 'x', ltx, a); damp(L.kn.rotation, 'x', lkx, a); damp(R.th.rotation, 'x', rtx, a); damp(R.kn.rotation, 'x', rkx, a);

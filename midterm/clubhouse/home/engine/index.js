@@ -905,7 +905,8 @@
       }
       if (!activeAction) return false;
       if (activeAction.phase !== 'exit') {
-        if (activeAction.seatPoint) activeAction.exitFrom = {x:avatarRoot.position.x,y:avatarRoot.position.y,z:avatarRoot.position.z};
+        if(activeAction.seatPoint)activeAction.exitFrom={x:avatarRoot.position.x,y:avatarRoot.position.y,z:avatarRoot.position.z};
+        activeAction.swingExitAngle=activeAction.swingAngle||0;
         activeAction.phase = 'exit';
         activeAction.phaseElapsed = 0;
         activeAction.exitReason = reason;
@@ -1115,10 +1116,17 @@
         if (action.phase === 'enter') {
           const t=smooth(action.phaseElapsed/ENTER_MS);
           avatarRoot.position.set(a.x+(b.x-a.x)*t,action.poseY*t,a.z+(b.z-a.z)*t);
-        } else if (action.phase === 'loop') {
-          avatarRoot.position.set(b.x,action.poseY,b.z);
-        } else if (action.phase === 'exit') {
+        } else if(action.phase==='loop'){
+          const pendulum=action.interaction?.pendulum,item=acceptedState.items.find(i=>i.instanceId===action.instanceId);
+          if(action.actionId==='swing'&&pendulum&&item){
+            const t=(action.elapsed+dt*1000)/1000,amplitude=quality.reducedMotion?0:.25*Math.min(1,t*.8);
+            const angle=amplitude*Math.sin(t*TAU/2.5);action.swingAngle=angle;
+            const pos=Core.itemLocalToWorld(item,{x:0,z:-pendulum.length*Math.sin(angle)});
+            avatarRoot.position.set(pos.x,pendulum.pivotY-pendulum.length*Math.cos(angle),pos.z);
+          }else avatarRoot.position.set(b.x,action.poseY,b.z);
+        } else if(action.phase==='exit'){
           const f=action.exitFrom||{x:b.x,y:action.poseY,z:b.z},t=smooth(action.phaseElapsed/EXIT_MS);
+          action.swingAngle=(action.swingExitAngle||0)*(1-t);
           avatarRoot.position.set(f.x+(a.x-f.x)*t,f.y*(1-t),f.z+(a.z-f.z)*t);
         }
       }
@@ -1139,7 +1147,7 @@
         return !!result.pending;
       }
       const visual = itemVisuals.get(action.instanceId);
-      if (visual && visual.visual && typeof visual.visual.setState === 'function') safeCall(visual.visual.setState.bind(visual.visual), { id: action.actionId, phase: action.phase }, dt);
+      if (visual && visual.visual && typeof visual.visual.setState === 'function') safeCall(visual.visual.setState.bind(visual.visual), {id:action.actionId,phase:action.phase,swingAngle:action.swingAngle||0},dt);
       animateAvatar(dt, 0);
       dirty = true;
       return true;
