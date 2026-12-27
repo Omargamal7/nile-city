@@ -82,7 +82,7 @@
             "lines": []
           },
           {
-            "role": "Elaborate",
+            "role": "Explain",
             "lines": []
           },
           {
@@ -115,7 +115,7 @@
           {
             "role": "Topic",
             "lines": [
-              "Online exams"
+              "Online exam"
             ]
           },
           {
@@ -125,7 +125,7 @@
             ]
           },
           {
-            "role": "Elaborate",
+            "role": "Explain",
             "lines": []
           },
           {
@@ -138,9 +138,9 @@
           }
         ],
         "strips": [
-          "Online exams",
+          "Online exam",
           "One click",
-          "Any location",
+          "Any place",
           "Home, ill",
           "Access"
         ],
@@ -164,7 +164,7 @@
           {
             "role": "Topic",
             "lines": [
-              "Online exams"
+              "Online exam"
             ]
           },
           {
@@ -174,9 +174,9 @@
             ]
           },
           {
-            "role": "Elaborate",
+            "role": "Explain",
             "lines": [
-              "Any location"
+              "Any place"
             ]
           },
           {
@@ -189,9 +189,9 @@
           }
         ],
         "strips": [
-          "Online exams",
+          "Online exam",
           "One click",
-          "Any location",
+          "Any place",
           "Home, ill",
           "Access"
         ],
@@ -215,7 +215,7 @@
           {
             "role": "Topic",
             "lines": [
-              "Online exams"
+              "Online exam"
             ]
           },
           {
@@ -225,9 +225,9 @@
             ]
           },
           {
-            "role": "Elaborate",
+            "role": "Explain",
             "lines": [
-              "Any location"
+              "Any place"
             ]
           },
           {
@@ -242,9 +242,9 @@
           }
         ],
         "strips": [
-          "Online exams",
+          "Online exam",
           "One click",
-          "Any location",
+          "Any place",
           "Home, ill",
           "Access"
         ],
@@ -268,7 +268,7 @@
           {
             "role": "Topic",
             "lines": [
-              "Online exams"
+              "Online exam"
             ]
           },
           {
@@ -278,9 +278,9 @@
             ]
           },
           {
-            "role": "Elaborate",
+            "role": "Explain",
             "lines": [
-              "Any location"
+              "Any place"
             ]
           },
           {
@@ -297,9 +297,9 @@
           }
         ],
         "strips": [
-          "Online exams",
+          "Online exam",
           "One click",
-          "Any location",
+          "Any place",
           "Home, ill",
           "Access"
         ],
@@ -394,7 +394,7 @@
             "lines": []
           },
           {
-            "role": "Elaborate",
+            "role": "Explain",
             "lines": []
           },
           {
@@ -435,7 +435,7 @@
             "role": "Add",
             "lines": [
               "Next",
-              "Another reason"
+              "Another idea"
             ]
           }
         ],
@@ -532,7 +532,7 @@
             "role": "Cons",
             "lines": [
               "By contrast",
-              "Alternatively"
+              "Alternative"
             ]
           }
         ],
@@ -558,7 +558,7 @@
             "role": "Close",
             "lines": [
               "In conclusion",
-              "To sum it up"
+              "Sum it up"
             ]
           },
           {

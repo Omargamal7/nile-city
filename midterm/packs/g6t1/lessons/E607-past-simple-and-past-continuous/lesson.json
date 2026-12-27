@@ -288,13 +288,13 @@
         "title": "Past continuous",
         "labels": [],
         "before": [
-          "was / were",
+          "was/were",
           "verb",
-          "ing"
+          "-ing"
         ],
         "after": [
-          "was reading",
-          "were playing",
+          "was+ing",
+          "were+ing",
           ""
         ],
         "event": "When · while · as",
