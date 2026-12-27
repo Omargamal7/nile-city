@@ -38,7 +38,7 @@
    if(s.compare)out+=chip(400,83,'|'+F(w)+'|',blue);
    if(k===0)out+=G('moveA',C(X(0),204,7,gold));
    if(k>=1)out+=C(X(0),204,8,gold)+G('point',C(X(v),204,8,pink));
-   if(k>=2){out+=distance(X,v,157,pink);if(s.compare)out+=distance(X,w,116,blue)+C(X(w),204,8,blue);}
+   if(k>=2){out+=distance(X,v,174,pink);if(s.compare)out+=distance(X,w,132,blue)+C(X(w),204,8,blue);}
    if(k===3)out+=T(280,279,m==='outside-minus'?'−|'+F(v)+'| = −'+F(Math.abs(v)):(s.compare?'|'+F(v)+'| '+(Math.abs(v)>Math.abs(w)?'>':Math.abs(v)<Math.abs(w)?'<':'=')+' |'+F(w)+'|':'|'+F(v)+'| = '+F(Math.abs(v))),23,mint);
   }else{
    out+=chip(145,86,F(v),pink)+chip(415,86,F(w),blue);if(k===0)out+=G('moveA',C(145,110,7,pink))+G('moveB',C(415,110,7,blue));
