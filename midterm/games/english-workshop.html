@@ -67,6 +67,22 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
 #questAlbum{display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:8px;margin:10px 0}.quest-album-card{background:#f8efd9;color:#2d3e47;border:1px solid #bba77d;border-radius:8px;padding:4px;font-size:15px;font-weight:750}.quest-album-card svg{width:100%;display:block;border-radius:5px}
 #questPinned.quest-compare{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;text-align:center}#questPinned.quest-compare .quest-thumb{width:100%;max-width:74px;justify-self:center}#questPinned.quest-compare span{grid-row:2}#questPinned.quest-land{animation:stamp .42s ease-out}@keyframes stamp{from{transform:scale(.88);opacity:.6}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){#questPinned.quest-compare{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;text-align:center}#questPinned.quest-compare .quest-thumb{width:100%;max-width:74px;justify-self:center}#questPinned.quest-compare span{grid-row:2}#questPinned.quest-land{animation:none}}
 @media(max-width:400px){#questPhotoGrid{gap:5px}.quest-photo{padding:3px;font-size:15px}#questPinned{padding:4px}.quest-thumb{width:74px}#questToggle{font-size:15px}}
+
+#storyEntry{display:block;width:100%;margin-top:12px;text-align:left;background:linear-gradient(135deg,#735d43,#374965);border:2px solid #e5cd9d;color:#fff7e2;font-weight:800;padding:12px;font-size:18px}#storyEntry span{display:block;font-size:15px;font-weight:500;color:#f6e9ca}
+#storyToggle{width:100%;margin:0 0 7px;color:#fff5de;border-color:#dfc393;background:#635743;font-weight:800}
+#storyMountain{position:relative;min-width:0;margin:6px 0 4px;padding:4px;border:1px solid #a9ad97;border-radius:10px;background:linear-gradient(#e5eadd,#d3ddcd);overflow:hidden}
+#storyMountain .ridge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.62}
+.plot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:3px;position:relative;padding:0 0 4px;min-height:130px}
+.plot-node{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;color:#263d46;background:#fff7e8;border:2px solid #a5957b;padding:4px 1px;border-radius:9px;min-height:62px;line-height:1.15;font:750 14px/1.15 system-ui,sans-serif;box-shadow:0 2px 0 #a4ad99}
+.plot-node:nth-child(2),.plot-node:nth-child(4){margin-bottom:26px}.plot-node:nth-child(3){margin-bottom:52px}
+.plot-node:disabled{opacity:1;color:#263d46}.plot-node.filed{background:#d7eee0;border-color:#56816d}
+.plot-node.wrong-place{outline:2px dashed #a25343;outline-offset:-3px}.plot-node.arrival{animation:plot-stamp .45s ease-out}
+.plot-node svg{display:block;width:100%;height:40px;max-width:86px;border-radius:4px}.plot-no{font-size:12px;font-weight:850;color:#546b69}
+.story-card{border-radius:9px;background:#f5ecd6;color:#293b43;padding:7px 9px;margin:7px 0 4px;border:1px solid #b9ab8d;font-size:16px;font-weight:620;display:flex;gap:6px;align-items:center}
+.story-card span{font-weight:820;white-space:nowrap}
+#storyCompleted{display:grid;gap:7px;margin:10px 0}.story-finale{display:flex;align-items:center;gap:9px;padding:6px;background:#f7efda;border:1px solid #cdb98e;border-radius:8px;color:#2c414b;font-size:16px}.story-finale svg{width:90px;height:auto;flex:none;border-radius:6px}.story-finale strong{display:block;font-size:16px}
+@keyframes plot-stamp{from{transform:translateY(-14px) scale(.91);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.plot-node.arrival{animation:none}}
+@media(min-width:600px){.plot-grid{min-height:170px;gap:8px}.plot-node{min-height:76px;font-size:16px}.plot-node svg{height:56px}.plot-node:nth-child(2),.plot-node:nth-child(4){margin-bottom:38px}.plot-node:nth-child(3){margin-bottom:76px}}
 </style>
 </head>
 <body>
@@ -79,13 +95,13 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
  <h2 id="paperHeading">Choose an A-Level paper</h2>
  <p>Each paper has its own practice questions.</p>
  <div class="paper-buttons"><button type="button" data-paper="1">Paper 1 <span aria-hidden="true">→</span></button><button type="button" data-paper="2">Paper 2 <span aria-hidden="true">→</span></button></div>
-<button type="button" id="questEntry" hidden>Vocabulary Quest · Paper 2 <span>Find a scene, finish its caption, fill your journal.</span></button><div id="questSelect" hidden></div>
+<button type="button" id="questEntry" hidden>Vocabulary Quest · Paper 2 <span>Find a scene, finish its caption, fill your journal.</span></button><div id="questSelect" hidden></div><button type="button" id="storyEntry" hidden>Story Studio · Paper 2 <span>Build a story on a plot mountain.</span></button>
 </section>
 <section id="play" hidden>
-<button type="button" id="questToggle" hidden>Try illustrated Vocabulary Quest</button>
+<button type="button" id="questToggle" hidden>Try illustrated Vocabulary Quest</button><button type="button" id="storyToggle" hidden>Try Story Studio</button>
  <section id="scene" aria-labelledby="scene-label">
    <header class="scene-head"><span class="icon-label"><svg class="scene-icon" viewBox="0 0 54 48" aria-hidden="true"><path d="M8 7h30v38H8z" rx="3" fill="#926b49"/><rect x="4" y="2" width="32" height="40" rx="3" fill="#fff8e8" stroke="#9a7e5f" stroke-width="2"/><path d="M10 12h20M10 19h20M10 26h15M10 33h11" stroke="#a18c70" stroke-width="2" stroke-linecap="round"/><path d="M21 35L44 5l8 6-23 30-10 5z" fill="#dfa752" stroke="#714c29" stroke-width="2"/><path d="M19 46l3-11 7 6z" fill="#54414a"/><path d="M39 11l8 6" stroke="#f6dc9d" stroke-width="3"/></svg><span id="scene-label"></span></span><span id="badge" class="badge"></span></header>
-   <p id="context"></p><p id="manuscript" hidden></p><div id="questPhotoGrid" hidden></div><div id="questPinned" hidden></div>
+   <p id="context"></p><p id="manuscript" hidden></p><div id="questPhotoGrid" hidden></div><div id="questPinned" hidden></div><div id="storySelected" class="story-card" hidden></div><div id="storyMountain" hidden></div>
    <div id="in-paper"></div>
    <div id="result" class="scene-result" hidden></div>
  </section>
@@ -95,7 +111,7 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
  <button type="button" id="next" hidden>Continue</button>
 </section>
 <section id="summary" hidden>
- <h2 id="summaryTitle">Workshop complete</h2><p id="status"></p><div id="questAlbum" hidden></div>
+ <h2 id="summaryTitle">Workshop complete</h2><p id="status"></p><div id="questAlbum" hidden></div><div id="storyCompleted" hidden></div>
  <div id="summaryActions"><button type="button" id="again">Play again</button><button type="button" data-return>Return</button></div><button type="button" id="changePaper">Choose another paper</button>
 </section>
 </main>
@@ -104,6 +120,7 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
 const $=id=>document.getElementById(id), DATA=clubQuestions, gameType='writing';
 let level=1,paper=null,round=[],n=0,score=0,marks=[],answered=false;
 let questMode=false, questGroup=0, questPhotos=[], questPick=null;
+let storyMode=false,storyPick=null,storyFiled={};
 const string=x=>typeof x==='string'?x:'';
 const norm=x=>string(x).trim().replace(/\s+/g,' ');
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
@@ -156,6 +173,20 @@ function illustration(key){
  return '<svg viewBox="0 0 100 74" aria-hidden="true" focusable="false"><rect width="100" height="74" fill="'+bg[0]+'"/><path fill="'+bg[1]+'" d="M0 38Q25 32 50 40T100 37V74H0z"/><path stroke="#fff8e0" opacity=".20" d="M0 0h100v74"/>'+art+'</svg>';
 }
 
+// Plot destinations are linked by exact source question ID, never parsed from its words.
+const storyTarget={'g5t1-en-p2-e512-1':0,'g5t1-en-p2-e512-2':2,'g5t1-en-p2-e512-3':3,'g5t1-en-p2-e512-4':4};
+const storyStages=['Start','Rising','Climax','Falling','Ending'];
+const storyLong=['Exposition','Rising action','Climax','Falling action','Resolution'];
+function storyArt(stage){
+ const scenes=[
+ '<path fill="#a8d3d4" d="M0 0h100v74H0z"/><path fill="#79acb7" d="M0 34h100v40H0z"/><path fill="#dec38b" d="M26 63q18-25 52-25t22 25z"/><path fill="#72966d" d="M44 54q13-15 36-13t20 13z"/>'+boat(18,40)+tree(84,26)+person(65,45,'smile',.45),
+ '<path fill="#91a7a6" d="M0 0h100v74H0z"/><path fill="#697873" d="M0 74V29Q50-13 100 29v45z"/><path fill="#273c47" d="M24 74V37Q50 9 76 37v37z"/>'+person(15,52,'think',.48),
+ '<path fill="#485e65" d="M0 0h100v74H0z"/><path fill="#273a43" d="M9 74V23Q50-8 91 23v51z"/><path fill="#9e8f76" stroke="#5d6258" stroke-width="2" d="m33 66-2-15 16-15 15 9 4 16zm29 0 1-19 15-5 13 19-4 5zm-14-30 4-15 12 7-3 14z"/>'+person(18,54,'cover',.48),
+ '<path fill="#50656b" d="M0 0h100v74H0z"/><path fill="#293a44" d="M0 74V23Q50-7 100 23v51z"/><path fill="#c7bc91" opacity=".6" d="m30 45 49-26v48z"/><path fill="#d3cdb0" d="M73 74V33q12-18 27 0v41z"/>'+person(23,52,'think',.52)+'<path fill="#f2dfaf" stroke="#ad9270" stroke-width="1.5" d="m34 38 12-4 11 6-5 17-16-4z"/><path stroke="#659c80" fill="none" stroke-width="2" d="m39 46 5-7 7 8"/>',
+ '<path fill="#a9d5d2" d="M0 0h100v74H0z"/><path fill="#78a27c" d="M0 46q30-10 50 0t50 0v28H0z"/><circle cx="80" cy="16" r="12" fill="#fff0a7"/>'+person(30,52,'smile',.60)+person(62,52,'smile',.60)+'<path stroke="#f4dda2" stroke-width="2" d="M43 17v-8m-8 12-7-5m24 5 7-5"/>'
+ ];
+ return '<svg viewBox="0 0 100 74" aria-hidden="true" focusable="false">'+scenes[stage]+'</svg>';
+}
 function fields(q){
  const v=q.visual||{}, mode=typeof v.mode==='string'?v.mode:(gameType==='reading'?'comprehend':'edit');
  let context=string(v.context),prefix=string(v.prefix),suffix=string(v.suffix);
@@ -200,36 +231,39 @@ function snippet(label,value,kind,v,cloze=false){
 function updateBar(){
  club.status({level,n,total:round.length,score,marks});
  document.querySelector('#clubBar .cbDots').classList.toggle('dense',round.length>12);
- if(!club.part)document.querySelector('#clubBar .cbLabel').textContent=questMode?'Vocabulary Quest':paper?'Paper '+paper+' · L'+level:'Choose paper';
+ if(!club.part)document.querySelector('#clubBar .cbLabel').textContent=storyMode?'Story Studio':questMode?'Vocabulary Quest':paper?'Paper '+paper+' · L'+level:'Choose paper';
 }
 function paperItems(){return DATA.items.filter(q=>Number(q.paper)===paper)}
 function selectPaper(p){
- questMode=false;paper=p;document.querySelector('#clubBar [data-cb=levels]').disabled=false;$('paperTools').hidden=false;const items=paperItems();
+ storyMode=false;questMode=false;paper=p;document.querySelector('#clubBar [data-cb=levels]').disabled=false;$('paperTools').hidden=false;const items=paperItems();
  document.querySelectorAll('[data-tier]').forEach(b=>b.hidden=!items.some(q=>q.tier===Number(b.dataset.tier)));
  begin(Math.min(...items.map(q=>q.tier)));
 }
 function showPicker(){
  if(club.part)return;
- questMode=false;paper=null;round=[];marks=[];n=score=0;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=true;
+ storyMode=false;questMode=false;paper=null;round=[];marks=[];n=score=0;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=true;
  $('play').hidden=true;$('summary').hidden=true;$('paperPicker').hidden=false;
  document.querySelectorAll('[data-paper]').forEach(b=>b.disabled=!DATA.items.some(q=>Number(q.paper)===Number(b.dataset.paper)));
  document.querySelectorAll('[data-tier]').forEach(b=>b.hidden=true);
-  $('questEntry').hidden=!DATA.items.some(q=>questScenes[q.id]);$('questSelect').hidden=true;
+  $('questEntry').hidden=!DATA.items.some(q=>questScenes[q.id]);$('questSelect').hidden=true;$('storyEntry').hidden=!DATA.items.some(q=>Object.hasOwn(storyTarget,q.id));
  updateBar();
  const b=document.querySelector('[data-paper]:not(:disabled)');b?.focus();
 }
 function begin(t){
  if(!club.part&&!paper){showPicker();return}
- level=t;n=0;score=0;marks=[];questPhotos=[];
- const tier=questMode?DATA.items.filter(q=>questGroups[questGroup].includes(questScenes[q.id]?.key)):paperItems().filter(q=>q.tier===t);
+ level=t;n=0;score=0;marks=[];questPhotos=[];storyFiled={};
+ const tier=storyMode?DATA.items.filter(q=>Object.hasOwn(storyTarget,q.id)):questMode?DATA.items.filter(q=>questGroups[questGroup].includes(questScenes[q.id]?.key)):paperItems().filter(q=>q.tier===t);
  round=club.pick(DATA.items,tier);
  $('paperPicker').hidden=true;$('summary').hidden=true;$('play').hidden=false;
  if(round.length)show();else finish();
 }
 function show(){
- answered=false;questPick=null;
+ answered=false;questPick=null;storyPick=null;
+ $('storyMountain').hidden=true;$('storyMountain').replaceChildren();$('storySelected').hidden=true;$('storySelected').replaceChildren();
  $('questPhotoGrid').hidden=true;$('questPhotoGrid').replaceChildren();$('questPinned').hidden=true;$('questPinned').replaceChildren();
  $('questToggle').hidden=!(club.part&&n===0&&round.every(q=>questScenes[q.id]));$('questToggle').textContent=questMode?'Use Writer’s Workshop instead':'Try illustrated Vocabulary Quest';
+ $('storyToggle').hidden=!(club.part&&n===0&&round.every(q=>Object.hasOwn(storyTarget,q.id)));$('storyToggle').textContent=storyMode?'Use Writer’s Workshop instead':'Try Story Studio';
+ if(storyMode&&Object.hasOwn(storyTarget,round[n].id)){showStory();return}
  if(questMode&&questScenes[round[n].id]){showQuest();return}
  const q=round[n],v=fields(q),[label,badge]=heading(v);
  $('scene-label').textContent=label;$('badge').textContent=badge;
@@ -300,8 +334,45 @@ function questFinish(q,v,i,buttons){
  const why=$('why');why.append(node('strong',good?'Picture and caption match. ':!pictureGood?'Compare the pictures. ':'Look at the revised caption. '),document.createTextNode(q.hint));
  why.hidden=false;$('next').hidden=false;club.ready($('next'),why);updateBar();
 }
+function plotMountain(interactive,correct=-1,attempt=-1){
+ const host=$('storyMountain');host.hidden=false;host.replaceChildren();
+ host.innerHTML='<svg class="ridge" viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140 114 102 250 20 384 102 500 140V150H0Z" fill="#8eac9b"/><path d="M0 140 114 102 250 20 384 102 500 140" stroke="#486c66" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>';
+ const grid=node('div',undefined,'plot-grid');host.append(grid);
+ return storyStages.map((stage,i)=>{
+  const b=node('button',undefined,'plot-node');b.type='button';b.disabled=!interactive;b.setAttribute('aria-label',storyLong[i]+(Object.hasOwn(storyFiled,i)?', event filed':''));
+  if(Object.hasOwn(storyFiled,i)){b.classList.add('filed');b.innerHTML=storyArt(i);b.title=storyFiled[i]}else b.append(node('span',String(i+1),'plot-no'));
+  b.append(node('span',stage));if(i===correct)b.classList.add('arrival');if(i===attempt&&attempt!==correct)b.classList.add('wrong-place');grid.append(b);return b;
+ });
+}
+function showStory(){
+ const q=round[n],v=fields(q);
+ $('scene-label').textContent='Story studio';$('badge').textContent='1 / 2';$('scene').dataset.mode='story';
+ $('context').textContent=v.context;$('manuscript').hidden=true;$('result').hidden=true;$('result').replaceChildren();$('why').hidden=true;$('why').replaceChildren();$('next').hidden=true;
+ $('prompt').textContent=q.prompt;$('play').insertBefore($('prompt'),$('outside-paper'));$('outside-paper').append($('choices'));
+ const choices=$('choices');choices.hidden=false;choices.classList.remove('short','in-paper');choices.replaceChildren();
+ const buttons=q.options.map((value,i)=>{const b=node('button',value,'choice');b.type='button';b.onclick=()=>storyPlace(q,i,buttons);choices.append(b);return b});
+ updateBar();club.ask(q.id,{right:[buttons[q.answer]],wrong:buttons.filter((_,i)=>i!==q.answer),see:[$('scene'),$('prompt')]});
+}
+function storyPlace(q,i,buttons){
+ if(storyPick!==null||answered)return;storyPick=i;buttons.forEach(b=>b.disabled=true);$('choices').hidden=true;$('storyToggle').hidden=true;
+ $('context').textContent='';const selected=$('storySelected');selected.hidden=false;selected.replaceChildren(node('span','Event:'),document.createTextNode(q.options[i]));
+ $('badge').textContent='2 / 2';$('prompt').textContent='Tap the stage where this event belongs.';
+ const target=storyTarget[q.id],places=plotMountain(true);places.forEach((b,stage)=>b.onclick=()=>storyFinish(q,stage));
+ club.step({right:[places[target]],wrong:places.filter((_,stage)=>stage!==target),see:[$('scene'),$('prompt')]});
+}
+function storyFinish(q,stage){
+ if(answered)return;answered=true;const where=storyTarget[q.id],eventGood=storyPick===q.answer,stageGood=stage===where,good=eventGood&&stageGood;
+ marks[n]=good?'yes':'no';if(good)score++;club.answer(good);club.sfx(good?'right':'wrong');
+ storyFiled[where]=q.options[q.answer];
+ if(where===0)storyFiled[1]='The class discovers a cave.'; // exact event from this item's supplied story plan, not a scored question.
+ const result=$('result');result.hidden=false;
+ if(!eventGood)result.append(snippet('Your event',q.options[storyPick],'try',fields(q)));
+ const selected=$('storySelected');selected.replaceChildren(node('span',storyLong[where]+':'),document.createTextNode(q.options[q.answer]));
+ plotMountain(false,where,stage);$('badge').textContent='Filed';$('prompt').textContent='Your plot mountain';
+ const why=$('why');why.append(node('strong',good?'That event belongs here. ':!stageGood?'Compare the stage positions. ':'Choose the matching event. '),document.createTextNode((!stageGood?'You chose '+storyLong[stage]+'. ':'')+q.hint));why.hidden=false;$('next').hidden=false;club.ready($('next'),why);updateBar();
+}
 function choose(q,v,i,buttons){
- if(answered)return;answered=true;$('questToggle').hidden=true;
+ if(answered)return;answered=true;$('questToggle').hidden=true;$('storyToggle').hidden=true;
  const good=i===q.answer;
  buttons.forEach(b=>b.disabled=true);
  marks[n]=good?'yes':'no';if(good)score++;
@@ -330,7 +401,7 @@ function choose(q,v,i,buttons){
  why.hidden=false;$('next').hidden=false;club.ready($('next'),why);updateBar();
 }
 function finish(){
- $('summaryTitle').textContent=questMode?'Your field journal':'Workshop complete';const album=$('questAlbum');album.hidden=!questMode;album.replaceChildren();
+ $('summaryTitle').textContent=storyMode?'Your finished story':questMode?'Your field journal':'Workshop complete';const story=$('storyCompleted');story.hidden=!storyMode;story.replaceChildren();if(storyMode)for(const [stage,event] of Object.entries(storyFiled)){const row=node('div',undefined,'story-finale');row.innerHTML=storyArt(Number(stage));const txt=node('div');txt.append(node('strong',storyLong[stage]),document.createTextNode(event));row.append(txt);story.append(row)};const album=$('questAlbum');album.hidden=!questMode;album.replaceChildren();
  if(questMode)for(const photo of questPhotos){const card=node('div',undefined,'quest-album-card');card.innerHTML=illustration(photo.key);card.append(node('div',photo.word));album.append(card)}
  $('play').hidden=true;$('summary').hidden=false;
  $('status').textContent=score+' of '+round.length+' first answers correct. You can revisit any question and learn without losing coins.';
@@ -346,10 +417,12 @@ $('questEntry').onclick=()=>{
  const select=$('questSelect');select.hidden=false;select.replaceChildren();
  ['Neighbourhood cleanup','Describing change','Voyage & discovery','Under the sea','A joyful memory','Describing feelings'].forEach((name,g)=>{
   if(!DATA.items.some(q=>questGroups[g].includes(questScenes[q.id]?.key)))return;
-  const b=node('button',name);b.type='button';b.onclick=()=>{questMode=true;questGroup=g;paper=2;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};select.append(b);
+  const b=node('button',name);b.type='button';b.onclick=()=>{storyMode=false;questMode=true;questGroup=g;paper=2;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};select.append(b);
  });
 };
-$('questToggle').onclick=()=>{if(n!==0||answered)return;questMode=!questMode;begin(level)};
+$('questToggle').onclick=()=>{if(n!==0||answered)return;storyMode=false;questMode=!questMode;begin(level)};
+$('storyEntry').onclick=()=>{storyMode=true;questMode=false;paper=2;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};
+$('storyToggle').onclick=()=>{if(n!==0||answered)return;questMode=false;storyMode=!storyMode;begin(level)};
 club.bar({name:'Writer’s Workshop',levels:'#levels',rules:'#rules',tools:'#paperTools',gone:'h1'});
 if(club.part)begin(1);else showPicker();
 </script>
