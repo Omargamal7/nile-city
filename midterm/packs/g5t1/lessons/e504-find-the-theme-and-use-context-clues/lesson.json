@@ -11,111 +11,138 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "New word",
-          "Persisted"
-        ],
-        [
-          "Nearby clue",
-          "Kept trying"
-        ]
+      "kind": "clue",
+      "title": "Reading clues",
+      "context": [
+        "School closed for safety.",
+        "A hurricane was coming."
       ],
-      "given": 2
+      "clueIndex": 1,
+      "tag": "Context clues"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Find the theme and use context clues"
-          ],
-          [
-            "Discover",
-            "Persisted"
-          ]
+        "kind": "structure",
+        "title": "Maddie’s food drive",
+        "events": [
+          "One person has an idea.",
+          "Classmates help.",
+          "Pets receive food."
         ],
-        "given": 1
+        "tag": "A shared effort",
+        "layout": "time"
       },
-      "at": "closed",
-      "ask": "Which description might fit “New word”?",
+      "ask": "Which is a lesson we could use in real life?",
       "choices": {
-        "g0": "Persisted",
-        "g1": "Kept trying"
+        "a": "Working together can help",
+        "b": "The box is made of cardboard"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "New word",
-            "Persisted"
-          ]
+        "kind": "structure",
+        "title": "Maddie’s story",
+        "events": [
+          "Maddie has an idea.",
+          "Classmates donate food.",
+          "Shelter receives food."
         ],
-        "given": 0
+        "tag": "Kindness and teamwork",
+        "layout": "time"
       },
-      "do": "reveal",
-      "say": "A theme is a broad lesson that can apply in real life, not just a detail from the plot."
+      "do": "show",
+      "say": "A theme is a broad lesson, not one detail of the plot. The school answer is that one kind idea can make a difference when people work together.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the story’s meaningful actions."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Nearby clue",
-            "Kept trying"
-          ]
+        "kind": "clue",
+        "title": "Ominous",
+        "context": [
+          "School closed for safety.",
+          "A hurricane was coming."
         ],
-        "given": 0
+        "clueIndex": 1,
+        "tag": "Dangerous and threatening"
       },
-      "do": "reveal",
-      "say": "A context clue is nearby language that helps you work out an unfamiliar word."
+      "do": "show",
+      "say": "A context clue is nearby language that helps you understand a new word. In the school story, an ominous forecast warned of a hurricane.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the nearby clue."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Meaning",
-            "Continued"
-          ]
+        "kind": "clue",
+        "title": "Tiny",
+        "context": [
+          "The tiny kitten",
+          "was very small."
         ],
-        "given": 0
+        "clueIndex": 1,
+        "tag": "A definition clue"
       },
-      "do": "reveal",
-      "say": "A synonym, contrast or definition can help."
+      "do": "show",
+      "say": "A definition can explain a word clearly. In this practice example, tiny is explained by very small.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the definition."
+      }
+    },
+    {
+      "name": "show3B",
+      "at": "neutral",
+      "set": {
+        "kind": "structure",
+        "title": "Same or opposite",
+        "events": [
+          "Silent = quiet",
+          "Loud ≠ quiet"
+        ],
+        "tag": "Synonym or contrast",
+        "layout": "compare"
+      },
+      "do": "show",
+      "say": "A synonym or contrast can help too. In this example, silent is close to quiet; the word but contrasts loud with quiet.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word meanings."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A group could not finish alone. They shared their ideas and completed the task together."
-          ],
-          [
-            "Answer",
-            "Teamwork can solve problems."
-          ]
+        "kind": "structure",
+        "title": "Working together",
+        "events": [
+          "The group needed help.",
+          "They shared their ideas.",
+          "They finished the task."
         ],
-        "given": 1
+        "tag": "Teamwork solves problems",
+        "layout": "time"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A group could not finish alone. They shared their ideas and completed the task together. — Which is the strongest theme?",
       "choices": {
         "o0": "The room had chairs.",
@@ -123,29 +150,28 @@
         "o2": "All homework is easy."
       },
       "right": "o1",
-      "wrong": "The whole story shows how working together solves a problem.",
+      "wrong": {
+        "o0": "Chairs are a detail in a room, not a general lesson about working together.",
+        "o2": "The story does not say all homework is easy. It shows people helping one another."
+      },
       "then": {
-        "do": "reveal",
-        "say": "The whole story shows how working together solves a problem."
+        "do": "show",
+        "say": "Teamwork can solve problems: sharing ideas let the group finish together."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "She was reluctant to enter the dark room; she hesitated at the door."
-          ],
-          [
-            "Answer",
-            "Unwilling or hesitant"
-          ]
+        "kind": "clue",
+        "title": "Reluctant",
+        "context": [
+          "A dark room lay ahead.",
+          "She hesitated at the door."
         ],
-        "given": 1
+        "clueIndex": 1,
+        "tag": "Unwilling or hesitant"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "She was reluctant to enter the dark room; she hesitated at the door. — What does “reluctant” mean?",
       "choices": {
         "o0": "Unwilling or hesitant",
@@ -153,10 +179,13 @@
         "o2": "Already asleep"
       },
       "right": "o0",
-      "wrong": "Hesitated is a clue that she did not want to enter.",
+      "wrong": {
+        "o1": "Hesitated shows uncertainty, not excitement.",
+        "o2": "She is at the door and hesitating, not sleeping."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Hesitated is a clue that she did not want to enter."
+        "do": "show",
+        "say": "Unwilling or hesitant. Hesitated at the door is the clue."
       }
     }
   ],

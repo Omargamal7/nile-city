@@ -11,156 +11,156 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-document",
     "set": {
-      "cards": [
-        [
-          "Realistic fiction",
-          "Could happen in real life"
-        ],
-        [
-          "Folktale",
-          "Passed down; often a moral"
-        ]
+      "kind": "device",
+      "title": "Maddie helps pets",
+      "icons": [
+        "pet",
+        "donation"
       ],
-      "given": 2
+      "labels": [
+        "Pets",
+        "Food drive"
+      ],
+      "tag": "Realistic fiction"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Fiction genres: realistic fiction or folktale?"
-          ],
-          [
-            "Discover",
-            "Could happen in real life"
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "Maddie",
+            "body": [
+              "Collects pet food."
+            ],
+            "tag": "Realistic fiction"
+          },
+          {
+            "title": "Old tale",
+            "body": [
+              "An owl teaches."
+            ],
+            "tag": "Folktale"
+          }
         ],
-        "given": 1
+        "focus": "page",
+        "selected": 0
       },
-      "at": "closed",
-      "ask": "Which description might fit “Realistic fiction”?",
+      "ask": "Which story could happen in real life?",
       "choices": {
-        "g0": "Could happen in real life",
-        "g1": "Passed down; often a moral"
+        "a": "Maddie collects pet food",
+        "b": "A talking owl teaches a lesson"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Realistic fiction",
-            "Could happen in real life"
-          ]
+        "kind": "device",
+        "title": "Maddie helps pets",
+        "icons": [
+          "pet",
+          "donation"
         ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Realistic fiction: Could happen in real life."
-    },
-    {
-      "name": "show2",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Folktale",
-            "Passed down; often a moral"
-          ]
+        "labels": [
+          "Pets",
+          "Food drive"
         ],
-        "given": 0
+        "tag": "Realistic fiction"
       },
-      "do": "reveal",
-      "say": "Folktale: Passed down; often a moral."
+      "do": "show",
+      "say": "In the school story, Maddie helps pets after a hurricane. These characters and events could happen in real life, even though the story is invented.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the pet-food drive."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "A genre is a type of story."
-          ]
+        "kind": "clue",
+        "title": "Realistic fiction",
+        "context": [
+          "Maddie helps lost pets.",
+          "Classmates donate food."
         ],
-        "given": 0
+        "clueIndex": 1,
+        "tag": "Could happen in real life"
       },
-      "do": "reveal",
-      "say": "A genre is a type of story."
+      "do": "show",
+      "say": "A genre is the type of story. The school answer calls this realistic fiction: realistic characters and events that could happen.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the real-life action."
+      }
     },
     {
-      "name": "rule2",
-      "scene": "e5-learning-map",
+      "name": "show2",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Realistic fiction is invented but could happen in everyday life."
-          ]
+        "kind": "structure",
+        "title": "An old tale",
+        "events": [
+          "Talking owl shares food",
+          "Hungry animals eat"
         ],
-        "given": 0
+        "tag": "Sharing is kind",
+        "layout": "link"
       },
-      "do": "reveal",
-      "say": "Realistic fiction is invented but could happen in everyday life."
+      "do": "show",
+      "say": "Imagine a tale passed down about a talking owl who shares food. Its moral is to be kind and share. This is an original teaching example.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the action and result."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "A folktale is a traditional story passed down over time; it often has animal characters and teaches a moral."
-          ]
+        "kind": "structure",
+        "title": "A folktale",
+        "events": [
+          "Passed down over time",
+          "May have animals",
+          "Often teaches a moral"
         ],
-        "given": 0
+        "tag": "Traditional story",
+        "layout": "describe"
       },
-      "do": "reveal",
-      "say": "A folktale is a traditional story passed down over time; it often has animal characters and teaches a moral."
-    },
-    {
-      "name": "rule4",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "A talking animal is a useful clue, not a requirement."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "A talking animal is a useful clue, not a requirement."
+      "do": "show",
+      "say": "Folktales often teach a moral and may have animal characters. The talking animal is a clue, not a requirement.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the shared features."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A pupil finds a stray dog near school and asks an adult to help find its owner."
-          ],
-          [
-            "Answer",
-            "Realistic fiction"
-          ]
+        "kind": "device",
+        "title": "A stray dog near school",
+        "icons": [
+          "dog",
+          "school"
         ],
-        "given": 1
+        "labels": [
+          "Stray dog",
+          "School"
+        ],
+        "tag": "Realistic fiction"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A pupil finds a stray dog near school and asks an adult to help find its owner. — Which genre fits the story?",
       "choices": {
         "o0": "Realistic fiction",
@@ -168,29 +168,26 @@
         "o2": "Biography"
       },
       "right": "o0",
-      "wrong": "The invented events and characters could exist in real life.",
+      "wrong": {
+        "o1": "Finding a stray dog and asking an adult could happen in real life. There is no traditional tale or moral clue here.",
+        "o2": "A biography tells the real life of a person. This is an invented ordinary situation."
+      },
       "then": {
-        "do": "reveal",
-        "say": "The invented events and characters could exist in real life."
+        "do": "show",
+        "say": "Realistic fiction: a pupil helps a stray dog in a familiar, possible real-life situation."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Read these three details from a traditional tale."
-          ],
-          [
-            "Answer",
-            "A talking owl teaches a lesson."
-          ]
+        "kind": "document",
+        "title": "Traditional tale",
+        "body": [
+          "Look for a special feature."
         ],
-        "given": 1
+        "tag": "A taught lesson"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Read these three details from a traditional tale. — Which detail best suggests a folktale?",
       "choices": {
         "o0": "A talking owl teaches a lesson.",
@@ -198,10 +195,13 @@
         "o2": "The home has walls."
       },
       "right": "o0",
-      "wrong": "A traditional tale often uses animal characters who teach a lesson.",
+      "wrong": {
+        "o1": "Wearing shoes is an ordinary detail; it does not identify a folktale.",
+        "o2": "A home having walls is ordinary, not a clue to a traditional tale."
+      },
       "then": {
-        "do": "reveal",
-        "say": "A traditional tale often uses animal characters who teach a lesson."
+        "do": "show",
+        "say": "A talking owl that teaches a lesson is the strongest clue to a folktale. A traditional tale often passes down a moral."
       }
     }
   ],
