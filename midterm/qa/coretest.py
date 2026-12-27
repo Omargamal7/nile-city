@@ -24,14 +24,14 @@ with sync_playwright() as pw:
  ev('start(0)');p.wait_for_timeout(1300);ev("[...document.querySelectorAll('#takes button')].find(b=>b.getAttribute('onclick').startsWith('take(2')).click()");p.wait_for_timeout(500);shot('film-wrong')
  assert p.locator('.asks').count()==1
  ev("[...document.querySelectorAll('#takes button')].find(b=>b.getAttribute('onclick').startsWith('take(0')).click()");p.wait_for_timeout(900);shot('film-right');assert coins()==0,coins()
- p.click('#next');p.wait_for_timeout(1300);ev("[...document.querySelectorAll('#takes button')].find(b=>b.getAttribute('onclick').startsWith('take(0')).click()");assert coins()==5,coins()
+ p.click('#next');p.wait_for_timeout(1300);ev("[...document.querySelectorAll('#takes button')].find(b=>b.getAttribute('onclick').startsWith('take(0')).click()");assert coins()==100,coins()
  # Rescue Egypt: a miss, then the crossing
  ev('start(2)');p.wait_for_timeout(1300);ev("local.n=local.target[0]===28?27:28;local.e=local.target[1]===30?29:30;updateMap()");p.click('#fly');p.wait_for_timeout(900);shot('pilot-miss')
- ev("local.n=local.target[0];local.e=local.target[1];updateMap()");p.click('#fly');p.wait_for_timeout(2000);shot('pilot-hit');assert p.locator('.crate').count()==1 and coins()==5
+ ev("local.n=local.target[0];local.e=local.target[1];updateMap()");p.click('#fly');p.wait_for_timeout(2000);shot('pilot-hit');assert p.locator('.crate').count()==1 and coins()==100
  # Nile Diner: a whole order without a mistake
  ev('start(1)');p.wait_for_timeout(1300);meal=ev("Array.from({length:64},(_,j)=>[0,1,2,3,4,5].filter(k=>j&(1<<k))).filter(a=>!orderCheck(id,a))[0]")
  for k in meal:p.click(f'[data-dish="{k}"]');p.wait_for_timeout(120)
- shot('cafe-fly');p.wait_for_timeout(500);p.click('#ring');p.click(f"[data-amount=\"{ev('local.bill')}\"]");p.click(f"[data-amount=\"{ev('local.o[1]-local.bill')}\"]");p.wait_for_timeout(500);shot('cafe-served');assert coins()==10,coins()
+ shot('cafe-fly');p.wait_for_timeout(500);p.click('#ring');p.click(f"[data-amount=\"{ev('local.bill')}\"]");p.click(f"[data-amount=\"{ev('local.o[1]-local.bill')}\"]");p.wait_for_timeout(500);shot('cafe-served');assert coins()==200,coins()
  # From a lesson
  ev("()=>{window.gone=0;clubCore({game:'pilot',back:()=>gone='back'},()=>gone='school')}");shot('pilot-lesson');assert ev('seq.length')==5
  for _ in range(5):
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
  ev("clubCore({game:'film',back:()=>gone='back'},()=>0)");p.click('.scene .intop .link');assert ev('gone')=='back'
  # A framed game: from its story screen, with its own record
  beforeKit=coins();ev("houseGo('kit')");p.wait_for_timeout(700);f=[x for x in p.frames if x!=p.main_frame][-1];f.click('.sport');f.click('.next');f.wait_for_timeout(1300);f.evaluate("club.probe.right[0].click()");p.wait_for_timeout(300);shot('kit')
- assert coins()==beforeKit+5 and ev("Object.keys(shelf().tryouts.runs.kit.items).length")==1,coins()
+ assert coins()==beforeKit+100 and ev("Object.keys(shelf().tryouts.runs.kit.items).length")==1,coins()
  p.click('.matchbar .link');assert p.locator('.clubGrid').count()==1
  # The clubhouse: from the home page, a chicken into the garden, a mission's Play button into its game, the strip and the toast there
  ev('home()');p.click('.pHouse');shot('house');assert ev("clubBank.left('chicken')")==1 and ev("clubBank.set('garden:4,4','chicken')")

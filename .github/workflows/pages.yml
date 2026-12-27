@@ -38,6 +38,11 @@ jobs:
           cp Nile-City-Two-Lessons.html midterm/build/
           python3 -u midterm/qa/accounttest.py
           python3 -u midterm/qa/grade_separationtest.py
+      - name: Test twentyfold rewards, legacy balances and explanation isolation
+        timeout-minutes: 15
+        run: |
+          python3 -u midterm/qa/coin20test.py
+          python3 -u midterm/qa/lessonrewardtest.py
       - name: Test Grade 6 lessons, games and profile separation
         timeout-minutes: 20
         run: python3 -u midterm/qa/g6test.py
