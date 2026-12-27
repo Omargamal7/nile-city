@@ -4,21 +4,18 @@
   "title": "What changes and what depends on it?",
   "label": "What changes and what depends on it?",
   "source": "Grade 6 Maths draft M617. HW required pp34–35; CW p115; M week10 pp43–45.",
-  "scene": "grade6-coordinate-grid",
+  "scene": "function-pipeline",
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "rule",
-        "values": [
-          7,
-          0,
+        "a": 7,
+        "b": 0,
+        "inputs": [
           4
         ],
-        "label": "y = 7x",
-        "kind": 0,
-        "variant": "input-role"
+        "variant": "pencils"
       },
       "ask": "Ready to explore?",
       "choices": {
@@ -31,31 +28,34 @@
     {
       "name": "show1",
       "set": {
-        "mode": "rule",
-        "values": [
-          7,
-          0,
+        "a": 7,
+        "b": 0,
+        "inputs": [
           4
         ],
-        "label": "y = 7x",
-        "kind": 0,
-        "variant": "input-role"
+        "variant": "pencils"
       },
       "do": "show",
-      "say": "The independent variable is the input you choose or change. The dependent variable is the output that responds. A pencil costs 7 EGP: choose number of pencils x, total cost y depends on x. A story may have fixed values too; the cost per pencil is constant."
+      "say": "The independent variable is the input you choose or change. The dependent variable is the output that responds. A pencil costs 7 EGP: choose number of pencils x, total cost y depends on x. A story may have fixed values too; the cost per pencil is constant.",
+      "tap": {
+        "thing": "start",
+        "ask": "Tap the pencil input."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "rule",
-        "values": [
-          7,
-          0,
+        "a": 7,
+        "b": 0,
+        "inputs": [
           4
         ],
-        "label": "y = 7x",
-        "kind": 0,
-        "variant": "input-role"
+        "variant": "contrast",
+        "other": [
+          4,
+          1,
+          3
+        ]
       },
       "do": "show",
       "say": "y=7x. For four pencils, x=4, y=28 EGP. In y=4x+1, x is independent, y dependent; if x=3 then y=13.",
@@ -65,15 +65,12 @@
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "rule",
-        "values": [
-          6,
-          2,
+        "a": 6,
+        "b": 2,
+        "inputs": [
           2
         ],
-        "label": "y = 6x+2",
-        "kind": 0,
-        "variant": "input-role"
+        "variant": "role"
       },
       "ask": "In y=6x+2 which is the input?",
       "choices": {
@@ -93,15 +90,12 @@
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "rule",
-        "values": [
-          7,
-          0,
+        "a": 7,
+        "b": 0,
+        "inputs": [
           3
         ],
-        "label": "7 flowers per bouquet",
-        "kind": 1,
-        "variant": "input-role"
+        "variant": "flowers"
       },
       "ask": "Florist makes bouquets of 7 flowers. Dependent variable?",
       "choices": {
@@ -145,5 +139,16 @@
       ],
       "label": "What changes and what depends on it?"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "function-pipeline",
+    "set": {
+      "a": 7,
+      "b": 0,
+      "inputs": [
+        4
+      ],
+      "variant": "pencils"
+    }
+  }
 }
