@@ -18,6 +18,12 @@ def check(p,k,n,size,phase):
  if step.get('scene')=='english-vocab-world':
   if phase in ('after','revealed'):expected.extend([ss['title'],ss['tag']])
   if phase=='neutral' and (ss['tag'] in visible or ss.get('title') in visible):bad.append((k,n,size,phase,'premature vocabulary outcome',ss['tag']))
+ if data[k].get('scene')=='english-sentence-repair':
+  if ss.get('before'):expected.append(' '.join(ss['before']))
+  if phase in ('after','revealed') and ss.get('after'):expected.append(' '.join(ss['after']))
+  if phase=='neutral' and ss.get('after') and ' '.join(ss['after']) in visible:bad.append((k,n,size,phase,'premature edited answer',ss['after']))
+  if ss.get('kind')=='time' and phase in ('after','revealed'):
+   expected.extend([t for t in ss.get('events',[]) if t and (ss.get('mode')!='point' or t==ss.get('events',[])[-1])])
  if ss.get('kind')=='clue':expected.extend(ss.get('context',[]))
  elif ss.get('kind') in ('structure','soundwords'):expected.extend(ss.get('events',[]))
  elif ss.get('kind') in ('device','features'):expected.extend(ss.get('labels',[]))
@@ -28,7 +34,7 @@ def check(p,k,n,size,phase):
   chosen=ss['events'][ss.get('selected',0)]
   if phase in ('after','revealed'):expected.append(chosen)
   if phase=='neutral' and chosen in visible:bad.append((k,n,size,phase,'premature plot outcome',chosen))
- elif ss.get('kind')=='edit':
+ elif ss.get('kind')=='edit' and data[k].get('scene')!='english-sentence-repair':
   expected.append(ss['beforeText'])
   if phase in ('after','revealed'):expected.append(ss['afterText'])
   if phase=='neutral' and ss['afterText'] in visible:bad.append((k,n,size,phase,'premature edited answer',ss['afterText']))

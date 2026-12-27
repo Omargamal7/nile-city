@@ -11,46 +11,53 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-plot-mountain",
+    "scene": "english-sentence-repair",
     "set": {
-      "stages": [
-        [
-          "Before",
-          "Action in progress"
-        ],
-        [
-          "When",
-          "Short event interrupts"
-        ],
-        [
-          "After",
-          "The event is finished"
-        ]
+      "kind": "time",
+      "title": "Action in progress",
+      "mode": "duration",
+      "labels": [
+        "Past",
+        "Now"
       ],
-      "focus": 2,
-      "look": "timeline"
+      "events": [
+        "Was walking",
+        ""
+      ],
+      "icon": "walk",
+      "after": [
+        "I",
+        "was",
+        "walking."
+      ],
+      "afterFocus": [
+        1,
+        2
+      ],
+      "mark": 335,
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Past continuous and interrupted actions"
-          ],
-          [
-            "Discover",
-            "Was walking"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Long action”?",
       "choices": {
         "g0": "Was walking",
@@ -61,153 +68,283 @@
     },
     {
       "name": "show1",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Before",
-            "Action in progress"
-          ],
-          [
-            "When",
-            "Short event interrupts"
-          ],
-          [
-            "After",
-            "The event is finished"
-          ]
+        "kind": "time",
+        "title": "Action in progress",
+        "mode": "duration",
+        "labels": [
+          "Past",
+          "Now"
         ],
-        "focus": 0,
-        "look": "timeline"
+        "events": [
+          "Was walking",
+          ""
+        ],
+        "icon": "walk",
+        "after": [
+          "I",
+          "was",
+          "walking."
+        ],
+        "afterFocus": [
+          1,
+          2
+        ],
+        "mark": 335,
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Long action: Was walking."
+      "do": "show",
+      "say": "Past continuous shows an action in progress at a past time: was or were plus the -ing verb.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the picture to see the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Before",
-            "Action in progress"
-          ],
-          [
-            "When",
-            "Short event interrupts"
-          ],
-          [
-            "After",
-            "The event is finished"
-          ]
+        "kind": "time",
+        "title": "Short past event",
+        "mode": "point",
+        "labels": [
+          "Past",
+          "Now"
         ],
-        "focus": 1,
-        "look": "timeline"
+        "events": [
+          "",
+          "Rain started"
+        ],
+        "icon": "rain",
+        "after": [
+          "It",
+          "started",
+          "to",
+          "rain."
+        ],
+        "afterFocus": [
+          1
+        ],
+        "mark": 285,
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Short event: Rain started."
+      "do": "show",
+      "say": "Past simple describes a short completed event. It started to rain.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the picture to see the change."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Before",
-            "Action in progress"
-          ],
-          [
-            "When",
-            "Short event interrupts"
-          ],
-          [
-            "After",
-            "The event is finished"
-          ]
+        "kind": "time",
+        "title": "One event interrupts",
+        "mode": "interrupt",
+        "labels": [
+          "Past",
+          "Now"
         ],
-        "focus": 2,
-        "look": "timeline"
+        "events": [
+          "Was walking",
+          "Rain started"
+        ],
+        "icon": "rain",
+        "after": [
+          "I",
+          "was",
+          "walking."
+        ],
+        "afterFocus": [
+          1,
+          2
+        ],
+        "mark": 335,
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Together: When it started to rain."
+      "do": "show",
+      "say": "The walking was already in progress when the rain started. The short event interrupts the longer action.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the picture to see the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Past continuous uses was/were plus -ing for action in progress at a past time."
-          ]
+        "kind": "edit",
+        "title": "Combine both actions",
+        "before": [
+          "We",
+          "walk.",
+          "It",
+          "rains."
         ],
-        "given": 0
+        "after": [
+          "We",
+          "were",
+          "walking",
+          "when",
+          "it",
+          "rained."
+        ],
+        "beforeFocus": [
+          1,
+          3
+        ],
+        "afterFocus": [
+          1,
+          2,
+          5
+        ],
+        "action": "Combine tenses",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Past continuous uses was/were plus -ing for action in progress at a past time."
+      "do": "show",
+      "say": "Use past continuous for the long action and past simple for the interruption.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Past simple shows a finished event or the interruption."
-          ]
+        "kind": "edit",
+        "title": "While: ongoing action",
+        "before": [
+          "I",
+          "clean.",
+          "The",
+          "phone",
+          "rings."
         ],
-        "given": 0
+        "after": [
+          "While",
+          "I",
+          "was",
+          "cleaning,",
+          "the",
+          "phone",
+          "rang."
+        ],
+        "beforeFocus": [
+          1,
+          4
+        ],
+        "afterFocus": [
+          0,
+          2,
+          3,
+          6
+        ],
+        "action": "Use while",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Past simple shows a finished event or the interruption."
+      "do": "show",
+      "say": "While introduces an ongoing action; the phone rang is the short event.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "While can show an ongoing action; when can introduce a short event."
-          ]
+        "kind": "edit",
+        "title": "Choose was",
+        "before": [
+          "I",
+          "walking."
         ],
-        "given": 0
+        "after": [
+          "I",
+          "was",
+          "walking."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "Add was",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "While can show an ongoing action; when can introduce a short event."
+      "do": "show",
+      "say": "Use was with I, he, she and it.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Use was for I/he/she/it and were for you/we/they."
-          ]
+        "kind": "edit",
+        "title": "Choose were",
+        "before": [
+          "They",
+          "watching",
+          "TV."
         ],
-        "given": 0
+        "after": [
+          "They",
+          "were",
+          "watching",
+          "TV."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "Add were",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Use was for I/he/she/it and were for you/we/they."
+      "do": "show",
+      "say": "Use were with you, we and they.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "At eight last night, we ___ dinner."
-          ],
-          [
-            "Answer",
-            "were eating"
-          ]
+        "kind": "time",
+        "title": "In progress",
+        "mode": "duration",
+        "labels": [
+          "Past",
+          "Now"
         ],
-        "given": 1
+        "events": [
+          "Were eating",
+          ""
+        ],
+        "icon": "meal",
+        "after": [
+          "We",
+          "were",
+          "eating",
+          "dinner."
+        ],
+        "afterFocus": [
+          1,
+          2
+        ],
+        "mark": 335,
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "At eight last night, we ___ dinner. — Which was in progress?",
       "choices": {
         "o0": "were eating",
@@ -217,27 +354,38 @@
       "right": "o0",
       "wrong": "The specified past moment calls for were + eating.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The specified past moment calls for were + eating."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "I was cycling when I ___ the bell."
-          ],
-          [
-            "Answer",
-            "heard"
-          ]
+        "kind": "time",
+        "title": "The interruption",
+        "mode": "interrupt",
+        "labels": [
+          "Past",
+          "Now"
         ],
-        "given": 1
+        "events": [
+          "Was cycling",
+          "Heard bell"
+        ],
+        "icon": "bell",
+        "after": [
+          "I",
+          "heard",
+          "the",
+          "bell."
+        ],
+        "afterFocus": [
+          1
+        ],
+        "mark": 335,
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "I was cycling when I ___ the bell. — Pick the interruption.",
       "choices": {
         "o0": "hear",
@@ -247,7 +395,7 @@
       "right": "o1",
       "wrong": "The completed short event uses past simple.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The completed short event uses past simple."
       }
     }

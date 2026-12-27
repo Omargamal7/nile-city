@@ -11,41 +11,46 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "cannot",
-          "can’t"
-        ],
-        [
-          "the girls’ bags",
-          "Plural possession"
-        ]
+      "kind": "edit",
+      "title": "Missing letters",
+      "before": [
+        "cannot"
       ],
-      "given": 2
+      "after": [
+        "can’t"
+      ],
+      "beforeFocus": [
+        0
+      ],
+      "afterFocus": [
+        0
+      ],
+      "action": "Contract",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Apostrophes, colon and semicolon"
-          ],
-          [
-            "Discover",
-            "can’t"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “cannot”?",
       "choices": {
         "g0": "can’t",
@@ -56,126 +61,228 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "cannot",
-            "can’t"
-          ]
+        "kind": "edit",
+        "title": "Missing letters",
+        "before": [
+          "cannot"
         ],
-        "given": 0
+        "after": [
+          "can’t"
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          0
+        ],
+        "action": "Contract",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "cannot: can’t."
+      "do": "show",
+      "say": "The apostrophe shows where letters are missing. Cannot becomes can’t.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "the girls’ bags",
-            "Plural possession"
-          ]
+        "kind": "edit",
+        "title": "One owner",
+        "before": [
+          "the",
+          "girl",
+          "bag"
         ],
-        "given": 0
+        "after": [
+          "the",
+          "girl’s",
+          "bag"
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "Add apostrophe-s",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "the girls’ bags: Plural possession."
+      "do": "show",
+      "say": "For one girl, add apostrophe-s to show the bag belongs to her.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
-      "name": "show3",
-      "scene": "e5-learning-map",
+      "name": "show2B",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "List",
-            "Colon"
-          ]
+        "kind": "edit",
+        "title": "More than one owner",
+        "before": [
+          "the",
+          "girls",
+          "bags"
         ],
-        "given": 0
+        "after": [
+          "the",
+          "girls’",
+          "bags"
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "After plural s",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "List: Colon."
+      "do": "show",
+      "say": "For girls, a plural ending in s, put the apostrophe after the s.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "An apostrophe marks missing letters in a contraction or possession."
-          ]
+        "kind": "edit",
+        "title": "Who owns it?",
+        "before": [
+          "the",
+          "children",
+          "toys"
         ],
-        "given": 0
+        "after": [
+          "the",
+          "children’s",
+          "toys"
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "Add apostrophe-s",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "An apostrophe marks missing letters in a contraction or possession."
+      "do": "show",
+      "say": "Children is a plural that does not end in s. Add apostrophe-s to show possession.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show3",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Colon introduces a list",
+        "before": [
+          "Bring",
+          "three",
+          "things"
+        ],
+        "after": [
+          "Bring",
+          "three",
+          "things:",
+          "pens,",
+          "ruler,",
+          "glue."
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Add colon",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A colon may introduce a list after a complete statement.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Singular possession normally adds apostrophe-s; plural nouns ending in s add apostrophe after s."
-          ]
+        "kind": "edit",
+        "title": "Semicolon joins thoughts",
+        "before": [
+          "It",
+          "was",
+          "cold.",
+          "We",
+          "wore",
+          "coats."
         ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Singular possession normally adds apostrophe-s; plural nouns ending in s add apostrophe after s."
-    },
-    {
-      "name": "rule3",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "A colon can introduce a list after a complete statement."
-          ]
+        "after": [
+          "It",
+          "was",
+          "cold;",
+          "we",
+          "wore",
+          "coats."
         ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "A colon can introduce a list after a complete statement."
-    },
-    {
-      "name": "rule4",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "A semicolon can join two closely related complete sentences."
-          ]
+        "beforeFocus": [
+          2,
+          3
         ],
-        "given": 0
+        "afterFocus": [
+          2,
+          3
+        ],
+        "action": "Join related ideas",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "A semicolon can join two closely related complete sentences."
+      "do": "show",
+      "say": "A semicolon can connect two closely related complete sentences.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "We ___ go outside because it is raining."
-          ],
-          [
-            "Answer",
-            "can’t"
-          ]
+        "kind": "edit",
+        "title": "Contraction",
+        "before": [
+          "We",
+          "___",
+          "go",
+          "outside."
         ],
-        "given": 1
+        "after": [
+          "We",
+          "can’t",
+          "go",
+          "outside."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          1
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "We ___ go outside because it is raining. — Choose the contraction.",
       "choices": {
         "o0": "cant",
@@ -185,27 +292,35 @@
       "right": "o1",
       "wrong": "The apostrophe replaces the missing letters of cannot.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The apostrophe replaces the missing letters of cannot."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The two ___ bags were beside the door."
-          ],
-          [
-            "Answer",
-            "girls’"
-          ]
+        "kind": "edit",
+        "title": "Plural possession",
+        "before": [
+          "The",
+          "two",
+          "___",
+          "bags."
         ],
-        "given": 1
+        "after": [
+          "The",
+          "two",
+          "girls’",
+          "bags."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          2
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The two ___ bags were beside the door. — Choose plural possession.",
       "choices": {
         "o0": "girl’s",
@@ -215,7 +330,7 @@
       "right": "o1",
       "wrong": "Two girls means plural possessive, apostrophe after the s.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Two girls means plural possessive, apostrophe after the s."
       }
     }
