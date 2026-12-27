@@ -12,14 +12,14 @@ function art(set){
   <rect x="208" y="84" width="32" height="132" rx="10" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
   <path d="M217 214V90M231 214V90" stroke="#dcfce7" stroke-width="4" stroke-linecap="round"/>
   <g id="xtDyeLines" opacity="0" stroke="#e11d48" stroke-width="3.4" stroke-linecap="round">
-   <path d="M217 254V92M231 254V92"/>
-   <path d="M217 132C194 124 176 112 162 106M231 116C254 108 272 96 286 90"/>
+   <path id="xtDyeStem" d="M217 254V92M231 254V92"/>
+   <path id="xtDyeBranch" d="M217 132C194 124 176 112 162 106M231 116C254 108 272 96 286 90"/>
   </g>
   <g stroke="#d6bc9c" stroke-width="2.5" stroke-linecap="round" fill="none">
    <path d="M224 214V268M224 232L184 246M224 246L176 266M224 236L264 250M224 252L272 270"/>
    <path d="M184 246l-14-4M184 246l-12 8M264 250l14-4M264 250l12 8" stroke-width="1.8"/>
   </g>
-  <circle id="xtToken" cx="217" cy="252" r="7" fill="#fb7185" stroke="#fff" stroke-width="2" opacity="0"/>
+  <g id="xtRootWater" opacity="0" fill="#fb7185" stroke="#fff" stroke-width="1"><circle cx="168" cy="240" r="4"/><circle cx="279" cy="245" r="4"/><circle cx="198" cy="272" r="4"/></g><circle id="xtToken" cx="217" cy="252" r="7" fill="#fb7185" stroke="#fff" stroke-width="2" opacity="0"/>
   <g id="xtLeafFirm">
    <path d="M212 136C174 122 146 98 158 84C174 78 202 102 214 128Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
    <path id="xtVeinL" d="M210 130C188 118 172 104 162 94" stroke="#15803d" stroke-width="2.4" fill="none"/>
@@ -50,7 +50,7 @@ function art(set){
 }
 function apply(L,set,k){
  const dyed=['traced','cutSpots'].includes(k)
- L.one('#xtDyeLines').style.opacity=dyed?1:0
+ L.one('#xtDyeLines').style.opacity=dyed?1:0;L.one('#xtRootWater').style.opacity=k==='roots'?1:0;for(const id of ['#xtDyeStem','#xtDyeBranch']){const e=L.one(id);e.style.strokeDasharray='none';e.style.strokeDashoffset='0'}
  L.one('#xtVeinL').setAttribute('stroke',dyed?'#e11d48':'#15803d')
  L.one('#xtVeinR').setAttribute('stroke',dyed?'#e11d48':'#15803d')
  L.one('#xtToken').style.opacity=k==='roots'||k==='traced'?1:0
@@ -67,11 +67,12 @@ scene('xylem-tubes',{
  draw:(L,set)=>L.full(art(set))+L.piece('dye',dyeTap,[68,58,96,96],{tap:'Coloured water beaker',also:'disabled'}),
  states:Object.fromEntries(['plain','roots','traced','cutSpots','wilted','firm','nilePlants'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
-  absorb:{from:'plain',to:'roots',ms:1800,play:L=>[[L.one('#xtToken'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],0,1800]]},
-  climb:{from:'roots',to:'traced',ms:2600,play:L=>[[L.one('#xtToken'),[{transform:'translateY(0)'},{transform:'translateY(-150px)'}],0,2200],[L.one('#xtDyeLines'),[{opacity:0},{opacity:1}],600,2600]]},
+  absorb:{from:'plain',to:'roots',ms:2600,play:L=>[[L.one('#xtRootWater'),[{opacity:0,transform:'scale(1.12)',transformBox:'fill-box',transformOrigin:'center'},{opacity:1,transform:'scale(1)',offset:.45,transformBox:'fill-box',transformOrigin:'center'},{opacity:1,transform:'scale(1)',transformBox:'fill-box',transformOrigin:'center'}],0,2600],[L.one('#xtToken'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],1000,2600]]},
+  climb:{from:'roots',to:'traced',ms:3600,play:L=>[[L.one('#xtToken'),[{transform:'translateY(0)'},{transform:'translateY(-150px)',offset:.8},{transform:'translateY(-150px)'}],0,3600],[L.one('#xtDyeLines'),[{opacity:0},{opacity:1,offset:.12},{opacity:1}],0,3600],[L.one('#xtDyeStem'),[{strokeDasharray:'170px',strokeDashoffset:'170px'},{strokeDasharray:'170px',strokeDashoffset:'0px',offset:.63},{strokeDasharray:'170px',strokeDashoffset:'0px'}],0,3600],[L.one('#xtDyeBranch'),[{strokeDasharray:'80px',strokeDashoffset:'80px'},{strokeDasharray:'80px',strokeDashoffset:'0px'}],2100,3600],[L.one('#xtVeinL'),[{stroke:'#15803d'},{stroke:'#e11d48'}],2600,3600],[L.one('#xtVeinR'),[{stroke:'#15803d'},{stroke:'#e11d48'}],2600,3600]]},
   slice:{from:'traced',to:'cutSpots',ms:2000,play:L=>[[L.one('#xtCut'),[{opacity:0,transform:'translate(356px,76px) scale(.9)'},{opacity:1,transform:'translate(356px,64px) scale(1)'}],0,2000]]},
   recover:{from:'wilted',to:'firm',ms:2200,play:L=>[[L.one('#xtLeafWilt'),[{opacity:1},{opacity:0}],0,1600],[L.one('#xtLeafFirm'),[{opacity:0},{opacity:1}],600,2200]]},
-  showNile:{from:'firm',to:'nilePlants',ms:2000,play:L=>[[L.one('#xtNile'),[{opacity:0},{opacity:1}],0,2000]]}
+  showNile:{from:'firm',to:'nilePlants',ms:2000,play:L=>[[L.one('#xtNile'),[{opacity:0},{opacity:1}],0,2000]]},
+  recoverNile:{from:'wilted',to:'nilePlants',ms:3900,play:L=>[[L.one('#xtLeafWilt'),[{opacity:1},{opacity:0,offset:.48},{opacity:0}],0,3900],[L.one('#xtLeafFirm'),[{opacity:0,transform:'scaleY(.8)',transformBox:'fill-box',transformOrigin:'center bottom'},{opacity:1,transform:'scaleY(1)',transformBox:'fill-box',transformOrigin:'center bottom',offset:.48},{opacity:1,transform:'scaleY(1)',transformBox:'fill-box',transformOrigin:'center bottom'}],300,3900],[L.one('#xtToken'),[{opacity:0,transform:'translateY(0)'},{opacity:1,transform:'translateY(-36px)',offset:.21},{opacity:1,transform:'translateY(-150px)',offset:.62},{opacity:0,transform:'translateY(-150px)'}],0,2500],[L.one('#xtNile'),[{opacity:0,transform:'translate(344px,78px)'},{opacity:1,transform:'translate(344px,58px)'}],2350,3900]]}
  },
  cover:set=>box('0 0 560 300',art(set).replace('id="xtDyeLines" opacity="0"','id="xtDyeLines" opacity="1"').replace('id="xtCut" opacity="0"','id="xtCut" opacity="1"'))
 })
