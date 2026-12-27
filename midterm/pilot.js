@@ -15,6 +15,7 @@ function home(){
  }
  revMain('learn',`<div class="city pHome"><div class="sun"></div>${sky()}<div class="headline"><h1>Nile City</h1></div>
  <div class="pModes"><span>Learn Mode</span>${pilotSmall||!Object.keys(revBank).length?'':revBtn('Exam Mode','examHome()','link')}</div>
+ ${typeof NileAccount==='object'?NileAccount.statusBar():''}
  ${courseSwitch()}
  ${pilotSmall||!openPack.games.length?'':`<div class="row center">${revBtn(icon('die')+' Practice · '+gamesLabel(),'originalCity()','pill')}</div>`}
  ${pilotHouse()}

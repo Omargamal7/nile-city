@@ -92,8 +92,9 @@ async function part(request,whole){
 }
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url)
- if(e.request.method!=='GET'||!u.href.startsWith(root))return
+ if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(root)||u.pathname.startsWith('/api/'))return
  const name=u.href.slice(root.length).split(/[?#]/)[0]
+ if(name.startsWith('api/'))return
  if(e.request.mode==='navigate'){
   if(name===''||name==='index.html')e.respondWith(caches.open(pageStore).then(c=>c.match(root)).then(r=>r||fetch(e.request)))
  }else if(/^a\/.+\.mp3$/.test(name))e.respondWith(caches.open(soundStore).then(c=>c.match(root+name)).then(r=>r?part(e.request,r):fetch(e.request)))

@@ -59,7 +59,7 @@ sub('''<button class="pill" onclick="myShelf()">${icon('book',19)} My games</but
 sub('const tracks={','const tracks='+dump(audio)[:-1]+(',' if audio else ''))
 sub('Nile City Club · Grade 5</title>','Nile City · '+course['name']+'</title>')
 from pilot_build import bundles,course_source,lesson_css,pilot_sources
-sub('</style></head>',files('revision.css')+'\n'+''.join((P/s).with_suffix('.css').read_text()+'\n' for s in course['scripts'] if (P/s).with_suffix('.css').exists())+files('pilot.css pair.css coreGames.css')+lesson_css()+'</style></head>')
+sub('</style></head>',files('revision.css')+'\n'+''.join((P/s).with_suffix('.css').read_text()+'\n' for s in course['scripts'] if (P/s).with_suffix('.css').exists())+files('pilot.css pair.css coreGames.css account.css')+lesson_css()+'</style></head>')
 sub("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor")
 sub('function notebook(){','function notebook(){if(document.querySelector(".revision")){if(["learn","pilot"].includes(rView))pilotNotes();else midReport();return}')
 sub('onclick="home()">${icon(\'back\')} Nile City','onclick="originalCity()">${icon(\'back\')} Nile City')
@@ -107,7 +107,7 @@ sub('interest(2);home()">Switch game','interest(2);originalCity()">Switch game')
 sub("Copy 3 core games</button>","Back up everything</button>");sub("Restore core games</button>","Restore a backup</button>")
 sub("Copy and restore below apply only to the three original games. All other results stay in this browser.","The backup below has all of it.")
 data='const revCards='+dump(cards)+',revBank='+dump(bank)+',revSheets='+dump(papers)+',revRadio='+dump(stories)+';\n'
-sub('\nhome()\n</script>','\n'+data+course_source()+files('revision.js')+'\n'+'\n'.join((P/s).read_text() for s in course['scripts'])+'\n'+files('saveCode.js packGames.js')+'\n'+pilot_sources(audio)+files('coreGames.js')+'\nhome()\n</script>')
+sub('\nhome()\n</script>','\n'+data+course_source()+files('revision.js')+'\n'+'\n'.join((P/s).read_text() for s in course['scripts'])+'\n'+files('saveCode.js packGames.js')+'\n'+pilot_sources(audio)+files('coreGames.js account.js')+'\nhome()\n</script>')
 if missing:print(len(missing),'recordings are missing:',', '.join(missing[:6]),'…')
 out=out_dir(ID)/'index.html'
 out.write_text(base)

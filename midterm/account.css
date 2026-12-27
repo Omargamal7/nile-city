@@ -1,0 +1,76 @@
+/* Nile City cloud account UI — scoped under .na-* and #nileAcctDialog.
+ * Uses the existing Nile City tokens (--ink, --paper, --pale, --butter, --line, --shadow, --big).
+ */
+.na-status-wrap{display:flex;justify-content:center;padding:8px 12px 0;max-width:100%}
+.na-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:min(680px,100%);padding:8px 12px;border:2px solid var(--ink,#172e4d);border-radius:18px;background:#fffdf5;box-shadow:0 3px 0 #172e4d1f;font-size:15px;line-height:1.35;color:var(--ink,#172e4d)}
+.na-status-text{display:flex;align-items:center;gap:8px;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.na-dot{flex:0 0 11px;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink,#172e4d);background:#9aa8b8}
+.na-status[data-state="synced"] .na-dot,.na-status[data-state="local"] .na-dot{background:#2eab5f}
+.na-status[data-state="syncing"] .na-dot,.na-status[data-state="pending"] .na-dot{background:#f2b705}
+.na-status[data-state="offline"] .na-dot{background:#4f85a6}
+.na-status[data-state="conflict"] .na-dot,.na-status[data-state="tab-conflict"] .na-dot,.na-status[data-state="expired"] .na-dot,.na-status[data-state="too-large"] .na-dot,.na-status[data-state="error"] .na-dot,.na-status[data-state="throttled"] .na-dot{background:#d64545}
+.na-status-btn{min-height:44px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.na-status[data-state="conflict"] .na-status-btn,.na-status[data-state="tab-conflict"] .na-status-btn,.na-status[data-state="expired"] .na-status-btn{background:#ffdf70}
+
+/* Account modal (native <dialog> opened via showModal()) */
+#nileAcctDialog{width:min(560px,95vw);max-width:none;max-height:90dvh;background:var(--paper,#fffdf5);color:var(--ink,#172e4d);border:var(--line,3px solid #172e4d);border-radius:22px;box-shadow:var(--shadow,0 7px 0 #172e4d);padding:0}
+#nileAcctDialog:modal{overscroll-behavior:contain}
+#nileAcctDialog::backdrop{background:#132d51ae;overflow:hidden;overscroll-behavior:contain}
+.na-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accent,#ffcb65);border-bottom:var(--line,3px solid #172e4d);padding:12px 16px}
+.na-head h1{margin:0;font:650 22px/1.2 var(--big,Fredoka,system-ui,sans-serif)}
+.na-close{min-width:48px;min-height:48px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink,#172e4d);border-radius:50%;background:#fff;color:var(--ink,#172e4d);font-size:22px;font-weight:700;cursor:pointer}
+.na-body{display:grid;gap:14px;padding:16px;font-size:16px;line-height:1.45;grid-template-columns:minmax(0,1fr)}
+.na-body p,.na-body small{margin:0;overflow-wrap:anywhere}
+.na-note{padding:10px 12px;border-radius:14px;background:#eef6f9;border:2px solid #96bacb;font-size:15px}
+.na-warn{padding:10px 12px;border-radius:14px;background:#fff4d4;border:2px solid #d59d1a;font-size:15px}
+.na-err{padding:10px 12px;border-radius:14px;background:#ffe8e8;border:2px solid #c94747;color:#7a1c1c;font-size:15px}
+.na-ok{padding:10px 12px;border-radius:14px;background:#e6f7ee;border:2px solid #2b8a55;color:#144d2e;font-size:15px}
+.na-live:empty{display:none}
+.na-fieldset{border:2px solid #b9cbd6;border-radius:16px;padding:10px 12px 12px;margin:0;display:grid;gap:8px}
+.na-fieldset legend{font:700 15px/1.2 var(--big,Fredoka,system-ui,sans-serif);padding-inline:6px}
+.na-grade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.na-grade-opt{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:2px solid var(--ink,#172e4d);border-radius:14px;background:#fff;font-weight:700;cursor:pointer;text-align:center}
+.na-grade-opt input{width:20px;height:20px;accent-color:#116f73;margin:0;flex:0 0 auto}
+.na-grade-opt:has(input:checked){background:#dff5f3;border-color:#116f73;box-shadow:inset 0 0 0 1px #116f73}
+.na-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.na-tab{min-height:48px;padding:8px 10px;border:2px solid var(--ink,#172e4d);border-radius:14px;background:#fff;color:var(--ink,#172e4d);font:650 15px/1.15 var(--big,Fredoka,system-ui,sans-serif);cursor:pointer}
+.na-tab[aria-pressed="true"]{background:var(--ink,#172e4d);color:#fff}
+.na-form{display:grid;gap:12px}
+.na-field{display:grid;gap:4px}
+.na-field label{font-weight:700;font-size:15px}
+.na-input{width:100%;min-height:48px;padding:10px 12px;box-sizing:border-box;border:2px solid #536b80;border-radius:12px;background:#fff;color:var(--ink,#172e4d);font:inherit;font-size:max(1rem,1em)}
+.na-input[aria-invalid="true"]{border-color:#c94747;background:#fff6f6}
+.na-pw-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.na-pw-toggle{min-height:48px;min-width:68px;padding:0 12px;border:2px solid var(--ink,#172e4d);border-radius:12px;background:#fff;color:var(--ink,#172e4d);font:700 14px/1 inherit;cursor:pointer}
+.na-hint{font-size:13.5px;color:#3f586e}
+.na-field-err{font-size:14px;color:#9b1c1c;font-weight:700}
+.na-field-err:empty{display:none}
+.na-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.na-btn{min-height:48px;padding:10px 16px;border:2px solid var(--ink,#172e4d);border-radius:16px;background:#fff;color:var(--ink,#172e4d);font:650 15px/1.2 var(--big,Fredoka,system-ui,sans-serif);cursor:pointer;box-shadow:0 3px 0 #172e4d26}
+.na-btn-primary{background:#116f73;color:#fff;border-color:#0b4d50}
+.na-btn-warn{background:#ffdf70;color:#172e4d}
+.na-btn-danger{background:#fff0f0;color:#7a1c1c;border-color:#b93a48}
+.na-btn:disabled{opacity:.6;cursor:wait}
+.na-btn:focus-visible,.na-tab:focus-visible,.na-close:focus-visible,.na-pw-toggle:focus-visible,.na-input:focus-visible,.na-grade-opt:has(input:focus-visible){outline:3px solid #0b57d0;outline-offset:2px}
+.na-card{display:grid;gap:8px;padding:12px;border:2px solid #b9cbd6;border-radius:16px;background:#fff}
+.na-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:#3f586e}
+.na-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1.5px solid var(--ink,#172e4d);background:#f2f7fa;font-size:13px;font-weight:700}
+.na-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.na-compare > div{padding:10px;border:2px solid #b9cbd6;border-radius:14px;background:#fafdff;display:grid;gap:4px}
+.na-section{border-top:2px dashed #c8d3dc;padding-top:12px;display:grid;gap:10px}
+.na-section h2{margin:0;font:650 18px/1.2 var(--big,Fredoka,system-ui,sans-serif)}
+.na-backup-box{width:100%;min-height:110px;padding:10px;box-sizing:border-box;border:2px solid #536b80;border-radius:12px;font:14px/1.4 ui-monospace,monospace;background:#fff;color:var(--ink,#172e4d)}
+.na-file-label{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.na-file-label input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.na-guest-acct{border-top:2px dashed #c8d3dc;padding-top:12px;display:grid;gap:8px}
+.na-guest-acct .na-btn{width:100%;justify-content:center}
+@media(max-width:460px){
+ .na-tabs{grid-template-columns:1fr 1fr}
+ .na-tabs .na-tab-guest{grid-column:1 / -1}
+ .na-grade-grid,.na-compare{grid-template-columns:1fr}
+ .na-status{padding:8px 10px}
+ .na-status-btn{width:100%;justify-content:center}
+}
+@media(pointer:coarse){
+ .na-input,.na-pw-toggle,.na-btn,.na-tab,.na-grade-opt,.na-close{min-height:50px}
+}

@@ -262,6 +262,13 @@
   </section>`
  }
 
+ window.houseDestroy=()=>{
+  if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
+  if(typeof houseGarden!=='undefined'&&houseGarden.destroy)houseGarden.destroy()
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=0}
+  document.getElementById('houseToast')?.remove()
+  curView='home';resetTools()
+ }
  window.houseOpen=(view='home',keepTools=false)=>{
   if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
   if(view==='myhome'&&!myHomeReady())view='home'

@@ -39,7 +39,7 @@ def make(pack):
     left = re.search(r'"audio":"[A-Za-z0-9+/=]{1000,}', page)
     assert not left, 'a recording is still inside the page'
     sub("playerAudio.src='data:audio/mpeg;base64,'+", 'playerAudio.src=', 2)
-    sub("media-src data:;", "media-src 'self' data:; worker-src 'self'; manifest-src 'self';")
+    sub("media-src data:;", "connect-src 'self' https://g5a.pages.dev https://g6f.pages.dev; media-src 'self' data:; worker-src 'self'; manifest-src 'self';")
     sub('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="nile-version" content="@VERSION@"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">')
     sub("img-src data:;", "img-src 'self' data:;")
     sub('\nhome()\n</script>', '\n' + (r / 'web' / 'offline.js').read_text().replace('@MB@', str(round(size / 1e6))) + '\nhome()\n</script>')

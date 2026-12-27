@@ -70,7 +70,7 @@ function lesson(o){
   },
   // The end of the lesson. The first time through stays on record; later times are kept beside it.
   // A lesson without a school question (Science, Maths) is finished here. So its question for another day comes the next day.
-  record(){L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()})},
+  record(){let evId='';L.keep(d=>{d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-'+o.id+'-'+today()+'-'+Math.random().toString(36).slice(2,10);evId=d.run.evId;d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()});if(typeof NileAccount==='object'&&evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:'+o.id,label:o.title})},
   finish(){L.record();L.to(lessonGames(o).length?'door':o.school?.length?'q1':'menu')}
  }
  o.start=at=>{
