@@ -44,7 +44,7 @@
     },
     {
       "name": "try",
-      "at": "breath_milky",
+      "at": "breath_guess",
       "ask": "Compared with room air, exhaled air normally contains:",
       "choices": {
         "a": "More oxygen and less CO₂",
@@ -56,7 +56,7 @@
     },
     {
       "name": "fresh",
-      "at": "breath_milky",
+      "at": "breath_guess",
       "ask": "Which gas remains present in exhaled air, even though there is less of it?",
       "choices": {
         "a": "Oxygen",
