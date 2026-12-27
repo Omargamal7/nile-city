@@ -4,148 +4,272 @@
   "title": "Find the writer's plan",
   "label": "Paper 1 · Find the writer's plan",
   "source": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Nonfiction Booklet, school model answers (to p. 26) · p. 18, PDF page 21 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-document",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Structure",
-          "Time order",
-          "Purpose",
-          "Point of view"
+        "kind": "structure",
+        "title": "A writer’s plan",
+        "events": [
+          "First: plant seeds",
+          "Then: water them",
+          "Later: seedlings"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "tag": "Time order",
+        "layout": "time"
       },
-      "ask": "Let's explore find the writer's plan. Which approach would you like?",
+      "ask": "Which clue tells us these events are in time order?",
       "choices": {
-        "a": "See an example",
-        "b": "Work it out"
+        "a": "First, then, later",
+        "b": "Because, as a result"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Structure",
-          "Time order",
-          "Purpose",
-          "Point of view"
+        "kind": "structure",
+        "title": "Events in time",
+        "events": [
+          "First: plant seeds",
+          "Then: water them",
+          "Later: seedlings"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "tag": "Chronological order",
+        "layout": "time"
       },
       "do": "show",
-      "say": "This question asks for the text structure. Text structure is the plan the writer uses to put ideas in order.; The booklet gives these choices:; chronological order (events in the order they happened in time); cause and effect; problem and solution; compare and contrast; description; Biographies in the booklet use chronological order."
+      "say": "Text structure is how a writer arranges ideas. Chronological order means events are told in time order.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the event sequence."
+      }
+    },
+    {
+      "name": "show1B",
+      "at": "neutral",
+      "set": {
+        "kind": "structure",
+        "title": "Why did it happen?",
+        "events": [
+          "Rain falls",
+          "Puddles form"
+        ],
+        "tag": "Cause and effect",
+        "layout": "link"
+      },
+      "do": "show",
+      "say": "Cause and effect shows why something happened and what resulted. Rain falls; puddles form.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the cause and result."
+      }
+    },
+    {
+      "name": "show1C",
+      "at": "neutral",
+      "set": {
+        "kind": "structure",
+        "title": "A difficulty",
+        "events": [
+          "A tap leaks",
+          "Fix the leak"
+        ],
+        "tag": "Problem and solution",
+        "layout": "link"
+      },
+      "do": "show",
+      "say": "Problem and solution shows a difficulty and a way to deal with it. A tap leaks; fixing it stops the leak.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the problem and solution."
+      }
+    },
+    {
+      "name": "show1D",
+      "at": "neutral",
+      "set": {
+        "kind": "structure",
+        "title": "Two kinds of fruit",
+        "events": [
+          "Apple: thin skin",
+          "Orange: thick peel"
+        ],
+        "tag": "Compare and contrast",
+        "layout": "compare"
+      },
+      "do": "show",
+      "say": "Compare and contrast explains similarities or differences. Apples and oranges are both fruit, with different types of skin.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap both examples."
+      }
+    },
+    {
+      "name": "show1E",
+      "at": "neutral",
+      "set": {
+        "kind": "structure",
+        "title": "A red kite",
+        "events": [
+          "Bright red",
+          "Long tail",
+          "Flies in the sky"
+        ],
+        "tag": "Description",
+        "layout": "describe",
+        "icons": [
+          "kite"
+        ]
+      },
+      "do": "show",
+      "say": "Description gives details about a topic. Think of a red kite with a long tail and a bright colour.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the details."
+      }
     },
     {
       "name": "show2",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Structure",
-          "Time order",
-          "Purpose",
-          "Point of view"
+        "kind": "structure",
+        "title": "Roberto Clemente",
+        "events": [
+          "Childhood in Puerto Rico",
+          "Baseball and service",
+          "Died in 1972"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "tag": "Chronological order",
+        "layout": "time"
       },
       "do": "show",
-      "say": "School answer about Roberto Clemente: chronological order, because The passage describes Clemente's life in the order that events happened, from his childhood in Puerto Rico and his baseball career to his achievements, humanitarian work, and death in 1972."
+      "say": "The school answer says Clemente’s biography is chronological: childhood, baseball career, achievements and service, then his death in 1972.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the events in order."
+      }
     },
     {
       "name": "show3",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Structure",
-          "Time order",
-          "Purpose",
-          "Point of view"
+        "kind": "clue",
+        "title": "Why did the writer write?",
+        "context": [
+          "Deserts and People",
+          "Human actions harm deserts.",
+          "People can protect them."
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "clueIndex": 2,
+        "tag": "Explain harm and protection"
       },
       "do": "show",
-      "say": "The author's purpose is the reason the writer wrote the text.; Nonfiction writers often write to inform (to give facts) or to explain.; Write the purpose in one sentence that names the topic."
+      "say": "Author’s purpose means why the writer wrote the text. Nonfiction often informs or explains. Name the topic in your answer.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the writer’s clue."
+      }
     },
     {
       "name": "show4",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Structure",
-          "Time order",
-          "Purpose",
-          "Point of view"
+        "kind": "clue",
+        "title": "Deserts and People",
+        "context": [
+          "Human activities cause harm.",
+          "Conservation helps."
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "clueIndex": 1,
+        "tag": "Explain and inform"
       },
       "do": "show",
-      "say": "School answers:; Deserts and People: The author's main purpose is to explain how human activities can harm desert ecosystems and how people can help protect and conserve deserts.; Jesse Owens: The author's purpose is to inform readers about Jesse Owens's life, his struggles, and his contributions as an athlete and role model."
+      "say": "The school answer says the purpose of Deserts and People is to explain how human activity can harm deserts and how people can conserve them.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the conservation clue."
+      }
+    },
+    {
+      "name": "show4B",
+      "at": "neutral",
+      "set": {
+        "kind": "clue",
+        "title": "Jesse Owens",
+        "context": [
+          "His life and struggles",
+          "Athlete and role model"
+        ],
+        "clueIndex": 1,
+        "tag": "Inform about his life"
+      },
+      "do": "show",
+      "say": "The school answer says the Jesse Owens passage informs readers about his life, struggles and contributions as an athlete and role model.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the topic clue."
+      }
     },
     {
       "name": "show5",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Structure",
-          "Time order",
-          "Purpose",
-          "Point of view"
+        "kind": "clue",
+        "title": "Bethune",
+        "context": [
+          "A successful educator",
+          "Prominent leaders of her time"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "clueIndex": 0,
+        "tag": "The author admires her"
       },
       "do": "show",
-      "say": "The author's point of view is what the author thinks or feels about the topic.; Look at the words the author uses about the person or topic."
+      "say": "Point of view is what the author thinks or feels. Words such as successful educator and prominent leader show admiration.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the positive wording."
+      }
     },
     {
       "name": "show6",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Structure",
-          "Time order",
-          "Purpose",
-          "Point of view"
+        "kind": "structure",
+        "title": "Desert development",
+        "events": [
+          "Unplanned growth harms",
+          "Planning and conservation",
+          "People and deserts coexist"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "tag": "The author’s point of view",
+        "layout": "link"
       },
       "do": "show",
-      "say": "School answers:; How does the author feel about Mary McLeod Bethune? The author admires Bethune and presents her as an inspiring leader.; The author's point of view about desert development: The author believes that unplanned desert development is harmful. The author also believes that with careful planning and conservation, people and deserts can coexist."
+      "say": "The school answer says unplanned desert development is harmful. Careful planning and conservation can help people and deserts coexist.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the cause and response."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "structure",
+        "title": "Mary McLeod Bethune",
+        "events": [
+          "Born in 1875",
+          "Opened a school in Florida",
+          "A college by 1923"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "tag": "Chronological order",
+        "layout": "time"
       },
       "ask": "Bethune was born in 1875, attended school, then opened her own school in Florida. By 1923 it had become a college. — How is the passage about Mary McLeod Bethune organized?",
       "choices": {
@@ -155,26 +279,28 @@
         "d": "compare and contrast"
       },
       "right": "c",
-      "wrong": "The school answer is chronological order: her life is told in time order.",
+      "wrong": {
+        "a": "The passage gives milestones in her life, rather than one problem followed by its solution.",
+        "b": "The key pattern is the dates and events in order, not why one event caused another.",
+        "d": "The passage describes the same person at different times; it is not comparing two topics."
+      },
       "then": {
         "do": "show",
-        "say": "The school answer is chronological order: her life is told in time order."
+        "say": "Chronological order: the passage follows Bethune’s life through successive events and dates."
       }
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "clue",
+        "title": "Bethune",
+        "context": [
+          "A successful educator",
+          "Prominent leaders of her time"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Find the writer's plan"
+        "clueIndex": 1,
+        "tag": "The author admires her"
       },
       "ask": "The passage calls Bethune a successful educator and among the most prominent leaders of her time. — How does the author feel about Mary McLeod Bethune?",
       "choices": {
@@ -184,10 +310,14 @@
         "d": "He is unsure whether Bethune made a difference."
       },
       "right": "b",
-      "wrong": "This is the school answer.",
+      "wrong": {
+        "a": "Successful and prominent show that the writer values her work.",
+        "c": "The author uses positive words about Bethune, not criticism or mockery.",
+        "d": "Successful educator and prominent leader show clear admiration, not uncertainty."
+      },
       "then": {
         "do": "show",
-        "say": "This is the school answer."
+        "say": "The author admires Bethune and shows her as an inspiring leader."
       }
     }
   ],
