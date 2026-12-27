@@ -129,7 +129,7 @@ function editArt(s,on){
  if(s.chip&&!on)out+='<g data-edit-strip="">'+R(155,151,250,40,'#e8c583','#a66d31',8)+T(280,179,s.chip,29,'#233445','middle',800)+'</g>';
  else out+=L(280,148,280,183,'#a66d31',5)+'<path d="M280 185l-10-14h20z" fill="#a66d31"/>';
  if(on)out+=R(40,196,480,78,'#dce8d8','#71967d',8)+lines(s.afterText,53,231,452,29,'#213f38',2,750);
- else out+=R(40,196,480,78,'#eee8d5','#bda78a',8)+T(280,245,'?',36,'#6b8180','middle',800);
+ else out+=R(40,196,480,78,'#eee8d5','#bda78a',8)+T(280,245,'?',36,'#395350','middle',800);
  return out
 }
 
