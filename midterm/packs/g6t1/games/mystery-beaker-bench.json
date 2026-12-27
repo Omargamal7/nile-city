@@ -1,0 +1,296 @@
+{
+ "subject": "sc",
+ "topic": "Mystery Beaker Bench",
+ "title": "Mystery Beaker Bench",
+ "rules": [
+  {
+   "title": "Solutions & Paired Litmus (9-1)",
+   "text": "A solute dissolves in a solvent (such as salt in water). Acids turn blue litmus red (red stays red); alkalis turn red litmus blue (blue stays blue); neutral solutions change neither. Never taste or handle real chemicals.",
+   "source": "B02 pp. 58–59, ex. 116–117"
+  },
+  {
+   "title": "Evaporation & Dissolved Gases (9-2)",
+   "text": "Evaporation changes liquid water into water vapour. Saltwater and baking-soda solution leave solid residue behind, whereas carbonated sparkling water contains dissolved carbon dioxide gas that escapes leaving no solid.",
+   "source": "B02 pp. 60–63, ex. 118–120"
+  },
+  {
+   "title": "Aqueous Metals & New Residue (10-1, 10-2)",
+   "text": "An aqueous solution has water as solvent. In the virtual dilute hydrochloric acid comparison, aluminium and iron react releasing hydrogen gas while gold resists. Evaporating the post-reaction aluminium liquid leaves a dull white non-bubbling solid with different properties.",
+   "source": "B02 pp. 65–69, ex. 121–123"
+  }
+ ],
+ "items": [
+  {
+   "id": "g6t1-g6sc19-1",
+   "lesson": "g6sc19",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "litmus", "cup": "alkali", "showDipped": true, "hideGroup": true},
+   "prompt": "In a clear solution, red litmus turns blue and blue litmus stays blue. Which group does this solution belong to?",
+   "options": ["Acidic", "Neutral", "Alkaline"],
+   "answer": 2,
+   "wrong": [
+    "In an acidic solution blue litmus turns red so both strips end red, not blue.",
+    "In a neutral solution neither strip changes colour, so red litmus would remain red.",
+    ""
+   ],
+   "hint": "An alkali turns red litmus blue while blue litmus remains blue (examples in the binder: soapy water and baking soda solution).",
+   "sourceLabel": "B02 9-1 · pp. 58–59, ex. 116–117"
+  },
+  {
+   "id": "g6t1-g6sc19-2",
+   "lesson": "g6sc19",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "litmus", "cup": "neutral", "showDipped": true, "hideGroup": true},
+   "prompt": "Paired red and blue litmus strips are dipped into a clear solution, and both strips stay their starting colours. Which group is it?",
+   "options": ["Neutral", "Acidic", "Alkaline"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "An acidic solution turns blue litmus red rather than leaving both strips unchanged.",
+    "An alkaline solution turns red litmus blue rather than leaving both strips unchanged."
+   ],
+   "hint": "Neutral solutions such as saltwater and distilled water change neither red nor blue litmus.",
+   "sourceLabel": "B02 9-1 · pp. 58–59, ex. 116–117"
+  },
+  {
+   "id": "g6t1-g6sc19-3",
+   "lesson": "g6sc19",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "litmus", "cup": "dissolve", "showDipped": false, "hideGroup": true},
+   "prompt": "In a saltwater solution, which substance is the solvent?",
+   "options": ["Salt", "Water", "Litmus"],
+   "answer": 1,
+   "wrong": [
+    "Salt is the solute that dissolves into the liquid, not the solvent.",
+    "",
+    "Litmus is an indicator strip used to group solutions, not part of saltwater itself."
+   ],
+   "hint": "A solution forms when a solute dissolves in a solvent: in saltwater, salt is the solute and water is the solvent.",
+   "sourceLabel": "B02 9-1 · pp. 58–59, ex. 116–117"
+  },
+  {
+   "id": "g6t1-g6sc19-4",
+   "lesson": "g6sc19",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "litmus", "cup": "acidMystery", "showDipped": false, "hideGroup": true},
+   "prompt": "In the binder's lemon-juice or vinegar example (acidic solutions), what paired litmus result is observed?",
+   "options": ["Blue litmus turns red and red litmus stays red", "Red litmus turns blue and blue litmus stays blue", "Neither litmus strip changes colour"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Red litmus turning blue while blue stays blue indicates an alkaline solution such as soapy water or baking soda solution.",
+    "No change on either strip indicates a neutral solution such as distilled water or saltwater."
+   ],
+   "hint": "Lemon juice and vinegar are acidic examples in the binder: blue litmus turns red and red litmus remains red.",
+   "sourceLabel": "B02 9-1 · pp. 58–59, ex. 116–117"
+  },
+  {
+   "id": "g6t1-g6sc20-1",
+   "lesson": "g6sc20",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "evaporate", "dish": "saltBefore", "hideResidue": true},
+   "prompt": "What remains in the dish in the binder's saltwater evaporation example?",
+   "options": ["Salt crystals", "More liquid water than started", "A metal spoon"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Evaporation turns liquid water into water vapour that leaves the dish, so liquid water decreases.",
+    "Only the dissolved salt from the saltwater remains behind as white crystals."
+   ],
+   "hint": "When liquid water in saltwater changes into water vapour, the dissolved salt remains behind in the dish as crystals.",
+   "sourceLabel": "B02 9-2 · pp. 60–63, ex. 118–120"
+  },
+  {
+   "id": "g6t1-g6sc20-2",
+   "lesson": "g6sc20",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "evaporate", "dish": "sparkling", "hideResidue": true},
+   "prompt": "What dissolved gas is in the binder's carbonated sparkling-water example?",
+   "options": ["Nitrogen only", "Carbon dioxide", "Solid salt"],
+   "answer": 1,
+   "wrong": [
+    "The binder identifies the dissolved gas in carbonated water as carbon dioxide, not nitrogen.",
+    "",
+    "Salt is a solid solute that leaves crystals behind; carbonated water contains dissolved carbon dioxide gas."
+   ],
+   "hint": "Carbonated water contains dissolved carbon dioxide gas, which escapes into the air and leaves no solid residue.",
+   "sourceLabel": "B02 9-2 · pp. 60–63, ex. 118–120"
+  },
+  {
+   "id": "g6t1-g6sc20-3",
+   "lesson": "g6sc20",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "evaporate", "dish": "bothBefore", "hideResidue": true},
+   "prompt": "What is evaporation in these aqueous solution investigations?",
+   "options": ["Gas becoming solid", "Liquid water becoming water vapour", "Food becoming nutrients"],
+   "answer": 1,
+   "wrong": [
+    "Evaporation starts with liquid water changing into water vapour, not gas freezing into a solid.",
+    "",
+    "Breaking food down into nutrients is digestion; liquid water changing into water vapour is evaporation."
+   ],
+   "hint": "Evaporation changes liquid water into water vapour, allowing us to observe whether a tested solution leaves solid residue.",
+   "sourceLabel": "B02 9-2 · pp. 60–63, ex. 118–120"
+  },
+  {
+   "id": "g6t1-g6sc20-4",
+   "lesson": "g6sc20",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "evaporate", "dish": "bothBefore", "hideResidue": true},
+   "prompt": "Compare the binder's baking-soda solution example with its carbonated-water example when the water leaves:",
+   "options": ["Baking-soda solution leaves solid residue, while carbonated water leaves no solid residue", "Carbonated water leaves salt crystals, while baking-soda solution leaves only gas", "Both leave shiny metallic gold bars"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Carbonated water holds dissolved carbon dioxide gas that escapes leaving no solid, whereas baking-soda solution leaves solid residue.",
+    "Neither solution contains gold; baking-soda solution leaves white solid residue and carbonated water leaves none."
+   ],
+   "hint": "Dissolved solids in the saltwater and baking-soda examples leave solid residue, while dissolved carbon dioxide in carbonated water escapes leaving no solid.",
+   "sourceLabel": "B02 9-2 · pp. 60–63, ex. 118–120"
+  },
+  {
+   "id": "g6t1-g6sc21-1",
+   "lesson": "g6sc21",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "metals", "phase": "before", "hideGas": true},
+   "prompt": "What does the word “aqueous” tell you about a solution?",
+   "options": ["Water is the solvent", "Only metals can be present", "It contains no liquid"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "An aqueous solution can hold many kinds of dissolved substances, not only metals.",
+    "An aqueous solution is a liquid mixture whose solvent is water."
+   ],
+   "hint": "An aqueous solution is any solution that has water as its solvent.",
+   "sourceLabel": "B02 10-1 · pp. 65, 66, 68, ex. 121–122"
+  },
+  {
+   "id": "g6t1-g6sc21-2",
+   "lesson": "g6sc21",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "metals", "phase": "bubbling", "hideGas": true},
+   "prompt": "Which gas does the binder identify bubbling out in the virtual aluminium and dilute hydrochloric acid example?",
+   "options": ["Oxygen", "Hydrogen", "Nitrogen"],
+   "answer": 1,
+   "wrong": [
+    "Oxygen is released during photosynthesis; the binder names hydrogen in the aluminium and dilute hydrochloric acid reaction.",
+    "",
+    "The binder identifies the gas produced in the aluminium and dilute hydrochloric acid observation as hydrogen, not nitrogen."
+   ],
+   "hint": "In the virtual observation of aluminium (and iron/steel wool) with dilute hydrochloric acid, hydrogen gas bubbles form.",
+   "sourceLabel": "B02 10-1 · pp. 65, 66, 68, ex. 121–122"
+  },
+  {
+   "id": "g6t1-g6sc21-3",
+   "lesson": "g6sc21",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "metals", "phase": "before", "hideGas": true},
+   "prompt": "Which named metal is shown resisting dilute hydrochloric acid in the school binder example?",
+   "options": ["Iron", "Aluminium", "Gold"],
+   "answer": 2,
+   "wrong": [
+    "Iron or steel wool reacts with dilute hydrochloric acid in the binder's observation, forming bubbles and changing.",
+    "Aluminium reacts with dilute hydrochloric acid in the binder's observation, releasing hydrogen bubbles and getting smaller.",
+    ""
+   ],
+   "hint": "Gold resists dilute hydrochloric acid in the binder's comparison, helping explain why ancient Egyptian gold objects stayed shiny.",
+   "sourceLabel": "B02 10-1 · pp. 65, 66, 68, ex. 121–122"
+  },
+  {
+   "id": "g6t1-g6sc21-4",
+   "lesson": "g6sc21",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "metals", "phase": "before", "hideGas": true},
+   "prompt": "In the virtual comparison of aluminium and iron/steel wool in dilute hydrochloric acid, which visible signs indicate a reaction?",
+   "options": ["Gas bubbles form, surfaces change and the metal pieces get smaller", "The metals stay completely unchanged just like gold", "The water freezes into solid ice cubes"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Gold remains unchanged in the comparison, whereas aluminium and iron react visibly.",
+    "No freezing occurs; bubbles form and the reacting metal pieces change surface and get smaller."
+   ],
+   "hint": "Gas bubbles, changing surfaces, and shrinking aluminium or iron pieces are visible evidence of chemical reaction in the virtual comparison.",
+   "sourceLabel": "B02 10-1 · pp. 65, 66, 68, ex. 121–122"
+  },
+  {
+   "id": "g6t1-g6sc22-1",
+   "lesson": "g6sc22",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "residue", "step": 2, "hideTest": true},
+   "prompt": "In the ordinary saltwater evaporation example, what substance is recovered?",
+   "options": ["Pure aluminium", "Dissolved salt", "A new metal"],
+   "answer": 1,
+   "wrong": [
+    "Ordinary saltwater contains salt dissolved in water, not aluminium.",
+    "",
+    "Evaporating ordinary saltwater recovers the dissolved salt rather than forming a new metal."
+   ],
+   "hint": "Evaporating ordinary saltwater recovers dissolved salt, contrasting with chemical reactions where a different substance forms.",
+   "sourceLabel": "B02 10-2 · pp. 67, 69, ex. 123"
+  },
+  {
+   "id": "g6t1-g6sc22-2",
+   "lesson": "g6sc22",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "residue", "step": 3, "hideTest": true},
+   "prompt": "Which result supports the binder's conclusion that a new substance formed after aluminium reacted with acid and the clear liquid was evaporated?",
+   "options": ["The residue has different appearance and reaction behaviour", "The aluminium was shiny at the start", "The same container was used"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Knowing aluminium started shiny describes only the starting metal, not how the residue changed.",
+    "Using the same container does not show chemical change; the white residue's dull look and lack of bubbling show changed properties."
+   ],
+   "hint": "The white solid residue is not shiny like aluminium and does not bubble in the follow-up test — changed properties supporting chemical change.",
+   "sourceLabel": "B02 10-2 · pp. 67, 69, ex. 123"
+  },
+  {
+   "id": "g6t1-g6sc22-3",
+   "lesson": "g6sc22",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "residue", "step": 3, "hideTest": true},
+   "prompt": "What does the white solid residue left from the post-reaction aluminium liquid tell us?",
+   "options": ["The original aluminium has been regenerated unchanged", "It has different properties from the starting aluminium", "All matter vanished forever"],
+   "answer": 1,
+   "wrong": [
+    "Unlike shiny bubbling aluminium, the white solid is dull and does not bubble in the follow-up test, so it is not unchanged aluminium.",
+    "",
+    "Matter did not vanish: evaporating the clear liquid revealed a white solid with new properties."
+   ],
+   "hint": "The contrasting white residue has different properties from the starting shiny aluminium, showing that a different substance formed.",
+   "sourceLabel": "B02 10-2 · pp. 67, 69, ex. 123"
+  },
+  {
+   "id": "g6t1-g6sc22-4",
+   "lesson": "g6sc22",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "residue", "step": 3, "hideTest": true},
+   "prompt": "In the binder's reported follow-up check on the white solid left after the aluminium reaction, how does it compare with starting aluminium?",
+   "options": ["It is not shiny and does not bubble as the original aluminium did", "It looks bright silver and bubbles twice as fast as aluminium", "It turns into green plant starch"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "The white residue neither looks shiny like aluminium nor bubbles like the starting metal.",
+    "Starch is plant food tested with iodine; the metal-acid reaction leaves an inorganic white solid with changed properties."
+   ],
+   "hint": "The white residue is dull rather than shiny and does not bubble in the follow-up test, giving clear evidence of a chemical change.",
+   "sourceLabel": "B02 10-2 · pp. 67, 69, ex. 123"
+  }
+ ]
+}

@@ -3,7 +3,7 @@ Run after build.py g6t1 and web_build.py. PARTIAL=1 permits development checks.
 All cloud calls use synthetic accounts on intercepted URLs, never live APIs.
 """
 from pathlib import Path
-import os,sys,json,time,re
+import os,sys,json,time,re,functools,http.server,threading
 from playwright.sync_api import sync_playwright,Error
 from accounttest import MockBackend, route_app, ui_auth, wait_for, CANONICAL
 ROOT=Path(__file__).resolve().parents[2]
@@ -94,6 +94,22 @@ with sync_playwright() as pw:
     health(p,errors,slug)
    print('PASS all game wrong/right taps at',w,h,flush=True)
  print('PASS',len(data),'lessons and',len(games),'games',flush=True)
+ # The real website should link to Grade 6 and cache the pack independently.
+ if not (os.getenv('GAMES_ONLY') or os.getenv('ACCOUNTS_ONLY')):
+  class Quiet(http.server.SimpleHTTPRequestHandler):
+   def log_message(self,*a):pass
+  server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'midterm/site')))
+  threading.Thread(target=server.serve_forever,daemon=True).start()
+  try:
+   base=f'http://127.0.0.1:{server.server_port}/'
+   p.goto(base,timeout=30000);p.locator('.coursePick a[href="g6t1/"]').click();p.wait_for_url(base+'g6t1/')
+   until(p,'web.left===0',30)
+   assert ev('caches.keys().then(x=>x.some(k=>k.startsWith("nile-g6t1-page-")))'), 'Grade 6 cache missing'
+   c.set_offline(True);p.reload(wait_until='domcontentloaded');p.wait_for_selector('.pTile')
+   assert p.locator('.pTile').count()==len(data)
+   c.set_offline(False);print('PASS Grade 6 route and real service worker offline reload',flush=True)
+  finally:
+   c.set_offline(False);server.shutdown();server.server_close()
  # Same actual grade6 build via canonical intercepted route, mock test backend only.
  # Keep same context in single-process Chromium; fresh page for account test.
  if os.getenv('ACCOUNT_TEST','1')=='1':

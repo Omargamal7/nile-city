@@ -1,0 +1,279 @@
+{
+ "subject": "sc",
+ "topic": "Wild Nile",
+ "title": "Wild Nile",
+ "rules": [
+  {
+   "title": "Food-Chain Arrows (7-1)",
+   "text": "Producers such as green plants make food using light. Primary consumers eat plants, secondary consumers eat primary consumers, and arrows always point from the food toward the eater to show energy transfer.",
+   "source": "B02 pp. 50–51, ex. 109–110"
+  },
+  {
+   "title": "Air & Water Circulation (7-2)",
+   "text": "Water evaporates from lakes, rivers and seas and leaves plants by transpiration, condenses into cloud droplets, and returns by precipitation for roots to absorb again.",
+   "source": "B02 p. 52, ex. 111–113"
+  },
+  {
+   "title": "Desert, Nile & Wadi al-Hitan (8-1)",
+   "text": "Both desert and Nile chains rest on producers at the base of the food pyramid. Marine whale fossils in Wadi al-Hitan show that today's desert was once an ancient sea.",
+   "source": "B02 pp. 53–56, ex. 114–115"
+  }
+ ],
+ "items": [
+  {
+   "id": "g6t1-g6sc16-1",
+   "lesson": "g6sc16",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "chain", "chain": "leaves3", "hideRoles": true, "arrows": "shown"},
+   "prompt": "In a pictured chain of leaves → caterpillar → bird, which is its producer?",
+   "options": ["Bird", "Leaves (plant)", "Caterpillar"],
+   "answer": 1,
+   "wrong": [
+    "The bird eats the caterpillar in this chain, so it is a consumer rather than the producer.",
+    "",
+    "The caterpillar eats the leaves as a primary consumer; plant leaves make food using light."
+   ],
+   "hint": "Green plant leaves are the producer at the start of leaves → caterpillar → bird, making food using light.",
+   "sourceLabel": "B02 7-1 · pp. 50–51, ex. 109–110"
+  },
+  {
+   "id": "g6t1-g6sc16-2",
+   "lesson": "g6sc16",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "chain", "chain": "wheat3", "hideRoles": false, "arrows": "mystery"},
+   "prompt": "In wheat → grasshopper → frog, the arrow from grasshopper to frog means:",
+   "options": ["Frog gets energy by eating the grasshopper", "Grasshopper eats the frog", "They are the same animal"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "A food-chain arrow points from the food toward the organism eating it, not from eater to food.",
+    "Grasshopper and frog are distinct organisms at primary and secondary consumer levels in this chain."
+   ],
+   "hint": "An arrow in a food chain represents energy moving from food to the organism eating it: from grasshopper to frog.",
+   "sourceLabel": "B02 7-1 · pp. 50–51, ex. 109–110"
+  },
+  {
+   "id": "g6t1-g6sc16-3",
+   "lesson": "g6sc16",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "chain", "chain": "grass5", "hideRoles": true, "arrows": "shown"},
+   "prompt": "In the school grass → grasshopper → frog → snake → eagle chain, the apex predator shown is:",
+   "options": ["Grass", "Frog", "Eagle"],
+   "answer": 2,
+   "wrong": [
+    "Grass is the producer at the start of the chain, making food using light.",
+    "In this chain the frog is eaten by the snake, so the frog is not the top predator.",
+    ""
+   ],
+   "hint": "In grass → grasshopper → frog → snake → eagle, the eagle stands at the top as the apex predator shown.",
+   "sourceLabel": "B02 7-1 · pp. 50–51, ex. 109–110"
+  },
+  {
+   "id": "g6t1-g6sc16-4",
+   "lesson": "g6sc16",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "chain", "chain": "grass5", "hideRoles": true, "arrows": "shown"},
+   "prompt": "In grass → grasshopper → frog, which feeding level does the frog occupy in this chain?",
+   "options": ["Secondary consumer", "Producer", "Primary consumer"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Grass is the producer; frogs are animals that get energy by eating consumers.",
+    "The grasshopper eating grass is the primary consumer, so the frog eating the grasshopper is the secondary consumer."
+   ],
+   "hint": "In grass → grasshopper → frog, grass is the producer, grasshopper is the primary consumer, and frog is the secondary consumer.",
+   "sourceLabel": "B02 7-1 · pp. 50–51, ex. 109–110"
+  },
+  {
+   "id": "g6t1-g6sc16-5",
+   "lesson": "g6sc16",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "chain", "chain": "grass5", "hideRoles": false, "arrows": "mystery"},
+   "prompt": "Which way does an energy arrow point between any food organism and the organism that eats it?",
+   "options": ["From the food toward the eater", "From the eater backward toward its food", "In a closed loop from apex predator back into sunlight"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Pointing from eater to food reverses energy transfer; food-derived energy moves into the eater.",
+    "Food-chain arrows show energy moving from food to eater along feeding levels, not cycling back into sunlight."
+   ],
+   "hint": "Every food-chain arrow points from the food toward the organism eating it to represent energy transfer.",
+   "sourceLabel": "B02 7-1 · pp. 50–51, ex. 109–110"
+  },
+  {
+   "id": "g6t1-g6sc17-1",
+   "lesson": "g6sc17",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "cycle", "focus": "cloud", "hideNames": true},
+   "prompt": "Which process forms liquid droplets from water vapour?",
+   "options": ["Condensation", "Inhalation", "Combustion"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Inhalation is breathing air in, not turning water vapour into liquid cloud droplets.",
+    "Combustion is burning; cooling water vapour into liquid droplets is condensation."
+   ],
+   "hint": "Condensation forms liquid water droplets from water vapour, such as when clouds form in the sky.",
+   "sourceLabel": "B02 7-2 · p. 52, ex. 111–113"
+  },
+  {
+   "id": "g6t1-g6sc17-2",
+   "lesson": "g6sc17",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "cycle", "focus": "plant", "hideNames": true},
+   "prompt": "What releases water vapour from plant leaves into the air?",
+   "options": ["Transpiration", "Circulation", "Digestion"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Circulation transports blood inside animal bodies; plant leaves release water vapour by transpiration.",
+    "Digestion breaks down food; leaves release water vapour into the air through transpiration."
+   ],
+   "hint": "Plants contribute water vapour to the air through leaf transpiration.",
+   "sourceLabel": "B02 7-2 · p. 52, ex. 111–113"
+  },
+  {
+   "id": "g6t1-g6sc17-3",
+   "lesson": "g6sc17",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "cycle", "focus": "rain", "hideNames": true},
+   "prompt": "Which process returns water from clouds to Earth's surface?",
+   "options": ["Precipitation", "Dissolving salt", "Excretion"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Dissolving salt mixes a solute in water; water falling from clouds to Earth is precipitation.",
+    "Excretion removes wastes from an organism; rain returning water from clouds to Earth is precipitation."
+   ],
+   "hint": "Precipitation returns water from clouds to Earth's surface, where soil and plant roots can receive it again.",
+   "sourceLabel": "B02 7-2 · p. 52, ex. 111–113"
+  },
+  {
+   "id": "g6t1-g6sc17-4",
+   "lesson": "g6sc17",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "cycle", "focus": "air", "hideNames": false},
+   "prompt": "How do animals and green plants exchange oxygen and carbon dioxide with the air?",
+   "options": ["Animals use oxygen and release carbon dioxide; green plants use carbon dioxide in photosynthesis and also respire", "Animals only release oxygen while green plants never respire", "Neither plants nor animals exchange gases with the air"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Animals use oxygen and release carbon dioxide, and green plants also respire continuously while using carbon dioxide in photosynthesis.",
+    "Both plants and animals actively exchange oxygen and carbon dioxide with their surroundings."
+   ],
+   "hint": "Animals use oxygen and release carbon dioxide; green plants use carbon dioxide and release oxygen during photosynthesis while also respiring.",
+   "sourceLabel": "B02 7-2 · p. 52, ex. 111–113"
+  },
+  {
+   "id": "g6t1-g6sc17-5",
+   "lesson": "g6sc17",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "cycle", "focus": "all", "hideNames": false},
+   "prompt": "What happens to water vapour after it leaves a plant leaf by transpiration?",
+   "options": ["It enters the air, can condense into clouds and return by precipitation to be reused", "It leaves the water cycle forever and vanishes", "It turns into a repeating circular food chain"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Water does not leave the cycle forever; it changes form and location and is reused.",
+    "Water cycling reuses water across states and places; do not confuse it with food chains, which show energy transfer from producers to consumers."
+   ],
+   "hint": "Water vapour from transpiration enters the air, can condense into clouds and return by precipitation so roots can absorb water again.",
+   "sourceLabel": "B02 7-2 · p. 52, ex. 111–113"
+  },
+  {
+   "id": "g6t1-g6sc18-1",
+   "lesson": "g6sc18",
+   "tier": 1,
+   "type": "mcq",
+   "state": {"mode": "ecosystems", "view": "nile", "hideBase": true},
+   "prompt": "In the binder's Nile ecosystem example, what belongs at the producer level?",
+   "options": ["Crocodile", "Nile perch", "Algae and water plants"],
+   "answer": 2,
+   "wrong": [
+    "Nile crocodiles occur as top carnivores in the Nile model, not producers.",
+    "Nile perch are carnivorous fish at the secondary consumer level in the Nile model.",
+    ""
+   ],
+   "hint": "In the Nile model, algae and water plants are the producers at the base of the food chain.",
+   "sourceLabel": "B02 8-1 · pp. 53–56, ex. 114–115"
+  },
+  {
+   "id": "g6t1-g6sc18-2",
+   "lesson": "g6sc18",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "ecosystems", "view": "desert", "hideBase": true},
+   "prompt": "Which organism is a primary consumer in the binder's desert example?",
+   "options": ["Grasshopper", "Shrub", "Grass"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Desert shrubs are producers that make their own food at the base of the desert chain.",
+    "Desert grasses are producers; grasshoppers eat desert plants as primary consumers."
+   ],
+   "hint": "Desert shrubs and grasses are producers, while plant-eaters such as grasshoppers (and jerboas) are primary consumers.",
+   "sourceLabel": "B02 8-1 · pp. 53–56, ex. 114–115"
+  },
+  {
+   "id": "g6t1-g6sc18-3",
+   "lesson": "g6sc18",
+   "tier": 2,
+   "type": "mcq",
+   "state": {"mode": "ecosystems", "view": "fossils", "hideBase": false},
+   "prompt": "What do Wadi al-Hitan (Valley of the Whales) fossil whales help show?",
+   "options": ["Ancient marine life in what is now desert", "That whales live in the desert today", "That food chains do not exist"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Whales do not live in dry desert sand today; their fossils remain from when the area was marine.",
+    "Food chains existed in the ancient sea and exist today; the fossils show that environments change over time."
+   ],
+   "hint": "Wadi al-Hitan whale fossils indicate that today's desert was once a marine environment, showing that environments change.",
+   "sourceLabel": "B02 8-1 · pp. 53–56, ex. 114–115"
+  },
+  {
+   "id": "g6t1-g6sc18-4",
+   "lesson": "g6sc18",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "ecosystems", "view": "split", "hideBase": true},
+   "prompt": "Where are producers placed in a food pyramid for both desert and Nile ecosystems?",
+   "options": ["At the base of the pyramid, supporting higher feeding levels", "Only at the top peak above top carnivores", "Outside the pyramid because dry deserts need no producers"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Top carnivores occupy the upper level, whereas producers form the broad base.",
+    "Both dry desert and water ecosystems depend on producers at the base of the food pyramid."
+   ],
+   "hint": "A food pyramid puts producers at its base in both land and water ecosystems to show that higher feeding levels depend on them.",
+   "sourceLabel": "B02 8-1 · pp. 53–56, ex. 114–115"
+  },
+  {
+   "id": "g6t1-g6sc18-5",
+   "lesson": "g6sc18",
+   "tier": 3,
+   "type": "mcq",
+   "state": {"mode": "ecosystems", "view": "nile", "hideBase": true},
+   "prompt": "In the binder's Nile model (algae/water plants → tilapia → Nile perch → Nile crocodile), which is the secondary consumer?",
+   "options": ["Nile perch", "Algae and water plants", "Tilapia"],
+   "answer": 0,
+   "wrong": [
+    "",
+    "Algae and water plants are the producers at the base of this Nile chain.",
+    "Herbivorous tilapia eat water plants as primary consumers, while carnivorous Nile perch eating them are secondary consumers."
+   ],
+   "hint": "In this Nile chain, algae and water plants are producers, tilapia are primary consumers, Nile perch are secondary consumers, and Nile crocodiles are top carnivores.",
+   "sourceLabel": "B02 8-1 · pp. 53–56, ex. 114–115"
+  }
+ ]
+}

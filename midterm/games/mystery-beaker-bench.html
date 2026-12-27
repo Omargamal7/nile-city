@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Mystery Beaker Bench | Nile City</title>
+<style>
+:root{color-scheme:dark;--ink:#f8fafc;--sub:#cbd5e1;--gold:#fde047;--green:#4ade80;--blue:#38bdf8;--warn:#fb923c;--surface:#142336;--line:#365470}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -15%,#223a5e,#09121e 70%);color:var(--ink);font:14px/1.32 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+h1,h2,p{margin:0}
+main{max-width:860px;margin:0 auto;padding:6px 8px}
+.topbar{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{font-size:18px}
+.tier-bar,.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.tier-btn,.control{background:#1b334c;border:1px solid #4e6f8c;border-radius:12px;min-height:46px;padding:8px 12px;font-weight:750}
+.tier-btn[aria-pressed=true],.control[aria-pressed=true]{border-color:var(--blue);background:#173d56}
+.rule-card{padding:10px;background:#13283c;border-radius:10px;border:1px solid #2e4c66}
+.rule-card strong{display:block;color:var(--gold);margin-bottom:3px}
+.rule-card small{display:block;color:#94a3b8;margin-top:4px}
+.stage-card{background:linear-gradient(180deg,#102338,#0b1827);border:1px solid #355876;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #0006}
+.stage-svg{display:block;width:100%;height:auto;max-height:195px}
+.bench-controls{display:flex;gap:6px;padding:5px 6px;background:#091522;border-top:1px solid #243f58}
+.bench-btn{flex:1 1 0;min-width:0;min-height:44px;padding:4px 8px;border-radius:10px;border:1px solid #3f6380;background:#163048;color:#e2f2ff;font-size:12px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.bench-btn:hover:not(:disabled){background:#204463}
+.bench-btn[aria-pressed=true]{border-color:var(--gold);background:#2d3b22;color:#fef9c3}
+.question{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:7px 9px;margin-top:6px}
+.q-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:#a3c4dc;font-weight:700}
+.q-meta strong{color:var(--gold)}
+.prompt{font-size:14.5px;line-height:1.28;font-weight:800;margin:4px 0 6px;color:#fff}
+.choices{display:grid;grid-template-columns:1fr;gap:5px}
+.choice{width:100%;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid #4a6c88;background:#1b364e;color:#fff;font-size:13.5px;line-height:1.22;font-weight:750;text-align:left;display:flex;align-items:center;gap:8px}
+.choice:hover:not(:disabled){background:#254968}
+.choice .key{flex:0 0 24px;height:24px;border-radius:50%;background:#0d2030;border:1px solid #5f83a0;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--gold)}
+.choice.correct{border-color:var(--green);background:#174734}
+.choice.selected-wrong{border-color:var(--warn);background:#3b2416;opacity:.88}
+body.club.said .choices{display:none!important}
+.feedback{margin-top:6px;padding:6px 9px;border-radius:10px;background:#0c1d2d;border-left:3px solid var(--blue)}
+.feedback.warn{border-left-color:var(--warn);background:#342015}
+.feedback.success{border-left-color:var(--green);background:#113629}
+.feedback .head{font-size:13px;font-weight:850;color:#fff}
+.feedback .explain{font-size:12.5px;line-height:1.28;color:#dbeafe;margin-top:2px}
+.cite{font-size:10.5px;color:#94a3b8;margin-top:4px}
+.next,.summary button{background:#fde047;color:#0f2430;font-weight:850;border:0;border-radius:24px;padding:10px 18px;min-height:48px}
+.summary{margin-top:8px;padding:14px;background:#13293c;border-radius:16px;border:1px solid #40637c}
+.summary h2{color:var(--gold);font-size:21px}
+.summary p{margin-top:7px;font-size:14px}
+.summary .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{background:#1d4252;border:1px solid #38bdf866;padding:4px 9px;border-radius:9px;font-size:12px;color:#e0f2fe}
+@media(max-height:680px){
+ main{padding:4px 6px}
+ .stage-svg{max-height:132px}
+ .bench-controls{padding:4px 5px;gap:5px}
+ .bench-btn{font-size:11.5px;padding:3px 6px}
+ .question{margin-top:5px;padding:6px 8px}
+ .prompt{font-size:13.5px;line-height:1.24;margin:3px 0 5px}
+ .choice{padding:5px 8px;font-size:13px}
+ .feedback{margin-top:5px;padding:5px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <h1>🧪 Mystery Beaker Bench</h1>
+ <a data-return href="#club">Back to Nile City</a>
+</header>
+<nav class="tier-bar" aria-label="Levels">
+ <button class="tier-btn" type="button" data-tier="1">Level 1 · Litmus &amp; Crystals</button>
+ <button class="tier-btn" type="button" data-tier="2">Level 2 · Solvents &amp; Metals</button>
+ <button class="tier-btn" type="button" data-tier="3">Level 3 · Reaction Evidence</button>
+</nav>
+<div class="toolbar">
+ <button id="resetLab" class="control" type="button">Reset virtual bench</button>
+</div>
+<section class="rules" aria-label="Rules">
+ <div id="sourceRules"></div>
+</section>
+<main>
+ <section id="stageCard" class="stage-card" aria-label="Virtual beaker bench">
+  <svg id="stageSvg" class="stage-svg" viewBox="0 0 560 210" role="img" aria-label="Virtual chemistry bench simulation">
+   <defs>
+    <linearGradient id="mbBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f2136"/><stop offset="100%" stop-color="#1a3754"/></linearGradient>
+   </defs>
+   <rect width="560" height="210" fill="url(#mbBg)"/>
+   <rect y="180" width="560" height="30" fill="#1e293b"/>
+   <text x="488" y="20" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700">Virtual bench only</text>
+
+   <!-- MODE 1: LITMUS & SOLUTION -->
+   <g id="gLitmus">
+    <g transform="translate(154 0)">
+     <path d="M-54 68L-46 174Q0 184 46 174L54 68Z" fill="#e0f2fe" fill-opacity=".15" stroke="#bae6fd" stroke-width="2.2"/>
+     <path d="M-48 106Q0 114 48 106L44 172Q0 181-44 172Z" fill="#38bdf8" fill-opacity=".32"/>
+     <g id="ltClump" fill="#f8fafc"><circle cx="-8" cy="164" r="3.8"/><circle cx="2" cy="166" r="4"/><circle cx="10" cy="163" r="3.8"/></g>
+     <g id="ltSpread" fill="#f8fafc"><circle cx="-24" cy="124" r="2.8"/><circle cx="18" cy="122" r="2.8"/><circle cx="-6" cy="144" r="2.8"/><circle cx="24" cy="152" r="2.8"/><circle cx="-18" cy="160" r="2.8"/></g>
+     <text id="ltCupALbl" x="0" y="198" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-weight="800">Uniform solution</text>
+    </g>
+    <g transform="translate(384 0)">
+     <path d="M-58 68L-50 174Q0 184 50 174L58 68Z" fill="#e0f2fe" fill-opacity=".15" stroke="#bae6fd" stroke-width="2.2"/>
+     <path d="M-52 106Q0 114 52 106L48 172Q0 181-48 172Z" fill="#7dd3fc" fill-opacity=".28"/>
+     <g id="ltHolder">
+      <rect x="-26" y="36" width="16" height="66" rx="3" fill="#ef4444" stroke="#fff" stroke-width="1.4"/>
+      <rect id="ltRedTip" x="-26" y="74" width="16" height="28" rx="2" fill="#ef4444"/>
+      <rect x="10" y="36" width="16" height="66" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+      <rect id="ltBlueTip" x="10" y="74" width="16" height="28" rx="2" fill="#2563eb"/>
+     </g>
+     <text id="ltCupBLbl" x="0" y="198" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="800">Paired red &amp; blue litmus</text>
+    </g>
+   </g>
+
+   <!-- MODE 2: EVAPORATION DISHES -->
+   <g id="gEvap" display="none">
+    <g transform="translate(162 0)">
+     <path d="M-82 126L-64 172Q0 182 64 172L82 126Z" fill="#e0f2fe" fill-opacity=".16" stroke="#cbd5e1" stroke-width="2.5"/>
+     <path id="evLiqA" d="M-72 140Q0 148 72 140L62 170Q0 179-62 170Z" fill="#38bdf8" fill-opacity=".4"/>
+     <g id="evVapA" stroke="#bae6fd" stroke-width="2.2" fill="none"><path d="M-26 116c-5-12 5-20 0-32"/><path d="M4 112c-5-12 5-20 0-32"/><path d="M30 116c-5-12 5-20 0-32"/></g>
+     <g id="evCrystals" fill="#f8fafc"><rect x="-36" y="160" width="9" height="9"/><rect x="-14" y="162" width="10" height="10"/><rect x="10" y="161" width="9" height="9"/><rect x="28" y="160" width="9" height="9"/></g>
+     <text id="evLblA" x="0" y="198" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="800">Dish A: Dissolved solid</text>
+    </g>
+    <g transform="translate(398 0)">
+     <path d="M-82 126L-64 172Q0 182 64 172L82 126Z" fill="#e0f2fe" fill-opacity=".16" stroke="#cbd5e1" stroke-width="2.5"/>
+     <path id="evLiqB" d="M-72 140Q0 148 72 140L62 170Q0 179-62 170Z" fill="#38bdf8" fill-opacity=".4"/>
+     <g id="evBubB" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.4">
+      <circle cx="-24" cy="154" r="4"/><circle cx="0" cy="148" r="4.5"/><circle cx="22" cy="156" r="4"/>
+      <circle cx="-16" cy="98" r="4.5"/><circle cx="14" cy="90" r="5"/>
+     </g>
+     <text id="evLblB" x="0" y="198" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800">Dish B: Sparkling water</text>
+    </g>
+   </g>
+
+   <!-- MODE 3: AQUEOUS METALS -->
+   <g id="gMetals" display="none">
+    <g transform="translate(114 0)">
+     <path d="M-42 52V162A42 16 0 0 0 42 162V52Z" fill="#e0f2fe" fill-opacity=".15" stroke="#bae6fd" stroke-width="2.2"/>
+     <path d="M-38 96Q0 102 38 96V160A38 14 0 0 1-38 160Z" fill="#38bdf8" fill-opacity=".3"/>
+     <rect id="mtAl" x="-16" y="140" width="32" height="20" rx="4" fill="#cbd5e1" stroke="#fff" stroke-width="1.8"/>
+     <g id="mtBubAl" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.3"><circle cx="-10" cy="124" r="4"/><circle cx="8" cy="112" r="4.5"/><circle cx="-2" cy="98" r="4"/></g>
+     <text x="0" y="198" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="800">Aluminium</text>
+    </g>
+    <g transform="translate(280 0)">
+     <path d="M-42 52V162A42 16 0 0 0 42 162V52Z" fill="#e0f2fe" fill-opacity=".15" stroke="#bae6fd" stroke-width="2.2"/>
+     <path d="M-38 96Q0 102 38 96V160A38 14 0 0 1-38 160Z" fill="#38bdf8" fill-opacity=".3"/>
+     <path id="mtFe" d="M-18 152c6-12 14 10 20-4s10 12 16 0c-6 12-22 14-36 4z" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
+     <g id="mtBubFe" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.3"><circle cx="-8" cy="126" r="3.8"/><circle cx="8" cy="114" r="4.2"/></g>
+     <text x="0" y="198" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="800">Iron / steel</text>
+    </g>
+    <g transform="translate(446 0)">
+     <path d="M-42 52V162A42 16 0 0 0 42 162V52Z" fill="#e0f2fe" fill-opacity=".15" stroke="#bae6fd" stroke-width="2.2"/>
+     <path d="M-38 96Q0 102 38 96V160A38 14 0 0 1-38 160Z" fill="#38bdf8" fill-opacity=".3"/>
+     <polygon points="-18,158 -9,138 10,138 18,158" fill="#facc15" stroke="#fef08a" stroke-width="1.8"/>
+     <path id="mtAuShine" d="M0 120v8M-4 124h8M18 126v6M15 129h6" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+     <text x="0" y="198" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="800">Gold</text>
+    </g>
+    <text id="mtBanner" x="250" y="34" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800">Equal aqueous containers</text>
+   </g>
+
+   <!-- MODE 4: POST-REACTION RESIDUE -->
+   <g id="gResidue" display="none">
+    <g id="rsCard1" transform="translate(102 0)">
+     <rect x="-64" y="38" width="128" height="132" rx="14" fill="#0d1c2c" stroke="#64748b" stroke-width="2"/>
+     <rect x="-22" y="106" width="44" height="24" rx="5" fill="#cbd5e1" stroke="#fff" stroke-width="2"/>
+     <circle cx="-10" cy="88" r="3.8" fill="#7dd3fc"/><circle cx="8" cy="80" r="4" fill="#7dd3fc"/>
+     <text x="0" y="60" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="800">1 · Shiny Al</text>
+     <text x="0" y="154" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700">Bubbles in acid</text>
+    </g>
+    <g id="rsCard2" transform="translate(280 0)">
+     <rect x="-64" y="38" width="128" height="132" rx="14" fill="#0d1c2c" stroke="#38bdf8" stroke-width="2"/>
+     <path d="M-34 86V138A34 12 0 0 0 34 138V86Z" fill="#e0f2fe" fill-opacity=".15" stroke="#bae6fd" stroke-width="1.8"/>
+     <path d="M-30 108Q0 114 30 108V136A30 10 0 0 1-30 136Z" fill="#38bdf8" fill-opacity=".32"/>
+     <text x="0" y="60" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">2 · Clear liquid</text>
+     <text x="0" y="154" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700">After reaction</text>
+    </g>
+    <g id="rsCard3" transform="translate(458 0)">
+     <rect x="-64" y="38" width="128" height="132" rx="14" fill="#0d1c2c" stroke="#34d399" stroke-width="2"/>
+     <path d="M-40 116L-30 138Q0 144 30 138L40 116Z" fill="#e0f2fe" fill-opacity=".16" stroke="#cbd5e1" stroke-width="2"/>
+     <path d="M-22 134Q-10 122 0 126Q12 120 22 134Z" fill="#f8fafc"/>
+     <text x="0" y="60" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="800">3 · White solid</text>
+     <text id="rsTestLbl" x="0" y="154" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="700">Evaporated dish</text>
+    </g>
+   </g>
+  </svg>
+  <div id="benchControls" class="bench-controls" role="group" aria-label="Hands-on beaker bench controls"></div>
+ </section>
+
+ <section class="question" id="question">
+  <div class="q-meta"><span id="counter"></span><strong id="phase">Beaker Bench</strong></div>
+  <p id="prompt" class="prompt"></p>
+  <div id="choices" class="choices" role="group" aria-label="Answer choices"></div>
+  <div class="feedback" id="feedback" role="status" aria-live="polite">
+   <p class="head" id="message"></p>
+   <p class="explain" id="explain"></p>
+  </div>
+  <div id="cite" class="cite"></div>
+  <button id="next" class="next" type="button" hidden>Next check →</button>
+ </section>
+
+ <section id="summary" class="summary" hidden>
+  <h2>🧪 Lab Report Complete!</h2>
+  <p id="result"></p>
+  <p id="best"></p>
+  <div id="badges" class="badges"></div>
+  <div class="actions">
+   <button id="rematch" type="button" hidden>Review missed checks</button>
+   <button id="again" type="button">Play again</button>
+   <button id="nextTier" type="button">Next level</button>
+  </div>
+ </section>
+</main>
+<script>
+(()=>{
+"use strict";
+const D=clubQuestions,$=id=>document.getElementById(id),STORE_KEY="nile_g6_mystery_beaker_bench_v1";
+const badgeNames={litmus_pro:"🧪 Indicator Pro",streak_4:"✨ Clean Bench (4)",chemist:"🔬 Solution Detective"};
+let progress={bestScore:0,bestAccuracy:0,tiersCompleted:[false,false,false],badges:[],totalPlayed:0};
+try{
+ const p=JSON.parse(clubStore.getItem(STORE_KEY)||"null");
+ if(p&&typeof p==="object"){
+  for(const k of ["bestScore","bestAccuracy","totalPlayed"])if(Number.isFinite(p[k]))progress[k]=p[k];
+  if(Array.isArray(p.tiersCompleted)&&p.tiersCompleted.length===3)progress.tiersCompleted=p.tiersCompleted.map(Boolean);
+  if(Array.isArray(p.badges))progress.badges=p.badges.filter(x=>typeof x==="string");
+ }
+}catch{}
+const save=()=>{try{clubStore.setItem(STORE_KEY,JSON.stringify(progress))}catch{}};
+const award=k=>{if(!progress.badges.includes(k))progress.badges.push(k)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+for(const rule of (D.rules||[])){
+ const c=document.createElement("div");c.className="rule-card";
+ for(const [tag,t] of [["strong",rule.title],["div",rule.text],["small",rule.source]])if(t){const e=document.createElement(tag);e.textContent=t;c.append(e)}
+ $("sourceRules").append(c);
+}
+
+let tier=1,queue=[],idx=0,item=null,answered=false,firstMiss=false,wrongChoice=-1,score=0,firstCorrect=0,streak=0,marks=[],missed=new Set,isRematch=false;
+let sim={stirred:true,dipped:false,dryLevel:0,solventLens:false,tubeRun:false,resStep:3};
+
+function resetSimFor(q){
+ const st=q.state||{};
+ sim={
+  stirred:st.cup!=="dissolve",
+  dipped:!!st.showDipped,
+  dryLevel:0,
+  solventLens:false,
+  tubeRun:st.phase==="bubbling",
+  resStep:st.step||2
+ };
+}
+
+function renderStage(){
+ const st=item.state||{},mode=st.mode||"litmus";
+ $("gLitmus").style.display=mode==="litmus"?"":"none";
+ $("gEvap").style.display=mode==="evaporate"?"":"none";
+ $("gMetals").style.display=mode==="metals"?"":"none";
+ $("gResidue").style.display=mode==="residue"?"":"none";
+
+ if(mode==="litmus"){
+  $("ltClump").style.opacity=sim.stirred?"0":"1";
+  $("ltSpread").style.opacity=sim.stirred?"1":".2";
+  $("ltCupALbl").textContent=answered&&st.cup==="dissolve"?"Salt (solute) + Water (solvent)":(sim.stirred?"Uniform solution":"Stir solute in liquid");
+  const dip=answered||sim.dipped;
+  $("ltHolder").setAttribute("transform",dip?"translate(0 32)":"translate(0 0)");
+  let rCol="#ef4444",bCol="#2563eb",lbl="Clean red & blue strips";
+  if(dip){
+   const cup=st.cup==="acidMystery"?(answered?"acid":"neutral"):st.cup;
+   if(cup==="alkali"){rCol="#2563eb";bCol="#2563eb";lbl=answered?"Alkaline: both end blue":"Dipped: red→blue, blue→blue";}
+   else if(cup==="acid"){rCol="#ef4444";bCol="#ef4444";lbl=answered?"Acidic: both end red":"Dipped: both end red";}
+   else{rCol="#ef4444";bCol="#2563eb";lbl=st.cup==="acidMystery"&&!answered?"Reference water: no change":"Dipped: neither changed";}
+  }
+  $("ltRedTip").setAttribute("fill",rCol);
+  $("ltBlueTip").setAttribute("fill",bCol);
+  $("ltCupBLbl").textContent=lbl;
+ }
+
+ if(mode==="evaporate"){
+  const dry=answered||sim.dryLevel>0;
+  $("evLiqA").style.opacity=answered?"0":sim.dryLevel?".45":"1";
+  $("evLiqB").style.opacity=answered?"0":sim.dryLevel?".45":"1";
+  $("evVapA").style.opacity=dry?"1":".2";
+  const showRes=answered||!st.hideResidue;
+  $("evCrystals").style.opacity=showRes&&answered?"1":"0";
+  $("evBubB").style.opacity=st.dish==="sparkling"||answered?"1":".35";
+  $("evLblA").textContent=answered?"Solid crystals remain":"Dish A: Aqueous solution";
+  $("evLblB").textContent=answered?"CO₂ escaped · no solid":"Dish B: Sparkling solution";
+ }
+
+ if(mode==="metals"){
+  const run=answered||sim.tubeRun;
+  $("mtBubAl").style.opacity=run?"1":"0";
+  $("mtBubFe").style.opacity=run?"1":"0";
+  $("mtAl").setAttribute("transform",run?"translate(5 4) scale(.72)":"");
+  $("mtFe").setAttribute("transform",run?"translate(4 3) scale(.76)":"");
+  $("mtAuShine").style.opacity=answered?"1":".35";
+  $("mtBanner").textContent=answered?"H₂ bubbles on Al & Fe · Gold resists unchanged":sim.solventLens?"Aqueous solvent: liquid water":run?"Bubbles rising in Al & Fe tubes":"Equal virtual containers before check";
+ }
+
+ if(mode==="residue"){
+  const s=answered?3:sim.resStep;
+  $("rsCard1").style.opacity=s>=1?"1":".35";
+  $("rsCard2").style.opacity=s>=2?"1":".35";
+  $("rsCard3").style.opacity=s>=3?"1":".35";
+  $("rsTestLbl").textContent=answered?"Dull · no bubbles (new properties)":"Virtual evaporated dish";
+ }
+ renderBenchButtons();
+}
+
+function renderBenchButtons(){
+ const box=$("benchControls"),st=item.state||{},mode=st.mode||"litmus";
+ box.replaceChildren();
+ const mk=(label,pressed,fn)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="bench-btn";
+  if(pressed!==null)b.setAttribute("aria-pressed",String(pressed));
+  b.textContent=label;
+  b.onclick=()=>{club.sfx("craft");fn();renderStage()};
+  box.append(b);
+ };
+ if(mode==="litmus"){
+  if(st.cup==="dissolve")mk(sim.stirred?"🧂 Uniform Mix":"🧂 Stir Solute",sim.stirred,()=>{sim.stirred=!sim.stirred});
+  mk("🧪 Dip Paired Strips",sim.dipped,()=>{sim.dipped=true});
+  mk("↺ Clean Strips",!sim.dipped,()=>{sim.dipped=false});
+ }else if(mode==="evaporate"){
+  mk("💨 Virtual Evaporate",sim.dryLevel>0,()=>{sim.dryLevel=sim.dryLevel?0:1});
+  mk("↺ Refill Dishes",sim.dryLevel===0,()=>{sim.dryLevel=0});
+ }else if(mode==="metals"){
+  mk("💧 Solvent Check",sim.solventLens,()=>{sim.solventLens=!sim.solventLens});
+  if(st.phase==="bubbling")mk(sim.tubeRun?"🫧 Bubbling On":"🫧 Replay Tubes",sim.tubeRun,()=>{sim.tubeRun=!sim.tubeRun});
+ }else if(mode==="residue"){
+  mk("1 · Metal",sim.resStep===1,()=>{sim.resStep=1});
+  mk("2 · Clear Liquid",sim.resStep===2,()=>{sim.resStep=2});
+  mk("3 · Residue",sim.resStep===3,()=>{sim.resStep=3});
+ }
+}
+
+function status(){
+ club.status({level:tier,n:idx,total:queue.length,score,marks});
+ $("counter").textContent="Bench "+(idx+1)+" / "+queue.length;
+}
+
+function setFeedback(head,detail,kind=""){
+ $("feedback").className="feedback"+(kind?" "+kind:"");
+ $("message").textContent=head;
+ $("explain").innerHTML=club.mixed(detail);
+}
+
+function draw(){
+ item=queue[idx];answered=false;firstMiss=false;wrongChoice=-1;
+ resetSimFor(item);
+ $("next").hidden=true;
+ $("phase").textContent=item.lesson?item.lesson.toUpperCase():"Beaker Bench";
+ $("prompt").textContent=item.prompt;
+ $("cite").textContent=item.sourceLabel||"";
+ setFeedback("Use the virtual bench tools, then select your conclusion.","");
+ renderStage();
+
+ const entries=shuffle(item.options.map((t,i)=>[i,t]));
+ const box=$("choices");box.replaceChildren();
+ const btns=[];
+ entries.forEach(([origIdx,text],pos)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="choice";b.dataset.orig=String(origIdx);
+  const k=document.createElement("span");k.className="key";k.textContent="ABC"[pos]||String(pos+1);
+  const s=document.createElement("span");s.textContent=text;
+  b.append(k,s);
+  b.onclick=()=>pick(origIdx,b);
+  box.append(b);
+  btns.push([b,origIdx]);
+ });
+ status();
+ club.ask(item.id,{
+  right:btns.filter(([,i])=>i===item.answer).map(([b])=>b),
+  wrong:btns.filter(([,i])=>i!==item.answer).map(([b])=>b),
+  see:[$("stageCard"),$("prompt")]
+ });
+}
+
+function pick(origIdx,btn){
+ if(answered)return;
+ if(origIdx!==item.answer){
+  firstMiss=true;wrongChoice=origIdx;streak=0;missed.add(item.id);
+  btn.disabled=true;btn.classList.add("selected-wrong");
+  club.sfx("wrong");
+  const why=(item.wrong&&item.wrong[origIdx])||"Compare the virtual bench evidence carefully and try another option.";
+  setFeedback("Re-check the virtual bench observation",why,"warn");
+  renderStage();
+  const live=[...document.querySelectorAll("#choices .choice")].filter(b=>!b.disabled);
+  club.step({
+   right:live.filter(b=>Number(b.dataset.orig)===item.answer),
+   wrong:live.filter(b=>Number(b.dataset.orig)!==item.answer),
+   see:[$("stageCard"),$("prompt")]
+  });
+  return;
+ }
+ answered=true;wrongChoice=-1;
+ document.querySelectorAll("#choices .choice").forEach(b=>{
+  b.disabled=true;
+  if(Number(b.dataset.orig)===item.answer)b.classList.add("correct");
+ });
+ club.sfx("right");
+ if(!firstMiss){
+  score+=10;firstCorrect++;streak++;
+  award("litmus_pro");
+  if(streak>=4)award("streak_4");
+ }
+ marks[idx]=firstMiss?"no":"yes";
+ renderStage();
+ setFeedback(firstMiss?"Verified on the virtual bench":"Clean lab deduction! +10",item.hint,"success");
+ club.answer(!firstMiss);
+ $("next").textContent=idx+1===queue.length?"See results →":"Next check →";
+ $("next").hidden=false;
+ status();
+ club.ready($("next"),$("feedback"));
+}
+
+function start(t,custom=null,rematch=false){
+ tier=t;isRematch=rematch;
+ const pool=custom||club.pick(D.items,D.items.filter(x=>x.tier===t));
+ queue=club.part&&!custom?pool:shuffle(pool);
+ idx=0;score=0;firstCorrect=0;streak=0;marks=[];missed=new Set;
+ $("stageCard").hidden=false;$("question").hidden=false;$("summary").hidden=true;
+ document.querySelectorAll(".tier-btn").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.tier)===t)));
+ draw();
+}
+
+function finish(){
+ $("stageCard").hidden=true;$("question").hidden=true;$("summary").hidden=false;
+ const acc=Math.round(100*firstCorrect/Math.max(1,queue.length));
+ progress.bestScore=Math.max(progress.bestScore,score);
+ if(!isRematch){
+  progress.bestAccuracy=Math.max(progress.bestAccuracy,acc);
+  progress.totalPlayed++;
+  if(!club.part){progress.tiersCompleted[tier-1]=true;if(tier===3&&!missed.size)award("chemist")}
+ }
+ save();
+ $("result").textContent=firstCorrect+" / "+queue.length+" solved on the first try · "+score+" points.";
+ $("best").textContent="First-try accuracy "+acc+"% · Best score "+progress.bestScore;
+ $("badges").replaceChildren(...progress.badges.filter(k=>badgeNames[k]).map(k=>{const e=document.createElement("span");e.className="badge";e.textContent=badgeNames[k];return e}));
+ $("rematch").hidden=!missed.size;
+ $("nextTier").hidden=!!club.part||tier===3;
+ club.end($("summary"),{right:firstCorrect,total:queue.length});
+}
+
+$("next").onclick=()=>{if(!answered)return;idx++;idx>=queue.length?finish():draw()};
+$("again").onclick=()=>start(tier);
+$("nextTier").onclick=()=>start(Math.min(3,tier+1));
+$("rematch").onclick=()=>start(tier,queue.filter(x=>missed.has(x.id)),true);
+$("resetLab").onclick=()=>{if(item){resetSimFor(item);renderStage()}};
+document.querySelectorAll(".tier-btn").forEach(b=>b.onclick=()=>start(Number(b.dataset.tier)));
+
+club.bar({levels:".tier-bar",tools:".toolbar",rules:".rules",gone:[".topbar"]});
+start(1);
+})();
+</script>
+</body>
+</html>

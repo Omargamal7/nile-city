@@ -1,10 +1,66 @@
 {
   "grade": 6,
   "term": 1,
-  "ready": false,
+  "ready": true,
   "subjects": {
-    "sc": {"name": "Science", "sheet": "Science", "groups": [[301, "Air and breathing"], [304, "Body systems"], [312, "Plant systems"], [316, "Food chains and ecosystems"], [319, "Materials and reactions"]], "pages": []},
-    "ma": {"name": "Maths", "sheet": "Maths", "groups": [[401, "Numbers and factors"], [406, "Rational numbers"], [410, "Expressions"], [415, "Equations and inequalities"], [417, "Tables and coordinates"], [420, "Data and statistics"]], "pages": []}
+    "sc": {
+      "name": "Science",
+      "sheet": "Science",
+      "groups": [
+        [
+          301,
+          "Air and breathing"
+        ],
+        [
+          304,
+          "Body systems"
+        ],
+        [
+          312,
+          "Plant systems"
+        ],
+        [
+          316,
+          "Food chains and ecosystems"
+        ],
+        [
+          319,
+          "Materials and reactions"
+        ]
+      ],
+      "pages": []
+    },
+    "ma": {
+      "name": "Maths",
+      "sheet": "Maths",
+      "groups": [
+        [
+          401,
+          "Numbers and factors"
+        ],
+        [
+          406,
+          "Rational numbers"
+        ],
+        [
+          410,
+          "Expressions"
+        ],
+        [
+          415,
+          "Equations and inequalities"
+        ],
+        [
+          417,
+          "Tables and coordinates"
+        ],
+        [
+          420,
+          "Data and statistics"
+        ]
+      ],
+      "pages": []
+    }
   },
   "games": [],
   "scripts": []

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Wild Nile | Nile City</title>
+<style>
+:root{color-scheme:dark;--ink:#f8fafc;--sub:#cbd5e1;--gold:#fde047;--green:#4ade80;--blue:#38bdf8;--warn:#fb923c;--surface:#132535;--line:#35566e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -15%,#1a4a5e,#091420 70%);color:var(--ink);font:14px/1.32 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+h1,h2,p{margin:0}
+main{max-width:860px;margin:0 auto;padding:6px 8px}
+.topbar{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{font-size:18px}
+.tier-bar,.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.tier-btn,.control{background:#183548;border:1px solid #4a6d82;border-radius:12px;min-height:46px;padding:8px 12px;font-weight:750}
+.tier-btn[aria-pressed=true],.control[aria-pressed=true]{border-color:var(--gold);background:#2b3f24}
+.rule-card{padding:10px;background:#132b3c;border-radius:10px;border:1px solid #2d4c63}
+.rule-card strong{display:block;color:var(--gold);margin-bottom:3px}
+.rule-card small{display:block;color:#94a3b8;margin-top:4px}
+.stage-card{background:linear-gradient(180deg,#102638,#0b1a28);border:1px solid #325973;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #0006}
+.stage-svg{display:block;width:100%;height:auto;max-height:195px}
+.bench-controls{display:flex;gap:5px;padding:5px 6px;background:#091723;border-top:1px solid #234156}
+.bench-btn{flex:1 1 0;min-width:0;min-height:44px;padding:4px 6px;border-radius:10px;border:1px solid #3d637c;background:#153145;color:#e2f2ff;font-size:12px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.bench-btn:hover:not(:disabled){background:#1e445e}
+.bench-btn[aria-pressed=true]{border-color:var(--gold);background:#3a3519;color:#fef9c3}
+.question{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:7px 9px;margin-top:6px}
+.q-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:#9fc3d8;font-weight:700}
+.q-meta strong{color:var(--gold)}
+.prompt{font-size:14.5px;line-height:1.28;font-weight:800;margin:4px 0 6px;color:#fff}
+.choices{display:grid;grid-template-columns:1fr;gap:5px}
+.choice{width:100%;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid #496d84;background:#1b384c;color:#fff;font-size:13.5px;line-height:1.22;font-weight:750;text-align:left;display:flex;align-items:center;gap:8px}
+.choice:hover:not(:disabled){background:#244a63}
+.choice .key{flex:0 0 24px;height:24px;border-radius:50%;background:#0e2230;border:1px solid #5d839b;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--gold)}
+.choice.correct{border-color:var(--green);background:#174734}
+.choice.selected-wrong{border-color:var(--warn);background:#3b2416;opacity:.88}
+body.club.said .choices{display:none!important}
+.feedback{margin-top:6px;padding:6px 9px;border-radius:10px;background:#0c1e2c;border-left:3px solid var(--blue)}
+.feedback.warn{border-left-color:var(--warn);background:#342015}
+.feedback.success{border-left-color:var(--green);background:#113629}
+.feedback .head{font-size:13px;font-weight:850;color:#fff}
+.feedback .explain{font-size:12.5px;line-height:1.28;color:#dbeafe;margin-top:2px}
+.cite{font-size:10.5px;color:#94a3b8;margin-top:4px}
+.next,.summary button{background:#fde047;color:#0f2430;font-weight:850;border:0;border-radius:24px;padding:10px 18px;min-height:48px}
+.summary{margin-top:8px;padding:14px;background:#132a3a;border-radius:16px;border:1px solid #3f6279}
+.summary h2{color:var(--gold);font-size:21px}
+.summary p{margin-top:7px;font-size:14px}
+.summary .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{background:#234436;border:1px solid #4ade8066;padding:4px 9px;border-radius:9px;font-size:12px;color:#ecfdf5}
+@media(max-height:680px){
+ main{padding:4px 6px}
+ .stage-svg{max-height:132px}
+ .bench-controls{padding:4px 5px;gap:4px}
+ .bench-btn{font-size:11px;padding:3px 5px}
+ .question{margin-top:5px;padding:6px 8px}
+ .prompt{font-size:13.5px;line-height:1.24;margin:3px 0 5px}
+ .choice{padding:5px 8px;font-size:13px}
+ .feedback{margin-top:5px;padding:5px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <h1>🐊 Wild Nile</h1>
+ <a data-return href="#club">Back to Nile City</a>
+</header>
+<nav class="tier-bar" aria-label="Levels">
+ <button class="tier-btn" type="button" data-tier="1">Level 1 · Producers &amp; Drops</button>
+ <button class="tier-btn" type="button" data-tier="2">Level 2 · Chains &amp; Cycles</button>
+ <button class="tier-btn" type="button" data-tier="3">Level 3 · Ecosystems &amp; Fossils</button>
+</nav>
+<div class="toolbar">
+ <button id="resetStage" class="control" type="button">Reset field stage</button>
+</div>
+<section class="rules" aria-label="Rules">
+ <div id="sourceRules"></div>
+</section>
+<main>
+ <section id="stageCard" class="stage-card" aria-label="Interactive Wild Nile ecosystem stage">
+  <svg id="stageSvg" class="stage-svg" viewBox="0 0 560 210" role="img" aria-label="Wild Nile energy and water stage">
+   <defs>
+    <linearGradient id="wnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d263b"/><stop offset="100%" stop-color="#194a69"/></linearGradient>
+    <linearGradient id="wnDes" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c2308"/><stop offset="100%" stop-color="#9a4a12"/></linearGradient>
+   </defs>
+   <rect width="560" height="210" fill="url(#wnSky)"/>
+
+   <!-- MODE 1: FOOD CHAIN -->
+   <g id="gChain">
+    <circle cx="44" cy="34" r="16" fill="#fde047"/>
+    <path d="M44 54L68 80" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <g id="chLinks"></g>
+    <g id="chNodes"></g>
+    <g id="chToken">
+     <circle id="chTokCircle" cx="90" cy="112" r="11" fill="#facc15" stroke="#fff" stroke-width="2"/>
+    </g>
+    <text id="chBanner" x="280" y="196" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800">Step the food-energy token along the chain</text>
+   </g>
+
+   <!-- MODE 2: AIR & WATER CYCLE -->
+   <g id="gCycle" display="none">
+    <circle cx="52" cy="36" r="18" fill="#fde047"/>
+    <path d="M0 156Q160 146 310 158T560 152V210H0Z" fill="#3e2c1e"/>
+    <path d="M18 172Q114 158 212 172Q144 202 28 194Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.8"/>
+    <g transform="translate(338 156)">
+     <path d="M0 0V-56" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+     <path d="M0-30C-26-40-36-58-20-66C-6-68-2-48 0-34Z" fill="#22c55e"/>
+     <path d="M0-40C26-50 36-68 20-76C6-78 2-58 0-44Z" fill="#22c55e"/>
+    </g>
+    <g transform="translate(470 144)">
+     <ellipse cx="0" cy="0" rx="18" ry="11" fill="#d97706"/><circle cx="-15" cy="-9" r="8" fill="#f59e0b"/>
+     <path d="M-10 9v10M8 9v10" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="cyEvap">
+     <path d="M84 154V98M136 156V100" stroke="#7dd3fc" stroke-width="3.2" stroke-dasharray="5 4"/>
+     <polygon points="78,102 84,90 90,102" fill="#7dd3fc"/><polygon points="130,104 136,92 142,104" fill="#7dd3fc"/>
+     <text id="cyEvapLbl" x="110" y="136" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">Evaporation</text>
+    </g>
+    <g id="cyTransp">
+     <path d="M334 80C324 62 306 50 288 44" stroke="#34d399" stroke-width="3.2" fill="none"/>
+     <polygon points="290,50 280,41 293,39" fill="#34d399"/>
+     <text id="cyTranspLbl" x="348" y="68" text-anchor="middle" fill="#86efac" font-size="11" font-weight="800">Leaf vapour</text>
+    </g>
+    <g id="cyCloud">
+     <path d="M172 56C172 40 192 32 208 40C220 26 252 28 260 42C276 40 286 52 278 64H176Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+     <text id="cyCloudLbl" x="226" y="22" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="800">Cloud drops</text>
+    </g>
+    <g id="cyRain">
+     <path d="M198 72L190 112M226 74L218 116M254 72L246 112" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+     <text id="cyRainLbl" x="226" y="134" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">Sky return</text>
+    </g>
+    <g id="cyAir">
+     <path d="M372 108Q416 92 450 110" stroke="#6ee7b7" stroke-width="2.6" fill="none"/>
+     <path d="M450 134Q416 148 372 134" stroke="#fdba74" stroke-width="2.6" fill="none"/>
+     <text x="414" y="94" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">O₂ →</text>
+     <text x="414" y="156" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="800">← CO₂</text>
+    </g>
+   </g>
+
+   <!-- MODE 3: DESERT / NILE / FOSSILS -->
+   <g id="gEco" display="none">
+    <g id="ecPyramids">
+     <rect width="278" height="210" fill="url(#wnDes)"/>
+     <rect x="282" width="278" height="210" fill="#08334e"/>
+     <text x="140" y="22" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">Desert Chain</text>
+     <text x="420" y="22" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">Nile Model</text>
+     <rect x="78" y="34" width="124" height="28" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+     <text id="ecDes3" x="140" y="52" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="800">Fox / Vulture</text>
+     <rect x="54" y="84" width="172" height="30" rx="8" fill="#1e293b" stroke="#a3e635" stroke-width="2"/>
+     <text id="ecDes2" x="140" y="103" text-anchor="middle" fill="#d9f99d" font-size="11" font-weight="800">Plant-eater level</text>
+     <rect x="28" y="138" width="224" height="34" rx="9" fill="#14532d" stroke="#4ade80" stroke-width="2.2"/>
+     <text id="ecDes1" x="140" y="159" text-anchor="middle" fill="#bbf7d0" font-size="11.5" font-weight="800">Shrubs &amp; grasses</text>
+     <path d="M140 136V116M140 82V64" stroke="#fde047" stroke-width="3"/>
+
+     <rect x="358" y="34" width="124" height="28" rx="8" fill="#0f172a" stroke="#4ade80" stroke-width="2"/>
+     <text id="ecNil4" x="420" y="52" text-anchor="middle" fill="#86efac" font-size="11" font-weight="800">Nile crocodile</text>
+     <rect x="340" y="70" width="160" height="26" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.8"/>
+     <text id="ecNil3" x="420" y="87" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="800">Carnivore fish</text>
+     <rect x="324" y="106" width="192" height="26" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+     <text id="ecNil2" x="420" y="123" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">Tilapia / shrimp</text>
+     <rect x="306" y="142" width="228" height="32" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="2.2"/>
+     <text id="ecNil1" x="420" y="162" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="800">Base level ?</text>
+    </g>
+
+    <g id="ecFossils" display="none">
+     <rect width="560" height="210" fill="#7c3a12"/>
+     <rect id="ecSea" width="560" height="128" fill="#0369a1"/>
+     <path d="M0 124Q150 112 300 126T560 118V210H0Z" fill="#b45309"/>
+     <g id="ecLiveWhale" transform="translate(270 72)">
+      <path d="M-84 0C-46-24 28-22 76 4L104-12L98 16L76 8C24 22-44 20-84 0Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+     </g>
+     <g id="ecBoneWhale" transform="translate(270 162)" stroke="#fef3c7" stroke-width="3.5" fill="none" stroke-linecap="round">
+      <path d="M-96 0C-48-18 28-16 86 4l22-11M86 4l20 11"/>
+      <ellipse cx="-104" cy="2" rx="18" ry="10" fill="#fef3c7" fill-opacity=".2"/>
+      <path d="M-64-12v20M-40-14v22M-16-14v22M8-12v18M32-8v14"/>
+     </g>
+     <text id="ecFossilTag" x="280" y="26" text-anchor="middle" fill="#fef9c3" font-size="12.5" font-weight="800">Wadi al-Hitan · Valley of the Whales</text>
+    </g>
+   </g>
+  </svg>
+  <div id="benchControls" class="bench-controls" role="group" aria-label="Hands-on ecosystem controls"></div>
+ </section>
+
+ <section class="question" id="question">
+  <div class="q-meta"><span id="counter"></span><strong id="phase">Wild Nile Check</strong></div>
+  <p id="prompt" class="prompt"></p>
+  <div id="choices" class="choices" role="group" aria-label="Answer choices"></div>
+  <div class="feedback" id="feedback" role="status" aria-live="polite">
+   <p class="head" id="message"></p>
+   <p class="explain" id="explain"></p>
+  </div>
+  <div id="cite" class="cite"></div>
+  <button id="next" class="next" type="button" hidden>Next check →</button>
+ </section>
+
+ <section id="summary" class="summary" hidden>
+  <h2>🐊 Expedition Complete!</h2>
+  <p id="result"></p>
+  <p id="best"></p>
+  <div id="badges" class="badges"></div>
+  <div class="actions">
+   <button id="rematch" type="button" hidden>Review missed checks</button>
+   <button id="again" type="button">Play again</button>
+   <button id="nextTier" type="button">Next level</button>
+  </div>
+ </section>
+</main>
+<script>
+(()=>{
+"use strict";
+const D=clubQuestions,$=id=>document.getElementById(id),STORE_KEY="nile_g6_wild_nile_v1";
+const badgeNames={first_link:"⚡ Energy Tracker",streak_4:"🌊 Nile Ranger (4)",fossil_pro:"🐋 Wadi Explorer"};
+let progress={bestScore:0,bestAccuracy:0,tiersCompleted:[false,false,false],badges:[],totalPlayed:0};
+try{
+ const p=JSON.parse(clubStore.getItem(STORE_KEY)||"null");
+ if(p&&typeof p==="object"){
+  for(const k of ["bestScore","bestAccuracy","totalPlayed"])if(Number.isFinite(p[k]))progress[k]=p[k];
+  if(Array.isArray(p.tiersCompleted)&&p.tiersCompleted.length===3)progress.tiersCompleted=p.tiersCompleted.map(Boolean);
+  if(Array.isArray(p.badges))progress.badges=p.badges.filter(x=>typeof x==="string");
+ }
+}catch{}
+const save=()=>{try{clubStore.setItem(STORE_KEY,JSON.stringify(progress))}catch{}};
+const award=k=>{if(!progress.badges.includes(k))progress.badges.push(k)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+for(const rule of (D.rules||[])){
+ const c=document.createElement("div");c.className="rule-card";
+ for(const [tag,t] of [["strong",rule.title],["div",rule.text],["small",rule.source]])if(t){const e=document.createElement(tag);e.textContent=t;c.append(e)}
+ $("sourceRules").append(c);
+}
+
+const CHAINS={
+ leaves3:[{n:"Leaves",r:"Producer",c:"#22c55e"},{n:"Caterpillar",r:"1° consumer",c:"#a3e635"},{n:"Bird",r:"2° consumer",c:"#38bdf8"}],
+ wheat3:[{n:"Wheat",r:"Producer",c:"#eab308"},{n:"Grasshopper",r:"1° consumer",c:"#84cc16"},{n:"Frog",r:"2° consumer",c:"#10b981"}],
+ grass5:[{n:"Grass",r:"Producer",c:"#22c55e"},{n:"Hopper",r:"1°",c:"#84cc16"},{n:"Frog",r:"2°",c:"#10b981"},{n:"Snake",r:"3°",c:"#f59e0b"},{n:"Eagle",r:"Apex",c:"#facc15"}]
+};
+
+let tier=1,queue=[],idx=0,item=null,answered=false,firstMiss=false,wrongChoice=-1,score=0,firstCorrect=0,streak=0,marks=[],missed=new Set,isRematch=false;
+let sim={tokIdx:0,evap:true,transp:true,cloud:true,rain:true,fossilEra:"desert",ecoSide:"both"};
+
+function resetSimFor(q){
+ const st=q.state||{};
+ sim={
+  tokIdx:0,
+  evap:st.focus==="all"||st.focus==="cloud",
+  transp:st.focus==="all"||st.focus==="plant"||st.focus==="cloud",
+  cloud:st.focus!=="plant",
+  rain:st.focus==="all"||st.focus==="rain",
+  fossilEra:"desert",
+  ecoSide:st.view||"split"
+ };
+}
+
+function svgEl(tag,attrs){
+ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));
+ return e;
+}
+
+function renderStage(){
+ const st=item.state||{},mode=st.mode||"chain";
+ $("gChain").style.display=mode==="chain"?"":"none";
+ $("gCycle").style.display=mode==="cycle"?"":"none";
+ $("gEco").style.display=mode==="ecosystems"?"":"none";
+
+ if(mode==="chain"){
+  const list=CHAINS[st.chain]||CHAINS.grass5,n=list.length;
+  const xs=n===5?[62,171,280,389,498]:[112,280,448];
+  const links=$("chLinks"),nodes=$("chNodes");
+  links.replaceChildren();nodes.replaceChildren();
+  const showArrows=answered||st.arrows!=="mystery";
+  const wrongBack=!answered&&wrongChoice>=0&&/eats the frog|backward/i.test(item.options[wrongChoice]||"");
+  for(let i=0;i<n-1;i++){
+   const x1=xs[i]+(n===5?38:48),x2=xs[i+1]-(n===5?38:48);
+   if(wrongBack){
+    links.append(svgEl("line",{x1:x1+8,y1:112,x2,y2:112,stroke:"#fb923c","stroke-width":4}));
+    links.append(svgEl("polygon",{points:`${x1+10},105 ${x1},112 ${x1+10},119`,fill:"#fb923c"}));
+   }else if(showArrows){
+    links.append(svgEl("line",{x1,y1:112,x2:x2-8,y2:112,stroke:"#4ade80","stroke-width":4}));
+    links.append(svgEl("polygon",{points:`${x2-10},105 ${x2},112 ${x2-10},119`,fill:"#4ade80"}));
+   }else{
+    links.append(svgEl("line",{x1,y1:112,x2,y2:112,stroke:"#94a3b8","stroke-width":3,"stroke-dasharray":"5 5"}));
+   }
+  }
+  list.forEach((o,i)=>{
+   const w=n===5?72:90;
+   nodes.append(svgEl("rect",{x:xs[i]-w/2,y:76,width:w,height:72,rx:12,fill:"#0e1f2f",stroke:o.c,"stroke-width":sim.tokIdx===i?3.5:2}));
+   const t1=svgEl("text",{x:xs[i],y:108,"text-anchor":"middle",fill:"#fff","font-size":n===5?11.5:12.5,"font-weight":800});
+   t1.textContent=o.n;nodes.append(t1);
+   if(answered||!st.hideRoles){
+    const t2=svgEl("text",{x:xs[i],y:134,"text-anchor":"middle",fill:o.c,"font-size":10.5,"font-weight":700});
+    t2.textContent=o.r;nodes.append(t2);
+   }
+  });
+  const at=answered?n-1:Math.min(sim.tokIdx,n-1);
+  $("chTokCircle").setAttribute("cx",String(xs[at]));
+  $("chTokCircle").setAttribute("cy","64");
+  $("chBanner").textContent=wrongBack?"Wrong way: food energy moves from food toward eater":answered?"Energy flows from food → eater along the chain":"Tap Step Energy to move the food token";
+ }
+
+ if(mode==="cycle"){
+  const hide=st.hideNames&&!answered;
+  $("cyEvap").style.opacity=sim.evap||answered?"1":".22";
+  $("cyTransp").style.opacity=sim.transp||answered?"1":".22";
+  $("cyCloud").style.opacity=sim.cloud||answered?"1":".25";
+  $("cyRain").style.opacity=sim.rain||answered?"1":".2";
+  $("cyEvapLbl").textContent=hide?"Lake → vapour":"Evaporation";
+  $("cyTranspLbl").textContent=hide?"Leaf → vapour":"Transpiration";
+  $("cyCloudLbl").textContent=hide?"Vapour → drops":"Condensation";
+  $("cyRainLbl").textContent=hide?"Clouds → land":"Precipitation";
+ }
+
+ if(mode==="ecosystems"){
+  const fos=st.view==="fossils";
+  $("ecPyramids").style.display=fos?"none":"";
+  $("ecFossils").style.display=fos?"":"none";
+  if(fos){
+   const sea=sim.fossilEra==="sea";
+   $("ecSea").style.opacity=sea?"1":".16";
+   $("ecLiveWhale").style.display=sea?"":"none";
+   $("ecBoneWhale").style.opacity=sea?".35":"1";
+   $("ecFossilTag").textContent=sea?"Ancient marine sea environment":"Today's desert rock with marine whale fossils";
+  }else{
+   const hide=st.hideBase&&!answered;
+   $("ecDes1").textContent=hide?"Desert producer base":"Shrubs & grasses (producers)";
+   $("ecDes2").textContent=hide?"Plant-eater level":"Grasshopper / jerboa (1°)";
+   $("ecNil1").textContent=hide?"Nile producer base ?":"Algae & water plants";
+   $("ecNil3").textContent=hide?"2° consumer fish ?":"Nile perch (2°)";
+  }
+ }
+ renderBenchButtons();
+}
+
+function renderBenchButtons(){
+ const box=$("benchControls"),st=item.state||{},mode=st.mode||"chain";
+ box.replaceChildren();
+ const mk=(label,pressed,fn)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="bench-btn";
+  if(pressed!==null)b.setAttribute("aria-pressed",String(pressed));
+  b.textContent=label;
+  b.onclick=()=>{club.sfx("craft");fn();renderStage()};
+  box.append(b);
+ };
+ if(mode==="chain"){
+  const n=(CHAINS[st.chain]||CHAINS.grass5).length;
+  mk("⚡ Step Energy",null,()=>{sim.tokIdx=(sim.tokIdx+1)%n});
+  mk("↺ Start Link",sim.tokIdx===0,()=>{sim.tokIdx=0});
+ }else if(mode==="cycle"){
+  mk("☀ Lake",sim.evap,()=>{sim.evap=!sim.evap});
+  mk("🌿 Leaf",sim.transp,()=>{sim.transp=!sim.transp});
+  mk("☁ Cloud",sim.cloud,()=>{sim.cloud=!sim.cloud});
+  mk("🌧 Rain",sim.rain,()=>{sim.rain=!sim.rain});
+ }else if(mode==="ecosystems"){
+  if(st.view==="fossils"){
+   mk("🌊 Ancient Sea",sim.fossilEra==="sea",()=>{sim.fossilEra="sea"});
+   mk("🏜 Desert Today",sim.fossilEra==="desert",()=>{sim.fossilEra="desert"});
+  }else{
+   mk("🏜 Desert Levels",sim.ecoSide==="desert",()=>{sim.ecoSide="desert"});
+   mk("🌊 Nile Levels",sim.ecoSide==="nile",()=>{sim.ecoSide="nile"});
+  }
+ }
+}
+
+function status(){
+ club.status({level:tier,n:idx,total:queue.length,score,marks});
+ $("counter").textContent="Field "+(idx+1)+" / "+queue.length;
+}
+
+function setFeedback(head,detail,kind=""){
+ $("feedback").className="feedback"+(kind?" "+kind:"");
+ $("message").textContent=head;
+ $("explain").innerHTML=club.mixed(detail);
+}
+
+function draw(){
+ item=queue[idx];answered=false;firstMiss=false;wrongChoice=-1;
+ resetSimFor(item);
+ $("next").hidden=true;
+ $("phase").textContent=item.lesson?item.lesson.toUpperCase():"Wild Nile";
+ $("prompt").textContent=item.prompt;
+ $("cite").textContent=item.sourceLabel||"";
+ setFeedback("Explore the Nile stage controls, then pick your answer.","");
+ renderStage();
+
+ const entries=shuffle(item.options.map((t,i)=>[i,t]));
+ const box=$("choices");box.replaceChildren();
+ const btns=[];
+ entries.forEach(([origIdx,text],pos)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="choice";b.dataset.orig=String(origIdx);
+  const k=document.createElement("span");k.className="key";k.textContent="ABC"[pos]||String(pos+1);
+  const s=document.createElement("span");s.textContent=text;
+  b.append(k,s);
+  b.onclick=()=>pick(origIdx,b);
+  box.append(b);
+  btns.push([b,origIdx]);
+ });
+ status();
+ club.ask(item.id,{
+  right:btns.filter(([,i])=>i===item.answer).map(([b])=>b),
+  wrong:btns.filter(([,i])=>i!==item.answer).map(([b])=>b),
+  see:[$("stageCard"),$("prompt")]
+ });
+}
+
+function pick(origIdx,btn){
+ if(answered)return;
+ if(origIdx!==item.answer){
+  firstMiss=true;wrongChoice=origIdx;streak=0;missed.add(item.id);
+  btn.disabled=true;btn.classList.add("selected-wrong");
+  club.sfx("wrong");
+  const why=(item.wrong&&item.wrong[origIdx])||"Trace the direction of energy or water on the stage and try again.";
+  setFeedback("Check the field evidence",why,"warn");
+  renderStage();
+  const live=[...document.querySelectorAll("#choices .choice")].filter(b=>!b.disabled);
+  club.step({
+   right:live.filter(b=>Number(b.dataset.orig)===item.answer),
+   wrong:live.filter(b=>Number(b.dataset.orig)!==item.answer),
+   see:[$("stageCard"),$("prompt")]
+  });
+  return;
+ }
+ answered=true;wrongChoice=-1;
+ document.querySelectorAll("#choices .choice").forEach(b=>{
+  b.disabled=true;
+  if(Number(b.dataset.orig)===item.answer)b.classList.add("correct");
+ });
+ club.sfx("right");
+ if(!firstMiss){
+  score+=10;firstCorrect++;streak++;
+  award("first_link");
+  if(streak>=4)award("streak_4");
+  if(item.state?.view==="fossils")award("fossil_pro");
+ }
+ marks[idx]=firstMiss?"no":"yes";
+ renderStage();
+ setFeedback(firstMiss?"Field route confirmed":"Spot-on field science! +10",item.hint,"success");
+ club.answer(!firstMiss);
+ $("next").textContent=idx+1===queue.length?"See results →":"Next check →";
+ $("next").hidden=false;
+ status();
+ club.ready($("next"),$("feedback"));
+}
+
+function start(t,custom=null,rematch=false){
+ tier=t;isRematch=rematch;
+ const pool=custom||club.pick(D.items,D.items.filter(x=>x.tier===t));
+ queue=club.part&&!custom?pool:shuffle(pool);
+ idx=0;score=0;firstCorrect=0;streak=0;marks=[];missed=new Set;
+ $("stageCard").hidden=false;$("question").hidden=false;$("summary").hidden=true;
+ document.querySelectorAll(".tier-btn").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.tier)===t)));
+ draw();
+}
+
+function finish(){
+ $("stageCard").hidden=true;$("question").hidden=true;$("summary").hidden=false;
+ const acc=Math.round(100*firstCorrect/Math.max(1,queue.length));
+ progress.bestScore=Math.max(progress.bestScore,score);
+ if(!isRematch){
+  progress.bestAccuracy=Math.max(progress.bestAccuracy,acc);
+  progress.totalPlayed++;
+  if(!club.part)progress.tiersCompleted[tier-1]=true;
+ }
+ save();
+ $("result").textContent=firstCorrect+" / "+queue.length+" solved on the first try · "+score+" points.";
+ $("best").textContent="First-try accuracy "+acc+"% · Best score "+progress.bestScore;
+ $("badges").replaceChildren(...progress.badges.filter(k=>badgeNames[k]).map(k=>{const e=document.createElement("span");e.className="badge";e.textContent=badgeNames[k];return e}));
+ $("rematch").hidden=!missed.size;
+ $("nextTier").hidden=!!club.part||tier===3;
+ club.end($("summary"),{right:firstCorrect,total:queue.length});
+}
+
+$("next").onclick=()=>{if(!answered)return;idx++;idx>=queue.length?finish():draw()};
+$("again").onclick=()=>start(tier);
+$("nextTier").onclick=()=>start(Math.min(3,tier+1));
+$("rematch").onclick=()=>start(tier,queue.filter(x=>missed.has(x.id)),true);
+$("resetStage").onclick=()=>{if(item){resetSimFor(item);renderStage()}};
+document.querySelectorAll(".tier-btn").forEach(b=>b.onclick=()=>start(Number(b.dataset.tier)));
+
+club.bar({levels:".tier-bar",tools:".toolbar",rules:".rules",gone:[".topbar"]});
+start(1);
+})();
+</script>
+</body>
+</html>
