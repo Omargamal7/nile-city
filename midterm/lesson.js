@@ -56,7 +56,7 @@ function lesson(o){
     for(const [k,b] of Object.entries(buttons)){
      b.disabled=false
      b.onclick=()=>{
-      L.keep(d=>{(d.run.first??={})[name]??=k===right?'right':k})
+      L.keep(d=>{if(free){(d.run.guesses??={})[name]??={choice:k,label:b.textContent?.trim()||o.names?.[k]||k}}else (d.run.first??={})[name]??=k===right?'right':k})
       if(k===right||free){for(const x of Object.values(buttons)){x.disabled=true;x.classList.remove('pkLit')}b.classList.add(free?'pkMine':'pkRight');lessonPath.length=0;pairBeat=null;ok(k);return}
       L.keep(d=>{d.run.wrong=true});slips++;b.disabled=true
       if(slips>1){for(const x of Object.values(buttons))x.disabled=true;buttons[right].disabled=false;buttons[right].classList.add('pkLit')}
@@ -146,6 +146,13 @@ function lessonNotes(o){
  const d=o.L.data,r=d.latest||d.run
  if(!d.opened)return ''
  const ticks=n=>{const q=d.school[n];return q?.date?(Object.keys(q.ticks||{}).filter(x=>q.ticks[x]).join(', ')||'no ticks')+(q.strips?.length?' · opened '+q.strips.length+' strips':''):'—'}
- const rows=[['Opened',d.opened],['Whole lesson',d.first?(d.first.result==='alone'?'Alone the first time':'With help the first time'):'not finished yet'],...Object.entries(r.first||{}).map(([k,v])=>[o.asks?.[k]||k,v==='right'?'right first time':'first tap: '+(o.names?.[v]||v)]),...(o.school||[]).map((_,i)=>['School question '+(i+1)+', his own ticks',ticks(i+1)]),...(o.later?[['Another day',d.day?.date||(lessonDue(o.id)?'ready now':'not yet')]]:[])]
+ // A free prediction has no correct answer. Older versions wrote the
+ // arbitrary default option as "right"; do not reinterpret that legacy value.
+ const isLegacyGuess=k=>k==='guess'||(o.id==='ss03'&&k==='jackets')||(o.id==='ss03b'&&k==='why')
+ const escGuess=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const guesses=r.guesses||{},guessRows=Object.entries(guesses).map(([k,v])=>[o.asks?.[k]||k,'Unmarked guess: '+escGuess(v?.label||o.names?.[v?.choice]||v?.choice||'choice not retained')])
+ for(const [k,v] of Object.entries(r.first||{}))if(isLegacyGuess(k)&&!Object.hasOwn(guesses,k))guessRows.push([o.asks?.[k]||k,v==='right'?'Unmarked guess (choice not retained)':'Unmarked guess: '+escGuess(o.names?.[v]||v)])
+ const marked=Object.entries(r.first||{}).filter(([k])=>!isLegacyGuess(k)&&!Object.hasOwn(guesses,k))
+ const rows=[['Opened',d.opened],['Whole lesson',d.first?(d.first.result==='alone'?'Alone the first time':'With help the first time'):'not finished yet'],...guessRows,...marked.map(([k,v])=>[o.asks?.[k]||k,v==='right'?'right first time':'first tap: '+(o.names?.[v]||v)]),...(o.school||[]).map((_,i)=>['School question '+(i+1)+', his own ticks',ticks(i+1)]),...(o.later?[['Another day',d.day?.date||(lessonDue(o.id)?'ready now':'not yet')]]:[])]
  return `<section class="pLedger p${o.subject==='ar'?'a':'w'}"><h3>${o.title}</h3>${rows.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}${o.listen?`<p><b>Listen for</b><br>${o.listen}</p>`:''}</section>`
 }
