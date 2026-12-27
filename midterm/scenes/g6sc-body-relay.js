@@ -21,8 +21,8 @@ function defs(){
   <linearGradient id="${P}milkyLime" x1="0" y1="0" x2="0" y2="1">
    <stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#cbd5e1"/>
   </linearGradient>
-  <marker id="${P}arrow-red" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b91c1c"/></marker>
-  <marker id="${P}arrow-blue" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#2563eb"/></marker>
+  <marker id="${P}arrow-red" viewBox="0 0 6 6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b91c1c"/></marker>
+  <marker id="${P}arrow-blue" viewBox="0 0 6 6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#2563eb"/></marker>
  </defs>`;
 }
 
@@ -75,7 +75,7 @@ function lungsView(){
   <path d="M478 106 L424 106" stroke="#2563eb" stroke-width="3" marker-end="url(#${P}arrow-blue)"/>
   <text x="451" y="121" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">← CO₂</text>
   <rect x="478" y="64" width="32" height="64" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><circle id="${P}alveoli-o2" cx="426" cy="88" r="4.5" fill="#dc2626"/><circle id="${P}alveoli-co2" cx="476" cy="106" r="4.5" fill="#2563eb"/>
-  <text x="494" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Blood</text>
+  <text x="492" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Blood</text>
 
   <rect x="334" y="158" width="200" height="118" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
   <text x="434" y="180" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">Fish Gills in Water</text>
@@ -128,12 +128,12 @@ function kidneyView(){
   <text x="192" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">Kidneys</text><path id="${P}kidney-blood-in" d="M65 93 Q88 105 106 108" stroke="#b91c1c" stroke-width="5" fill="none" marker-end="url(#${P}arrow-red)"/><path d="M106 121 Q86 126 65 138" stroke="#dc2626" stroke-width="4" fill="none" marker-end="url(#${P}arrow-red)"/><circle id="${P}waste-dot" cx="67" cy="93" r="6" fill="#eab308" opacity="0"/><circle id="${P}good-dot" cx="67" cy="93" r="5" fill="#dc2626" opacity="0"/>
   <path d="M148 132 L176 198" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
   <path d="M236 132 L208 198" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
-  <text x="116" y="172" font-size="14" font-weight="700" fill="#854d0e">Ureters</text>
+  <text x="72" y="181" font-size="14" font-weight="700" fill="#854d0e">Ureters</text>
   <ellipse id="${P}bladder-fill" cx="192" cy="214" rx="38" ry="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
   <text x="192" y="218" text-anchor="middle" font-size="14" font-weight="800" fill="#713f12">Bladder</text>
   <line x1="192" y1="238" x2="192" y2="264" stroke="#ca8a04" stroke-width="6" stroke-linecap="round"/>
   <text x="234" y="256" font-size="14" font-weight="700" fill="#854d0e">Urethra</text>
-  <text id="${P}kidney-status" x="192" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">Urea + water → Urine</text>
+  <text id="${P}kidney-status" x="192" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">Urea + water → Urine</text>
 
   <rect x="378" y="24" width="158" height="252" rx="14" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
   <text x="457" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">CO₂ Exit</text>
@@ -200,7 +200,7 @@ const states={
  heart_systemic:()=>{showMode('heart');const p=document.getElementById(P+'pulse-note');if(p)p.textContent='Systemic: Heart ↔ Body';heartState('sys');},
  heart_exercise:()=>{showMode('heart');const p=document.getElementById(P+'pulse-note');if(p)p.textContent='Exercise: faster pulse';heartState('both');},
  kidney_guess:()=>{showMode('kidney');const s=document.getElementById(P+'kidney-status');if(s)s.textContent='Blood arrives';kidneyState(false);},
- kidney_filter:()=>{showMode('kidney');const s=document.getElementById(P+'kidney-status');if(s)s.textContent='Waste + extra water';kidneyState(true);},
+ kidney_filter:()=>{showMode('kidney');const s=document.getElementById(P+'kidney-status');if(s)s.textContent='Waste + water';kidneyState(true);},
  organs_guess:()=>{showMode('organs');const r=document.getElementById(P+'rib-cage');if(r)r.style.opacity='0';},
  organs_ribs:()=>{showMode('organs');const r=document.getElementById(P+'rib-cage');if(r)r.style.opacity='1';}
 };
