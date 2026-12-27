@@ -20,8 +20,8 @@ SIZES=[SIZES[int(os.environ['SIZE'])]]
 page_html='''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}#top{height:52px;background:#fffdf7}iframe{border:0;width:100%;height:calc(100dvh - 52px);display:block}</style></head><body><div id="top"></div><iframe sandbox="allow-scripts"></iframe><script>
 const bundles='''+json.dumps({pack:bundles()[pack]},ensure_ascii=False).replace('<','\\u003c')+''';
 '''+course_source()+'''
-const store={},shelf=()=>store,saveClub=()=>{},today=()=>'2026-01-01',lessons={},pilotSmall=true,log=[];
-'''+(r/'clubhouse'/'bank.js').read_text()+(r/'door.js').read_text()+'''
+const store={},shelf=()=>store,saveClub=()=>{},today=()=>'2026-01-01',lessons={},pilotSmall=true,log=[],tracks={};
+'''+(r/'clubhouse'/'bank.js').read_text()+(r/'arabicPractice.js').read_text()+(r/'door.js').read_text()+'''
 function go(part){log.length=0;clubOpen(document.querySelector('iframe'),clubPack('''+json.dumps(game)+'''),{start:'''+json.dumps(game)+''',part,on:{school:()=>log.push(['school']),return:()=>log.push(['return']),done:()=>log.push(['done'])}})}
 addEventListener('message',e=>{if(e.data?.event==='answer')log.push(['answer',e.data.id,e.data.right])})
 </script></body></html>'''

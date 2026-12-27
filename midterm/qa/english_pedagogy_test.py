@@ -1,0 +1,61 @@
+"""Actual source-backed English explanation teaching-state, native touch, practice and readability gate.
+Run PACK=g6t1 python3 midterm/pilot_small.py then CHROMIUM=/path/to/chrome python3 midterm/qa/english_pedagogy_test.py. Optional lesson ids and PEDAGOGY_PICS directory.
+"""
+from pathlib import Path
+import os,shutil
+from playwright.sync_api import sync_playwright
+import json,sys
+R=Path(__file__).resolve().parents[2];P=Path(os.environ.get('PEDAGOGY_PICS','/tmp/nile-english-pedagogy'));P.mkdir(parents=True,exist_ok=True);url=os.environ.get('PEDAGOGY_URL',(R/'midterm/build/g6t1/Nile-City-Two-Lessons.html').as_uri())
+SIZES=[(360,640),(390,664),(800,1280),(1024,768),(1366,768)]
+ids=sys.argv[1:] or ['E601','E605']
+data={k:json.load(open(next((R/'midterm/packs/g6t1/lessons').glob(k+'-*'))/'lesson.json')) for k in ids}
+bad=[];counts={'states':0,'taps':0,'wrong_first':0,'right':0};minfont={}
+def check(p,k,n,size,phase):
+ a=p.evaluate("""()=>{const st=document.querySelector('.pkStage'),B=st?.getBoundingClientRect();let t=[...st.querySelectorAll('svg text')].filter(t=>t.textContent.trim()&&t.checkVisibility({opacityProperty:true,visibilityProperty:true})).map(e=>({text:e.textContent,fs:parseFloat(getComputedStyle(e).fontSize)*(e.getScreenCTM()?.a||0),box:e.getBoundingClientRect().toJSON(),stroke:getComputedStyle(e).stroke}));let issues=[];for(let e of t){let r=e.box;if(r.width<1)continue;if(r.left<B.left-1||r.right>B.right+1||r.top<B.top-1||r.bottom>B.bottom+1)issues.push('clipped '+e.text);if(e.stroke!=='none'&&e.stroke!=='rgba(0, 0, 0, 0)')issues.push('stroked '+e.text)}for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){let A=t[i].box,C=t[j].box;let x=Math.min(A.right,C.right)-Math.max(A.left,C.left),y=Math.min(A.bottom,C.bottom)-Math.max(A.top,C.top);if(x>3&&y>Math.min(A.height,C.height)*.32)issues.push('overlap '+t[i].text+' | '+t[j].text)}return {t,issues,wide:document.documentElement.scrollWidth>innerWidth+1} }""")
+ counts['states']+=1
+ for t in a['t']:
+  minfont[k]=min(minfont.get(k,999),t['fs'])
+  if t['fs']<17-0.05:bad.append((k,n,size,phase,'text too small',round(t['fs'],1),t['text']))
+ for i in a['issues']:bad.append((k,n,size,phase,i))
+ if a['wide']:bad.append((k,n,size,phase,'page horizontal overflow'))
+def tap(p,e):
+ e.scroll_into_view_if_needed();r=e.bounding_box();assert r and min(r['width'],r['height'])>=43.5,(r,e.get_attribute('aria-label'))
+ p.touchscreen.tap(r['x']+r['width']/2,r['y']+r['height']/2)
+def until(p,js,timeout=8000):
+ for _ in range(timeout//40):
+  if p.evaluate(js):return
+  p.wait_for_timeout(40)
+ raise AssertionError(('timeout',js,p.locator('.pair').inner_text()[:500]))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
+ for size in SIZES:
+  p=b.new_page(viewport={'width':size[0],'height':size[1]},has_touch=True,reduced_motion='reduce')
+  p.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined})")
+  errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto(url);p.context.set_offline(True);until(p,'!!lessons.E601')
+  for k,d in data.items():
+   for s in d['steps']:
+    n=s['name'];p.evaluate("([k,n])=>{pairRate=12;lessonStart(k,n)}",[k,n])
+    if 'tap' in s:
+     until(p,"!!document.querySelector('.pkPiece.pkLit')");check(p,k,n,size,'before')
+     # Native picture rather than accessibility fallback.
+     tap(p,p.locator('.pkPiece.pkLit'));counts['taps']+=1
+     until(p,"!!document.querySelector('.pair .pkGo')",timeout=8000);check(p,k,n,size,'after')
+    elif 'ask' in s and not s.get('free'):
+     until(p,"!!lessonPath[0]?.right");check(p,k,n,size,'neutral')
+     wrong=p.evaluate_handle("lessonPath[0].wrong.find(x=>!x.disabled)").as_element();tap(p,wrong);counts['wrong_first']+=1
+     p.wait_for_timeout(100);until(p,"!!lessonPath[0]?.right");right=p.evaluate_handle("lessonPath[0].right").as_element();tap(p,right);counts['right']+=1
+     until(p,"!!document.querySelector('.pair .pkGo')",timeout=8000);check(p,k,n,size,'revealed')
+    elif 'do' in s:
+     until(p,"!!document.querySelector('.pair .pkGo')",timeout=8000);check(p,k,n,size,'after')
+    else:
+     until(p,"!!lessonPath[0]");check(p,k,n,size,'guess')
+    if os.environ.get('PEDAGOGY_PICS') and size==(360,640) and (n in ['show2','show3','show4','show5','use','fresh']):
+     p.screenshot(path=str(P/(k+'-'+n+'-phone.png')),full_page=True)
+   print('PASS route',k,size,'states',counts['states'],'issues',len(bad),flush=True)
+  if errors:bad.append(('page errors',size,errors))
+  p.close()
+ print('COUNTS',counts,'MIN actual fonts',minfont,'ISSUE count',len(bad),flush=True)
+ (P/'qa-results.json').write_text(json.dumps(dict(counts=counts,minfont=minfont,issues=bad),indent=2)+'\n')
+ for x in bad[:60]:print(x)
+ b.close()
+raise SystemExit(bool(bad))

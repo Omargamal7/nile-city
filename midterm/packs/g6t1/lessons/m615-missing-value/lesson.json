@@ -119,21 +119,21 @@
     }
   ],
   "later": {
-    "ask": "2y+4=16.",
+    "ask": "Three identical boxes and five loose items contain 29 items in total. If each box holds x items, how many items are in each box?",
     "answer": [
       [
-        "6",
-        "Subtract 4 from both sides, then divide by 2: (16−4)÷2=6."
+        "8",
+        "The equation is 3x+5=29. Subtract 5 to get 3x=24; divide by 3 to find x=8."
       ]
     ],
-    "source": "M615; HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40.",
+    "source": "M615; HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "6",
+      "a": "11",
       "b": "8",
-      "c": "10",
-      "d": "12"
+      "c": "6",
+      "d": "24"
     },
-    "right": "a"
+    "right": "b"
   },
   "games": [
     {

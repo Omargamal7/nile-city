@@ -1,7 +1,7 @@
 // The Nile gives drink and food, so it needs clean water. The text: book page 146. School questions: sheet pages 13 and 2.
 const plan=L=>L.full(land+dryBed+nile+wet)+layer(L,'w1',toWheat,false)+layer(L,'w2',toBottle,false)+layer(L,'gate',gate)+L.full(works)+layer(L,'dry',wheat(476,80,1,'#c4b48f'))+layer(L,'green',wheat(476,80,1),false)+layer(L,'empty',bottle(476,226,1.05,false))+layer(L,'full',bottle(476,226,1.05),false)
 const shut=L=>{at(L,'gate',0,0);['w1','w2','green','full'].forEach(k=>L.show(k,0));['dry','empty'].forEach(k=>L.show(k,1))}
-course({id:'tx01',order:111,title:'What does the river ask us?',label:'سِرُّ الْحَيَاةِ',page:'ar2',
+course({id:'tx01',order:111,title:'What does the river ask us?',label:'سِرُّ الْحَيَاةِ',page:'ar2',practicePages:["ar2","ar3","ar13"],
  cover:cover(river+farmer(120,110,.9)+wheat(210,140,1)+girl(420,112,.85)+bottle(486,130,.9)),
  asks:{guess:'Who needs the river?',use:'Keeping the wrapper out',fresh:'The full bucket'},names:{wheat:'Only the wheat',mine:'Only my bottle',both:'Both',shout:'Leave it, the Nile is big',big:'Let it run'},
  listen:'“The Nile gives us water to drink and food to eat. So we keep it clean.”',

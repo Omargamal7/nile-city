@@ -1,7 +1,7 @@
 // A different opinion can show you what you did not see. The text: book page 148. School questions: sheet pages 30, 24 and 25.
 const stream=L=>L.full(water)+layer(L,'sail',sail)+layer(L,'low',low)+layer(L,'high',high,false)+layer(L,'bump',bump,false)
 const start=L=>{at(L,'sail',0,0);L.show('low',1);L.show('high',0);L.show('bump',0)}
-course({id:'tx09',order:119,title:'Why listen to another idea?',label:'التَّنَوُّعُ حَيَاةٌ',page:'ar23',
+course({id:'tx09',order:119,title:'Why listen to another idea?',label:'التَّنَوُّعُ حَيَاةٌ',page:'ar23',practicePages:["ar23","ar24","ar25","ar30"],
  cover:cover(water+sail+high),
  asks:{guess:'Why does the friend want it higher?',use:'Two plans for the school yard',fresh:'What makes this friend special?'},names:{boat:'A boat goes under it',nice:'It looks nicer',copy:'Say yes, and drop my plan',agree:'He always agrees with me'},
  listen:'“Everyone is different and special. If I listen, I can see something that I missed.”',
