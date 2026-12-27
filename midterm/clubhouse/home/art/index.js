@@ -82,6 +82,10 @@
     }else if(kind==='tile-blue'){
       ctx.fillStyle='#d9e2d2';ctx.fillRect(0,0,w,h);
       for(let j=0;j<6;j++)for(let i=0;i<6;i++){const tw=w/6,th=h/6;ctx.fillStyle=(i+j)%3===0?'#4891a4':(i+j)%3===1?'#7eb9bd':'#3f8093';ctx.fillRect(i*tw+1,j*th+1,tw-2,th-2)}
+    } else if(kind==='hair'){
+      // Neutral strand highlights multiply the chosen hair colour.
+      ctx.fillStyle='#e3ded5';ctx.fillRect(0,0,w,h);
+      for(let i=-8;i<Math.ceil(w/3)+8;i++){const x=i*3,shade=i%5;ctx.strokeStyle=shade===0?'rgba(255,253,246,.50)':shade===2?'rgba(47,39,30,.22)':'rgba(90,76,57,.11)';ctx.lineWidth=shade===0?1.8:1;ctx.beginPath();ctx.moveTo(x,0);ctx.bezierCurveTo(x+7,h*.27,x-3,h*.62,x+4,h);ctx.stroke()}
     } else if(kind==='fabric'||kind==='velvet'||kind==='quilt'){
       const velvet=kind==='velvet',quilt=kind==='quilt',g=ctx.createLinearGradient(0,0,w,h);
       g.addColorStop(0,velvet?'#ededde':'#f1eee5');g.addColorStop(.46,velvet?'#d6d8d1':'#dcd8cc');g.addColorStop(1,'#e9e7df');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
@@ -662,69 +666,113 @@
   }
   function createAvatar(THREE, look, quality) {
     const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
-    const mSkin = mkMat(THREE, tr, 0xc8926d, 0.62), mHair = mkMat(THREE, tr, 0x261a14, 0.78), mShirt = mkMat(THREE, tr, 0x2f5f73, 0.8);
-    const mPants = mkMat(THREE, tr, 0x49576a, .87), mShoe = mkMat(THREE, tr, 0x5c3c24, 0.55), mEye = mkMat(THREE, tr, 0x1a1512, 0.3);
-    let hairStyle=0,hairQuiff=null,hairCurls=null;
+    const mSkin=mkMat(THREE,tr,0xc8926d,.65),mSkinInner=mkMat(THREE,tr,0xa37452,.77);
+    const hairMap=mkTex(THREE,tr,'hair',128,128,2,1),clothMap=mkTex(THREE,tr,'fabric',96,96,1,1);
+    const mHair=mkMat(THREE,tr,0x261a14,.63,0,{map:hairMap}),mShirt=mkMat(THREE,tr,0x2f5f73,.86,0,{map:clothMap});
+    const mPants=mkMat(THREE,tr,0x49576a,.91,0,{map:clothMap}),mShoe=mkMat(THREE,tr,0x30414b,.61),mEye=mkMat(THREE,tr,0x1a1512,.4);
+    const skinPalette=[0xb87e4e,0xd49d6d,0x8a5739,0xe1bd95],hairPalette=[0x3d2b22,0x5a3c26,0x23252a,0x8b5930];
+    let hairStyle=0,hairQuiff=null,hairCurls=null,faceTexture=null,faceCtx=null,faceKey='';
+    if(typeof document!=='undefined'){
+      const c=document.createElement('canvas');c.width=512;c.height=256;faceCtx=c.getContext('2d',{willReadFrequently:true});
+      if(faceCtx){faceTexture=tr.t(new THREE.CanvasTexture(c));if(THREE.SRGBColorSpace)faceTexture.colorSpace=THREE.SRGBColorSpace;faceTexture.anisotropy=2;}
+    }
+    const mFace=faceTexture?mkMat(THREE,tr,0xffffff,.69,0,{map:faceTexture}):mSkin;
+    const paintFace=()=>{
+      if(!faceCtx)return;
+      const skin='#'+mSkin.color.getHexString(),hair='#'+mHair.color.getHexString(),key=skin+hair;if(faceKey===key)return;
+      const x=faceCtx,W=x.canvas.width,H=x.canvas.height,cx=W*.25,eyeY=H*.485,lipY=H*.63;
+      x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.lineCap='round';x.lineJoin='round';x.lineWidth=1;x.fillStyle=skin;x.fillRect(0,0,W,H);
+      // +Z is the front of Three's sphere (U=.25). Facial details follow
+      // the curved surface rather than projecting as little spheres/blocks.
+      const blush=(px,py,r,inner)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,inner);g.addColorStop(1,'rgba(255,170,130,0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)};
+      blush(cx-30,H*.535,21,'rgba(230,137,104,.15)');blush(cx+30,H*.535,21,'rgba(230,137,104,.15)');
+      for(const side of [-1,1]){
+        const px=cx+side*W*.056,ew=W*.040,eh=H*.032;
+        x.save();x.beginPath();x.moveTo(px-ew,eyeY);x.bezierCurveTo(px-ew*.66,eyeY-eh*1.38,px+ew*.62,eyeY-eh*1.38,px+ew,eyeY);x.bezierCurveTo(px+ew*.54,eyeY+eh,px-ew*.53,eyeY+eh,px-ew,eyeY);x.closePath();
+        x.fillStyle='#fbf0db';x.fill();x.clip();
+        const irisX=px+side*.5;const iris=x.createRadialGradient(irisX+1,eyeY+3,1,irisX,eyeY,9.8);iris.addColorStop(0,'#8b5d36');iris.addColorStop(.55,'#5d3b2b');iris.addColorStop(1,'#241913');
+        x.fillStyle=iris;x.beginPath();x.ellipse(irisX,eyeY,9.1,10.0,0,0,Math.PI*2);x.fill();x.fillStyle='#201b18';x.beginPath();x.ellipse(irisX,eyeY,5.0,6.1,0,0,Math.PI*2);x.fill();x.fillStyle='#fff9e9';x.beginPath();x.ellipse(irisX-3.2,eyeY-4,2.45,2.6,0,0,Math.PI*2);x.fill();x.restore();
+        x.lineCap='round';x.lineWidth=1.9;x.strokeStyle='#413027';x.beginPath();x.moveTo(px-ew,eyeY);x.bezierCurveTo(px-ew*.66,eyeY-eh*1.38,px+ew*.62,eyeY-eh*1.38,px+ew,eyeY);x.stroke();
+        x.lineWidth=3.9;x.strokeStyle=hair;x.beginPath();x.moveTo(px-ew*.80,eyeY-13);x.quadraticCurveTo(px,eyeY-19,px+ew*.79,eyeY-13.6);x.stroke();
+      }
+      x.strokeStyle='rgba(105,61,42,.36)';x.lineWidth=1.7;x.lineCap='round';x.beginPath();x.moveTo(cx-4,H*.555);x.quadraticCurveTo(cx,H*.566,cx+4,H*.555);x.stroke();
+      x.strokeStyle='#80503f';x.lineWidth=3.4;x.beginPath();x.moveTo(cx-13,lipY-2.2);x.quadraticCurveTo(cx,lipY+5,cx+13,lipY-2.2);x.stroke();x.strokeStyle='rgba(255,205,170,.48)';x.lineWidth=1.2;x.beginPath();x.moveTo(cx-4,lipY+3.5);x.quadraticCurveTo(cx,lipY+4.2,cx+4,lipY+3.5);x.stroke();
+      x.restore();faceKey=key;faceTexture.needsUpdate=true;
+    };
     const setLook = l => {
-      if (!l) return;
+      if (!l) {paintFace();return;}
       const color = (v,palette) => Number.isInteger(v) && v >= 0 && v < palette.length ? palette[v] : v;
-      if (l.skin !== undefined) mSkin.color.set(color(l.skin,[0xb87e4e,0xd49d6d,0x8a5739,0xe1bd95]));
+      if (l.skin !== undefined){mSkin.color.set(color(l.skin,skinPalette));mSkinInner.color.copy(mSkin.color).multiplyScalar(.68);}
       if (l.hair !== undefined) {
-        mHair.color.set(color(l.hair,[0x30241e,0x5a3c26,0x1e1d20,0x8b5930]));
+        mHair.color.set(color(l.hair,hairPalette));
         if(Number.isInteger(l.hair)&&l.hair>=0&&l.hair<4)hairStyle=l.hair;
         if(hairQuiff){hairQuiff.visible=hairStyle===0||hairStyle===2;hairQuiff.rotation.z=hairStyle===2?.27:0;}
         if(hairCurls)hairCurls.visible=hairStyle===1;
       }
-      if (l.shirt !== undefined) mShirt.color.set(color(l.shirt,[0x287e85,0xb9554d,0x3b668f,0xd6ad50]));
+      if (l.shirt !== undefined) mShirt.color.set(color(l.shirt,[0x318a91,0xc15f57,0x466f99,0xdeb65a]));
+      paintFace();
     };
     setLook(look);
-    const body = new THREE.Group(), hips = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group();
+    const body = new THREE.Group(), hips = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group();body.name="HomeAvatarBody";hips.name="HomeAvatarHips";torso.name="HomeAvatarTorso";head.name="HomeAvatarHead";
     const footShadow=new THREE.Group();root.add(footShadow);addShadow(THREE,tr,footShadow,.8,.65,.8);
     const mSole=mkMat(THREE,tr,0xe8e0ca,.9),mWhite=mkMat(THREE,tr,0xfff5e5,.48);
-    const collarMat=mkMat(THREE,tr,0xf2d7a0,.9);
-    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y=.405;torso.scale.x=1.08;head.scale.set(1.53,1.40,1.40);
+    const collarMat=mkMat(THREE,tr,0xe9d3a8,.91,0,{map:clothMap});
+    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y=.405;torso.scale.x=1.10;head.scale.set(1.78,1.60,1.51);
     body.add(hips); hips.add(torso); torso.add(head); root.add(body);
     const waist=addMesh(THREE,hips,tr.g(new THREE.SphereGeometry(.14,14,9)),mPants,0,.025,0,0,0,0,sh,sh);waist.scale.set(1,.57,.77);
-    addMesh(THREE, torso, tr.g(new THREE.LatheGeometry([new THREE.Vector2(.11,0),new THREE.Vector2(.145,.02),new THREE.Vector2(.158,.13),new THREE.Vector2(.17,.30),new THREE.Vector2(.122,.37),new THREE.Vector2(.064,.39),new THREE.Vector2(0,.39)],16)).scale(1,1,.62), mShirt,0,0,0,0,0,0,sh,sh);
+    addMesh(THREE, torso, tr.g(new THREE.LatheGeometry([new THREE.Vector2(.11,0),new THREE.Vector2(.137,.02),new THREE.Vector2(.145,.13),new THREE.Vector2(.17,.30),new THREE.Vector2(.125,.37),new THREE.Vector2(.064,.39),new THREE.Vector2(0,.39)],16)).scale(1,1,.62), mShirt,0,0,0,0,0,0,sh,sh);
     addMesh(THREE,torso,tr.g(new THREE.TorusGeometry(.068,.012,5,14)),collarMat,0,.369,.016,Math.PI/2,0,0,false,false);
-    const pocketMat=mkMat(THREE,tr,0xe9dcb1,.92);
-    addMesh(THREE,torso,bevel(THREE,tr,.054,.056,.012,.004,q),pocketMat,-.071,.24,.097,0,-.18,0,false,false);
+    // A tiny original Nile-inspired woven sun-and-river patch on the shirt.
+    // It is a clothing detail, not a tradeable reward or external artwork.
+    let patchMap=clothMap;if(typeof document!=='undefined'){const c=document.createElement('canvas');c.width=48;c.height=56;const x=c.getContext('2d');if(x){
+      x.fillStyle='#e3d3ac';x.fillRect(0,0,48,56);x.strokeStyle='#b7955d';x.lineWidth=3;x.strokeRect(2,2,44,52);
+      x.fillStyle='#b86e3e';x.beginPath();x.arc(24,19,8,0,Math.PI*2);x.fill();x.strokeStyle='#3b6870';x.lineWidth=4;x.beginPath();x.moveTo(6,35);x.quadraticCurveTo(15,29,24,35);x.quadraticCurveTo(33,41,42,35);x.stroke();x.beginPath();x.moveTo(6,44);x.quadraticCurveTo(15,38,24,44);x.quadraticCurveTo(33,50,42,44);x.stroke();patchMap=tr.t(new THREE.CanvasTexture(c));if(THREE.SRGBColorSpace)patchMap.colorSpace=THREE.SRGBColorSpace;
+    }}
+    const pocketMat=mkMat(THREE,tr,0xffffff,.94,0,{map:patchMap});
+    addMesh(THREE,torso,tr.g(new THREE.BoxGeometry(.057,.064,.009)),pocketMat,-.070,.24,.097,0,-.18,0,false,false);
     addMesh(THREE, head, tr.g(new THREE.CylinderGeometry(0.052, 0.06, 0.1, 8)), mSkin, 0, 0.03, 0, 0, 0, 0, sh, sh);
-    const skull = addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.118,14,10)), mSkin, 0, 0.16, 0, 0, 0, 0, sh, sh); skull.scale.set(0.95, 1.06, 0.98);
-    const cap=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.125,12,7,0,Math.PI*2,0,Math.PI*.44)),mHair,0,.16,-.008,0,0,0,sh,false);cap.scale.set(.98,1.08,1.0);
+    const skullGeo=tr.g(new THREE.SphereGeometry(.118,18,12));
+    for(let i=0,p=skullGeo.attributes.position;i<p.count;i++){const xx=p.getX(i),yy=p.getY(i),zz=p.getZ(i),jaw=Math.max(0,-yy/.118);p.setXYZ(i,xx*(1-.15*jaw),yy,zz+(zz>0?.003*jaw:0))}skullGeo.attributes.position.needsUpdate=true;skullGeo.computeVertexNormals();
+    const skull=addMesh(THREE,head,skullGeo,mFace,0,.16,0,0,0,0,sh,sh);skull.name='HomeAvatarFace';skull.scale.set(1.0,1.05,.98);
+    const capGeo=tr.g(new THREE.SphereGeometry(.125,16,8,0,Math.PI*2,0,Math.PI*.44));
+    for(let i=0,p=capGeo.attributes.position;i<p.count;i++){const xx=p.getX(i),yy=p.getY(i),zz=p.getZ(i),rim=clamp((.076-yy)/.06,0,1);p.setXYZ(i,xx,yy+rim*(zz>.04?.011:-.008*Math.abs(xx)/.125),zz)}capGeo.attributes.position.needsUpdate=true;capGeo.computeVertexNormals();
+    const cap=addMesh(THREE,head,capGeo,mHair,0,.16,-.008,0,0,0,sh,false);cap.name='HomeAvatarHairCap';cap.scale.set(.98,1.08,1.0);
     const backHair=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.114,10,6)),mHair,0,.157,-.045,0,0,0,sh,false);backHair.scale.set(.96,.88,.73);
     for(const side of [-1,1]){
-      const ear=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.030,8,5)),mSkin,side*.113,.151,-.003,0,0,0,sh,false);ear.scale.set(.56,1,.68);
+      const ear=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.030,8,5)),mSkin,side*.120,.151,-.003,0,0,0,sh,false);ear.scale.set(.56,1,.68);
+      const earInset=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.017,6,4)),mSkinInner,side*.130,.151,.007,0,0,0,false,false);earInset.scale.set(.37,.82,.45);
     }
-    hairQuiff=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.094,12,8)),mHair,-.015,.257,.033,-.18,0,-.20,false,false);hairQuiff.scale.set(1.12,.64,.78);
-    hairCurls=new THREE.Group();head.add(hairCurls);for(let i=0;i<5;i++)addMesh(THREE,hairCurls,tr.g(new THREE.SphereGeometry(.038,7,5)),mHair,-.076+i*.038,.257+(i%2)*.014,.068,0,0,0,false,false);
+    const quiffGeo=tr.g(new THREE.SphereGeometry(.094,14,8));for(let i=0,p=quiffGeo.attributes.position;i<p.count;i++){const xx=p.getX(i),yy=p.getY(i),zz=p.getZ(i),top=clamp(yy/.094,0,1);p.setXYZ(i,xx+.009*top,yy+.008*top*Math.sin(xx/.094*5.0+zz/.094*2.0),zz+.004*top*Math.cos(xx/.094*6.0))}quiffGeo.attributes.position.needsUpdate=true;quiffGeo.computeVertexNormals();
+    hairQuiff=addMesh(THREE,head,quiffGeo,mHair,-.015,.257,.033,-.18,0,-.20,false,false);hairQuiff.name='HomeAvatarQuiff';hairQuiff.scale.set(1.15,.66,.84);
+    hairCurls=new THREE.Group();hairCurls.name='HomeAvatarCurls';head.add(hairCurls);for(let i=0;i<5;i++){const curl=addMesh(THREE,hairCurls,tr.g(new THREE.SphereGeometry(.038,7,5)),mHair,-.076+i*.038,.257+(i%2)*.014,.068,0,0,(i-2)*.13,false,false);curl.scale.set(1+(i%2)*.05,1+(i%3)*.10,.85+(i%2)*.09);}
     batchStatic(THREE,tr,hairCurls,false);setLook(look);
-    [-1,1].forEach(s=>{
-      const eye=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.017,9,6)),mWhite,s*.042,.172,.103,0,0,0,false,false);eye.scale.set(1,.78,.37);
-      const iris=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.010,9,6)),mEye,s*.042,.172,.109,0,0,0,false,false);iris.scale.set(.82,1,.42);
-      addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.003,6,4)),mWhite,s*.042-.003,.176,.113,0,0,0,false,false);
-    });
-    addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.015, 6, 5)), mSkin, 0, 0.145, 0.115, 0, 0, 0, false, false);
-    for(const s of [-1,1])addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.027,.006,.009)),mHair,s*.045,.197,.112,0,0,s*.08,false,false);
-    const smileMat=mkMat(THREE,tr,0x7b4432,.7);addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.036,.006,.007)),smileMat,0,.112,.115,0,0,0,false,false);
+    const nose=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.015,8,6)),mSkin,0,.145,.115,0,0,0,false,false);nose.scale.set(.76,1.10,.80);
+    if(!faceTexture){
+      [-1,1].forEach(s=>{const eye=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.017,9,6)),mWhite,s*.042,.172,.103,0,0,0,false,false);eye.scale.set(1,.78,.37);
+       const iris=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.010,9,6)),mEye,s*.042,.172,.109,0,0,0,false,false);iris.scale.set(.82,1,.42);
+       addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.003,6,4)),mWhite,s*.042-.003,.176,.113,0,0,0,false,false);});
+      for(const s of [-1,1])addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.027,.006,.009)),mHair,s*.045,.197,.112,0,0,s*.08,false,false);
+      const smileMat=mkMat(THREE,tr,0x7b4432,.7);addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.036,.006,.007)),smileMat,0,.112,.115,0,0,0,false,false);
+    }
     const mkLeg = side => {
       const th = new THREE.Group(), kn = new THREE.Group();
-      th.position.set(side * 0.092, 0, 0); kn.position.y = -0.38; hips.add(th); th.add(kn);
-      addMesh(THREE, th, tr.g(new THREE.CylinderGeometry(.076,.063,.38,12)), mPants, 0, -0.19, 0, 0, 0, 0, sh, sh);
-      addMesh(THREE, kn, tr.g(new THREE.CylinderGeometry(.061,.048,.41,12)), mPants, 0, -0.205, 0, 0, 0, 0, sh, sh);
+      th.name=(side<0?"HomeAvatarLeft":"HomeAvatarRight")+"Thigh";kn.name=(side<0?"HomeAvatarLeft":"HomeAvatarRight")+"Shin";th.position.set(side * 0.092, 0, 0); kn.position.y = -0.38; hips.add(th); th.add(kn);
+      addMesh(THREE, th, tr.g(new THREE.CylinderGeometry(.089,.071,.38,12)), mPants, 0, -0.19, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, kn, tr.g(new THREE.CylinderGeometry(.068,.049,.41,12)), mPants, 0, -0.205, 0, 0, 0, 0, sh, sh);
       const sneaker=addMesh(THREE,kn,tr.g(new THREE.SphereGeometry(.085,12,8)),mShoe,0,-.447,.045,0,0,0,sh,sh);sneaker.scale.set(.72,.49,1.25);
-      addMesh(THREE,kn,tr.g(new THREE.BoxGeometry(.067,.014,.013)),mSole,0,-.406,.065,0,0,0,false,false);
-      addMesh(THREE,kn,bevel(THREE,tr,.115,.025,.213,.008,q),mSole,0,-.496,.044,0,0,0,sh,sh);
+      for(const z of [.055,.078])addMesh(THREE,kn,tr.g(new THREE.BoxGeometry(.057,.010,.010)),mSole,0,-.407,z,0,0,0,false,false);
+      const sole=addMesh(THREE,kn,bevel(THREE,tr,.115,.025,.213,.008,q),mSole,0,-.496,.044,0,0,0,sh,sh);sole.name=(side<0?"HomeAvatarLeft":"HomeAvatarRight")+"Sole";
       return { th, kn };
     };
     const mkArm = side => {
       const ar = new THREE.Group(), fo = new THREE.Group();
-      ar.position.set(side*.159,.323,0); fo.position.y = -0.25; torso.add(ar); ar.add(fo);
-      const shoulder=addMesh(THREE,ar,tr.g(new THREE.SphereGeometry(.053,12,8)),mShirt,0,-.017,0,0,0,0,sh,sh);shoulder.scale.set(.98,1.2,1);
-      addMesh(THREE,ar,tr.g(new THREE.CylinderGeometry(.052,.047,.158,12)),mShirt,0,-.090,0,0,0,0,sh,sh);
+      ar.name=(side<0?"HomeAvatarLeft":"HomeAvatarRight")+"UpperArm";fo.name=(side<0?"HomeAvatarLeft":"HomeAvatarRight")+"Forearm";ar.position.set(side*.159,.323,0); fo.position.y = -0.25; torso.add(ar); ar.add(fo);
+      const shoulder=addMesh(THREE,ar,tr.g(new THREE.SphereGeometry(.056,12,8)),mShirt,0,-.017,0,0,0,0,sh,sh);shoulder.scale.set(.98,1.2,1);
+      addMesh(THREE,ar,tr.g(new THREE.CylinderGeometry(.054,.048,.158,12)),mShirt,0,-.090,0,0,0,0,sh,sh);
+      addMesh(THREE,ar,tr.g(new THREE.CylinderGeometry(.049,.047,.014,10)),collarMat,0,-.161,0,0,0,0,false,false);
       addMesh(THREE,ar,tr.g(new THREE.CylinderGeometry(.045,.041,.091,10)),mSkin,0,-.204,0,0,0,0,sh,sh);
-      addMesh(THREE, fo, tr.g(new THREE.CylinderGeometry(0.046, 0.037, 0.23, 12)), mSkin, 0, -0.115, 0, 0, 0, 0, sh, sh);
-      addMesh(THREE, fo, tr.g(new THREE.SphereGeometry(0.041, 10, 7)), mSkin, 0, -0.24, 0, 0, 0, 0, false, false);
+      addMesh(THREE, fo, tr.g(new THREE.CylinderGeometry(0.047, 0.038, 0.23, 12)), mSkin, 0, -0.115, 0, 0, 0, 0, sh, sh);
+      const hand=addMesh(THREE,fo,tr.g(new THREE.SphereGeometry(.041,10,7)),mSkin,0,-.24,.007,0,0,0,false,false);hand.name=(side<0?"HomeAvatarLeft":"HomeAvatarRight")+"Hand";hand.scale.set(.80,1.12,.78);
       return { ar, fo };
     };
     const L = mkLeg(-1), R = mkLeg(1), aL = mkArm(-1), aR = mkArm(1);
@@ -751,12 +799,18 @@
       const a = dt > 0 ? Math.min(1, dt * 12) : 1;
       const br = Math.sin(t * 2.1) * 0.014, wp = t * (4.2 + spd * 2.8), sw = clamp(spd, 0.35, 1.8) * 0.45;
       let by = 0, bz = 0, brx = 0, trx = br, trY = 0, hrx = 0;
-      let ltx = 0, lkx = 0, rtx = 0, rkx = 0, lax = 0, lfx = -0.1, rax = 0, rfx = -0.1;
+      let ltx = 0, lkx = 0, rtx = 0, rkx = 0, lax = 0, lfx = -0.1, rax = 0, rfx = -0.1,laz=0,raz=0;
       if (pose === 'walk') {
         by = Math.abs(Math.sin(wp)) * 0.032; ltx = Math.sin(wp) * sw; rtx = -ltx;
         lkx = Math.max(0, -Math.cos(wp)) * 0.55; rkx = Math.max(0, Math.cos(wp)) * 0.55;
-        lax = -ltx * 0.8; rax = ltx * 0.8; lfx = -0.35; rfx = -0.35; trY = Math.sin(wp) * 0.08;
-      } else if (pose==='sit'||pose==='swing'||pose==='soak') {
+        lax = -ltx * 0.8; rax = ltx * 0.8; lfx = -0.35; rfx = -0.35;laz=-.025;raz=.025; trY = Math.sin(wp) * 0.08;
+      } else if(pose==='sit'){
+        // Hip remains on the exact seat pose. Slight torso lean, bent elbows
+        // and inward shoulders let both hands rest on the thighs, not hover.
+        by=-.805*pw;trx=.045*pw;hrx=-.035*pw;
+        ltx=-1.55*pw;rtx=-1.57*pw;lkx=1.57*pw;rkx=1.60*pw;
+        lax=-.20*pw;rax=-.23*pw;lfx=-1.10*pw;rfx=-1.08*pw;laz=.14*pw;raz=-.14*pw;
+      } else if (pose==='swing'||pose==='soak') {
         by = -0.81 * pw; trx = -0.08 * pw;
         ltx = -1.55 * pw; rtx = -1.55 * pw; lkx = 1.55 * pw; rkx = 1.55 * pw;
         lax = -0.5 * pw; rax = -0.5 * pw; lfx = -0.8 * pw; rfx = -0.8 * pw;
@@ -782,12 +836,12 @@
         can.rotation.x=-.45+((quality&&quality.reducedMotion)?0:Math.sin(t*2.0)*.08);
       } else if (pose === 'interact') {
         trx = 0.1 * pw; rax = -1.2 * pw; rfx = -0.35 * pw;
-      } else { lax = br * 2; rax = -br * 2; }
+      } else { lax=-.045+br*2;rax=.045-br*2;lfx=-.20;rfx=-.14;laz=-.035;raz=.035;trx=.025+br;hrx=-.035; }
       cup.visible=pose==='tea';book.visible=pose==='read';can.visible=pose==='water';footShadow.visible=pose!=='sit'&&pose!=='rest'&&pose!=='swing'&&pose!=='swim'&&pose!=='soak';
       damp(body.position, 'y', by, a); damp(body.position, 'z', bz, a); damp(body.rotation, 'x', brx, a);
       damp(torso.rotation, 'x', trx, a); damp(torso.rotation, 'y', trY, a); damp(head.rotation, 'x', hrx, a);
       damp(L.th.rotation, 'x', ltx, a); damp(L.kn.rotation, 'x', lkx, a); damp(R.th.rotation, 'x', rtx, a); damp(R.kn.rotation, 'x', rkx, a);
-      damp(aL.ar.rotation, 'x', lax, a); damp(aL.fo.rotation, 'x', lfx, a); damp(aR.ar.rotation, 'x', rax, a); damp(aR.fo.rotation, 'x', rfx, a);
+      damp(aL.ar.rotation, 'x', lax, a); damp(aL.ar.rotation,'z',laz,a); damp(aL.fo.rotation, 'x', lfx, a); damp(aR.ar.rotation, 'x', rax, a); damp(aR.ar.rotation,'z',raz,a); damp(aR.fo.rotation, 'x', rfx, a);
     }
     return { root, setLook, animate, dispose: () => tr.dispose(root) };
   }
