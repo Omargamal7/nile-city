@@ -26,6 +26,8 @@
  const MAX_EVENTS_QUEUE = 100
  const MAX_SENT_EVENT_IDS = 200
  const MAX_AUTO_RETRIES = 2
+ const validStudyReceipt = r => isObj(r) && Object.keys(r).length===4 && validId(r.profile) && validGrade(r.grade) && Number.isSafeInteger(r.total) && r.total>=0 && r.total<1e9 && /^[a-f0-9]{64}$/.test(r.proof)
+ const studyTotal = env => env?.all?.house?.studyCredits?.total ?? 0
  const LEASE_MS = 15000
  const PBKDF2_ITERS = 600000
  const enc = new TextEncoder()
@@ -123,6 +125,7 @@
   if (!isObj(env) || env.version !== 1) return false
   if (env.core !== null && env.core !== undefined && !validCore(env.core)) return false
   if (!isObj(env.all)) return false
+  if (env.all.house?.studyCredits !== undefined && !validStudyReceipt(env.all.house.studyCredits)) return false
   if (!validMidBox(env.all.mid)) return false
   if (!validPilotsBox(env.all.pilots)) return false
   if (env.all.packs !== undefined) {
@@ -204,6 +207,9 @@
  let localWriteFailed = false
  let inflightSave = null    // { gen, profileId, grade, mutationId, baseRevision, seq }
  let inflightEvents = null  // { gen, profileId, grade, sentIds }
+ let rewardCheck = null
+ let rewardCheckedGen = -1
+ let rewardCheckedAt = 0
  let syncTimer = 0
  let retryTimer = 0
  let autoRetries = 0
@@ -471,7 +477,7 @@
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
   const isLogout = route === 'logout'
-  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'save' || route.startsWith('save?')
+  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?')
   const headers = { Accept: 'application/json' }
   if (isProtected || token) {
    if (!validToken(token)) throw Object.assign(Error('Sign in again to continue.'), { status: 401, local: true })
@@ -1137,18 +1143,42 @@
   }
  }
 
+ // Study Hub grants are a separate signed cumulative total, applied only on the
+ // active account's existing save. The bank mutation and receipt are stored together.
+ async function refreshStudyRewards(gen=accountGen,{force=false}={}) {
+  if(gen!==accountGen||!active||!cache||!hasValidBearer()||needsInitialPull||cache.conflict||tabConflictRemote||['tab-conflict','too-large','error'].includes(syncState)||navigator.onLine===false||inflightSave)return false
+  if(rewardCheck?.gen===gen)return false
+  if(!force&&rewardCheckedGen===gen&&Date.now()-rewardCheckedAt<60000)return false
+  const {grade,profile,token}=active,ref={gen};rewardCheck=ref
+  try{
+   const res=await apiCall(grade,'rewards?profile='+encodeURIComponent(profile.id),{token})
+   if(gen!==accountGen||!active||!cache||authExpired||active.profile.id!==profile.id||active.grade!==grade||active.token!==token||needsInitialPull||cache.conflict||tabConflictRemote||inflightSave||checkOtherTabClobber(grade,profile.id))return false
+   rewardCheckedGen=gen;rewardCheckedAt=Date.now()
+   const r=res?.receipt
+   if(!res?.available||!validStudyReceipt(r)||r.profile!==profile.id||r.grade!==grade)return false
+   if(typeof clubBank==='undefined'||typeof clubBank.studyCredit!=='function')return false
+   const n=clubBank.studyCredit(r)
+   return n>0
+  }catch(e){if(gen===accountGen&&active?.profile.id===profile.id&&active.token===token&&e?.status===401)handleExpiredSession(e.message);return false}
+  finally{if(rewardCheck===ref)rewardCheck=null}
+ }
  async function flushAll(gen = accountGen, opts = {}) {
   if (gen !== accountGen || !active || authExpired) return
   if (needsInitialPull) {
    await reconcileWithCloud(gen)
    return
   }
+  await refreshStudyRewards(gen,{force:!!opts.manual})
   await flushSave(gen, opts)
   if (gen === accountGen && active && !authExpired && active.profile.role === 'child') await flushEvents(gen)
  }
 
  // Compare local cache against cloud revision safely (never silently overwrite cloud revision).
  async function reconcileWithCloud(gen = accountGen) {
+  await reconcileSaveWithCloud(gen)
+  if(await refreshStudyRewards(gen,{force:true}))await flushSave(gen)
+ }
+ async function reconcileSaveWithCloud(gen = accountGen) {
   if (gen !== accountGen || !active || !cache || authExpired || syncState === 'tab-conflict' || tabConflictRemote) return
   if (!hasValidBearer()) { handleExpiredSession(); return }
   const snapProfile = { id: active.profile.id, grade: active.grade }
@@ -1596,6 +1626,7 @@
     : 'Loaded cloud progress in this tab, but browser storage is full. Export a backup now.'
   }
   renderStatusOnly()
+  const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})
  }
  async function resolveReplaceCloud() {
   const c = cache?.conflict
@@ -1605,6 +1636,9 @@
    syncDetail = 'Reload the cloud preview before replacing cloud progress.'
    renderStatusOnly()
    return
+  }
+  if(studyTotal(c.remoteData)>studyTotal(cache.envelope)){
+   syncDetail='The cloud copy includes Study Hub coins not in this device copy. Keep the cloud copy to protect those coins and purchases; your local copy stays in safety backup.';renderStatusOnly();if(dialogEl?.open)setMsg(syncDetail,'warn');return
   }
   const remoteExported = c.remoteExportedRevision === c.revision
   if (localWriteFailed && !remoteExported) {
@@ -1864,6 +1898,7 @@
    if (ver === '2' && (typeof saveSound === 'function' ? !saveSound(all) : !isObj(all))) throw Error('This backup is damaged.')
    const env = makeEnvelope(core == null ? (isLite() ? cache.envelope.core : blankCore()) : core, ver === '2' ? all : {})
    if (!validEnvelope(env)) throw Error('This backup is damaged.')
+   if(env.all.house?.studyCredits!==undefined)throw Error('Study Hub coins belong to their original cloud account. Use that account’s NC3 backup.')
    return { kind: 'NC' + ver, sourceLabel: `Guest Player ${slot} backup`, env }
   }
   throw Error('This is not a Nile City backup, or a part of it is missing.')
@@ -1874,6 +1909,9 @@
   // On the small build, keep existing cloud core intact if backup had core:null.
   const nextEnv = makeEnvelope(env.core == null && isLite() ? cache.envelope.core : env.core, env.all)
   if (!validEnvelope(nextEnv)) throw Error('This backup is damaged.')
+  const marker=nextEnv.all.house?.studyCredits
+  if(marker&&(marker.profile!==active.profile.id||marker.grade!==active.grade))throw Error('Study Hub coins belong to a different account.')
+  if(studyTotal(nextEnv)<studyTotal(prev))throw Error('This backup predates your Study Hub coin history. Restoring it could lose spent coins or duplicate grants; keep your current cloud save.')
   if (!archivePriorSafety(prev, [cache.backupSafety])) throw Error(syncDetail)
   applyEnvelope(nextEnv, { render: true })
   cache.backupSafety = { at: nowSec(), revision: cache.revision, envelope: clone(prev) }
@@ -2286,6 +2324,7 @@
    card.append(el('p', { className: 'na-hint', textContent: 'Your progress syncs privately. Friend activity is not sent to the family dashboard.' }))
   }
   card.append(el('p', { textContent: `${syncDetail || 'Saved on this device.'} · ${countLessons(cache.envelope.all)} finished lessons · ${countCoins(cache.envelope.all)} coins.` }))
+  if(studyTotal(cache.envelope)>0)card.append(el('p',{className:'na-hint',textContent:`${studyTotal(cache.envelope)} coins earned from Study Hub practice (lifetime, includes spent coins).`}))
   if (cache.updatedAt) card.append(el('small', { className: 'na-hint', textContent: 'Last cloud save: ' + fmtTime(cache.updatedAt) }))
   body.append(card)
 
@@ -2829,8 +2868,9 @@
   if (syncState === 'offline' || syncState === 'error' || syncState === 'pending') {
    if (needsInitialPull) resumeOnlineCheck(accountGen)
    else flushAll(accountGen)
-  }
+  } else {const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})}
  })
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&active&&hasValidBearer()){const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})}})
  window.addEventListener('offline', () => {
   if (!active) return
   if (!authExpired && !['conflict', 'tab-conflict', 'expired', 'too-large'].includes(syncState)) {
