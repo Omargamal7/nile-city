@@ -97,10 +97,10 @@ function polishedFloorTexture(T, tr, kind, w, h, repX, repY) {
 // Texture coordinates cover the whole zone, so metres retain the same pattern scale in every room.
 function homeZoneSurface(T,tr,z) {
   if(typeof document==='undefined')return null;
-  const w=z.xMax-z.xMin,d=z.zMax-z.zMin, isBed=z.id==='bedroom',out=z.id==='veranda';
+  const w=z.xMax-z.xMin,d=z.zMax-z.zMin, isBed=z.id==='bedroom',out=z.id==='veranda',garden=z.id==='garden';
   const c=document.createElement('canvas');c.width=768;c.height=Math.max(128,Math.round(768*d/w));const x=c.getContext('2d');if(!x)return null;
   const W=c.width,H=c.height,sc=W/w, sy=H/d;
-  let seed=3181+(isBed?97:out?314:0);
+  let seed=3181+(isBed?97:out?314:garden?906:0);
   const R=()=>((seed=Math.imul(1664525,seed)+1013904223)|0)>>>0;
   const u=()=>R()/4294967296;
   const color=(c,n)=>'rgb('+c.map(v=>Math.max(0,Math.min(255,Math.round(v+n)))).join(',')+')';
@@ -115,7 +115,27 @@ function homeZoneSurface(T,tr,z) {
     }
     x.restore();x.strokeStyle='rgba(255,248,230,.3)';x.strokeRect(a+1,b+1,tw-2,th-2);
   };
-  if(isBed){
+  if(garden){
+    // A real playable lawn with earthy planting beds and generous open leisure area.
+    // The visual borders are only floor surfaces; children can freely place rewards anywhere in the zone.
+    const grass=x.createLinearGradient(0,0,W,H);grass.addColorStop(0,'#8ca468');grass.addColorStop(.5,'#76955d');grass.addColorStop(1,'#698850');
+    x.fillStyle=grass;x.fillRect(0,0,W,H);
+    for(let i=0;i<2300;i++){const px=u()*W,py=u()*H; x.strokeStyle=i%3?'rgba(47,91,47,.12)':'rgba(240,235,170,.16)';x.lineWidth=.6;x.beginPath();x.moveTo(px,py);x.lineTo(px+(u()-.5)*3,py-1-u()*3);x.stroke()}
+    // Continuous curved stepping-stone path from the house to the garden, not a wall.
+    const path=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#c7b397');g.addColorStop(1,'#a99170');return g};
+    const stones=[[-.15,.38],[.10,1.03],[.12,1.68],[-.14,2.33],[-.08,2.98],[.10,3.63]];
+    for(const [dx,dz] of stones){const a=(w*.5+dx-.47)*sc,b=(dz-.22)*sy,tw=.94*sc,th=.44*sy;x.fillStyle='rgba(46,67,33,.23)';x.fillRect(a+2,b+3,tw,th);x.fillStyle=path(a,b,a+tw,b+th);x.beginPath();x.roundRect(a,b,tw,th,8);x.fill();x.strokeStyle='rgba(245,228,185,.5)';x.stroke()}
+    // Left planting strip and right sun terrace leave the central path open.
+    const bedX=.40*sc,bedY=.45*sy,bedW=2.55*sc,bedH=(d-.90)*sy;
+    x.fillStyle='rgba(37,70,32,.24)';x.fillRect(bedX-2,bedY-1,bedW+6,bedH+5);
+    x.fillStyle='#c0a27b';x.beginPath();x.roundRect(bedX,bedY,bedW,bedH,12);x.fill();
+    x.fillStyle='#76553a';x.beginPath();x.roundRect(bedX+4,bedY+4,bedW-8,bedH-8,8);x.fill();
+    for(let i=0;i<210;i++){x.fillStyle=i%2?'rgba(182,144,92,.16)':'rgba(40,31,18,.14)';x.fillRect(bedX+7+u()*(bedW-14),bedY+7+u()*(bedH-14),1+u()*4,1+u()*2)}
+    const px=(w-4.65)*sc,py=.40*sy,pw=4.22*sc,ph=(d-.8)*sy; x.fillStyle='#b09d7b';x.fillRect(px-3,py-3,pw+6,ph+6);
+    const nn=6,mm=5;for(let j=0;j<mm;j++)for(let i=0;i<nn;i++)drawTile(px+i*pw/nn,py+j*ph/mm,pw/nn,ph/mm,[216,203,169]);
+    x.strokeStyle='#9e7453';x.lineWidth=2;x.strokeRect(px+4,py+4,pw-8,ph-8);
+    x.strokeStyle='#d2b88b';x.lineWidth=.10*sc;x.strokeRect(.07*sc,.07*sy,W-.14*sc,H-.14*sy);
+  }else if(isBed){
     x.fillStyle='#7b5236';x.fillRect(0,0,W,H);
     let dh=.32*sy,tw=1.48*sc;
     for(let j=0;j<Math.ceil(H/dh);j++)for(let i=-1;i<Math.ceil(W/tw);i++)drawTile((i+(j%3)/3)*tw,j*dh,tw,dh,[177,128,77],true);
@@ -143,9 +163,15 @@ function homeZoneSurface(T,tr,z) {
     x.strokeStyle='#ae8153';x.lineWidth=.025*sc;x.strokeRect(.25*sc,.25*sy,W-.50*sc,H-.50*sy);
   }
   // Soft baked occlusion along room edges adds depth without expensive real-time shadow passes.
-  if(!out){
+  if(!out&&!garden){
     const edges=[[0,0,0,H*.085,0,0,W,H*.085],[0,H,0,H*.94,0,H*.94,W,H*.06],[0,0,W*.055,0,0,0,W*.055,H],[W,0,W*.945,0,W*.945,0,W*.055,H]];
     for(const [a,b,e,f,l,t,ww,hh] of edges){let g=x.createLinearGradient(a,b,e,f);g.addColorStop(0,'rgba(63,40,23,.24)');g.addColorStop(1,'rgba(63,40,23,0)');x.fillStyle=g;x.fillRect(l,t,ww,hh);}
+    // A hint of daylight with pane divisions baked into floor texture rather than a GPU shadow pass.
+    x.save();x.translate(W*.63,H*.17);x.transform(1,.25,-.36,1,0,0);
+    const sun=x.createLinearGradient(0,0,0,H*.28);sun.addColorStop(0,'rgba(255,248,196,.25)');sun.addColorStop(1,'rgba(255,248,196,0)');
+    x.fillStyle=sun;for(const i of [0,1])for(const j of [0,1])x.fillRect(i*W*.085,j*H*.135,W*.08,H*.13);
+    x.restore();
+
   }
   const t=tr.t(new T.CanvasTexture(c));if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
@@ -168,7 +194,7 @@ function homeCurtains(T,tr,group,op,side){
   const beam=new T.Mesh(tr.g(new T.CylinderGeometry(.018,.018,span+.31,8)),rod);beam.rotation.z=Math.PI/2;beam.position.set((op.s+op.e)/2,op.t+.07,sgn*.17);group.add(beam);
   for(const direction of [-1,1]){
     const width=Math.min(.30,span*.21),ax=direction<0?op.s-.13:op.e+.13-width;
-    const pos=[],idx=[],cols=9,rows=4;
+    const pos=[],idx=[],cols=8,rows=2;
     for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
       const u=i/cols,v=j/rows,fold=Math.sin(u*Math.PI*7)*.024;
       const taper=Math.sin(v*Math.PI)*.045;
