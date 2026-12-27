@@ -25,7 +25,7 @@ const coreId=()=>coreIds[game],coreSay=right=>{if(coreSaid)return;coreSaid=true;
  ending=(early=false)=>{
   if(!early){
    coreSound.sfx('win');clubBank.done({game:coreId()})
-   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round_complete',code:'game:'+coreId(),label:g?.title||coreId(),correct:freshWins,total:seq.length})
+   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round-complete',code:'game:'+coreId(),label:g?.title||coreId(),correct:freshWins,total:seq.length})
   }
   if(!corePart){was.ending(early);return}
   const over=corePart.over

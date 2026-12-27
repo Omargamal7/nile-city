@@ -63,13 +63,13 @@ const clubBank=(()=>{
    const m=missions().find(m=>m.id===id),s=m&&state(m);if(!m||!s.ready||s.got)return false
    s.got=today();const b=bank();b.coins+=m.give.coins||0;if(m.give.thing)b.own[m.give.thing]=(b.own[m.give.thing]||0)+(m.give.many||1)
    tell({event:'claim',id})
-   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'clubhouse',action:'mission_claimed',code:'mission:'+m.id,label:m.title||m.id})
+   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'clubhouse',action:'mission-claimed',code:'mission:'+m.id,label:m.title||m.id})
    return true
   },
   buy(id){
    const t=things().find(t=>t.id===id),b=bank();if(!t||!(t.price>=0)||b.coins<t.price||(t.once&&b.own[id]))return false
    b.coins-=t.price;b.own[id]=(b.own[id]||0)+(t.many||1);tell({event:'buy',id})
-   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'clubhouse',action:'item_bought',code:'item:'+t.id,label:t.name||t.id})
+   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'clubhouse',action:'item-bought',code:'item:'+t.id,label:t.name||t.id})
    return true
   },
   // How many of a thing are not standing anywhere yet.

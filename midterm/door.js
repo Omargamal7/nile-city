@@ -25,7 +25,7 @@ window.addEventListener('message',e=>{
  if(m.event==='answer'&&typeof m.id==='string'&&/^[\w-]{1,40}$/.test(m.id)&&typeof m.right==='boolean')clubBank.answer({game:door.game,id:m.id,right:m.right,help:m.help===true,ms:Number(m.ms)||0})
  if(m.event==='done'){
   clubBank.done({game:door.game})
-  if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round_complete',code:'game:'+door.game,label:clubNames[door.game]||door.game,correct:m.right,total:m.total})
+  if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round-complete',code:'game:'+door.game,label:clubNames[door.game]||door.game,correct:m.right,total:m.total})
  }
  if(['return','school','done'].includes(m.event))door.on[m.event]?.(m)
 })

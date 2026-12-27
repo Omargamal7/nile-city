@@ -13,6 +13,7 @@
  const SESSION_KEY = 'nileAccount.v1.session'
  const CACHE_PREFIX = 'nileAccount.v1.cache.'
  const LOCK_PREFIX = 'nileAccount.v1.lock.'
+ const TAB_JOURNAL_PREFIX = 'nileAccount.v1.tab.'
  const MAX_DATA_BYTES = 512 * 1024
  const MAX_BODY_BYTES = 516 * 1024
  const MAX_EVENTS_BATCH = 20
@@ -94,10 +95,29 @@
    && d.plays.every(a => Array.isArray(a) && a.length === 3 && validDate(a[0]) && ok(a[1], 3) && ok(a[2], 4))
  }
  const blankCore = () => hasFullCore() ? blank() : { log: [], plays: [], shop: 0 }
+ function validPilotsBox(p) {
+  if (p === undefined) return true
+  if (!isObj(p)) return false
+  for (const [k, d] of Object.entries(p)) {
+   if (badKey(k) || !isObj(d)) return false
+   if (k === 'pair' && (typeof d.at !== 'string' || !d.at || d.at.length >= 200 || !isObj(d.run) || !isObj(d.school))) return false
+   if (d.at !== undefined && (typeof d.at !== 'string' || !isObj(d.run) || !isObj(d.school))) return false
+   if (d.run !== undefined && !isObj(d.run)) return false
+   if (d.school !== undefined && !isObj(d.school)) return false
+  }
+  return true
+ }
  function validEnvelope(env) {
   if (!isObj(env) || env.version !== 1) return false
   if (env.core !== null && env.core !== undefined && !validCore(env.core)) return false
   if (!isObj(env.all)) return false
+  if (!validPilotsBox(env.all.pilots)) return false
+  if (env.all.packs !== undefined) {
+   if (!isObj(env.all.packs)) return false
+   for (const [pk, pv] of Object.entries(env.all.packs)) {
+    if (badKey(pk) || !isObj(pv) || !validPilotsBox(pv.pilots)) return false
+   }
+  }
   return typeof saveSound === 'function' ? !!saveSound(env.all) : true
  }
  const cleanCore = c => c == null ? null : { log: clone(c.log), plays: clone(c.plays), shop: c.shop }
@@ -108,23 +128,28 @@
   const id = typeof ev.id === 'string' ? ev.id : makeId()
   if (!validMutationId(id)) return null
   if (!['lesson', 'game', 'clubhouse'].includes(ev.kind)) return null
-  if (typeof ev.action !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,47}$/.test(ev.action)) return null
-  if (typeof ev.code !== 'string' || !/^[A-Za-z0-9._:/-]{1,120}$/.test(ev.code)) return null
-  const label = String(ev.label ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120)
-  if (!label) return null
-  const out = { id, kind: ev.kind, action: ev.action, code: ev.code, label }
-  if (ev.correct !== undefined && ev.total !== undefined && ev.correct !== null && ev.total !== null) {
+  if (typeof ev.action !== 'string') return null
+  const action = ev.action.trim().toLowerCase().replace(/_/g, '-')
+  if (!/^[a-z][a-z0-9-]{0,47}$/.test(action)) return null
+  if (typeof ev.code !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}$/.test(ev.code)) return null
+  const label = String(ev.label ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120).trim()
+  if (!label || label.length > 120 || /[\u0000-\u001f\u007f]/.test(label)) return null
+  const out = { id, kind: ev.kind, action, code: ev.code, label }
+  const hasC = ev.correct !== undefined && ev.correct !== null
+  const hasT = ev.total !== undefined && ev.total !== null
+  if (hasC || hasT) {
+   if (!hasC || !hasT) return null
    const c = Number(ev.correct), t = Number(ev.total)
-   if (Number.isInteger(c) && Number.isInteger(t) && c >= 0 && c <= t && t <= 10000) {
-    out.correct = c
-    out.total = t
-   }
+   if (!Number.isInteger(c) || !Number.isInteger(t) || c < 0 || c > t || t > 10000) return null
+   out.correct = c
+   out.total = t
   }
   return out
  }
 
  const cacheKey = (grade, id) => CACHE_PREFIX + 'g' + grade + '.' + id
  const lockKey = (grade, id) => LOCK_PREFIX + 'g' + grade + '.' + id
+ const tabJournalKey = (grade, id) => TAB_JOURNAL_PREFIX + tabId + '.g' + grade + '.' + id
  const legacyCoreKey = p => typeof key === 'function' ? key(p) : 'nileClub.v1.' + p
  const legacyAllKey = p => isLite() ? 'nilePilot.' + p : 'nileClub.extra.' + p
 
@@ -154,19 +179,25 @@
 
  // Mutable account state.
  let accountGen = 0
+ let authGen = 0
+ let authExpired = false
+ let activePwRefs = []
  let active = null          // { profile, token, expires, grade }
+ const hasValidBearer = () => !!(active && !authExpired && validToken(active.token) && Number.isInteger(active.expires) && active.expires > nowSec())
  let cache = null           // per-profile persisted cache object
  let syncState = 'guest'    // guest | local | syncing | synced | offline | pending | conflict | tab-conflict | expired | too-large | throttled | error
  let syncDetail = ''
  let lastWrittenStamp = 0
+ let localWriteFailed = false
  let inflightSave = null    // { gen, profileId, grade, mutationId, baseRevision, seq }
- let inflightEvents = false
+ let inflightEvents = null  // { gen, profileId, grade, sentIds }
  let syncTimer = 0
  let retryTimer = 0
  let autoRetries = 0
  let throttleUntil = 0
  let needsInitialPull = false
  let guestCache = null      // fallback snapshot of guest slots if localStorage fails
+ let guestStorageFailed = false
  let tabConflictRemote = null
  let dialogEl = null
  let dialogMode = 'auth'    // auth | panel | conflict | tab-conflict | backup | signout | guest-import
@@ -179,12 +210,14 @@
  let pendingReauthProfile = null
 
  // Guest storage snapshots.
- function captureGuestFromMemory() {
+ function captureGuestFromMemory(writeFailed = false) {
+  if (writeFailed) guestStorageFailed = true
   guestCache = {
    users: hasFullCore() ? [clone(users[0]), clone(users[1])] : null,
    shelves: [clone(shelves[0]), clone(shelves[1])],
    player,
-   lost
+   lost: lost || guestStorageFailed,
+   storageFailed: guestStorageFailed
   }
  }
  function readGuestSlot(p) {
@@ -206,12 +239,17 @@
   return { core, all, bad }
  }
  function restoreGuestSlots() {
-  let bad = false
+  let bad = !!guestCache?.storageFailed
   for (const p of [0, 1]) {
    const slot = readGuestSlot(p)
-   if (slot.bad) bad = true
-   if (hasFullCore()) users[p] = slot.core || blankCore()
-   shelves[p] = slot.all || {}
+   if (guestCache?.storageFailed) {
+    if (hasFullCore()) users[p] = guestCache.users?.[p] ? clone(guestCache.users[p]) : (slot.core || blankCore())
+    shelves[p] = guestCache.shelves?.[p] ? clone(guestCache.shelves[p]) : (slot.all || {})
+   } else {
+    if (slot.bad) bad = true
+    if (hasFullCore()) users[p] = slot.bad && guestCache?.users?.[p] ? clone(guestCache.users[p]) : (slot.core || blankCore())
+    shelves[p] = slot.bad && guestCache?.shelves?.[p] ? clone(guestCache.shelves[p]) : (slot.all || {})
+   }
   }
   player = guestCache ? (guestCache.player === 1 ? 1 : 0) : 0
   lost = bad
@@ -247,12 +285,13 @@
    v: 1,
    profile: { id: profile.id, grade: profile.grade, name: profile.name, role: profile.role },
    revision: 0,
+   highestServerRev: 0,
    updatedAt: null,
    seq: 0,
    dirty: false,
    envelope: makeEnvelope(isLite() ? null : blankCore(), {}),
-   pending: null,      // { mutationId, baseRevision, seq, data, attempted, createdAt }
-   conflict: null,     // { revision, updatedAt, remoteData, detectedAt }
+   pending: null,      // { mutationId, baseRevision, seq, data, attempted, rejected413?, createdAt }
+   conflict: null,     // { revision, updatedAt, remoteData, remoteDataRevision, localExported?, detectedAt }
    backupSafety: null, // last replaced local snapshot (kept locally for safety)
    events: [],
    sentEventIds: [],
@@ -267,12 +306,28 @@
   if (!isObj(c) || c.v !== 1 || !validProfile(c.profile, grade) || c.profile.id !== id) return null
   if (!Number.isInteger(c.revision) || c.revision < 0 || !Number.isInteger(c.seq) || c.seq < 0) return null
   if (!validEnvelope(c.envelope)) return null
+  c.highestServerRev = Number.isInteger(c.highestServerRev) && c.highestServerRev >= c.revision ? c.highestServerRev : c.revision
   if (c.pending !== null && c.pending !== undefined) {
    if (!isObj(c.pending) || !validMutationId(c.pending.mutationId) || !Number.isInteger(c.pending.baseRevision) || c.pending.baseRevision < 0 || !Number.isInteger(c.pending.seq) || !validEnvelope(c.pending.data)) {
     c.pending = null
+   } else if (c.pending.rejected413 !== undefined) {
+    c.pending.rejected413 = !!c.pending.rejected413
    }
   } else c.pending = null
-  if (!isObj(c.conflict)) c.conflict = null
+  if (!isObj(c.conflict)) {
+   c.conflict = null
+  } else {
+   if (c.conflict.remoteData && !validEnvelope(c.conflict.remoteData)) {
+    c.conflict.remoteData = null
+    c.conflict.remoteDataRevision = null
+   } else {
+    c.conflict.remoteDataRevision = Number.isInteger(c.conflict.remoteDataRevision) ? c.conflict.remoteDataRevision : null
+   }
+   c.conflict.localExported = !!c.conflict.localExported
+  }
+  if (c.backupSafety && (!isObj(c.backupSafety) || !validEnvelope(c.backupSafety.envelope))) {
+   c.backupSafety = null
+  }
   if (!Array.isArray(c.events)) c.events = []
   if (!Array.isArray(c.sentEventIds)) c.sentEventIds = []
   return c
@@ -282,11 +337,39 @@
   obj.writer = tabId
   obj.writtenAt = stamp
   const ok = safeSet(localStorage, cacheKey(grade, id), JSON.stringify(obj))
-  if (ok) lastWrittenStamp = stamp
-  else lost = true
+  if (ok) {
+   lastWrittenStamp = stamp
+   localWriteFailed = false
+  } else {
+   localWriteFailed = true
+   lost = true
+  }
   return ok
  }
+ function writeTabJournal(grade, id, env, extra = {}) {
+  const entry = {
+   v: 1,
+   tabId,
+   profile: active ? { id: active.profile.id, grade: active.grade, name: active.profile.name, role: active.profile.role } : { id, grade },
+   revision: cache?.revision ?? 0,
+   highestServerRev: cache?.highestServerRev ?? (cache?.revision ?? 0),
+   seq: cache?.seq ?? 0,
+   envelope: clone(env),
+   events: active?.profile?.role === 'child' ? clone(cache?.events || []) : [],
+   sentEventIds: active?.profile?.role === 'child' ? clone(cache?.sentEventIds || []) : [],
+   pending: cache?.pending ? clone(cache.pending) : null,
+   at: nowSec(),
+   ...extra
+  }
+  const ok = safeSet(localStorage, tabJournalKey(grade, id), JSON.stringify(entry))
+  if (!ok) { localWriteFailed = true; lost = true }
+  return ok
+ }
+ function clearTabJournal(grade, id) {
+  safeDel(localStorage, tabJournalKey(grade, id))
+ }
  function checkOtherTabClobber(grade, id) {
+  if (tabConflictRemote && syncState === 'tab-conflict') return true
   const raw = safeGet(localStorage, cacheKey(grade, id))
   if (!raw) return false
   const stored = parseJson(raw, null)
@@ -295,10 +378,14 @@
   if ((stored.revision || 0) > (cache?.revision || 0) || (stored.seq || 0) > (cache?.seq || 0) || (stored.writtenAt || 0) > lastWrittenStamp) {
    if (cache && validEnvelope(stored.envelope)) {
     tabConflictRemote = stored
-    syncState = 'tab-conflict'
-    syncDetail = 'Progress changed in another open tab.'
+    cache.highestServerRev = Math.max(cache.highestServerRev || 0, stored.highestServerRev || 0, stored.revision || 0)
+    if (!authExpired) {
+     syncState = 'tab-conflict'
+     syncDetail = 'Progress changed in another open tab. Both copies are kept safe.'
+    }
     cancelTimers()
     renderStatusOnly()
+    if (dialogEl?.open && dialogMode === 'panel' && !authExpired) { dialogMode = 'tab-conflict'; renderDialog() }
     return true
    }
   }
@@ -326,9 +413,14 @@
   if (!authAllowed()) throw Object.assign(Error('Cloud accounts work only on https://nilecity.pages.dev.'), { status: 403, local: true })
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
+  const isLogout = route === 'logout'
+  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'save' || route.startsWith('save?')
   const headers = { Accept: 'application/json' }
-  if (token) {
+  if (isProtected || token) {
    if (!validToken(token)) throw Object.assign(Error('Sign in again to continue.'), { status: 401, local: true })
+   if (isProtected && !isLogout && (!active || authExpired || active.token !== token || !Number.isInteger(active.expires) || active.expires <= nowSec())) {
+    throw Object.assign(Error('Your session expired. Sign in again to keep syncing.'), { status: 401, local: true })
+   }
    headers.Authorization = 'Bearer ' + token
   }
   const init = { method, credentials: 'omit', cache: 'no-store', headers }
@@ -372,19 +464,23 @@
  }
 
  // Exact Begoodboy PBKDF2-SHA256 600,000-iteration credential derivation.
- async function deriveCredential(password, username, grade, gen) {
+ async function deriveCredential(password, username, grade, gen, myAuthGen) {
   validatePassword(password)
   if (typeof crypto === 'undefined' || !crypto.subtle) {
    throw Error('Secure sign-in needs an HTTPS browser.')
   }
   const ch = await apiCall(grade, 'challenge?name=' + encodeURIComponent(username))
-  if (gen !== undefined && gen !== accountGen) throw Object.assign(Error('Cancelled.'), { stale: true })
+  if ((gen !== undefined && gen !== accountGen) || (myAuthGen !== undefined && myAuthGen !== authGen)) {
+   throw Object.assign(Error('Cancelled.'), { stale: true })
+  }
   if (!isObj(ch) || ch.version !== 1 || ch.iterations !== PBKDF2_ITERS || typeof ch.salt !== 'string' || !/^[a-f0-9]{32}$/.test(ch.salt)) {
    throw Error('Secure sign-in is unavailable right now.')
   }
   const keyMat = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
   const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: ch.iterations, salt: hexToBytes(ch.salt) }, keyMat, 256)
-  if (gen !== undefined && gen !== accountGen) throw Object.assign(Error('Cancelled.'), { stale: true })
+  if ((gen !== undefined && gen !== accountGen) || (myAuthGen !== undefined && myAuthGen !== authGen)) {
+   throw Object.assign(Error('Cancelled.'), { stale: true })
+  }
   return bytesToHex(bits)
  }
 
@@ -407,7 +503,9 @@
    try { if (typeof modal !== 'undefined' && modal?.open) modal.close() } catch {}
   }
   inflightSave = null
-  inflightEvents = false
+  inflightEvents = null
+  authExpired = false
+  localWriteFailed = false
  }
 
  // Hydrate active in-memory slots from an envelope atomically with rollback.
@@ -456,13 +554,20 @@
  // Synchronous local write on every mutation while signed into a cloud account.
  function persistAccountLocal() {
   if (!active || !cache || applyingEnvelope) return
-  if (checkOtherTabClobber(active.grade, active.profile.id)) return
   const env = snapshotCurrentEnvelope()
   cache.envelope = env
   cache.seq = (cache.seq || 0) + 1
   cache.dirty = true
+  // Check other-tab clobber AFTER capturing live env so the already-applied mutation is preserved!
+  if (checkOtherTabClobber(active.grade, active.profile.id)) {
+   const jOk = writeTabJournal(active.grade, active.profile.id, env)
+   if (!jOk) syncDetail = 'Changed in another tab and browser storage is full. Export a backup now.'
+   renderStatusOnly()
+   return
+  }
   // Preserve pending payload & mutationId if a request is already in-flight or was already attempted
-  // so idempotent retries never mutate the payload associated with an existing mutationId.
+  // with an unknown outcome (network/timeout), so idempotent retries never mutate its payload.
+  // Definitive 413 sets rejected413=true and attempted=false so shrinking updates mint a fresh mutationId.
   const canUpdatePending = cache.pending && !cache.pending.attempted && !(inflightSave && inflightSave.mutationId === cache.pending.mutationId)
   if (!cache.pending && !cache.conflict && !needsInitialPull) {
    cache.pending = {
@@ -474,6 +579,10 @@
     createdAt: nowSec()
    }
   } else if (canUpdatePending && !cache.conflict) {
+   if (cache.pending.rejected413) {
+    cache.pending.mutationId = makeId()
+    cache.pending.rejected413 = false
+   }
    cache.pending.data = clone(env)
    cache.pending.seq = cache.seq
   }
@@ -484,31 +593,34 @@
    renderStatusOnly()
    return
   }
-  if (syncState !== 'conflict' && syncState !== 'tab-conflict' && syncState !== 'expired' && syncState !== 'too-large') {
+  if (syncState !== 'conflict' && syncState !== 'tab-conflict' && !authExpired && syncState !== 'expired' && syncState !== 'too-large') {
    syncState = navigator.onLine === false ? 'offline' : (syncState === 'syncing' ? 'syncing' : 'pending')
    syncDetail = navigator.onLine === false ? 'Offline · Changes saved on this device.' : 'Saved on this device · Waiting to sync…'
    renderStatusOnly()
+  } else if (syncState === 'too-large' && !authExpired) {
+   syncDetail = 'Changes saved on this device. Tap Sync now once ready to retry upload.'
+   renderStatusOnly()
   }
-  if (syncState === 'pending' && !needsInitialPull) scheduleSync(900)
+  if (!authExpired && syncState === 'pending' && !needsInitialPull) scheduleSync(900)
  }
 
  function scheduleSync(delayMs = 900) {
-  if (!active || !cache || syncTimer || syncState === 'conflict' || syncState === 'tab-conflict' || syncState === 'expired' || syncState === 'too-large' || syncState === 'throttled' || needsInitialPull) return
+  if (!active || !cache || syncTimer || authExpired || syncState === 'conflict' || syncState === 'tab-conflict' || syncState === 'expired' || syncState === 'too-large' || syncState === 'throttled' || needsInitialPull) return
   if (Date.now() < throttleUntil) return
   const gen = accountGen
   syncTimer = setTimeout(() => {
    syncTimer = 0
-   if (gen !== accountGen || !active) return
+   if (gen !== accountGen || !active || authExpired) return
    flushAll(gen)
   }, delayMs)
  }
 
  function scheduleRetry(delayMs) {
-  if (!active || !cache || retryTimer) return
+  if (!active || !cache || retryTimer || authExpired) return
   const gen = accountGen
   retryTimer = setTimeout(() => {
    retryTimer = 0
-   if (gen !== accountGen || !active || navigator.onLine === false) return
+   if (gen !== accountGen || !active || authExpired || navigator.onLine === false) return
    if (['conflict', 'tab-conflict', 'expired', 'too-large', 'error'].includes(syncState)) return
    flushAll(gen)
   }, delayMs)
@@ -528,23 +640,36 @@
  }
 
  async function fetchRemoteConflictPreview(gen, grade, id, token) {
+  if (gen !== accountGen || !active || active.profile.id !== id || active.grade !== grade || !hasValidBearer()) return
   try {
    const remote = await apiCall(grade, 'save?profile=' + encodeURIComponent(id), { token })
    if (gen !== accountGen || !active || active.profile.id !== id || active.grade !== grade || !cache?.conflict) return
-   if (isObj(remote) && Number.isInteger(remote.revision)) {
+   if (isObj(remote) && Number.isInteger(remote.revision) && remote.revision >= 0) {
+    cache.highestServerRev = Math.max(cache.highestServerRev || 0, remote.revision)
+    const validRemote = remote.data && validEnvelope(remote.data) ? remote.data : null
     cache.conflict.revision = remote.revision
     cache.conflict.updatedAt = remote.updatedAt ?? cache.conflict.updatedAt
-    cache.conflict.remoteData = remote.data && validEnvelope(remote.data) ? remote.data : null
+    cache.conflict.remoteData = validRemote
+    cache.conflict.remoteDataRevision = validRemote ? remote.revision : null
+    if (checkOtherTabClobber(grade, id)) {
+     writeTabJournal(grade, id, snapshotCurrentEnvelope())
+     return
+    }
     writeCacheRaw(grade, id, cache)
     if (dialogEl?.open && dialogMode === 'conflict') renderDialog()
    }
-  } catch {}
+  } catch (err) {
+   if (gen !== accountGen || !active || active.profile.id !== id || active.grade !== grade) return
+   if (err?.status === 401) handleExpiredSession(err.message)
+  }
  }
 
  async function flushSave(gen = accountGen, { manual = false } = {}) {
   if (gen !== accountGen || !active || !cache || inflightSave || needsInitialPull) return
+  if (authExpired || syncState === 'expired') return
+  if (!hasValidBearer()) { handleExpiredSession(); return }
   if (cache.conflict) { syncState = 'conflict'; syncDetail = 'Different progress is saved on another device.'; renderStatusOnly(); return }
-  if (syncState === 'tab-conflict' || syncState === 'expired' || (!manual && syncState === 'too-large')) return
+  if (syncState === 'tab-conflict' || (!manual && syncState === 'too-large')) return
   if (Date.now() < throttleUntil) { syncState = 'throttled'; renderStatusOnly(); return }
   if (navigator.onLine === false) { syncState = 'offline'; syncDetail = 'Offline · Changes saved on this device.'; renderStatusOnly(); return }
   if (checkOtherTabClobber(active.grade, active.profile.id)) return
@@ -559,9 +684,23 @@
   // Immutable capture for the in-flight request.
   const snapProfile = { id: active.profile.id, grade: active.grade }
   const snapToken = active.token
+  // Client-side size check: if manual retry after too-large and live envelope is now smaller, refresh pending payload with a new mutationId using unchanged baseRevision.
   const pending = cache.pending
+  if (manual && pending.rejected413) {
+   const liveEnv = snapshotCurrentEnvelope()
+   pending.mutationId = makeId()
+   pending.data = clone(liveEnv)
+   pending.seq = cache.seq
+   pending.attempted = false
+   pending.rejected413 = false
+   cache.envelope = liveEnv
+  }
   const dataJson = JSON.stringify(pending.data)
   if (utf8Bytes(dataJson) > MAX_DATA_BYTES) {
+   pending.rejected413 = true
+   pending.attempted = false
+   if (!checkOtherTabClobber(snapProfile.grade, snapProfile.id)) writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   else writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
    syncState = 'too-large'
    syncDetail = 'This save is larger than 512 KiB and was not uploaded. Export a backup to keep it safe.'
    renderStatusOnly()
@@ -574,6 +713,10 @@
    data: JSON.parse(dataJson)
   }
   if (utf8Bytes(JSON.stringify(reqBody)) > MAX_BODY_BYTES) {
+   pending.rejected413 = true
+   pending.attempted = false
+   if (!checkOtherTabClobber(snapProfile.grade, snapProfile.id)) writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   else writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
    syncState = 'too-large'
    syncDetail = 'This save is larger than 516 KiB and was not uploaded. Export a backup to keep it safe.'
    renderStatusOnly()
@@ -585,7 +728,7 @@
    return
   }
 
-  // Persist attempted flag BEFORE network call so interrupted retries reuse the exact same payload + mutationId.
+  // Persist attempted flag BEFORE network call so interrupted retries (unknown outcome) reuse exact payload + mutationId.
   pending.attempted = true
   writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
 
@@ -594,51 +737,86 @@
   syncState = 'syncing'
   syncDetail = 'Syncing to your cloud account…'
   renderStatusOnly()
+  let needsReconcile = false
 
   try {
    const ack = await apiCall(snapProfile.grade, 'save', { method: 'POST', body: reqBody, token: snapToken })
-   if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
+   if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
    if (!isObj(ack) || ack.ok !== true || !Number.isInteger(ack.revision) || ack.revision < 0) {
     throw Object.assign(Error('Unexpected cloud reply. Your progress stays saved on this device.'), { status: 0, network: true })
    }
    autoRetries = 0
+   cache.highestServerRev = Math.max(cache.highestServerRev || 0, ack.revision)
+   const isHistoricalAck = ack.revision < cache.highestServerRev
    cache.revision = ack.revision
    cache.updatedAt = Number.isInteger(ack.updatedAt) ? ack.updatedAt : nowSec()
    if (cache.seq === reqRef.seq) {
     cache.pending = null
     cache.dirty = false
-    syncState = 'synced'
-    syncDetail = 'Synced to your cloud account.'
+    if (isHistoricalAck) {
+     needsInitialPull = true
+     needsReconcile = true
+     syncState = 'pending'
+     syncDetail = `Server has newer progress (rev ${cache.highestServerRev}). Checking…`
+    } else {
+     syncState = 'synced'
+     syncDetail = 'Synced to your cloud account.'
+    }
    } else {
     // New mutations happened while POST save was in-flight: queue next immutable snapshot on top of ack.revision.
     cache.pending = {
      mutationId: makeId(),
      baseRevision: ack.revision,
      seq: cache.seq,
-     data: clone(cache.envelope),
+     data: clone(snapshotCurrentEnvelope()),
      attempted: false,
      createdAt: nowSec()
     }
+    cache.envelope = clone(cache.pending.data)
     cache.dirty = true
-    syncState = 'pending'
-    syncDetail = 'Saving newer changes…'
+    if (isHistoricalAck) {
+     needsInitialPull = true
+     needsReconcile = true
+     syncState = 'pending'
+     syncDetail = 'Checking newer cloud revision before syncing…'
+    } else {
+     syncState = 'pending'
+     syncDetail = 'Saving newer changes…'
+    }
    }
-   writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   // Defuse race if another tab wrote to the shared cache while our POST save was in-flight.
+   if (checkOtherTabClobber(snapProfile.grade, snapProfile.id)) {
+    needsReconcile = false
+    writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
+    renderStatusOnly()
+    if (dialogEl?.open && dialogMode === 'panel' && !authExpired) { dialogMode = 'tab-conflict'; renderDialog() }
+    return
+   }
+   const wOk = writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   if (!wOk) {
+    needsReconcile = false
+    syncState = 'error'
+    syncDetail = cache.dirty
+     ? 'Newer changes are only in this tab (storage full). Keep this tab open and export a backup.'
+     : 'Synced to cloud, but browser storage is full so the local copy was not updated.'
+   }
    renderStatusOnly()
    if (dialogEl?.open && dialogMode === 'panel') renderDialog()
   } catch (err) {
    if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
-   handleSyncError(err, gen, snapProfile, snapToken)
+   handleSyncError(err, gen, snapProfile, snapToken, reqRef)
   } finally {
    if (inflightSave === reqRef) inflightSave = null
    releaseLease(snapProfile.grade, snapProfile.id)
-   if (gen === accountGen && active && cache?.pending && !cache.pending.attempted && !cache.conflict && syncState === 'pending') {
+   if (needsReconcile && gen === accountGen && active && !authExpired && !localWriteFailed && syncState !== 'tab-conflict') {
+    reconcileWithCloud(gen)
+   } else if (gen === accountGen && active && !authExpired && cache?.pending && !cache.pending.attempted && !cache.conflict && !needsInitialPull && syncState === 'pending' && !localWriteFailed) {
     scheduleSync(250)
    }
   }
  }
 
- function handleSyncError(err, gen, snapProfile, snapToken) {
+ function handleSyncError(err, gen, snapProfile, snapToken, reqRef) {
   const status = err?.status || 0
   if (status === 401) {
    handleExpiredSession(err.message)
@@ -647,19 +825,51 @@
   if (status === 409) {
    const rev = Number.isInteger(err.data?.revision) ? err.data.revision : cache.revision
    const upd = Number.isInteger(err.data?.updatedAt) ? err.data.updatedAt : null
-   cache.conflict = { revision: rev, updatedAt: upd, remoteData: null, detectedAt: nowSec() }
-   writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
-   syncState = 'conflict'
-   syncDetail = 'Another device saved newer progress. Both versions are kept safe.'
+   cache.highestServerRev = Math.max(cache.highestServerRev || 0, rev)
+   cache.conflict = { revision: rev, updatedAt: upd, remoteData: null, remoteDataRevision: null, localExported: false, detectedAt: nowSec() }
+   if (checkOtherTabClobber(snapProfile.grade, snapProfile.id)) {
+    writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
+    return
+   }
+   const wOk = writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   if (!authExpired) {
+    syncState = 'conflict'
+    syncDetail = wOk
+     ? 'Another device saved newer progress. Both versions are kept safe.'
+     : 'Sync conflict and browser storage is full. Export a backup before closing this tab.'
+   }
    cancelTimers()
    renderStatusOnly()
    fetchRemoteConflictPreview(gen, snapProfile.grade, snapProfile.id, snapToken)
-   if (dialogEl?.open && dialogMode === 'panel') { dialogMode = 'conflict'; renderDialog() }
+   if (dialogEl?.open && dialogMode === 'panel' && !authExpired) { dialogMode = 'conflict'; renderDialog() }
    return
   }
   if (status === 413) {
-   syncState = 'too-large'
-   syncDetail = err.message || 'This save is too large for cloud sync. Export a backup.'
+   // Definitive server 413 rejection (NOT an unknown network outcome): recreate a fresh unattempted
+   // mutationId from the latest snapshot keeping the unchanged acknowledged baseRevision.
+   const liveEnv = snapshotCurrentEnvelope()
+   cache.envelope = liveEnv
+   cache.pending = {
+    mutationId: makeId(),
+    baseRevision: reqRef ? reqRef.baseRevision : (cache.pending?.baseRevision ?? cache.revision),
+    seq: cache.seq,
+    data: clone(liveEnv),
+    attempted: false,
+    rejected413: true,
+    createdAt: nowSec()
+   }
+   cache.dirty = true
+   if (checkOtherTabClobber(snapProfile.grade, snapProfile.id)) {
+    writeTabJournal(snapProfile.grade, snapProfile.id, liveEnv)
+    return
+   }
+   const wOk = writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   if (!authExpired) {
+    syncState = 'too-large'
+    syncDetail = wOk
+     ? (err.message || 'This save is too large for cloud sync. Reduce data or export a backup.')
+     : 'Save too large for cloud sync and browser storage is full. Export a backup now.'
+   }
    cancelTimers()
    renderStatusOnly()
    return
@@ -667,20 +877,25 @@
   if (status === 429) {
    const waitSec = Math.min(120, Math.max(10, err.retryAfter || 30))
    throttleUntil = Date.now() + waitSec * 1000
-   syncState = 'throttled'
-   syncDetail = `Too many sync tries. Saved on device — try again in ${waitSec}s.`
+   if (!authExpired) {
+    syncState = 'throttled'
+    syncDetail = `Too many sync tries. Saved on device — try again in ${waitSec}s.`
+   }
    cancelTimers()
    renderStatusOnly()
    return
   }
   if (status === 403 || status === 400) {
-   syncState = 'error'
-   syncDetail = err.message || 'Could not sync right now. Saved on this device.'
+   if (!authExpired) {
+    syncState = 'error'
+    syncDetail = err.message || 'Could not sync right now. Saved on this device.'
+   }
    cancelTimers()
    renderStatusOnly()
    return
   }
-  // Network / 5xx: keep outbox intact and perform bounded backoff (no endless retry loop).
+  // Network / 5xx (unknown outcome): keep pending.attempted=true and exact mutationId intact for idempotent retry.
+  if (authExpired) return
   if (autoRetries < MAX_AUTO_RETRIES) {
    const wait = 2000 * (3 ** autoRetries)
    autoRetries++
@@ -697,6 +912,7 @@
 
  function handleExpiredSession(message) {
   if (!active) return
+  authExpired = true
   pendingReauthProfile = { ...active.profile }
   clearSession()
   cancelTimers()
@@ -720,8 +936,20 @@
   if (cache.sentEventIds.includes(ev.id) || cache.events.some(x => x.id === ev.id)) return false
   cache.events.push(ev)
   if (cache.events.length > MAX_EVENTS_QUEUE) cache.events = cache.events.slice(-MAX_EVENTS_QUEUE)
-  writeCacheRaw(active.grade, active.profile.id, cache)
-  if (active.token && navigator.onLine !== false && syncState !== 'expired' && syncState !== 'tab-conflict') {
+  if (checkOtherTabClobber(active.grade, active.profile.id)) {
+   writeTabJournal(active.grade, active.profile.id, snapshotCurrentEnvelope())
+   return true
+  }
+  const wOk = writeCacheRaw(active.grade, active.profile.id, cache)
+  if (!wOk) {
+   if (!authExpired) {
+    syncState = 'error'
+    syncDetail = 'Browser storage is full. Activity is only kept in this tab.'
+   }
+   renderStatusOnly()
+   return true
+  }
+  if (!authExpired && hasValidBearer() && navigator.onLine !== false && syncState !== 'tab-conflict') {
    scheduleSync(900)
   }
   return true
@@ -730,60 +958,129 @@
  async function flushEvents(gen = accountGen) {
   if (gen !== accountGen || !active || !cache || inflightEvents) return
   if (active.profile.role !== 'child') {
-   if (cache.events.length) { cache.events = []; writeCacheRaw(active.grade, active.profile.id, cache) }
+   if (cache.events.length) {
+    cache.events = []
+    if (!checkOtherTabClobber(active.grade, active.profile.id)) writeCacheRaw(active.grade, active.profile.id, cache)
+   }
    return
   }
-  if (!cache.events.length || !active.token || navigator.onLine === false) return
-  if (Date.now() < throttleUntil || ['expired', 'tab-conflict'].includes(syncState)) return
+  if (!cache.events.length || navigator.onLine === false) return
+  if (authExpired || syncState === 'expired') return
+  if (!hasValidBearer()) { handleExpiredSession(); return }
+  if (Date.now() < throttleUntil || syncState === 'tab-conflict') return
   const snapProfile = { id: active.profile.id, grade: active.grade }
   const snapToken = active.token
-  const batch = cache.events.slice(0, MAX_EVENTS_BATCH).map(clone)
-  const sentIds = new Set(batch.map(e => e.id))
-  inflightEvents = true
-  try {
-   const res = await apiCall(snapProfile.grade, 'events', {
-    method: 'POST',
-    token: snapToken,
-    body: { profile: snapProfile.id, events: batch }
-   })
-   if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
-   if (isObj(res) && res.ok === true) {
-    cache.events = cache.events.filter(e => !sentIds.has(e.id))
-    for (const id of sentIds) {
-     if (!cache.sentEventIds.includes(id)) cache.sentEventIds.push(id)
-    }
-    if (cache.sentEventIds.length > MAX_SENT_EVENT_IDS) cache.sentEventIds = cache.sentEventIds.slice(-MAX_SENT_EVENT_IDS)
-    writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+  const evReqRef = { gen, profileId: snapProfile.id, grade: snapProfile.grade, sentIds: new Set() }
+  inflightEvents = evReqRef
+  const MAX_BATCHES = 5
+  const persistEventQueue = () => {
+   if (checkOtherTabClobber(snapProfile.grade, snapProfile.id)) {
+    writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
+    return false
    }
-  } catch (err) {
-   if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
-   if (err.status === 401) handleExpiredSession(err.message)
-   else if (err.status === 429) {
-    const waitSec = Math.min(120, Math.max(10, err.retryAfter || 30))
-    throttleUntil = Date.now() + waitSec * 1000
-   } else if (err.status === 400) {
-    // Drop malformed batch rather than looping forever on validation failure.
-    cache.events = cache.events.filter(e => !sentIds.has(e.id))
-    writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   if (!writeCacheRaw(snapProfile.grade, snapProfile.id, cache)) {
+    if (!authExpired) {
+     syncState = 'error'
+     syncDetail = 'Activity synced, but browser storage is full so the local copy was not updated.'
+    }
+    renderStatusOnly()
+    return false
+   }
+   return true
+  }
+  try {
+   for (let bIdx = 0; bIdx < MAX_BATCHES; bIdx++) {
+    if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) break
+    if (!cache.events.length || !hasValidBearer() || navigator.onLine === false || Date.now() < throttleUntil || syncState === 'tab-conflict') break
+    const batch = cache.events.slice(0, MAX_EVENTS_BATCH).map(clone)
+    const sentIds = new Set(batch.map(e => e.id))
+    evReqRef.sentIds = sentIds
+    try {
+     const res = await apiCall(snapProfile.grade, 'events', {
+      method: 'POST',
+      token: snapToken,
+      body: { profile: snapProfile.id, events: batch }
+     })
+     if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) break
+     if (!isObj(res) || res.ok !== true) break
+     cache.events = cache.events.filter(e => !sentIds.has(e.id))
+     for (const id of sentIds) {
+      if (!cache.sentEventIds.includes(id)) cache.sentEventIds.push(id)
+     }
+     if (cache.sentEventIds.length > MAX_SENT_EVENT_IDS) cache.sentEventIds = cache.sentEventIds.slice(-MAX_SENT_EVENT_IDS)
+     if (!persistEventQueue()) break
+    } catch (err) {
+     if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) break
+     if (err.status === 401) { handleExpiredSession(err.message); break }
+     if (err.status === 429) {
+      const waitSec = Math.min(120, Math.max(10, err.retryAfter || 30))
+      throttleUntil = Date.now() + waitSec * 1000
+      break
+     }
+     if (err.status === 400) {
+      if (batch.length === 1) {
+       cache.events = cache.events.filter(e => !sentIds.has(e.id))
+       persistEventQueue()
+      } else {
+       // Isolate malformed event(s) so legitimate events in the same batch are still delivered.
+       for (const single of batch) {
+        if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) break
+        if (!hasValidBearer() || syncState === 'tab-conflict') break
+        try {
+         const sr = await apiCall(snapProfile.grade, 'events', {
+          method: 'POST',
+          token: snapToken,
+          body: { profile: snapProfile.id, events: [single] }
+         })
+         if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) break
+         if (isObj(sr) && sr.ok === true) {
+          cache.events = cache.events.filter(e => e.id !== single.id)
+          if (!cache.sentEventIds.includes(single.id)) cache.sentEventIds.push(single.id)
+         } else {
+          break
+         }
+        } catch (serr) {
+         if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) break
+         if (serr.status === 401) { handleExpiredSession(serr.message); break }
+         if (serr.status === 429) {
+          const waitSec = Math.min(120, Math.max(10, serr.retryAfter || 30))
+          throttleUntil = Date.now() + waitSec * 1000
+          break
+         }
+         if (serr.status === 400) {
+          cache.events = cache.events.filter(e => e.id !== single.id)
+         } else {
+          break
+         }
+        }
+       }
+       if (cache.sentEventIds.length > MAX_SENT_EVENT_IDS) cache.sentEventIds = cache.sentEventIds.slice(-MAX_SENT_EVENT_IDS)
+       persistEventQueue()
+      }
+      break
+     }
+     break
+    }
    }
   } finally {
-   inflightEvents = false
+   if (inflightEvents === evReqRef) inflightEvents = null
   }
  }
 
  async function flushAll(gen = accountGen, opts = {}) {
-  if (gen !== accountGen || !active) return
+  if (gen !== accountGen || !active || authExpired) return
   if (needsInitialPull) {
    await reconcileWithCloud(gen)
    return
   }
   await flushSave(gen, opts)
-  if (gen === accountGen && active && active.profile.role === 'child') await flushEvents(gen)
+  if (gen === accountGen && active && !authExpired && active.profile.role === 'child') await flushEvents(gen)
  }
 
  // Compare local cache against cloud revision safely (never silently overwrite cloud revision).
  async function reconcileWithCloud(gen = accountGen) {
-  if (gen !== accountGen || !active || !active.token || !cache) return
+  if (gen !== accountGen || !active || !cache || authExpired) return
+  if (!hasValidBearer()) { handleExpiredSession(); return }
   const snapProfile = { id: active.profile.id, grade: active.grade }
   const snapToken = active.token
   if (navigator.onLine === false) {
@@ -801,6 +1098,7 @@
   } catch (err) {
    if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
    if (err.status === 401) handleExpiredSession(err.message)
+   else if (authExpired) return
    else if (err.status === 429) {
     const waitSec = Math.min(120, Math.max(10, err.retryAfter || 30))
     throttleUntil = Date.now() + waitSec * 1000
@@ -814,26 +1112,38 @@
    }
    return
   }
-  if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
+  if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
   if (!isObj(remote) || !Number.isInteger(remote.revision) || remote.revision < 0) {
    syncState = 'error'
    syncDetail = 'Unexpected cloud save reply. Progress stays safe on this device.'
    renderStatusOnly()
    return
   }
+  cache.highestServerRev = Math.max(cache.highestServerRev || 0, remote.revision)
   if (remote.revision > 0 && remote.data !== null && !validEnvelope(remote.data)) {
    syncState = 'error'
    syncDetail = 'Cloud save format could not be verified. Nothing was changed.'
    renderStatusOnly()
    return
   }
+  const remoteEnvValid = remote.data && validEnvelope(remote.data) ? remote.data : null
+  const remoteDataRev = remoteEnvValid ? remote.revision : null
+
+  const persistReconcile = () => {
+   if (checkOtherTabClobber(snapProfile.grade, snapProfile.id)) {
+    writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
+    return false
+   }
+   return writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+  }
 
   const localHasUnsent = !!(cache.dirty || cache.pending)
   if (cache.conflict) {
    cache.conflict.revision = remote.revision
    cache.conflict.updatedAt = remote.updatedAt ?? null
-   cache.conflict.remoteData = remote.data ?? null
-   writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   cache.conflict.remoteData = remoteEnvValid
+   cache.conflict.remoteDataRevision = remoteDataRev
+   if (!persistReconcile()) return
    syncState = 'conflict'
    syncDetail = 'Different progress is saved on another device.'
    renderStatusOnly()
@@ -842,16 +1152,26 @@
 
   if (localHasUnsent) {
    const baseRev = cache.pending ? cache.pending.baseRevision : cache.revision
+   if (cache.pending?.rejected413) {
+    needsInitialPull = false
+    syncState = 'too-large'
+    syncDetail = 'This save is too large for cloud sync. Reduce data or export a backup before retrying.'
+    renderStatusOnly()
+    return
+   }
    if (remote.revision === baseRev || cache.pending?.attempted) {
     needsInitialPull = false
     await flushSave(gen)
-    if (gen === accountGen && active && active.profile.role === 'child') await flushEvents(gen)
+    if (gen === accountGen && active && !authExpired && active.profile.role === 'child') await flushEvents(gen)
    } else {
     needsInitialPull = false
-    cache.conflict = { revision: remote.revision, updatedAt: remote.updatedAt ?? null, remoteData: remote.data ?? null, detectedAt: nowSec() }
-    writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+    cache.conflict = { revision: remote.revision, updatedAt: remote.updatedAt ?? null, remoteData: remoteEnvValid, remoteDataRevision: remoteDataRev, localExported: false, detectedAt: nowSec() }
+    const wOk = persistReconcile()
+    if (syncState === 'tab-conflict') return
     syncState = 'conflict'
-    syncDetail = 'Another device saved newer progress. Both versions are kept safe.'
+    syncDetail = wOk
+     ? 'Another device saved newer progress. Both versions are kept safe.'
+     : 'Sync conflict and browser storage is full. Export a backup before closing this tab.'
     renderStatusOnly()
     if (dialogEl?.open && dialogMode === 'panel') { dialogMode = 'conflict'; renderDialog() }
    }
@@ -861,31 +1181,42 @@
   needsInitialPull = false
   if (remote.revision === 0 || remote.data === null) {
    if (cache.revision > 0) {
-    cache.conflict = { revision: 0, updatedAt: null, remoteData: null, detectedAt: nowSec() }
-    writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+    cache.conflict = { revision: 0, updatedAt: null, remoteData: null, remoteDataRevision: null, localExported: false, detectedAt: nowSec() }
+    const wOk = persistReconcile()
+    if (syncState === 'tab-conflict') return
     syncState = 'conflict'
-    syncDetail = 'Cloud save is empty while this device has earlier synced progress.'
+    syncDetail = wOk
+     ? 'Cloud save is empty while this device has earlier synced progress.'
+     : 'Cloud save is empty and browser storage is full. Export a backup before closing this tab.'
     renderStatusOnly()
     return
    }
    cache.revision = 0
    cache.updatedAt = null
-   syncState = 'local'
-   syncDetail = 'Ready · Saved on this device.'
-   writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   const wOk = persistReconcile()
+   if (syncState === 'tab-conflict') return
+   syncState = wOk ? 'local' : 'error'
+   syncDetail = wOk ? 'Ready · Saved on this device.' : 'Browser storage is full. Export a backup before closing this tab.'
    renderStatusOnly()
    return
   }
 
   if (remote.revision < cache.revision) {
-   cache.conflict = { revision: remote.revision, updatedAt: remote.updatedAt ?? null, remoteData: remote.data, detectedAt: nowSec() }
-   writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
+   cache.conflict = { revision: remote.revision, updatedAt: remote.updatedAt ?? null, remoteData: remoteEnvValid, remoteDataRevision: remoteDataRev, localExported: false, detectedAt: nowSec() }
+   const wOk = persistReconcile()
+   if (syncState === 'tab-conflict') return
    syncState = 'conflict'
-   syncDetail = 'Cloud revision is older than this device cache.'
+   syncDetail = wOk
+    ? 'Cloud revision is older than this device cache.'
+    : 'Cloud revision mismatch and browser storage is full. Export a backup now.'
    renderStatusOnly()
    return
   }
 
+  if (checkOtherTabClobber(snapProfile.grade, snapProfile.id)) {
+   writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
+   return
+  }
   // Safe hydration of newer/matching cloud snapshot.
   try {
    applyEnvelope(remote.data, { render: true })
@@ -895,11 +1226,12 @@
    cache.dirty = false
    cache.pending = null
    cache.conflict = null
-   writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
-   syncState = 'synced'
-   syncDetail = 'Synced to your cloud account.'
+   const wOk = persistReconcile()
+   if (syncState === 'tab-conflict') return
+   syncState = wOk ? 'synced' : 'error'
+   syncDetail = wOk ? 'Synced to your cloud account.' : 'Loaded cloud progress, but browser storage is full so the local copy was not updated.'
    renderStatusOnly()
-   if (active.profile.role === 'child') await flushEvents(gen)
+   if (wOk && active.profile.role === 'child') await flushEvents(gen)
   } catch {
    syncState = 'error'
    syncDetail = 'Could not load cloud save safely. Local copy was kept.'
@@ -908,12 +1240,13 @@
  }
 
  async function resumeOnlineCheck(gen = accountGen) {
-  if (gen !== accountGen || !active || !active.token || navigator.onLine === false) return
+  if (gen !== accountGen || !active || authExpired || navigator.onLine === false) return
+  if (!hasValidBearer()) { handleExpiredSession(); return }
   const snapProfile = { id: active.profile.id, grade: active.grade }
   const snapToken = active.token
   try {
    const me = await apiCall(snapProfile.grade, 'me', { token: snapToken })
-   if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
+   if (gen !== accountGen || !active || authExpired || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
    if (!isObj(me) || !validProfile(me.profile, snapProfile.grade) || me.profile.id !== snapProfile.id || !Number.isInteger(me.expires) || me.expires <= nowSec()) {
     handleExpiredSession('Your session could not be verified. Sign in again.')
     return
@@ -922,12 +1255,16 @@
    active.expires = me.expires
    writeSession(snapToken, me.expires, active.profile)
    cache.profile = { ...active.profile }
+   if (checkOtherTabClobber(snapProfile.grade, snapProfile.id)) {
+    writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
+    return
+   }
    writeCacheRaw(snapProfile.grade, snapProfile.id, cache)
    await reconcileWithCloud(gen)
   } catch (err) {
    if (gen !== accountGen || !active || active.profile.id !== snapProfile.id || active.grade !== snapProfile.grade) return
    if (err.status === 401) handleExpiredSession(err.message)
-   else {
+   else if (!authExpired) {
     syncState = navigator.onLine === false ? 'offline' : 'pending'
     syncDetail = navigator.onLine === false ? 'Offline · Using saved progress on this device.' : 'Could not reach cloud right now. Saved on this device.'
     renderStatusOnly()
@@ -935,74 +1272,143 @@
   }
  }
 
- // Activate an authenticated profile (from session resume or login/register).
- function activateProfile(profile, token, expires, { render = true } = {}) {
+ // Transactional activation of an authenticated profile: apply/render BEFORE committing identity or session.
+ function activateProfile(profile, token, expires, { render = true, rejectCorruptCache = false } = {}) {
+  const prev = { active, cache, syncState, syncDetail, needsInitialPull, authExpired, lost, localWriteFailed, pendingReauthProfile, tabConflictRemote, autoRetries, throttleUntil, lastWrittenStamp }
+  const hadGuestCache = !!guestCache
   if (!guestCache) captureGuestFromMemory()
-  active = { profile: { id: profile.id, grade: profile.grade, name: profile.name, role: profile.role }, token, expires, grade: profile.grade }
-  pendingReauthProfile = null
-  tabConflictRemote = null
-  autoRetries = 0
-  throttleUntil = 0
+  const rawStored = safeGet(localStorage, cacheKey(profile.grade, profile.id))
   const existing = readCache(profile.grade, profile.id)
-  if (existing) {
-   cache = existing
-   cache.profile = { ...active.profile }
-   needsInitialPull = false
-   lastWrittenStamp = Math.max(lastWrittenStamp, existing.writtenAt || 0)
+  if (rawStored && !existing && rejectCorruptCache) {
+   throw Error('Saved progress for this account could not be verified.')
+  }
+  const nextActive = { profile: { id: profile.id, grade: profile.grade, name: profile.name, role: profile.role }, token, expires, grade: profile.grade }
+  const nextCache = existing ? clone(existing) : blankProfileCache(nextActive.profile)
+  if (existing) nextCache.profile = { ...nextActive.profile }
+  const nextNeedsPull = !existing
+  const nextLastStamp = existing ? Math.max(lastWrittenStamp, existing.writtenAt || 0) : lastWrittenStamp
+  try {
+   applyEnvelope(nextCache.envelope, { render })
+   active = nextActive
+   cache = nextCache
+   needsInitialPull = nextNeedsPull
+   lastWrittenStamp = nextLastStamp
+   authExpired = false
+   pendingReauthProfile = null
+   tabConflictRemote = null
+   autoRetries = 0
+   throttleUntil = 0
    if (active.profile.role !== 'child' && cache.events.length) {
     cache.events = []
     writeCacheRaw(profile.grade, profile.id, cache)
    }
-  } else {
-   cache = blankProfileCache(active.profile)
-   needsInitialPull = true
+   syncState = cache.conflict ? 'conflict'
+    : navigator.onLine === false ? 'offline'
+    : (cache.dirty || cache.pending) ? 'pending'
+    : cache.revision > 0 ? 'synced' : 'local'
+   syncDetail = cache.conflict ? 'Different progress is saved on another device.'
+    : navigator.onLine === false ? 'Offline · Using saved progress on this device.'
+    : (cache.dirty || cache.pending) ? 'Saved on this device · Ready to sync.'
+    : cache.revision > 0 ? 'Synced to your cloud account.' : 'Ready · Saved on this device.'
+   renderStatusOnly()
+  } catch (err) {
+   active = prev.active
+   cache = prev.cache
+   syncState = prev.syncState
+   syncDetail = prev.syncDetail
+   needsInitialPull = prev.needsInitialPull
+   authExpired = prev.authExpired
+   lost = prev.lost
+   localWriteFailed = prev.localWriteFailed
+   pendingReauthProfile = prev.pendingReauthProfile
+   tabConflictRemote = prev.tabConflictRemote
+   autoRetries = prev.autoRetries
+   throttleUntil = prev.throttleUntil
+   lastWrittenStamp = prev.lastWrittenStamp
+   if (!active) restoreGuestSlots()
+   if (!hadGuestCache && !active) captureGuestFromMemory(!!guestStorageFailed)
+   renderStatusOnly()
+   throw err
   }
-  applyEnvelope(cache.envelope, { render })
-  syncState = cache.conflict ? 'conflict'
-   : navigator.onLine === false ? 'offline'
-   : (cache.dirty || cache.pending) ? 'pending'
-   : cache.revision > 0 ? 'synced' : 'local'
-  syncDetail = cache.conflict ? 'Different progress is saved on another device.'
-   : navigator.onLine === false ? 'Offline · Using saved progress on this device.'
-   : (cache.dirty || cache.pending) ? 'Saved on this device · Ready to sync.'
-   : cache.revision > 0 ? 'Synced to your cloud account.' : 'Ready · Saved on this device.'
-  renderStatusOnly()
  }
 
  // Login / register / re-auth handler.
- async function submitAuth(mode, grade, rawName, password, confirm) {
+ async function submitAuth(mode, grade, rawName, password, confirm, myAuthGen) {
   if (!authAllowed()) throw Error('Cloud accounts work only on https://nilecity.pages.dev.')
   const name = validateUsername(rawName)
   validatePassword(password, mode === 'register' ? confirm : undefined)
   const gen = accountGen
-  const credential = await deriveCredential(password, name, grade, gen)
-  if (gen !== accountGen) throw Object.assign(Error('Cancelled.'), { stale: true })
+  const checkStale = () => {
+   if (gen !== accountGen || (myAuthGen !== undefined && myAuthGen !== authGen)) {
+    throw Object.assign(Error('Cancelled.'), { stale: true })
+   }
+  }
+  const credential = await deriveCredential(password, name, grade, gen, myAuthGen)
+  checkStale()
   const body = { name, credential }
   const res = await apiCall(grade, mode === 'register' ? 'register' : 'login', { method: 'POST', body })
-  if (gen !== accountGen) throw Object.assign(Error('Cancelled.'), { stale: true })
+  checkStale()
   if (!isObj(res) || !validProfile(res.profile, grade) || !validToken(res.token) || !Number.isInteger(res.expires) || res.expires <= nowSec()) {
    throw Error('Sign-in reply could not be verified.')
   }
   // If re-authenticating inside an expired same-profile session, preserve in-memory state cleanly.
-  const sameExpired = active && active.profile.id === res.profile.id && active.grade === res.profile.grade && syncState === 'expired'
-  if (!writeSession(res.token, res.expires, res.profile)) {
-   throw Error('This browser could not keep your sign-in session.')
-  }
+  const sameExpired = active && active.profile.id === res.profile.id && active.grade === res.profile.grade && (authExpired || syncState === 'expired')
   if (sameExpired) {
+   checkStale()
+   if (!writeSession(res.token, res.expires, res.profile)) {
+    throw Error('This browser could not keep your sign-in session.')
+   }
    active.token = res.token
    active.expires = res.expires
    active.profile = { ...res.profile }
+   authExpired = false
    pendingReauthProfile = null
-   syncState = 'pending'
-   syncDetail = 'Signed in · Checking cloud progress…'
+   syncState = tabConflictRemote ? 'tab-conflict' : 'pending'
+   syncDetail = tabConflictRemote ? 'Progress changed in another open tab. Both copies are kept safe.' : 'Signed in · Checking cloud progress…'
    renderStatusOnly()
-   const nextGen = ++accountGen
-   await reconcileWithCloud(nextGen)
+   if (!tabConflictRemote) {
+    const nextGen = ++accountGen
+    await reconcileWithCloud(nextGen)
+   }
    return res.profile
   }
+  checkStale()
+  const prevActive = active
+  const prevCache = cache
+  const prevSyncState = syncState
+  const prevSyncDetail = syncDetail
+  const prevNeedsPull = needsInitialPull
+  const prevAuthExpired = authExpired
   teardownActiveView(true)
   const nextGen = accountGen
-  activateProfile(res.profile, res.token, res.expires, { isResume: false, render: true })
+  try {
+   activateProfile(res.profile, res.token, res.expires, { render: true })
+   if (!writeSession(res.token, res.expires, res.profile)) {
+    throw Error('This browser could not keep your sign-in session.')
+   }
+  } catch (err) {
+   clearSession()
+   if (prevActive && prevCache) {
+    active = prevActive
+    cache = prevCache
+    syncState = prevSyncState
+    syncDetail = prevSyncDetail
+    needsInitialPull = prevNeedsPull
+    authExpired = prevAuthExpired
+    try { applyEnvelope(prevCache.envelope, { render: true }) } catch {}
+   } else {
+    active = null
+    cache = null
+    syncState = 'guest'
+    syncDetail = ''
+    needsInitialPull = false
+    authExpired = false
+    restoreGuestSlots()
+    try { if (origHome) origHome() } catch {}
+   }
+   renderStatusOnly()
+   throw err
+  }
   await reconcileWithCloud(nextGen)
   return res.profile
  }
@@ -1034,29 +1440,66 @@
   cache.backupSafety = { at: nowSec(), revision: cache.revision, envelope: clone(env) }
  }
  function resolveKeepCloud() {
-  if (!active || !cache?.conflict || !validEnvelope(cache.conflict.remoteData)) return
-  const remoteEnv = clone(cache.conflict.remoteData)
-  const remoteRev = cache.conflict.revision
-  const remoteUpd = cache.conflict.updatedAt
+  const c = cache?.conflict
+  if (!active || !c || !validEnvelope(c.remoteData) || c.remoteDataRevision !== c.revision) return
+  const remoteEnv = clone(c.remoteData)
+  const remoteRev = c.revision
+  const remoteUpd = c.updatedAt
   const prevLocal = clone(cache.envelope)
+  if (checkOtherTabClobber(active.grade, active.profile.id)) {
+   writeTabJournal(active.grade, active.profile.id, snapshotCurrentEnvelope())
+   return
+  }
+  try {
+   applyEnvelope(remoteEnv, { render: true })
+  } catch {
+   if (!authExpired) {
+    syncState = 'conflict'
+    syncDetail = 'Could not load cloud progress safely. Local copy was kept.'
+   }
+   renderStatusOnly()
+   return
+  }
   saveSafetyBackup(prevLocal)
-  applyEnvelope(remoteEnv, { render: true })
   cache.envelope = remoteEnv
   cache.revision = remoteRev
+  cache.highestServerRev = Math.max(cache.highestServerRev || 0, remoteRev)
   cache.updatedAt = remoteUpd
   cache.seq = (cache.seq || 0) + 1
   cache.dirty = false
   cache.pending = null
   cache.conflict = null
-  writeCacheRaw(active.grade, active.profile.id, cache)
-  syncState = 'synced'
-  syncDetail = 'Loaded cloud progress. Your earlier device copy was kept in browser safety backup.'
+  const wOk = writeCacheRaw(active.grade, active.profile.id, cache)
+  if (!authExpired) {
+   syncState = wOk ? 'synced' : 'error'
+   syncDetail = wOk
+    ? 'Loaded cloud progress. Your earlier device copy was kept in browser safety backup.'
+    : 'Loaded cloud progress in this tab, but browser storage is full. Export a backup now.'
+  }
   renderStatusOnly()
  }
  async function resolveReplaceCloud() {
-  if (!active || !cache?.conflict) return
-  const remoteRev = cache.conflict.revision
-  if (cache.conflict.remoteData) saveSafetyBackup(cache.conflict.remoteData)
+  const c = cache?.conflict
+  if (!active || !c) return
+  const remoteMatched = !!(c.remoteData && validEnvelope(c.remoteData) && c.remoteDataRevision === c.revision)
+  if (!remoteMatched) {
+   syncDetail = 'Reload the cloud preview before replacing cloud progress.'
+   renderStatusOnly()
+   return
+  }
+  if (localWriteFailed && !c.localExported) {
+   syncDetail = 'Export the local backup first while browser storage is full.'
+   renderStatusOnly()
+   return
+  }
+  if (authExpired || !hasValidBearer()) { handleExpiredSession(); return }
+  if (checkOtherTabClobber(active.grade, active.profile.id)) {
+   writeTabJournal(active.grade, active.profile.id, snapshotCurrentEnvelope())
+   return
+  }
+  const remoteRev = c.revision
+  const prevSafety = cache.backupSafety
+  saveSafetyBackup(c.remoteData)
   cache.conflict = null
   cache.pending = {
    mutationId: makeId(),
@@ -1067,48 +1510,128 @@
    createdAt: nowSec()
   }
   cache.dirty = true
-  writeCacheRaw(active.grade, active.profile.id, cache)
+  const wOk = writeCacheRaw(active.grade, active.profile.id, cache)
+  if (!wOk && !c.localExported) {
+   cache.conflict = c
+   cache.backupSafety = prevSafety
+   cache.pending = null
+   syncState = 'conflict'
+   syncDetail = 'Browser storage is full — export the local backup first before replacing cloud.'
+   renderStatusOnly()
+   return
+  }
   syncState = 'pending'
   syncDetail = 'Replacing cloud progress with this device…'
   renderStatusOnly()
   await flushSave(accountGen)
  }
+ function mergeEventsUnique(a, b, sentIdsA, sentIdsB) {
+  if (active?.profile?.role !== 'child') return { events: [], sentEventIds: [] }
+  const sent = [...new Set([...(sentIdsA || []), ...(sentIdsB || [])])].slice(-MAX_SENT_EVENT_IDS)
+  const sentSet = new Set(sent)
+  const seen = new Set()
+  const merged = []
+  for (const ev of [...(a || []), ...(b || [])]) {
+   const c = cleanEvent(ev)
+   if (!c || sentSet.has(c.id) || seen.has(c.id)) continue
+   seen.add(c.id)
+   merged.push(c)
+  }
+  return { events: merged.slice(-MAX_EVENTS_QUEUE), sentEventIds: sent }
+ }
  function resolveTabUseOther() {
   if (!active || !tabConflictRemote || !validEnvelope(tabConflictRemote.envelope)) return
-  const prev = clone(cache?.envelope)
-  cache = clone(tabConflictRemote)
-  if (prev) saveSafetyBackup(prev)
+  const liveLocal = snapshotCurrentEnvelope()
+  const localEvents = cache?.events || []
+  const localSent = cache?.sentEventIds || []
+  const localHighRev = cache?.highestServerRev || 0
+  const other = clone(tabConflictRemote)
+  const union = mergeEventsUnique(other.events, localEvents, other.sentEventIds, localSent)
+  other.events = union.events
+  other.sentEventIds = union.sentEventIds
+  other.highestServerRev = Math.max(localHighRev, other.highestServerRev || 0, other.revision || 0)
+  other.backupSafety = { at: nowSec(), revision: cache?.revision ?? 0, envelope: clone(liveLocal) }
+  // Apply other tab's snapshot into memory with rollback if invalid/fails.
+  applyEnvelope(other.envelope, { render: true })
+  cache = other
   tabConflictRemote = null
-  applyEnvelope(cache.envelope, { render: true })
-  lastWrittenStamp = Math.max(lastWrittenStamp, cache.writtenAt || 0)
-  syncState = cache.conflict ? 'conflict' : (cache.dirty || cache.pending) ? 'pending' : (cache.revision > 0 ? 'synced' : 'local')
-  syncDetail = 'Loaded the latest progress from your other tab.'
+  const wOk = writeCacheRaw(active.grade, active.profile.id, cache)
+  if (wOk) clearTabJournal(active.grade, active.profile.id)
+  if (!authExpired) {
+   syncState = !wOk ? 'error' : cache.conflict ? 'conflict' : (cache.dirty || cache.pending) ? 'pending' : (cache.revision > 0 ? 'synced' : 'local')
+   syncDetail = wOk
+    ? 'Loaded the other tab’s progress. This tab’s earlier copy was saved as a safety backup.'
+    : 'Loaded the other tab’s progress, but browser storage is full. Export a backup now.'
+  } else {
+   syncState = 'expired'
+  }
   renderStatusOnly()
  }
  function resolveTabKeepMine() {
   if (!active || !cache) return
-  const otherSeq = tabConflictRemote?.seq || 0
-  const otherRev = tabConflictRemote?.revision || 0
-  tabConflictRemote = null
+  const liveLocal = snapshotCurrentEnvelope()
+  const rawStored = parseJson(safeGet(localStorage, cacheKey(active.grade, active.profile.id)), null)
+  const other = (isObj(rawStored) && rawStored.v === 1 && rawStored.writer !== tabId && validEnvelope(rawStored.envelope))
+   ? rawStored
+   : tabConflictRemote
+  const otherSeq = other?.seq || 0
+  const otherRev = other?.revision || 0
+  // Safety-backup the other tab's snapshot before replacing shared cache.
+  if (other?.envelope && validEnvelope(other.envelope)) {
+   cache.backupSafety = { at: nowSec(), revision: otherRev, envelope: clone(other.envelope) }
+   cache.highestServerRev = Math.max(cache.highestServerRev || 0, other.highestServerRev || 0, otherRev)
+   const union = mergeEventsUnique(cache.events, other.events, cache.sentEventIds, other.sentEventIds)
+   cache.events = union.events
+   cache.sentEventIds = union.sentEventIds
+  }
+  cache.envelope = liveLocal
   cache.revision = Math.max(cache.revision, otherRev)
   cache.seq = Math.max(cache.seq, otherSeq) + 1
   cache.pending = {
    mutationId: makeId(),
    baseRevision: cache.revision,
    seq: cache.seq,
-   data: clone(cache.envelope),
+   data: clone(liveLocal),
    attempted: false,
    createdAt: nowSec()
   }
   cache.dirty = true
-  writeCacheRaw(active.grade, active.profile.id, cache)
-  syncState = 'pending'
-  syncDetail = 'Keeping this tab’s progress…'
-  renderStatusOnly()
-  scheduleSync(200)
+  const wOk = writeCacheRaw(active.grade, active.profile.id, cache)
+  if (!wOk) {
+   // Keep conflict reference and journal if storage write failed so nothing is silently dropped.
+   if (!authExpired) {
+    syncState = 'error'
+    syncDetail = 'Browser storage is full. Kept this tab’s copy in memory — export a backup now.'
+   }
+   writeTabJournal(active.grade, active.profile.id, liveLocal)
+   renderStatusOnly()
+   return
+  }
+  clearTabJournal(active.grade, active.profile.id)
+  tabConflictRemote = null
+  if (!authExpired) {
+   syncState = navigator.onLine === false ? 'offline' : 'pending'
+   syncDetail = 'Keeping this tab’s progress. The other tab’s copy was saved as a safety backup.'
+   renderStatusOnly()
+   if (syncState === 'pending') scheduleSync(200)
+  } else {
+   syncState = 'expired'
+   renderStatusOnly()
+  }
  }
 
  // NC1 / NC2 / NC3 Backup & explicit migration (never includes tokens or passwords).
+ function buildEnvelopeBackupText(env, label = 'snapshot') {
+  if (!active) return ''
+  const safeEnv = makeEnvelope(env?.core ?? null, env?.all || {})
+  const payload = {
+   version: 1,
+   profile: { id: active.profile.id, grade: active.grade, name: active.profile.name },
+   core: safeEnv.core,
+   all: safeEnv.all
+  }
+  return `Nile City · ${active.profile.name} (Grade ${active.grade} account · ${label}) · ${today()}\nNC3-g${active.grade}-${active.profile.id} ${JSON.stringify(payload)}`
+ }
  function buildAccountBackupCode() {
   if (!active || !cache) return ''
   const env = snapshotCurrentEnvelope()
@@ -1168,36 +1691,52 @@
   // On the small build, keep existing cloud core intact if backup had core:null.
   const nextEnv = makeEnvelope(env.core == null && isLite() ? cache.envelope.core : env.core, env.all)
   if (!validEnvelope(nextEnv)) throw Error('This backup is damaged.')
-  saveSafetyBackup(prev)
   applyEnvelope(nextEnv, { render: true })
+  saveSafetyBackup(prev)
   cache.envelope = nextEnv
   cache.seq = (cache.seq || 0) + 1
   cache.dirty = true
+  if (checkOtherTabClobber(active.grade, active.profile.id)) {
+   writeTabJournal(active.grade, active.profile.id, nextEnv)
+   return { ok: false, tabConflict: true }
+  }
   if (!cache.conflict && !needsInitialPull) {
-   if (!cache.pending || cache.pending.attempted || inflightSave) {
-    // Wait for current attempted/in-flight mutation before switching mutationId if in-flight.
-    if (!inflightSave && cache.pending?.attempted) {
-     cache.pending = {
-      mutationId: makeId(),
-      baseRevision: cache.revision,
-      seq: cache.seq,
-      data: clone(nextEnv),
-      attempted: false,
-      createdAt: nowSec()
-     }
+   const canUpdatePending = cache.pending && !cache.pending.attempted && !(inflightSave && inflightSave.mutationId === cache.pending.mutationId)
+   if (!cache.pending) {
+    cache.pending = {
+     mutationId: makeId(),
+     baseRevision: cache.revision,
+     seq: cache.seq,
+     data: clone(nextEnv),
+     attempted: false,
+     createdAt: nowSec()
     }
-   } else {
+   } else if (canUpdatePending) {
+    if (cache.pending.rejected413) {
+     cache.pending.mutationId = makeId()
+     cache.pending.rejected413 = false
+    }
     cache.pending.data = clone(nextEnv)
     cache.pending.seq = cache.seq
    }
+   // If cache.pending.attempted is true (in-flight or unknown outcome), preserve its exact mutationId & payload until ack/conflict.
   }
-  writeCacheRaw(active.grade, active.profile.id, cache)
-  if (!cache.conflict && syncState !== 'expired' && syncState !== 'tab-conflict') {
+  const wOk = writeCacheRaw(active.grade, active.profile.id, cache)
+  if (!wOk) {
+   if (!authExpired) {
+    syncState = 'error'
+    syncDetail = 'Imported in this tab only (browser storage is full). Export a backup now.'
+   }
+   renderStatusOnly()
+   return { ok: false, storageFailed: true }
+  }
+  if (!cache.conflict && !authExpired && syncState !== 'expired' && syncState !== 'tab-conflict') {
    syncState = navigator.onLine === false ? 'offline' : 'pending'
    syncDetail = 'Imported · Saved on this device.'
    renderStatusOnly()
-   scheduleSync(300)
+   if (syncState === 'pending' && cache.pending && !cache.pending.attempted && !inflightSave) scheduleSync(300)
   }
+  return { ok: true }
  }
  function downloadTextFile(filename, text) {
   const blob = new Blob([text], { type: 'text/plain' })
@@ -1258,18 +1797,28 @@
   b.innerHTML = `<span class="profile">${typeof face === 'function' ? face(0) : ''}</span><span>${safe}</span> <small>G${active.grade}</small><svg width="13" height="12" aria-hidden="true"><path d="M2 3L6.5 8L11 3" fill="none" stroke="${typeof ink === 'string' ? ink : '#172e4d'}" stroke-width="2.3" stroke-linecap="round"/></svg>`
  }
 
+ function clearAuthInputs() {
+  for (const ref of activePwRefs) {
+   try { ref.value = '' } catch {}
+  }
+  activePwRefs = []
+ }
+ function cancelPendingAuth() {
+  authGen++
+  dialogBusy = false
+  clearAuthInputs()
+ }
  function ensureDialog() {
   if (dialogEl && dialogEl.isConnected) return dialogEl
   dialogEl = document.createElement('dialog')
   dialogEl.id = 'nileAcctDialog'
   dialogEl.setAttribute('aria-labelledby', 'naDialogTitle')
   dialogEl.addEventListener('close', () => {
+   cancelPendingAuth()
    dialogEl.returnValue = ''
    dialogMsg = ''
    dialogMsgKind = ''
    dialogRestoreChecked = ''
-   // Ensure no password stays in DOM after close.
-   dialogEl.querySelectorAll('input[type="password"]').forEach(i => { i.value = '' })
   })
   document.body.append(dialogEl)
   return dialogEl
@@ -1305,7 +1854,12 @@
   for (const g of [5, 6]) {
    const inp = el('input', { type: 'radio', name: 'naGrade', id: 'naGrade' + g, value: String(g), checked: dialogGrade === g })
    inp.addEventListener('change', () => {
-    if (inp.checked) { dialogGrade = g; onChange?.(g) }
+    if (inp.checked) {
+     authGen++
+     dialogBusy = false
+     dialogGrade = g
+     onChange?.(g)
+    }
    })
    grid.append(el('label', { className: 'na-grade-opt', for: 'naGrade' + g }, inp, `Grade ${g} account`))
   }
@@ -1323,6 +1877,7 @@
    autocomplete: autoComplete, required: true, enterkeyhint: enterHint,
    'aria-describedby': hintText ? id + 'Hint ' + id + 'Err' : id + 'Err'
   })
+  activePwRefs.push(inp)
   const toggle = el('button', { type: 'button', className: 'na-pw-toggle', 'aria-pressed': 'false', 'aria-label': 'Show password', textContent: 'Show' })
   toggle.addEventListener('click', () => {
    const show = inp.type === 'password'
@@ -1375,11 +1930,12 @@
 
  function buildHeader(title) {
   const closeBtn = el('button', { type: 'button', className: 'na-close', 'aria-label': 'Close', textContent: '×' })
-  closeBtn.addEventListener('click', () => dialogEl.close())
+  closeBtn.addEventListener('click', () => { cancelPendingAuth(); dialogEl.close() })
   return el('header', { className: 'na-head' }, el('h1', { id: 'naDialogTitle', textContent: title }), closeBtn)
  }
 
  function renderAuthView(body) {
+  clearAuthInputs()
   const allowed = authAllowed()
   const live = el('p', { id: 'naLive', role: 'status', 'aria-live': 'polite', className: 'na-live' + (dialogMsgKind ? ' na-' + dialogMsgKind : dialogMsg ? ' na-note' : ''), textContent: dialogMsg })
   if (!allowed) {
@@ -1395,7 +1951,7 @@
    return
   }
 
-  const reauth = !!(active && syncState === 'expired' && pendingReauthProfile)
+  const reauth = !!(active && authExpired && pendingReauthProfile)
   if (reauth) dialogGrade = pendingReauthProfile.grade
 
   if (!reauth) {
@@ -1411,7 +1967,10 @@
    const mkTab = (id, label, extra = '') => {
     const b = el('button', { type: 'button', className: 'na-tab ' + extra, 'aria-pressed': String(dialogAuthTab === id), textContent: label })
     b.addEventListener('click', () => {
-     if (id === 'guest') { dialogEl.close(); return }
+     if (id === 'guest') { cancelPendingAuth(); dialogEl.close(); return }
+     authGen++
+     dialogBusy = false
+     clearAuthInputs()
      dialogAuthTab = id
      dialogMsg = ''
      dialogMsgKind = ''
@@ -1463,20 +2022,24 @@
    if (firstBad) { firstBad.focus(); return }
 
    const u = nf.inp.value.trim(), pw = pf.inp.value, cfv = cf ? cf.inp.value : undefined
-   // Clear password inputs immediately after reading so plaintext does not linger in the DOM.
+   // Clear password/confirm inputs by direct element reference even if Show password switched type='text'.
    pf.inp.value = ''
    if (cf) cf.inp.value = ''
+   clearAuthInputs()
+   const myAuthGen = ++authGen
    dialogBusy = true
    submitBtn.disabled = true
    setMsg(isReg ? 'Creating your account…' : 'Signing in…', '')
    try {
-    await submitAuth(isReg ? 'register' : 'login', dialogGrade, u, pw, cfv)
+    await submitAuth(isReg ? 'register' : 'login', dialogGrade, u, pw, cfv, myAuthGen)
+    if (myAuthGen !== authGen || !dialogEl?.open) return
     dialogBusy = false
     dialogMode = cache?.conflict ? 'conflict' : 'panel'
     dialogMsg = cache?.conflict ? 'Another device saved newer progress.' : (isReg ? 'Account created and ready.' : 'Signed in.')
     dialogMsgKind = cache?.conflict ? 'warn' : 'ok'
     renderDialog()
    } catch (err) {
+    if (myAuthGen !== authGen) return
     dialogBusy = false
     submitBtn.disabled = false
     if (!err?.stale) setMsg(err.message || 'Could not sign in. Try again.', 'err')
@@ -1487,13 +2050,13 @@
   if (reauth) {
    const row = el('div', { className: 'na-actions' })
    const exp = el('button', { type: 'button', className: 'na-btn', textContent: 'Export local backup' })
-   exp.addEventListener('click', () => { dialogMode = 'backup'; renderDialog() })
+   exp.addEventListener('click', () => { cancelPendingAuth(); dialogMode = 'backup'; renderDialog() })
    const out = el('button', { type: 'button', className: 'na-btn na-btn-danger', textContent: 'Switch to Guest' })
-   out.addEventListener('click', () => { dialogMode = 'signout'; renderDialog() })
+   out.addEventListener('click', () => { cancelPendingAuth(); dialogMode = 'signout'; renderDialog() })
    row.append(exp, out)
    body.append(row)
   }
-  setTimeout(() => { (reauth ? pf.inp : nf.inp).focus({ preventScroll: true }) }, 0)
+  setTimeout(() => { if (dialogEl?.open) (reauth ? pf.inp : nf.inp).focus({ preventScroll: true }) }, 0)
  }
 
  function renderPanelView(body) {
@@ -1516,7 +2079,7 @@
   if (cache.updatedAt) card.append(el('small', { className: 'na-hint', textContent: 'Last cloud save: ' + fmtTime(cache.updatedAt) }))
   body.append(card)
 
-  if (syncState === 'expired') {
+  if (authExpired || syncState === 'expired') {
    const b = el('button', { type: 'button', className: 'na-btn na-btn-warn', textContent: 'Sign in again to sync' })
    b.addEventListener('click', () => { dialogMode = 'auth'; renderDialog() })
    body.append(b)
@@ -1533,7 +2096,7 @@
   }
 
   const actions = el('div', { className: 'na-actions' })
-  if (syncState !== 'expired' && syncState !== 'conflict' && syncState !== 'tab-conflict') {
+  if (!authExpired && syncState !== 'expired' && syncState !== 'conflict' && syncState !== 'tab-conflict') {
    const syncBtn = el('button', { type: 'button', className: 'na-btn na-btn-primary', textContent: 'Sync now' })
    syncBtn.addEventListener('click', async () => {
     autoRetries = 0
@@ -1546,11 +2109,19 @@
   }
   const bkBtn = el('button', { type: 'button', className: 'na-btn', textContent: 'Back up / Restore' })
   bkBtn.addEventListener('click', () => { dialogMode = 'backup'; renderDialog() })
+  if (cache.backupSafety?.envelope) {
+   const safBtn = el('button', { type: 'button', className: 'na-btn', textContent: 'Export safety backup' })
+   safBtn.addEventListener('click', () => {
+    downloadTextFile(`nile-city-g${active.grade}-${active.profile.id}-safety-${today()}.txt`, buildEnvelopeBackupText(cache.backupSafety.envelope, 'safety copy'))
+    setMsg('Safety backup exported.', 'ok')
+   })
+   actions.append(safBtn)
+  }
   const impGuestBtn = el('button', { type: 'button', className: 'na-btn', textContent: 'Import guest slot' })
   impGuestBtn.addEventListener('click', () => { dialogMode = 'guest-import'; renderDialog() })
   const outBtn = el('button', { type: 'button', className: 'na-btn na-btn-danger', textContent: 'Sign out' })
   outBtn.addEventListener('click', () => {
-   if (cache.dirty || cache.pending || cache.conflict) { dialogMode = 'signout'; renderDialog() }
+   if (localWriteFailed || lost || cache.dirty || cache.pending || cache.conflict || syncState === 'tab-conflict') { dialogMode = 'signout'; renderDialog() }
    else signOutToGuest().then(() => dialogEl.close())
   })
   actions.append(bkBtn, impGuestBtn, outBtn)
@@ -1560,6 +2131,8 @@
  function renderConflictView(body) {
   if (!active || !cache?.conflict) { dialogMode = 'panel'; renderPanelView(body); return }
   const c = cache.conflict
+  const remoteMatched = !!(c.remoteData && validEnvelope(c.remoteData) && c.remoteDataRevision === c.revision)
+  const canReplace = remoteMatched && (!localWriteFailed || !!c.localExported)
   const live = el('p', { id: 'naLive', role: 'status', 'aria-live': 'polite', className: 'na-live' + (dialogMsgKind ? ' na-' + dialogMsgKind : dialogMsg ? ' na-note' : ''), textContent: dialogMsg })
   body.append(
    el('p', { className: 'na-warn', textContent: 'This account has different progress on this device and in the cloud. Neither version has been deleted, and coins are never merged.' }),
@@ -1572,8 +2145,8 @@
     ),
     el('div', {},
      el('strong', { textContent: 'Cloud' }),
-     el('span', { textContent: c.remoteData ? `${countCoins(c.remoteData.all)} coins` : 'Loading details…' }),
-     el('span', { textContent: c.remoteData ? `${countLessons(c.remoteData.all)} finished lessons` : `Revision ${c.revision}` }),
+     el('span', { textContent: remoteMatched ? `${countCoins(c.remoteData.all)} coins` : 'Preview unavailable' }),
+     el('span', { textContent: remoteMatched ? `${countLessons(c.remoteData.all)} finished lessons` : `Revision ${c.revision}` }),
      el('small', { className: 'na-hint', textContent: c.updatedAt ? fmtTime(c.updatedAt) : `Revision ${c.revision}` })
     )
    )
@@ -1581,7 +2154,10 @@
   const expBtn = el('button', { type: 'button', className: 'na-btn', textContent: '1. Export local backup first' })
   expBtn.addEventListener('click', () => {
    downloadTextFile(`nile-city-g${active.grade}-${active.profile.id}-conflict-${today()}.txt`, buildAccountBackupText())
-   setMsg('Backup file saved. Both versions are still here.', 'ok')
+   c.localExported = true
+   if (!checkOtherTabClobber(active.grade, active.profile.id)) writeCacheRaw(active.grade, active.profile.id, cache)
+   renderDialog()
+   setMsg(localWriteFailed ? 'Backup file downloaded. Browser storage is full, so keep this file safe.' : 'Backup file saved. Both versions are still here.', localWriteFailed ? 'warn' : 'ok')
   })
   const confirmBox = el('div', { className: 'na-section' })
   const askConfirm = (label, warnText, onYes) => {
@@ -1591,24 +2167,73 @@
    yes.addEventListener('click', async () => {
     yes.disabled = true
     await onYes()
-    dialogMode = cache?.conflict ? 'conflict' : 'panel'
+    dialogMode = authExpired ? 'auth' : syncState === 'tab-conflict' ? 'tab-conflict' : cache?.conflict ? 'conflict' : 'panel'
     dialogMsg = syncDetail
-    dialogMsgKind = cache?.conflict ? 'warn' : 'ok'
+    dialogMsgKind = authExpired || cache?.conflict || localWriteFailed || syncState === 'tab-conflict' ? 'warn' : 'ok'
     renderDialog()
    })
    confirmBox.replaceChildren(el('p', { className: 'na-warn', textContent: warnText }), el('div', { className: 'na-actions' }, cancel, yes))
   }
-  const keepCloud = el('button', { type: 'button', className: 'na-btn na-btn-primary', disabled: !c.remoteData, textContent: '2. Keep cloud progress' })
+  const keepCloud = el('button', { type: 'button', className: 'na-btn na-btn-primary', disabled: !remoteMatched, textContent: '2. Keep cloud progress' })
   keepCloud.addEventListener('click', () => askConfirm('Yes, keep cloud', 'Replace what is on this device with cloud progress? A safety copy stays in this browser.', resolveKeepCloud))
-  const replaceCloud = el('button', { type: 'button', className: 'na-btn na-btn-danger', textContent: '3. Replace cloud with this device' })
+  const replaceCloud = el('button', { type: 'button', className: 'na-btn na-btn-danger', disabled: !canReplace, textContent: '3. Replace cloud with this device' })
   replaceCloud.addEventListener('click', () => askConfirm('Yes, replace cloud', `Replace cloud revision ${c.revision} with this device’s progress?`, resolveReplaceCloud))
-  body.append(el('div', { className: 'na-actions' }, expBtn, keepCloud, replaceCloud), confirmBox, live)
+  const btns = [expBtn]
+  if (remoteMatched) {
+   const expCloud = el('button', { type: 'button', className: 'na-btn', textContent: 'Export cloud copy' })
+   expCloud.addEventListener('click', () => {
+    downloadTextFile(`nile-city-g${active.grade}-${active.profile.id}-cloud-rev${c.revision}-${today()}.txt`, buildEnvelopeBackupText(c.remoteData, `cloud rev ${c.revision}`))
+    setMsg('Cloud copy exported.', 'ok')
+   })
+   btns.push(expCloud)
+  } else {
+   const retryPrev = el('button', { type: 'button', className: 'na-btn', textContent: 'Reload cloud preview' })
+   retryPrev.addEventListener('click', async () => {
+    retryPrev.disabled = true
+    await fetchRemoteConflictPreview(accountGen, active.grade, active.profile.id, active.token)
+    renderDialog()
+   })
+   btns.push(retryPrev)
+  }
+  btns.push(keepCloud, replaceCloud)
+  if (!remoteMatched) body.append(el('p', { className: 'na-hint', textContent: 'Cloud preview must load and match revision ' + c.revision + ' before replacing cloud progress.' }))
+  else if (localWriteFailed && !c.localExported) body.append(el('p', { className: 'na-hint', textContent: 'Storage is full on this device — export the local backup first before replacing cloud.' }))
+  body.append(el('div', { className: 'na-actions' }, ...btns), confirmBox, live)
  }
 
  function renderTabConflictView(body) {
   const live = el('p', { id: 'naLive', role: 'status', 'aria-live': 'polite', className: 'na-live' })
+  const mineEnv = snapshotCurrentEnvelope()
+  const otherEnv = tabConflictRemote?.envelope || null
+  const confirmBox = el('div', { className: 'na-section' })
+  const askTabConfirm = (label, warnText, onYes) => {
+   const yes = el('button', { type: 'button', className: 'na-btn na-btn-warn', textContent: label })
+   const cancel = el('button', { type: 'button', className: 'na-btn', autofocus: true, textContent: 'Cancel' })
+   cancel.addEventListener('click', () => confirmBox.replaceChildren())
+   yes.addEventListener('click', () => {
+    yes.disabled = true
+    onYes()
+    dialogMode = authExpired ? 'auth' : syncState === 'tab-conflict' ? 'tab-conflict' : 'panel'
+    dialogMsg = syncDetail
+    dialogMsgKind = authExpired || localWriteFailed || syncState === 'tab-conflict' ? 'warn' : 'ok'
+    renderDialog()
+   })
+   confirmBox.replaceChildren(el('p', { className: 'na-warn', textContent: warnText }), el('div', { className: 'na-actions' }, cancel, yes))
+  }
   body.append(
-   el('p', { className: 'na-warn', textContent: 'This account changed in another open tab. To keep both copies safe, syncing paused here.' }),
+   el('p', { className: 'na-warn', textContent: 'This account changed in another open tab. Both copies are kept safe and syncing paused here.' }),
+   el('div', { className: 'na-compare' },
+    el('div', {},
+     el('strong', { textContent: 'This tab' }),
+     el('span', { textContent: `${countCoins(mineEnv.all)} coins` }),
+     el('span', { textContent: `${countLessons(mineEnv.all)} finished lessons` })
+    ),
+    el('div', {},
+     el('strong', { textContent: 'Other tab' }),
+     el('span', { textContent: otherEnv ? `${countCoins(otherEnv.all)} coins` : 'Unavailable' }),
+     el('span', { textContent: otherEnv ? `${countLessons(otherEnv.all)} finished lessons` : '—' })
+    )
+   ),
    el('div', { className: 'na-actions' },
     (() => {
      const b = el('button', { type: 'button', className: 'na-btn', textContent: 'Export this tab backup' })
@@ -1619,16 +2244,17 @@
      return b
     })(),
     (() => {
-     const b = el('button', { type: 'button', className: 'na-btn na-btn-primary', textContent: 'Load other tab’s progress' })
-     b.addEventListener('click', () => { resolveTabUseOther(); dialogMode = 'panel'; dialogMsg = syncDetail; dialogMsgKind = 'ok'; renderDialog() })
+     const b = el('button', { type: 'button', className: 'na-btn na-btn-primary', disabled: !otherEnv, textContent: 'Load other tab’s progress' })
+     b.addEventListener('click', () => askTabConfirm('Yes, load other tab', 'Replace this tab with the other tab’s progress? This tab’s copy is kept in safety backup.', resolveTabUseOther))
      return b
     })(),
     (() => {
      const b = el('button', { type: 'button', className: 'na-btn na-btn-danger', textContent: 'Keep this tab’s progress' })
-     b.addEventListener('click', () => { resolveTabKeepMine(); dialogMode = 'panel'; dialogMsg = syncDetail; dialogMsgKind = 'ok'; renderDialog() })
+     b.addEventListener('click', () => askTabConfirm('Yes, keep this tab', 'Replace the other tab’s saved copy with this tab’s progress? The other copy is kept in safety backup.', resolveTabKeepMine))
      return b
     })()
    ),
+   confirmBox,
    live
   )
  }
@@ -1675,10 +2301,12 @@
      checkBtn.textContent = `Yes, import into ${active.profile.name}`
      return
     }
-    applyImportedEnvelope(parsed.env)
+    const r = applyImportedEnvelope(parsed.env)
     dialogRestoreChecked = ''
     checkBtn.textContent = 'Preview import'
-    setMsg('Imported. A safety copy of the previous progress stays in this browser.', 'ok')
+    if (r?.tabConflict) setMsg('Imported in this tab only because another open tab changed. Review the other tab changes before syncing.', 'warn')
+    else if (r?.storageFailed) setMsg('Imported in this tab only because browser storage is full. Export a backup before closing.', 'warn')
+    else setMsg('Imported. A safety copy of the previous progress stays in this browser.', 'ok')
    } catch (e) {
     resetImp()
     setMsg(e.message + ' Nothing was changed.', 'err')
@@ -1729,9 +2357,11 @@
     cancel.addEventListener('click', () => confirmBox.replaceChildren())
     yes.addEventListener('click', () => {
      try {
-      applyImportedEnvelope(env)
+      const r = applyImportedEnvelope(env)
       confirmBox.replaceChildren()
-      setMsg(`Copied Guest Player ${p + 1} into ${active.profile.name}. Guest Player ${p + 1} was kept untouched.`, 'ok')
+      if (r?.tabConflict) setMsg(`Copied Guest Player ${p + 1} in this tab only because another tab changed. Review tab changes before syncing.`, 'warn')
+      else if (r?.storageFailed) setMsg(`Copied Guest Player ${p + 1} in this tab only because browser storage is full. Export a backup now.`, 'warn')
+      else setMsg(`Copied Guest Player ${p + 1} into ${active.profile.name}. Guest Player ${p + 1} was kept untouched.`, 'ok')
      } catch (e) {
       setMsg(e.message + ' Nothing was changed.', 'err')
      }
@@ -1748,8 +2378,12 @@
  }
 
  function renderSignoutView(body) {
+  const live = el('p', { id: 'naLive', role: 'status', 'aria-live': 'polite', className: 'na-live' + (dialogMsgKind ? ' na-' + dialogMsgKind : dialogMsg ? ' na-note' : ''), textContent: dialogMsg })
+  const warnText = (localWriteFailed || lost)
+   ? 'This browser could not save your latest changes (storage may be full). If you sign out without exporting a backup first, unsaved changes in this tab may be lost.'
+   : 'You have changes saved on this device that have not finished syncing yet. They stay saved locally for this account when you sign back in.'
   body.append(
-   el('p', { className: 'na-warn', textContent: 'You have changes saved on this device that have not finished syncing yet. They stay saved locally for this account when you sign back in.' }),
+   el('p', { className: 'na-warn', textContent: warnText }),
    el('div', { className: 'na-actions' },
     (() => {
      const b = el('button', { type: 'button', className: 'na-btn', autofocus: true, textContent: 'Stay signed in' })
@@ -1767,21 +2401,22 @@
      return b
     })(),
     (() => {
-     const b = el('button', { type: 'button', className: 'na-btn na-btn-danger', textContent: 'Sign out to Guest' })
+     const b = el('button', { type: 'button', className: 'na-btn na-btn-danger', textContent: (localWriteFailed || lost) ? 'Discard unsaved & sign out' : 'Sign out to Guest' })
      b.addEventListener('click', async () => {
       await signOutToGuest()
       dialogEl.close()
      })
      return b
     })()
-   )
+   ),
+   live
   )
  }
 
  function renderDialog() {
   const dlg = ensureDialog()
   const titles = {
-   auth: active && syncState === 'expired' ? 'Sign in again' : 'Nile City account',
+   auth: active && (authExpired || syncState === 'expired') ? 'Sign in again' : 'Nile City account',
    panel: 'Your account',
    conflict: 'Sync conflict',
    'tab-conflict': 'Open in another tab',
@@ -1805,7 +2440,7 @@
   dialogMsgKind = ''
   dialogRestoreChecked = ''
   if (mode) dialogMode = mode
-  else if (active) dialogMode = syncState === 'expired' ? 'auth' : syncState === 'conflict' ? 'conflict' : syncState === 'tab-conflict' ? 'tab-conflict' : 'panel'
+  else if (active) dialogMode = (authExpired || syncState === 'expired') ? 'auth' : syncState === 'conflict' ? 'conflict' : syncState === 'tab-conflict' ? 'tab-conflict' : 'panel'
   else dialogMode = 'auth'
   const dlg = ensureDialog()
   renderDialog()
@@ -1816,15 +2451,21 @@
  if (origSave) {
   save = function () {
    if (active) { persistAccountLocal(); return }
+   const beforeLost = lost
    origSave()
-   captureGuestFromMemory()
+   const persisted = safeGet(localStorage, legacyCoreKey(player))
+   const failed = (lost && !beforeLost) || (persisted !== JSON.stringify(data()))
+   captureGuestFromMemory(failed)
   }
  }
  if (origSaveClub) {
   saveClub = function () {
    if (active) { persistAccountLocal(); return }
+   const beforeLost = lost
    origSaveClub()
-   captureGuestFromMemory()
+   const persisted = safeGet(localStorage, legacyAllKey(player))
+   const failed = (lost && !beforeLost) || (persisted !== JSON.stringify(shelf()))
+   captureGuestFromMemory(failed)
   }
  }
  if (origNav) {
@@ -1887,27 +2528,33 @@
   if (!active || !cache || e.key !== cacheKey(active.grade, active.profile.id)) return
   const remote = parseJson(e.newValue, null)
   if (!isObj(remote) || remote.v !== 1 || remote.writer === tabId || !validEnvelope(remote.envelope)) return
-  if (cache.dirty) {
+  if (cache.dirty || syncState === 'tab-conflict' || localWriteFailed) {
    tabConflictRemote = remote
-   syncState = 'tab-conflict'
-   syncDetail = 'Progress changed in another open tab.'
+   writeTabJournal(active.grade, active.profile.id, snapshotCurrentEnvelope())
+   if (!authExpired) {
+    syncState = 'tab-conflict'
+    syncDetail = 'Progress changed in another open tab. Both copies are kept safe.'
+   }
    cancelTimers()
    renderStatusOnly()
-   if (dialogEl?.open && dialogMode === 'panel') { dialogMode = 'tab-conflict'; renderDialog() }
+   if (dialogEl?.open && dialogMode === 'panel' && !authExpired) { dialogMode = 'tab-conflict'; renderDialog() }
    return
   }
   if ((remote.revision || 0) >= cache.revision && (remote.seq || 0) >= cache.seq) {
    cache = remote
+   cache.highestServerRev = Math.max(cache.highestServerRev || 0, remote.highestServerRev || 0, remote.revision || 0)
    lastWrittenStamp = Math.max(lastWrittenStamp, remote.writtenAt || 0)
    try { applyEnvelope(cache.envelope, { render: typeof rView !== 'undefined' && rView === 'learn' }) } catch {}
-   syncState = cache.conflict ? 'conflict' : (cache.dirty || cache.pending) ? 'pending' : (cache.revision > 0 ? 'synced' : 'local')
-   syncDetail = 'Updated from another tab.'
+   if (!authExpired) {
+    syncState = cache.conflict ? 'conflict' : (cache.dirty || cache.pending) ? 'pending' : (cache.revision > 0 ? 'synced' : 'local')
+    syncDetail = 'Updated from another tab.'
+   }
    renderStatusOnly()
   }
  })
 
  window.addEventListener('online', () => {
-  if (!active || !active.token) return
+  if (!active || !hasValidBearer()) return
   autoRetries = 0
   if (syncState === 'offline' || syncState === 'error' || syncState === 'pending') {
    if (needsInitialPull) resumeOnlineCheck(accountGen)
@@ -1916,7 +2563,7 @@
  })
  window.addEventListener('offline', () => {
   if (!active) return
-  if (!['conflict', 'tab-conflict', 'expired', 'too-large'].includes(syncState)) {
+  if (!authExpired && !['conflict', 'tab-conflict', 'expired', 'too-large'].includes(syncState)) {
    syncState = 'offline'
    syncDetail = 'Offline · Changes saved on this device.'
    renderStatusOnly()
@@ -1927,10 +2574,16 @@
  captureGuestFromMemory()
  const existingSession = readSession()
  if (existingSession) {
-  activateProfile(existingSession.profile, existingSession.token, existingSession.expires, { isResume: true, render: false })
-  if (navigator.onLine !== false) {
-   const gen = accountGen
-   setTimeout(() => { if (gen === accountGen) resumeOnlineCheck(gen) }, 0)
+  try {
+   activateProfile(existingSession.profile, existingSession.token, existingSession.expires, { render: false, rejectCorruptCache: true })
+   if (navigator.onLine !== false) {
+    const gen = accountGen
+    setTimeout(() => { if (gen === accountGen) resumeOnlineCheck(gen) }, 0)
+   }
+  } catch {
+   // Quarantined malformed cache: clear session and stay strictly in Guest mode.
+   clearSession()
+   restoreGuestSlots()
   }
  }
 
@@ -1942,9 +2595,13 @@
    state: syncState,
    detail: syncDetail,
    revision: cache?.revision ?? 0,
+   highestServerRev: cache?.highestServerRev ?? 0,
    updatedAt: cache?.updatedAt ?? null,
    dirty: !!cache?.dirty,
+   authExpired,
    hasConflict: !!cache?.conflict,
+   hasTabConflict: syncState === 'tab-conflict',
+   localWriteFailed,
    pendingEvents: cache?.events?.length ?? 0,
    authAllowed: authAllowed()
   }),
