@@ -4,148 +4,214 @@
   "title": "Read a nonfiction page",
   "label": "Paper 1 · Read a nonfiction page",
   "source": "Wonders Nonfiction Booklet · p. 2, PDF page 5 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Wonders Nonfiction Booklet · p. 50, PDF page 53; Wonders Nonfiction Booklet · p. 52, PDF page 55 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 18, PDF page 21; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-document",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Genres",
-          "Expository",
-          "Life stories",
-          "Reports"
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "Solar panels",
+            "body": [
+              "Sunlight becomes electricity."
+            ],
+            "tag": "Nonfiction"
+          },
+          {
+            "title": "A robot talks",
+            "body": [
+              "An imagined adventure."
+            ],
+            "tag": "Fiction"
+          }
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "selected": 0
       },
-      "ask": "Let's explore read a nonfiction page. Which approach would you like?",
+      "ask": "Which sample page explains something real?",
       "choices": {
-        "a": "See an example",
-        "b": "Work it out"
+        "a": "Solar panels",
+        "b": "A robot talks"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Genres",
-          "Expository",
-          "Life stories",
-          "Reports"
+        "title": "Solar panels",
+        "subtitle": "How panels work",
+        "image": "sun",
+        "body": [
+          "Sunlight becomes electricity."
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "focus": "page",
+        "tag": "Expository"
       },
       "do": "show",
-      "say": "Nonfiction: writing about real facts, real people and real events.; The booklet lists five nonfiction genres. A genre is a type of writing.; Expository text: writing that explains, describes, or gives information about a topic clearly and logically.; Biography: a chronological order of a person's life and achievements.; Autobiography: a person's life and achievements, written by that same person.;"
+      "say": "Nonfiction gives real information. A genre is the type of writing. Expository text explains a topic.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the factual page."
+      }
     },
     {
       "name": "show2",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Genres",
-          "Expository",
-          "Life stories",
-          "Reports"
+        "title": "Solar panels",
+        "subtitle": "How panels work",
+        "image": "sun",
+        "body": [
+          "Sunlight becomes electricity."
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "focus": "heading",
+        "tag": "Subheading"
       },
       "do": "show",
-      "say": "Narrative nonfiction: a narrative that gives factual information about a topic. It may tell one person's experience.; News: reports on current events, issues, and updates, near you or around the world."
+      "say": "An expository text explains a topic clearly. A subheading tells us what the next part is about.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the subheading."
+      }
     },
     {
       "name": "show3",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Genres",
-          "Expository",
-          "Life stories",
-          "Reports"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "kind": "document",
+        "title": "Deserts and People",
+        "subtitle": "People: Part of the Problem",
+        "image": "housing",
+        "caption": "Housing near a desert.",
+        "focus": "caption",
+        "tag": "Photo + caption",
+        "imageLabel": "Illustration"
       },
       "do": "show",
-      "say": "A feature is a part you can see that shows the genre.; The school answers name these expository text features:; photos and captions (a caption is the words that explain a photo); headings and subheadings (titles over each part); factual information; Subheadings organize the information into different topics."
+      "say": "This drawing stands in for the school photo. Captions explain photos. The school answer uses headings and photos with captions.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the photo caption."
+      }
     },
     {
       "name": "show4",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Genres",
-          "Expository",
-          "Life stories",
-          "Reports"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "kind": "compare",
+        "focus": "writer",
+        "pages": [
+          {
+            "title": "Maya trains",
+            "byline": "By a reporter",
+            "body": [
+              "Maya trained daily."
+            ],
+            "tag": "Biography"
+          },
+          {
+            "title": "I train",
+            "byline": "By Maya",
+            "body": [
+              "I trained daily."
+            ],
+            "tag": "Autobiography"
+          }
+        ]
       },
       "do": "show",
-      "say": "School answer for Deserts and People: it is expository because It has photos and captions and It has headings.; In the model exam, the subheadings Temperature, Humidity, Wind Speed and Direction, and Air Pressure each start a new topic."
+      "say": "Imagine these are two true accounts of Maya’s training. A biography is written by someone else. An autobiography is written by the person whose life it describes.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the writer’s name."
+      }
+    },
+    {
+      "name": "show4B",
+      "at": "neutral",
+      "set": {
+        "kind": "document",
+        "title": "Roberto Clemente",
+        "body": [
+          "Life",
+          "Achievements",
+          "Challenges"
+        ],
+        "focus": "page",
+        "tag": "Biography"
+      },
+      "do": "show",
+      "say": "In the school model, Roberto Clemente’s real life, achievements and challenges make the text a biography.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the life account."
+      }
     },
     {
       "name": "show5",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Genres",
-          "Expository",
-          "Life stories",
-          "Reports"
+        "kind": "sequence",
+        "title": "A garden experience",
+        "events": [
+          "Plant the beans",
+          "Water the seedlings",
+          "Watch them grow"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "tag": "Narrative nonfiction"
       },
       "do": "show",
-      "say": "A biography tells the true story of a real person's life.; The school answer gives two biography features:; It is the true story of a person's life written by someone other than the subject.; It focuses on a certain time period and parts of the person's life, such as important contributions or specific challenges.; The subject is the person the biography is about."
+      "say": "If these were events that really happened, they would be narrative nonfiction: a factual experience told as a story, in a sequence.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the sequence."
+      }
     },
     {
       "name": "show6",
+      "at": "neutral",
       "set": {
-        "mode": "cards",
-        "labels": [
-          "Genres",
-          "Expository",
-          "Life stories",
-          "Reports"
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "Garden opens",
+            "body": [
+              "Today: a new garden opens."
+            ],
+            "tag": "News"
+          },
+          {
+            "title": "How plants grow",
+            "body": [
+              "Roots take in water."
+            ],
+            "tag": "Expository"
+          }
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "selected": 0
       },
       "do": "show",
-      "say": "School answer about Roberto Clemente: The genre is biography because the passage tells about the real life, achievements, challenges of Clemente."
+      "say": "Imagine a real school garden opens today. News reports a current event. An expository text explains the topic instead.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the current event."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "document",
+        "title": "A life account",
+        "body": [
+          "Writer and subject"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "focus": "page",
+        "tag": "Same writer = subject"
       },
       "ask": "Which genre is a person's life and achievements, written by that same person?",
       "choices": {
@@ -155,26 +221,28 @@
         "d": "expository text"
       },
       "right": "b",
-      "wrong": "The booklet says an autobiography is a person's life and achievements written by that person (book definition).",
+      "wrong": {
+        "a": "Biography is written by someone other than the person featured.",
+        "c": "News reports current events, rather than a person’s life written by that person.",
+        "d": "Expository text explains a topic; this asks who wrote the life account."
+      },
       "then": {
         "do": "show",
-        "say": "The booklet says an autobiography is a person's life and achievements written by that person (book definition)."
+        "say": "Autobiography: the writer and the person whose life is described are the same."
       }
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Read a nonfiction page"
+        "kind": "document",
+        "title": "Deserts and People",
+        "subtitle": "People: Part of the Problem",
+        "image": "housing",
+        "caption": "Housing near a desert.",
+        "focus": "caption",
+        "tag": "Photo + caption",
+        "imageLabel": "Illustration"
       },
       "ask": "Page outline: Deserts and People. Subheading: People: Part of the Problem. Photo caption: aerial view of housing near a desert area. — Which two features show that \"Deserts and People\" is an expository text? Pick the pair from the school answer.",
       "choices": {
@@ -183,10 +251,13 @@
         "c": "characters; dialogue"
       },
       "right": "a",
-      "wrong": "The school answer circles \"It has photos and captions\" and \"It has headings.\"",
+      "wrong": {
+        "b": "The school question points to the visible heading and photo caption. A map or diagram is not the pair it asks for.",
+        "c": "Characters and dialogue commonly appear in stories. Look at the heading and caption on this nonfiction page."
+      },
       "then": {
         "do": "show",
-        "say": "The school answer circles \"It has photos and captions\" and \"It has headings.\""
+        "say": "The school answer selects photos and captions, plus headings. They organize and explain factual information."
       }
     }
   ],
