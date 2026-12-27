@@ -15,6 +15,9 @@ def check(p,k,n,size,phase):
  counts['states']+=1
  step=next(x for x in data[k]['steps'] if x['name']==n);ss=step['set'];visible=' '.join(x['text'] for x in a['t'])
  expected=[]
+ if step.get('scene')=='english-vocab-world':
+  if phase in ('after','revealed'):expected.extend([ss['title'],ss['tag']])
+  if phase=='neutral' and (ss['tag'] in visible or ss.get('title') in visible):bad.append((k,n,size,phase,'premature vocabulary outcome',ss['tag']))
  if ss.get('kind')=='clue':expected.extend(ss.get('context',[]))
  elif ss.get('kind') in ('structure','soundwords'):expected.extend(ss.get('events',[]))
  elif ss.get('kind') in ('device','features'):expected.extend(ss.get('labels',[]))
