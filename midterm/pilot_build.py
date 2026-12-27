@@ -89,7 +89,7 @@ def home_sources():
   return [(d/f).read_text() for f in files]
  return ['/*\n'+(h/'vendor/THREE-LICENSE.txt').read_text()+'\n*/']+[(h/f).read_text() for f in ('vendor/three.min.js','catalog/items.js','catalog/layout.js','adapter/host.js')]+package('engine')+package('art')+[(h/'ui/index.js').read_text()]
 def lesson_css():
- out=(r/'rule.css').read_text()+((r/'clubhouse'/'house.css').read_text() if (r/'clubhouse'/'house.css').exists() else '')
+ out=(r/'rule.css').read_text()+(r/'arabicPractice.css').read_text()+((r/'clubhouse'/'house.css').read_text() if (r/'clubhouse'/'house.css').exists() else '')
  if home_ready():out+='\n'+(r/'clubhouse'/'home'/'ui'/'home.css').read_text()
  for p in lesson_folders():
   if (p/'lesson.js').exists() and (p/'lesson.css').exists():
@@ -119,7 +119,7 @@ def pilot_sources(audio,small=False):
  c=load();en,ar=[get(P/'pilot'/f) if (P/'pilot'/f).exists() else {} for f in ('lines.txt','arabic.txt')]
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','door.js','ruleKit.js','textKit.js','scene.js')]
+ js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','arabicPractice.js','door.js','ruleKit.js','textKit.js','scene.js')]
  # The unscored writing studio only ships with a supported full English pack.
  # Its offline HTML is JSON-escaped (including closing script tags) and its
  # parent adapter keeps draft text outside the synced competitive save envelope.

@@ -54,7 +54,7 @@ def evaluate_layout(fr,q,where):
  assert all(x['w']>=44 and x['h']>=43 for x in dims['answers']),(where,'touch',dims)
  assert min(x['visible'] for x in dims['answers'])>=.95,(where,'answer visibility',dims)
  assert dims['see'][0]['visible']>=.60 and dims['see'][1]['visible']>=.95,(where,'prompt visibility',dims)
- assert not dims['filled'] and not dims['best'] and not dims['marked'],(where,'early key')
+ assert not dims['filled'] and not dims['best'] and (not dims['marked'] or fr.locator('#context .clue-found').count()==1 and fr.locator('#scene[data-mode=clue]').count()==0),(where,'early key')
  if q['visual']['mode']=='evidence':assert fr.locator('#in-paper .choice').count()==len(q['options'])
  if q['visual']['mode']=='edit' and len(re.findall(r'_{2,}|\[blank\]',q['visual']['context'],re.I))==2:assert fr.locator('.blank').count()==0
  return dims
@@ -64,6 +64,14 @@ def play(fr,page,items,where,first_wrong=False):
   assert fr.evaluate('club.probe.id')==q['id'],(where,q['id'],fr.evaluate('club.probe.id'))
   evaluate_layout(fr,q,where+' '+q['id'])
   wrong=(j==0 and first_wrong) or j%2==1
+  clue=q['visual'].get('clue')
+  if clue:
+   assert not fr.evaluate('club.probe.said')
+   chosen=(clue['answer']+1)%len(clue['options']) if wrong else clue['answer']
+   fr.locator('.clue-chip').filter(has_text=clue['options'][chosen]).tap()
+   assert not fr.evaluate('club.probe.said') and fr.locator('#context .clue-found').inner_text()==clue['options'][clue['answer']]
+   assert fr.locator('#context .clue-missed').count()==int(wrong)
+   evaluate_layout(fr,q,where+' '+q['id']+' answer')
   btn=fr.locator('.choice').nth((q['answer']+1)%len(q['options']) if wrong else q['answer'])
   btn.click(timeout=5000) if os.getenv('FAST') else btn.tap(timeout=5000)
   page.wait_for_timeout(10 if os.getenv('FAST') else 40)
@@ -107,16 +115,28 @@ with sync_playwright() as pw:
    # Each item visibly drawn and answered through the production engine's show/choose/club.* hooks.
    for w,h in SIZES:
     page.set_viewport_size({'width':w,'height':h})
+    page.evaluate('log.length=0')
     report=fr.evaluate("""async ([items,label])=>{
      const problems=[], counts={correct:0,wrong:0};
      const rect=e=>{const b=e.getBoundingClientRect(),bar=48,h=innerHeight;return {w:b.width,h:b.height,v:b.width&&b.height?Math.max(0,Math.min(b.bottom,h)-Math.max(b.top,bar))/Math.min(b.height,h-bar):0}};
      for(let i=0;i<items.length;i++){
       const q=items[i];paper=q.paper;level=q.tier;round=[q];n=score=0;marks=[];show();
-      const p=club.probe,answers=p.right.concat(p.wrong).map(rect),seen=p.see.map(rect);
-      if(document.documentElement.scrollWidth>innerWidth+1||answers.some(x=>x.w<44||x.h<43||x.v<.95)||seen[0].v<.6||seen[1].v<.95)problems.push({label,id:q.id,phase:'before',answers,seen,wide:document.documentElement.scrollWidth-innerWidth});
+      const assess=phase=>{const p=club.probe,answers=p.right.concat(p.wrong).map(rect),seen=p.see.map(rect);if(document.documentElement.scrollWidth>innerWidth+1||answers.some(x=>x.w<44||x.h<43||x.v<.95)||seen[0].v<.6||seen[1].v<.95)problems.push({label,id:q.id,phase,answers,seen,wide:document.documentElement.scrollWidth-innerWidth})};
+      assess('before');
       if(document.querySelector('mark,.blank.filled,.best'))problems.push({label,id:q.id,phase:'early key'});
       const v=fields(q);if((q.visual.context.match(/_{2,}|\\[blank\\]/gi)||[]).length>1&&v.cloze)problems.push({label,id:q.id,phase:'double blank'});
-      const right=i%2===0,button=right?p.right[0]:p.wrong[0];button.click();
+      const right=i%2===0,c=q.visual.clue;
+      if(c){
+       // A clue is an unscored first step. Deliberately vary wrong clue vs wrong answer.
+       const clueRight=right||i%4===3;
+       if(club.probe.said||club.probe.right[0].textContent!==c.options[c.answer]||document.querySelectorAll('.clue-chip').length!==c.options.length)problems.push({label,id:q.id,phase:'clue wiring'});
+       (clueRight?club.probe.right[0]:club.probe.wrong[0]).click();
+       if(club.probe.said||club.probe.id!==q.id||document.querySelector('.clue-chip')||document.querySelector('#context .clue-found')?.textContent!==c.options[c.answer]||!!document.querySelector('.clue-missed')!==!clueRight||document.querySelector('.best'))problems.push({label,id:q.id,phase:'clue transition or early key'});
+       assess('answer stage');
+       if(club.probe.right[0].querySelector('.text')?.textContent!==q.options[q.answer])problems.push({label,id:q.id,phase:'answer key drift'});
+       (right||!clueRight?club.probe.right[0]:club.probe.wrong[0]).click();
+       if(!document.getElementById('why').textContent.includes(c.why))problems.push({label,id:q.id,phase:'missing clue explanation'});
+      }else (right?club.probe.right[0]:club.probe.wrong[0]).click();
       if(!club.probe.said||!club.probe.next||!document.getElementById('why').textContent.includes(q.hint))problems.push({label,id:q.id,phase:'answer wiring'});
       if(q.visual.mode==='evidence'&&!document.getElementById('result').textContent.includes(q.options[q.answer]))problems.push({label,id:q.id,phase:'evidence feedback'});
       if(document.documentElement.scrollWidth>innerWidth+1)problems.push({label,id:q.id,phase:'after overflow'});
@@ -126,10 +146,11 @@ with sync_playwright() as pw:
     }""",[bank['items'],f'{pack.name}-{slug}-{w}x{h}'])
     problems+=report['problems'];checks+=sum(report['counts'].values())
     print('MATRIX',pack.name,slug,w,h,report['counts'],'issues',len(report['problems']),flush=True)
-   page.wait_for_timeout(80)
-   # All source IDs were sent by club.answer; actual frame bridge received them.
-   report=page.evaluate('log.filter(x=>x[0]==="answer")')
-   assert len(report)==len(bank['items'])*len(SIZES),(slug,len(report),len(bank['items']))
+    page.wait_for_timeout(80)
+    # Every source ID appears exactly once, with the combined clue/answer result.
+    events=page.evaluate('log.filter(x=>x[0]==="answer")')
+    expected=[['answer',q['id'],i%2==0] for i,q in enumerate(bank['items'])]
+    assert events==expected,(slug,w,h,len(events),len(expected),events[:3],expected[:3])
    assert not errors,errors
  b.close()
 print('TOTAL',checks,'interactions',len(problems),'issues')

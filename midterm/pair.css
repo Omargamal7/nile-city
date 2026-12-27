@@ -71,3 +71,24 @@ button.pkPiece.pkLit:before{border:5px solid #ffce1f!important;box-shadow:0 0 0 
 .lsPicks button:disabled{opacity:.6;box-shadow:none}.lsPicks button.pkRight{opacity:1;background:#c9f5df}.lsPicks button.pkLit{outline:5px solid #ffce1f}
 .pkPiece.pkRight:before{border:5px solid #1f9d63!important}
 .pkAnswer button{min-width:46px}.pkStrip b[lang=en],.pkAnswer p[lang=en] button{font-family:var(--big)}
+
+/* Grade 6 Science/Maths only: clear, readable ungraded picture controls.
+   Decorative layers cannot intercept taps, and marked choice figures are static. */
+.pair.g6Scene{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.pair.g6Scene .pkSay{font:600 clamp(17px,2.1vw,21px)/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;text-wrap:pretty;overflow-wrap:anywhere;place-content:start;margin:0;min-height:1.4em}
+.pair.g6Scene .lsPicks button{font:650 clamp(17px,2vw,20px)/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:54px;color:#18314c;white-space:normal;overflow-wrap:anywhere}
+.pair.g6Scene .pkGo,.pair.g6Scene .pkMore{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:52px}
+.pair.g6Scene .pkMore{font-size:17px;font-weight:700;width:min(100%,360px)}
+.pair.g6Scene .pkStage{width:100%;touch-action:pan-y}
+.pair.g6Scene .scScene{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+.pair.g6Scene .scScene .pkPiece{pointer-events:none}
+.pair.g6Scene .pkStage[data-scene-action="ready"] .scScene .pkPiece.pkLit{z-index:1000;pointer-events:auto;touch-action:manipulation;cursor:pointer;min-width:44px;min-height:44px;outline:3px dashed #ffce1f;outline-offset:-3px;border-radius:12px}
+.pair.g6Scene .pkStage:not([data-scene-action="ready"]) .pkPiece:before{display:none}
+.pair.g6Scene .pkSceneHit{position:absolute;inset:0;z-index:1001;width:100%;height:100%;padding:5px;border:3px dashed #ffe27b;border-radius:14px;background:transparent;color:white;box-shadow:inset 0 0 0 1px #17344a;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-end;touch-action:manipulation}
+.pair.g6Scene .pkSceneHit span{display:block;padding:4px 7px;border-radius:7px;background:#18314c;color:#fff;font:700 14px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
+.pair.g6Scene .pkSceneHit:focus-visible,.pair.g6Scene .pkSceneStart:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.pair.g6Scene .pkSceneHit:disabled{pointer-events:none}
+.pair.g6Scene .g6SceneStart{font:750 19px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;width:min(100%,360px);min-height:56px;touch-action:manipulation}
+.pair.g6Scene .g6SceneBusy{font:650 17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:8px 10px}
+@media(max-width:699px){.pair.g6Scene{padding-inline:6px;gap:8px}.pair.g6Scene .pkWork{padding-inline:3px}.pair.g6Scene .pkStage{border-radius:12px}}
+@media(min-width:900px) and (orientation:landscape){.pair.g6Scene:not(.pkOnly)>.pkStage{max-height:70vh;align-self:start}}

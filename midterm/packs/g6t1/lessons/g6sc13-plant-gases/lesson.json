@@ -102,15 +102,20 @@
   }
  ],
  "later": {
-  "ask": "Why does net oxygen release often occur in good daylight?",
-  "say": "Why does net oxygen release often occur in good daylight?",
+  "ask": "A green plant is in dim light. In a virtual model, its photosynthesis releases less oxygen than its respiration consumes. What happens to the oxygen around it overall?",
+  "say": "A green plant is in dim light. In a virtual model, its photosynthesis releases less oxygen than its respiration consumes. What happens to the oxygen around it overall?",
   "choices": {
-   "a": "Photosynthesis releases more oxygen than respiration consumes",
-   "b": "Respiration completely stops",
-   "c": "Roots produce nitrogen"
+   "a": "It increases because respiration stops",
+   "b": "It decreases",
+   "c": "It stays unchanged in all conditions"
   },
-  "right": "a",
-  "answer": [["Photosynthesis releases more oxygen than respiration consumes", "Why net oxygen rises"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 5-2, pp. 40–41, exercises 103–105"
+  "right": "b",
+  "answer": [
+   [
+    "It decreases",
+    "Respiration continues; when it uses more oxygen than photosynthesis releases, the net oxygen amount falls."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 5-2, pp. 40–41, exercises 103–105 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

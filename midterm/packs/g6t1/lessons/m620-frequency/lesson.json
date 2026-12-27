@@ -134,19 +134,19 @@
     }
   ],
   "later": {
-    "ask": "Favourite colours are",
+    "ask": "A library counted 5 mystery books, 8 adventure books and 4 science books borrowed today. How many books were borrowed altogether?",
     "answer": [
       [
-        "categorical data",
-        "Colour names are categories; counts do not change the data type."
+        "17",
+        "Add the category frequencies: 5+8+4=17 books."
       ]
     ],
-    "source": "M620; HW required pp42–43; CW p134; M week12 pp53–55.",
+    "source": "M620; HW required pp42–43; CW p134; M week12 pp53–55. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "continuous measurements",
-      "b": "categorical data",
-      "c": "fractions",
-      "d": "an equation"
+      "a": "8",
+      "b": "17",
+      "c": "13",
+      "d": "3"
     },
     "right": "b"
   },
