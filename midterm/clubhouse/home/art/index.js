@@ -140,8 +140,9 @@
     zones.forEach(z => {
       const zw = z.xMax - z.xMin, zd = z.zMax - z.zMin, cx = (z.xMin + z.xMax) / 2, cz = (z.zMin + z.zMax) / 2, id = String(z.id || '');
       const isOut = /veranda|terrace|balcony|patio|outdoor/i.test(id), isBed = /bed/i.test(id);
-      const tex = mkTex(THREE, tr, isBed ? 'wood' : 'travertine', 256, 256, Math.max(1, zw / 2.2), Math.max(1, zd / 2.2));
-      const fm = mkMat(THREE, tr, isOut ? PAL.veranda : isBed ? 0xd2b38c : 0xe3d5bc, isOut ? 0.84 : isBed ? 0.62 : 0.54, 0, { map: tex });
+      const floorKind=isBed?'wood':'travertine', rx=Math.max(1,zw/2.2), ry=Math.max(1,zd/2.2);
+      const tex=typeof document!=='undefined' && typeof polishedFloorTexture==='function' ? polishedFloorTexture(THREE,tr,floorKind,256,256,rx,ry) : mkTex(THREE,tr,floorKind,256,256,rx,ry);
+      const fm = mkMat(THREE, tr, tex ? 0xffffff : isOut ? PAL.veranda : isBed ? 0xd2b38c : 0xe3d5bc, isOut ? 0.86 : isBed ? 0.68 : 0.80, 0, { map: tex });
       addMesh(THREE, root, tr.g(new THREE.BoxGeometry(zw, 0.08, zd)), fm, cx, -0.04, cz, 0, 0, 0, false, sh);
       if (!isOut) {
         const inset=mkMat(THREE,tr,0xaa926c,.72);
@@ -151,6 +152,19 @@
         }
       }
     });
+    // Coordinator: local scenic glazing backing behind the true recessed opening, not a wall decal.
+    let windowViewMat=null;
+    if(typeof document!=='undefined'){
+      const c=document.createElement('canvas');c.width=256;c.height=192;const ctx=c.getContext('2d');
+      if(ctx){let g=ctx.createLinearGradient(0,0,0,192);g.addColorStop(0,'#72b2d2');g.addColorStop(.61,'#c7e0dc');g.addColorStop(1,'#dbca99');ctx.fillStyle=g;ctx.fillRect(0,0,256,192);
+        ctx.fillStyle='#f6dfa1';ctx.beginPath();ctx.arc(201,46,19,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#c0af83';ctx.beginPath();ctx.moveTo(0,127);ctx.lineTo(65,82);ctx.lineTo(115,128);ctx.lineTo(164,103);ctx.lineTo(256,131);ctx.lineTo(256,192);ctx.lineTo(0,192);ctx.fill();
+        const water=ctx.createLinearGradient(0,126,0,192);water.addColorStop(0,'#87b5ae');water.addColorStop(1,'#4a8e94');ctx.fillStyle=water;ctx.fillRect(0,128,256,64);
+        ctx.fillStyle='#a8c6be';for(let i=0;i<9;i++)ctx.fillRect(18+(i*41)%210,136+i*5,22+(i%3)*10,1);
+        for(let [x,y] of [[26,154],[226,160]]){ctx.strokeStyle='#79694a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+3,y-40,x+9,y-65);ctx.stroke();ctx.strokeStyle='#557d50';ctx.lineWidth=3;for(let a=0;a<7;a++){const ang=a*.95;ctx.beginPath();ctx.moveTo(x+9,y-65);ctx.quadraticCurveTo(x+9+Math.cos(ang)*20,y-80,x+9+Math.cos(ang)*29,y-65+Math.sin(ang)*11);ctx.stroke()}}
+        const t=tr.t(new THREE.CanvasTexture(c));t.colorSpace=THREE.SRGBColorSpace;windowViewMat=tr.m(new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));
+      }
+    }
     const cutables = [];
     const hasEdge = (ax, az, bx, bz) => {
       const mx = (ax + bx) / 2, mz = (az + bz) / 2, el = Math.hypot(bx - ax, bz - az) || 1;
@@ -182,6 +196,9 @@
       const wg = new THREE.Group(), upper = new THREE.Group(), stub = new THREE.Group();
       wg.position.set(w.a.x, 0, w.a.z); wg.rotation.y = Math.atan2(-dz, dx);
       wg.add(upper, stub); root.add(wg);
+      const nx0=-dz/len,nz0=dx/len,mx0=(w.a.x+w.b.x)/2,mz0=(w.a.z+w.b.z)/2;
+      const inside=side=>zones.some(z=>mx0+side*nx0*.35>z.xMin && mx0+side*nx0*.35<z.xMax && mz0+side*nz0*.35>z.zMin && mz0+side*nz0*.35<z.zMax);
+      const innerSide=inside(1)?1:-1;
       const ops = (w.openings || []).map(o => ({
         s: clamp(o.offset || 0, 0, len), e: clamp((o.offset || 0) + (o.width || 0), 0, len),
         b: clamp(o.bottom || 0, 0, H), t: clamp((o.bottom || 0) + (o.height || 0), 0, H)
@@ -207,6 +224,7 @@
           mkWallBox(stub, s, o.e, 0, Math.min(0.1, sb), mBase, WALL_T + 0.022);
           if (o.b > STUB_H) mkWallBox(upper, s, o.e, STUB_H, o.b, mPlaster, WALL_T);
           mkWallBox(upper, s - 0.02, o.e + 0.02, o.b - 0.022, o.b + 0.012, mSill, WALL_T + 0.075);
+          if(windowViewMat)addMesh(THREE,upper,tr.g(new THREE.PlaneGeometry(o.e-s-2*ft,o.t-o.b-2*ft)),windowViewMat,(s+o.e)/2,(o.b+o.t)/2,-innerSide*.070,0,innerSide<0?Math.PI:0,0,false,false);
           mkWallBox(upper, s + ft, o.e - ft, o.b + ft, o.t - ft, mGlass, 0.016);
           mkWallBox(upper, (s + o.e) / 2 - 0.012, (s + o.e) / 2 + 0.012, o.b + ft, o.t - ft, mBrass, 0.028);
           mkWallBox(upper, s + ft, o.e - ft, (o.b + o.t) / 2 - 0.012, (o.b + o.t) / 2 + 0.012, mBrass, 0.026);
@@ -225,6 +243,7 @@
       });
       const nx = -dz / len, nz = dx / len, mx = (w.a.x + w.b.x) / 2, mz = (w.a.z + w.b.z) / 2;
       const isOuter = (Math.abs(nx) > 0.7 && (Math.abs(mx - minX) < 0.25 || Math.abs(mx - maxX) < 0.25)) || (Math.abs(nz) > 0.7 && (Math.abs(mz - minZ) < 0.25 || Math.abs(mz - maxZ) < 0.25));
+      if(isOuter && typeof document!=='undefined' && typeof decorateHomeWall==='function')decorateHomeWall(THREE,tr,upper,len,H,ops,innerSide);
       cutables.push({ upper, mx, mz, nx, nz, isOuter });
     });
     zones.filter(z => /veranda|terrace|balcony|patio|outdoor/i.test(String(z.id || ''))).forEach(z => {
@@ -402,25 +421,35 @@
     const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
     const mSkin = mkMat(THREE, tr, 0xc8926d, 0.62), mHair = mkMat(THREE, tr, 0x261a14, 0.78), mShirt = mkMat(THREE, tr, 0x2f5f73, 0.8);
     const mPants = mkMat(THREE, tr, 0x353b42, 0.86), mShoe = mkMat(THREE, tr, 0x5c3c24, 0.55), mEye = mkMat(THREE, tr, 0x1a1512, 0.3);
+    let hairStyle=0,hairQuiff=null,hairCurls=null;
     const setLook = l => {
       if (!l) return;
       const color = (v,palette) => Number.isInteger(v) && v >= 0 && v < palette.length ? palette[v] : v;
       if (l.skin !== undefined) mSkin.color.set(color(l.skin,[0xb87e4e,0xd49d6d,0x8a5739,0xe1bd95]));
-      if (l.hair !== undefined) mHair.color.set(color(l.hair,[0x30241e,0x5a3c26,0x1e1d20,0x8b5930]));
+      if (l.hair !== undefined) {
+        mHair.color.set(color(l.hair,[0x30241e,0x5a3c26,0x1e1d20,0x8b5930]));
+        if(Number.isInteger(l.hair)&&l.hair>=0&&l.hair<4)hairStyle=l.hair;
+        if(hairQuiff){hairQuiff.visible=hairStyle===0||hairStyle===2;hairQuiff.rotation.z=hairStyle===2?.27:0;}
+        if(hairCurls)hairCurls.visible=hairStyle===1;
+      }
       if (l.shirt !== undefined) mShirt.color.set(color(l.shirt,[0x287e85,0xb9554d,0x3b668f,0xd6ad50]));
     };
     setLook(look);
     const body = new THREE.Group(), hips = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group();
-    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y = 0.43; torso.scale.x=1.10; head.scale.set(1.25,1.18,1.16);
+    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y = 0.43; torso.scale.x=1.16; head.scale.set(1.42,1.30,1.23);
     body.add(hips); hips.add(torso); torso.add(head); root.add(body);
     addMesh(THREE, hips, tr.g(new THREE.BoxGeometry(0.26, 0.14, 0.17)), mPants, 0, 0.03, 0, 0, 0, 0, sh, sh);
     addMesh(THREE, torso, bevel(THREE,tr,0.30,0.38,0.18,.035,q), mShirt, 0, 0.19, 0, 0, 0, 0, sh, sh);
     addMesh(THREE, head, tr.g(new THREE.CylinderGeometry(0.052, 0.06, 0.1, 8)), mSkin, 0, 0.03, 0, 0, 0, 0, sh, sh);
     const skull = addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.118, 12, 10)), mSkin, 0, 0.16, 0, 0, 0, 0, sh, sh); skull.scale.set(0.95, 1.06, 0.98);
     addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.124, 12, 9)), mHair, 0, 0.19, -0.02, 0, 0, 0, sh, false);
-    addMesh(THREE, head, tr.g(new THREE.BoxGeometry(0.19, 0.06, 0.08)), mHair, 0, 0.275, 0.03, 0.15, 0, 0, false, false);
+    hairQuiff=addMesh(THREE, head, bevel(THREE,tr,0.19,0.06,0.08,.018,q), mHair, 0, 0.275, 0.03, 0.15, 0, 0, false, false);
+    hairCurls=new THREE.Group();head.add(hairCurls);for(let i=0;i<5;i++)addMesh(THREE,hairCurls,tr.g(new THREE.SphereGeometry(.038,7,5)),mHair,-.076+i*.038,.257+(i%2)*.014,.068,0,0,0,false,false);
+    batchStatic(THREE,tr,hairCurls,false);setLook(look);
     [-1, 1].forEach(s => addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.013, 6, 5)), mEye, s * 0.042, 0.17, 0.106, 0, 0, 0, false, false));
     addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.015, 6, 5)), mSkin, 0, 0.145, 0.115, 0, 0, 0, false, false);
+    for(const s of [-1,1])addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.027,.006,.009)),mHair,s*.045,.197,.112,0,0,s*.08,false,false);
+    const smileMat=mkMat(THREE,tr,0x7b4432,.7);addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.036,.006,.007)),smileMat,0,.112,.115,0,0,0,false,false);
     const mkLeg = side => {
       const th = new THREE.Group(), kn = new THREE.Group();
       th.position.set(side * 0.092, 0, 0); kn.position.y = -0.38; hips.add(th); th.add(kn);
