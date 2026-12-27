@@ -4,7 +4,7 @@
   "title": "Inequalities and solutions on a number line",
   "label": "Inequalities and solutions on a number line",
   "source": "Grade 6 Maths draft M616. HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5.",
-  "scene": "grade6-coordinate-grid",
+  "scene": "math-balance-line",
   "steps": [
     {
       "name": "guess",
@@ -41,7 +41,7 @@
         "kind": 0,
         "variant": ""
       },
-      "do": "show",
+      "do": "first",
       "say": "An inequality can have many solutions. < excludes the boundary and points to smaller values; ≤ includes the boundary. > and ≥ work to the right. If the domain is integers Z, mark only integer dots; if it is natural numbers N, negative values are excluded and zero is included by the school convention (CW p29). For all rational values, a ray with open or closed boundary is appropriate. When multiplying or dividing by a negative number, reverse the inequality sign; avoid that extension if not needed in the first example."
     },
     {
@@ -55,7 +55,7 @@
         ],
         "label": "x < −3",
         "kind": 0,
-        "variant": ""
+        "variant": "worked"
       },
       "do": "show",
       "say": "x<−3 in Z: −4,−5,−6,...; −3 excluded. 3x>12 gives x>4, so in Z first solution 5. x≤9 includes 9.",
@@ -145,5 +145,19 @@
       ],
       "label": "Inequalities and solutions on a number line"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "math-balance-line",
+    "set": {
+      "mode": "ineq",
+      "values": [
+        -3,
+        "<",
+        "Z"
+      ],
+      "label": "x < −3",
+      "kind": 0,
+      "variant": ""
+    }
+  }
 }
