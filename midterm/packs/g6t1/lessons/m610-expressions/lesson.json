@@ -15,24 +15,27 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "sort-cards",
+      "scene": "algebra-manipulatives",
       "set": {
-        "cards": [
-          "5x",
-          "3",
-          "2x"
+        "mode": "sum",
+        "source": "5x + 3 + 2x",
+        "terms": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            0
+          ]
         ],
-        "boxes": [
-          "Variable terms",
-          "Constant"
-        ],
-        "into": [
-          0,
-          1,
-          0
-        ]
+        "v": "x"
       },
-      "at": "pile",
+      "at": "neutral",
       "ask": "Which pieces of 5x+3+2x belong together?",
       "choices": {
         "g0": "5x and 2x",
@@ -43,47 +46,46 @@
     },
     {
       "name": "show1",
-      "scene": "sort-cards",
+      "scene": "algebra-manipulatives",
       "set": {
-        "cards": [
-          "5x",
-          "3",
-          "2x"
+        "mode": "sum",
+        "source": "5x + 3 + 2x",
+        "terms": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            0
+          ]
         ],
-        "boxes": [
-          "Variable terms",
-          "Constant"
-        ],
-        "into": [
-          0,
-          1,
-          0
-        ]
+        "v": "x"
       },
-      "do": "sort",
+      "do": "show",
       "say": "5x+3+2x has like terms 5x and 2x, plus constant 3."
     },
     {
       "name": "show2",
-      "scene": "sort-cards",
+      "scene": "algebra-manipulatives",
       "set": {
-        "cards": [
-          "3x+5",
-          "x+5=12",
-          "x>2"
+        "mode": "relation",
+        "lines": [
+          "3x + 5",
+          "x + 5 = 12",
+          "x > 2"
         ],
-        "boxes": [
+        "labels": [
           "Expression",
           "Equation",
           "Inequality"
-        ],
-        "into": [
-          0,
-          1,
-          2
         ]
       },
-      "do": "sort",
+      "do": "show",
       "say": "An expression has no relation sign. An equation has equals; an inequality compares."
     },
     {
@@ -103,16 +105,24 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "8y − 2"
+        "mode": "sum",
+        "source": "8y − 2",
+        "terms": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            -2
+          ]
         ],
-        "blocks": [
-          "8"
-        ]
+        "v": "y",
+        "variant": "coefficient"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Coefficient of y in 8y−2?",
       "choices": {
         "o0": "−2",
@@ -123,22 +133,24 @@
       "right": "o1",
       "wrong": "8 multiplies y. −2 is the constant term.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "8 multiplies y. −2 is the constant term."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "Choose an equation"
+        "mode": "relation",
+        "variant": "single",
+        "lines": [
+          "x = 6"
         ],
-        "blocks": [
-          "x=6"
+        "labels": [
+          "Equation"
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Which is an equation?",
       "choices": {
         "o0": "3x",
@@ -149,7 +161,7 @@
       "right": "o2",
       "wrong": "An equation contains an equality sign; x = 6 makes a claim.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "An equation contains an equality sign; x = 6 makes a claim."
       }
     }
@@ -182,5 +194,27 @@
       ],
       "label": "Read the parts of an expression"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "algebra-manipulatives",
+    "set": {
+      "mode": "sum",
+      "source": "5x + 3 + 2x",
+      "terms": [
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "v": "x"
+    }
+  }
 }
