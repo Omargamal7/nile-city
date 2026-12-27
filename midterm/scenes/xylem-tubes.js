@@ -1,5 +1,5 @@
 // Root hairs, distinct narrow xylem vessels carrying coloured water, stem cross-section spots, wilted-to-firm recovery, and Nile lotus/papyrus.
-const box=(v,b)=>pairKit.box(v,b,'aria-hidden="true"')
+const box=(v,b)=>pairKit.box(v,'<g stroke="none">'+b+'</g>','aria-hidden="true"')
 const dyeTap=box('0 0 100 100','<path d="M28 24h44l-5 54a10 10 0 0 1-10 8H43a10 10 0 0 1-10-8z" fill="#e11d48" fill-opacity=".85" stroke="#ffe4e6" stroke-width="3.5"/><ellipse cx="50" cy="24" rx="22" ry="6" fill="#fda4af"/>')
 function art(set){
  return `<defs>
@@ -64,7 +64,7 @@ function apply(L,set,k){
 scene('xylem-tubes',{
  set:{nile:false},
  things:['dye'],
- draw:(L,set)=>L.full(art(set))+L.piece('dye',dyeTap,[68,58,96,96],{tap:'Coloured water beaker',also:'disabled'}),
+ draw:(L,set)=>L.full('<g stroke="none">'+art(set)+'</g>')+L.piece('dye',dyeTap,[68,58,96,96],{tap:'Coloured water beaker',also:'disabled'}),
  states:Object.fromEntries(['plain','roots','traced','cutSpots','wilted','firm','nilePlants'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   absorb:{from:'plain',to:'roots',ms:2600,play:L=>[[L.one('#xtRootWater'),[{opacity:0,transform:'scale(1.12)',transformBox:'fill-box',transformOrigin:'center'},{opacity:1,transform:'scale(1)',offset:.45,transformBox:'fill-box',transformOrigin:'center'},{opacity:1,transform:'scale(1)',transformBox:'fill-box',transformOrigin:'center'}],0,2600],[L.one('#xtToken'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],1000,2600]]},
