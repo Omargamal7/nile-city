@@ -4,7 +4,7 @@
   "title": "Fractions with a common denominator",
   "label": "Fractions with a common denominator",
   "source": "Grade 6 Term 1 Maths. HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1. · Source-based practice, not exam questions.",
-  "listen": "Denominators tell the size of each piece. Before adding or subtracting, make the pieces equal using the LCM of the denominators. Multiply numerator and denominator by the same number; that changes the name, not the amount. Add/subtract numerators only after denominators agree; simplify and convert improper fractions if helpful.",
+  "listen": "Denominators tell the size of each piece. Before adding or subtracting, make the pieces equal using the LCM of the denominators. Multiply numerator and denominator by the same nonzero number; that changes the name, not the amount. Add/subtract numerators only after denominators agree; simplify and convert improper fractions if helpful.",
   "asks": {
     "guess": "Explore",
     "use": "Try a new case",
@@ -75,7 +75,7 @@
         ]
       },
       "do": "turn",
-      "say": "Denominators tell the size of each piece. Before adding or subtracting, make the pieces equal using the LCM of the denominators. Multiply numerator and denominator by the same number; that changes the name, not the amount. Add/subtract numerators only after denominators agree; simplify and convert improper fractions if helpful.",
+      "say": "Denominators tell the size of each piece. Before adding or subtracting, make the pieces equal using the LCM of the denominators. Multiply numerator and denominator by the same nonzero number; that changes the name, not the amount. Add/subtract numerators only after denominators agree; simplify and convert improper fractions if helpful.",
       "next": "Use it"
     },
     {
@@ -134,22 +134,22 @@
     }
   ],
   "later": {
-    "ask": "3 1/2−1 3/4=?",
+    "ask": "A walk has two sections: 2 3/4 km and 1 2/3 km. What is the total distance?",
     "answer": [
       [
-        "1 3/4",
-        "3 1/2 = 2 6/4; subtract 1 3/4 to get 1 3/4."
+        "4 5/12 km",
+        "3/4=9/12 and 2/3=8/12. Their sum is 17/12=1 5/12; add the three whole kilometres to get 4 5/12 km."
       ]
     ],
-    "source": "Our own question based on HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1.",
+    "source": "Our own question based on HW required p6; CW p18; M p7 A Q2.1, p8 B Q2.1. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "2 1/4",
-      "o1": "1 1/4",
-      "o2": "2 3/4",
-      "o3": "1 3/4"
+      "a": "3 5/7 km",
+      "b": "4 1/12 km",
+      "c": "4 5/12 km",
+      "d": "3 5/12 km"
     },
-    "right": "o3",
-    "say": "3 1/2−1 3/4=?"
+    "right": "c",
+    "say": "A walk has two sections: 2 3/4 km and 1 2/3 km. What is the total distance?"
   },
   "games": [
     {

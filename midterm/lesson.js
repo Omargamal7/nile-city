@@ -159,7 +159,8 @@ function lessonPaper(o,n,q){
  const L=o.L,day=n==='day',names=q.names||q.strips.map((_,i)=>'Part '+(i+1)),a={...q,names,ticks:q.ticks||names,plain:true}
  const sheet=`${q.page?`<div class="pkSheet"><small>${openPack.subjects[o.subject].sheet} · page ${q.page}</small>${q.lines.map(l=>`<p ${tongue(l)}>«${l.replace(/ ([:.؟])$/,'\u00a0$1')}»</p>`).join('')}</div>`:`<div class="pkLine pkBig ruText" ${tongue((q.lines||[]).join())}>${(q.lines||[]).join('<br>')}</div>`}`
  const stage=q.stage?`<div class="pkStage pkLow">${q.stage()}</div>`:''
- const paper=(top,work)=>{lessonPath.length=0;pairPaper(top,work)}
+ const isArabic=o.subject==='ar';
+ const paper=(top,work)=>{if(isArabic)arabicPractice.stop();lessonPath.length=0;pairPaper(top,work);if(isArabic&&work.includes(sheet))arabicPractice.mount(pairOne('.pkLines'),{text:(q.lines||[]).join(' '),key:q.hear?.startsWith('ar-')?'mid-ar-pilot-'+q.hear.slice(3):null,hint:'Read the school question carefully and identify what it asks you to do.',onChange:s=>{pairAll('.pkStrip.pkClosed').forEach(b=>b.hidden=!s.hints)}})}
  const last=()=>{
   if(day)L.keep(d=>{(d.day??={}).date??=today()});else if(n===o.school.length)L.keep(d=>{d.finished??=today()})
   paper('','')
@@ -175,14 +176,14 @@ function lessonPaper(o,n,q){
   pairSay('Write it on your paper. Tap a strip only if you need it.');pairBeat=null
   pairAll('.pkStrip').forEach(b=>b.onclick=()=>{
    const i=+b.dataset.i
-   if(b.classList.contains('pkClosed')){b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);L.keep(d=>{const s=day?(d.day??={}):(d.school[n]??={});s.strips=[...new Set([...(s.strips||[]),i])]})}
+   if(b.classList.contains('pkClosed')){if(isArabic&&!arabicPractice.settings().hints)return;b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);L.keep(d=>{const s=day?(d.day??={}):(d.school[n]??={});s.strips=[...new Set([...(s.strips||[]),i])]})}
    else if(b.classList.toggle('pkCovered'))return
    pairSay('Hear it. Say it. Tap it to cover it. Then write it.');pairDo(()=>pairHearStrip(a,i))
   })
   pairNext('Compare '+icon('next',19),last)
  }
  paper(stage,sheet);pairNext('Next '+icon('next',19),write)
- pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
+ if(!isArabic)pairDo(async()=>{if(q.hear)await pairPlay(q.hear,{lead:300,tail:300,say:''});if(q.mean)await pairPlay(q.mean)})
 }
 function lessonMenu(o){
  const L=o.L,d=L.data,page=!pilotSmall&&!!revBank[o.page]

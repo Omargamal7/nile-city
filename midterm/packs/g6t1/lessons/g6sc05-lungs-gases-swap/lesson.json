@@ -74,19 +74,19 @@
     }
   ],
   "later": {
-    "ask": "Fish obtain dissolved oxygen using:",
-    "say": "Fish obtain dissolved oxygen using what organ?",
+    "ask": "In a virtual breathing model, the diaphragm contracts downward and the chest has more space. What happens next?",
+    "say": "In a virtual breathing model, the diaphragm contracts downward and the chest has more space. What happens next?",
     "answer": [
       [
-        "Gills.",
-        "Fish breathing organ"
+        "Air flows into the lungs",
+        "More chest space lowers pressure inside the lungs so air enters: inhalation."
       ]
     ],
-    "source": "B02 physical pp16-18 exercises 84-85; originally written school-aligned practice",
+    "source": "B02 physical pp16-18 exercises 84-85; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Gills",
-      "b": "The stomach",
-      "c": "Roots"
+      "a": "Air flows into the lungs",
+      "b": "Air flows out because chest space grew",
+      "c": "No air can move"
     },
     "right": "a"
   },

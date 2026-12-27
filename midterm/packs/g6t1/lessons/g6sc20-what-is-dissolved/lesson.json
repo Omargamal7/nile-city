@@ -92,15 +92,20 @@
   }
  ],
  "later": {
-  "ask": "What is evaporation?",
-  "say": "What is evaporation?",
+  "ask": "Two virtual dishes start with clear liquids: pure water and sugar dissolved in water. When the water is removed by evaporation, which dish leaves dissolved material behind?",
+  "say": "Two virtual dishes start with clear liquids: pure water and sugar dissolved in water. When the water is removed by evaporation, which dish leaves dissolved material behind?",
   "choices": {
-   "a": "Gas becoming solid",
-   "b": "Liquid water becoming water vapour",
-   "c": "Food becoming nutrients"
+   "a": "The sugar-water dish",
+   "b": "The pure-water dish",
+   "c": "Neither; all dissolved solids turn into vapour"
   },
-  "right": "b",
-  "answer": [["Liquid water becoming water vapour", "Meaning of evaporation"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 9-2, pp. 60–63, exercises 118–120"
+  "right": "a",
+  "answer": [
+   [
+    "The sugar-water dish",
+    "Sugar is a dissolved solid. Evaporation removes water and can leave nonvolatile dissolved material behind."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 9-2, pp. 60–63, exercises 118–120 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

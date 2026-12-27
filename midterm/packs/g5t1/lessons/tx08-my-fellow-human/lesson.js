@@ -1,6 +1,6 @@
 // The poet calls everyone his brother. The poem: book page 86. School questions: sheet pages 20 and 33.
 const look=L=>L.full(pitch+ball(500,262,1.1)+fallen+helper)+layer(L,'close',close)
-course({id:'tx08',order:118,title:'My brother, everywhere',label:'أَخِي الْإِنْسَانَ',page:'ar20',
+course({id:'tx08',order:118,title:'My brother, everywhere',label:'أَخِي الْإِنْسَانَ',page:'ar20',practicePages:["ar20","ar21","ar22","ar33"],
  cover:cover(world+crowd.map(([x,c,i])=>person(x,130,.95,i,c,'#152b50')).join('')+heart(280,110,1.4)),
  asks:{guess:'Are they on the same team?',use:'The visitor at lunch',fresh:'The oranges'},names:{same:'The same team',other:'Different teams',wait:'Wait for his friends',walk:'Walk past'},
  listen:'“He does not mean his own brother. He means every person, from east to west.”',

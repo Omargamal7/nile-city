@@ -6,7 +6,7 @@
  // Divider x=0 has a doorway from z=-0.75 to z=0.85. The south edge is open to the veranda.
  // Outer boundaries implicit: outside union of zones is not walkable.
  const layout={
- zones:[z('living',-6,0,-4,3.5),z('bedroom',0,6,-4,3.5),z('veranda',-6,6,3.5,5.5)],
+ zones:[z('living',-6,0,-4,3.5),z('bedroom',0,6,-4,3.5),z('veranda',-6,6,3.5,5.5),z('garden',-6,6,5.5,9.6),{...z('planting',-5.60,-3.05,5.95,9.15),surface:false}],
  obstacles:[o(0,-2.375,.18,3.25),o(0,2.175,.18,2.65)],
  spawn:{x:-2,z:1.75},
  walls:[

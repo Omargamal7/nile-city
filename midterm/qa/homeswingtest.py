@@ -15,7 +15,8 @@ PROBE="""()=>{
    pivot.updateWorldMatrix(true,false);const p=new T.Vector3(0,-1.46,0).applyMatrix4(pivot.matrixWorld);
    return {angle:pivot.rotation.x,seat:{x:p.x,y:p.y,z:p.z},avatar:{x:avatar.root.position.x,y:avatar.root.position.y,z:avatar.root.position.z}};
   };
-  window.homeEvents=[];window.testHome=mount({...opts,art,emit(e){homeEvents.push(e);opts.emit?.(e)}});return testHome;
+  const R=class extends T.WebGLRenderer{constructor(...a){super(...a);const draw=this.render.bind(this);this.render=(scene,camera)=>{draw(scene,camera);window.homeScreenAt=(x,z,y=0)=>{const p=new T.Vector3(x,y,z).project(camera),r=opts.canvas.getBoundingClientRect();return {x:r.left+(p.x+1)*r.width/2,y:r.top+(1-p.y)*r.height/2}}}}};
+  window.homeEvents=[];window.testHome=mount({...opts,art,THREE:{...T,WebGLRenderer:R},emit(e){homeEvents.push(e);opts.emit?.(e)}});return testHome;
  }};
 }"""
 def wait(page,expr,timeout=30):
@@ -26,13 +27,26 @@ def wait(page,expr,timeout=30):
     raise AssertionError(expr)
 def state(page):return page.evaluate('clubBank.homeHost().snapshot()')
 def tap(page,kind,instance=None,dest=None):
-    hit=page.evaluate("""({kind,id,dest})=>{const cv=document.querySelector('.nh-canvas'),c=cv.getBoundingClientRect(),eng=testHome;let best=null,score=Infinity;
-      for(let y=c.top+6;y<c.bottom-6;y+=6)for(let x=c.left+6;x<c.right-6;x+=6){
-        if(document.elementFromPoint(x,y)!==cv)continue;
-        const p=eng.pick(x,y);if(p.kind!==kind||(id&&p.instanceId!==id))continue;
+    hit=page.evaluate("""({kind,id,dest})=>{
+      const cv=document.querySelector('.nh-canvas'),c=cv.getBoundingClientRect(),eng=testHome;let best=null,score=Infinity;
+      const check=(x,y)=>{if(document.elementFromPoint(x,y)!==cv)return;
+        const p=eng.pick(x,y);if(p.kind!==kind||(id&&p.instanceId!==id))return;
         const d=dest?Math.hypot(p.x-dest[0],p.z-dest[1]):0;
-        if(d<score){score=d;best={x,y,p};if(d===0)return best}
-      }return best}""",{'kind':kind,'id':instance,'dest':dest})
+        if(d<score){score=d;best={x,y,p}}};
+      // Project the intended world point through the real renderer camera, then
+      // verify against actual hit-testing before dispatching a trusted touch.
+      // This avoids millions of needless ray/triangle tests in software WebGL.
+      if(window.homeScreenAt){
+        const item=id?eng.snapshot().items.find(i=>i.instanceId===id):null;
+        const point=dest?{x:dest[0],z:dest[1]}:item;
+        if(point)for(const yy of item?[.35,.60,1.0,1.5,0]:[0]){
+          const q=homeScreenAt(point.x,point.z,yy);for(const dy of [0,-5,5,-12,12,-22,22])for(const dx of [0,-5,5,-12,12,-22,22])check(q.x+dx,q.y+dy);
+          if(best&&(!dest||score<.12))return best;
+        }
+        if(best&&score<.75)return best;
+      }
+      for(let y=c.top+6;y<c.bottom-6;y+=6)for(let x=c.left+6;x<c.right-6;x+=6){check(x,y);if(best&&(!dest||score<.10))return best}
+      return best}""",{'kind':kind,'id':instance,'dest':dest})
     assert hit,(kind,instance,dest)
     page.touchscreen.tap(hit['x'],hit['y']);return hit
 def btn(page,label):return page.get_by_role('button',name=label,exact=True)
@@ -41,8 +55,9 @@ def shot(page,name):
     if d:
         p=Path(d);p.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(p/name))
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'])
     for w,h,motion in SIZES:
+        if os.getenv('HOME_SIZE') and str(w)!=os.getenv('HOME_SIZE'):continue
         context=browser.new_context(viewport={'width':w,'height':h},has_touch=True,reduced_motion=motion)
         page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(URL,wait_until='domcontentloaded',timeout=60000)
@@ -50,24 +65,24 @@ with sync_playwright() as pw:
         before=page.evaluate('clubBank.coins');assert before>=120
         page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click()
         page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
-        btn(page,'Furnish').click();btn(page,'Garden swing 120 coins').click()
+        btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Garden swing 120 coins').click()
         assert state(page)['coins']==before-120
         # Default faces inward. Deliberately turn it outwards; placement must refuse
-        # a pitch whose seat-access point lies beyond the veranda.
+        # a pitch whose seat-access point lies beyond the garden.
         btn(page,'Rotate').click();btn(page,'Rotate').click()
-        tap(page,'floor',dest=(-1.45,4.48))
+        tap(page,'floor',dest=(1.0,8.55))
         assert not btn(page,'Place').is_enabled(),page.locator('.nh-note').inner_text()
         assert 'clear space' in page.locator('.nh-note').inner_text(),page.locator('.nh-note').inner_text()
         btn(page,'Rotate').click();btn(page,'Rotate').click()
         if not btn(page,'Place').is_enabled():
-            for dest in [(-1.5,4.45),(-2.7,4.5),(0.3,4.5)]:
+            for dest in [(1.0,8.55),(2.6,8.4),(-.5,8.5)]:
                 tap(page,'floor',dest=dest)
                 if btn(page,'Place').is_enabled():break
         btn(page,'Place').click()
         s=state(page);item=next(i for i in s['state']['items'] if i['typeId']=='home-swing')
         assert s['coins']==before-120 and s['available']['home-swing']==0 and item['r']==2,s
         btn(page,'Explore').click();tap(page,'item',item['instanceId']);btn(page,'Swing').click()
-        wait(page,"homeEvents.some(e=>e.type==='pose'&&e.pose==='swing'&&e.phase==='loop')",35)
+        wait(page,"homeEvents.some(e=>e.type==='pose'&&e.pose==='swing'&&e.phase==='loop')",100)
         page.wait_for_timeout(500)
         if motion=='no-preference':
             wait(page,'Math.abs(swingPose()?.angle||0)>.05',20)
@@ -96,7 +111,7 @@ with sync_playwright() as pw:
         assert state(page)['available']['home-swing']==1 and state(page)['coins']==before-120
         if page.locator('.nh-panel').is_hidden():btn(page,'Furnish').click()
         btn(page,'Garden swing 1 ready to place').click()
-        for dest in [(-2.8,4.48),(-1.45,4.48),(0.3,4.4)]:
+        for dest in [(2.8,7.6),(1.0,8.55),(-.5,8.5)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
         btn(page,'Place').click();s=state(page)

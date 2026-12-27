@@ -92,15 +92,20 @@
   }
  ],
  "later": {
-  "ask": "Which named metal is shown resisting the acid in the school example?",
-  "say": "Which named metal is shown resisting the acid in the school example?",
+  "ask": "In a virtual comparison, unknown metal X makes gas bubbles in the displayed acid solution, but unknown metal Y stays unchanged. Which claim does the observation support?",
+  "say": "In a virtual comparison, unknown metal X makes gas bubbles in the displayed acid solution, but unknown metal Y stays unchanged. Which claim does the observation support?",
   "choices": {
-   "a": "Iron",
-   "b": "Aluminium",
-   "c": "Gold"
+   "a": "Both metals must be gold",
+   "b": "Neither metal reacts because both began as solids",
+   "c": "X reacts under these conditions; the observation alone does not identify X"
   },
   "right": "c",
-  "answer": [["Gold", "Acid-resistant metal"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 10-1, pp. 65, 66, 68, exercises 121–122"
+  "answer": [
+   [
+    "X reacts under these conditions; the observation alone does not identify X",
+    "Gas bubbles and surface changes are observations of a reaction. Different metals may react differently, and the observation alone does not identify an unknown metal."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 10-1, pp. 65, 66, 68, exercises 121–122 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

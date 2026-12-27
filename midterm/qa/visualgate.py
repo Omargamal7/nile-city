@@ -8,7 +8,7 @@ from collections import Counter
 
 AUDIT=r'''(exceptions=[])=>{
  const root=document.querySelector('.pair')||document.querySelector('#clubGame')||document.body;
- const bad=[],seen={svg:0,html:0,contrast:0,unresolvedContrast:0,reviewedDecorative:0};
+ const bad=[],seen={svg:0,html:0,contrast:0,unresolvedContrast:0,reviewedDecorative:0,equivalentLabels:0};
  const norm=s=>s.replace(/\s+/g,' ').trim().toLowerCase();
  const visible=e=>{for(let t=e;t&&t.nodeType===1;t=t.parentElement){let s=getComputedStyle(t);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.05)return false}let r=e.getBoundingClientRect();return r.width>0&&r.height>0};
  const rgba=s=>{let a=s?.match(/^rgba?\(([^)]+)\)$/);if(!a)return null;let v=a[1].split(',').map(Number);return v.length===3?[...v,1]:v.length===4?v:null};
@@ -21,6 +21,15 @@ AUDIT=r'''(exceptions=[])=>{
  const checkContrast=(e,fg,bg)=>{const ratio=contrast(fg,bg);if(ratio===null){seen.unresolvedContrast++;return}seen.contrast++;if(ratio<4.5)record('contrast',e,{ratio:+ratio.toFixed(2)})};
  const body=[...root.querySelectorAll('.pkSay,.lsPicks button,.pkGo,.pkMore,.pkLines p,.pkLines h2,.pkLines li,.pkSceneHit span,.g6SceneBusy,.choice,.question,.context,.prompt,.clueText,.feedback,.explanation,#context,#manuscript,#prompt,#why,#result')].filter(e=>!(e instanceof SVGElement)&&visible(e)&&label(e));
  const equivalent=body.filter(e=>parseFloat(getComputedStyle(e).fontSize)>=16).map(e=>norm(e.textContent||''));
+ // Exact authored equivalents must be present in current visible diagram art,
+ // not an unseen upcoming answer or a stale label from a prior state.
+ if(root.matches('.g6Scene')){
+  const current=[...root.querySelectorAll('.pkStage svg text,.pkStage svg tspan')].filter(visible).map(e=>norm(e.textContent||''));
+  for(const e of root.querySelectorAll('.pkDiagramLabels:not([hidden]) p'))if(visible(e)&&label(e)){
+   seen.equivalentLabels++;if(!current.includes(norm(e.textContent||'')))record('unmatched-equivalent',e,{})
+  }
+ }
+
  for(const e of body){let s=getComputedStyle(e),size=parseFloat(s.fontSize);seen.html++;if(size<(e.matches('.pkSceneHit span')?14:16))record('body-size',e,{size});checkContrast(e,rgba(s.color),htmlBg(e));if(e.scrollWidth>e.clientWidth+2&&s.overflowX==='hidden')record('clipped-body',e,{width:e.clientWidth,scroll:e.scrollWidth})}
  for(const e of root.querySelectorAll('svg text:not(:has(tspan)),svg tspan')){
   if(!visible(e)||!label(e))continue;const s=getComputedStyle(e),m=e.getScreenCTM();if(!m)continue;seen.svg++;
@@ -73,9 +82,9 @@ if __name__=='__main__':
  from playwright.sync_api import sync_playwright
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox']);p=b.new_page(viewport={'width':360,'height':640})
-  p.set_content('''<div class="pair" style="background:#fff"><p class="pkSay" style="font-size:12px;color:#aaa">tiny pale caption</p><p class="pkSay" style="font-size:17px;color:#111">Equivalent label</p><svg width="280" height="150" viewBox="0 0 560 300"><g stroke="black" stroke-width="3"><text x="5" y="30" font-size="20" fill="white">Stroked label</text></g><rect x="20" y="50" width="200" height="35" fill="#333"/><text x="25" y="75" font-size="26" fill="#444">Dark label</text><text x="5" y="100" font-size="15">Equivalent label</text></svg></div>''')
+  p.set_content('''<div class="pair g6Scene" style="background:#fff"><p class="pkSay" style="font-size:12px;color:#aaa">tiny pale caption</p><p class="pkSay" style="font-size:17px;color:#111">Equivalent label</p><div class="pkStage"><svg width="280" height="150" viewBox="0 0 560 300"><g stroke="black" stroke-width="3"><text x="5" y="30" font-size="20" fill="white">Stroked label</text></g><rect x="20" y="50" width="200" height="35" fill="#333"/><text x="25" y="75" font-size="26" fill="#444">Dark label</text><text x="5" y="100" font-size="15">Equivalent label</text></svg></div><div class="pkDiagramLabels"><p>Unseen future label</p></div></div>''')
   rows=p.evaluate(AUDIT)['bad'];found={(r['type'],r['text']) for r in rows}
-  assert {('svg-text-stroke','stroked label'),('diagram-size','stroked label'),('body-size','tiny pale caption'),('contrast','tiny pale caption'),('contrast','dark label')}<=found,rows
+  assert {('svg-text-stroke','stroked label'),('diagram-size','stroked label'),('body-size','tiny pale caption'),('contrast','tiny pale caption'),('contrast','dark label'),('unmatched-equivalent','unseen future label')}<=found,rows
   assert ('diagram-size','equivalent label') not in found,rows
   b.close()
  print('PASS independent visual gate negative/positive fixtures')

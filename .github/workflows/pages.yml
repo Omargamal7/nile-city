@@ -42,11 +42,12 @@ jobs:
         run: python3 -u midterm/qa/g6test.py
       - name: Native Grade 6 touch and rendered typography gate
         id: native_g6_visual
-        timeout-minutes: 20
+        timeout-minutes: 25
         env:
           NILE_VISUAL_REPORT: qa-reports/g6-native-visual.json
         run: |
           python3 -u midterm/qa/visualgate.py
+          PHONE_ONLY=1 python3 -u midterm/qa/g6recalltest.py
           python3 -u midterm/qa/g6touchtest.py
       - name: Test both grades’ A-Level English papers and practice
         if: success() || steps.native_g6_visual.conclusion == 'failure'
