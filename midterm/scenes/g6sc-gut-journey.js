@@ -197,9 +197,9 @@ scene('g6sc-gut-journey',{
  set:{mode:'path'},
  things:['bolus','dropper','villus'],
  draw:(L,set)=>L.full(build(set))+
-  `<div class="pkPiece" id="bolus" style="left:110px;top:94px;width:90px;height:60px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Food bolus" data-tap="bolus"></div>`+
-  `<div class="pkPiece" id="dropper" style="left:280px;top:140px;width:140px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Iodine dropper" data-tap="dropper"></div>`+
-  `<div class="pkPiece" id="villus" style="left:155px;top:150px;width:180px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Villi surface" data-tap="villus"></div>`,
+  L.piece('bolus',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[97,54,106,86],{tap:"Food bolus",also:'disabled'})+
+  L.piece('dropper',"<svg viewBox=\"0 0 140 135\" stroke=\"none\"><g transform=\"translate(70 23)\"><ellipse cy=\"13\" rx=\"12\" ry=\"17\" fill=\"#92400e\" stroke=\"#451a03\" stroke-width=\"2\"/><rect x=\"-5\" y=\"27\" width=\"10\" height=\"49\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 51H5V72L0 81L-5 72Z\" fill=\"#b45309\"/><path d=\"M0 86Q-7 96 0 99Q7 96 0 86\" fill=\"#b45309\"/></g></svg>",[280,53,140,135],{tap:"Iodine dropper",also:'disabled'})+
+  L.piece('villus',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[155,73,190,172],{tap:"Villi surface",also:'disabled'}),
  states,
  moves:{
   swallow_food:mv('path_guess','path_oesophagus',2100),
