@@ -14,7 +14,8 @@ const frame=(caption,art)=>R(9,9,542,282,'chip',14)+T(280,36,caption,'strong')+a
 const nums=a=>String(a).replace(/-/g,'−');
 function render(q,i){const {mode,given:g,values:v,input}=q.visual,ans=i===null?null:v[i],ok=i===q.answer;let art=T(280,65,input,'muted');
 const gears=(x,y,r)=>C(x,y,r,'#2d5665')+C(x,y,r*.48,'#142e3d')+Array.from({length:8},(_,j)=>{const a=j*Math.PI/4;return C(x+Math.cos(a)*r*.87,y+Math.sin(a)*r*.87,6,'#80a8af')}).join('');
-let labels=g.length?g:['Choose a tile'];let width=Math.min(158,460/labels.length-8);
+// Intermediate evaluation steps are feedback, never part of the unanswered prompt.
+let labels=mode==='calculate'?[g[0]||'Choose a tile']:g.length?g:['Choose a tile'];let width=Math.min(158,460/labels.length-8);
 labels.forEach((t,j)=>{let x=280+(j-(labels.length-1)/2)*(width+16);art+=chip(x-width/2,92,width,t)+ln(x,138,x,160)});
 art+=gears(210,180,28)+gears(286,180,37)+gears(362,180,28)+ln(280,217,280,232);
 if(i===null){art+=chip(150,234,260,'Awaiting a command')}

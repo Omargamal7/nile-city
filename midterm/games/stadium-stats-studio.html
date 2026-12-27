@@ -11,7 +11,7 @@ const nfmt=n=>Math.round(n*100)/100;
 function dataArt(s,open=true,choice=null){
 let a=s.values||[],kind=s.kind||0,mode=s.mode||"dots",reveal=!open,sel=choice==null?null:String(choice);
 let out=rect(10,10,540,280,"#0d263b",19,"#50809a")+rect(18,18,524,44,"#143b52",12);
-let title={eq:"Balance workshop",ineq:"Number line",rule:"Airlift terminal",grid:"Flight grid",bars:"Stadium records",dots:"Dot plot",hist:"Histogram intervals",box:"Data bench",mean:"Sharing station",spread:"Stadium observations"}[mode]||"Maths";
+let title={eq:"Balance workshop",ineq:"Number line",rule:"Airlift terminal",grid:"Flight grid",bars:"Stadium records",dots:"Dot plot",hist:open?"Data intervals":"Histogram intervals",box:"Data bench",mean:"Sharing station",spread:"Stadium observations"}[mode]||"Maths";
 out+=text(280,46,title,22,"#e8f7f4");
 const marker=(x,y,t,c="#ffd271")=>rect(x-23,y-19,46,36,"#223d4a",6,c)+text(x,y+6,t,16,c);
 const base=(lo,hi,y=222)=>{let z=x=>53+(x-lo)/(hi-lo||1)*454;out+=line(49,y,513,y,"#afc6cd",3);let inc=Math.max(1,Math.ceil((hi-lo)/10));for(let n=lo;n<=hi;n+=inc)out+=line(z(n),y-6,z(n),y+6)+text(z(n),y+27,n,14);return z};
