@@ -4,7 +4,7 @@
  const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const f=n=>Number.isInteger(n)?String(n):String(Math.round(n*10000)/10000);
  const R=(x,y,w,h,fill,rx=8,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
- const T=(x,y,t,size=18,fill='#f3f9ff',align='middle')=>`<text x="${x}" y="${y}" font-size="${size}" font-family="system-ui,sans-serif" font-weight="700" fill="${fill}" text-anchor="${align}">${esc(t)}</text>`;
+ const T=(x,y,t,size=18,fill='#f3f9ff',align='middle')=>`<text x="${x}" y="${y}" font-size="${size}" font-family="system-ui,sans-serif" font-weight="700" fill="${fill}" style="fill:${fill};stroke:none;stroke-width:0;paint-order:normal" text-anchor="${align}">${esc(t)}</text>`;
  const L=(x,y,X,Y,c='#9fc4d7',w=2,d='')=>`<path d="M${x} ${y}L${X} ${Y}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?'stroke-dasharray="'+d+'"':''}/>`;
  const C=(x,y,r,fill,stroke='none',sw=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
  const G=(key,b)=>`<g data-bl="${key}">${b}</g>`;
