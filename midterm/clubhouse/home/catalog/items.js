@@ -12,6 +12,7 @@
  item('home-flowers','Garden flowers','Garden',25,'everyday',.74,.74,true,['planting'],['water']),
  item('home-pool','Swimming pool','Garden',650,'luxury',3.6,2.55,true,['garden'],['swim'],{x:0,z:1.755}),
  item('home-jacuzzi','Jacuzzi','Garden',900,'luxury',2.1,2.1,true,['garden'],['soak'],{x:0,z:1.53}),
+ item('home-sphynx','Rare Sphynx cat','Pets',1500,'luxury',1.30,1.05,true,all,['pet'],{x:0,z:1.0}),
  item('home-plant','Potted palm','Decor',20,'everyday',.65,.65,true,all,[]),
  item('home-lamp','Brass lamp','Decor',25,'everyday',.45,.45,true,all,['toggle']),
  item('home-shelf','Bookshelf','Living',45,'everyday',1.2,.45,true,['living','bedroom'],['read']),
