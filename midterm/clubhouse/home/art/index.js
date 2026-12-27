@@ -1,0 +1,440 @@
+(function (global) {
+  'use strict';
+  const SEAT_Y = 0.44, BED_Y = 0.48, WALL_T = 0.18, STUB_H = 0.16;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const SPECS = {
+    'home-sofa': [2.0, 0.9], 'home-bed': [1.7, 2.1], 'home-table': [1.1, 0.65],
+    'home-chair': [0.85, 0.85], 'home-bench': [1.6, 0.65], 'home-plant': [0.65, 0.65],
+    'home-lamp': [0.45, 0.45], 'home-shelf': [1.2, 0.45], 'home-rug': [2.1, 1.5]
+  };
+  const PAL = {
+    walnut: 0x5c3c24, darkWood: 0x3f2918, brass: 0xc99f4c, plaster: 0xefe5d3,
+    plasterStub: 0xdccbb2, stone: 0xd7c7ad, veranda: 0xcab698, basalt: 0x3c342e,
+    linen: 0xebe3d3, cream: 0xf4ede0, ochre: 0xc98b3a, terracotta: 0xb25438,
+    indigo: 0x2a4e63, sage: 0x627c63, leafA: 0x3d6d43, leafB: 0x4f8452,
+    soil: 0x4a3525, glass: 0x9ec7d8, tea: 0x8f2914, shade: 0xfff0d4
+  };
+  function makeTracker() {
+    const g = new Set(), m = new Set(), t = new Set();
+    return {
+      g: x => (g.add(x), x), m: x => (m.add(x), x), t: x => (t.add(x), x),
+      dispose(root) {
+        g.forEach(x => x.dispose()); m.forEach(x => x.dispose()); t.forEach(x => x.dispose());
+        g.clear(); m.clear(); t.clear();
+        if (root) while (root.children.length) root.remove(root.children[0]);
+      }
+    };
+  }
+  function mkMat(T, tr, c, r, me, extra) {
+    return tr.m(new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: me || 0 }, extra)));
+  }
+  function bevel(T, tr, w, h, d, rad, q) {
+    if (q === 'low' || Math.min(w, h, d) < 0.04) return tr.g(new T.BoxGeometry(w, h, d));
+    const b = Math.min(rad || 0.02, w * 0.22, h * 0.22, d * 0.22);
+    const sw = Math.max(0.004, w - b * 2), sh = Math.max(0.004, h - b * 2), sd = Math.max(0.004, d - b * 2);
+    const s = new T.Shape();
+    s.moveTo(-sw / 2, -sh / 2); s.lineTo(sw / 2, -sh / 2); s.lineTo(sw / 2, sh / 2); s.lineTo(-sw / 2, sh / 2); s.closePath();
+    const geo = new T.ExtrudeGeometry(s, { depth: sd, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: q === 'high' ? 2 : 1 });
+    geo.translate(0, 0, -sd / 2);
+    return tr.g(geo);
+  }
+  function addMesh(T, parent, geo, mat, x, y, z, rx, ry, rz, cast, recv) {
+    const m = new T.Mesh(geo, mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    if (rx || ry || rz) m.rotation.set(rx || 0, ry || 0, rz || 0);
+    m.castShadow = !!cast; m.receiveShadow = !!recv;
+    parent.add(m); return m;
+  }
+  function mkTex(T, tr, kind, w, h, repX, repY) {
+    if (typeof document === 'undefined') return null;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d'); if (!ctx) return null;
+    if (kind === 'travertine') {
+      ctx.fillStyle = '#dfd1b8'; ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+        ctx.fillStyle = (x + y) % 2 ? '#d4c2a4' : '#e2d4bc'; ctx.fillRect(x * 64 + 1, y * 64 + 1, 62, 62);
+      }
+      ctx.strokeStyle = 'rgba(128,100,66,0.14)';
+      for (let i = 0; i < 36; i++) { ctx.beginPath(); ctx.moveTo(0, (i * 7) % h); ctx.lineTo(w, (i * 7 + 14) % h); ctx.stroke(); }
+    } else if (kind === 'wood') {
+      ctx.fillStyle = '#b98d60'; ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < 8; y++) {
+        ctx.fillStyle = y % 2 ? '#aa7e52' : '#be9366'; ctx.fillRect(0, y * 32, w, 31);
+        ctx.fillStyle = 'rgba(68,44,22,0.22)'; ctx.fillRect(0, y * 32 + 31, w, 1); ctx.fillRect(((y % 3) * 85 + 22) % w, y * 32, 1, 31);
+      }
+    } else if (kind === 'plaster') {
+      ctx.fillStyle = '#efe6d5'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 200; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(196,174,142,0.08)' : 'rgba(255,250,238,0.08)';
+        ctx.fillRect((i * 73) % w, (i * 41) % h, 20, 12);
+      }
+    } else if (kind === 'rug') {
+      ctx.fillStyle = '#8b3e2f'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#e7d5b5'; ctx.lineWidth = 10; ctx.strokeRect(16, 16, w - 32, h - 32);
+      ctx.strokeStyle = '#254a5c'; ctx.lineWidth = 6; ctx.strokeRect(30, 30, w - 60, h - 60);
+      for (let i = 0; i < 3; i++) {
+        const cx = w * (0.25 + i * 0.25), cy = h / 2;
+        ctx.fillStyle = i === 1 ? '#d7a84e' : '#e7d5b5';
+        ctx.beginPath(); ctx.moveTo(cx, cy - 42); ctx.lineTo(cx + 36, cy); ctx.lineTo(cx, cy + 42); ctx.lineTo(cx - 36, cy); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#254a5c';
+        ctx.beginPath(); ctx.moveTo(cx, cy - 19); ctx.lineTo(cx + 16, cy); ctx.lineTo(cx, cy + 19); ctx.lineTo(cx - 16, cy); ctx.closePath(); ctx.fill();
+      }
+    } else if (kind === 'shadow') {
+      const gr = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(34,22,10,0.34)'); gr.addColorStop(1, 'rgba(34,22,10,0)');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+    }
+    const tx = new T.CanvasTexture(c);
+    if (T.SRGBColorSpace && kind !== 'shadow') tx.colorSpace = T.SRGBColorSpace;
+    if (repX || repY) { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(repX || 1, repY || 1); }
+    return tr.t(tx);
+  }
+  function addShadow(T, tr, parent, w, d, op) {
+    const tex = mkTex(T, tr, 'shadow', 128, 128);
+    const geo = tex ? tr.g(new T.PlaneGeometry(w, d)) : tr.g(new T.CircleGeometry(0.5, 14));
+    const m = tr.m(new T.MeshBasicMaterial({ map: tex || null, color: tex ? 0xffffff : 0x261a0e, transparent: true, opacity: tex ? (op || 0.85) : (op || 0.85) * 0.28, depthWrite: false }));
+    const mesh = addMesh(T, parent, geo, m, 0, 0.0025, 0, -Math.PI / 2, 0, 0, false, false);
+    if (!tex) mesh.scale.set(w, d, 1);
+  }
+  function createWorld(THREE, layout, quality) {
+    const q = quality || 'medium', sh = q !== 'low', tr = makeTracker(), root = new THREE.Group();
+    const zones = (layout && layout.zones) || [], walls = (layout && layout.walls) || [];
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    const grow = (x, z) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z); };
+    zones.forEach(z => { grow(z.xMin, z.zMin); grow(z.xMax, z.zMax); });
+    walls.forEach(w => { grow(w.a.x, w.a.z); grow(w.b.x, w.b.z); });
+    if (!isFinite(minX)) { minX = -6; maxX = 6; minZ = -4; maxZ = 5.5; }
+    const spanX = maxX - minX, spanZ = maxZ - minZ, midX = (minX + maxX) / 2, midZ = (minZ + maxZ) / 2;
+    const mPlaster = mkMat(THREE, tr, PAL.plaster, 0.86, 0, { map: mkTex(THREE, tr, 'plaster', 256, 256, 2, 1) });
+    const mStub = mkMat(THREE, tr, PAL.plasterStub, 0.88), mBase = mkMat(THREE, tr, PAL.walnut, 0.56);
+    const mTrim = mkMat(THREE, tr, PAL.darkWood, 0.48), mBrass = mkMat(THREE, tr, PAL.brass, 0.28, 0.85);
+    const mSill = mkMat(THREE, tr, PAL.stone, 0.62), mGlass = mkMat(THREE, tr, PAL.glass, 0.08, 0.1, { transparent: true, opacity: 0.34, depthWrite: false });
+    addMesh(THREE, root, tr.g(new THREE.BoxGeometry(spanX + 0.36, 0.18, spanZ + 0.36)), mkMat(THREE, tr, PAL.basalt, 0.85), midX, -0.17, midZ, 0, 0, 0, false, sh);
+    zones.forEach(z => {
+      const zw = z.xMax - z.xMin, zd = z.zMax - z.zMin, cx = (z.xMin + z.xMax) / 2, cz = (z.zMin + z.zMax) / 2, id = String(z.id || '');
+      const isOut = /veranda|terrace|balcony|patio|outdoor/i.test(id), isBed = /bed/i.test(id);
+      const tex = mkTex(THREE, tr, isBed ? 'wood' : 'travertine', 256, 256, Math.max(1, zw / 2.2), Math.max(1, zd / 2.2));
+      const fm = mkMat(THREE, tr, isOut ? PAL.veranda : isBed ? 0xd2b38c : 0xe3d5bc, isOut ? 0.84 : isBed ? 0.62 : 0.54, 0, { map: tex });
+      addMesh(THREE, root, tr.g(new THREE.BoxGeometry(zw, 0.08, zd)), fm, cx, -0.04, cz, 0, 0, 0, false, sh);
+      if (!isOut) addMesh(THREE, root, tr.g(new THREE.BoxGeometry(zw - 0.16, 0.003, zd - 0.16)), mkMat(THREE, tr, PAL.brass, 0.45, 0.4, { transparent: true, opacity: 0.18 }), cx, 0.001, cz, 0, 0, 0, false, false);
+    });
+    const cutables = [];
+    const hasEdge = (ax, az, bx, bz) => {
+      const mx = (ax + bx) / 2, mz = (az + bz) / 2, el = Math.hypot(bx - ax, bz - az) || 1;
+      for (let i = 0; i < zones.length; i++) {
+        const z = zones[i], inX = mx > z.xMin + 0.05 && mx < z.xMax - 0.05, inZ = mz > z.zMin + 0.05 && mz < z.zMax - 0.05;
+        if ((Math.abs(az - bz) < 0.05 && (Math.abs(mz - z.zMin) < 0.1 || Math.abs(mz - z.zMax) < 0.1) && inX) ||
+            (Math.abs(ax - bx) < 0.05 && (Math.abs(mx - z.xMin) < 0.1 || Math.abs(mx - z.xMax) < 0.1) && inZ)) {
+          if (Math.hypot((z.xMin + z.xMax) / 2 - mx, (z.zMin + z.zMax) / 2 - mz) > 0.2) {
+            const s = (Math.abs(az - bz) < 0.05) ? (Math.abs(mz - z.zMin) < 0.1 ? z.zMin : z.zMax) : (Math.abs(mx - z.xMin) < 0.1 ? z.xMin : z.xMax);
+            const ok = Math.abs(az - bz) < 0.05 ? mz === s : mx === s;
+            if (ok && zones.filter(o => o !== z && ((Math.abs(az - bz) < 0.05 && inX && (Math.abs(o.zMin - mz) < 0.1 || Math.abs(o.zMax - mz) < 0.1)) || (Math.abs(ax - bx) < 0.05 && inZ && (Math.abs(o.xMin - mx) < 0.1 || Math.abs(o.xMax - mx) < 0.1)))).length) return true;
+          }
+        }
+      }
+      return walls.some(w => {
+        const wdx = w.b.x - w.a.x, wdz = w.b.z - w.a.z, wl = Math.hypot(wdx, wdz) || 1;
+        if (Math.abs((wdx * (bz - az) - wdz * (bx - ax)) / (wl * el)) > 0.15) return false;
+        return Math.abs(((mx - w.a.x) * -wdz + (mz - w.a.z) * wdx) / wl) < 0.22 && (mx - Math.min(w.a.x, w.b.x) > -0.2 && mx - Math.max(w.a.x, w.b.x) < 0.2) && (mz - Math.min(w.a.z, w.b.z) > -0.2 && mz - Math.max(w.a.z, w.b.z) < 0.2);
+      });
+    };
+    const mkWallBox = (grp, x0, x1, y0, y1, mat, thick) => {
+      const bw = x1 - x0, bh = y1 - y0;
+      if (bw < 0.005 || bh < 0.005) return;
+      addMesh(THREE, grp, tr.g(new THREE.BoxGeometry(bw, bh, thick || WALL_T)), mat, (x0 + x1) / 2, (y0 + y1) / 2, 0, 0, 0, 0, sh, sh);
+    };
+    walls.forEach(w => {
+      const dx = w.b.x - w.a.x, dz = w.b.z - w.a.z, len = Math.hypot(dx, dz), H = w.height || 2.8;
+      if (len < 1e-3) return;
+      const wg = new THREE.Group(), upper = new THREE.Group(), stub = new THREE.Group();
+      wg.position.set(w.a.x, 0, w.a.z); wg.rotation.y = Math.atan2(-dz, dx);
+      wg.add(upper, stub); root.add(wg);
+      const ops = (w.openings || []).map(o => ({
+        s: clamp(o.offset || 0, 0, len), e: clamp((o.offset || 0) + (o.width || 0), 0, len),
+        b: clamp(o.bottom || 0, 0, H), t: clamp((o.bottom || 0) + (o.height || 0), 0, H)
+      })).filter(o => o.e - o.s > 0.02 && o.t - o.b > 0.02).sort((a, b) => a.s - b.s);
+      const solid = (x0, x1) => {
+        if (x1 - x0 < 0.005) return;
+        mkWallBox(upper, x0, x1, STUB_H, H, mPlaster, WALL_T);
+        mkWallBox(stub, x0, x1, 0, STUB_H, mStub, WALL_T);
+        mkWallBox(stub, x0, x1, STUB_H, STUB_H + 0.014, mBase, WALL_T + 0.012);
+        mkWallBox(stub, x0, x1, 0, 0.1, mBase, WALL_T + 0.022);
+        mkWallBox(upper, x0, x1, H - 0.06, H, mSill, WALL_T + 0.03);
+      };
+      let cur = 0;
+      ops.forEach(o => {
+        const s = Math.max(cur, o.s); if (o.e <= s) return;
+        solid(cur, s);
+        const isDoor = o.b <= 0.05, ft = 0.028, fd = WALL_T + 0.022;
+        mkWallBox(upper, s, o.e, o.t, H, mPlaster, WALL_T);
+        mkWallBox(upper, s, o.e, H - 0.06, H, mSill, WALL_T + 0.03);
+        if (!isDoor) {
+          const sb = Math.min(STUB_H, o.b);
+          mkWallBox(stub, s, o.e, 0, sb, mStub, WALL_T);
+          mkWallBox(stub, s, o.e, 0, Math.min(0.1, sb), mBase, WALL_T + 0.022);
+          if (o.b > STUB_H) mkWallBox(upper, s, o.e, STUB_H, o.b, mPlaster, WALL_T);
+          mkWallBox(upper, s - 0.02, o.e + 0.02, o.b - 0.022, o.b + 0.012, mSill, WALL_T + 0.075);
+          mkWallBox(upper, s + ft, o.e - ft, o.b + ft, o.t - ft, mGlass, 0.016);
+          mkWallBox(upper, (s + o.e) / 2 - 0.012, (s + o.e) / 2 + 0.012, o.b + ft, o.t - ft, mBrass, 0.028);
+          mkWallBox(upper, s + ft, o.e - ft, (o.b + o.t) / 2 - 0.012, (o.b + o.t) / 2 + 0.012, mBrass, 0.026);
+        } else {
+          mkWallBox(stub, s, o.e, 0, 0.009, mBrass, WALL_T + 0.01);
+        }
+        mkWallBox(upper, s, s + ft, o.b, o.t, mTrim, fd);
+        mkWallBox(upper, o.e - ft, o.e, o.b, o.t, mTrim, fd);
+        mkWallBox(upper, s, o.e, o.t - ft, o.t, mTrim, fd);
+        cur = o.e;
+      });
+      solid(cur, len);
+      [0, len].forEach(ex => {
+        mkWallBox(upper, ex - 0.095, ex + 0.095, STUB_H, H, mPlaster, WALL_T + 0.01);
+        mkWallBox(stub, ex - 0.095, ex + 0.095, 0, STUB_H, mStub, WALL_T + 0.01);
+      });
+      const nx = -dz / len, nz = dx / len, mx = (w.a.x + w.b.x) / 2, mz = (w.a.z + w.b.z) / 2;
+      const isOuter = (Math.abs(nx) > 0.7 && (Math.abs(mx - minX) < 0.25 || Math.abs(mx - maxX) < 0.25)) || (Math.abs(nz) > 0.7 && (Math.abs(mz - minZ) < 0.25 || Math.abs(mz - maxZ) < 0.25));
+      cutables.push({ upper, mx, mz, nx, nz, isOuter });
+    });
+    zones.filter(z => /veranda|terrace|balcony|patio|outdoor/i.test(String(z.id || ''))).forEach(z => {
+      [[z.xMin, z.zMin, z.xMax, z.zMin], [z.xMin, z.zMax, z.xMax, z.zMax], [z.xMin, z.zMin, z.xMin, z.zMax], [z.xMax, z.zMin, z.xMax, z.zMax]].forEach(e => {
+        if (hasEdge(e[0], e[1], e[2], e[3])) return;
+        const dx = e[2] - e[0], dz = e[3] - e[1], len = Math.hypot(dx, dz), rg = new THREE.Group(), upper = new THREE.Group();
+        rg.position.set(e[0], 0, e[1]); rg.rotation.y = Math.atan2(-dz, dx); rg.add(upper); root.add(rg);
+        addMesh(THREE, rg, tr.g(new THREE.BoxGeometry(len, 0.1, 0.12)), mSill, len / 2, 0.05, 0, 0, 0, 0, sh, sh);
+        addMesh(THREE, upper, tr.g(new THREE.BoxGeometry(len, 0.045, 0.08)), mBrass, len / 2, 0.88, 0, 0, 0, 0, sh, sh);
+        const cnt = Math.max(2, Math.floor(len / 0.28));
+        for (let i = 0; i <= cnt; i++) addMesh(THREE, upper, tr.g(new THREE.BoxGeometry(0.024, 0.76, 0.024)), i % 4 ? mTrim : mBrass, (i / cnt) * len, 0.48, 0, 0, 0, 0, sh, false);
+        cutables.push({ upper, mx: (e[0] + e[2]) / 2, mz: (e[1] + e[3]) / 2, nx: -dz / len, nz: dx / len, isOuter: true });
+      });
+    });
+    const hemi = new THREE.HemisphereLight(0xfff1d8, 0x8a6846, 0.85); root.add(hemi);
+    const key = new THREE.DirectionalLight(0xffdfb0, 1.35); key.position.set(midX - 7, 13, midZ + 9);
+    key.target.position.set(midX, 0, midZ); root.add(key, key.target);
+    if (sh) {
+      key.castShadow = true; key.shadow.mapSize.set(q === 'high' ? 2048 : 1024, q === 'high' ? 2048 : 1024);
+      const R = Math.max(spanX, spanZ) * 0.75;
+      Object.assign(key.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 38 });
+      key.shadow.bias = -0.0005;
+    }
+    const fill = new THREE.DirectionalLight(0x9fbcd6, 0.45); fill.position.set(midX + 9, 6, midZ - 6); root.add(fill);
+    function setView(info) {
+      if (!info) return;
+      let vx = 0, vz = 1, ox = midX, oz = midZ;
+      const p = info.position || info.pos || (typeof info.x === 'number' ? info : null), tg = info.target || info.lookAt;
+      if (tg && typeof tg.x === 'number') { ox = tg.x; oz = tg.z; }
+      if (p && typeof p.x === 'number') { vx = p.x - ox; vz = p.z - oz; }
+      else if (typeof info.getWorldDirection === 'function') { const d = new THREE.Vector3(); info.getWorldDirection(d); vx = -d.x; vz = -d.z; }
+      else if (info.direction || info.dir) { const d = info.direction || info.dir; vx = -d.x; vz = -d.z; }
+      const hl = Math.hypot(vx, vz); if (hl < 1e-4) return; vx /= hl; vz /= hl;
+      cutables.forEach(w => {
+        const dist = (w.mx - ox) * vx + (w.mz - oz) * vz, align = Math.abs(w.nx * vx + w.nz * vz);
+        w.upper.visible = !(w.isOuter ? (dist > 0.2 && align > 0.35) : (dist > 0.45 && align > 0.62));
+      });
+    }
+    return { root, setView, dispose: () => tr.dispose(root) };
+  }
+  function createItem(THREE, typeId, itemSpec, quality) {
+    const q = quality || 'medium', sh = q !== 'low', tr = makeTracker(), root = new THREE.Group();
+    const def = SPECS[typeId] || [0.8, 0.8], fp = (itemSpec && itemSpec.footprint) || {};
+    const w = fp.w || def[0], d = fp.d || def[1];
+    const mWal = mkMat(THREE, tr, PAL.walnut, 0.52), mBrass = mkMat(THREE, tr, PAL.brass, 0.26, 0.86);
+    const mLin = mkMat(THREE, tr, PAL.linen, 0.88), mCream = mkMat(THREE, tr, PAL.cream, 0.9);
+    const mTerr = mkMat(THREE, tr, PAL.terracotta, 0.82), mInd = mkMat(THREE, tr, PAL.indigo, 0.84);
+    const mSage = mkMat(THREE, tr, PAL.sage, 0.84), mOchre = mkMat(THREE, tr, PAL.ochre, 0.82);
+    const leg = (x, z, h, rt) => { addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(rt || 0.024, (rt || 0.024) * 0.72, h, 8)), mWal, x, h / 2, z, 0, 0, 0, sh, sh); addMesh(THREE, root, tr.g(new THREE.CylinderGeometry((rt || 0.024) * 0.74, (rt || 0.024) * 0.72, 0.04, 8)), mBrass, x, 0.02, z, 0, 0, 0, false, false); };
+    let interactions = [], stateFn = () => {};
+    if (typeId !== 'home-rug') addShadow(THREE, tr, root, w * 1.16, d * 1.18, 0.85);
+    if (typeId === 'home-sofa') {
+      [[-w / 2 + 0.14, -d / 2 + 0.14], [w / 2 - 0.14, -d / 2 + 0.14], [-w / 2 + 0.14, d / 2 - 0.14], [w / 2 - 0.14, d / 2 - 0.14]].forEach(p => leg(p[0], p[1], 0.18, 0.03));
+      addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.24, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.26, 0.14, d - 0.2, 0.04, q), mLin, 0, SEAT_Y - 0.07, 0.09, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.56, 0.18, 0.04, q), mLin, 0, 0.58, -d / 2 + 0.11, -0.08, 0, 0, sh, sh);
+      [-1, 1].forEach(s => { addMesh(THREE, root, bevel(THREE, tr, 0.14, 0.36, d - 0.04, 0.035, q), mLin, s * (w / 2 - 0.07), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, bevel(THREE, tr, 0.3, 0.28, 0.12, 0.05, q), s < 0 ? mTerr : mInd, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
+      interactions = [
+        { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.52 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.14, facing: 0 }, durationMs: 0, loop: true },
+        { id: 'sit-right', approach: { x: w * 0.22, z: d / 2 + 0.52 }, pose: { x: w * 0.22, y: SEAT_Y, z: 0.14, facing: 0 }, durationMs: 0, loop: true }
+      ];
+    } else if (typeId === 'home-bed') {
+      [[-w / 2 + 0.1, -d / 2 + 0.1], [w / 2 - 0.1, -d / 2 + 0.1], [-w / 2 + 0.1, d / 2 - 0.1], [w / 2 - 0.1, d / 2 - 0.1]].forEach(p => leg(p[0], p[1], 0.18, 0.034));
+      addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.23, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.08, 0.2, d - 0.12, 0.045, q), mCream, 0, BED_Y - 0.1, 0.04, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.12, d * 0.5, 0.035, q), mTerr, 0, BED_Y - 0.015, d * 0.22, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w, 0.96, 0.09, 0.025, q), mWal, 0, 0.62, -d / 2 + 0.045, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.26, 0.54, 0.025, 0.01, q), mOchre, 0, 0.68, -d / 2 + 0.095, 0, 0, 0, sh, sh);
+      [-1, 1].forEach(s => addMesh(THREE, root, bevel(THREE, tr, w * 0.36, 0.13, 0.36, 0.05, q), mLin, s * (w * 0.22), BED_Y + 0.06, -d / 2 + 0.31, 0.14, 0, 0, sh, sh));
+      addMesh(THREE, root, bevel(THREE, tr, w * 0.34, 0.11, 0.16, 0.045, q), mSage, 0, BED_Y + 0.07, -d / 2 + 0.54, 0, 0, 0, sh, sh);
+      interactions = [{ id: 'rest', approach: { x: w / 2 + 0.52, z: 0.1 }, pose: { x: 0, y: BED_Y, z: -0.02, facing: 0 }, durationMs: 0, loop: true }];
+    } else if (typeId === 'home-table') {
+      [[-w / 2 + 0.1, -d / 2 + 0.09], [w / 2 - 0.1, -d / 2 + 0.09], [-w / 2 + 0.1, d / 2 - 0.09], [w / 2 - 0.1, d / 2 - 0.09]].forEach(p => leg(p[0], p[1], 0.41, 0.024));
+      addMesh(THREE, root, bevel(THREE, tr, w, 0.045, d, 0.015, q), mkMat(THREE, tr, PAL.stone, 0.38), 0, 0.425, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.22, 0.024, d - 0.2, 0.01, q), mWal, 0, 0.16, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.19, 0.17, 0.014, 14)), mBrass, 0, 0.454, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, tr.g(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.055, 0.008), new THREE.Vector2(0.068, 0.06), new THREE.Vector2(0.036, 0.12), new THREE.Vector2(0.046, 0.14), new THREE.Vector2(0, 0.17)], 10)), mBrass, -0.05, 0.46, 0, 0, 0, 0, sh, sh);
+      const mTea = mkMat(THREE, tr, PAL.tea, 0.15, 0, { transparent: true, opacity: 0.88 });
+      [[0.08, 0.05], [0.06, -0.07]].forEach(p => { addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.028, 0.022, 0.06, 10)), mTea, p[0], 0.49, p[1], 0, 0, 0, sh, false); addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.042, 0.036, 0.008, 10)), mBrass, p[0], 0.465, p[1], 0, 0, 0, false, false); });
+      const steam = new THREE.Group(), sm = tr.m(new THREE.MeshBasicMaterial({ color: 0xfff8ee, transparent: true, opacity: 0.28, depthWrite: false }));
+      for (let i = 0; i < 3; i++) addMesh(THREE, steam, tr.g(new THREE.SphereGeometry(0.024 + i * 0.006, 6, 5)), sm, -0.05, 0.65 + i * 0.06, 0, 0, 0, 0, false, false);
+      steam.visible = false; root.add(steam); let tS = 0;
+      stateFn = (st, dt) => {
+        const on = st === true || st === 'tea' || (st && typeof st === 'object' && (st.active || st.state === 'tea'));
+        steam.visible = !!on;
+        if (on) { tS += dt || 0.016; steam.children.forEach((p, i) => { const f = (tS * 0.8 + i / 3) % 1; p.position.set(-0.05 + Math.sin(tS * 2 + i) * 0.02, 0.64 + f * 0.2, Math.cos(tS * 2 + i) * 0.015); p.scale.setScalar(0.6 + f * 0.9); }); }
+      };
+      interactions = [{ id: 'tea', approach: { x: 0, z: d / 2 + 0.52 }, pose: { x: 0, y: 0, z: d / 2 + 0.46, facing: Math.PI }, durationMs: 4200, loop: true }];
+    } else if (typeId === 'home-chair') {
+      [[-w / 2 + 0.12, -d / 2 + 0.12], [w / 2 - 0.12, -d / 2 + 0.12], [-w / 2 + 0.12, d / 2 - 0.12], [w / 2 - 0.12, d / 2 - 0.12]].forEach(p => leg(p[0], p[1], 0.34, 0.026));
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.1, 0.12, d - 0.12, 0.035, q), mOchre, 0, SEAT_Y - 0.06, 0.04, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.12, 0.44, 0.13, 0.035, q), mOchre, 0, 0.62, -d / 2 + 0.14, -0.14, 0, 0, sh, sh);
+      [-1, 1].forEach(s => { addMesh(THREE, root, bevel(THREE, tr, 0.065, 0.05, d - 0.12, 0.015, q), mWal, s * (w / 2 - 0.04), 0.56, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.045, 0.24, 0.045)), mWal, s * (w / 2 - 0.04), 0.42, d / 2 - 0.14, 0, 0, 0, sh, sh); });
+      interactions = [{ id: 'sit', approach: { x: 0, z: d / 2 + 0.5 }, pose: { x: 0, y: SEAT_Y, z: 0.12, facing: 0 }, durationMs: 0, loop: true }];
+    } else if (typeId === 'home-bench') {
+      [[-w / 2 + 0.14, -d / 2 + 0.12], [w / 2 - 0.14, -d / 2 + 0.12], [-w / 2 + 0.14, d / 2 - 0.12], [w / 2 - 0.14, d / 2 - 0.12]].forEach(p => leg(p[0], p[1], 0.34, 0.026));
+      addMesh(THREE, root, bevel(THREE, tr, w, 0.07, d, 0.015, q), mWal, 0, 0.335, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, bevel(THREE, tr, w - 0.06, 0.09, d - 0.06, 0.03, q), mInd, 0, SEAT_Y - 0.045, 0, 0, 0, 0, sh, sh);
+      [-1, 1].forEach(s => addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.065, 0.065, d * 0.68, 10)), mOchre, s * (w / 2 - 0.12), SEAT_Y + 0.065, 0, Math.PI / 2, 0, 0, sh, sh));
+      interactions = [
+        { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.48 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.04, facing: 0 }, durationMs: 0, loop: true },
+        { id: 'sit-right', approach: { x: w * 0.22, z: d / 2 + 0.48 }, pose: { x: w * 0.22, y: SEAT_Y, z: 0.04, facing: 0 }, durationMs: 0, loop: true }
+      ];
+    } else if (typeId === 'home-plant') {
+      for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3; addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.03, 0.28, 0.03)), mWal, Math.cos(a) * 0.16, 0.14, Math.sin(a) * 0.16, 0, -a, 0, sh, sh); }
+      addMesh(THREE, root, tr.g(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0.21, 0.2), new THREE.Vector2(0.18, 0.36), new THREE.Vector2(0.2, 0.38)], 12)), mTerr, 0, 0.16, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.165, 0.16, 0.03, 10)), mkMat(THREE, tr, PAL.soil, 0.95), 0, 0.51, 0, 0, 0, 0, false, sh);
+      const fol = new THREE.Group(); fol.position.y = 0.52; root.add(fol);
+      const leaf = tr.g(new THREE.SphereGeometry(0.1, 6, 5)); leaf.scale(0.55, 0.14, 2.2);
+      const mlA = mkMat(THREE, tr, PAL.leafA, 0.72), mlB = mkMat(THREE, tr, PAL.leafB, 0.68);
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2, h = 0.16 + (i % 3) * 0.14, tilt = 0.35 + (i % 3) * 0.25;
+        const stem = new THREE.Group(); stem.rotation.set(0, a, 0);
+        addMesh(THREE, stem, tr.g(new THREE.CylinderGeometry(0.008, 0.011, h, 5)), mlA, 0, h / 2, 0.06, 0.25, 0, 0, sh, false);
+        addMesh(THREE, stem, leaf, i % 2 ? mlA : mlB, 0, h + 0.03, 0.19, tilt, 0, 0, sh, false); fol.add(stem);
+      }
+      let pT = 0; stateFn = (_, dt) => { if (dt) { pT += dt; fol.rotation.z = Math.sin(pT * 1.1) * 0.03; } };
+    } else if (typeId === 'home-lamp') {
+      addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.16, 0.18, 0.06, 12)), mkMat(THREE, tr, PAL.stone, 0.45), 0, 0.03, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.015, 0.02, 1.38, 8)), mBrass, 0, 0.75, 0, 0, 0, 0, sh, sh);
+      const mShade = mkMat(THREE, tr, PAL.shade, 0.78, 0, { emissive: 0xffc66e, emissiveIntensity: 0.85, side: THREE.DoubleSide });
+      const mBulb = mkMat(THREE, tr, 0xfff5dc, 0.2, 0, { emissive: 0xffd585, emissiveIntensity: 2.0 });
+      addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.13, 0.21, 0.34, 14, 1, true)), mShade, 0, 1.54, 0, 0, 0, 0, false, false);
+      addMesh(THREE, root, tr.g(new THREE.SphereGeometry(0.045, 8, 6)), mBulb, 0, 1.48, 0, 0, 0, 0, false, false);
+      const pt = new THREE.PointLight(0xffcb80, 1.5, 4.5, 2); pt.position.set(0, 1.48, 0); root.add(pt);
+      let on = true;
+      const apply = () => { mShade.emissiveIntensity = on ? 0.85 : 0.02; mBulb.emissiveIntensity = on ? 2.0 : 0.0; pt.intensity = on ? 1.5 : 0; };
+      stateFn = st => {
+        if (st === undefined || st === null) return;
+        on = typeof st === 'boolean' ? st : typeof st === 'string' ? !/off|idle|false/i.test(st) : ('on' in st ? !!st.on : 'active' in st ? !!st.active : 'toggled' in st ? !!st.toggled : !/off/i.test(String(st.state || '')));
+        apply();
+      };
+      interactions = [{ id: 'toggle', approach: { x: 0, z: d / 2 + 0.48 }, pose: { x: 0, y: 0, z: d / 2 + 0.42, facing: Math.PI }, durationMs: 650, loop: false }];
+    } else if (typeId === 'home-shelf') {
+      const H = 1.82;
+      addMesh(THREE, root, bevel(THREE, tr, w, 0.04, d, 0.01, q), mWal, 0, H - 0.02, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w - 0.06, H - 0.06, 0.02)), mkMat(THREE, tr, PAL.plasterStub, 0.9), 0, H / 2, -d / 2 + 0.02, 0, 0, 0, false, sh);
+      [-1, 1].forEach(s => addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.045, H, d)), mWal, s * (w / 2 - 0.025), H / 2, 0, 0, 0, 0, sh, sh));
+      const bCols = [mTerr, mInd, mSage, mOchre, mCream], books = [];
+      for (let row = 0; row < 4; row++) {
+        const sy = 0.14 + row * 0.42;
+        addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w - 0.05, 0.032, d - 0.02)), mWal, 0, sy, 0, 0, 0, 0, sh, sh);
+        if (row < 3) for (let b = 0; b < 6; b++) {
+          const bh = 0.2 + ((row + b) % 3) * 0.035, bx = -w * 0.36 + b * 0.11 + (row === 1 ? 0.14 : 0);
+          books.push(addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.045, bh, 0.18)), bCols[(row * 2 + b) % 5], bx, sy + 0.016 + bh / 2, 0.02, 0, 0, b === 5 ? 0.14 : 0, sh, false));
+        }
+        if (row === 1 || row === 3) addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(0.045, 0.06, 0.16, 10)), mBrass, w * 0.28, sy + 0.095, 0.02, 0, 0, 0, sh, false);
+      }
+      stateFn = st => { const a = !!(st && (st === true || st === 'read' || st.active || st.state === 'read')); if (books[2]) books[2].position.z = a ? 0.11 : 0.02; };
+      interactions = [{ id: 'read', approach: { x: 0, z: d / 2 + 0.52 }, pose: { x: 0, y: 0, z: d / 2 + 0.46, facing: Math.PI }, durationMs: 5000, loop: true }];
+    } else if (typeId === 'home-rug') {
+      const tex = mkTex(THREE, tr, 'rug', 512, 256);
+      addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w, 0.014, d)), mkMat(THREE, tr, PAL.terracotta, 0.96, 0, { map: tex }), 0, 0.007, 0, 0, 0, 0, false, sh);
+      if (!tex) { addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w * 0.84, 0.004, d * 0.78)), mInd, 0, 0.015, 0, 0, 0, 0, false, false); addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w * 0.3, 0.004, d * 0.42)), mOchre, 0, 0.017, 0, 0, 0, 0, false, false); }
+      [-1, 1].forEach(s => { for (let i = -4; i <= 4; i++) addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.08, 0.006, 0.02)), mLin, s * (w / 2 + 0.035), 0.004, (i / 4.5) * (d / 2), 0, 0, 0, false, false); });
+    } else {
+      addMesh(THREE, root, bevel(THREE, tr, w, 0.5, d, 0.02, q), mWal, 0, 0.25, 0, 0, 0, 0, sh, sh);
+    }
+    return { root, interactions, setState: stateFn, dispose: () => tr.dispose(root) };
+  }
+  function createAvatar(THREE, look, quality) {
+    const sh = (quality || 'medium') !== 'low', tr = makeTracker(), root = new THREE.Group();
+    const mSkin = mkMat(THREE, tr, 0xc8926d, 0.62), mHair = mkMat(THREE, tr, 0x261a14, 0.78), mShirt = mkMat(THREE, tr, 0x2f5f73, 0.8);
+    const mPants = mkMat(THREE, tr, 0x353b42, 0.86), mShoe = mkMat(THREE, tr, 0x5c3c24, 0.55), mEye = mkMat(THREE, tr, 0x1a1512, 0.3);
+    const setLook = l => {
+      if (!l) return;
+      if (l.skin !== undefined) mSkin.color.set(l.skin);
+      if (l.hair !== undefined) mHair.color.set(l.hair);
+      if (l.shirt !== undefined) mShirt.color.set(l.shirt);
+    };
+    setLook(look);
+    const body = new THREE.Group(), hips = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group();
+    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y = 0.43;
+    body.add(hips); hips.add(torso); torso.add(head); root.add(body);
+    addMesh(THREE, hips, tr.g(new THREE.BoxGeometry(0.26, 0.14, 0.17)), mPants, 0, 0.03, 0, 0, 0, 0, sh, sh);
+    addMesh(THREE, torso, tr.g(new THREE.BoxGeometry(0.30, 0.38, 0.18)), mShirt, 0, 0.19, 0, 0, 0, 0, sh, sh);
+    addMesh(THREE, head, tr.g(new THREE.CylinderGeometry(0.052, 0.06, 0.1, 8)), mSkin, 0, 0.03, 0, 0, 0, 0, sh, sh);
+    const skull = addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.118, 12, 10)), mSkin, 0, 0.16, 0, 0, 0, 0, sh, sh); skull.scale.set(0.95, 1.06, 0.98);
+    addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.124, 12, 9)), mHair, 0, 0.19, -0.02, 0, 0, 0, sh, false);
+    addMesh(THREE, head, tr.g(new THREE.BoxGeometry(0.19, 0.06, 0.08)), mHair, 0, 0.275, 0.03, 0.15, 0, 0, false, false);
+    [-1, 1].forEach(s => addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.013, 6, 5)), mEye, s * 0.042, 0.17, 0.106, 0, 0, 0, false, false));
+    addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.015, 6, 5)), mSkin, 0, 0.145, 0.115, 0, 0, 0, false, false);
+    const mkLeg = side => {
+      const th = new THREE.Group(), kn = new THREE.Group();
+      th.position.set(side * 0.092, 0, 0); kn.position.y = -0.38; hips.add(th); th.add(kn);
+      addMesh(THREE, th, tr.g(new THREE.CylinderGeometry(0.064, 0.055, 0.38, 8)), mPants, 0, -0.19, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, kn, tr.g(new THREE.CylinderGeometry(0.052, 0.044, 0.41, 8)), mPants, 0, -0.205, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, kn, tr.g(new THREE.BoxGeometry(0.092, 0.09, 0.21)), mShoe, 0, -0.455, 0.045, 0, 0, 0, sh, sh);
+      return { th, kn };
+    };
+    const mkArm = side => {
+      const ar = new THREE.Group(), fo = new THREE.Group();
+      ar.position.set(side * 0.202, 0.33, 0); fo.position.y = -0.25; torso.add(ar); ar.add(fo);
+      addMesh(THREE, ar, tr.g(new THREE.CylinderGeometry(0.046, 0.041, 0.25, 8)), mShirt, 0, -0.125, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, fo, tr.g(new THREE.CylinderGeometry(0.039, 0.033, 0.23, 8)), mSkin, 0, -0.115, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, fo, tr.g(new THREE.SphereGeometry(0.036, 7, 5)), mSkin, 0, -0.24, 0, 0, 0, 0, false, false);
+      return { ar, fo };
+    };
+    const L = mkLeg(-1), R = mkLeg(1), aL = mkArm(-1), aR = mkArm(1);
+    const cup = addMesh(THREE, aR.fo, tr.g(new THREE.CylinderGeometry(0.025, 0.02, 0.055, 8)), mkMat(THREE, tr, PAL.tea, 0.2), 0, -0.25, 0.04, 1.4, 0, 0, false, false);
+    const book = new THREE.Group(); book.position.set(-0.08, -0.23, 0.1);
+    addMesh(THREE, book, tr.g(new THREE.BoxGeometry(0.18, 0.024, 0.22)), mkMat(THREE, tr, PAL.terracotta, 0.8), 0, 0, 0, 0.35, 0, 0, sh, false);
+    addMesh(THREE, book, tr.g(new THREE.BoxGeometry(0.16, 0.016, 0.2)), mkMat(THREE, tr, PAL.cream, 0.9), 0, 0.012, 0, 0.35, 0, 0, false, false);
+    aR.fo.add(book); cup.visible = false; book.visible = false;
+    let prevKey = '', pTime = 0;
+    const damp = (obj, prop, target, a) => { obj[prop] = mix(obj[prop], target, a); };
+    function animate(st, dt) {
+      const s = st || {}, pose = s.pose || 'idle', phase = s.phase || 'loop', spd = s.speed === undefined ? 1 : s.speed, t = s.time || 0;
+      const key = pose + '|' + phase;
+      if (key !== prevKey) { prevKey = key; pTime = 0; }
+      pTime += Math.max(0, dt || 0);
+      const pw = phase === 'enter' ? (dt > 0 ? Math.min(1, pTime / 0.35) : 0.72) : phase === 'exit' ? (dt > 0 ? Math.max(0, 1 - pTime / 0.35) : 0.28) : 1;
+      const a = dt > 0 ? Math.min(1, dt * 12) : 1;
+      const br = Math.sin(t * 2.1) * 0.014, wp = t * (4.2 + spd * 2.8), sw = clamp(spd, 0.35, 1.8) * 0.45;
+      let by = 0, bz = 0, brx = 0, trx = br, trY = 0, hrx = 0;
+      let ltx = 0, lkx = 0, rtx = 0, rkx = 0, lax = 0, lfx = -0.1, rax = 0, rfx = -0.1;
+      if (pose === 'walk') {
+        by = Math.abs(Math.sin(wp)) * 0.032; ltx = Math.sin(wp) * sw; rtx = -ltx;
+        lkx = Math.max(0, -Math.cos(wp)) * 0.55; rkx = Math.max(0, Math.cos(wp)) * 0.55;
+        lax = -ltx * 0.8; rax = ltx * 0.8; lfx = -0.35; rfx = -0.35; trY = Math.sin(wp) * 0.08;
+      } else if (pose === 'sit') {
+        by = -0.81 * pw; trx = -0.08 * pw;
+        ltx = -1.55 * pw; rtx = -1.55 * pw; lkx = 1.55 * pw; rkx = 1.55 * pw;
+        lax = -0.5 * pw; rax = -0.5 * pw; lfx = -0.8 * pw; rfx = -0.8 * pw;
+      } else if (pose === 'rest') {
+        by = 0.125 * pw; bz = 0.78 * pw; brx = (-Math.PI / 2) * pw;
+        lax = -0.25 * pw; rax = -0.15 * pw; lfx = -0.3 * pw; rfx = -0.5 * pw; trx = br * 0.6;
+      } else if (pose === 'read') {
+        hrx = 0.32 * pw; lax = -0.75 * pw; rax = -0.75 * pw; lfx = -1.05 * pw; rfx = -1.05 * pw;
+      } else if (pose === 'tea') {
+        const sip = (Math.sin(t * 1.4) * 0.5 + 0.5) * pw;
+        trx = 0.06 * pw; rax = -(0.65 + sip * 0.45) * pw; rfx = -(1.1 + sip * 0.65) * pw; lax = -0.25 * pw; lfx = -0.5 * pw;
+      } else if (pose === 'interact') {
+        trx = 0.1 * pw; rax = -1.2 * pw; rfx = -0.35 * pw;
+      } else { lax = br * 2; rax = -br * 2; }
+      cup.visible = pose === 'tea'; book.visible = pose === 'read';
+      damp(body.position, 'y', by, a); damp(body.position, 'z', bz, a); damp(body.rotation, 'x', brx, a);
+      damp(torso.rotation, 'x', trx, a); damp(torso.rotation, 'y', trY, a); damp(head.rotation, 'x', hrx, a);
+      damp(L.th.rotation, 'x', ltx, a); damp(L.kn.rotation, 'x', lkx, a); damp(R.th.rotation, 'x', rtx, a); damp(R.kn.rotation, 'x', rkx, a);
+      damp(aL.ar.rotation, 'x', lax, a); damp(aL.fo.rotation, 'x', lfx, a); damp(aR.ar.rotation, 'x', rax, a); damp(aR.fo.rotation, 'x', rfx, a);
+    }
+    return { root, setLook, animate, dispose: () => tr.dispose(root) };
+  }
+  global.NileHomeArt = { createWorld, createItem, createAvatar };
+})(typeof window !== 'undefined' ? window : globalThis);
