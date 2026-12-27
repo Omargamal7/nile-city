@@ -4,23 +4,29 @@
   "title": "Clauses and sentence building",
   "label": "Paper 1 · Clauses and sentence building",
   "source": "Grammar and Sentence Structure booklet · p. 3, PDF page 7; Parts of Speech and Compound Sentences sheet, school model answers · p. 1, PDF page 1; Parts of Speech and Compound Sentences sheet, school model answers · p. 2, PDF page 2 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf; R04-parts-of-speech-compound-answers.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 4, PDF page 8; Grammar booklet, school model answers (all first term) · p. 4, PDF page 8 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 5, PDF page 9; Grammar booklet, school model answers (all first term) · p. 5, PDF page 9 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 6, PDF page 10 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 9, PDF page 13 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-sentence-lab",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "join",
+        "title": "Join thoughts",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Thought 1",
+          "Thought 2"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "Clause 1",
+          "and",
+          "Clause 2"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "Let's explore clauses and sentence building. Which approach would you like?",
       "choices": {
@@ -28,192 +34,659 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-sentence-lab"
     },
     {
       "name": "show1",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "join",
+        "title": "Compound sentence",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Cake baked",
+          "Tasted bad"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "I baked",
+          ", but",
+          "it tasted bad"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "A compound sentence joins two simple sentences with a comma and a coordinating conjunction, or with a semicolon.; The coordinating conjunctions are FANBOYS: for, and, nor, but, or, yet, so.; A semicolon (;) joins two parts with no conjunction. The second part gives more details about the first."
+      "say": "A compound sentence joins two simple sentences with a comma and a coordinating conjunction, or with a semicolon.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b2",
+      "set": {
+        "kind": "examples",
+        "title": "FANBOYS",
+        "before": [],
+        "after": [],
+        "examples": [
+          [
+            "add",
+            "and"
+          ],
+          [
+            "contrast",
+            "but"
+          ],
+          [
+            "result",
+            "so"
+          ]
+        ],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
+      },
+      "do": "show",
+      "say": "The coordinating conjunctions are FANBOYS: for, and, nor, but, or, yet, so.",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b3",
+      "set": {
+        "kind": "join",
+        "title": "Semicolon joins",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Car fixed",
+          "It failed"
+        ],
+        "after": [
+          "Car fixed",
+          ";",
+          "It failed"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A semicolon (;) joins two parts with no conjunction. The second part gives more details about the first.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "join",
+        "title": "Two complete ideas",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Cake baked",
+          "Tasted bad"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "I baked",
+          ", but",
+          "it tasted bad"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: I baked a cake, but it tasted horrible. I fixed the car; it wasn't working properly.; School answers: The phone was ringing, but nobody answered it. The floors are wet, so we walked carefully. The store closed early; we went home."
+      "say": "From the booklet: I baked a cake, but it tasted horrible. I fixed the car; it wasn't working properly.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b2",
+      "set": {
+        "kind": "join",
+        "title": "School examples",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Store closed",
+          "We went home"
+        ],
+        "after": [
+          "Store closed",
+          ";",
+          "We went home"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "School answers: The phone was ringing, but nobody answered it. The floors are wet, so we walked carefully. The store closed early; we went home.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show3",
       "set": {
-        "mode": "chain",
+        "kind": "join",
+        "title": "What is a clause?",
+        "rows": [],
         "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+          "A clause"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "before": [
+          "Subject",
+          "Verb"
+        ],
+        "after": [
+          "Who?",
+          "Does what?"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "A clause is a group of words with a subject and a verb.; An independent clause is a complete thought. It can be a sentence.; A dependent clause is not a complete thought. It cannot stand alone.; A subordinating conjunction joins them: after, although, as, because, until, when, while.; A complex sentence is one independent clause and one or more dependent clauses."
+      "say": "A clause is a group of words with a subject and a verb.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b2",
+      "set": {
+        "kind": "join",
+        "title": "Independent clause",
+        "rows": [],
+        "labels": [
+          "Can stand alone"
+        ],
+        "before": [
+          "He woke",
+          "He left"
+        ],
+        "after": [
+          "Complete",
+          "thought"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "An independent clause is a complete thought. It can be a sentence.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b3",
+      "set": {
+        "kind": "join",
+        "title": "Dependent clause",
+        "rows": [],
+        "labels": [
+          "Not complete"
+        ],
+        "before": [
+          "When he woke"
+        ],
+        "after": [
+          "Needs",
+          "another clause"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A dependent clause is not a complete thought. It cannot stand alone.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b4",
+      "set": {
+        "kind": "join",
+        "title": "Complex sentence",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "When he woke",
+          "He left"
+        ],
+        "after": [
+          "When he woke",
+          ",",
+          "he left"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A subordinating conjunction joins them: after, although, as, because, until, when, while. A complex sentence is one independent clause and one or more dependent clauses.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show4",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "join",
+        "title": "Two clause jobs",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "When he woke",
+          "He got dressed"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "Dependent",
+          ",",
+          "Independent"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: When he woke up, he got dressed and went to the office.; Dependent clause: when he woke up. Independent clause: he got dressed and went to the office."
+      "say": "From the booklet: When he woke up, he got dressed and went to the office.; Dependent clause: when he woke up. Independent clause: he got dressed and went to the office.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show5",
       "set": {
-        "mode": "chain",
+        "kind": "repair",
+        "title": "Run-on sentence",
+        "rows": [],
         "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+          "Separate them"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "before": [
+          "Rain stopped",
+          "Children played"
+        ],
+        "after": [
+          "Rain stopped",
+          ".",
+          "Children played"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "A run-on sentence joins two independent clauses with no punctuation and no conjunction.; A comma splice joins two independent clauses with only a comma.; To fix it: add a conjunction after the comma, or use a period and make two sentences."
+      "say": "A run-on sentence joins two independent clauses with no punctuation and no conjunction.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b2",
+      "set": {
+        "kind": "repair",
+        "title": "Comma splice",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Rain stopped",
+          ", children played"
+        ],
+        "after": [
+          "Rain stopped",
+          ", so",
+          "children played"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A comma splice joins two independent clauses with only a comma.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b3",
+      "set": {
+        "kind": "repair",
+        "title": "Repair a sentence",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Rain stopped",
+          "Children played"
+        ],
+        "after": [
+          "Rain stopped",
+          ", so",
+          "children played"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "To fix it: add a conjunction after the comma, or use a period and make two sentences.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show6",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "repair",
+        "title": "Period repairs",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Blue jay",
+          "Crow family"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "North America",
+          ".",
+          "It is…"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
       },
       "do": "show",
-      "say": "Booklet: The blue jay is one of the many birds native to North America it is a member of the crow family. Fixed: ...North America. It is a member of the crow family.; School answer: The rain stopped, the children went outside to play. becomes The rain stopped, so the children went outside to play."
+      "say": "Booklet: The blue jay is one of the many birds native to North America it is a member of the crow family. Fixed: ...North America. It is a member of the crow family.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show6b2",
+      "set": {
+        "kind": "repair",
+        "title": "Conjunction repairs",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Rain stopped",
+          "Children played"
+        ],
+        "after": [
+          "Rain stopped",
+          ", so",
+          "children played"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "School answer: The rain stopped, the children went outside to play. becomes The rain stopped, so the children went outside to play.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show7",
       "set": {
-        "mode": "chain",
+        "kind": "join",
+        "title": "Compound-complex",
+        "rows": [],
         "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+          "Three clauses"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "before": [
+          "Dep. clause",
+          "Main 1",
+          "Main 2"
+        ],
+        "after": [
+          "1 Dependent",
+          "2 Independent"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "A compound-complex sentence has two or more independent clauses and one or more dependent clauses."
+      "say": "A compound-complex sentence has two or more independent clauses and one or more dependent clauses.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show8",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "join",
+        "title": "Three clause roles",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Although raining",
+          "Went outside",
+          "Played soccer"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "1 Dependent",
+          "2 Independent"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: Although it was raining, we went outside, and we played soccer.; Dependent clause: Although it was raining; Independent clause 1: we went outside; Independent clause 2: we played soccer"
+      "say": "From the booklet: Although it was raining, we went outside, and we played soccer.; Dependent clause: Although it was raining; Independent clause 1: we went outside; Independent clause 2: we played soccer",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show9",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "join",
+        "title": "Vary the beginning",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Subject first",
+          "Action"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "New opening",
+          ",",
+          "main clause"
+        ],
+        "icons": [],
+        "focus": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "To vary sentence beginnings means to start sentences in different ways, not always with the subject.; You can start with an adverbial phrase, an adjective phrase, a prepositional phrase or a gerund phrase. This makes writing flow better."
+      "say": "To vary sentence beginnings means to start sentences in different ways, not always with the subject.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show9b2",
+      "set": {
+        "kind": "join",
+        "title": "Phrase openings",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Adverbial",
+          "Adjective",
+          "Preposition"
+        ],
+        "after": [
+          "Phrase",
+          ",",
+          "main clause"
+        ],
+        "icons": [],
+        "focus": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "You can start with an adverbial phrase, an adjective phrase, a prepositional phrase or a gerund phrase. This makes writing flow better.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show10",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Clause 1",
-          "Connector",
-          "Clause 2",
-          "Punctuation"
+        "kind": "join",
+        "title": "Adverbial opening",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Without hesitation",
+          "Firefighter"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "Opening",
+          ",",
+          "main clause"
+        ],
+        "icons": [],
+        "focus": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet:; Adverbial phrase: Without hesitation, the firefighter entered the building.; Adjective phrase: Exhausted after the marathon, Maya collapsed into the sofa.; Prepositional phrase: At the edge of the forest, a cabin stood quietly."
+      "say": "From the booklet: Adverbial phrase: Without hesitation, the firefighter entered the building.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show10b2",
+      "set": {
+        "kind": "join",
+        "title": "Adjective opening",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Exhausted",
+          "Maya collapsed"
+        ],
+        "after": [
+          "Opening",
+          ",",
+          "main clause"
+        ],
+        "icons": [],
+        "focus": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Adjective phrase: Exhausted after the marathon, Maya collapsed into the sofa.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show10b3",
+      "set": {
+        "kind": "join",
+        "title": "Preposition opening",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "At the forest edge",
+          "Cabin stood"
+        ],
+        "after": [
+          "Opening",
+          ",",
+          "main clause"
+        ],
+        "icons": [],
+        "focus": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Prepositional phrase: At the edge of the forest, a cabin stood quietly.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "join",
+        "title": "Choose a connector",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Thought 1",
+          "Thought 2"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "Thought 1",
+          "yet",
+          "Thought 2"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": "practice"
       },
       "ask": "Which word is a coordinating conjunction (FANBOYS)?",
       "choices": {
@@ -227,22 +700,29 @@
       "then": {
         "do": "show",
         "say": "FANBOYS: for, and, nor, but, or, yet, so. The others are subordinating conjunctions (book rule)."
-      }
+      },
+      "scene": "english-sentence-lab"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "join",
+        "title": "Complete the sentence",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Family goes",
+          "…"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Clauses and sentence building"
+        "after": [
+          "Independent",
+          "when",
+          "dependent"
+        ],
+        "icons": [],
+        "focus": 1,
+        "variant": "practice"
       },
       "ask": "Which ending makes a complex sentence? \"My family goes to the community theater ...\"",
       "choices": {
@@ -255,7 +735,8 @@
       "then": {
         "do": "show",
         "say": "It is a clause with a subject and a verb. School answer: b."
-      }
+      },
+      "scene": "english-sentence-lab"
     }
   ],
   "later": {
