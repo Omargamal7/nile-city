@@ -3,7 +3,10 @@
 // He is never paid for guessing fast in games, for game help, or for the same game question twice on one day,
 // and nothing he has can be lost.
 const clubBank=(()=>{
- const pay={first:5,fixed:3,recall:10},cap=150,quick=1200          // coins; the most for one day from single answers; an answer faster than this pays nothing
+ const rewardRate=20,reward=n=>n*rewardRate
+ // Daily allowance is stored in the same base units as older offline builds.
+ // The spendable award is multiplied only at payout: 150 units = 3,000 new coins.
+ const pay={first:5,fixed:3,recall:10},cap=150,quick=1200          // an answer faster than this pays nothing
  const listeners=new Set()
  const bank=()=>{
   const s=shelf(),b=s.house??={}
@@ -14,7 +17,7 @@ const clubBank=(()=>{
  }
  const tell=what=>{saveClub();for(const f of listeners)f(what)}
  const things=()=>[...(typeof clubThings==='undefined'?[]:clubThings),...(typeof NileHomeCatalog==='undefined'?[]:Object.values(NileHomeCatalog).map(t=>({id:t.id,name:t.label,kind:'home',room:'home',price:t.price}))) ]
- const missions=()=>typeof clubMissions==='undefined'?[]:clubMissions
+ const missions=()=>typeof clubMissions==='undefined'?[]:clubMissions.map(m=>({...m,give:{...m.give,...(m.give?.coins?{coins:reward(m.give.coins)}:{})}}))
  const fits=(m,game)=>m.game==='*'||[].concat(m.game).includes(game)
  // How far a mission is. A daily one starts again every day; the others keep their count.
  const state=m=>{const b=bank(),s=b.m[m.id]??={n:0};if(m.daily&&s.date!==today())b.m[m.id]={n:0,date:today()};return b.m[m.id]}
@@ -33,7 +36,7 @@ const clubBank=(()=>{
    if(fair&&!again){
     if(q.right&&q.right<today()){why='recall';q.right=today()}
     else if(!q.right){why=q.miss?'fixed':'first';q.right=today()}
-    if(why){coins=Math.min(pay[why],Math.max(0,cap-b.day.coins));b.day.coins+=coins;b.coins+=coins;b.day.q[k]=1}
+    if(why){const units=Math.min(pay[why],Math.max(0,cap-b.day.coins));b.day.coins+=units;coins=reward(units);b.coins+=coins;b.day.q[k]=1}
    }
    if(!right)q.miss=today()
    for(const m of missions()){
@@ -51,12 +54,13 @@ const clubBank=(()=>{
   // One-time explanation reward flags share the same save envelope as coins.
   // This mutates, but deliberately does not save: the caller commits the route
   // trail and the award together in its ordinary lesson save.
+  lessonRewardAmount(milestone){return milestone==='half'?reward(5):milestone==='finish'?reward(10):0},
   lessonAwardState(id){const b=bank(),k=openPack.id+'/'+id;return {...(b.lessonAwards?.[k]||{})}},
   lessonAward(id,milestone){
    if(!/^[A-Za-z0-9_-]{1,80}$/.test(id)||!['half','finish'].includes(milestone))return 0
    const b=bank(),k=openPack.id+'/'+id,awards=b.lessonAwards??={},a=awards[k]??={}
    if(a[milestone]||(milestone==='finish'&&!a.half))return 0
-   const coins=milestone==='half'?5:10
+   const coins=me.lessonRewardAmount(milestone)
    a[milestone]=true;b.coins+=coins
    return coins
   },

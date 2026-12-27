@@ -69,7 +69,7 @@ with sync_playwright() as pw:
 
     # 3. Check houseToast non-blocking & auto-dismiss
     toast_check = page.evaluate("""() => {
-      houseToast({ event: 'answer', coins: 5, row: 2 });
+      houseToast({ event: 'answer', coins: 100, row: 2 });
       const el = document.getElementById('houseToast');
       const cs = el ? getComputedStyle(el) : null;
       return { on: el?.classList.contains('on'), pe: cs?.pointerEvents, text: el?.textContent || '' };
@@ -91,7 +91,7 @@ with sync_playwright() as pw:
     if w in (360, 1024):
       page.evaluate("houseOpen('home')")
       res = page.evaluate("""() => {
-        // Day 1 earnings (hits 150 coin daily cap) + claim missions (pen-row-3 awards match-ball!)
+        // Day 1 earnings (hits 3000 coin daily cap) + claim missions (pen-row-3 awards match-ball!)
         for (let i = 1; i <= 30; i++) clubBank.answer({ game: 'penalty-shootout', id: 'q' + i, right: true, ms: 2000 });
         const coinsDay1 = clubBank.coins;
         const c1 = clubBank.claim('any-row-2');
@@ -111,6 +111,8 @@ with sync_playwright() as pw:
         const roomOk = clubBank.set('pitch:1', 'match-ball');
         return { coinsDay1, coinsDay2, c1, c2, c3, buyGrass, buyLotus, buyDuck, buyCat, buyKit, buyBallAgain, wearOk, roomOk };
       }""")
+      if res['coinsDay1'] != 3000 or res['coinsDay2'] != 6500:
+        note(size_name, f'scaled game and mission rewards wrong: {res}')
       if not (res['c1'] is True and res['c2'] is False and res['c3'] is True and res['buyBallAgain'] is False):
         note(size_name, f'mission claim / once check failed: {res}')
       if not all(res[k] for k in ('buyGrass', 'buyLotus', 'buyDuck', 'buyCat', 'buyKit', 'wearOk', 'roomOk')):
