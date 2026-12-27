@@ -134,22 +134,22 @@
     }
   ],
   "later": {
-    "ask": "Which expands to 40+56?",
+    "ask": "Which expression factors 42+70 using the greatest common factor?",
     "answer": [
       [
-        "8(5+7)",
-        "8 × 5 = 40 and 8 × 7 = 56. Multiply both terms."
+        "14(3+5)",
+        "GCF(42,70)=14. Since 42=14×3 and 70=14×5, 42+70=14(3+5)."
       ]
     ],
-    "source": "Our own question based on HW required pp5,8,10; CW p12; M weeks1–2.",
+    "source": "Our own question based on HW required pp5,8,10; CW p12; M weeks1–2. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "4(10+12)",
-      "o1": "8(4+7)",
-      "o2": "8(5+7)",
-      "o3": "7(5+8)"
+      "a": "7(6+10)",
+      "b": "14(3+5)",
+      "c": "14(2+5)",
+      "d": "28(3+5)"
     },
-    "right": "o2",
-    "say": "Which expands to 40+56?"
+    "right": "b",
+    "say": "Which expression factors 42+70 using the greatest common factor?"
   },
   "games": [
     {

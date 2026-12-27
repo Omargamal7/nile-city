@@ -1,0 +1,898 @@
+{
+  "base": "b78c6d5773bae432aeb3898c50881b2a496bead9",
+  "note": "Exact source strings compiled from changed lessons. Preserve filename keys. For spoken math, expand symbols naturally without changing displayed source. No audio generated here.",
+  "items": [
+    {
+      "key": "g6sc01Later",
+      "filename": "en-pilot-g6sc01Later.mp3",
+      "lesson": "g6sc01",
+      "path": "midterm/packs/g6t1/lessons/g6sc01-air-keeps-flame/lesson.json",
+      "source_text": "In a virtual flame model, fuel and oxygen are still present, but the model cools below the temperature needed to keep burning. What should happen?",
+      "text_sha256": "a87784b7d270afac6569bd0c6e586525bbaeeb794f6e84f9257d9921a49b4808",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc01LaterA",
+      "filename": "en-pilot-g6sc01LaterA.mp3",
+      "lesson": "g6sc01",
+      "path": "midterm/packs/g6t1/lessons/g6sc01-air-keeps-flame/lesson.json",
+      "source_text": "The flame goes out because there is not enough heat",
+      "text_sha256": "6528d9b6567292786277593405b50c3703fc858f626d249135ae374cff6d506e",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc02Later",
+      "filename": "en-pilot-g6sc02Later.mp3",
+      "lesson": "g6sc02",
+      "path": "midterm/packs/g6t1/lessons/g6sc02-role-of-oxygen/lesson.json",
+      "source_text": "A virtual container holds about 500 mL of ordinary air. Using the school approximation that one-fifth of air is oxygen, about how much oxygen is inside?",
+      "text_sha256": "2e763d30a00e59570a6ea7aa34da320a11389c7b0be616b7ffcceeb26ee2c09d",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc02LaterA",
+      "filename": "en-pilot-g6sc02LaterA.mp3",
+      "lesson": "g6sc02",
+      "path": "midterm/packs/g6t1/lessons/g6sc02-role-of-oxygen/lesson.json",
+      "source_text": "100 mL",
+      "text_sha256": "b49da2a4d19aadf2d9db442b7a7888b424bfe991a78b4c65c3444470f9411c7d",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc03Later",
+      "filename": "en-pilot-g6sc03Later.mp3",
+      "lesson": "g6sc03",
+      "path": "midterm/packs/g6t1/lessons/g6sc03-air-after-burning/lesson.json",
+      "source_text": "Two model lights give the same light output: one uses a solar panel in sunlight and the other uses a simulated gas-burning generator. Which uses oxygen in combustion while it operates?",
+      "text_sha256": "c5ade1f3fc8f715d2d1c1cc3c4018834c8176648959f99ef72c96bf42f42992d",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc03LaterA",
+      "filename": "en-pilot-g6sc03LaterA.mp3",
+      "lesson": "g6sc03",
+      "path": "midterm/packs/g6t1/lessons/g6sc03-air-after-burning/lesson.json",
+      "source_text": "The gas-burning generator only",
+      "text_sha256": "ce00ab0f9ffcdba310809e7b5ec7176fd1f6ccec3f3a28ec60cc95e607aee673",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc04Later",
+      "filename": "en-pilot-g6sc04Later.mp3",
+      "lesson": "g6sc04",
+      "path": "midterm/packs/g6t1/lessons/g6sc04-air-changes-breathe/lesson.json",
+      "source_text": "During a run, working muscles produce carbon dioxide. What path lets this carbon dioxide leave the body?",
+      "text_sha256": "ac370833fc183848726a80bb78cb01d990110cc98d95b45d528f2ad6e4831f68",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc04LaterA",
+      "filename": "en-pilot-g6sc04LaterA.mp3",
+      "lesson": "g6sc04",
+      "path": "midterm/packs/g6t1/lessons/g6sc04-air-changes-breathe/lesson.json",
+      "source_text": "Blood carries it to the lungs, then it is breathed out",
+      "text_sha256": "5d472f97dba7490314f0c83f616e7b2686fa54b476efa005b51485a13dc96b67",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc05Later",
+      "filename": "en-pilot-g6sc05Later.mp3",
+      "lesson": "g6sc05",
+      "path": "midterm/packs/g6t1/lessons/g6sc05-lungs-gases-swap/lesson.json",
+      "source_text": "In a virtual breathing model, the diaphragm contracts downward and the chest has more space. What happens next?",
+      "text_sha256": "5117c352cefaee6ef45354ff27e29a33d729a2b94c7c13e2f86f0dc3d94ec6c0",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc05LaterA",
+      "filename": "en-pilot-g6sc05LaterA.mp3",
+      "lesson": "g6sc05",
+      "path": "midterm/packs/g6t1/lessons/g6sc05-lungs-gases-swap/lesson.json",
+      "source_text": "Air flows into the lungs",
+      "text_sha256": "5a4a9c5bafb6b0e85777bf11a0b84accf847d2da5fbfef83c43a6b325bfc473d",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc06Later",
+      "filename": "en-pilot-g6sc06Later.mp3",
+      "lesson": "g6sc06",
+      "path": "midterm/packs/g6t1/lessons/g6sc06-follow-food/lesson.json",
+      "source_text": "In a digestion model, the large intestine recovers less water than usual while the earlier stages still work. What is likely to happen to the remaining material?",
+      "text_sha256": "88d9098b6d3f8c5758427f0d8f6cf60b1eef43c3c659cd9803a1fdb0804abd68",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc06LaterA",
+      "filename": "en-pilot-g6sc06LaterA.mp3",
+      "lesson": "g6sc06",
+      "path": "midterm/packs/g6t1/lessons/g6sc06-follow-food/lesson.json",
+      "source_text": "It becomes wetter",
+      "text_sha256": "ba833cd2e86c5692f2e8d4e8ac1ab0ea147d2455fee1ccbf0fb553652f19d89e",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc07Later",
+      "filename": "en-pilot-g6sc07Later.mp3",
+      "lesson": "g6sc07",
+      "path": "midterm/packs/g6t1/lessons/g6sc07-saliva-changes-starch/lesson.json",
+      "source_text": "In a virtual test, equal starch samples are treated with active saliva or plain water. Before iodine is added, which is likely to have more starch remaining?",
+      "text_sha256": "18a7091bd09e4967ba8d0b78dc95a7ec78b0da5548028cc3484d5271a61042dc",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc07LaterA",
+      "filename": "en-pilot-g6sc07LaterA.mp3",
+      "lesson": "g6sc07",
+      "path": "midterm/packs/g6t1/lessons/g6sc07-saliva-changes-starch/lesson.json",
+      "source_text": "The plain-water sample",
+      "text_sha256": "c789b8647a88e8330cbb998cbf1e96614e08a7e5196132b0bf89ee4342dec5a4",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc08Later",
+      "filename": "en-pilot-g6sc08Later.mp3",
+      "lesson": "g6sc08",
+      "path": "midterm/packs/g6t1/lessons/g6sc08-absorption-liver/lesson.json",
+      "source_text": "A virtual digestion model shows a big fat droplet entering the small intestine. What would bile do to that droplet?",
+      "text_sha256": "f2dbfb2dfa72a00fe239d14040ece850aff9a301a751e538fce75f624f2e4d46",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc08LaterA",
+      "filename": "en-pilot-g6sc08LaterA.mp3",
+      "lesson": "g6sc08",
+      "path": "midterm/packs/g6t1/lessons/g6sc08-absorption-liver/lesson.json",
+      "source_text": "Separate it into many tiny droplets",
+      "text_sha256": "e3ae5043d35a9cca3a679bed1275aa3d544c309b4922a84c79a0fae8eb5db6b3",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc09Later",
+      "filename": "en-pilot-g6sc09Later.mp3",
+      "lesson": "g6sc09",
+      "path": "midterm/packs/g6t1/lessons/g6sc09-heart-blood-journeys/lesson.json",
+      "source_text": "An oxygen-poor blood cell has reached the right ventricle. Which organ should it reach next before returning to the left side of the heart?",
+      "text_sha256": "e089685a34d56891064b29f05a0b8dbd6ae321154dc2f748f15c95fd35c8ba07",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc09LaterA",
+      "filename": "en-pilot-g6sc09LaterA.mp3",
+      "lesson": "g6sc09",
+      "path": "midterm/packs/g6t1/lessons/g6sc09-heart-blood-journeys/lesson.json",
+      "source_text": "The lungs",
+      "text_sha256": "2c27cb0b7e4d44125d1037a8d5dd1d529627da12dcc4e75ea54fc73485cb5560",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc10Later",
+      "filename": "en-pilot-g6sc10Later.mp3",
+      "lesson": "g6sc10",
+      "path": "midterm/packs/g6t1/lessons/g6sc10-kidneys-filter-blood/lesson.json",
+      "source_text": "In a virtual urinary-system model, urine has just left a kidney. Which route takes it out of the body in the correct order?",
+      "text_sha256": "de3ac96be65506fdb3031092113c265f2af294d7da9c7661f531721eb187727e",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc10LaterA",
+      "filename": "en-pilot-g6sc10LaterA.mp3",
+      "lesson": "g6sc10",
+      "path": "midterm/packs/g6t1/lessons/g6sc10-kidneys-filter-blood/lesson.json",
+      "source_text": "Ureter, bladder, urethra",
+      "text_sha256": "502946eb531aa08aa6693af3fdaa30b5a4cbb8bdc037c6afcce971267e6209c5",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc11Later",
+      "filename": "en-pilot-g6sc11Later.mp3",
+      "lesson": "g6sc11",
+      "path": "midterm/packs/g6t1/lessons/g6sc11-organs-work-together/lesson.json",
+      "source_text": "In an organ-system model, digestion and breathing work, but blood cannot be pumped to a leg muscle. Why will the muscle lack needed supplies?",
+      "text_sha256": "2bddfda97d3cc6645907fdb2e835efc57e77100b0f1ce36f08c868781b4c345c",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc11LaterA",
+      "filename": "en-pilot-g6sc11LaterA.mp3",
+      "lesson": "g6sc11",
+      "path": "midterm/packs/g6t1/lessons/g6sc11-organs-work-together/lesson.json",
+      "source_text": "The muscle cannot receive enough nutrients and oxygen through blood",
+      "text_sha256": "534b54dcfb08d131cd1fa6510f0e9c4fcbabc7809b2c624d84f9e4fb4fece9a1",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc12Later",
+      "filename": "en-pilot-g6sc12Later.mp3",
+      "lesson": "g6sc12",
+      "path": "midterm/packs/g6t1/lessons/g6sc12-sunlight-starch/lesson.json",
+      "source_text": "In a virtual leaf investigation, two parts of the same leaf have the same water and air supply, but only one receives light. Why use parts of one leaf?",
+      "text_sha256": "222b23d3f8b4149b60f3861df451c1223497e37ed78eb08f9153206fe2d23bd7",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc12LaterA",
+      "filename": "en-pilot-g6sc12LaterA.mp3",
+      "lesson": "g6sc12",
+      "path": "midterm/packs/g6t1/lessons/g6sc12-sunlight-starch/lesson.json",
+      "source_text": "To keep other conditions similar and compare the effect of light",
+      "text_sha256": "48c25779ad36700aa6ac798597923ec8f2181f824e5ca0786c45ab4be2ca3021",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc13Later",
+      "filename": "en-pilot-g6sc13Later.mp3",
+      "lesson": "g6sc13",
+      "path": "midterm/packs/g6t1/lessons/g6sc13-plant-gases/lesson.json",
+      "source_text": "A green plant is in dim light. In a virtual model, its photosynthesis releases less oxygen than its respiration consumes. What happens to the oxygen around it overall?",
+      "text_sha256": "209b666b157362907ecbe5f6324d09a621eeea390f85f260fa05703ad543a175",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc13LaterA",
+      "filename": "en-pilot-g6sc13LaterA.mp3",
+      "lesson": "g6sc13",
+      "path": "midterm/packs/g6t1/lessons/g6sc13-plant-gases/lesson.json",
+      "source_text": "It decreases",
+      "text_sha256": "757701e49f051c90f32cb9cd3e7158ffeafa3ff838409f6a465da462d311cd12",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc14Later",
+      "filename": "en-pilot-g6sc14Later.mp3",
+      "lesson": "g6sc14",
+      "path": "midterm/packs/g6t1/lessons/g6sc14-transpiration/lesson.json",
+      "source_text": "Two identical virtual plants have the same water supply, but one closes most of its stomata. Compared with the plant whose stomata stay open, what happens to water-vapour loss?",
+      "text_sha256": "7dd9c74b1c0fcce8e4965ca7f11f1a4302bf218f21671e047b31865f97152762",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc14LaterA",
+      "filename": "en-pilot-g6sc14LaterA.mp3",
+      "lesson": "g6sc14",
+      "path": "midterm/packs/g6t1/lessons/g6sc14-transpiration/lesson.json",
+      "source_text": "Less water vapour escapes",
+      "text_sha256": "ef559eafe2bd09b1d122fd2a8061399d48ce5045f969e84a45173a6eb2c76ee4",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc15Later",
+      "filename": "en-pilot-g6sc15Later.mp3",
+      "lesson": "g6sc15",
+      "path": "midterm/packs/g6t1/lessons/g6sc15-path-of-water/lesson.json",
+      "source_text": "In a plant model, the roots are surrounded by water but the xylem in the stem is blocked. What change would you expect in the upper leaves?",
+      "text_sha256": "ae4f1f414bbea5585cbbd45765dabefe7edd591cd2a124bbde62a5f1cfc3def8",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc15LaterA",
+      "filename": "en-pilot-g6sc15LaterA.mp3",
+      "lesson": "g6sc15",
+      "path": "midterm/packs/g6t1/lessons/g6sc15-path-of-water/lesson.json",
+      "source_text": "Less water reaches them",
+      "text_sha256": "0c71f4d0378d9b6bc20efbc46d97ee8b476c3ce8ac76c564bc62cc0fcfe23c18",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc16Later",
+      "filename": "en-pilot-g6sc16Later.mp3",
+      "lesson": "g6sc16",
+      "path": "midterm/packs/g6t1/lessons/g6sc16-food-chain-arrows/lesson.json",
+      "source_text": "In a food chain, grass feeds a rabbit and the rabbit feeds a fox. Which statement explains how energy from the grass can reach the fox?",
+      "text_sha256": "17803a96eca0664b3cd6986505061e9cf89e1d5f9efbbb3f33a918e9f54a2aa8",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc16LaterA",
+      "filename": "en-pilot-g6sc16LaterA.mp3",
+      "lesson": "g6sc16",
+      "path": "midterm/packs/g6t1/lessons/g6sc16-food-chain-arrows/lesson.json",
+      "source_text": "Energy passes from grass to rabbit and then to fox",
+      "text_sha256": "3ca042341ca11eda5e3f336cf29ec80d24b8749dad76aa619256b3a490c50b95",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc17Later",
+      "filename": "en-pilot-g6sc17Later.mp3",
+      "lesson": "g6sc17",
+      "path": "midterm/packs/g6t1/lessons/g6sc17-air-and-water-cycles/lesson.json",
+      "source_text": "A drop of lake water enters the air as water vapour, then forms a tiny liquid cloud droplet. Which two processes happened, in order?",
+      "text_sha256": "b13ba19b5c0230daf4d361be2bde6de6127d2c7bde49033ecc5b6535e06b6f7a",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc17LaterA",
+      "filename": "en-pilot-g6sc17LaterA.mp3",
+      "lesson": "g6sc17",
+      "path": "midterm/packs/g6t1/lessons/g6sc17-air-and-water-cycles/lesson.json",
+      "source_text": "Evaporation, then condensation",
+      "text_sha256": "b92fe8ca3036cf94eca27dad064debea11bd4b6d4a88289fb96cb8bef60d5657",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc18Later",
+      "filename": "en-pilot-g6sc18Later.mp3",
+      "lesson": "g6sc18",
+      "path": "midterm/packs/g6t1/lessons/g6sc18-desert-nile-chains/lesson.json",
+      "source_text": "Imagine this dry-land food chain: a green shrub, a plant-eating beetle and a beetle-eating lizard. Which organism is the primary consumer?",
+      "text_sha256": "f8c59940e7f1beb51eb13265bb5ff2879c8d4198ae0cd9d40cf274716a583afd",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc18LaterA",
+      "filename": "en-pilot-g6sc18LaterA.mp3",
+      "lesson": "g6sc18",
+      "path": "midterm/packs/g6t1/lessons/g6sc18-desert-nile-chains/lesson.json",
+      "source_text": "The beetle",
+      "text_sha256": "04e61c60e266b5612e9ebd49865ab8bbe9e631d52ec7d81e1d0a36bf138da422",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc19Later",
+      "filename": "en-pilot-g6sc19Later.mp3",
+      "lesson": "g6sc19",
+      "path": "midterm/packs/g6t1/lessons/g6sc19-grouping-solutions/lesson.json",
+      "source_text": "A virtual cup contains sugar dissolved in water. Which substance is the solute?",
+      "text_sha256": "d34bf39d50a7a81b3540ca88f245a1b674782376043c02b161854bfdabc52a8a",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc19LaterA",
+      "filename": "en-pilot-g6sc19LaterA.mp3",
+      "lesson": "g6sc19",
+      "path": "midterm/packs/g6t1/lessons/g6sc19-grouping-solutions/lesson.json",
+      "source_text": "The sugar",
+      "text_sha256": "6be9f629a32b457857f48dc80395fa10366435052f7099e9ea465c5a02ce5025",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc20Later",
+      "filename": "en-pilot-g6sc20Later.mp3",
+      "lesson": "g6sc20",
+      "path": "midterm/packs/g6t1/lessons/g6sc20-what-is-dissolved/lesson.json",
+      "source_text": "Two virtual dishes start with clear liquids: pure water and sugar dissolved in water. When the water is removed by evaporation, which dish leaves dissolved material behind?",
+      "text_sha256": "3fdf9df925861f99f51be230e81b01262cdb38f68272c4d5b6aff466503cbe6f",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc20LaterA",
+      "filename": "en-pilot-g6sc20LaterA.mp3",
+      "lesson": "g6sc20",
+      "path": "midterm/packs/g6t1/lessons/g6sc20-what-is-dissolved/lesson.json",
+      "source_text": "The sugar-water dish",
+      "text_sha256": "eb951325797f2dc3513cbbcc8ccaa336a62c2e24c5cd8f62e8b972a14ffca11b",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc21Later",
+      "filename": "en-pilot-g6sc21Later.mp3",
+      "lesson": "g6sc21",
+      "path": "midterm/packs/g6t1/lessons/g6sc21-aqueous-metal-reactions/lesson.json",
+      "source_text": "In a virtual comparison, unknown metal X makes gas bubbles in the displayed acid solution, but unknown metal Y stays unchanged. Which claim does the observation support?",
+      "text_sha256": "4020932d9ac9d03a6554de98b96f98a8effdb2c06d3697b47853a37a592e0165",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc21LaterA",
+      "filename": "en-pilot-g6sc21LaterA.mp3",
+      "lesson": "g6sc21",
+      "path": "midterm/packs/g6t1/lessons/g6sc21-aqueous-metal-reactions/lesson.json",
+      "source_text": "X reacts under these conditions; the observation alone does not identify X",
+      "text_sha256": "b4001e2962b9fb843f0d3529668f324b17339a4e1c40d7ae12290bf589295fc5",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc22Later",
+      "filename": "en-pilot-g6sc22Later.mp3",
+      "lesson": "g6sc22",
+      "path": "midterm/packs/g6t1/lessons/g6sc22-evaporation-residue/lesson.json",
+      "source_text": "Two virtual investigations finish with solid residues. Dish A recovers sugar from its solution; dish B contains a new solid with properties unlike the metal that reacted. Which is better evidence of a chemical change?",
+      "text_sha256": "641fa952f8f00b59f83dccc1d4b875f5268831a8c7092dc1c9b1d4a3cf084a7b",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc22LaterA",
+      "filename": "en-pilot-g6sc22LaterA.mp3",
+      "lesson": "g6sc22",
+      "path": "midterm/packs/g6t1/lessons/g6sc22-evaporation-residue/lesson.json",
+      "source_text": "Dish B, because a substance with different properties formed",
+      "text_sha256": "5eeaaa535b1406eaa80ecd8cb537e28d8e29239ce4b800b78f068b157607954a",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m601Later",
+      "filename": "en-pilot-m601Later.mp3",
+      "lesson": "m601",
+      "path": "midterm/packs/g6t1/lessons/m601-divisibility/lesson.json",
+      "source_text": "A shop needs a bundle count divisible by both 4 and 5. Which count fits?",
+      "text_sha256": "c235a926ca2caff982f1781eb2fc4a6a2764b4a851849236b3647e203c837bef",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m601LaterA",
+      "filename": "en-pilot-m601LaterA.mp3",
+      "lesson": "m601",
+      "path": "midterm/packs/g6t1/lessons/m601-divisibility/lesson.json",
+      "source_text": "80",
+      "text_sha256": "48449a14a4ff7d79bb7a1b6f3d488eba397c36ef25634c111b49baf362511afc",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m602Later",
+      "filename": "en-pilot-m602Later.mp3",
+      "lesson": "m602",
+      "path": "midterm/packs/g6t1/lessons/m602-prime-factors/lesson.json",
+      "source_text": "A player wants to build 60 using only prime factors. Which expression is its prime factorisation?",
+      "text_sha256": "04f9b05e788f3d45c24b0e3a982495bc843939fb6ff412e09a12aa508190370a",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m602LaterA",
+      "filename": "en-pilot-m602LaterA.mp3",
+      "lesson": "m602",
+      "path": "midterm/packs/g6t1/lessons/m602-prime-factors/lesson.json",
+      "source_text": "2×2×3×5",
+      "text_sha256": "613aa194c5f64a508726aff7f57d9ce4cd3055e44c39f6230cf415ef0d47732b",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m603Later",
+      "filename": "en-pilot-m603Later.mp3",
+      "lesson": "m603",
+      "path": "midterm/packs/g6t1/lessons/m603-gcf-lcm/lesson.json",
+      "source_text": "One light flashes every 8 rounds and another every 14 rounds. They flash together now. After how many rounds will they next flash together?",
+      "text_sha256": "5e28af67d8a8d11e1ac61fc850ea08895018b77227491871f408da0295fb394a",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m603LaterA",
+      "filename": "en-pilot-m603LaterA.mp3",
+      "lesson": "m603",
+      "path": "midterm/packs/g6t1/lessons/m603-gcf-lcm/lesson.json",
+      "source_text": "56",
+      "text_sha256": "7688b6ef52555962d008fff894223582c484517cea7da49ee67800adc7fc8866",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m604Later",
+      "filename": "en-pilot-m604Later.mp3",
+      "lesson": "m604",
+      "path": "midterm/packs/g6t1/lessons/m604-factor-sharing/lesson.json",
+      "source_text": "Which expression factors 42+70 using the greatest common factor?",
+      "text_sha256": "25f6806ebae7030eb36235287d6b7efbafcf8582647dc703dc13b21590fc7183",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m604LaterA",
+      "filename": "en-pilot-m604LaterA.mp3",
+      "lesson": "m604",
+      "path": "midterm/packs/g6t1/lessons/m604-factor-sharing/lesson.json",
+      "source_text": "14(3+5)",
+      "text_sha256": "5fba27420b8a169a6dd1540c836255158383d09b23b948375ba9690b27ed278d",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m605Later",
+      "filename": "en-pilot-m605Later.mp3",
+      "lesson": "m605",
+      "path": "midterm/packs/g6t1/lessons/m605-fractions/lesson.json",
+      "source_text": "A walk has two sections: 2 3/4 km and 1 2/3 km. What is the total distance?",
+      "text_sha256": "67ddf77362373944643285120bca0e823765433bc6cd1168c8690b843f01d0a4",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m605LaterA",
+      "filename": "en-pilot-m605LaterA.mp3",
+      "lesson": "m605",
+      "path": "midterm/packs/g6t1/lessons/m605-fractions/lesson.json",
+      "source_text": "4 5/12 km",
+      "text_sha256": "e7f68913c1cdf04ff2d1dea6f60c2a3628723e5e357e8834aa0ff1180e87f54f",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m606Later",
+      "filename": "en-pilot-m606Later.mp3",
+      "lesson": "m606",
+      "path": "midterm/packs/g6t1/lessons/m606-opposites/lesson.json",
+      "source_text": "On a lift display, level −6 is six floors below street level. A second lift is the same distance on the other side of zero. What signed level is it on?",
+      "text_sha256": "5fffae92f49bd01178beb3bda23200e1ae3458546095b592d8334c7d0cd10194",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m606LaterA",
+      "filename": "en-pilot-m606LaterA.mp3",
+      "lesson": "m606",
+      "path": "midterm/packs/g6t1/lessons/m606-opposites/lesson.json",
+      "source_text": "+6",
+      "text_sha256": "6f86ac1fd772849670a3779a98363ecf512dea4cf0b9d7ff15c81eeb51287821",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m607Later",
+      "filename": "en-pilot-m607Later.mp3",
+      "lesson": "m607",
+      "path": "midterm/packs/g6t1/lessons/m607-rational-families/lesson.json",
+      "source_text": "Which number belongs to the rational numbers Q but not the integers Z?",
+      "text_sha256": "01df40e40418b44954793a5fe0c192c10501df14bab6ef5744d8640981b6f8f9",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m607LaterA",
+      "filename": "en-pilot-m607LaterA.mp3",
+      "lesson": "m607",
+      "path": "midterm/packs/g6t1/lessons/m607-rational-families/lesson.json",
+      "source_text": "7/4",
+      "text_sha256": "64209b4db9fbe2249b534a6def33e737ddffcc08162dcd83aaf58f9554bc7e8b",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m608Later",
+      "filename": "en-pilot-m608Later.mp3",
+      "lesson": "m608",
+      "path": "midterm/packs/g6t1/lessons/m608-ordering/lesson.json",
+      "source_text": "Which list is in increasing order, from smallest to largest?",
+      "text_sha256": "92f1a3935d5a203469a7a2762b9e53c2cedd947308b9712b27a4396a06b2d056",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m608LaterA",
+      "filename": "en-pilot-m608LaterA.mp3",
+      "lesson": "m608",
+      "path": "midterm/packs/g6t1/lessons/m608-ordering/lesson.json",
+      "source_text": "−3/4, −1/2, 0.2, 1/4",
+      "text_sha256": "556d746849a3d9dc8a8b5a15ead04448951c1808e6f9a6d17f40c85042519cd0",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m609Later",
+      "filename": "en-pilot-m609Later.mp3",
+      "lesson": "m609",
+      "path": "midterm/packs/g6t1/lessons/m609-absolute-value/lesson.json",
+      "source_text": "A diver is at −14 m and an observation deck is at +9 m relative to sea level. Which is farther from sea level, and by how much?",
+      "text_sha256": "51b6a7218d430f72d5d3624d2ede7bc420b972391145d3b9f9f5f4ad8390b5c6",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m609LaterA",
+      "filename": "en-pilot-m609LaterA.mp3",
+      "lesson": "m609",
+      "path": "midterm/packs/g6t1/lessons/m609-absolute-value/lesson.json",
+      "source_text": "The diver, by 5 m",
+      "text_sha256": "f3c579b43b2bbc96c76e0508ad9c18de784aaf504af2bd66bd57e24bc8998551",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m610Later",
+      "filename": "en-pilot-m610Later.mp3",
+      "lesson": "m610",
+      "path": "midterm/packs/g6t1/lessons/m610-expressions/lesson.json",
+      "source_text": "In the expression −3p+7+2p, which term is a constant?",
+      "text_sha256": "b8bf7fed6e18d8441722677b417904a05865a38afd5ed721c4368cec0bd46ca2",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m610LaterA",
+      "filename": "en-pilot-m610LaterA.mp3",
+      "lesson": "m610",
+      "path": "midterm/packs/g6t1/lessons/m610-expressions/lesson.json",
+      "source_text": "7",
+      "text_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m611Later",
+      "filename": "en-pilot-m611Later.mp3",
+      "lesson": "m611",
+      "path": "midterm/packs/g6t1/lessons/m611-translation/lesson.json",
+      "source_text": "Which expression means five fewer than twice a number n?",
+      "text_sha256": "01036bf921ce5d43e3505e9473e2dc26254ff47dff921117b599dd8cccd73192",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m611LaterA",
+      "filename": "en-pilot-m611LaterA.mp3",
+      "lesson": "m611",
+      "path": "midterm/packs/g6t1/lessons/m611-translation/lesson.json",
+      "source_text": "2n−5",
+      "text_sha256": "18f720daad4257da66304b766c99157bfd14075756f53ea8915cb769a7bbded5",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m612Later",
+      "filename": "en-pilot-m612Later.mp3",
+      "lesson": "m612",
+      "path": "midterm/packs/g6t1/lessons/m612-substitution/lesson.json",
+      "source_text": "Evaluate 3a²−2 when a=−2.",
+      "text_sha256": "c5d9f51f90c169a3ba909a80c14eecf8a4c7886623fbb99115a1392ef55329b3",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m612LaterA",
+      "filename": "en-pilot-m612LaterA.mp3",
+      "lesson": "m612",
+      "path": "midterm/packs/g6t1/lessons/m612-substitution/lesson.json",
+      "source_text": "10",
+      "text_sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m613Later",
+      "filename": "en-pilot-m613Later.mp3",
+      "lesson": "m613",
+      "path": "midterm/packs/g6t1/lessons/m613-order-operations/lesson.json",
+      "source_text": "Evaluate 20−2×(3²+1).",
+      "text_sha256": "be82c688d12aa2673ab4f87221a89c711d7d57a652df5b6f2d4ff8a82e59cc82",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m613LaterA",
+      "filename": "en-pilot-m613LaterA.mp3",
+      "lesson": "m613",
+      "path": "midterm/packs/g6t1/lessons/m613-order-operations/lesson.json",
+      "source_text": "0",
+      "text_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m614Later",
+      "filename": "en-pilot-m614Later.mp3",
+      "lesson": "m614",
+      "path": "midterm/packs/g6t1/lessons/m614-equivalence/lesson.json",
+      "source_text": "Which expression is equivalent to 4(2x−3)+x?",
+      "text_sha256": "33b8c98a00eff102c8b7b627cb6b0acb9daa29f146bc21206df17fb4c206856f",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m614LaterA",
+      "filename": "en-pilot-m614LaterA.mp3",
+      "lesson": "m614",
+      "path": "midterm/packs/g6t1/lessons/m614-equivalence/lesson.json",
+      "source_text": "9x−12",
+      "text_sha256": "9f17d24a58ac4461ebabcfdabf7031f54ddd7a0addd08e4a05d85e995df16b14",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m615Later",
+      "filename": "en-pilot-m615Later.mp3",
+      "lesson": "m615",
+      "path": "midterm/packs/g6t1/lessons/m615-missing-value/lesson.json",
+      "source_text": "Three identical boxes and five loose items contain 29 items in total. If each box holds x items, how many items are in each box?",
+      "text_sha256": "97467775de2319ea6c504b8dd288b67fd3c95319a988a6a7e9e335bc96056880",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m615LaterA",
+      "filename": "en-pilot-m615LaterA.mp3",
+      "lesson": "m615",
+      "path": "midterm/packs/g6t1/lessons/m615-missing-value/lesson.json",
+      "source_text": "8",
+      "text_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m616Later",
+      "filename": "en-pilot-m616Later.mp3",
+      "lesson": "m616",
+      "path": "midterm/packs/g6t1/lessons/m616-inequalities/lesson.json",
+      "source_text": "Three equal crates must weigh at least 18 kg altogether. If each weighs x kg, which condition must x satisfy?",
+      "text_sha256": "5cb478b08ff0aeaafc158c9342ea8349ba79131fef39d5d5500ff5e7f62ebc57",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m616LaterA",
+      "filename": "en-pilot-m616LaterA.mp3",
+      "lesson": "m616",
+      "path": "midterm/packs/g6t1/lessons/m616-inequalities/lesson.json",
+      "source_text": "x≥6",
+      "text_sha256": "c573a1d29ec1baf97d27496d8f286138f24d0e7436b486a6512cf16b1a0d0fa5",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m617Later",
+      "filename": "en-pilot-m617Later.mp3",
+      "lesson": "m617",
+      "path": "midterm/packs/g6t1/lessons/m617-variables/lesson.json",
+      "source_text": "A taxi ride has a fixed starting fee and a charge per kilometre. You choose the distance travelled. Which quantity is the dependent variable?",
+      "text_sha256": "89864dbf6da2e325cf2641f251683bad216ec9c8999215cd396930cbeffb7809",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m617LaterA",
+      "filename": "en-pilot-m617LaterA.mp3",
+      "lesson": "m617",
+      "path": "midterm/packs/g6t1/lessons/m617-variables/lesson.json",
+      "source_text": "The total fare",
+      "text_sha256": "94f442009e4b1843b486e878bd96571735dfebc06cbc0d5990e017f6e154b849",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m618Later",
+      "filename": "en-pilot-m618Later.mp3",
+      "lesson": "m618",
+      "path": "midterm/packs/g6t1/lessons/m618-rules/lesson.json",
+      "source_text": "A table shows x values 1, 2, 3 with matching y values 5, 9, 13. Which rule fits all three pairs?",
+      "text_sha256": "bdab132062dcc21259fb957c5ee6cf9fcd834fd2a4fc589856834e0578a5200b",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m618LaterA",
+      "filename": "en-pilot-m618LaterA.mp3",
+      "lesson": "m618",
+      "path": "midterm/packs/g6t1/lessons/m618-rules/lesson.json",
+      "source_text": "y=4x+1",
+      "text_sha256": "6bc9c3679e428d9df2d793d755ac01a99c9db43ad6b07a49c1f92400b38e3c0d",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m619Later",
+      "filename": "en-pilot-m619Later.mp3",
+      "lesson": "m619",
+      "path": "midterm/packs/g6t1/lessons/m619-plot/lesson.json",
+      "source_text": "A relationship is y=3x−1. Which point should be plotted when x=3?",
+      "text_sha256": "70e3e72903d9d5433a005f9ccd01208727a8c5d5da9a634ab54fce0866bef909",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m619LaterA",
+      "filename": "en-pilot-m619LaterA.mp3",
+      "lesson": "m619",
+      "path": "midterm/packs/g6t1/lessons/m619-plot/lesson.json",
+      "source_text": "(3,8)",
+      "text_sha256": "d1ba72596abaf25387db78752e71292777be02b48b639ee2636026f75bb24813",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m620Later",
+      "filename": "en-pilot-m620Later.mp3",
+      "lesson": "m620",
+      "path": "midterm/packs/g6t1/lessons/m620-frequency/lesson.json",
+      "source_text": "A library counted 5 mystery books, 8 adventure books and 4 science books borrowed today. How many books were borrowed altogether?",
+      "text_sha256": "12c2e4dbf50eaa341d3dab971333d991560ea2a7aa33599c74776d865fa9fc6c",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m620LaterA",
+      "filename": "en-pilot-m620LaterA.mp3",
+      "lesson": "m620",
+      "path": "midterm/packs/g6t1/lessons/m620-frequency/lesson.json",
+      "source_text": "17",
+      "text_sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m621Later",
+      "filename": "en-pilot-m621Later.mp3",
+      "lesson": "m621",
+      "path": "midterm/packs/g6t1/lessons/m621-dot-histogram/lesson.json",
+      "source_text": "A dot plot has 1 dot above 2, 4 dots above 3, and 2 dots above 5. Which data value occurs most often?",
+      "text_sha256": "01b98f38be3482a29b94298008e8186135c4621169ffb98cf6a13c084968af30",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m621LaterA",
+      "filename": "en-pilot-m621LaterA.mp3",
+      "lesson": "m621",
+      "path": "midterm/packs/g6t1/lessons/m621-dot-histogram/lesson.json",
+      "source_text": "3",
+      "text_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m622Later",
+      "filename": "en-pilot-m622Later.mp3",
+      "lesson": "m622",
+      "path": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
+      "source_text": "After sorting nine observations, the values are 2,4,4,6,8,10,12,14,16. Using the school's rule of excluding the overall median from the halves, what is Q3?",
+      "text_sha256": "37afc1f77b40af47addec93a7f929059b4d42c2a2b4551a7a292858bdf01a6d7",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m622LaterA",
+      "filename": "en-pilot-m622LaterA.mp3",
+      "lesson": "m622",
+      "path": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
+      "source_text": "13",
+      "text_sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m623Later",
+      "filename": "en-pilot-m623Later.mp3",
+      "lesson": "m623",
+      "path": "midterm/packs/g6t1/lessons/m623-mean/lesson.json",
+      "source_text": "Five observations have a mean of 8. Four are 6, 7, 10 and 9. What is the missing observation?",
+      "text_sha256": "3a4711b518c550381e3c9abb8e1963af47cce1d62e90cfd35058eb6f7f5c84d7",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m623LaterA",
+      "filename": "en-pilot-m623LaterA.mp3",
+      "lesson": "m623",
+      "path": "midterm/packs/g6t1/lessons/m623-mean/lesson.json",
+      "source_text": "8",
+      "text_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m624Later",
+      "filename": "en-pilot-m624Later.mp3",
+      "lesson": "m624",
+      "path": "midterm/packs/g6t1/lessons/m624-spread-outliers/lesson.json",
+      "source_text": "Waiting times are 4,5,5,6,30 minutes. The last value changes to 60. Which measure changes by 30 minutes?",
+      "text_sha256": "d1ceb120942ab57af2c6d3ecc2c4cc8e180d88d51b44622344e21f83d6e58e65",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "m624LaterA",
+      "filename": "en-pilot-m624LaterA.mp3",
+      "lesson": "m624",
+      "path": "midterm/packs/g6t1/lessons/m624-spread-outliers/lesson.json",
+      "source_text": "Range",
+      "text_sha256": "5de74a81b192304c10bf7b8cf50e863a19e8ae4c38a4d5c5116359db0deed29f",
+      "kind": "fresh_recall"
+    },
+    {
+      "key": "g6sc08Explain",
+      "filename": "en-pilot-g6sc08Explain.mp3",
+      "path": "midterm/packs/g6t1/lessons/g6sc08-absorption-liver/lesson.json",
+      "source_text": "After digestion, small nutrients and water pass through the intestinal wall into the body; this is absorption. Most nutrient absorption takes place in the small intestine. Tiny finger-like villi provide much more surface and contain blood vessels. Many absorbed nutrients enter the blood and pass through the liver first. The liver processes and stores some nutrients and makes them available when the body needs them. It helps break down harmful substances for removal. The liver also produces bile: it separates fat into tiny droplets so digestion and absorption can happen more efficiently. Bile helps fat digestion, but does not digest fat completely by itself. Not all absorbed fats travel straight to the liver. For example, the villus-covered surface has more exposed area than a smooth wall of the same width, offering more places for nutrients to pass into the body.",
+      "text_sha256": "41141f6047127e38dd36d4527714fe07d11204056d7baf8557a0e7c6f06b875a",
+      "kind": "display_correction"
+    },
+    {
+      "key": "m607Rule",
+      "filename": "en-pilot-m607Rule.mp3",
+      "path": "midterm/packs/g6t1/lessons/m607-rational-families/lesson.json",
+      "source_text": "Whole numbers start at zero and continue 1, 2, 3, and so on. In our course, natural numbers N={0,1,2,…} include zero, while counting numbers C={1,2,3,…} start at one. Integers also include negatives. Rational numbers can be written a/b with integer a,b and b≠0. Fractions, terminating decimals, repeating decimals, and integers are rational. A number can belong to more than one family.",
+      "text_sha256": "e3c4c0cca33aefa05f26af7ccf48d252371ad4ba7c6a1bfb2bb7ede1a6d08834",
+      "kind": "display_correction"
+    },
+    {
+      "key": "m616Show1",
+      "filename": "en-pilot-m616Show1.mp3",
+      "path": "midterm/packs/g6t1/lessons/m616-inequalities/lesson.json",
+      "source_text": "An inequality can have many solutions. < excludes the boundary and points to smaller values; ≤ includes the boundary. > and ≥ work to the right. If the allowed numbers are integers Z, mark only integer dots. If they are natural numbers N, exclude negative values and include zero. For a rational-number domain, use a ray with an open or closed boundary to show the allowed side. When multiplying or dividing by a negative number, reverse the inequality sign.",
+      "text_sha256": "ac06a91ed706086862b4d3879c99a45bb46f4cf87f1b2f20115763a4f5f95b40",
+      "kind": "display_correction"
+    },
+    {
+      "key": "m622Show1",
+      "filename": "en-pilot-m622Show1.mp3",
+      "path": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
+      "source_text": "Sort the data before finding the median: take the middle value, or average the middle two if there is an even number of values. For the five-number summary: minimum, lower quartile Q1 (median of lower half), median Q2, upper quartile Q3 (median of upper half), maximum. For an odd number of observations, exclude the overall median from each half. In this example with 17 data points, Q1=2.5, Q2=5, Q3=7.5. The box extends from Q1 to Q3, the middle line marks Q2, and the whiskers reach the minimum and maximum.",
+      "text_sha256": "f84d68f4c5592cd7e6fa10e582427d8a557eb1808650b34b5b83231f09ffff0d",
+      "kind": "display_correction"
+    },
+    {
+      "key": "m613Rule",
+      "filename": "en-pilot-m613Rule.mp3",
+      "path": "midterm/packs/g6t1/lessons/m613-order-operations/lesson.json",
+      "source_text": "In 5², 5 is the base and 2 is the exponent: use 5 as a factor twice: 5 × 5. Powers aren't base × exponent. Work inside brackets first, then exponents, then multiplication and division left to right, then addition and subtraction left to right. Equal-precedence operations do not swap order.",
+      "text_sha256": "e7a23f1d7713caf26cc9bd16db57140821b323769cd62c0e66dc344fd1c62b1b",
+      "kind": "display_correction"
+    },
+    {
+      "key": "m601Rule",
+      "filename": "en-pilot-m601Rule.mp3",
+      "path": "midterm/packs/g6t1/lessons/m601-divisibility/lesson.json",
+      "source_text": "Divisibility means sharing a whole number into equal groups with nothing left. 24 is divisible by 6 because 24 ÷ 6 = 4 exactly. A factor divides a number exactly; a multiple is the result of multiplying. Six is a factor of 24, and 24 is a multiple of six. Check the final digit for 2 (0,2,4,6,8), 5 (0 or 5), 10 (0); for 3 or 9, add the digits and see whether their sum is divisible by 3 or 9 respectively; for 4, check whether the last two digits form a number divisible by 4; for 6, check divisibility by both 2 and 3. Start with these clues before dividing.",
+      "text_sha256": "dd18a2c22f5e85bbfd481bce7523abd8b77d06f0fd73117d55c16007d07eab18",
+      "kind": "display_correction"
+    },
+    {
+      "key": "m605Rule",
+      "filename": "en-pilot-m605Rule.mp3",
+      "path": "midterm/packs/g6t1/lessons/m605-fractions/lesson.json",
+      "source_text": "Denominators tell the size of each piece. Before adding or subtracting, make the pieces equal using the LCM of the denominators. Multiply numerator and denominator by the same nonzero number; that changes the name, not the amount. Add/subtract numerators only after denominators agree; simplify and convert improper fractions if helpful.",
+      "text_sha256": "3f7b81c6ec573d164e3436635e7f0bae683136ab6d6d529278ba2ccddad874d0",
+      "kind": "display_correction"
+    },
+    {
+      "key": "m622Fresh",
+      "filename": "en-pilot-m622Fresh.mp3",
+      "path": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
+      "source_text": "The five-number summary is (1,3,5,9,12). What is the upper quartile?",
+      "text_sha256": "c0da294b2b5d84bdb1f5dcf0c3100af6d551046947c6a93794f514ae03c15cb8",
+      "kind": "display_correction"
+    }
+  ]
+}

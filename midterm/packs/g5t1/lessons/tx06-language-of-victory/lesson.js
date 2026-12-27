@@ -1,7 +1,7 @@
 // Hearing a word and knowing what it means are two things. The text: book pages 56 and 57. School questions: sheet pages 22 and 15.
 const team=L=>L.full(pitch+red(430,150,1.05)+ball(196,262,1.2))+layer(L,'me',blue(120,150,1.05))+layer(L,'call',call)+layer(L,'card',card,false)
 const start=L=>{at(L,'me',0,0);L.show('card',0);L.show('call',1)}
-course({id:'tx06',order:116,title:'The secret language',label:'لُغَةُ النَّصْرِ',page:'ar14',
+course({id:'tx06',order:116,title:'The secret language',label:'لُغَةُ النَّصْرِ',page:'ar14',practicePages:["ar14","ar15","ar16","ar22"],
  cover:cover(desert+soldier(120,130,1,1)+radio(204,184,1)+waves+radio(340,184,1)+soldier(430,130,1,0)),
  asks:{guess:'Who knows the plan?',use:'Who can explain the message?',fresh:'The instructions nobody can read'},names:{mine:'Only my team',both:'Both teams',loud:'The one who knows only Arabic',big:'Reading it ten times'},
  listen:'“Everyone could hear the messages. Only people who knew Nubian could understand them.”',

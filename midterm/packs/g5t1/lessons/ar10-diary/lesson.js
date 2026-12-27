@@ -19,7 +19,7 @@ const whole=[
 const day=L=>L.full(village)+L.piece('fog',fog,[280,0,560,300],{shown:false})+L.piece('kid',one(boy),[120,78,180,212])
 const mailman=L=>L.full(street)+L.piece('post',post,[110,72,186,219])+L.piece('env',env,[210,150,84,58])
 
-lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِتَابَةُ الْيَوْمِيَّاتِ',page:'ar18',steps:5,
+lesson({id:'ar10',order:110,subject:'ar',title:'A day you can keep',label:'كِتَابَةُ الْيَوْمِيَّاتِ',page:'ar18',practicePages:["ar18","ar19","ar20","ar23","ar31"],steps:5,
  cover:()=>box('0 0 560 300',village.replace('<svg ','<svg width="560" height="300" ')+boy(120,178,1.05)),
  asks:{guess:'Is one line enough?',missing:'What the page needs',last:'A good last line',fresh:'What is missing',felt:'The words that say how he felt'},names:{felt:'I felt …',play:'I played …',sat:'We sat …',yes:'Yes',no:'No',feel:'The feeling',where:'The place',when:'The day',story:'The story',name:'The name'},
  listen:'“When, where, what happened, how it felt, and my name.”',

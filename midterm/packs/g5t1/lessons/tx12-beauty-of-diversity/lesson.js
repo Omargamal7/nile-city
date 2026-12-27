@@ -1,6 +1,6 @@
 // Different jobs, equal people. The poem: book page 132. School questions: sheet pages 28, 30 and 31.
 const start=L=>{at(L,'roof',0,0);L.show('in',1);L.show('pool',1)}
-course({id:'tx12',order:122,title:'Walls need a roof',label:'جَمَالُ التَّنَوُّعِ',page:'ar28',
+course({id:'tx12',order:122,title:'Walls need a roof',label:'جَمَالُ التَّنَوُّعِ',page:'ar28',practicePages:["ar28","ar29","ar30","ar31"],
  cover:cover(grey+walls+roof+rainOut+boy(60,176,.85)+girl(500,176,.85)),
  asks:{guess:'Can walls alone keep the rain out?',use:'Two painters, one picture',fresh:'The covered letter'},names:{yes:'Yes',no:'No',away:'Paint only in green'},
  listen:'“People are like the walls and the roof. They are different, they need each other, and they are equal.”',

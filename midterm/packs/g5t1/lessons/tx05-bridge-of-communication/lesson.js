@@ -1,7 +1,7 @@
 // A message has arrived when the other one understands it. The text: book page 147. School questions: sheet pages 22 and 31.
 const play=L=>L.full(pitch+noise+spot(110)+spot(462))+layer(L,'mate',mate)+layer(L,'ball',ball(300,264,1.25))+layer(L,'thumb',thumb,false)
 const start=L=>{at(L,'mate',0,0);at(L,'ball',0,0);L.show('thumb',0)}
-course({id:'tx05',order:115,title:'Can you talk without words?',label:'جِسْرُ التَّوَاصُلِ',page:'ar22',
+course({id:'tx05',order:115,title:'Can you talk without words?',label:'جِسْرُ التَّوَاصُلِ',page:'ar22',practicePages:["ar22","ar31"],
  cover:cover(sea+island(110)+island(450)+bridge+boy(110,120,.9)+girl(450,120,.9)),
  asks:{guess:'Where does the teammate want the ball?',use:'The face on the silent call',fresh:'The quiet friend'},names:{left:'To the left',right:'To the right',build:'Go on building',fine:'He said nothing, so he is fine'},
  listen:'“We can talk with words, with signals and with the face. Even silence can say something.”',

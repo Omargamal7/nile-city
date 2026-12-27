@@ -113,21 +113,21 @@
     }
   ],
   "later": {
-    "ask": "y=5x+1, x=2.",
+    "ask": "A taxi ride has a fixed starting fee and a charge per kilometre. You choose the distance travelled. Which quantity is the dependent variable?",
     "answer": [
       [
-        "11",
-        "5×2+1=11. The +1 is added once."
+        "The total fare",
+        "The distance is the input you choose. The total fare changes in response to distance, so it is the dependent variable."
       ]
     ],
-    "source": "M617; HW required pp34–35; CW p115; M week10 pp43–45.",
+    "source": "M617; HW required pp34–35; CW p115; M week10 pp43–45. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "11",
-      "b": "7",
-      "c": "10",
-      "d": "12"
+      "a": "The distance",
+      "b": "The fixed fee per ride",
+      "c": "The total fare",
+      "d": "The taxi's colour"
     },
-    "right": "a"
+    "right": "c"
   },
   "games": [
     {

@@ -13,7 +13,7 @@ const fall=m=>[m,[{transform:'none',opacity:1},{transform:'none',opacity:1,offse
 const girlStage=L=>L.full(room('#e9f2ff','#d9b98c'))+L.piece('girl',box('0 0 170 200',girl(80,96,1.05)),[96,74,180,212])+L.piece('art',paintings,[370,20,336,194])
 const farm=L=>L.full(field)+L.piece('plants',plants,[390,164,300,110])+L.piece('farmer',box('0 0 170 200',farmer(80,96,1.05)),[96,74,180,212])+L.piece('can',can,[194,122,100,80])
 
-lesson({id:'ar02',order:102,subject:'ar',title:'The line that slides down',label:'جَمْعُ الْمُؤَنَّثِ السَّالِمِ',page:'ar16',steps:4,
+lesson({id:'ar02',order:102,subject:'ar',title:'The line that slides down',label:'جَمْعُ الْمُؤَنَّثِ السَّالِمِ',page:'ar16',practicePages:["ar15","ar16","ar17"],steps:4,
  cover:()=>box('0 0 560 300',`<rect width="560" height="300" fill="#e9f2ff" stroke="none"/><rect y="238" width="560" height="62" fill="#d9b98c" stroke="none"/>`+girl(110,166,1.05)+`<g transform="translate(206 22)">${paintings.replace('<svg ','<svg width="330" height="190" ')}</g>`),
  asks:{guess:'What the line will do',plants:'The plants',land:'The land',fresh:'The magazines'},names:{top:'On top',low:'Below',stay:'It stays on top',slide:'It slides down'},
  listen:'“This plural was made by adding two letters, so the line goes below.” And: “They did it, so they get the small curl on top.”',

@@ -103,15 +103,20 @@
   }
  ],
  "later": {
-  "ask": "Which process returns water from clouds to Earth's surface?",
-  "say": "Which process returns water from clouds to Earth's surface?",
+  "ask": "A drop of lake water enters the air as water vapour, then forms a tiny liquid cloud droplet. Which two processes happened, in order?",
+  "say": "A drop of lake water enters the air as water vapour, then forms a tiny liquid cloud droplet. Which two processes happened, in order?",
   "choices": {
-   "a": "Precipitation",
-   "b": "Dissolving salt",
-   "c": "Excretion"
+   "a": "Evaporation, then condensation",
+   "b": "Condensation, then evaporation",
+   "c": "Precipitation, then digestion"
   },
   "right": "a",
-  "answer": [["Precipitation", "Return from clouds"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 7-2, p. 52, exercises 111–113"
+  "answer": [
+   [
+    "Evaporation, then condensation",
+    "Evaporation changes liquid water into vapour; condensation changes cooled vapour back into liquid droplets."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 7-2, p. 52, exercises 111–113 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }
