@@ -1,5 +1,5 @@
 // Clear bag around a leafy plant compared with a leafless stem, tracing liquid water into vapour through stomata and droplets on the bag.
-const box=(v,b)=>pairKit.box(v,b,'aria-hidden="true"')
+const box=(v,b)=>pairKit.box(v,'<g stroke="none">'+b+'</g>','aria-hidden="true"')
 const bagTap=box('0 0 100 100','<rect x="20" y="14" width="60" height="72" rx="14" fill="#bae6fd" fill-opacity=".45" stroke="#38bdf8" stroke-width="4"/><circle cx="38" cy="40" r="4" fill="#e0f2fe"/><circle cx="60" cy="54" r="5" fill="#e0f2fe"/>')
 function art(set){
  const two=set.compare!==false
@@ -50,7 +50,7 @@ function apply(L,set,k){
 scene('leaf-bag-vapour',{
  set:{compare:true},
  things:['bag'],
- draw:(L,set)=>L.full(art(set))+L.piece('bag',bagTap,[60,54,96,96],{tap:'The clear bag',also:'disabled'}),
+ draw:(L,set)=>L.full('<g stroke="none">'+art(set)+'</g>')+L.piece('bag',bagTap,[60,54,96,96],{tap:'The clear bag',also:'disabled'}),
  states:Object.fromEntries(['start','flowing','stomata','closedPore','droplets'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   escape:{from:'start',to:'flowing',ms:3200,play:L=>[[L.one('#lbRootToken'),[{opacity:0,transform:'translateY(0)'},{opacity:1,offset:.12,transform:'translateY(-12px)'},{opacity:1,offset:.87,transform:'translateY(-124px)'},{opacity:0,transform:'translateY(-127px)'}],0,2250],[L.one('#lbLiquid'),[{opacity:0,strokeDashoffset:'18px'},{opacity:1,strokeDashoffset:'-4px',offset:.65},{opacity:1,strokeDashoffset:'-4px'}],350,3200],[L.one('#lbVapour'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(-8px)'}],1950,3150]]},
