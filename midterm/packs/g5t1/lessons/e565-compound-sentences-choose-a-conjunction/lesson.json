@@ -1,0 +1,192 @@
+{
+  "order": 565,
+  "subject": "en",
+  "title": "Compound sentences: choose a conjunction",
+  "label": "Compound sentences: choose a conjunction",
+  "source": "School A-Level Paper I; Grammar booklet pp.75–77; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "A compound sentence joins two complete thoughts. And adds, but contrasts, or offers a choice, and so introduces a result. Put a comma before the joining conjunction when both sides are complete sentences.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "First sentence",
+          "The sky was dark"
+        ],
+        [
+          "Join",
+          "but"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Compound sentences: choose a conjunction"
+          ],
+          [
+            "Discover",
+            "The sky was dark"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “First sentence”?",
+      "choices": {
+        "g0": "The sky was dark",
+        "g1": "but"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "First sentence",
+            "The sky was dark"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A compound sentence joins two complete thoughts."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Join",
+            "but"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "And adds, but contrasts, or offers a choice, and so introduces a result."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Second sentence",
+            "we continued walking"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Put a comma before the joining conjunction when both sides are complete sentences."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The task was hard, ___ we finished it."
+          ],
+          [
+            "Answer",
+            "but"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The task was hard, ___ we finished it. — Choose the conjunction for contrast.",
+      "choices": {
+        "o0": "and",
+        "o1": "but",
+        "o2": "or"
+      },
+      "right": "o1",
+      "wrong": "But shows contrast between difficulty and success.",
+      "then": {
+        "do": "reveal",
+        "say": "But shows contrast between difficulty and success."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "We can take the bus, ___ we can walk."
+          ],
+          [
+            "Answer",
+            "or"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "We can take the bus, ___ we can walk. — Choose the conjunction for a choice.",
+      "choices": {
+        "o0": "or",
+        "o1": "but",
+        "o2": "so"
+      },
+      "right": "o0",
+      "wrong": "Or offers two alternatives.",
+      "then": {
+        "do": "reveal",
+        "say": "Or offers two alternatives."
+      }
+    }
+  ],
+  "later": {
+    "ask": "It was late, ___ we went home. — Choose the conjunction for a result.",
+    "say": "It was late, ___ we went home. — Choose the conjunction for a result.",
+    "choices": {
+      "o0": "but",
+      "o1": "or",
+      "o2": "so"
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "so",
+        "So introduces the consequence."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.75–77; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e565-1",
+        "g5t1-en-p1-e565-2",
+        "g5t1-en-p1-e565-3",
+        "g5t1-en-p1-e565-4"
+      ],
+      "label": "Compound sentences: choose a conjunction"
+    }
+  ]
+}

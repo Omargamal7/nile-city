@@ -1,0 +1,270 @@
+{
+  "order": 707,
+  "subject": "en",
+  "title": "Poetry and rhyme",
+  "label": "Paper 2 · Poetry and rhyme",
+  "source": "Ministry Poetry sheet, school model answers · PDF page 2 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 7 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "ask": "Let's explore poetry and rhyme. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "The Ministry poem is All Things Bright and Beautiful by Cecil Frances Alexander. It has four verses. A verse is a group of lines in a poem."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "All things bright and beautiful, / All creatures great and small, / All things wise and wonderful, / The Lord God made them all.; Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings.; The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky;"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "The cold wind in the winter, / The pleasant summer sun, / The ripe fruits in the garden, / He made them every one."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "Rhyme: the last word of a line in a poem rhymes with the last word in another line. Rhyming words end with the same sound."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "School answer, the rhyming words in the poem:; beautiful, wonderful; sings, wings; sky, by; sun, one"
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "A rhyming scheme is the pattern of rhymes in a poem.; The sheet says: a rhyming scheme is regular if it has the same pattern in all of the poem. If the pattern is different, the poem does not have a regular rhyming scheme."
+    },
+    {
+      "name": "show7",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "School answer for this poem: The rhyming scheme isn't regular."
+    },
+    {
+      "name": "show8",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "Another question asks for two words that rhyme with a word from the poem. The new words do not have to be in the poem."
+    },
+    {
+      "name": "show9",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "small ↔ all",
+          "sings ↔ wings",
+          "sky ↔ by",
+          "sun ↔ bun"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "do": "show",
+      "say": "School answers:; great: late, eight; bird: heard, third; sun: bun, fun; fruit: flute, suit"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "ask": "Which word rhymes with \"sings\" in the poem?",
+      "choices": {
+        "a": "wings",
+        "b": "flower",
+        "c": "colors"
+      },
+      "right": "a",
+      "wrong": "School answer: sings and wings.",
+      "then": {
+        "do": "show",
+        "say": "School answer: sings and wings."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Poetry and rhyme"
+      },
+      "ask": "Which word rhymes with \"sky\" in the poem?",
+      "choices": {
+        "a": "by",
+        "b": "sun",
+        "c": "small"
+      },
+      "right": "a",
+      "wrong": "School answer: sky and by.",
+      "then": {
+        "do": "show",
+        "say": "School answer: sky and by."
+      }
+    }
+  ],
+  "later": {
+    "ask": "According to the Ministry poetry sheet’s model answer, the rhyme scheme is regular.",
+    "answer": [
+      [
+        "False",
+        "The school model marks the scheme irregular. Compare the rhyme pattern across verses; the school treats it as changing."
+      ]
+    ],
+    "source": "Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p2-e622-1",
+        "g6t1-en-p2-e622-2",
+        "g6t1-en-p2-e622-3",
+        "g6t1-en-p2-e622-4"
+      ],
+      "label": "Paper 2 · Poetry and rhyme"
+    }
+  ]
+}

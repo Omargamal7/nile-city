@@ -1,0 +1,223 @@
+{
+  "order": 506,
+  "subject": "en",
+  "title": "Prompt 1 vocabulary: a neighbourhood cleanup",
+  "label": "Prompt 1 vocabulary: a neighbourhood cleanup",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "overflowing trash bins means bins that are too full and spilling. rumbling engines means deep, loud sounds from running vehicles. deafening noise means a sound so loud that it nearly hurts. put on a thinking cap means think carefully to solve a problem. roll up your sleeves means get ready to work hard and help.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "overflowing trash bins",
+          "bins that are too full and spilling"
+        ],
+        [
+          "rumbling engines",
+          "deep, loud sounds from running vehicles"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Prompt 1 vocabulary: a neighbourhood cleanup"
+          ],
+          [
+            "Discover",
+            "bins that are too full and spilling"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “overflowing trash bins”?",
+      "choices": {
+        "g0": "bins that are too full and spilling",
+        "g1": "deep, loud sounds from running vehicles"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "overflowing trash bins",
+            "bins that are too full and spilling"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "overflowing trash bins means bins that are too full and spilling."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "rumbling engines",
+            "deep, loud sounds from running vehicles"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "rumbling engines means deep, loud sounds from running vehicles."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "deafening noise",
+            "a sound so loud that it nearly hurts"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "deafening noise means a sound so loud that it nearly hurts."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "put on a thinking cap",
+            "think carefully to solve a problem"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "put on a thinking cap means think carefully to solve a problem."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "roll up your sleeves",
+            "get ready to work hard and help"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "roll up your sleeves means get ready to work hard and help."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The park was messy with ___ scattered near the path."
+          ],
+          [
+            "Answer",
+            "overflowing trash bins"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The park was messy with ___ scattered near the path. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "sparkling stars",
+        "o1": "green trees",
+        "o2": "overflowing trash bins"
+      },
+      "right": "o2",
+      "wrong": "overflowing trash bins: bins that are too full and spilling.",
+      "then": {
+        "do": "reveal",
+        "say": "overflowing trash bins: bins that are too full and spilling."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The sound of ___ from the waiting trucks filled the street."
+          ],
+          [
+            "Answer",
+            "rumbling engines"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The sound of ___ from the waiting trucks filled the street. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "rumbling engines",
+        "o1": "laughter echoed",
+        "o2": "wooden wreck"
+      },
+      "right": "o0",
+      "wrong": "rumbling engines: deep, loud sounds from running vehicles.",
+      "then": {
+        "do": "reveal",
+        "say": "rumbling engines: deep, loud sounds from running vehicles."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The machinery made a ___ in the street. — Choose the word or phrase that fits.",
+    "say": "The machinery made a ___ in the street. — Choose the word or phrase that fits.",
+    "choices": {
+      "o0": "gentle breeze",
+      "o1": "deafening noise",
+      "o2": "quiet whisper"
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "deafening noise",
+        "deafening noise: a sound so loud that it nearly hurts."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e506-1",
+        "g5t1-en-p2-e506-2",
+        "g5t1-en-p2-e506-3",
+        "g5t1-en-p2-e506-4",
+        "g5t1-en-p2-e506-5"
+      ],
+      "label": "Prompt 1 vocabulary: a neighbourhood cleanup"
+    }
+  ]
+}

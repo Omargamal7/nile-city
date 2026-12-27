@@ -1,0 +1,253 @@
+{
+  "order": 557,
+  "subject": "en",
+  "title": "Past simple: completed actions",
+  "label": "Past simple: completed actions",
+  "source": "School A-Level Paper I; Grammar booklet pp.5–12,90–91,94,96; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "Use past simple for completed events. Most regular verbs add -ed, but irregular verbs change differently. With did or didn’t, use the base verb: did go, didn’t go. Questions put did before the subject.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Visit",
+          "Visited"
+        ],
+        [
+          "Go",
+          "Went"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Past simple: completed actions"
+          ],
+          [
+            "Discover",
+            "Visited"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Visit”?",
+      "choices": {
+        "g0": "Visited",
+        "g1": "Went"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Visit",
+            "Visited"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Visit: Visited."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Go",
+            "Went"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Go: Went."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Did + go",
+            "Not did went"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Did + go: Not did went."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Use past simple for completed events."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use past simple for completed events."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Most regular verbs add -ed, but irregular verbs change differently."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Most regular verbs add -ed, but irregular verbs change differently."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "With did or didn’t, use the base verb: did go, didn’t go."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "With did or didn’t, use the base verb: did go, didn’t go."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Questions put did before the subject."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Questions put did before the subject."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Last Friday we ___ our grandparents."
+          ],
+          [
+            "Answer",
+            "visited"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Last Friday we ___ our grandparents. — Select the past simple.",
+      "choices": {
+        "o0": "visited",
+        "o1": "visit",
+        "o2": "visiting"
+      },
+      "right": "o0",
+      "wrong": "Last Friday is finished; visited is the regular past tense.",
+      "then": {
+        "do": "reveal",
+        "say": "Last Friday is finished; visited is the regular past tense."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Yesterday the child ___ a lost bag."
+          ],
+          [
+            "Answer",
+            "found"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Yesterday the child ___ a lost bag. — Supply the irregular past.",
+      "choices": {
+        "o0": "finded",
+        "o1": "found",
+        "o2": "finds"
+      },
+      "right": "o1",
+      "wrong": "Find becomes found in past simple.",
+      "then": {
+        "do": "reveal",
+        "say": "Find becomes found in past simple."
+      }
+    }
+  ],
+  "later": {
+    "ask": "They did not ___ outside yesterday. — Complete the negative.",
+    "say": "They did not ___ outside yesterday. — Complete the negative.",
+    "choices": {
+      "o0": "played",
+      "o1": "playing",
+      "o2": "play"
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "play",
+        "Did not is already past, so the next verb is the base form."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.5–12,90–91,94,96; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e557-1",
+        "g5t1-en-p1-e557-2",
+        "g5t1-en-p1-e557-3",
+        "g5t1-en-p1-e557-4",
+        "g5t1-en-p1-e557-5"
+      ],
+      "label": "Past simple: completed actions"
+    }
+  ]
+}

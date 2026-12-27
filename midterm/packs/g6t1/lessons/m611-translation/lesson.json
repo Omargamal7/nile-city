@@ -15,19 +15,21 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
+        "mode": "translate",
+        "source": "30 + 10s",
         "words": [
           "Start with 30",
           "10 each day"
         ],
-        "blocks": [
-          "30",
-          "+",
-          "10s"
+        "v": "s",
+        "values": [
+          10,
+          30
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Start with 30, add ten per day. What stays fixed?",
       "choices": {
         "g0": "30",
@@ -38,36 +40,40 @@
     },
     {
       "name": "show1",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
+        "mode": "translate",
+        "source": "30 + 10s",
         "words": [
           "Start with 30",
           "10 each day"
         ],
-        "blocks": [
-          "30",
-          "+",
-          "10s"
+        "v": "s",
+        "values": [
+          10,
+          30
         ]
       },
-      "do": "turn",
+      "do": "show",
       "say": "Start with 30 pounds. Add 10 for each day s: 30+10s."
     },
     {
       "name": "show2",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
+        "mode": "translate",
         "words": [
           "Three times",
           "Sum of x and 4"
         ],
-        "blocks": [
-          "3",
-          "(x+4)"
+        "v": "x",
+        "values": [
+          3,
+          4
         ],
-        "fence": 1
+        "variant": "group"
       },
-      "do": "turn",
+      "do": "show",
       "say": "Three times the sum of x and 4 is 3(x+4). Parentheses keep the group together."
     },
     {
@@ -87,16 +93,20 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
+        "mode": "translate",
         "words": [
           "7 less than n"
         ],
-        "blocks": [
-          "n−7"
-        ]
+        "v": "n",
+        "values": [
+          1,
+          -7
+        ],
+        "variant": "minus"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Seven less than n?",
       "choices": {
         "o0": "7−n",
@@ -107,22 +117,26 @@
       "right": "o2",
       "wrong": "Start with n, then subtract 7. Order matters.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "Start with n, then subtract 7. Order matters."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
+        "mode": "translate",
         "words": [
-          "20 + daily savings"
+          "20 at start",
+          "6 each day"
         ],
-        "blocks": [
-          "20+6d"
+        "v": "d",
+        "values": [
+          6,
+          20
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "20 pounds to start; 6 pounds per day for d days?",
       "choices": {
         "o0": "26d",
@@ -133,7 +147,7 @@
       "right": "o1",
       "wrong": "20 is the fixed starting amount, plus 6 for each day: 20+6d.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "20 is the fixed starting amount, plus 6 for each day: 20+6d."
       }
     }
@@ -166,5 +180,21 @@
       ],
       "label": "Translate words into algebra"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "algebra-manipulatives",
+    "set": {
+      "mode": "translate",
+      "source": "30 + 10s",
+      "words": [
+        "Start with 30",
+        "10 each day"
+      ],
+      "v": "s",
+      "values": [
+        10,
+        30
+      ]
+    }
+  }
 }

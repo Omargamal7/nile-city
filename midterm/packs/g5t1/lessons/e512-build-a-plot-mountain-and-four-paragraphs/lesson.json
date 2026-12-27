@@ -1,0 +1,320 @@
+{
+  "order": 512,
+  "subject": "en",
+  "title": "Build a plot mountain and four paragraphs",
+  "label": "Build a plot mountain and four paragraphs",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "A narrative has a catchy title and four paragraphs. Introduction: hook, characters and setting. Body 1: rising events, conflict, climax. Body 2: deal with the climax and work toward a solution. Ending: resolution, feelings, lesson and final thought.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-plot-mountain",
+    "set": {
+      "stages": [
+        [
+          "Exposition",
+          "Introduce"
+        ],
+        [
+          "Rising action",
+          "Problem grows"
+        ],
+        [
+          "Climax",
+          "Turning point"
+        ],
+        [
+          "Falling action",
+          "Solve it"
+        ],
+        [
+          "Resolution",
+          "Finish and reflect"
+        ]
+      ],
+      "focus": 2,
+      "look": "mountain"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Build a plot mountain and four paragraphs"
+          ],
+          [
+            "Discover",
+            "Introduce"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Exposition”?",
+      "choices": {
+        "g0": "Introduce",
+        "g1": "Problem grows"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Exposition",
+            "Introduce"
+          ],
+          [
+            "Rising action",
+            "Problem grows"
+          ],
+          [
+            "Climax",
+            "Turning point"
+          ],
+          [
+            "Falling action",
+            "Solve it"
+          ],
+          [
+            "Resolution",
+            "Finish and reflect"
+          ]
+        ],
+        "focus": 0,
+        "look": "mountain"
+      },
+      "do": "focus",
+      "say": "A narrative has a catchy title and four paragraphs."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Exposition",
+            "Introduce"
+          ],
+          [
+            "Rising action",
+            "Problem grows"
+          ],
+          [
+            "Climax",
+            "Turning point"
+          ],
+          [
+            "Falling action",
+            "Solve it"
+          ],
+          [
+            "Resolution",
+            "Finish and reflect"
+          ]
+        ],
+        "focus": 1,
+        "look": "mountain"
+      },
+      "do": "focus",
+      "say": "Introduction: hook, characters and setting."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Exposition",
+            "Introduce"
+          ],
+          [
+            "Rising action",
+            "Problem grows"
+          ],
+          [
+            "Climax",
+            "Turning point"
+          ],
+          [
+            "Falling action",
+            "Solve it"
+          ],
+          [
+            "Resolution",
+            "Finish and reflect"
+          ]
+        ],
+        "focus": 2,
+        "look": "mountain"
+      },
+      "do": "focus",
+      "say": "Body 1: rising events, conflict, climax."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Exposition",
+            "Introduce"
+          ],
+          [
+            "Rising action",
+            "Problem grows"
+          ],
+          [
+            "Climax",
+            "Turning point"
+          ],
+          [
+            "Falling action",
+            "Solve it"
+          ],
+          [
+            "Resolution",
+            "Finish and reflect"
+          ]
+        ],
+        "focus": 3,
+        "look": "mountain"
+      },
+      "do": "focus",
+      "say": "Body 2: deal with the climax and work toward a solution."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "Exposition",
+            "Introduce"
+          ],
+          [
+            "Rising action",
+            "Problem grows"
+          ],
+          [
+            "Climax",
+            "Turning point"
+          ],
+          [
+            "Falling action",
+            "Solve it"
+          ],
+          [
+            "Resolution",
+            "Finish and reflect"
+          ]
+        ],
+        "focus": 4,
+        "look": "mountain"
+      },
+      "do": "focus",
+      "say": "Ending: resolution, feelings, lesson and final thought."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Plan: a class visits an island, discovers a cave, gets lost, finds a way out."
+          ],
+          [
+            "Answer",
+            "The class reaches the island on a sunny morning."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Plan: a class visits an island, discovers a cave, gets lost, finds a way out. — Which event should open the story?",
+      "choices": {
+        "o0": "The class reaches the island on a sunny morning.",
+        "o1": "The class celebrates escaping.",
+        "o2": "The teacher solves the problem."
+      },
+      "right": "o0",
+      "wrong": "Begin with setting and characters before the conflict develops.",
+      "then": {
+        "do": "reveal",
+        "say": "Begin with setting and characters before the conflict develops."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "At the cave entrance, a group hears a rumble. Rocks fall and the path becomes blocked."
+          ],
+          [
+            "Answer",
+            "They realise the only path is blocked."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "At the cave entrance, a group hears a rumble. Rocks fall and the path becomes blocked. — Which event is the climax?",
+      "choices": {
+        "o0": "They pack lunch before the trip.",
+        "o1": "They realise the only path is blocked.",
+        "o2": "They arrive home safely."
+      },
+      "right": "o1",
+      "wrong": "The climax is the most intense moment and turning point.",
+      "then": {
+        "do": "reveal",
+        "say": "The climax is the most intense moment and turning point."
+      }
+    }
+  ],
+  "later": {
+    "ask": "A group is trapped by fallen rocks; they have a torch and a map. — Which action belongs in the falling action?",
+    "say": "A group is trapped by fallen rocks; they have a torch and a map. — Which action belongs in the falling action?",
+    "choices": {
+      "o0": "They check the map and find another passage.",
+      "o1": "They greet each other at school.",
+      "o2": "They forget the entire incident."
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "They check the map and find another passage.",
+        "Falling action follows the climax and moves toward a solution."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e512-1",
+        "g5t1-en-p2-e512-2",
+        "g5t1-en-p2-e512-3",
+        "g5t1-en-p2-e512-4"
+      ],
+      "label": "Build a plot mountain and four paragraphs"
+    }
+  ]
+}

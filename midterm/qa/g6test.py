@@ -10,8 +10,11 @@ ROOT=Path(__file__).resolve().parents[2]
 PACK=ROOT/'midterm/packs/g6t1'
 HTML=ROOT/'midterm/build/g6t1/index.html'
 SIZES=[(360,640),(390,664),(800,1280),(1024,768),(1366,768)]
-data={p.parent.name.split('-')[0]:json.loads(p.read_text()) for p in PACK.glob('lessons/*/lesson.json')}
-games={p.stem:json.loads(p.read_text()) for p in PACK.glob('games/*.json')}
+all_data={p.parent.name.split('-')[0]:json.loads(p.read_text()) for p in PACK.glob('lessons/*/lesson.json')}
+all_games={p.stem:json.loads(p.read_text()) for p in PACK.glob('games/*.json')}
+# Keep the full original Science and Maths gate; English has its own full round and paper-isolation suite.
+data={k:v for k,v in all_data.items() if v['subject'] in ('sc','ma')}
+games={k:v for k,v in all_games.items() if v['subject'] in ('sc','ma')}
 if not os.getenv('PARTIAL'):assert len(data)==46 and len(games)==12,(len(data),len(games))
 for k,v in data.items():
  assert v['later']['right'] in v['later']['choices'],k
@@ -45,7 +48,7 @@ with sync_playwright() as pw:
  p.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined})")
  p.goto(HTML.as_uri(),timeout=30000);p.wait_for_timeout(300)
  ev=p.evaluate
- assert ev('Object.keys(lessons).length')==len(data),(ev('Object.keys(lessons)'),len(data))
+ assert ev('Object.keys(lessons).length')==len(all_data),(ev('Object.keys(lessons)'),len(all_data))
  for k,v in ([] if os.getenv('ACCOUNTS_ONLY') or os.getenv('GAMES_ONLY') else sorted(data.items())):
   ev("(k)=>{pairRate=9;lessonStart(k,'again')}",k)
   seen=[];end=time.monotonic()+30
@@ -106,7 +109,7 @@ with sync_playwright() as pw:
    until(p,'web.left===0',30)
    assert ev('caches.keys().then(x=>x.some(k=>k.startsWith("nile-g6t1-page-")))'), 'Grade 6 cache missing'
    c.set_offline(True);p.reload(wait_until='domcontentloaded');p.wait_for_selector('.pTile')
-   assert p.locator('.pTile').count()==len(data)
+   assert p.locator('.pTile').count()==len(all_data)
    c.set_offline(False);print('PASS Grade 6 route and real service worker offline reload',flush=True)
   finally:
    c.set_offline(False);server.shutdown();server.server_close()

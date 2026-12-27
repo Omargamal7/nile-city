@@ -15,19 +15,19 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "2(x−3)",
-          "+4x"
-        ],
-        "blocks": [
-          "2x−6",
-          "+4x"
-        ],
-        "result": "6x−6"
+        "mode": "counter",
+        "v": "x",
+        "source": "4x + 6      3(x + 2)",
+        "values": [
+          4,
+          6,
+          3,
+          6
+        ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Does matching at one input prove equivalence?",
       "choices": {
         "g0": "Yes",
@@ -38,36 +38,35 @@
     },
     {
       "name": "show1",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "2(x−3)",
-          "+4x"
-        ],
-        "blocks": [
-          "2x−6",
-          "+4x"
-        ],
-        "result": "6x−6"
+        "mode": "distribution",
+        "v": "x",
+        "source": "2(x − 3) + 4x",
+        "values": [
+          2,
+          -3,
+          4
+        ]
       },
-      "do": "turn",
+      "do": "show",
       "say": "Distribute 2 to both terms inside the brackets, then combine 2x and 4x."
     },
     {
       "name": "show2",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "4x+6",
-          "3(x+2)"
-        ],
-        "blocks": [
-          "4x+6",
-          "≠",
-          "3x+6"
+        "mode": "counter",
+        "v": "x",
+        "source": "4x + 6      3(x + 2)",
+        "values": [
+          4,
+          6,
+          3,
+          6
         ]
       },
-      "do": "turn",
+      "do": "show",
       "say": "These expressions match at x=0 only. Equivalence means every allowed value matches."
     },
     {
@@ -87,16 +86,27 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "5x + 2 + 3x"
-        ],
-        "blocks": [
-          "8x+2"
+        "mode": "sum",
+        "v": "x",
+        "source": "5x + 2 + 3x",
+        "terms": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            0
+          ]
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Simplify 5x+2+3x.",
       "choices": {
         "o0": "10x",
@@ -107,22 +117,24 @@
       "right": "o1",
       "wrong": "Combine 5x and 3x; the constant 2 stays separate.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "Combine 5x and 3x; the constant 2 stays separate."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "3(y − 4)"
-        ],
-        "blocks": [
-          "3y−12"
+        "mode": "distribution",
+        "v": "y",
+        "source": "3(y − 4)",
+        "values": [
+          3,
+          -4,
+          0
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Expand 3(y−4).",
       "choices": {
         "o0": "3y−4",
@@ -133,7 +145,7 @@
       "right": "o2",
       "wrong": "Multiply y and −4 by 3: 3y−12.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "Multiply y and −4 by 3: 3y−12."
       }
     }
@@ -166,5 +178,19 @@
       ],
       "label": "Equivalent expressions"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "algebra-manipulatives",
+    "set": {
+      "mode": "counter",
+      "v": "x",
+      "source": "4x + 6      3(x + 2)",
+      "values": [
+        4,
+        6,
+        3,
+        6
+      ]
+    }
+  }
 }

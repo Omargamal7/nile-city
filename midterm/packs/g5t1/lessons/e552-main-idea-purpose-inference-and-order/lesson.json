@@ -1,0 +1,344 @@
+{
+  "order": 552,
+  "subject": "en",
+  "title": "Main idea, purpose, inference and order",
+  "label": "Main idea, purpose, inference and order",
+  "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. B06 nonfiction PDF p20 author point of view, printed p37 comparison; teacher model 893080.",
+  "listen": "Choose the main idea that fits most of the passage, not just one detail. Expository writing aims to inform or explain. Chronological order uses dates or time words. Infer an idea only when the passage gives supporting evidence. Compare similarities and contrast differences. A positive point of view shows admiration or approval; support it with evidence.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-plot-mountain",
+    "set": {
+      "stages": [
+        [
+          "First",
+          "Find the topic"
+        ],
+        [
+          "Details",
+          "Read supporting facts"
+        ],
+        [
+          "Main idea",
+          "Combine what the details show"
+        ]
+      ],
+      "focus": 2,
+      "look": "timeline"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Main idea, purpose, inference and order"
+          ],
+          [
+            "Discover",
+            "Plants need light"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Detail 1”?",
+      "choices": {
+        "g0": "Plants need light",
+        "g1": "Plants need water"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "First",
+            "Find the topic"
+          ],
+          [
+            "Details",
+            "Read supporting facts"
+          ],
+          [
+            "Main idea",
+            "Combine what the details show"
+          ]
+        ],
+        "focus": 0,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Detail 1: Plants need light."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "First",
+            "Find the topic"
+          ],
+          [
+            "Details",
+            "Read supporting facts"
+          ],
+          [
+            "Main idea",
+            "Combine what the details show"
+          ]
+        ],
+        "focus": 1,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Detail 2: Plants need water."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-plot-mountain",
+      "set": {
+        "stages": [
+          [
+            "First",
+            "Find the topic"
+          ],
+          [
+            "Details",
+            "Read supporting facts"
+          ],
+          [
+            "Main idea",
+            "Combine what the details show"
+          ]
+        ],
+        "focus": 2,
+        "look": "timeline"
+      },
+      "do": "focus",
+      "say": "Main idea: How plants grow."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Choose the main idea that fits most of the passage, not just one detail."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Choose the main idea that fits most of the passage, not just one detail."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Expository writing aims to inform or explain."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Expository writing aims to inform or explain."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Chronological order uses dates or time words."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Chronological order uses dates or time words."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Infer an idea only when the passage gives supporting evidence."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Infer an idea only when the passage gives supporting evidence."
+    },
+    {
+      "name": "goCompare",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "New York",
+            "Known painter; ideas drying up"
+          ],
+          [
+            "New Mexico",
+            "Renewed by open space and light"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Both places were important in Georgia O’Keeffe’s painting life. New York brought recognition but she felt less inspired; New Mexico renewed her ideas. Compare the shared feature, then contrast the difference."
+    },
+    {
+      "name": "goView",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Evidence",
+            "Residents worked together to rebuild"
+          ],
+          [
+            "Author’s point of view",
+            "Admiring and positive"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Building a Green Town describes residents choosing to rebuild and cooperating with experts. The school model calls the author’s viewpoint positive and admiring."
+    },
+    {
+      "name": "goStorm",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Both",
+            "Dangerous storms"
+          ],
+          [
+            "Contrast",
+            "Hurricanes: often forecast; tornadoes: sometimes little warning"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The teacher model compares hurricanes and tornadoes as dangerous storms. Hurricanes are often forecast days ahead; tornadoes may develop with little warning."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Solar panels turn sunlight into electricity. They can help homes use less fuel. They work best where sunlight is strong."
+          ],
+          [
+            "Answer",
+            "How solar panels are used"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Solar panels turn sunlight into electricity. They can help homes use less fuel. They work best where sunlight is strong. — Which is the main idea?",
+      "choices": {
+        "o0": "How solar panels are used",
+        "o1": "Only the weather",
+        "o2": "The colour of roofs"
+      },
+      "right": "o0",
+      "wrong": "All three details explain solar panels and their benefits.",
+      "then": {
+        "do": "reveal",
+        "say": "All three details explain solar panels and their benefits."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A short article explains how to save water at home and gives three steps."
+          ],
+          [
+            "Answer",
+            "To inform and explain"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A short article explains how to save water at home and gives three steps. — What is the author’s main purpose?",
+      "choices": {
+        "o0": "To inform and explain",
+        "o1": "To tell a fairy tale",
+        "o2": "To advertise a holiday"
+      },
+      "right": "o0",
+      "wrong": "It explains a real method with steps, not a fictional story.",
+      "then": {
+        "do": "reveal",
+        "say": "It explains a real method with steps, not a fictional story."
+      }
+    }
+  ],
+  "later": {
+    "ask": "A builder learned carpentry in 2001, opened a shop in 2010, and trained students in 2015. — Which event happened first?",
+    "say": "A builder learned carpentry in 2001, opened a shop in 2010, and trained students in 2015. — Which event happened first?",
+    "choices": {
+      "o0": "Opened a shop",
+      "o1": "Trained students",
+      "o2": "Learned carpentry"
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "Learned carpentry",
+        "2001 is the earliest date."
+      ]
+    ],
+    "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p1-e552-1",
+        "g5t1-en-p1-e552-2",
+        "g5t1-en-p1-e552-3",
+        "g5t1-en-p1-e552-4",
+        "g5t1-en-p1-e552-5",
+        "g5t1-en-p1-e552-6",
+        "g5t1-en-p1-e552-7"
+      ],
+      "label": "Main idea, purpose, inference and order"
+    }
+  ]
+}

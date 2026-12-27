@@ -1,0 +1,223 @@
+{
+  "order": 703,
+  "subject": "en",
+  "title": "Read a story with clues",
+  "label": "Paper 2 · Read a story with clues",
+  "source": "Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 21, PDF page 24 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 3, PDF page 6; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28; Wonders Fiction Booklet · p. 63, PDF page 66 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 61, PDF page 64; Wonders Fiction Booklet · p. 62, PDF page 65; Wonders Fiction Booklet · p. 63, PDF page 66; Wonders Fiction Booklet · p. 64, PDF page 67 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Story",
+          "Clue",
+          "Meaning",
+          "Inference"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "ask": "Let's explore read a story with clues. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Story",
+          "Clue",
+          "Meaning",
+          "Inference"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "do": "show",
+      "say": "Some questions ask what a word means, or for its antonym. Use the context clues in the sentence."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Story",
+          "Clue",
+          "Meaning",
+          "Inference"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "do": "show",
+      "say": "School answers:; Alex's backpack landed with a loud thud on the table. Thud means bang.; An antonym for allies is enemies.; So absorbed was he that he didn't hear the footsteps: absorbed means involved."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Story",
+          "Clue",
+          "Meaning",
+          "Inference"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "do": "show",
+      "say": "The fiction booklet uses the same figures of speech as the nonfiction booklet: simile, metaphor, personification, hyperbole, alliteration, onomatopoeia, idiom, imagery, oxymoron.; In a story, an idiom is explained by what the character means."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Story",
+          "Clue",
+          "Meaning",
+          "Inference"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "do": "show",
+      "say": "School answer: Abraham says We've got to move with the times! It means People should accept and adapt to new ideas and inventions.; In the model exam, Hattie says It's no use crying over spilled milk after a fire. It means: do not be sad about something you cannot change."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Story",
+          "Clue",
+          "Meaning",
+          "Inference"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "do": "show",
+      "say": "The fiction model exam is On the Porch (booklet p. 61 to 64). Reading is out of 10.; Question kinds: the genre, details from a paragraph, a character's personality, idiom meaning, figurative language, cause and effect, and why a character did something."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Story",
+          "Clue",
+          "Meaning",
+          "Inference"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "do": "show",
+      "say": "Example: What do Hattie's actions during the grass fire and after tell you about her personality? (Refer to lines 25 to 30) Go to lines 25 to 30. Find what she did. Then name the trait."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "ask": "Jaguar's allies help him fight. When the insects sting them, those allies run away. — \"Painfully stung, all of Jaguar's allies ran away.\" What is an antonym for allies?",
+      "choices": {
+        "a": "supporters",
+        "b": "friends",
+        "c": "helpers",
+        "d": "enemies"
+      },
+      "right": "d",
+      "wrong": "Allies are helpers, so the opposite is enemies. School answer: d.",
+      "then": {
+        "do": "show",
+        "say": "Allies are helpers, so the opposite is enemies. School answer: d."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Read a story with clues"
+      },
+      "ask": "Abraham was suspicious of automobiles. After discovering the engine, he welcomes progress and repeats the phrase. — What does Abraham mean when he says “We’ve got to move with the times!”?",
+      "choices": {
+        "a": "People should keep using old ways.",
+        "b": "People should stop using automobiles.",
+        "c": "People should use only horses.",
+        "d": "People should accept and adapt to new ideas and inventions."
+      },
+      "right": "d",
+      "wrong": "Abraham repeats Bob’s earlier phrase after his change of mind. The school question asks what Abraham means: accept and adapt to new ideas and inventions.",
+      "then": {
+        "do": "show",
+        "say": "Abraham repeats Bob’s earlier phrase after his change of mind. The school question asks what Abraham means: accept and adapt to new ideas and inventions."
+      }
+    }
+  ],
+  "later": {
+    "ask": "After their house burns down, Hattie comforts Edward. Instead of staying upset, she plans and helps build a bigger house. — What does \"It's no use crying over spilled milk\" mean in the way Hattie used it?",
+    "answer": [
+      [
+        "Don't be sad about something you can't change.",
+        "Hattie says it after the fire destroyed the house, and then she plans a new one. Worked out from the passage (no school key posted for the model exam)."
+      ]
+    ],
+    "source": "Wonders Fiction Booklet · p. 63, PDF page 66 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "She wanted more milk.",
+      "b": "Don't be sad about something you can't change.",
+      "c": "Be careful next time.",
+      "d": "Milk is hard to clean up."
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p2-e618-1",
+        "g6t1-en-p2-e618-2",
+        "g6t1-en-p2-e618-3",
+        "g6t1-en-p2-e618-4"
+      ],
+      "label": "Paper 2 · Read a story with clues"
+    }
+  ]
+}

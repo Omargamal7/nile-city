@@ -1,0 +1,281 @@
+{
+  "order": 502,
+  "subject": "en",
+  "title": "Map the story: setting, problem and solution",
+  "label": "Map the story: setting, problem and solution",
+  "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained.",
+  "listen": "A character is who acts in the story. A setting shows where and when it happens. The problem is what must be solved. The solution is how the character makes the problem better. Follow the events in order.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Character",
+          "A child"
+        ],
+        [
+          "Setting",
+          "At a rainy park"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Map the story: setting, problem and solution"
+          ],
+          [
+            "Discover",
+            "A child"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Character”?",
+      "choices": {
+        "g0": "A child",
+        "g1": "At a rainy park"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Character",
+            "A child"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Character: A child."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Setting",
+            "At a rainy park"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Setting: At a rainy park."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Problem",
+            "A lost key"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Problem: A lost key."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Solution",
+            "Search under the bench"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Solution: Search under the bench."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A character is who acts in the story."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A character is who acts in the story."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A setting shows where and when it happens."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A setting shows where and when it happens."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The problem is what must be solved."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The problem is what must be solved."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The solution is how the character makes the problem better."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The solution is how the character makes the problem better."
+    },
+    {
+      "name": "rule5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Follow the events in order."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Follow the events in order."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "On Monday afternoon, two friends searched the school garden for a lost bag."
+          ],
+          [
+            "Answer",
+            "A school garden, Monday afternoon"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "On Monday afternoon, two friends searched the school garden for a lost bag. — What is the setting?",
+      "choices": {
+        "o0": "Two friends",
+        "o1": "A school garden, Monday afternoon",
+        "o2": "The lost bag"
+      },
+      "right": "o1",
+      "wrong": "Setting tells where and when. The friends are characters and the bag is the problem.",
+      "then": {
+        "do": "reveal",
+        "say": "Setting tells where and when. The friends are characters and the bag is the problem."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A rainy afternoon ruined the picnic. A family moved indoors and ate together."
+          ],
+          [
+            "Answer",
+            "The rain ruined the picnic."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A rainy afternoon ruined the picnic. A family moved indoors and ate together. — What is the problem?",
+      "choices": {
+        "o0": "The rain ruined the picnic.",
+        "o1": "The family ate indoors.",
+        "o2": "It was an afternoon."
+      },
+      "right": "o0",
+      "wrong": "The problem interrupts the plan; moving indoors is the solution.",
+      "then": {
+        "do": "reveal",
+        "say": "The problem interrupts the plan; moving indoors is the solution."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The dock was wooden. A small boat drifted away. The sailor pulled the boat back with a rope. — Which sentence explains the solution?",
+    "say": "The dock was wooden. A small boat drifted away. The sailor pulled the boat back with a rope. — Which sentence explains the solution?",
+    "choices": {
+      "o0": "The boat drifted away.",
+      "o1": "The dock was wooden.",
+      "o2": "The sailor pulled the boat back with a rope."
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "The sailor pulled the boat back with a rope.",
+        "A solution shows the action that fixes the trouble."
+      ]
+    ],
+    "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p2-e502-1",
+        "g5t1-en-p2-e502-2",
+        "g5t1-en-p2-e502-3"
+      ],
+      "label": "Map the story: setting, problem and solution"
+    }
+  ]
+}

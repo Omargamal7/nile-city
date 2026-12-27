@@ -23,7 +23,12 @@
  "games": [
   {
    "game": "mystery-beaker-bench",
-   "items": ["g6t1-g6sc22-1", "g6t1-g6sc22-2", "g6t1-g6sc22-3", "g6t1-g6sc22-4"],
+   "items": [
+    "g6t1-g6sc22-1",
+    "g6t1-g6sc22-2",
+    "g6t1-g6sc22-3",
+    "g6t1-g6sc22-4"
+   ],
    "label": "What is left after evaporation?"
   }
  ],
@@ -52,7 +57,10 @@
   },
   {
    "name": "worked",
-   "tap": {"thing": "residue", "ask": "Tap the check icon to see how the white residue behaves in the follow-up test."},
+   "tap": {
+    "thing": "residue",
+    "ask": "Tap the check icon to see how the white residue behaves in the follow-up test."
+   },
    "do": "retest",
    "say": "In the reported follow-up test, the white residue is not shiny and does not bubble as the original metal did. Changed appearance and behaviour are evidence that a different substance formed, helping us understand material changes and recycling.",
    "next": "Try it"
@@ -78,7 +86,7 @@
   },
   {
    "name": "fresh",
-   "at": "clear",
+   "at": "full",
    "ask": "In the ordinary saltwater evaporation example, what is recovered?",
    "choices": {
     "fa": "Pure aluminium",
@@ -91,9 +99,10 @@
     "fc": "Evaporating ordinary saltwater recovers the dissolved salt that was mixed in; it does not form a new metal."
    },
    "then": {
-    "do": "toWhite",
+    "do": "drySalt",
     "say": "Evaporating ordinary saltwater recovers dissolved salt, contrasting with the new white residue left after the aluminium reaction."
-   }
+   },
+   "scene": "evaporation-dishes"
   }
  ],
  "later": {
@@ -105,7 +114,12 @@
    "c": "All matter vanished forever"
   },
   "right": "b",
-  "answer": [["It has different properties from the starting aluminium", "Meaning of the white residue"]],
+  "answer": [
+   [
+    "It has different properties from the starting aluminium",
+    "Meaning of the white residue"
+   ]
+  ],
   "source": "Grade 6 Science School Binder (B02), Lesson 10-2, pp. 67, 69, exercise 123"
  }
 }

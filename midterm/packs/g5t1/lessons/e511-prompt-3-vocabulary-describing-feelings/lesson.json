@@ -1,0 +1,223 @@
+{
+  "order": 511,
+  "subject": "en",
+  "title": "Prompt 3 vocabulary: describing feelings",
+  "label": "Prompt 3 vocabulary: describing feelings",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "unforgettable means so special it will always be remembered. relieved means happy or calmer after worry ends. cheerful means happy and friendly. delightful means very pleasant and enjoyable. sparkling means shining brightly, or full of charm.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "unforgettable",
+          "so special it will always be remembered"
+        ],
+        [
+          "relieved",
+          "happy or calmer after worry ends"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Prompt 3 vocabulary: describing feelings"
+          ],
+          [
+            "Discover",
+            "so special it will always be remembered"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “unforgettable”?",
+      "choices": {
+        "g0": "so special it will always be remembered",
+        "g1": "happy or calmer after worry ends"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "unforgettable",
+            "so special it will always be remembered"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "unforgettable means so special it will always be remembered."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "relieved",
+            "happy or calmer after worry ends"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "relieved means happy or calmer after worry ends."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "cheerful",
+            "happy and friendly"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "cheerful means happy and friendly."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "delightful",
+            "very pleasant and enjoyable"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "delightful means very pleasant and enjoyable."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "sparkling",
+            "shining brightly, or full of charm"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "sparkling means shining brightly, or full of charm."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "That camping trip was an ___ experience that we will always remember."
+          ],
+          [
+            "Answer",
+            "unforgettable"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "That camping trip was an ___ experience that we will always remember. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "ordinary",
+        "o1": "unforgettable",
+        "o2": "rotting"
+      },
+      "right": "o1",
+      "wrong": "unforgettable: so special it will always be remembered.",
+      "then": {
+        "do": "reveal",
+        "say": "unforgettable: so special it will always be remembered."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "We were ___ when we found the lost keys."
+          ],
+          [
+            "Answer",
+            "relieved"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "We were ___ when we found the lost keys. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "gloomy",
+        "o1": "ancient",
+        "o2": "relieved"
+      },
+      "right": "o2",
+      "wrong": "relieved: happy or calmer after worry ends.",
+      "then": {
+        "do": "reveal",
+        "say": "relieved: happy or calmer after worry ends."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Our ___ guide smiled and greeted everyone. — Choose the word or phrase that fits.",
+    "say": "Our ___ guide smiled and greeted everyone. — Choose the word or phrase that fits.",
+    "choices": {
+      "o0": "cheerful",
+      "o1": "gloomy",
+      "o2": "dull"
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "cheerful",
+        "cheerful: happy and friendly."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e511-1",
+        "g5t1-en-p2-e511-2",
+        "g5t1-en-p2-e511-3",
+        "g5t1-en-p2-e511-4",
+        "g5t1-en-p2-e511-5"
+      ],
+      "label": "Prompt 3 vocabulary: describing feelings"
+    }
+  ]
+}

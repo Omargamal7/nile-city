@@ -1,0 +1,222 @@
+{
+  "order": 608,
+  "subject": "en",
+  "title": "Present perfect",
+  "label": "Paper 1 · Present perfect",
+  "source": "Grammar and Sentence Structure booklet · p. 47, PDF page 51 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 47, PDF page 51; Grammar booklet, school model answers (all first term) · p. 48, PDF page 52 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 49, PDF page 53; Present Perfect and Relative Pronouns sheet, school model answers · p. 3, PDF page 3 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Earlier",
+          "Today",
+          "Since / for",
+          "Have + participle"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "ask": "Let's explore present perfect. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Earlier",
+          "Today",
+          "Since / for",
+          "Have + participle"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "do": "show",
+      "say": "Form: has / have + past participle (the third form of the verb, for example finished, seen, written).; Uses:; a past action with no definite time: Kim has bought a new mobile phone.; an action that started in the past and continues now: I've been an art student for two years.; a past action with a result now: She has broken her arm so she can't play basketball.; an action that just happened: They have just finished their homework."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Earlier",
+          "Today",
+          "Since / for",
+          "Have + participle"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "do": "show",
+      "say": "Signal words: for, since, already, ever, never, yet, just, always, before, recently."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Earlier",
+          "Today",
+          "Since / for",
+          "Have + participle"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "do": "show",
+      "say": "For + a period of time: for 10 minutes, for a week, for many years, for a long time.; Since + a starting point: since 2010, since 8:00 am, since Monday, since yesterday, since I was a child.; Yet is used in negative sentences and questions. It usually comes at the end: I haven't finished my homework yet. Has the bus arrived yet?"
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Earlier",
+          "Today",
+          "Since / for",
+          "Have + participle"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "do": "show",
+      "say": "From the booklet: I have lived in this city since 2020. (starting point) I have lived in this city for six years. (period of time); School answers: We have known each other since 2018. They have waited for two hours."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Earlier",
+          "Today",
+          "Since / for",
+          "Have + participle"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "do": "show",
+      "say": "Negative: has / have + not + past participle: He hasn't done his work yet.; Question: has / have + subject + past participle: Have they eaten chocolate before?; Ever and already go between the subject and the past participle: Have you ever ridden a horse?"
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Earlier",
+          "Today",
+          "Since / for",
+          "Have + participle"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "do": "show",
+      "say": "School corrections: She has wrote three emails today becomes has written. Have you ever saw a shooting star? becomes Have you ever seen a shooting star? They haven't finished their homework already becomes yet."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "ask": "My grandparents have lived in the same house ___ 1995. — Choose the missing time word.",
+      "choices": {
+        "a": "since",
+        "b": "for",
+        "c": "yet",
+        "d": "already"
+      },
+      "right": "a",
+      "wrong": "1995 is a starting point, so since.",
+      "then": {
+        "do": "show",
+        "say": "1995 is a starting point, so since."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present perfect"
+      },
+      "ask": "She ___ the invitation yet. — Choose the present perfect negative used in the school grammar rule.",
+      "choices": {
+        "a": "did not send",
+        "b": "has not sent",
+        "c": "does not send",
+        "d": "is not sending"
+      },
+      "right": "b",
+      "wrong": "The present perfect negative is has not plus the past participle sent.",
+      "then": {
+        "do": "show",
+        "say": "The present perfect negative is has not plus the past participle sent."
+      }
+    }
+  ],
+  "later": {
+    "ask": "___ you ever ___ a horse? — Choose the present perfect form for a life-experience question.",
+    "answer": [
+      [
+        "Have / ridden",
+        "Have and the past participle ridden form the present perfect."
+      ]
+    ],
+    "source": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 2, PDF page 2; Grammar and Sentence Structure booklet · p. 49, PDF page 53 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · original derived practice adapted from source (not school-key transcript)",
+    "choices": {
+      "a": "Did / ride",
+      "b": "Are / riding",
+      "c": "Have / ridden",
+      "d": "Do / ride"
+    },
+    "right": "c"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e608-1",
+        "g6t1-en-p1-e608-2",
+        "g6t1-en-p1-e608-3"
+      ],
+      "label": "Paper 1 · Present perfect"
+    }
+  ]
+}

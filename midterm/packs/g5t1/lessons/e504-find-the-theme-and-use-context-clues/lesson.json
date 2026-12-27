@@ -1,0 +1,192 @@
+{
+  "order": 504,
+  "subject": "en",
+  "title": "Find the theme and use context clues",
+  "label": "Find the theme and use context clues",
+  "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained.",
+  "listen": "A theme is a broad lesson that can apply in real life, not just a detail from the plot. A context clue is nearby language that helps you work out an unfamiliar word. A synonym, contrast or definition can help.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "New word",
+          "Persisted"
+        ],
+        [
+          "Nearby clue",
+          "Kept trying"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Find the theme and use context clues"
+          ],
+          [
+            "Discover",
+            "Persisted"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “New word”?",
+      "choices": {
+        "g0": "Persisted",
+        "g1": "Kept trying"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "New word",
+            "Persisted"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A theme is a broad lesson that can apply in real life, not just a detail from the plot."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Nearby clue",
+            "Kept trying"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A context clue is nearby language that helps you work out an unfamiliar word."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Meaning",
+            "Continued"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A synonym, contrast or definition can help."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A group could not finish alone. They shared their ideas and completed the task together."
+          ],
+          [
+            "Answer",
+            "Teamwork can solve problems."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A group could not finish alone. They shared their ideas and completed the task together. — Which is the strongest theme?",
+      "choices": {
+        "o0": "The room had chairs.",
+        "o1": "Teamwork can solve problems.",
+        "o2": "All homework is easy."
+      },
+      "right": "o1",
+      "wrong": "The whole story shows how working together solves a problem.",
+      "then": {
+        "do": "reveal",
+        "say": "The whole story shows how working together solves a problem."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "She was reluctant to enter the dark room; she hesitated at the door."
+          ],
+          [
+            "Answer",
+            "Unwilling or hesitant"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "She was reluctant to enter the dark room; she hesitated at the door. — What does “reluctant” mean?",
+      "choices": {
+        "o0": "Unwilling or hesitant",
+        "o1": "Very excited",
+        "o2": "Already asleep"
+      },
+      "right": "o0",
+      "wrong": "Hesitated is a clue that she did not want to enter.",
+      "then": {
+        "do": "reveal",
+        "say": "Hesitated is a clue that she did not want to enter."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The route was arduous; it took hours, and every step was difficult. — Which words are the context clue?",
+    "say": "The route was arduous; it took hours, and every step was difficult. — Which words are the context clue?",
+    "choices": {
+      "o0": "The route",
+      "o1": "It took hours, and every step was difficult.",
+      "o2": "Arduous"
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "It took hours, and every step was difficult.",
+        "The neighboring phrase explains arduous as difficult."
+      ]
+    ],
+    "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p2-e504-1",
+        "g5t1-en-p2-e504-2",
+        "g5t1-en-p2-e504-3",
+        "g5t1-en-p2-e504-4"
+      ],
+      "label": "Find the theme and use context clues"
+    }
+  ]
+}

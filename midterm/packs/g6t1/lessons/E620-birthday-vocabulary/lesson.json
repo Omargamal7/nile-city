@@ -1,0 +1,195 @@
+{
+  "order": 705,
+  "subject": "en",
+  "title": "Birthday vocabulary",
+  "label": "Paper 2 · Birthday vocabulary",
+  "source": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 37, PDF page 40; Fiction Booklet, school model answers (to p. 36) · p. 35, PDF page 38 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Birthday",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Birthday vocabulary"
+      },
+      "ask": "Let's explore birthday vocabulary. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Birthday",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Birthday vocabulary"
+      },
+      "do": "show",
+      "say": "pressure to impress: feeling stressed because you want others to like you or think highly of you; create memories: to do things that will be remembered in the future; strengthen bonds: to make relationships closer or stronger; show appreciation: to express thanks for someone's actions or efforts; exclusion: feeling left out when others are included and you are not; feel valued: to feel recognized, respected, and important to others"
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Birthday",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Birthday vocabulary"
+      },
+      "do": "show",
+      "say": "School answer: A heartfelt thank-you note is a good way to show appreciation."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Birthday",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Birthday vocabulary"
+      },
+      "do": "show",
+      "say": "cost an arm and a leg: to be very expensive; count your blessings: to focus on and be thankful for the good things in your life; owe someone a debt of gratitude: to feel very thankful to someone for their help; a pain in the neck: something or someone very annoying"
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Birthday",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Birthday vocabulary"
+      },
+      "do": "show",
+      "say": "School answers: That luxury car cost an arm and a leg, but he bought it anyway. Sometimes, dealing with a slow computer is really a pain in the neck."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Birthday vocabulary"
+      },
+      "ask": "The student experienced ______ when he was not invited to join the group project.",
+      "choices": {
+        "a": "feel valued",
+        "b": "exclusion",
+        "c": "count your blessings",
+        "d": "show appreciation"
+      },
+      "right": "b",
+      "wrong": "Exclusion is feeling left out. School answer.",
+      "then": {
+        "do": "show",
+        "say": "Exclusion is feeling left out. School answer."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Birthday vocabulary"
+      },
+      "ask": "Spending quality time together can ______ in a family.",
+      "choices": {
+        "a": "strengthen bonds",
+        "b": "count your blessings",
+        "c": "cost an arm and a leg",
+        "d": "feel valued"
+      },
+      "right": "a",
+      "wrong": "Strengthen bonds means to make relationships closer. School answer.",
+      "then": {
+        "do": "show",
+        "say": "Strengthen bonds means to make relationships closer. School answer."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Complimenting someone can make them ______.",
+    "answer": [
+      [
+        "feel valued",
+        "Feel valued means to feel respected and important. School answer."
+      ]
+    ],
+    "source": "Fiction Booklet, school model answers (to p. 36) · p. 35, PDF page 38 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "exclusion",
+      "b": "cost an arm and a leg",
+      "c": "a pain in the neck",
+      "d": "feel valued"
+    },
+    "right": "d"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p2-e620-1",
+        "g6t1-en-p2-e620-2",
+        "g6t1-en-p2-e620-3",
+        "g6t1-en-p2-e620-4",
+        "g6t1-en-p2-e620-5",
+        "g6t1-en-p2-e620-review1",
+        "g6t1-en-p2-e620-review2",
+        "g6t1-en-p2-e620-review3",
+        "g6t1-en-p2-e620-review4",
+        "g6t1-en-p2-e620-review5"
+      ],
+      "label": "Paper 2 · Birthday vocabulary"
+    }
+  ]
+}
