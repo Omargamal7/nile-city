@@ -28,7 +28,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 30920
+      "bytes": 30920,
+      "duration_ms": 6069
     },
     {
       "key": "en-pilot-ar11Show",
@@ -99,7 +100,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 69973
+      "bytes": 69973,
+      "duration_ms": 13873
     },
     {
       "key": "en-pilot-ar11ShowTap",
@@ -121,7 +123,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 21124
+      "bytes": 21124,
+      "duration_ms": 4107
     },
     {
       "key": "en-pilot-ar11Show2",
@@ -143,7 +146,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 47377
+      "bytes": 47377,
+      "duration_ms": 9367
     },
     {
       "key": "en-pilot-ar11Show2Tap",
@@ -165,7 +169,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 13548
+      "bytes": 13548,
+      "duration_ms": 2598
     },
     {
       "key": "en-pilot-ar11Use",
@@ -187,7 +192,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 37842
+      "bytes": 37842,
+      "duration_ms": 7463
     },
     {
       "key": "en-pilot-ar11UseNoWrong",
@@ -209,7 +215,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 42283
+      "bytes": 42283,
+      "duration_ms": 8345
     },
     {
       "key": "en-pilot-ar11UseNoNoun",
@@ -231,7 +238,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 26348
+      "bytes": 26348,
+      "duration_ms": 5164
     },
     {
       "key": "en-pilot-ar11UseThen",
@@ -253,7 +261,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 48944
+      "bytes": 48944,
+      "duration_ms": 9680
     },
     {
       "key": "en-pilot-ar11Fresh",
@@ -275,7 +284,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 38887
+      "bytes": 38887,
+      "duration_ms": 7660
     },
     {
       "key": "en-pilot-ar11FreshNo",
@@ -297,7 +307,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 36797
+      "bytes": 36797,
+      "duration_ms": 7254
     },
     {
       "key": "en-pilot-ar11FreshThen",
@@ -319,7 +330,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 36797
+      "bytes": 36797,
+      "duration_ms": 7242
     },
     {
       "key": "en-pilot-ar11Later",
@@ -357,7 +369,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 27263
+      "bytes": 27263,
+      "duration_ms": 5350
     },
     {
       "key": "en-pilot-ar11LaterA",
@@ -382,7 +395,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar11-sentence-order/lesson.json",
       "source_file_sha256": "dfbe1ec674fb8fa05cfe66364170d323e325491b7e174bcc3b8809fd98dc482d",
-      "bytes": 12242
+      "bytes": 12242,
+      "duration_ms": 2327
     },
     {
       "key": "en-pilot-ar12Guess",
@@ -404,7 +418,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 24128
+      "bytes": 24128,
+      "duration_ms": 4711
     },
     {
       "key": "en-pilot-ar12Show",
@@ -506,7 +521,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 81336
+      "bytes": 81336,
+      "duration_ms": 16164
     },
     {
       "key": "en-pilot-ar12ShowTap",
@@ -555,7 +571,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 22691
+      "bytes": 22691,
+      "duration_ms": 4433
     },
     {
       "key": "en-pilot-ar12Show2",
@@ -635,7 +652,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 63442
+      "bytes": 63442,
+      "duration_ms": 12572
     },
     {
       "key": "en-pilot-ar12Show2Tap",
@@ -684,7 +702,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 23083
+      "bytes": 23083,
+      "duration_ms": 4510
     },
     {
       "key": "en-pilot-ar12Show3",
@@ -818,7 +837,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 103932
+      "bytes": 103932,
+      "duration_ms": 20666
     },
     {
       "key": "en-pilot-ar12Show3Tap",
@@ -867,7 +887,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 23736
+      "bytes": 23736,
+      "duration_ms": 4627
     },
     {
       "key": "en-pilot-ar12Use",
@@ -905,7 +926,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 30397
+      "bytes": 30397,
+      "duration_ms": 5978
     },
     {
       "key": "en-pilot-ar12UseNoPupil",
@@ -954,7 +976,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 46854
+      "bytes": 46854,
+      "duration_ms": 9269
     },
     {
       "key": "en-pilot-ar12UseNoLessons",
@@ -976,7 +999,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 20863
+      "bytes": 20863,
+      "duration_ms": 4051
     },
     {
       "key": "en-pilot-ar12UseThen",
@@ -1035,7 +1059,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 41761
+      "bytes": 41761,
+      "duration_ms": 8248
     },
     {
       "key": "en-pilot-ar12Apply",
@@ -1074,7 +1099,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 44503
+      "bytes": 44503,
+      "duration_ms": 8801
     },
     {
       "key": "en-pilot-ar12ApplyNoState",
@@ -1144,7 +1170,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 49989
+      "bytes": 49989,
+      "duration_ms": 9890
     },
     {
       "key": "en-pilot-ar12ApplyNoObject",
@@ -1193,7 +1220,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 37189
+      "bytes": 37189,
+      "duration_ms": 7318
     },
     {
       "key": "en-pilot-ar12ApplyThen",
@@ -1263,7 +1291,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 55605
+      "bytes": 55605,
+      "duration_ms": 11015
     },
     {
       "key": "en-pilot-ar12Fresh",
@@ -1302,7 +1331,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 36275
+      "bytes": 36275,
+      "duration_ms": 7147
     },
     {
       "key": "en-pilot-ar12FreshNo",
@@ -1324,7 +1354,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 40193
+      "bytes": 40193,
+      "duration_ms": 7917
     },
     {
       "key": "en-pilot-ar12FreshThen",
@@ -1363,7 +1394,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 33663
+      "bytes": 33663,
+      "duration_ms": 6623
     },
     {
       "key": "en-pilot-ar12Later",
@@ -1433,7 +1465,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 39540
+      "bytes": 39540,
+      "duration_ms": 7788
     },
     {
       "key": "en-pilot-ar12LaterA",
@@ -1458,7 +1491,8 @@
       "channels": 1,
       "source_file": "midterm/packs/g5t1/lessons/ar12-contextual-roles/lesson.json",
       "source_file_sha256": "29478e760dec7a1de260bd9f8d19a598e1141e379f9d3c412aae58da93031ab4",
-      "bytes": 5842
+      "bytes": 5842,
+      "duration_ms": 1048
     }
   ],
   "english_review": "14 original exact English-only recordings reused; 12 blind normalized exact, one only two/too homophone in prior English QC, one previously ambiguous phrase Or Move included in the private listening sheet and owner confirmed it was correct as heard. New English fragments generated from exact English source strings and checked phoneme IDs; not separately human-certified. Blind audio-only English extraction ASR: 9/18 normalized exact, 9 non-exact/inconclusive (isolated fragments/homophones; e.g. noun→non ASR but source phoneme nˈaʊn, not→nˈɒt). No ASR claimed as proof of pronunciation.",
@@ -1572,5 +1606,6 @@
       "normalized_exact": true
     }
   ],
-  "note": "Arabic-only exact approved MP3 unchanged; mixed speech decodes each approved native MP3 in full, no Arabic rerender or filtering, joins new English PCM and re-encodes combined MP3. Source printed Arabic and lesson text unchanged. No old Kareem newly rendered or copied into new assets."
+  "note": "Arabic-only exact approved MP3 unchanged; mixed speech decodes each approved native MP3 in full, no Arabic rerender or filtering, joins new English PCM and re-encodes combined MP3. Source printed Arabic and lesson text unchanged. No old Kareem newly rendered or copied into new assets.",
+  "timing_rule": "Milliseconds are decimal duration_sec ×1000 rounded half-up, matching authored pair_times.json. The two .5 ties are not Python ties-to-even."
 }

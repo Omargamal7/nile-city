@@ -4,6 +4,7 @@ NILE_ARABIC_SITE / NILE_ARABIC_OFFLINE may point to source-derived isolated cand
 """
 from pathlib import Path
 import os,sys,json,hashlib,base64,threading,http.server,socketserver,functools
+from decimal import Decimal, ROUND_HALF_UP
 from playwright.sync_api import sync_playwright
 ROOT=Path(os.getenv('NILE_ARABIC_ROOT') or Path(__file__).resolve().parents[2]).resolve()
 SITE=Path(os.getenv('NILE_ARABIC_SITE') or ROOT/'midterm/site/index.html').resolve()
@@ -27,7 +28,9 @@ for r in rows:
  f=audio/(k+'.mp3');assert sha(f.read_bytes())==r['sha256'];assert r['peak_dbfs']<0 and -35<r['rms_dbfs']<-8
  hk=host['mid-'+k]['audio'];assert hk=='a/'+r['sha256'][:12]+'.mp3'
  assert sha((SITE.parent/hk).read_bytes())==r['sha256'];assert sha(base64.b64decode(offline['mid-'+k]['audio']))==r['sha256']
- tk=k.replace('-pilot-','-');assert htimes[tk]==otimes[tk]==round(r['duration_sec']*1000)
+ tk=k.replace('-pilot-','-')
+ expected=int((Decimal(str(r['duration_sec']))*1000).quantize(Decimal('1'),rounding=ROUND_HALF_UP))
+ assert r['duration_ms']==expected and htimes[tk]==otimes[tk]==expected,(tk,r['duration_sec'],r['duration_ms'],htimes[tk],otimes[tk],expected)
  if not os.getenv('NILE_ARABIC_SITE'):assert r['sha256'][:12] in (SITE.parent/'sw.js').read_text()
 print('PASS 34 exact source texts, recorded SHA256, measured timings, web/embedded bytes (full build also SW hashes)',flush=True)
 class Handler(http.server.SimpleHTTPRequestHandler):

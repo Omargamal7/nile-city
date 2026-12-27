@@ -67,7 +67,7 @@ with sync_playwright() as pw:
         assert page.evaluate("clubBank.coins===0&&!clubBank.buy('home-pool')&&!clubBank.buy('home-jacuzzi')")
         for day in range(11):
             page.evaluate("(day)=>{window.__rewardDay=day;for(let i=0;i<30;i++)clubBank.answer({game:'kit',id:'water-'+day+'-'+i,right:true,ms:2200})}",day)
-        earned=page.evaluate('clubBank.coins');assert earned==1650,earned
+        earned=page.evaluate('clubBank.coins');assert earned==33000,earned
         page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
         btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Swimming pool 650 coins').click()
         assert state(page)['coins']==earned-650

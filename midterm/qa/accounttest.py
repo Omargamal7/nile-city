@@ -459,7 +459,7 @@ def main():
         saved_g5 = backend.saves[(5, 'child-5')]
         check('whole envelope saved with core, all, house, all.packs once', saved_g5['data']['version'] == 1
               and saved_g5['data']['core']['log']
-              and saved_g5['data']['all']['house']['coins'] == 10
+              and saved_g5['data']['all']['house']['coins'] == 200
               and saved_g5['data']['all']['house']['put'].get('garden:4,4') == 'chicken'
               and 'sample' in saved_g5['data']['all']['packs'], saved_g5['data'])
         check('family telemetry sent, deduplicated, and normalized to hyphens', len(backend.events) == 3
@@ -482,7 +482,7 @@ def main():
         page.evaluate("NileAccount.syncNow()")
         wait_for(page, "NileAccount.getState().state === 'synced' && NileAccount.getState().revision === 2")
         retry_reqs = [r for r in backend.requests if r['method'] == 'POST' and r['sub'] == 'save' and r['body']['baseRevision'] == 1]
-        check('interrupted retry reuses identical mutationId with zero double coins', len(retry_reqs) >= 2 and all(r['body']['mutationId'] == first_mid for r in retry_reqs) and backend.saves[(5, 'child-5')]['data']['all']['house']['coins'] == 15)
+        check('interrupted retry reuses identical mutationId with zero double coins', len(retry_reqs) >= 2 and all(r['body']['mutationId'] == first_mid for r in retry_reqs) and backend.saves[(5, 'child-5')]['data']['all']['house']['coins'] == 300)
 
         # Concurrent edit while POST save is in-flight.
         backend.hold_next_save = True
@@ -490,11 +490,11 @@ def main():
         page.evaluate("NileAccount.syncNow(); void 0")
         page.wait_for_timeout(200)
         assert backend.held_saves, 'expected held in-flight save'
-        # Edit while in-flight (+5 more coins -> 25 total)
+        # Edit while in-flight (+100 more coins -> 500 total)
         page.evaluate("clubBank.answer({game:'kit', id:'a-conc2', right:true, ms:3000})")
         backend.release_held()
         wait_for(page, "NileAccount.getState().state === 'synced' && NileAccount.getState().revision === 4", timeout=15000)
-        check('concurrent edit during ack persists without losing mutation', backend.saves[(5, 'child-5')]['data']['all']['house']['coins'] == 25, backend.saves[(5, 'child-5')]['data']['all']['house']['coins'])
+        check('concurrent edit during ack persists without losing mutation', backend.saves[(5, 'child-5')]['data']['all']['house']['coins'] == 500, backend.saves[(5, 'child-5')]['data']['all']['house']['coins'])
 
         # 7. Stale response after account switch + Grade 5 Friend account (no telemetry!) + zero leakage.
         backend.hold_next_save = True
@@ -529,10 +529,10 @@ def main():
         page.evaluate('NileAccount.syncNow()')
         wait_for(page, "NileAccount.getState().state === 'synced' && NileAccount.getState().revision === 1")
         ev_reqs_after = len([r for r in backend.requests if r['sub'] == 'events' and r['grade'] == 5])
-        check('friend cloud save works on g5 API', any(v['data']['all']['house']['coins'] == 5 for (g, _), v in backend.saves.items() if g == 5 and _ != 'child-5'))
+        check('friend cloud save works on g5 API', any(v['data']['all']['house']['coins'] == 100 for (g, _), v in backend.saves.items() if g == 5 and _ != 'child-5'))
         check('friend sends ZERO dashboard telemetry events', ev_reqs_after == ev_reqs_before and len(backend.events) == ev_count_before)
 
-        # 8. Cross-device reload (fresh context logs into Account A and pulls rev 5 = 30 coins since a-stale committed on server before switch!).
+        # 8. Cross-device reload (fresh context logs into Account A and pulls rev 5 = 600 coins since a-stale committed on server before switch!).
         ctx2 = browser.new_context(viewport={'width': 1024, 'height': 716}, has_touch=True)
         route_app(ctx2, backend, full_html_web, leaks)
         p2 = ctx2.new_page()
@@ -540,18 +540,18 @@ def main():
         ui_auth(p2, 'login', 5, 'synth-g5', 'pass-g5-test')
         wait_for(p2, "NileAccount.isSignedIn() && NileAccount.getProfile()?.id === 'child-5' && NileAccount.getState().state === 'synced'")
         p2.locator('#nileAcctDialog .na-close').click()
-        check('cross-device pulls exact coins, core, house, and packs', p2.evaluate("clubBank.coins === 30 && !!data().log.length && clubBank.put['garden:4,4'] === 'chicken' && !!shelf().packs?.sample"))
+        check('cross-device pulls exact coins, core, house, and packs', p2.evaluate("clubBank.coins === 600 && !!data().log.length && clubBank.put['garden:4,4'] === 'chicken' && !!shelf().packs?.sample"))
 
         # 9. CAS 409 conflict preserves both without coin double!
-        # Device 1 (edit offline -> local coins 35)
+        # Device 1 (edit offline -> local coins 700)
         backend.offline = True
         p2.add_init_script("Object.defineProperty(navigator, 'onLine', { get: () => false, configurable: true });")
         p2.evaluate("Object.defineProperty(navigator, 'onLine', { get: () => false, configurable: true }); window.dispatchEvent(new Event('offline'))")
         p2.evaluate("clubBank.answer({game:'kit', id:'dev2-off', right:true, ms:3000})")
-        check('offline mutation saved locally', p2.evaluate("NileAccount.getState().state === 'offline' && clubBank.coins === 35"))
+        check('offline mutation saved locally', p2.evaluate("NileAccount.getState().state === 'offline' && clubBank.coins === 700"))
         # Offline reload with valid prior session resumes exact cached profile!
         p2.reload(wait_until='domcontentloaded')
-        check('offline reload with valid session resumes exact profile', p2.evaluate("NileAccount.isSignedIn() && NileAccount.getProfile().id === 'child-5' && clubBank.coins === 35"))
+        check('offline reload with valid session resumes exact profile', p2.evaluate("NileAccount.isSignedIn() && NileAccount.getProfile().id === 'child-5' && clubBank.coins === 700"))
 
         # Simulate another device updating cloud to rev+1 with coins=50
         rec = backend.saves[(5, 'child-5')]
@@ -564,14 +564,14 @@ def main():
         p2.evaluate("Object.defineProperty(navigator, 'onLine', { get: () => true, configurable: true }); window.dispatchEvent(new Event('online'))")
         p2.evaluate("NileAccount.syncNow()")
         wait_for(p2, "NileAccount.getState().state === 'conflict'")
-        check('CAS 409 preserves local 35 and cloud 50 (no coin double)', p2.evaluate('clubBank.coins === 35') and backend.saves[(5, 'child-5')]['data']['all']['house']['coins'] == 50)
+        check('CAS 409 preserves local 700 and cloud 50 (no coin double)', p2.evaluate('clubBank.coins === 700') and backend.saves[(5, 'child-5')]['data']['all']['house']['coins'] == 50)
         p2.locator('#naStatusBtn').click()
         p2.get_by_role('button', name='2. Keep cloud progress').wait_for(state='visible')
         p2.get_by_role('button', name='2. Keep cloud progress').click()
         p2.get_by_role('button', name='Yes, keep cloud').click()
         wait_for(p2, "clubBank.coins === 50 && NileAccount.getState().state === 'synced'")
         p2.locator('#nileAcctDialog .na-close').click()
-        check('conflict Keep cloud preserves safety copy of local 35', p2.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).backupSafety.envelope.all.house.coins === 35"))
+        check('conflict Keep cloud preserves safety copy of local 700', p2.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).backupSafety.envelope.all.house.coins === 700"))
 
         # 10. 413, 429, 401 handling (no endless retry loops!).
         backend.force_save_error = ('status', 413, {'error': 'Too large'})
@@ -579,14 +579,14 @@ def main():
         wait_for(p2, "NileAccount.getState().state === 'too-large'")
         attempts_413 = backend.save_attempts
         p2.wait_for_timeout(1200)
-        check('413 retains data and stops auto-retry loop', p2.evaluate('clubBank.coins === 55') and backend.save_attempts == attempts_413)
+        check('413 retains data and stops auto-retry loop', p2.evaluate('clubBank.coins === 150') and backend.save_attempts == attempts_413)
 
         backend.force_save_error = ('status', 429, {'error': 'Slow down'})
         p2.evaluate("NileAccount.syncNow()")
         wait_for(p2, "NileAccount.getState().state === 'throttled'")
         attempts_429 = backend.save_attempts
         p2.wait_for_timeout(1200)
-        check('429 retains data and backs off without hammering', p2.evaluate('clubBank.coins === 55') and backend.save_attempts == attempts_429)
+        check('429 retains data and backs off without hammering', p2.evaluate('clubBank.coins === 150') and backend.save_attempts == attempts_429)
 
         # Force 401 expiry (wipe session server-side, clear throttleWait by reopening fresh session test on p3)
         for tok in list(backend.sessions):
@@ -607,7 +607,7 @@ def main():
                 del backend.sessions[tok]
         p3.evaluate("NileAccount.syncNow()")
         wait_for(p3, "NileAccount.getState().state === 'expired'")
-        check('401 clears sessionStorage token and keeps unsent local data', p3.evaluate("!sessionStorage.getItem('nileAccount.v1.session') && clubBank.coins === 55"))
+        check('401 clears sessionStorage token and keeps unsent local data', p3.evaluate("!sessionStorage.getItem('nileAccount.v1.session') && clubBank.coins === 150"))
         # Reload while expired opens in Guest mode — NEVER exposes cached profile!
         p3.reload(wait_until='domcontentloaded')
         check('expired reload opens Guest without exposing cache', p3.evaluate("!NileAccount.isSignedIn() && clubBank.coins === 0"))
@@ -759,14 +759,14 @@ def main():
             c.writer = 'other-tab-ov2';
             c.seq = (c.seq || 0) + 1;
             c.writtenAt = Date.now() + 1000;
-            c.envelope.all.house.coins = base + 5;
+            c.envelope.all.house.coins = base + 100;
             localStorage.setItem(k, JSON.stringify(c));
             clubBank.answer({game:'kit', id:'ov-tab1-a', right:true, ms:3000});
             clubBank.answer({game:'kit', id:'ov-tab1-b', right:true, ms:3000});
             NileAccount.recordEvent({id:'ev-tab1-keep1', kind:'lesson', action:'completed', code:'lesson:ar02', label:'Tab1 Lesson'});
         }""", ov1_base)
-        check('tab-conflict preserves Tab 2 shared cache untouched', ov1.evaluate("NileAccount.getState().state === 'tab-conflict'") and ov1.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).envelope.all.house.coins") == ov1_base + 5)
-        check('tab-conflict writes live mutation and event to per-tab journal', ov1.evaluate("(() => { const k = Object.keys(localStorage).find(x => x.startsWith('nileAccount.v1.tab.')); if (!k) return false; const j = JSON.parse(localStorage.getItem(k)); return j.envelope.all.house.coins === " + str(ov1_base + 10) + " && j.events.some(e => e.id === 'ev-tab1-keep1'); })()"))
+        check('tab-conflict preserves Tab 2 shared cache untouched', ov1.evaluate("NileAccount.getState().state === 'tab-conflict'") and ov1.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).envelope.all.house.coins") == ov1_base + 100)
+        check('tab-conflict writes live mutation and event to per-tab journal', ov1.evaluate("(() => { const k = Object.keys(localStorage).find(x => x.startsWith('nileAccount.v1.tab.')); if (!k) return false; const j = JSON.parse(localStorage.getItem(k)); return j.envelope.all.house.coins === " + str(ov1_base + 200) + " && j.events.some(e => e.id === 'ev-tab1-keep1'); })()"))
         # Resolve Keep this tab with explicit confirmation
         ov1.locator('#naStatusBtn').click()
         ov1.get_by_role('button', name='Keep this tab’s progress').click()
@@ -776,8 +776,8 @@ def main():
         check('Keep this tab saves latest live coins, safety-backups other tab, unions event, clears journal', ov1.evaluate("""(base) => {
             const c = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5'));
             const j = Object.keys(localStorage).find(x => x.startsWith('nileAccount.v1.tab.'));
-            return c.envelope.all.house.coins === base + 10
-                && c.backupSafety?.envelope?.all?.house?.coins === base + 5
+            return c.envelope.all.house.coins === base + 200
+                && c.backupSafety?.envelope?.all?.house?.coins === base + 100
                 && c.events.some(e => e.id === 'ev-tab1-keep1')
                 && !j;
         }""", ov1_base))
@@ -935,13 +935,13 @@ def main():
             clubBank.answer({game:'kit', id:'guest-mem-only', right:true, ms:3000});
             Storage.prototype.setItem = orig;
         }""")
-        check('guest in-memory coin earned while localStorage failed', pgf.evaluate("clubBank.coins === 5 && lost === true"))
+        check('guest in-memory coin earned while localStorage failed', pgf.evaluate("clubBank.coins === 100 && lost === true"))
         ui_auth(pgf, 'login', 5, 'synth-g5', 'pass-g5-test')
         wait_for(pgf, "NileAccount.isSignedIn() && NileAccount.getState().state === 'synced'")
         pgf.locator('#nileAcctDialog .na-close').click()
         pgf.evaluate("NileAccount.signOut()")
         wait_for(pgf, "!NileAccount.isSignedIn()")
-        check('guest failed-write in-memory progress preserved across login/logout', pgf.evaluate("clubBank.coins === 5 && lost === true"))
+        check('guest failed-write in-memory progress preserved across login/logout', pgf.evaluate("clubBank.coins === 100 && lost === true"))
         ctx_gf.close()
 
         # 21. Stale inflightEvents finally does NOT clear new profile's inflightEvents ref!
@@ -1273,25 +1273,25 @@ def main():
         ctx_jr.set_offline(True)
         pjr.evaluate("window.dispatchEvent(new Event('offline'))")
         jr_base = pjr.evaluate('clubBank.coins')
-        # Create overlapping tab divergence -> shared cache gets jr_base+5, tab journal gets jr_base+10 + event.
+        # Create overlapping tab divergence -> shared cache gets jr_base+100, tab journal gets jr_base+200 + event.
         pjr.evaluate("""(base) => {
             const k = 'nileAccount.v1.cache.g5.child-5';
             const c = JSON.parse(localStorage.getItem(k));
             c.writer = 'jr-tab2';
             c.seq = (c.seq || 0) + 1;
             c.writtenAt = Date.now() + 1000;
-            c.envelope.all.house.coins = base + 5;
+            c.envelope.all.house.coins = base + 100;
             localStorage.setItem(k, JSON.stringify(c));
             clubBank.answer({game:'kit', id:'jr-keep-a', right:true, ms:3000});
             clubBank.answer({game:'kit', id:'jr-keep-b', right:true, ms:3000});
             NileAccount.recordEvent({id:'ev-jrec-keep', kind:'lesson', action:'completed', code:'lesson:ar03', label:'Journal Keep'});
         }""", jr_base)
-        # Immediate reload: recovered journal MUST re-surface tab-conflict with shared cache untouched (jr_base+5)!
+        # Immediate reload: recovered journal MUST re-surface tab-conflict with shared cache untouched (jr_base+100)!
         pjr.reload(wait_until='domcontentloaded')
         wait_for(pjr, "NileAccount.isSignedIn() && NileAccount.getState().state === 'tab-conflict'")
         check('reload re-presents divergent journal conflict without overwriting shared cache',
-              pjr.evaluate("clubBank.coins") == jr_base + 5
-              and pjr.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).envelope.all.house.coins") == jr_base + 5)
+              pjr.evaluate("clubBank.coins") == jr_base + 100
+              and pjr.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).envelope.all.house.coins") == jr_base + 100)
         pjr.locator('#naStatusBtn').click()
         check('recovered tab-conflict offers Export other tab backup button',
               pjr.get_by_role('button', name='Export other tab backup').is_visible())
@@ -1303,8 +1303,8 @@ def main():
               pjr.evaluate("""(base) => {
                   const c = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5'));
                   const leftG5 = Object.keys(localStorage).some(x => x.startsWith('nileAccount.v1.tab.') && x.endsWith('.g5.child-5'));
-                  return c.envelope.all.house.coins === base + 5
-                      && c.backupSafety?.envelope?.all?.house?.coins === base + 10
+                  return c.envelope.all.house.coins === base + 100
+                      && c.backupSafety?.envelope?.all?.house?.coins === base + 200
                       && c.events.some(e => e.id === 'ev-jrec-keep')
                       && !leftG5;
               }""", jr_base))
@@ -1320,7 +1320,7 @@ def main():
                 events: [{ id: 'ev-jrec-load', kind: 'lesson', action: 'completed', code: 'lesson:ar05', label: 'Journal Load' }],
                 sentEventIds: [], pending: null, at: Math.floor(Date.now()/1000), writtenAt: Date.now() + 2000
             };
-            j.envelope.all.house.coins = base + 15;
+            j.envelope.all.house.coins = base + 300;
             localStorage.setItem('nileAccount.v1.tab.jr-load-tab.g5.child-5', JSON.stringify(j));
         }""", jr_base)
         pjr.reload(wait_until='domcontentloaded')
@@ -1334,9 +1334,9 @@ def main():
               pjr.evaluate("""(base) => {
                   const c = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5'));
                   const leftG5 = Object.keys(localStorage).some(x => x.startsWith('nileAccount.v1.tab.') && x.endsWith('.g5.child-5'));
-                  return clubBank.coins === base + 15
-                      && c.envelope.all.house.coins === base + 15
-                      && c.backupSafety?.envelope?.all?.house?.coins === base + 5
+                  return clubBank.coins === base + 300
+                      && c.envelope.all.house.coins === base + 300
+                      && c.backupSafety?.envelope?.all?.house?.coins === base + 100
                       && c.events.some(e => e.id === 'ev-jrec-load')
                       && !leftG5;
               }""", jr_base))
@@ -1414,7 +1414,7 @@ def main():
         pd.goto(CANONICAL+'/',wait_until='domcontentloaded')
         check('denied storage getters keep guest boot available', pd.evaluate("!!window.NileAccount && !NileAccount.isSignedIn()"))
         pd.evaluate("clubBank.answer({game:'kit',id:'denied-storage',right:true,ms:3000})")
-        check('denied storage guest action stays in memory without API calls', pd.evaluate('clubBank.coins===5') and len(backend.requests)==requests_before)
+        check('denied storage guest action stays in memory without API calls', pd.evaluate('clubBank.coins===100') and len(backend.requests)==requests_before)
         denied.close()
 
         # 33. Neon review: clean-cache telemetry queue must survive a competing tab write.

@@ -32,11 +32,11 @@ with sync_playwright() as pw:
      assert fr.evaluate("()=>!!document.querySelector('#repairBench').getAnimations().length"),'normal-motion repair stamp missing'
    ev=p.evaluate('bankLog.filter(x=>x.event==="answer")[0]');tap(fr.locator('#next'));assert fr.evaluate('club.probe.over');return ev
   ev=answer_one(True,True);assert ev['coins']==0 and ev['id']==qid and ev['game']=='english-workshop',ev
-  ev=answer_one(True,False,key=True);assert ev['coins']==3 and ev['why']=='fixed',ev
+  ev=answer_one(True,False,key=True);assert ev['coins']==60 and ev['why']=='fixed',ev
   ev=answer_one(False,False);assert ev['coins']==0,ev
   key=('' if grade=='g5t1' else grade+'.')+'english-workshop/'+qid
   assert p.evaluate('k=>Object.keys(store.house.q).length===1&&Object.hasOwn(store.house.q,k)',key)
-  assert p.evaluate('()=>store.house.coins===3')
+  assert p.evaluate('()=>store.house.coins===60')
   # Enter normal Paper2 after repair: no leftover grammar mode, exact canonical Paper2 IDs.
   p.evaluate('go(null)');fr=p.frames[-1];fr.locator('#paperPicker').wait_for();tap(fr.locator('[data-paper="2"]'));assert fr.evaluate('round.every(q=>q.paper===2) && !repairMode');assert not fr.locator('#repairBench').is_visible()
   print('BANK+KEYBOARD+PAPER ISOLATION PASS',grade,key,flush=True)
