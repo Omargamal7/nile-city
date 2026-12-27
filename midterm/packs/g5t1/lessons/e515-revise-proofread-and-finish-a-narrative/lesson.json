@@ -11,284 +11,194 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-plot-mountain",
+    "scene": "english-document",
     "set": {
-      "stages": [
-        [
-          "Plan",
-          "Ideas and events"
-        ],
-        [
-          "Draft",
-          "Write the story"
-        ],
-        [
-          "Revise",
-          "Improve details"
-        ],
-        [
-          "Proofread",
-          "Check language"
-        ],
-        [
-          "Final",
-          "Publish"
-        ]
+      "kind": "process",
+      "title": "Writing process",
+      "labels": [
+        "Plan",
+        "Draft",
+        "Revise",
+        "Check",
+        "Final"
       ],
-      "focus": 2,
-      "look": "timeline"
+      "events": [
+        "Ideas and events",
+        "Write a first draft",
+        "Improve the details",
+        "Check language",
+        "Share the final story"
+      ],
+      "selected": 0
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Revise, proofread and finish a narrative"
-          ],
-          [
-            "Discover",
-            "Ideas and events"
-          ]
+        "kind": "process",
+        "title": "Writing process",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Revise",
+          "Check",
+          "Final"
         ],
-        "given": 1
+        "events": [
+          "Ideas and events",
+          "Write a first draft",
+          "Improve the details",
+          "Check language",
+          "Share the final story"
+        ],
+        "selected": 0
       },
-      "at": "closed",
-      "ask": "Which description might fit “Plan”?",
+      "ask": "What should we do before writing a draft?",
       "choices": {
-        "g0": "Ideas and events",
-        "g1": "Write the story"
+        "a": "Plan the story",
+        "b": "Publish immediately"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Plan",
-            "Ideas and events"
-          ],
-          [
-            "Draft",
-            "Write the story"
-          ],
-          [
-            "Revise",
-            "Improve details"
-          ],
-          [
-            "Proofread",
-            "Check language"
-          ],
-          [
-            "Final",
-            "Publish"
-          ]
+        "kind": "structure",
+        "title": "Plan a park story",
+        "events": [
+          "Park visit",
+          "Explore the path",
+          "Play with friends"
         ],
-        "focus": 0,
-        "look": "timeline"
+        "tag": "Plan the events",
+        "layout": "time"
       },
-      "do": "focus",
-      "say": "Plan: Ideas and events."
+      "do": "show",
+      "say": "Prewriting means planning. Brainstorm characters, setting, problem and ending before drafting.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the ordered plan."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Plan",
-            "Ideas and events"
-          ],
-          [
-            "Draft",
-            "Write the story"
-          ],
-          [
-            "Revise",
-            "Improve details"
-          ],
-          [
-            "Proofread",
-            "Check language"
-          ],
-          [
-            "Final",
-            "Publish"
-          ]
-        ],
-        "focus": 1,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "Write the first draft",
+        "beforeText": "Plan: park, path, friends.",
+        "afterText": "I went to the park.",
+        "chip": "Write draft"
       },
-      "do": "focus",
-      "say": "Draft: Write the story."
+      "do": "show",
+      "say": "Drafting means writing the story from your plan. It is a first version, not the final copy.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap to write an opening line."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Plan",
-            "Ideas and events"
-          ],
-          [
-            "Draft",
-            "Write the story"
-          ],
-          [
-            "Revise",
-            "Improve details"
-          ],
-          [
-            "Proofread",
-            "Check language"
-          ],
-          [
-            "Final",
-            "Publish"
-          ]
-        ],
-        "focus": 2,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "Revise for detail",
+        "beforeText": "I went to the park.",
+        "afterText": "I raced along the muddy path.",
+        "chip": "Improve detail",
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Revise: Improve details."
+      "do": "show",
+      "say": "Revising improves the writing itself. Add useful details or improve the order. I went to the park becomes I raced along the muddy path.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the revised detail."
+      }
     },
     {
       "name": "show4",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Plan",
-            "Ideas and events"
-          ],
-          [
-            "Draft",
-            "Write the story"
-          ],
-          [
-            "Revise",
-            "Improve details"
-          ],
-          [
-            "Proofread",
-            "Check language"
-          ],
-          [
-            "Final",
-            "Publish"
-          ]
-        ],
-        "focus": 3,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "Proofread language",
+        "beforeText": "we reached the gate",
+        "afterText": "We reached the gate.",
+        "chip": "Correct forms",
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Proofread: Check language."
+      "do": "show",
+      "say": "Proofreading checks language conventions such as spelling, capital letters, punctuation and grammar.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the correction."
+      }
     },
     {
       "name": "show5",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Plan",
-            "Ideas and events"
-          ],
-          [
-            "Draft",
-            "Write the story"
-          ],
-          [
-            "Revise",
-            "Improve details"
-          ],
-          [
-            "Proofread",
-            "Check language"
-          ],
-          [
-            "Final",
-            "Publish"
-          ]
+        "kind": "process",
+        "title": "Writing process",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Revise",
+          "Check",
+          "Final"
         ],
-        "focus": 4,
-        "look": "timeline"
-      },
-      "do": "focus",
-      "say": "Final: Publish."
-    },
-    {
-      "name": "rule1",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Plan before drafting."
-          ]
+        "events": [
+          "Ideas and events",
+          "Write a first draft",
+          "Improve the details",
+          "Check language",
+          "Share the final story"
         ],
-        "given": 0
+        "selected": 4
       },
-      "do": "reveal",
-      "say": "Plan before drafting."
-    },
-    {
-      "name": "rule2",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Revise for better details and order, then proofread spelling, punctuation and grammar."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Revise for better details and order, then proofread spelling, punctuation and grammar."
+      "do": "show",
+      "say": "Publishing means preparing the final copy after revision and proofreading. Read it once more before sharing.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the final stage."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "The school model expects a catchy title and about 250–300 words in four paragraphs; this game practices decisions, not full handwriting or automatic essay scoring."
-          ]
-        ],
-        "given": 0
+        "kind": "features",
+        "title": "Final checklist",
+        "labels": [
+          "Catchy title",
+          "Four paragraphs",
+          "250–300 words",
+          "Clear ending"
+        ]
       },
-      "do": "reveal",
-      "say": "The school model expects a catchy title and about 250–300 words in four paragraphs; this game practices decisions, not full handwriting or automatic essay scoring."
+      "do": "show",
+      "say": "For the school narrative, check the catchy title, four paragraphs, 250 to 300 words, ordered events and effective ending.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the final checklist."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A first draft says, “We went there and had fun.”"
-          ],
-          [
-            "Answer",
-            "Add a specific setting and sensory detail."
-          ]
-        ],
-        "given": 1
+        "kind": "edit",
+        "title": "Revise the story",
+        "beforeText": "We went there and had fun.",
+        "afterText": "We played on the warm beach.",
+        "chip": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A first draft says, “We went there and had fun.” — Which change is revising?",
       "choices": {
         "o0": "Add a specific setting and sensory detail.",
@@ -296,29 +206,26 @@
         "o2": "Count only the punctuation marks."
       },
       "right": "o0",
-      "wrong": "Revising improves the ideas and details, not merely surface errors.",
+      "wrong": {
+        "o1": "Erasing a title removes an important requirement; it does not improve the story detail.",
+        "o2": "Counting only punctuation is not revising ideas or descriptive content."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Revising improves the ideas and details, not merely surface errors."
+        "do": "show",
+        "say": "Revising adds a specific setting and sensory detail, making the original vague sentence more meaningful."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Fix the punctuation and capital letter."
-          ],
-          [
-            "Answer",
-            "We arrived early."
-          ]
-        ],
-        "given": 1
+        "kind": "edit",
+        "title": "Proofread the sentence",
+        "beforeText": "we arrived early",
+        "afterText": "We arrived early.",
+        "chip": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Fix the punctuation and capital letter. — Choose the corrected sentence.",
       "choices": {
         "o0": "we arrived early",
@@ -326,10 +233,13 @@
         "o2": "we arrived early?"
       },
       "right": "o1",
-      "wrong": "A statement begins with a capital letter and ends with a full stop.",
+      "wrong": {
+        "o0": "The sentence needs a capital W and an end mark.",
+        "o2": "This version still starts with a small w, and a statement takes a full stop, not a question mark."
+      },
       "then": {
-        "do": "reveal",
-        "say": "A statement begins with a capital letter and ends with a full stop."
+        "do": "show",
+        "say": "We arrived early. begins with a capital W and ends with a full stop."
       }
     }
   ],

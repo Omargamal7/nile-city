@@ -20,6 +20,15 @@ def check(p,k,n,size,phase):
  elif ss.get('kind') in ('device','features'):expected.extend(ss.get('labels',[]))
  elif ss.get('kind')=='compare':
   for pg in ss.get('pages',[]):expected.extend(pg.get('body',[]))
+ elif ss.get('kind') in ('plot','process'):
+  expected.extend(ss.get('labels',[]))
+  chosen=ss['events'][ss.get('selected',0)]
+  if phase in ('after','revealed'):expected.append(chosen)
+  if phase=='neutral' and chosen in visible:bad.append((k,n,size,phase,'premature plot outcome',chosen))
+ elif ss.get('kind')=='edit':
+  expected.append(ss['beforeText'])
+  if phase in ('after','revealed'):expected.append(ss['afterText'])
+  if phase=='neutral' and ss['afterText'] in visible:bad.append((k,n,size,phase,'premature edited answer',ss['afterText']))
  for t in expected:
   if t not in visible:bad.append((k,n,size,phase,'truncated/missing evidence',t,visible))
  if ss.get('tag') and phase in ('after','revealed') and ss['tag'] not in visible:bad.append((k,n,size,phase,'missing teaching reveal',ss['tag']))
