@@ -37,8 +37,8 @@ function art(){
  <g id="awAir" opacity="0">
   <path d="M376 146C404 132 426 132 444 148" stroke="#6ee7b7" stroke-width="3.5" fill="none"/><polygon points="440,141 450,152 436,152" fill="#6ee7b7"/>
   <path d="M442 184C418 198 396 198 374 184" stroke="#fdba74" stroke-width="3.5" fill="none"/><polygon points="378,191 368,180 382,180" fill="#fdba74"/>
-  <text x="410" y="128" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="15" font-weight="800">O₂</text>
-  <text x="410" y="212" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="15" font-weight="800">CO₂</text><g id="awGasTokens" opacity="0"><circle id="awG0" cx="376" cy="146" r="5" fill="#6ee7b7"/><circle id="awG1" cx="442" cy="184" r="5" fill="#fdba74"/></g>
+  <text x="410" y="128" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="22" font-weight="800">O₂</text>
+  <text x="410" y="212" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="22" font-weight="800">CO₂</text><g id="awGasTokens" opacity="0"><circle id="awG0" cx="376" cy="146" r="5" fill="#6ee7b7"/><circle id="awG1" cx="442" cy="184" r="5" fill="#fdba74"/></g>
  </g>`
 }
 function apply(L,set,k){
