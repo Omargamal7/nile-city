@@ -1,0 +1,110 @@
+"""Real My Home playable swing, bought with earned club coins, no mock economy."""
+import os,math,time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+URL=os.getenv('NILE_HOME_TEST_URL',(Path(__file__).resolve().parents[2]/'midterm/build/g6t1/index.html').as_uri())
+SIZES=[(360,640,'reduce'),(412,915,'no-preference'),(601,962,'reduce'),(962,601,'no-preference'),(1366,700,'no-preference')]
+PROBE="""()=>{
+ const mount=NileHomeEngine.mount;
+ window.NileHomeEngine={...NileHomeEngine,mount(opts){
+  let avatar=null,swings=new Map(),T=opts.THREE;
+  const art={...opts.art,createAvatar(...args){avatar=opts.art.createAvatar(...args);return avatar;},
+   createItem(...args){const m=opts.art.createItem(...args);if(args[1]==='home-swing'){swings.set(m.root,m);const dispose=m.dispose;m.dispose=()=>{swings.delete(m.root);dispose()}}return m;}};
+  window.swingPose=()=>{const row=[...swings.values()].find(m=>m.root.userData.homeInstanceId);if(!row)return null;
+   let pivot;row.root.traverse(o=>{if(o.userData.homeSwingPivot)pivot=o});
+   pivot.updateWorldMatrix(true,false);const p=new T.Vector3(0,-1.46,0).applyMatrix4(pivot.matrixWorld);
+   return {angle:pivot.rotation.x,seat:{x:p.x,y:p.y,z:p.z},avatar:{x:avatar.root.position.x,y:avatar.root.position.y,z:avatar.root.position.z}};
+  };
+  window.homeEvents=[];window.testHome=mount({...opts,art,emit(e){homeEvents.push(e);opts.emit?.(e)}});return testHome;
+ }};
+}"""
+def wait(page,expr,timeout=30):
+    end=time.monotonic()+timeout
+    while time.monotonic()<end:
+        if page.evaluate(expr):return
+        page.wait_for_timeout(100)
+    raise AssertionError(expr)
+def state(page):return page.evaluate('clubBank.homeHost().snapshot()')
+def tap(page,kind,instance=None,dest=None):
+    hit=page.evaluate("""({kind,id,dest})=>{const cv=document.querySelector('.nh-canvas'),c=cv.getBoundingClientRect(),eng=testHome;let best=null,score=Infinity;
+      for(let y=c.top+6;y<c.bottom-6;y+=6)for(let x=c.left+6;x<c.right-6;x+=6){
+        if(document.elementFromPoint(x,y)!==cv)continue;
+        const p=eng.pick(x,y);if(p.kind!==kind||(id&&p.instanceId!==id))continue;
+        const d=dest?Math.hypot(p.x-dest[0],p.z-dest[1]):0;
+        if(d<score){score=d;best={x,y,p};if(d===0)return best}
+      }return best}""",{'kind':kind,'id':instance,'dest':dest})
+    assert hit,(kind,instance,dest)
+    page.touchscreen.tap(hit['x'],hit['y']);return hit
+def btn(page,label):return page.get_by_role('button',name=label,exact=True)
+def shot(page,name):
+    d=os.getenv('HOME_SHOTS')
+    if d:
+        p=Path(d);p.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(p/name))
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
+    for w,h,motion in SIZES:
+        context=browser.new_context(viewport={'width':w,'height':h},has_touch=True,reduced_motion=motion)
+        page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(URL,wait_until='domcontentloaded',timeout=60000)
+        page.evaluate("for(let i=0;i<30;i++)clubBank.answer({game:'kit',id:'swing-test-'+i,right:true,ms:2200})")
+        before=page.evaluate('clubBank.coins');assert before>=120
+        page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click()
+        page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
+        btn(page,'Furnish').click();btn(page,'Garden swing 120 coins').click()
+        assert state(page)['coins']==before-120
+        # Default faces inward. Deliberately turn it outwards; placement must refuse
+        # a pitch whose seat-access point lies beyond the veranda.
+        btn(page,'Rotate').click();btn(page,'Rotate').click()
+        tap(page,'floor',dest=(-1.45,4.48))
+        assert not btn(page,'Place').is_enabled(),page.locator('.nh-note').inner_text()
+        assert 'clear space' in page.locator('.nh-note').inner_text(),page.locator('.nh-note').inner_text()
+        btn(page,'Rotate').click();btn(page,'Rotate').click()
+        if not btn(page,'Place').is_enabled():
+            for dest in [(-1.5,4.45),(-2.7,4.5),(0.3,4.5)]:
+                tap(page,'floor',dest=dest)
+                if btn(page,'Place').is_enabled():break
+        btn(page,'Place').click()
+        s=state(page);item=next(i for i in s['state']['items'] if i['typeId']=='home-swing')
+        assert s['coins']==before-120 and s['available']['home-swing']==0 and item['r']==2,s
+        btn(page,'Explore').click();tap(page,'item',item['instanceId']);btn(page,'Swing').click()
+        wait(page,"homeEvents.some(e=>e.type==='pose'&&e.pose==='swing'&&e.phase==='loop')",35)
+        page.wait_for_timeout(500)
+        if motion=='no-preference':
+            wait(page,'Math.abs(swingPose()?.angle||0)>.05',20)
+        p=page.evaluate('swingPose()');a=p['avatar'];b=p['seat']
+        assert math.dist([a[k] for k in 'xyz'],[b[k] for k in 'xyz'])<.005,(w,h,p)
+        if motion=='reduce':assert abs(p['angle'])<.001,p
+        else:assert abs(p['angle'])>.05,p
+        # Host saves the legal approach, never the oscillating render position.
+        saved=state(page)['state']['avatar']
+        assert math.hypot(saved['x']-item['x'],saved['z']-item['z'])>.825,(saved,item)
+        if w==962:
+            shot(page,'swing-tablet.png')
+            btn(page,'+').click();btn(page,'+').click();page.wait_for_timeout(300);shot(page,'swing-tablet-zoom.png')
+            btn(page,'Reset camera').click()
+        # A real right-thumb touch cancels cleanly, gets the player off the seat,
+        # and cannot continue moving when released.
+        j=page.locator('.nh-joystick').bounding_box();cx=j['x']+j['width']/2;cy=j['y']+j['height']/2
+        c=page.context.new_cdp_session(page)
+        c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':cx,'y':cy}]})
+        c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':cx+22,'y':cy-20}]})
+        page.wait_for_timeout(1250)
+        c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});c.detach()
+        wait(page,'Math.abs(swingPose().angle)<.001 && swingPose().avatar.y<.04',15)
+        assert state(page)['coins']==before-120
+        btn(page,'Furnish').click();btn(page,'Hide catalog').click();tap(page,'item',item['instanceId']);btn(page,'Store').click()
+        assert state(page)['available']['home-swing']==1 and state(page)['coins']==before-120
+        if page.locator('.nh-panel').is_hidden():btn(page,'Furnish').click()
+        btn(page,'Garden swing 1 ready to place').click()
+        for dest in [(-2.8,4.48),(-1.45,4.48),(0.3,4.4)]:
+            tap(page,'floor',dest=dest)
+            if btn(page,'Place').is_enabled():break
+        btn(page,'Place').click();s=state(page)
+        assert s['coins']==before-120 and s['available']['home-swing']==0
+        btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded',timeout=60000)
+        page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000)
+        assert state(page)==s,(w,h)
+        assert not errors,(w,h,errors)
+        print(f'PASS {w}x{h} {motion}: earn/buy, refuse blocked approach, seat/avatar synchronized, joystick exits, store/re-place and reload',flush=True)
+        context.close()
+    browser.close()

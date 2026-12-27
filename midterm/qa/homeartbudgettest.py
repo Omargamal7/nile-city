@@ -9,7 +9,7 @@ with sync_playwright() as p:
  const T=NileHomeThree,A=NileHomeArt,Q={dpr:1,level:'balanced',shadows:false,reducedMotion:true},c=document.createElement('canvas'),r=new T.WebGLRenderer({canvas:c,antialias:true}),s=new T.Scene(),camera=new T.OrthographicCamera(-15,15,15,-15,.1,100);
  r.setSize(960,640);s.add(new T.HemisphereLight(0xfff2de,0x5a6e84,1),new T.DirectionalLight(0xffe9cc,2.35));
  const world=A.createWorld(T,NileHomeLayout,Q),avatar=A.createAvatar(T,{skin:1,hair:1,shirt:2},Q);s.add(world.root,avatar.root);
- const ids=[...Object.keys(NileHomeCatalog),'home-sofa','home-bed','home-table','home-chair','home-bench','home-plant'];
+ const ids=[...Object.keys(NileHomeCatalog),'home-sofa','home-bed','home-table','home-chair','home-bench','home-plant'].slice(0,15);
  const items=ids.map((id,i)=>{const m=A.createItem(T,id,NileHomeCatalog[id],Q);m.root.position.set(-4.8+(i%5)*2.4,0,-2.8+Math.floor(i/5)*3.1);s.add(m.root);return m});
  s.traverse(x=>{if(x.isMesh)x.frustumCulled=false});const result=[];
  for(let q=0;q<4;q++){const a=Math.PI/4+q*Math.PI/2;camera.position.set(Math.sin(a)*16,10.9,Math.cos(a)*16);camera.lookAt(0,.7,0);world.setView({cameraPosition:camera.position,target:{x:0,y:.7,z:0}});r.render(s,camera);result.push({...r.info.render})}

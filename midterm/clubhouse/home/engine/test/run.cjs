@@ -381,4 +381,14 @@ test('art receives dimensions and actions but never host-only catalog prices', (
   rt.controller.dispose();
 });
 
+test('leisure seating reserves its real entry corridor and rejects another solid item blocking it', () => {
+  const swing={id:'home-swing',footprint:{w:1.65,d:1.65},allowedZones:['veranda'],solid:true,actions:['swing'],access:{x:0,z:1.3}};
+  const w={...world(starterState(),{'home-swing':1,'home-plant':1}),catalog:{...catalog,'home-swing':swing}};
+  const request={typeId:'home-swing',x:-1.5,z:4.5,r:0};
+  assert.equal(Core.canPlace(request,w).reason,'seat-access');
+  assert.equal(Core.canPlace({...request,r:2},w).ok,true);
+  w.state.items.push({...request,r:2,instanceId:'h7'});
+  assert.equal(Core.canPlace({typeId:'home-plant',x:-1.5,z:3.12,r:0},w).reason,'seat-access');
+});
+
 if (process.exitCode) process.exit(process.exitCode);
