@@ -125,21 +125,21 @@
     }
   ],
   "later": {
-    "ask": "y=2x, y=12. What is x?",
+    "ask": "A table shows x values 1, 2, 3 with matching y values 5, 9, 13. Which rule fits all three pairs?",
     "answer": [
       [
-        "6",
-        "12÷2=6. Check 2×6=12."
+        "y=4x+1",
+        "Each increase of 1 in x adds 4 to y. When x=1, 4×1+1=5; check 4×2+1=9 and 4×3+1=13."
       ]
     ],
-    "source": "M618; HW pp35–37,39–41; CW p115; M pp44–45.",
+    "source": "M618; HW pp35–37,39–41; CW p115; M pp44–45. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "24",
-      "b": "10",
-      "c": "14",
-      "d": "6"
+      "a": "y=4x+1",
+      "b": "y=3x+2",
+      "c": "y=4x−1",
+      "d": "y=x+4"
     },
-    "right": "d"
+    "right": "a"
   },
   "games": [
     {

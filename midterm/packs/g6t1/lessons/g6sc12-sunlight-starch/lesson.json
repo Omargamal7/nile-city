@@ -100,15 +100,20 @@
   }
  ],
  "later": {
-  "ask": "What does blue-black after iodine indicate?",
-  "say": "What does blue-black after iodine indicate?",
+  "ask": "In a virtual leaf investigation, two parts of the same leaf have the same water and air supply, but only one receives light. Why use parts of one leaf?",
+  "say": "In a virtual leaf investigation, two parts of the same leaf have the same water and air supply, but only one receives light. Why use parts of one leaf?",
   "choices": {
-   "a": "Oxygen",
-   "b": "Starch",
-   "c": "Salt"
+   "a": "To make the covered and uncovered parts different plant species",
+   "b": "To make iodine produce sunlight",
+   "c": "To keep other conditions similar and compare the effect of light"
   },
-  "right": "b",
-  "answer": [["Starch", "Iodine result"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 5-1, pp. 37–39, exercises 100–102"
+  "right": "c",
+  "answer": [
+   [
+    "To keep other conditions similar and compare the effect of light",
+    "Using parts of one leaf keeps many other conditions similar, making light the main factor being compared."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 5-1, pp. 37–39, exercises 100–102 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

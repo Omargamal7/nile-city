@@ -1,7 +1,7 @@
 // He kept the river clean, let the water flow, and gave. The text: book page 10. School questions: sheet pages 4 and 6.
 const garden=L=>L.full(land+pipe(160)+pipe(410)+bed(160)+bed(410)+water1+row(160,false))+layer(L,'w2',water2,false)+layer(L,'brick',brick)+layer(L,'dry',row(410,true))+layer(L,'green',row(410,false),false)
 const shut=L=>{at(L,'brick',0,0);L.show('w2',0);L.show('green',0);L.show('dry',1)}
-course({id:'tx02',order:112,title:'I kept the river clean',label:'لَمْ أُلَوِّثْ مَاءَ النَّهْرِ',page:'ar4',
+course({id:'tx02',order:112,title:'I kept the river clean',label:'لَمْ أُلَوِّثْ مَاءَ النَّهْرِ',page:'ar4',practicePages:["ar4","ar5","ar6"],
  cover:cover(river+old(130,112,1)+loaf(236,150,1)+girl(420,112,.9)),
  asks:{guess:'Will the second garden get water?',use:'The same kindness',fresh:'The spare bottle'},names:{yes:'Yes',no:'No',keep:'I took nothing from you',sorry:'He is sorry that he did it'},
  listen:'“He did not hurt the river. He let the water go to others, and he gave food and water.”',

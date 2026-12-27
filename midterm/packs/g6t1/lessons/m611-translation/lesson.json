@@ -153,22 +153,22 @@
     }
   ],
   "later": {
-    "ask": "\"Three times the sum of a and 2\"?",
+    "ask": "Which expression means five fewer than twice a number n?",
     "answer": [
       [
-        "3(a+2)",
-        "Multiply the whole sum, including a and 2, by 3."
+        "2n−5",
+        "Twice a number is 2n. Five fewer means subtract 5 from that result: 2n−5."
       ]
     ],
-    "source": "Our own question based on HW pp20,22–24,65–66; CW p53; NOV p2 Q4–5; M p32 and p34.",
+    "source": "Our own question based on HW pp20,22–24,65–66; CW p53; NOV p2 Q4–5; M p32 and p34. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "3a+2",
-      "o1": "a+6",
-      "o2": "3+a+2",
-      "o3": "3(a+2)"
+      "a": "5−2n",
+      "b": "2(n−5)",
+      "c": "2n−5",
+      "d": "2n+5"
     },
-    "right": "o3",
-    "say": "\"Three times the sum of a and 2\"?"
+    "right": "c",
+    "say": "Which expression means five fewer than twice a number n?"
   },
   "games": [
     {

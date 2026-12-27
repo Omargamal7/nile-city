@@ -9,7 +9,7 @@ const seat=(L,k)=>{const up=k==='began';for(const x in words)L.show('t'+x,+(x===
 const three=set=>Object.fromEntries(Object.entries(set).map(([k,t])=>[k,`<span lang="ar">${t}</span>`]))
 const gap=(ar,en)=>`<div class="pkLine ruText" lang="ar" dir="rtl">${ar}</div><p class="pkEn on">${en}</p>`
 
-lesson({id:'ar08',order:108,subject:'ar',title:'Where does the hamza sit?',label:'الْهَمْزَةُ الْمُتَطَرِّفَةُ عَلَى السَّطْرِ',page:'ar16',
+lesson({id:'ar08',order:108,subject:'ar',title:'Where does the hamza sit?',label:'الْهَمْزَةُ الْمُتَطَرِّفَةُ عَلَى السَّطْرِ',page:'ar16',practicePages:["ar16","ar17"],
  cover:()=>box('0 0 560 300',floor.replace('<svg ','<svg width="560" height="300" ')+g(300,66,tile('زْ','#fff').replace('<svg ','<svg width="166" height="166" '))+g(140,112,hamza.replace('<svg ','<svg width="130" height="121" '))),
  asks:{guess:'Where the hamza sits',start:'How to write “start”',began:'Where the hamza of “it began” sits',clever:'How to write “cleverness”',fresh:'How to write “full”'},names:{line:'On the line',letter:'On a letter',waw:'on waw',alif:'on alif',ya:'on yaa'},
  listen:'“The letter before it has no vowel, so the hamza stays down on the line.”',
