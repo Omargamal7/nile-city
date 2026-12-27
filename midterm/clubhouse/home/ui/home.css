@@ -12,3 +12,20 @@
 .nh-stage:has(.nh-joystick[hidden]) .nh-actions{right:8px}.nh-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}.nh-top{padding-top:max(8px,env(safe-area-inset-top))}
 
 .nh-root .nh-nav{background:var(--deep);position:static;width:100%;margin:0;flex:0 0 auto}.nh-root .nh-top{flex:0 0 auto}.nh-root .nh-nav button{min-height:44px}
+
+/* My Home quality tranche: warmer, coherent furniture catalogue and useful camera reset. */
+.nh-root{--deep:#173638;--panel:#264d4c;--accent:#efcb81}
+.nh-root .nh-top,.nh-root .nh-nav{background:linear-gradient(110deg,#173638,#204746)}
+.nh-title{letter-spacing:.035em}
+.nh-camera .nh-overview{grid-column:1/-1;font-size:23px}
+.nh-joystick{background:radial-gradient(circle,#29484a 0 34%,#244347d9 35% 63%,#16343ad9 64%);box-shadow:inset 0 0 0 5px #ffffff0e,0 6px 16px #263c3a55}
+.nh-knob{background:radial-gradient(circle at 36% 28%,#fff0bd,#e6b75d);box-shadow:0 4px 12px #0a272e77}
+.nh-panel{box-shadow:0 7px 24px #16363566;width:300px}
+.nh-root .nh-item:has(.nh-thumbnail){display:flex;flex-direction:row;align-items:center;gap:7px;padding:7px 6px;min-height:66px}
+.nh-thumbnail{flex:0 0 38px;width:38px;height:42px;padding:3px;background:#102c2e7d;border-radius:8px}
+.nh-item-caption{display:flex;min-width:0;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.nh-root .nh-item-caption span{font-size:.73rem;color:#f3d292}
+@media(max-width:750px){.nh-panel{width:220px}.nh-thumbnail{width:31px;flex-basis:31px;height:38px}}
+@media(max-width:400px){.nh-panel{width:175px}.nh-camera .nh-overview{min-width:44px}}
+
+.nh-panel[data-mode=avatar] .nh-item{width:100%;min-height:54px;margin-bottom:6px;justify-content:center}

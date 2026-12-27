@@ -4,7 +4,7 @@
   "title": "Dot plots and histograms",
   "label": "Dot plots and histograms",
   "source": "Grade 6 Maths draft M621. HW pp44–48,54; CW pp139,169; M p54 B Q2.1–3, p55 C Q2.1–3 (graph pack exact links).",
-  "scene": "grade6-data-display",
+  "scene": "math-statistics-workshop",
   "steps": [
     {
       "name": "guess",
@@ -53,16 +53,13 @@
     {
       "name": "show2",
       "set": {
-        "mode": "dots",
+        "mode": "hist",
         "values": [
-          2,
-          2,
           3,
-          4,
-          4,
-          4
+          7,
+          5
         ],
-        "label": "Six observations",
+        "label": "Intervals 0–<10,10–<20,20–<30",
         "kind": 0,
         "variant": ""
       },
@@ -157,5 +154,22 @@
       ],
       "label": "Dot plots and histograms"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "math-statistics-workshop",
+    "set": {
+      "mode": "dots",
+      "values": [
+        2,
+        2,
+        3,
+        4,
+        4,
+        4
+      ],
+      "label": "Six observations",
+      "kind": 0,
+      "variant": ""
+    }
+  }
 }

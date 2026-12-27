@@ -132,25 +132,20 @@
     walls.forEach(w => { grow(w.a.x, w.a.z); grow(w.b.x, w.b.z); });
     if (!isFinite(minX)) { minX = -6; maxX = 6; minZ = -4; maxZ = 5.5; }
     const spanX = maxX - minX, spanZ = maxZ - minZ, midX = (minX + maxX) / 2, midZ = (minZ + maxZ) / 2;
-    const mPlaster = mkMat(THREE, tr, PAL.plaster, 0.86, 0, { map: mkTex(THREE, tr, 'plaster', 256, 256, 2, 1) });
+    const mPlaster = mkMat(THREE, tr, 0xffffff, 0.86, 0, { map: mkTex(THREE, tr, 'plaster', 256, 256, 2, 1) });
     const mStub = mkMat(THREE, tr, PAL.plasterStub, 0.88), mBase = mkMat(THREE, tr, PAL.walnut, 0.56);
     const mTrim = mkMat(THREE, tr, PAL.darkWood, 0.48), mBrass = mkMat(THREE, tr, PAL.brass, 0.28, 0.85);
-    const mSill = mkMat(THREE, tr, PAL.stone, 0.62), mGlass = mkMat(THREE, tr, PAL.glass, 0.08, 0.1, { transparent: true, opacity: 0.34, depthWrite: false });
-    addMesh(THREE, root, tr.g(new THREE.BoxGeometry(spanX + 0.36, 0.18, spanZ + 0.36)), mkMat(THREE, tr, PAL.basalt, 0.85), midX, -0.17, midZ, 0, 0, 0, false, sh);
+    const mSill = mkMat(THREE, tr, PAL.stone, 0.62), mWainscot=mkMat(THREE,tr,0x658f85,.84), mRail=mkMat(THREE,tr,0xa68859,.68), mGlass = mkMat(THREE, tr, PAL.glass, 0.08, 0.1, { transparent: true, opacity: 0.34, depthWrite: false });
+    homeStageShadow(THREE,tr,root,spanX,spanZ,midX,midZ);
+    const plinthMat=mkMat(THREE,tr,0x705344,.77),lipMat=mkMat(THREE,tr,0xd8c4a2,.68);
+    addMesh(THREE,root,bevel(THREE,tr,spanX+.48,.22,spanZ+.48,.045,q),plinthMat,midX,-.23,midZ,0,0,0,false,sh);
+    addMesh(THREE,root,bevel(THREE,tr,spanX+.40,.12,spanZ+.40,.024,q),lipMat,midX,-.10,midZ,0,0,0,false,sh);
     zones.forEach(z => {
       const zw = z.xMax - z.xMin, zd = z.zMax - z.zMin, cx = (z.xMin + z.xMax) / 2, cz = (z.zMin + z.zMax) / 2, id = String(z.id || '');
       const isOut = /veranda|terrace|balcony|patio|outdoor/i.test(id), isBed = /bed/i.test(id);
-      const floorKind=isBed?'wood':'travertine', rx=Math.max(1,zw/2.2), ry=Math.max(1,zd/2.2);
-      const tex=typeof document!=='undefined' && typeof polishedFloorTexture==='function' ? polishedFloorTexture(THREE,tr,floorKind,256,256,rx,ry) : mkTex(THREE,tr,floorKind,256,256,rx,ry);
-      const fm = mkMat(THREE, tr, tex ? 0xffffff : isOut ? PAL.veranda : isBed ? 0xd2b38c : 0xe3d5bc, isOut ? 0.86 : isBed ? 0.68 : 0.80, 0, { map: tex });
-      addMesh(THREE, root, tr.g(new THREE.BoxGeometry(zw, 0.08, zd)), fm, cx, -0.04, cz, 0, 0, 0, false, sh);
-      if (!isOut) {
-        const inset=mkMat(THREE,tr,0xaa926c,.72);
-        for(const sign of [-1,1]) {
-          addMesh(THREE,root,tr.g(new THREE.BoxGeometry(zw-.18,.002,.025)),inset,cx,.002,cz+sign*(zd/2-.10));
-          addMesh(THREE,root,tr.g(new THREE.BoxGeometry(.025,.002,zd-.18)),inset,cx+sign*(zw/2-.10),.002,cz);
-        }
-      }
+      const tex=homeZoneSurface(THREE,tr,z);
+      const fm=mkMat(THREE,tr,tex?0xffffff:isOut?0x72988e:isBed?0xad8256:0xe4d0ac,isOut?.88:isBed?.72:.8,0,{map:tex});
+      addMesh(THREE,root,tr.g(new THREE.PlaneGeometry(zw,zd)),fm,cx,0,cz,-Math.PI/2,0,0,false,sh);
     });
     // Coordinator: local scenic glazing backing behind the true recessed opening, not a wall decal.
     let windowViewMat=null;
@@ -197,19 +192,31 @@
       wg.position.set(w.a.x, 0, w.a.z); wg.rotation.y = Math.atan2(-dz, dx);
       wg.add(upper, stub); root.add(wg);
       const nx0=-dz/len,nz0=dx/len,mx0=(w.a.x+w.b.x)/2,mz0=(w.a.z+w.b.z)/2;
-      const inside=side=>zones.some(z=>mx0+side*nx0*.35>z.xMin && mx0+side*nx0*.35<z.xMax && mz0+side*nz0*.35>z.zMin && mz0+side*nz0*.35<z.zMax);
-      const innerSide=inside(1)?1:-1;
+      const inside=side=>[.2,.4,.6,.8].some(t=>{
+        const xx=w.a.x+t*dx+side*nx0*.35,zz=w.a.z+t*dz+side*nz0*.35;
+        return zones.some(z=>xx>z.xMin&&xx<z.xMax&&zz>z.zMin&&zz<z.zMax);
+      });
+      const innerSide=inside(1)?1:-1, outerSide=-innerSide;
+      const internal=inside(1)&&inside(-1);
+      const stubH=internal?.46:STUB_H;
+      const panel=(x0,x1,y0,y1)=>{
+        if(internal||x1-x0<.04)return;
+        addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,y1-y0,.014)),mWainscot,(x0+x1)/2,(y0+y1)/2,innerSide*(WALL_T/2+.007));
+        addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,.026,.031)),mRail,(x0+x1)/2,y1,innerSide*(WALL_T/2+.015));
+      };
       const ops = (w.openings || []).map(o => ({
         s: clamp(o.offset || 0, 0, len), e: clamp((o.offset || 0) + (o.width || 0), 0, len),
         b: clamp(o.bottom || 0, 0, H), t: clamp((o.bottom || 0) + (o.height || 0), 0, H)
       })).filter(o => o.e - o.s > 0.02 && o.t - o.b > 0.02).sort((a, b) => a.s - b.s);
       const solid = (x0, x1) => {
         if (x1 - x0 < 0.005) return;
-        mkWallBox(upper, x0, x1, STUB_H, H, mPlaster, WALL_T);
-        mkWallBox(stub, x0, x1, 0, STUB_H, mStub, WALL_T);
-        mkWallBox(stub, x0, x1, STUB_H, STUB_H + 0.014, mBase, WALL_T + 0.012);
+        mkWallBox(upper,x0,x1,stubH,H,mPlaster,WALL_T);
+        mkWallBox(stub,x0,x1,0,stubH,mStub,WALL_T);
+        if(internal)mkWallBox(stub,x0,x1,stubH,stubH+.035,mBase,WALL_T+.026);
+        panel(x0,x1,stubH,.88);
         mkWallBox(stub, x0, x1, 0, 0.1, mBase, WALL_T + 0.022);
-        mkWallBox(upper, x0, x1, H - 0.06, H, mSill, WALL_T + 0.03);
+        mkWallBox(upper,x0,x1,H-.06,H,mSill,WALL_T+.03);
+        if(!internal)addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,.06,.027)),mRail,(x0+x1)/2,H-.18,innerSide*(WALL_T/2+.012));
       };
       let cur = 0;
       ops.forEach(o => {
@@ -219,13 +226,15 @@
         mkWallBox(upper, s, o.e, o.t, H, mPlaster, WALL_T);
         mkWallBox(upper, s, o.e, H - 0.06, H, mSill, WALL_T + 0.03);
         if (!isDoor) {
-          const sb = Math.min(STUB_H, o.b);
+          const sb = Math.min(stubH, o.b);
           mkWallBox(stub, s, o.e, 0, sb, mStub, WALL_T);
           mkWallBox(stub, s, o.e, 0, Math.min(0.1, sb), mBase, WALL_T + 0.022);
-          if (o.b > STUB_H) mkWallBox(upper, s, o.e, STUB_H, o.b, mPlaster, WALL_T);
+          if(o.b>stubH)mkWallBox(upper,s,o.e,stubH,o.b,mPlaster,WALL_T);
+          panel(s,o.e,stubH,Math.min(.88,o.b-.02));
           mkWallBox(upper, s - 0.02, o.e + 0.02, o.b - 0.022, o.b + 0.012, mSill, WALL_T + 0.075);
           if(windowViewMat)addMesh(THREE,upper,tr.g(new THREE.PlaneGeometry(o.e-s-2*ft,o.t-o.b-2*ft)),windowViewMat,(s+o.e)/2,(o.b+o.t)/2,-innerSide*.070,0,innerSide<0?Math.PI:0,0,false,false);
-          mkWallBox(upper, s + ft, o.e - ft, o.b + ft, o.t - ft, mGlass, 0.016);
+          mkWallBox(upper,s+ft,o.e-ft,o.b+ft,o.t-ft,mGlass,.016);
+          homeCurtains(THREE,tr,upper,o,innerSide);
           mkWallBox(upper, (s + o.e) / 2 - 0.012, (s + o.e) / 2 + 0.012, o.b + ft, o.t - ft, mBrass, 0.028);
           mkWallBox(upper, s + ft, o.e - ft, (o.b + o.t) / 2 - 0.012, (o.b + o.t) / 2 + 0.012, mBrass, 0.026);
         } else {
@@ -237,14 +246,12 @@
         cur = o.e;
       });
       solid(cur, len);
-      [0, len].forEach(ex => {
-        mkWallBox(upper, ex - 0.095, ex + 0.095, STUB_H, H, mPlaster, WALL_T + 0.01);
-        mkWallBox(stub, ex - 0.095, ex + 0.095, 0, STUB_H, mStub, WALL_T + 0.01);
-      });
+
       const nx = -dz / len, nz = dx / len, mx = (w.a.x + w.b.x) / 2, mz = (w.a.z + w.b.z) / 2;
       const isOuter = (Math.abs(nx) > 0.7 && (Math.abs(mx - minX) < 0.25 || Math.abs(mx - maxX) < 0.25)) || (Math.abs(nz) > 0.7 && (Math.abs(mz - minZ) < 0.25 || Math.abs(mz - maxZ) < 0.25));
       if(isOuter && typeof document!=='undefined' && typeof decorateHomeWall==='function')decorateHomeWall(THREE,tr,upper,len,H,ops,innerSide);
-      cutables.push({ upper, mx, mz, nx, nz, isOuter });
+      upper.userData.homeCutaway={kind:'wall',outer:isOuter,nx:nx*outerSide,nz:nz*outerSide};
+      cutables.push({upper,mx,mz,nx:nx*outerSide,nz:nz*outerSide,isOuter,stub});
     });
     zones.filter(z => /veranda|terrace|balcony|patio|outdoor/i.test(String(z.id || ''))).forEach(z => {
       [[z.xMin, z.zMin, z.xMax, z.zMin], [z.xMin, z.zMax, z.xMax, z.zMax], [z.xMin, z.zMin, z.xMin, z.zMax], [z.xMax, z.zMin, z.xMax, z.zMax]].forEach(e => {
@@ -255,7 +262,9 @@
         addMesh(THREE, upper, tr.g(new THREE.BoxGeometry(len, 0.045, 0.08)), mBrass, len / 2, 0.88, 0, 0, 0, 0, sh, sh);
         const cnt = Math.max(2, Math.floor(len / 0.28));
         for (let i = 0; i <= cnt; i++) addMesh(THREE, upper, tr.g(new THREE.BoxGeometry(0.024, 0.76, 0.024)), i % 4 ? mTrim : mBrass, (i / cnt) * len, 0.48, 0, 0, 0, 0, sh, false);
-        cutables.push({ upper, mx: (e[0] + e[2]) / 2, mz: (e[1] + e[3]) / 2, nx: -dz / len, nz: dx / len, isOuter: true });
+        const ex=(e[0]+e[2])/2,ez=(e[1]+e[3])/2, nx=-dz/len,nz=dx/len,sgn=(ex-(z.xMin+z.xMax)/2)*nx+(ez-(z.zMin+z.zMax)/2)*nz>0?1:-1;
+        upper.userData.homeCutaway={kind:'rail',outer:true,nx:nx*sgn,nz:nz*sgn};
+        cutables.push({upper,mx:ex,mz:ez,nx:nx*sgn,nz:nz*sgn,isOuter:true});
       });
     });
     if (quality && quality.artOwnLights) {
@@ -282,7 +291,9 @@
       const hl = Math.hypot(vx, vz); if (hl < 1e-4) return; vx /= hl; vz /= hl;
       cutables.forEach(w => {
         const dist = (w.mx - ox) * vx + (w.mz - oz) * vz, align = Math.abs(w.nx * vx + w.nz * vz);
-        w.upper.visible = w.isOuter && !(dist > 0.2 && align > 0.35); // internal divider stays cut away so avatar never disappears behind it
+        // A fixed outward normal makes cutaway independent of camera pan/zoom and prevents
+        // a near exterior wall or railing suddenly obscuring the avatar.
+        w.upper.visible = w.isOuter && (w.nx*vx+w.nz*vz < -0.15);
       });
     }
     return { root, setView, dispose: () => tr.dispose(root) };
@@ -297,17 +308,17 @@
     const mSage = mkMat(THREE, tr, PAL.sage, 0.84), mOchre = mkMat(THREE, tr, PAL.ochre, 0.82);
     const leg = (x, z, h, rt) => { addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(rt || 0.024, (rt || 0.024) * 0.72, h, 8)), mWal, x, h / 2, z, 0, 0, 0, sh, sh); addMesh(THREE, root, tr.g(new THREE.CylinderGeometry((rt || 0.024) * 0.74, (rt || 0.024) * 0.72, 0.04, 8)), mBrass, x, 0.02, z, 0, 0, 0, false, false); };
     let interactions = [], stateFn = () => {};
-    if (typeId !== 'home-rug') addShadow(THREE, tr, root, w * 1.16, d * 1.18, 0.85);
+    if (typeId !== 'home-rug') addShadow(THREE,tr,root,w*1.34,d*1.4,.95);
     if (typeId === 'home-sofa') {
       [[-w / 2 + 0.14, -d / 2 + 0.14], [w / 2 - 0.14, -d / 2 + 0.14], [-w / 2 + 0.14, d / 2 - 0.14], [w / 2 - 0.14, d / 2 - 0.14]].forEach(p => leg(p[0], p[1], 0.18, 0.03));
       addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.24, 0, 0, 0, 0, sh, sh);
-      const sofaVelvet=mkMat(THREE,tr,0x477d79,.93), sofaPiping=mkMat(THREE,tr,0x9ac6ad,.86);
+      const sofaVelvet=mkMat(THREE,tr,0x366b71,.91), sofaPiping=mkMat(THREE,tr,0x719d9c,.89);
       for(const side of [-1,1]){
         addMesh(THREE,root,bevel(THREE,tr,(w-.27)/2-.018,.14,d-.2,.045,q),sofaVelvet,side*(w-.27)/4,SEAT_Y-.07,.09,0,0,0,sh,sh);
         addMesh(THREE,root,tr.g(new THREE.BoxGeometry((w-.27)/2-.06,.008,.014)),sofaPiping,side*(w-.27)/4,SEAT_Y-.004,d/2-.07,0,0,0,sh,false);
       }
       addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.56, 0.18, 0.04, q), sofaVelvet, 0, 0.58, -d / 2 + 0.11, -0.08, 0, 0, sh, sh);
-      [-1, 1].forEach(s => { addMesh(THREE, root, bevel(THREE, tr, 0.14, 0.36, d - 0.04, 0.035, q), sofaVelvet, s * (w / 2 - 0.07), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, bevel(THREE, tr, 0.3, 0.28, 0.12, 0.05, q), s < 0 ? mTerr : mInd, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
+      [-1, 1].forEach(s => { addMesh(THREE, root, bevel(THREE, tr, 0.14, 0.36, d - 0.04, 0.035, q), sofaVelvet, s * (w / 2 - 0.07), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, bevel(THREE, tr, 0.32, 0.30, 0.15, 0.06, q), s < 0 ? mTerr : mInd, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
       for(const side of [-1,1])addMesh(THREE,root,bevel(THREE,tr,(w-.26)/2-.025,.32,.12,.04,q),sofaPiping,side*(w-.26)/4,.68,-d/2+.22,-.08,0,0,sh,sh);
       interactions = [
         { id: 'sit', approach: { x: -w * 0.22, z: d / 2 + 0.30 }, pose: { x: -w * 0.22, y: SEAT_Y, z: 0.14, facing: 0 }, durationMs: 0, loop: true }
@@ -317,6 +328,9 @@
       addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.23, 0, 0, 0, 0, sh, sh);
       addMesh(THREE, root, bevel(THREE, tr, w - 0.08, 0.2, d - 0.12, 0.045, q), mCream, 0, BED_Y - 0.1, 0.04, 0, 0, 0, sh, sh);
       addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.12, d * 0.5, 0.035, q), mTerr, 0, BED_Y - 0.015, d * 0.22, 0, 0, 0, sh, sh);
+      const mBedStripe=mkMat(THREE,tr,0xe8bb8a,.9);
+      for(const v of [-.15,.14,.18])addMesh(THREE,root,tr.g(new THREE.BoxGeometry(w-.09,.006,.025)),mBedStripe,0,BED_Y+.048,d*(.27+v));
+      addMesh(THREE,root,bevel(THREE,tr,w-.15,.045,.24,.018,q),mInd,0,BED_Y+.063,d*.39,0,0,0,sh,sh);
       addMesh(THREE, root, bevel(THREE, tr, w, 0.96, 0.09, 0.025, q), mWal, 0, 0.62, -d / 2 + 0.045, 0, 0, 0, sh, sh);
       addMesh(THREE, root, bevel(THREE, tr, w - 0.26, 0.54, 0.025, 0.01, q), mOchre, 0, 0.68, -d / 2 + 0.095, 0, 0, 0, sh, sh);
       [-1, 1].forEach(s => addMesh(THREE, root, bevel(THREE, tr, w * 0.36, 0.13, 0.36, 0.05, q), mLin, s * (w * 0.22), BED_Y + 0.06, -d / 2 + 0.31, 0.14, 0, 0, sh, sh));
@@ -420,7 +434,7 @@
   function createAvatar(THREE, look, quality) {
     const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
     const mSkin = mkMat(THREE, tr, 0xc8926d, 0.62), mHair = mkMat(THREE, tr, 0x261a14, 0.78), mShirt = mkMat(THREE, tr, 0x2f5f73, 0.8);
-    const mPants = mkMat(THREE, tr, 0x353b42, 0.86), mShoe = mkMat(THREE, tr, 0x5c3c24, 0.55), mEye = mkMat(THREE, tr, 0x1a1512, 0.3);
+    const mPants = mkMat(THREE, tr, 0x49576a, .87), mShoe = mkMat(THREE, tr, 0x5c3c24, 0.55), mEye = mkMat(THREE, tr, 0x1a1512, 0.3);
     let hairStyle=0,hairQuiff=null,hairCurls=null;
     const setLook = l => {
       if (!l) return;
@@ -436,34 +450,52 @@
     };
     setLook(look);
     const body = new THREE.Group(), hips = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group();
-    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y = 0.43; torso.scale.x=1.16; head.scale.set(1.42,1.30,1.23);
+    const footShadow=new THREE.Group();root.add(footShadow);addShadow(THREE,tr,footShadow,.8,.65,.8);
+    const mSole=mkMat(THREE,tr,0xe8e0ca,.9),mWhite=mkMat(THREE,tr,0xfff5e5,.48);
+    const collarMat=mkMat(THREE,tr,0xf2d7a0,.9);
+    hips.position.y = 0.88; torso.position.y = 0.08; head.position.y=.405;torso.scale.x=1.08;head.scale.set(1.53,1.40,1.40);
     body.add(hips); hips.add(torso); torso.add(head); root.add(body);
-    addMesh(THREE, hips, tr.g(new THREE.BoxGeometry(0.26, 0.14, 0.17)), mPants, 0, 0.03, 0, 0, 0, 0, sh, sh);
-    addMesh(THREE, torso, bevel(THREE,tr,0.30,0.38,0.18,.035,q), mShirt, 0, 0.19, 0, 0, 0, 0, sh, sh);
+    const waist=addMesh(THREE,hips,tr.g(new THREE.SphereGeometry(.14,14,9)),mPants,0,.025,0,0,0,0,sh,sh);waist.scale.set(1,.57,.77);
+    addMesh(THREE, torso, tr.g(new THREE.LatheGeometry([new THREE.Vector2(.11,0),new THREE.Vector2(.145,.02),new THREE.Vector2(.158,.13),new THREE.Vector2(.17,.30),new THREE.Vector2(.122,.37),new THREE.Vector2(.064,.39),new THREE.Vector2(0,.39)],16)).scale(1,1,.62), mShirt,0,0,0,0,0,0,sh,sh);
+    addMesh(THREE,torso,tr.g(new THREE.TorusGeometry(.068,.012,5,14)),collarMat,0,.369,.016,Math.PI/2,0,0,false,false);
+    const pocketMat=mkMat(THREE,tr,0xe9dcb1,.92);
+    addMesh(THREE,torso,bevel(THREE,tr,.054,.056,.012,.004,q),pocketMat,-.071,.24,.097,0,-.18,0,false,false);
     addMesh(THREE, head, tr.g(new THREE.CylinderGeometry(0.052, 0.06, 0.1, 8)), mSkin, 0, 0.03, 0, 0, 0, 0, sh, sh);
-    const skull = addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.118, 12, 10)), mSkin, 0, 0.16, 0, 0, 0, 0, sh, sh); skull.scale.set(0.95, 1.06, 0.98);
-    addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.124, 12, 9)), mHair, 0, 0.19, -0.02, 0, 0, 0, sh, false);
-    hairQuiff=addMesh(THREE, head, bevel(THREE,tr,0.19,0.06,0.08,.018,q), mHair, 0, 0.275, 0.03, 0.15, 0, 0, false, false);
+    const skull = addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.118,18,12)), mSkin, 0, 0.16, 0, 0, 0, 0, sh, sh); skull.scale.set(0.95, 1.06, 0.98);
+    const cap=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.125,16,9,0,Math.PI*2,0,Math.PI*.44)),mHair,0,.16,-.008,0,0,0,sh,false);cap.scale.set(.98,1.08,1.0);
+    const backHair=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.114,12,8)),mHair,0,.157,-.045,0,0,0,sh,false);backHair.scale.set(.96,.88,.73);
+    for(const side of [-1,1]){
+      const ear=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.030,10,7)),mSkin,side*.113,.151,-.003,0,0,0,sh,false);ear.scale.set(.56,1,.68);
+    }
+    hairQuiff=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.094,12,8)),mHair,-.015,.257,.033,-.18,0,-.20,false,false);hairQuiff.scale.set(1.12,.64,.78);
     hairCurls=new THREE.Group();head.add(hairCurls);for(let i=0;i<5;i++)addMesh(THREE,hairCurls,tr.g(new THREE.SphereGeometry(.038,7,5)),mHair,-.076+i*.038,.257+(i%2)*.014,.068,0,0,0,false,false);
     batchStatic(THREE,tr,hairCurls,false);setLook(look);
-    [-1, 1].forEach(s => addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.013, 6, 5)), mEye, s * 0.042, 0.17, 0.106, 0, 0, 0, false, false));
+    [-1,1].forEach(s=>{
+      const eye=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.017,9,6)),mWhite,s*.042,.172,.103,0,0,0,false,false);eye.scale.set(1,.78,.37);
+      const iris=addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.010,9,6)),mEye,s*.042,.172,.109,0,0,0,false,false);iris.scale.set(.82,1,.42);
+      addMesh(THREE,head,tr.g(new THREE.SphereGeometry(.003,6,4)),mWhite,s*.042-.003,.176,.113,0,0,0,false,false);
+    });
     addMesh(THREE, head, tr.g(new THREE.SphereGeometry(0.015, 6, 5)), mSkin, 0, 0.145, 0.115, 0, 0, 0, false, false);
     for(const s of [-1,1])addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.027,.006,.009)),mHair,s*.045,.197,.112,0,0,s*.08,false,false);
     const smileMat=mkMat(THREE,tr,0x7b4432,.7);addMesh(THREE,head,tr.g(new THREE.BoxGeometry(.036,.006,.007)),smileMat,0,.112,.115,0,0,0,false,false);
     const mkLeg = side => {
       const th = new THREE.Group(), kn = new THREE.Group();
       th.position.set(side * 0.092, 0, 0); kn.position.y = -0.38; hips.add(th); th.add(kn);
-      addMesh(THREE, th, tr.g(new THREE.CylinderGeometry(0.064, 0.055, 0.38, 8)), mPants, 0, -0.19, 0, 0, 0, 0, sh, sh);
-      addMesh(THREE, kn, tr.g(new THREE.CylinderGeometry(0.052, 0.044, 0.41, 8)), mPants, 0, -0.205, 0, 0, 0, 0, sh, sh);
-      addMesh(THREE, kn, tr.g(new THREE.BoxGeometry(0.092, 0.09, 0.21)), mShoe, 0, -0.455, 0.045, 0, 0, 0, sh, sh);
+      addMesh(THREE, th, tr.g(new THREE.CylinderGeometry(.076,.063,.38,12)), mPants, 0, -0.19, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, kn, tr.g(new THREE.CylinderGeometry(.061,.048,.41,12)), mPants, 0, -0.205, 0, 0, 0, 0, sh, sh);
+      const sneaker=addMesh(THREE,kn,tr.g(new THREE.SphereGeometry(.085,12,8)),mShoe,0,-.447,.045,0,0,0,sh,sh);sneaker.scale.set(.72,.49,1.25);
+      addMesh(THREE,kn,tr.g(new THREE.BoxGeometry(.067,.014,.013)),mSole,0,-.406,.065,0,0,0,false,false);
+      addMesh(THREE,kn,bevel(THREE,tr,.115,.025,.213,.008,q),mSole,0,-.496,.044,0,0,0,sh,sh);
       return { th, kn };
     };
     const mkArm = side => {
       const ar = new THREE.Group(), fo = new THREE.Group();
-      ar.position.set(side * 0.202, 0.33, 0); fo.position.y = -0.25; torso.add(ar); ar.add(fo);
-      addMesh(THREE, ar, tr.g(new THREE.CylinderGeometry(0.046, 0.041, 0.25, 8)), mShirt, 0, -0.125, 0, 0, 0, 0, sh, sh);
-      addMesh(THREE, fo, tr.g(new THREE.CylinderGeometry(0.039, 0.033, 0.23, 8)), mSkin, 0, -0.115, 0, 0, 0, 0, sh, sh);
-      addMesh(THREE, fo, tr.g(new THREE.SphereGeometry(0.036, 7, 5)), mSkin, 0, -0.24, 0, 0, 0, 0, false, false);
+      ar.position.set(side*.159,.323,0); fo.position.y = -0.25; torso.add(ar); ar.add(fo);
+      const shoulder=addMesh(THREE,ar,tr.g(new THREE.SphereGeometry(.053,12,8)),mShirt,0,-.017,0,0,0,0,sh,sh);shoulder.scale.set(.98,1.2,1);
+      addMesh(THREE,ar,tr.g(new THREE.CylinderGeometry(.052,.047,.158,12)),mShirt,0,-.090,0,0,0,0,sh,sh);
+      addMesh(THREE,ar,tr.g(new THREE.CylinderGeometry(.045,.041,.091,10)),mSkin,0,-.204,0,0,0,0,sh,sh);
+      addMesh(THREE, fo, tr.g(new THREE.CylinderGeometry(0.046, 0.037, 0.23, 12)), mSkin, 0, -0.115, 0, 0, 0, 0, sh, sh);
+      addMesh(THREE, fo, tr.g(new THREE.SphereGeometry(0.041, 10, 7)), mSkin, 0, -0.24, 0, 0, 0, 0, false, false);
       return { ar, fo };
     };
     const L = mkLeg(-1), R = mkLeg(1), aL = mkArm(-1), aR = mkArm(1);
@@ -503,7 +535,7 @@
       } else if (pose === 'interact') {
         trx = 0.1 * pw; rax = -1.2 * pw; rfx = -0.35 * pw;
       } else { lax = br * 2; rax = -br * 2; }
-      cup.visible = pose === 'tea'; book.visible = pose === 'read';
+      cup.visible=pose==='tea';book.visible=pose==='read';footShadow.visible=pose!=='sit'&&pose!=='rest';
       damp(body.position, 'y', by, a); damp(body.position, 'z', bz, a); damp(body.rotation, 'x', brx, a);
       damp(torso.rotation, 'x', trx, a); damp(torso.rotation, 'y', trY, a); damp(head.rotation, 'x', hrx, a);
       damp(L.th.rotation, 'x', ltx, a); damp(L.kn.rotation, 'x', lkx, a); damp(R.th.rotation, 'x', rtx, a); damp(R.kn.rotation, 'x', rkx, a);
