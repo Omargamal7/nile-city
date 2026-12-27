@@ -1,0 +1,253 @@
+{
+  "order": 555,
+  "subject": "en",
+  "title": "Clouds: metaphor, rhyme and scheme",
+  "label": "Clouds: metaphor, rhyme and scheme",
+  "source": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). Christina Rossetti, Clouds.",
+  "listen": "The poem Clouds compares white clouds to sheep on a blue hill; that is a metaphor. End words rhyme when they share a sound. The school sheet treats the poem’s rhyme pattern as irregular. Compare sounds, not simply spelling.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "hill",
+          "still"
+        ],
+        [
+          "slow",
+          "go"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Clouds: metaphor, rhyme and scheme"
+          ],
+          [
+            "Discover",
+            "still"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “hill”?",
+      "choices": {
+        "g0": "still",
+        "g1": "go"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "hill",
+            "still"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "hill: still."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "slow",
+            "go"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "slow: go."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Pattern",
+            "Changes"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Pattern: Changes."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The poem Clouds compares white clouds to sheep on a blue hill; that is a metaphor."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The poem Clouds compares white clouds to sheep on a blue hill; that is a metaphor."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "End words rhyme when they share a sound."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "End words rhyme when they share a sound."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The school sheet treats the poem’s rhyme pattern as irregular."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The school sheet treats the poem’s rhyme pattern as irregular."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Compare sounds, not simply spelling."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Compare sounds, not simply spelling."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "School poem Clouds describes white sheep on a blue hill; actually they are in the sky."
+          ],
+          [
+            "Answer",
+            "White clouds"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "School poem Clouds describes white sheep on a blue hill; actually they are in the sky. — What are the “white sheep” in the poem?",
+      "choices": {
+        "o0": "Real sheep",
+        "o1": "White clouds",
+        "o2": "White rocks"
+      },
+      "right": "o1",
+      "wrong": "Clouds are pictured as sheep; the poem is metaphorical.",
+      "then": {
+        "do": "reveal",
+        "say": "Clouds are pictured as sheep; the poem is metaphorical."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The poem calls the clouds sheep without using like or as."
+          ],
+          [
+            "Answer",
+            "Metaphor"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The poem calls the clouds sheep without using like or as. — What is the figure of speech?",
+      "choices": {
+        "o0": "Metaphor",
+        "o1": "Simile",
+        "o2": "Onomatopoeia"
+      },
+      "right": "o0",
+      "wrong": "A metaphor says one thing is another.",
+      "then": {
+        "do": "reveal",
+        "say": "A metaphor says one thing is another."
+      }
+    }
+  ],
+  "later": {
+    "ask": "End words from Clouds: hill, still, sheep, go. — Which pair rhymes?",
+    "say": "End words from Clouds: hill, still, sheep, go. — Which pair rhymes?",
+    "choices": {
+      "o0": "hill and sheep",
+      "o1": "hill and still",
+      "o2": "still and go"
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "hill and still",
+        "Hill and still end with the same sound."
+      ]
+    ],
+    "source": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). Christina Rossetti, Clouds."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p1-e555-1",
+        "g5t1-en-p1-e555-2",
+        "g5t1-en-p1-e555-3",
+        "g5t1-en-p1-e555-4",
+        "g5t1-en-p1-e555-5"
+      ],
+      "label": "Clouds: metaphor, rhyme and scheme"
+    }
+  ]
+}

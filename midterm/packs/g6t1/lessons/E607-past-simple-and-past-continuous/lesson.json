@@ -1,0 +1,186 @@
+{
+  "order": 607,
+  "subject": "en",
+  "title": "Past simple and past continuous",
+  "label": "Paper 1 · Past simple and past continuous",
+  "source": "Grammar and Sentence Structure booklet · p. 17, PDF page 21 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 20, PDF page 24; Grammar and Sentence Structure booklet · p. 21, PDF page 25; Grammar booklet, school model answers (all first term) · p. 20, PDF page 24 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Past",
+          "Long action",
+          "Short action",
+          "Finished"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Past simple and past continuous"
+      },
+      "ask": "Let's explore past simple and past continuous. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Past",
+          "Long action",
+          "Short action",
+          "Finished"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Past simple and past continuous"
+      },
+      "do": "show",
+      "say": "The past simple tense is for an action that happened and finished in the past: He worked hard yesterday.; Regular verbs: add -ed (looked), -d after e (smiled), -ied after consonant + y (studied), double the last letter after consonant-vowel-consonant (planned).; Irregular verbs follow no rules: go/went, do/did, have/had, buy/bought, catch/caught, run/ran.; Signal words: yesterday, last week, a month ago, in 2010."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Past",
+          "Long action",
+          "Short action",
+          "Finished"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Past simple and past continuous"
+      },
+      "do": "show",
+      "say": "Negative: did + not + verb: He didn't go to school yesterday.; Question: did + subject + verb: Did he go to school yesterday?; Be needs no helper: They weren't invited. Was he in the office yesterday?"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Past",
+          "Long action",
+          "Short action",
+          "Finished"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Past simple and past continuous"
+      },
+      "do": "show",
+      "say": "The past continuous tense is for:; a long action interrupted by a short one (past simple): When I was working, Mum entered.; two long actions at the same time: While I was cooking, my sister was watching TV.; a specific time in the past: The baby was crying at 6 o'clock yesterday.; Form: was / were + verb + ing. Signal words: when, while, as."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Past",
+          "Long action",
+          "Short action",
+          "Finished"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Past simple and past continuous"
+      },
+      "do": "show",
+      "say": "School answer: I was reading a book when the lights went out. The long action is reading. The short action is the lights going out."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Past simple and past continuous"
+      },
+      "ask": "They ______ dinner when the phone rang.",
+      "choices": {
+        "a": "had",
+        "b": "were having",
+        "c": "have",
+        "d": "are having"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "A long past action interrupted by a short one uses the past continuous. School answer: were having."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Past simple and past continuous"
+      },
+      "ask": "We ___ football yesterday.",
+      "choices": {
+        "a": "played",
+        "b": "are playing",
+        "c": "have played"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "Yesterday is a finished time, so use the past simple."
+      }
+    }
+  ],
+  "later": {
+    "ask": "While the rain ___, we stayed indoors.",
+    "answer": [
+      [
+        "was falling",
+        "Use past continuous for an ongoing past action."
+      ]
+    ],
+    "source": "Grammar and Sentence Structure booklet · p. 20, PDF page 24; Grammar and Sentence Structure booklet · p. 21, PDF page 25; Grammar booklet, school model answers (all first term) · p. 20, PDF page 24 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "falls",
+      "b": "has fallen",
+      "c": "was falling"
+    },
+    "right": "c"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e607-1",
+        "g6t1-en-p1-e607-2",
+        "g6t1-en-p1-e607-3"
+      ],
+      "label": "Paper 1 · Past simple and past continuous"
+    }
+  ]
+}

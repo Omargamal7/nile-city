@@ -1,0 +1,240 @@
+{
+  "order": 708,
+  "subject": "en",
+  "title": "Poetry imagery and order",
+  "label": "Paper 2 · Poetry imagery and order",
+  "source": "Ministry Poetry sheet, school model answers · PDF page 4 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 5 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 6 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "ask": "Let's explore poetry imagery and order. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "do": "show",
+      "say": "An adjective describes a noun. The poet uses adjectives to describe the things God made."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "do": "show",
+      "say": "School answers:; little flower; little bird; glowing colors; tiny wings; purple-headed mountain; cold wind; pleasant summer sun; ripe fruits"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "do": "show",
+      "say": "Imagery in a poem creates pictures in the reader's mind.; The adjectives help you see the picture, for example purple-headed mountain and glowing colors."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "do": "show",
+      "say": "One question asks you to number the lines of the first two verses in the correct order.; Learn the first two verses by heart so you can do this."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "do": "show",
+      "say": "School answer order: 1 All things bright and beautiful, 2 All creatures great and small, 3 All things wise and wonderful, 4 The Lord God made them all, 5 Each little flower that opens, 6 Each little bird that sings, 7 He made their glowing colors, 8 He made their tiny wings."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "do": "show",
+      "say": "Some questions ask about details in verses 3 and 4. Find the line that answers it."
+    },
+    {
+      "name": "show7",
+      "set": {
+        "mode": "poetry",
+        "labels": [
+          "tiny wings",
+          "purple-headed",
+          "river",
+          "ripe fruit"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "do": "show",
+      "say": "School answers:; What is at the bottom of the mountain? the river; What happens early in the morning? The sun rises and brightens the sky.; What time of year is it? It is summer.; Where are the ripe fruits? in the garden"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "ask": "Which adjective does the poet use to describe the mountain?",
+      "choices": {
+        "a": "purple-headed",
+        "b": "tiny",
+        "c": "ripe",
+        "d": "pleasant"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "School answer: purple-headed mountain."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Poetry imagery and order"
+      },
+      "ask": "Which adjective does the poet use to describe the wings?",
+      "choices": {
+        "a": "glowing",
+        "b": "tiny",
+        "c": "cold",
+        "d": "little"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "School answer: tiny wings."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Where are the ripe fruits?",
+    "answer": [
+      [
+        "in the garden",
+        "School answer: in the garden."
+      ]
+    ],
+    "source": "Ministry Poetry sheet, school model answers · PDF page 6 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "in the garden",
+      "b": "on the mountain",
+      "c": "by the river"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p2-e623-1",
+        "g6t1-en-p2-e623-2",
+        "g6t1-en-p2-e623-3",
+        "g6t1-en-p2-e623-4",
+        "g6t1-en-p2-e623-5"
+      ],
+      "label": "Paper 2 · Poetry imagery and order"
+    }
+  ]
+}

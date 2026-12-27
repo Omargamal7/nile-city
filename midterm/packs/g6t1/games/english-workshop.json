@@ -1,0 +1,1241 @@
+{
+  "slug": "english-workshop",
+  "subject": "en",
+  "title": "Writer's Workshop",
+  "topic": "A-Level grammar and writing",
+  "tiers": {
+    "1": {
+      "nameEn": "Explore",
+      "nameAr": "",
+      "count": 19
+    },
+    "2": {
+      "nameEn": "Practice",
+      "nameAr": "",
+      "count": 15
+    },
+    "3": {
+      "nameEn": "Challenge",
+      "nameAr": "",
+      "count": 19
+    }
+  },
+  "items": [
+    {
+      "id": "g6t1-en-p1-e605-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "My uncle ______ us every summer during the school vacation.",
+      "promptEn": "My uncle ______ us every summer during the school vacation.",
+      "options": [
+        "visits",
+        "is visiting",
+        "visited",
+        "has visited"
+      ],
+      "answer": 0,
+      "hint": "\"Every summer\" is a habit, so present simple with s for a singular subject (worked out from the booklet rule; the sheet's answers are not posted yet).",
+      "sourceLabel": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 1, PDF page 1; Grammar and Sentence Structure booklet · p. 10, PDF page 14 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E605",
+      "visual": {
+        "mode": "edit",
+        "context": "My uncle ______ us every summer during the school vacation.",
+        "prefix": "My uncle ",
+        "suffix": " us every summer during the school vacation."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e605-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which sentence uses present simple for a routine?",
+      "promptEn": "Which sentence uses present simple for a routine?",
+      "options": [
+        "She walks to school daily.",
+        "She is walking now.",
+        "She walked yesterday."
+      ],
+      "answer": 0,
+      "hint": "A repeated routine takes the present simple.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 10, PDF page 14 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E605",
+      "visual": {
+        "mode": "edit",
+        "context": "Which sentence uses present simple for a routine?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e605-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the correct negative: He ___ play on Fridays.",
+      "promptEn": "Choose the correct negative: He ___ play on Fridays.",
+      "options": [
+        "do not",
+        "did not",
+        "does not"
+      ],
+      "answer": 2,
+      "hint": "With he/she/it, use does not + base verb.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E605",
+      "visual": {
+        "mode": "edit",
+        "context": "Choose the correct negative: He ___ play on Fridays.",
+        "prefix": "Choose the correct negative: He ",
+        "suffix": " play on Fridays."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e606-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "The students ______ in class at the moment.",
+      "promptEn": "The students ______ in class at the moment.",
+      "options": [
+        "write",
+        "are writing",
+        "wrote",
+        "have written"
+      ],
+      "answer": 1,
+      "hint": "\"At the moment\" signals the present continuous. School answer: are writing.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 14, PDF page 18 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E606",
+      "visual": {
+        "mode": "edit",
+        "context": "The students ______ in class at the moment.",
+        "prefix": "The students ",
+        "suffix": " in class at the moment."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e606-2",
+      "tier": 2,
+      "type": "tf",
+      "prompt": "\"The flower is smelling nice.\" is a correct sentence.",
+      "promptEn": "\"The flower is smelling nice.\" is a correct sentence.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "hint": "Smell (a sense) is a stative verb here, so no -ing. The school answer chooses \"The flower smells nice.\"",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 28, PDF page 32 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E606",
+      "visual": {
+        "mode": "edit",
+        "context": "\"The flower is smelling nice.\" is a correct sentence."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e606-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which is a stative verb in its ordinary meaning?",
+      "promptEn": "Which is a stative verb in its ordinary meaning?",
+      "options": [
+        "believe",
+        "run",
+        "dance"
+      ],
+      "answer": 0,
+      "hint": "Believe describes a state of mind, not an activity.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 28, PDF page 32; Grammar booklet, school model answers (all first term) · p. 28, PDF page 32 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E606",
+      "visual": {
+        "mode": "edit",
+        "context": "Which is a stative verb in its ordinary meaning?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e607-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "They ______ dinner when the phone rang.",
+      "promptEn": "They ______ dinner when the phone rang.",
+      "options": [
+        "had",
+        "were having",
+        "have",
+        "are having"
+      ],
+      "answer": 1,
+      "hint": "A long past action interrupted by a short one uses the past continuous. School answer: were having.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 20, PDF page 24 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E607",
+      "visual": {
+        "mode": "edit",
+        "context": "They ______ dinner when the phone rang.",
+        "prefix": "They ",
+        "suffix": " dinner when the phone rang."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e607-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "We ___ football yesterday.",
+      "promptEn": "We ___ football yesterday.",
+      "options": [
+        "played",
+        "are playing",
+        "have played"
+      ],
+      "answer": 0,
+      "hint": "Yesterday is a finished time, so use the past simple.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 17, PDF page 21 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E607",
+      "visual": {
+        "mode": "edit",
+        "context": "We ___ football yesterday.",
+        "prefix": "We ",
+        "suffix": " football yesterday."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e607-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "While the rain ___, we stayed indoors.",
+      "promptEn": "While the rain ___, we stayed indoors.",
+      "options": [
+        "falls",
+        "has fallen",
+        "was falling"
+      ],
+      "answer": 2,
+      "hint": "Use past continuous for an ongoing past action.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 20, PDF page 24; Grammar and Sentence Structure booklet · p. 21, PDF page 25; Grammar booklet, school model answers (all first term) · p. 20, PDF page 24 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E607",
+      "visual": {
+        "mode": "edit",
+        "context": "While the rain ___, we stayed indoors.",
+        "prefix": "While the rain ",
+        "suffix": ", we stayed indoors."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e608-1",
+      "tier": 1,
+      "type": "tf",
+      "prompt": "\"My grandparents have lived in the same house ___ 1995.\" The missing word is since.",
+      "promptEn": "\"My grandparents have lived in the same house ___ 1995.\" The missing word is since.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "1995 is a starting point, so since. School answer.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 48, PDF page 52 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E608",
+      "visual": {
+        "mode": "edit",
+        "context": "\"My grandparents have lived in the same house ___ 1995.\" The missing word is since.",
+        "prefix": "\"My grandparents have lived in the same house ",
+        "suffix": " 1995.\" The missing word is since."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e608-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Sarah ______ the invitation yet.",
+      "promptEn": "Sarah ______ the invitation yet.",
+      "options": [
+        "didn't send",
+        "hasn't sent",
+        "doesn't send",
+        "isn't sending"
+      ],
+      "answer": 1,
+      "hint": "Yet in a negative sentence goes with the present perfect. School answer: hasn't sent.",
+      "sourceLabel": "Present Perfect and Relative Pronouns sheet, school model answers · p. 3, PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E608",
+      "visual": {
+        "mode": "edit",
+        "context": "Sarah ______ the invitation yet.",
+        "prefix": "Sarah ",
+        "suffix": " the invitation yet."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e608-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "______ you ever ______ a horse?",
+      "promptEn": "______ you ever ______ a horse?",
+      "options": [
+        "Did / ride",
+        "Are / riding",
+        "Have / ridden",
+        "Do / ride"
+      ],
+      "answer": 2,
+      "hint": "Ever goes with the present perfect: have + past participle (worked out from the booklet rule; the sheet's answers are not posted yet).",
+      "sourceLabel": "Extra Mid-Year Grammar Revision sheet (answers not posted yet) · p. 2, PDF page 2; Grammar and Sentence Structure booklet · p. 49, PDF page 53 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E608",
+      "visual": {
+        "mode": "edit",
+        "context": "______ you ever ______ a horse?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e609-1",
+      "tier": 1,
+      "type": "tf",
+      "prompt": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
+      "promptEn": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "A prediction from evidence (the clouds) uses be going to. School answer.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 31, PDF page 35 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E609",
+      "visual": {
+        "mode": "edit",
+        "context": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
+        "prefix": "\"Look at those clouds! It ",
+        "suffix": " rain soon.\" The school answer is \"is going to\"."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e609-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "If you ______ (mix) red and blue, you ______ (get) purple.",
+      "promptEn": "If you ______ (mix) red and blue, you ______ (get) purple.",
+      "options": [
+        "mix / get",
+        "mixed / got",
+        "mix / will get",
+        "will mix / get"
+      ],
+      "answer": 0,
+      "hint": "A scientific fact uses type 0: present simple in both parts. School answer: mix, get.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 26, PDF page 30 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E609",
+      "visual": {
+        "mode": "edit",
+        "context": "If you ______ (mix) red and blue, you ______ (get) purple."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e609-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "If I ______ (study), I ______ (pass) the test.",
+      "promptEn": "If I ______ (study), I ______ (pass) the test.",
+      "options": [
+        "study / pass",
+        "study / will pass",
+        "studied / passed",
+        "will study / pass"
+      ],
+      "answer": 1,
+      "hint": "A possible future result uses type 1: if + present simple, will + verb. School answer.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E609",
+      "visual": {
+        "mode": "edit",
+        "context": "If I ______ (study), I ______ (pass) the test."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e610-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "\"The water moves smoothly around the large stones.\" What part of speech is smoothly?",
+      "promptEn": "\"The water moves smoothly around the large stones.\" What part of speech is smoothly?",
+      "options": [
+        "adjective",
+        "adverb",
+        "noun",
+        "preposition"
+      ],
+      "answer": 1,
+      "hint": "Smoothly tells how the water moves. The school answer lists it as an adverb.",
+      "sourceLabel": "Parts of Speech and Compound Sentences sheet, school model answers · p. 1, PDF page 1 [R04-parts-of-speech-compound-answers.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E610",
+      "visual": {
+        "mode": "edit",
+        "context": "\"The water moves smoothly around the large stones.\" What part of speech is smoothly?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e610-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "\"A powerful river quickly rushes through narrow valleys.\" What part of speech is through?",
+      "promptEn": "\"A powerful river quickly rushes through narrow valleys.\" What part of speech is through?",
+      "options": [
+        "preposition",
+        "verb",
+        "pronoun",
+        "adjective"
+      ],
+      "answer": 0,
+      "hint": "The school answer lists through as a preposition.",
+      "sourceLabel": "Parts of Speech and Compound Sentences sheet, school model answers · p. 1, PDF page 1 [R04-parts-of-speech-compound-answers.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E610",
+      "visual": {
+        "mode": "edit",
+        "context": "\"A powerful river quickly rushes through narrow valleys.\" What part of speech is through?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e610-3",
+      "tier": 3,
+      "type": "tf",
+      "prompt": "\"the mayor and his family\" is a fragment.",
+      "promptEn": "\"the mayor and his family\" is a fragment.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "It has a subject but no predicate, so it is not a complete thought (booklet example).",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 2, PDF page 6 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E610",
+      "visual": {
+        "mode": "edit",
+        "context": "\"the mayor and his family\" is a fragment."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e611-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which word is a coordinating conjunction (FANBOYS)?",
+      "promptEn": "Which word is a coordinating conjunction (FANBOYS)?",
+      "options": [
+        "because",
+        "yet",
+        "when",
+        "although"
+      ],
+      "answer": 1,
+      "hint": "FANBOYS: for, and, nor, but, or, yet, so. The others are subordinating conjunctions (book rule).",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 3, PDF page 7; Grammar and Sentence Structure booklet · p. 4, PDF page 8 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E611",
+      "visual": {
+        "mode": "edit",
+        "context": "Which word is a coordinating conjunction (FANBOYS)?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e611-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which ending makes a complex sentence? \"My family goes to the community theater ...\"",
+      "promptEn": "Which ending makes a complex sentence? \"My family goes to the community theater ...\"",
+      "options": [
+        "on the weekend.",
+        "when a new production opens.",
+        "located in the school auditorium."
+      ],
+      "answer": 1,
+      "hint": "It is a clause with a subject and a verb. School answer: b.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 4, PDF page 8 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E611",
+      "visual": {
+        "mode": "edit",
+        "context": "Which ending makes a complex sentence? \"My family goes to the community theater ...\""
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e611-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which is the school's fix for \"I finished my homework I went to bed.\"?",
+      "promptEn": "Which is the school's fix for \"I finished my homework I went to bed.\"?",
+      "options": [
+        "I finished my homework, and I went to bed.",
+        "I finished my homework I went, to bed.",
+        "I finished, my homework I went to bed."
+      ],
+      "answer": 0,
+      "hint": "A comma and the conjunction and join the two clauses. School answer.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 5, PDF page 9 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E611",
+      "visual": {
+        "mode": "edit",
+        "context": "Which is the school's fix for \"I finished my homework I went to bed.\"?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e611-4",
+      "tier": 1,
+      "type": "tf",
+      "prompt": "A semicolon can join the two parts of a compound sentence without a conjunction.",
+      "promptEn": "A semicolon can join the two parts of a compound sentence without a conjunction.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "The booklet says a semicolon separates two parts of a compound sentence not separated by a conjunction.",
+      "sourceLabel": "Grammar and Sentence Structure booklet · p. 3, PDF page 7 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E611",
+      "visual": {
+        "mode": "edit",
+        "context": "A semicolon can join the two parts of a compound sentence without a conjunction."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e612-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "She is the woman ______ car was stolen last week.",
+      "promptEn": "She is the woman ______ car was stolen last week.",
+      "options": [
+        "whose",
+        "which",
+        "who"
+      ],
+      "answer": 0,
+      "hint": "Whose replaces a possessive (her car). School answer.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 61, PDF page 65 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E612",
+      "visual": {
+        "mode": "edit",
+        "context": "She is the woman ______ car was stolen last week.",
+        "prefix": "She is the woman ",
+        "suffix": " car was stolen last week."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e612-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "This is the café ______ we had lunch last week.",
+      "promptEn": "This is the café ______ we had lunch last week.",
+      "options": [
+        "where",
+        "who",
+        "when"
+      ],
+      "answer": 0,
+      "hint": "A café is a place, so where. School answer.",
+      "sourceLabel": "Grammar booklet, school model answers (all first term) · p. 61, PDF page 65 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E612",
+      "visual": {
+        "mode": "edit",
+        "context": "This is the café ______ we had lunch last week.",
+        "prefix": "This is the café ",
+        "suffix": " we had lunch last week."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e612-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "December is the month ______ many people celebrate the New Year.",
+      "promptEn": "December is the month ______ many people celebrate the New Year.",
+      "options": [
+        "where",
+        "when",
+        "who",
+        "whose"
+      ],
+      "answer": 1,
+      "hint": "A month is a time, so when. School answer.",
+      "sourceLabel": "Present Perfect and Relative Pronouns sheet, school model answers · p. 1, PDF page 1 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 1,
+      "lesson": "E612",
+      "visual": {
+        "mode": "edit",
+        "context": "December is the month ______ many people celebrate the New Year.",
+        "prefix": "December is the month ",
+        "suffix": " many people celebrate the New Year."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e613-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "How many paragraphs does an argumentative essay have?",
+      "promptEn": "How many paragraphs does an argumentative essay have?",
+      "options": [
+        "three",
+        "four",
+        "five"
+      ],
+      "answer": 1,
+      "hint": "The booklet says argumentative essays are organized into four paragraphs.",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E613",
+      "visual": {
+        "mode": "argument",
+        "context": "How many paragraphs does an argumentative essay have?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e613-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What two things are in the introduction?",
+      "promptEn": "What two things are in the introduction?",
+      "options": [
+        "general statement and thesis statement",
+        "topic sentence and example",
+        "restated thesis and call for action"
+      ],
+      "answer": 0,
+      "hint": "The booklet says the introduction must include a general statement and a thesis statement.",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E613",
+      "visual": {
+        "mode": "argument",
+        "context": "What two things are in the introduction?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e613-3",
+      "tier": 3,
+      "type": "tf",
+      "prompt": "An argumentative essay should have 200 to 250 words.",
+      "promptEn": "An argumentative essay should have 200 to 250 words.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "The booklet gives a word count of 200-250 words.",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E613",
+      "visual": {
+        "mode": "argument",
+        "context": "An argumentative essay should have 200 to 250 words."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e613-4",
+      "tier": 1,
+      "type": "tf",
+      "prompt": "In an argumentative essay, the writer presents the facts neutrally, without taking sides.",
+      "promptEn": "In an argumentative essay, the writer presents the facts neutrally, without taking sides.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "The booklet says the facts are presented neutrally without taking sides.",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E613",
+      "visual": {
+        "mode": "argument",
+        "context": "In an argumentative essay, the writer presents the facts neutrally, without taking sides."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e614-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "What does Body paragraph 1 discuss?",
+      "promptEn": "What does Body paragraph 1 discuss?",
+      "options": [
+        "the pros",
+        "the cons",
+        "the call for action"
+      ],
+      "answer": 0,
+      "hint": "Body 1 is the pros. Body 2 is the cons (booklet).",
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E614",
+      "visual": {
+        "mode": "argument",
+        "context": "What does Body paragraph 1 discuss?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e614-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which sentence is a call for action?",
+      "promptEn": "Which sentence is a call for action?",
+      "options": [
+        "The ball is in your court. Would you undergo online exams?",
+        "In today's world, young people increasingly face online exams.",
+        "For example, an ill student can take an exam from home."
+      ],
+      "answer": 0,
+      "hint": "A call for action puts the decision in the reader's hands (booklet model closing).",
+      "sourceLabel": "Writing Booklet, first term · p. 32, PDF page 34 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E614",
+      "visual": {
+        "mode": "argument",
+        "context": "Which sentence is a call for action?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e614-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which transition is used to present the cons?",
+      "promptEn": "Which transition is used to present the cons?",
+      "options": [
+        "To begin with",
+        "On the other hand",
+        "For instance"
+      ],
+      "answer": 1,
+      "hint": "The booklet lists On the other hand under transitions when presenting the cons.",
+      "sourceLabel": "Writing Booklet, first term · p. 29, PDF page 31 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E614",
+      "visual": {
+        "mode": "argument",
+        "context": "Which transition is used to present the cons?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e614-4",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "In a body paragraph, what comes right after the reason?",
+      "promptEn": "In a body paragraph, what comes right after the reason?",
+      "options": [
+        "the elaboration",
+        "the call for action",
+        "the thesis statement"
+      ],
+      "answer": 0,
+      "hint": "The organizer order is reason, elaboration, example, closing sentence (booklet).",
+      "sourceLabel": "Writing Booklet, first term · p. 31, PDF page 33 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 1,
+      "lesson": "E614",
+      "visual": {
+        "mode": "argument",
+        "context": "In a body paragraph, what comes right after the reason?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e615-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Before drafting an argumentative essay, what should you do?",
+      "promptEn": "Before drafting an argumentative essay, what should you do?",
+      "options": [
+        "Plan pros and cons in the organizer",
+        "Copy the model essay",
+        "Write a conclusion only"
+      ],
+      "answer": 0,
+      "hint": "The writing booklet recommends planning arguments and counterarguments in the organizer first.",
+      "sourceLabel": "Writing Booklet, first term · p. 30, PDF page 32; Writing Booklet, first term · p. 31, PDF page 33 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E615",
+      "visual": {
+        "mode": "argument",
+        "context": "Before drafting an argumentative essay, what should you do?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e615-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which writing criterion has 8 marks?",
+      "promptEn": "Which writing criterion has 8 marks?",
+      "options": [
+        "Organization",
+        "Conventions",
+        "Ideas and Content"
+      ],
+      "answer": 2,
+      "hint": "The school rubric allocates 8 marks to Ideas and Content.",
+      "sourceLabel": "Writing Booklet, first term · p. 42, PDF page 44; Writing Booklet, first term · p. 43, PDF page 45 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E615",
+      "visual": {
+        "mode": "argument",
+        "context": "Which writing criterion has 8 marks?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e615-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "How should you treat the sports model?",
+      "promptEn": "How should you treat the sports model?",
+      "options": [
+        "Ignore the structure",
+        "Use the layout with your own ideas",
+        "Copy every sentence"
+      ],
+      "answer": 1,
+      "hint": "The school notice says not to copy; use your own ideas and words with the model structure.",
+      "sourceLabel": "Class essay: Silver Lining with Dark Clouds (sports) · PDF page 1; School notice 'Re: Upcoming A Level Exams' (25 Dec 2026) [W11-grade-6-argumentative-writing-sports.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E615",
+      "visual": {
+        "mode": "argument",
+        "context": "How should you treat the sports model?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Good communication skills ______ in building strong relationships.",
+      "promptEn": "Good communication skills ______ in building strong relationships.",
+      "options": [
+        "reduce",
+        "proponents",
+        "opponents",
+        "play a vital role"
+      ],
+      "answer": 3,
+      "hint": "Play a vital role means to have an important part. School answer: d.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 32, PDF page 35 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "Good communication skills ______ in building strong relationships.",
+        "prefix": "Good communication skills ",
+        "suffix": " in building strong relationships."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Drinking enough water can ______ your energy and focus.",
+      "promptEn": "Drinking enough water can ______ your energy and focus.",
+      "options": [
+        "boost",
+        "give it your all",
+        "expense",
+        "opponents"
+      ],
+      "answer": 0,
+      "hint": "Boost means to increase or improve. School answer: a.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 32, PDF page 35 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "Drinking enough water can ______ your energy and focus.",
+        "prefix": "Drinking enough water can ",
+        "suffix": " your energy and focus."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "The critics were ______ of the new strategy.",
+      "promptEn": "The critics were ______ of the new strategy.",
+      "options": [
+        "opponents",
+        "reduce",
+        "expense",
+        "increase productivity"
+      ],
+      "answer": 0,
+      "hint": "Critics are against something, so they are opponents. School answer: a.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 32, PDF page 35 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "The critics were ______ of the new strategy.",
+        "prefix": "The critics were ",
+        "suffix": " of the new strategy."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e619-4",
+      "tier": 1,
+      "type": "tf",
+      "prompt": "Opponents are people who support an idea.",
+      "promptEn": "Opponents are people who support an idea.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "hint": "Opponents disagree with or compete against something. Proponents are supporters (booklet definitions).",
+      "sourceLabel": "Wonders Fiction Booklet · p. 66, PDF page 69; Wonders Fiction Booklet · p. 33, PDF page 36 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 2,
+      "lesson": "E619",
+      "visual": {
+        "mode": "vocab",
+        "context": "Opponents are people who support an idea."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "The student experienced ______ when he was not invited to join the group project.",
+      "promptEn": "The student experienced ______ when he was not invited to join the group project.",
+      "options": [
+        "feel valued",
+        "exclusion",
+        "count your blessings",
+        "show appreciation"
+      ],
+      "answer": 1,
+      "hint": "Exclusion is feeling left out. School answer.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 35, PDF page 38 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "The student experienced ______ when he was not invited to join the group project.",
+        "prefix": "The student experienced ",
+        "suffix": " when he was not invited to join the group project."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Spending quality time together can ______ in a family.",
+      "promptEn": "Spending quality time together can ______ in a family.",
+      "options": [
+        "strengthen bonds",
+        "count your blessings",
+        "cost an arm and a leg",
+        "feel valued"
+      ],
+      "answer": 0,
+      "hint": "Strengthen bonds means to make relationships closer. School answer.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 35, PDF page 38 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "Spending quality time together can ______ in a family.",
+        "prefix": "Spending quality time together can ",
+        "suffix": " in a family."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Complimenting someone can make them ______.",
+      "promptEn": "Complimenting someone can make them ______.",
+      "options": [
+        "exclusion",
+        "cost an arm and a leg",
+        "a pain in the neck",
+        "feel valued"
+      ],
+      "answer": 3,
+      "hint": "Feel valued means to feel respected and important. School answer.",
+      "sourceLabel": "Fiction Booklet, school model answers (to p. 36) · p. 35, PDF page 38 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "school",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "Complimenting someone can make them ______.",
+        "prefix": "Complimenting someone can make them ",
+        "suffix": "."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-4",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "The new smartphone ______, so I had to save money for months to buy it.",
+      "promptEn": "The new smartphone ______, so I had to save money for months to buy it.",
+      "options": [
+        "play a vital role",
+        "costs an arm and a leg",
+        "feel valued",
+        "encouragement"
+      ],
+      "answer": 1,
+      "hint": "Cost an arm and a leg means to be very expensive (booklet definition).",
+      "sourceLabel": "Wonders Fiction Booklet · p. 66, PDF page 69; Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "The new smartphone ______, so I had to save money for months to buy it.",
+        "prefix": "The new smartphone ",
+        "suffix": ", so I had to save money for months to buy it."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e620-5",
+      "tier": 2,
+      "type": "tf",
+      "prompt": "To count your blessings is to be thankful.",
+      "promptEn": "To count your blessings is to be thankful.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "hint": "The booklet defines it as focusing on and being thankful for the good things in your life.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 66, PDF page 69; Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 2,
+      "lesson": "E620",
+      "visual": {
+        "mode": "vocab",
+        "context": "To count your blessings is to be thankful."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-1",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "It's important to eat in ______; too much junk food can be harmful.",
+      "promptEn": "It's important to eat in ______; too much junk food can be harmful.",
+      "options": [
+        "moderation",
+        "opponents",
+        "social isolation",
+        "quick thinking"
+      ],
+      "answer": 0,
+      "hint": "Moderation means not too much or too little (booklet definition).",
+      "sourceLabel": "Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "It's important to eat in ______; too much junk food can be harmful.",
+        "prefix": "It's important to eat in ",
+        "suffix": "; too much junk food can be harmful."
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-2",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which means becoming too involved or excited?",
+      "promptEn": "Which means becoming too involved or excited?",
+      "options": [
+        "get carried away",
+        "boost",
+        "moderation"
+      ],
+      "answer": 0,
+      "hint": "The booklet defines get carried away as becoming too involved or excited.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "Which means becoming too involved or excited?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e621-3",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which means being separated from other people?",
+      "promptEn": "Which means being separated from other people?",
+      "options": [
+        "quick thinking",
+        "moderation",
+        "social isolation"
+      ],
+      "answer": 2,
+      "hint": "Social isolation is separation from others.",
+      "sourceLabel": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E621",
+      "visual": {
+        "mode": "vocab",
+        "context": "Which means being separated from other people?"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e616-extra1",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "What happens next in the school plot chart?",
+      "promptEn": "What happens next in the school plot chart?",
+      "options": [
+        "Jaguar declares war on all crickets.",
+        "Cricket and the insects defeat Jaguar.",
+        "Jaguar tries to take a nap."
+      ],
+      "answer": 0,
+      "hint": "The rising action builds to the climax: Jaguar declares war, then the insects fight and win.",
+      "sourceLabel": "Begoodboy B03-fiction-booklet.pdf and M05-fiction-booklet-annotated-to-p36.pdf, The Cricket and the Jaguar, p.9 / PDF 12 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E616",
+      "visual": {
+        "mode": "sequence",
+        "context": "Cricket chirps in the sun; Jaguar threatens him. Cricket keeps chirping. What is the next major turning point?"
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e613-extra5",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the best thesis for a balanced essay about online exams.",
+      "promptEn": "Choose the best thesis for a balanced essay about online exams.",
+      "options": [
+        "Online exams have advantages and disadvantages worth examining.",
+        "Online exams must be banned.",
+        "All exams are perfect."
+      ],
+      "answer": 0,
+      "hint": "The school model thesis introduces both sides neutrally. It does not choose a side.",
+      "sourceLabel": "Begoodboy B06-grade-6-writing-booklet-first-term-2026-2027.pdf, p.26–28 / PDF 28–30 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E613",
+      "visual": {
+        "mode": "argument",
+        "context": "Your topic is online exams. The introduction has explained that these are now common."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e614-extra5",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which piece should follow the reason and its elaboration?",
+      "promptEn": "Which piece should follow the reason and its elaboration?",
+      "options": [
+        "A relevant concrete example.",
+        "A completely new topic.",
+        "The introductory thesis."
+      ],
+      "answer": 0,
+      "hint": "The school body organizer goes topic sentence, reason, elaboration, example, closing. An example makes the reason concrete.",
+      "sourceLabel": "Begoodboy B06-grade-6-writing-booklet-first-term-2026-2027.pdf, p.27 / PDF 29 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E614",
+      "visual": {
+        "mode": "sequence",
+        "context": "Reason: online exams can be convenient. Elaboration: students need not travel to an exam hall."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e614-extra6",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the example that supports the reason that online exams are accessible.",
+      "promptEn": "Choose the example that supports the reason that online exams are accessible.",
+      "options": [
+        "An ill student can sit an exam from home.",
+        "A storm blocks the internet connection.",
+        "All school subjects are difficult."
+      ],
+      "answer": 0,
+      "hint": "Taking the exam at home is a concrete example of not needing to travel; an internet failure illustrates a drawback instead.",
+      "sourceLabel": "Begoodboy B06-grade-6-writing-booklet-first-term-2026-2027.pdf, p.31 / PDF 33 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E614",
+      "visual": {
+        "mode": "argument",
+        "context": "A reason and elaboration are already written: online exams are accessible from different locations."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e615-extra4",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the neutral closing call to action.",
+      "promptEn": "Choose the neutral closing call to action.",
+      "options": [
+        "The final verdict is yours. Would you play sports during the school year?",
+        "Every pupil must play sports.",
+        "Sports take no time at all."
+      ],
+      "answer": 0,
+      "hint": "The school's four-paragraph model leaves the decision to the reader rather than forcing a view.",
+      "sourceLabel": "Begoodboy W11-grade-6-argumentative-writing-sports.pdf, class essay model p.1 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E615",
+      "visual": {
+        "mode": "argument",
+        "context": "Your balanced essay has considered the benefits and drawbacks of sports during the school year."
+      }
+    }
+  ]
+}

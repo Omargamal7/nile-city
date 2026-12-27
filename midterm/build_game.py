@@ -69,7 +69,7 @@ sub('function notebook(){','function notebook(){if(document.querySelector(".revi
 sub('onclick="home()">${icon(\'back\')} Nile City','onclick="originalCity()">${icon(\'back\')} Nile City')
 # The framed games come from midterm/games now, not from the frozen file.
 mark='},bundles={';at=base.index(mark)+len(mark)-1;assert base.count(mark)==1
-old,end=json.JSONDecoder().raw_decode(base[at:]);new=bundles();assert not course['first'] or new.keys()<=old.keys()
+old,end=json.JSONDecoder().raw_decode(base[at:]);new=bundles();assert not course['first'] or new.keys()<=old.keys()|{k for k,v in course['about'].items() if v['subject']=='en'}
 base=base[:at]+dump(new)+base[at+end:]
 def swap(name,source):
  # Puts a new function in the place of an old one.
@@ -83,7 +83,7 @@ swap('playClub','''function playClub(){
  if(roundFrame)return
  const k=clubId,name=pack(k),strip=typeof houseStrip==='function'?houseStrip(k):''
  room.innerHTML=`<div class="matchbar spread"><button class="link" onclick="showClub(district)">${icon('back',18)} ${districts[district].name}</button>
- <b>${titles[k]}</b>${strip}${openPack.stories?`<button class="pill tiny" onclick="openStory(clubId,true)">${icon('book',18)} Lesson</button>`:'<span></span>'}</div><iframe title="${titles[k]}" sandbox="allow-scripts"></iframe>`
+ <b>${titles[k]}</b>${strip}${openPack.stories&&!openPack.about[k]?`<button class="pill tiny" onclick="openStory(clubId,true)">${icon('book',18)} Lesson</button>`:'<span></span>'}</div><iframe title="${titles[k]}" sandbox="allow-scripts"></iframe>`
  // Only this player's game record passes to the frame. The frame cannot access local storage.
  const frame=roundFrame=room.querySelector('iframe'),kept=courseShelf()[name]
  clubOpen(frame,name,{start:k,saved:kept?JSON.stringify(kept):null,on:{return:()=>showClub(district),progress:(_,o)=>{courseShelf()[name]=o;saveClub()},done:freshStrip}})
@@ -104,11 +104,15 @@ sub("record(2,v===1?3:v===2?s[6]:1)","record(2,v===1?3:v===2?s[6]:1);filmMiss(s,
 sub('''`<path d="M46 ${y}H617M${x} 10V510" stroke="#b93a48" stroke-width="3.5" fill="none"/>${circ(x,y,14''','''`<path d="M46 ${y}H617" stroke="#b93a48" stroke-width="3.5" fill="none"/><path d="M${x} 10V510" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>${circ(x,y,14''')
 sub("const ns=dn>0?'north'","pilotArrow(dn,de);const ns=dn>0?'north'")
 sub("$('#fly').hidden=true;$('#advice')","pilotDrop();$('#fly').hidden=true;$('#advice')")
-sub('<p>Pick a story to explore before you play.</p>',"<p>${openPack.stories?'Pick a story to explore before you play.':'Pick a game.'}</p>")
+sub('<p>Pick a story to explore before you play.</p>',"<p>${openPack.stories&&i!==4?'Pick a story to explore before you play.':'Pick a game.'}</p>")
+# English has its own reading/writing studio; no district borrows another's icon.
+sub('function clubBuilding(i){',"""function clubBuilding(i){
+ if(i===4)return svg(400,320,`<ellipse cx="200" cy="300" rx="191" ry="17" fill="#1675a5" opacity=".45"/>${rect(16,263,368,38,'#bd8062',20)+rect(12,246,376,42,'#ffe3a5',24)+palm(50,257,.86,-1)+palm(338,257,.94,1)+rect(77,122,246,141,'#6ca8c4',12)+rect(84,142,232,113,'#f5e7c9',8)+rect(65,105,270,40,'#345b85',8)+rect(159,180,82,84,'#346888',7)+rect(169,191,62,72,'#84d3eb',4)+rect(99,166,40,45,'#84d3eb',5)+rect(261,166,40,45,'#84d3eb',5)}<path d="M120 76Q160 46 200 76Q240 46 280 76V125Q240 104 200 125Q160 104 120 125Z" fill="#fff6d8" stroke="#345b85" stroke-width="4"/><path d="M200 76V125M137 84Q163 69 184 84M137 98Q163 83 184 98M216 84Q238 69 263 84M216 98Q238 83 263 98" fill="none" stroke="#345b85" stroke-width="3" stroke-linecap="round"/><text x="200" y="166" font-size="18" fill="#345b85" font-weight="700" text-anchor="middle">READ &amp; WRITE</text>`,'building');
+ """)
 # New packs have their own games, including a Maths game district rather than the legacy cafe route.
 sub("i===1?'teach(1)':'showClub('+i+')'", "openPack.stories&&i===1?'teach(1)':'showClub('+i+')'")
 sub('function sceneArt(k,n){',"""function sceneArt(k,n){
- if(!openPack.first&&openPack.about[k]){
+ if(openPack.about[k]){
   const lesson=Object.values(lessons).find(o=>o.games?.some(g=>g.game===k));
   if(lesson)return '<div class="flatpic">'+lesson.cover()+'</div>';
  }""")

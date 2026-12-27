@@ -1,0 +1,223 @@
+{
+  "order": 509,
+  "subject": "en",
+  "title": "Prompt 2 vocabulary: under the sea",
+  "label": "Prompt 2 vocabulary: under the sea",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "rotting means slowly breaking down with age or moisture. ancient means very old. gloomy means dark or sad. disintegrated means broke into many small pieces. mesmerized means so fascinated you can hardly look away.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "rotting",
+          "slowly breaking down with age or moisture"
+        ],
+        [
+          "ancient",
+          "very old"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Prompt 2 vocabulary: under the sea"
+          ],
+          [
+            "Discover",
+            "slowly breaking down with age or moisture"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “rotting”?",
+      "choices": {
+        "g0": "slowly breaking down with age or moisture",
+        "g1": "very old"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "rotting",
+            "slowly breaking down with age or moisture"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "rotting means slowly breaking down with age or moisture."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "ancient",
+            "very old"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "ancient means very old."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "gloomy",
+            "dark or sad"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "gloomy means dark or sad."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "disintegrated",
+            "broke into many small pieces"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "disintegrated means broke into many small pieces."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "mesmerized",
+            "so fascinated you can hardly look away"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "mesmerized means so fascinated you can hardly look away."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The old ship smelled of ___ wood."
+          ],
+          [
+            "Answer",
+            "rotting"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The old ship smelled of ___ wood. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "cheerful",
+        "o1": "sparkling",
+        "o2": "rotting"
+      },
+      "right": "o2",
+      "wrong": "rotting: slowly breaking down with age or moisture.",
+      "then": {
+        "do": "reveal",
+        "say": "rotting: slowly breaking down with age or moisture."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "We explored an ___ temple built thousands of years ago."
+          ],
+          [
+            "Answer",
+            "ancient"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "We explored an ___ temple built thousands of years ago. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "ancient",
+        "o1": "new",
+        "o2": "modern"
+      },
+      "right": "o0",
+      "wrong": "ancient: very old.",
+      "then": {
+        "do": "reveal",
+        "say": "ancient: very old."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The grey sky made the dark cave seem ___ and depressing. — Choose the word or phrase that fits.",
+    "say": "The grey sky made the dark cave seem ___ and depressing. — Choose the word or phrase that fits.",
+    "choices": {
+      "o0": "vibrant",
+      "o1": "gloomy",
+      "o2": "delightful"
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "gloomy",
+        "gloomy: dark or sad."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e509-1",
+        "g5t1-en-p2-e509-2",
+        "g5t1-en-p2-e509-3",
+        "g5t1-en-p2-e509-4",
+        "g5t1-en-p2-e509-5"
+      ],
+      "label": "Prompt 2 vocabulary: under the sea"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "order": 501,
+  "subject": "en",
+  "title": "Fiction genres: realistic fiction or folktale?",
+  "label": "Fiction genres: realistic fiction or folktale?",
+  "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained.",
+  "listen": "A genre is a type of story. Realistic fiction is invented but could happen in everyday life. A folktale is a traditional story passed down over time; it often has animal characters and teaches a moral. A talking animal is a useful clue, not a requirement.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Realistic fiction",
+          "Could happen in real life"
+        ],
+        [
+          "Folktale",
+          "Passed down; often a moral"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Fiction genres: realistic fiction or folktale?"
+          ],
+          [
+            "Discover",
+            "Could happen in real life"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Realistic fiction”?",
+      "choices": {
+        "g0": "Could happen in real life",
+        "g1": "Passed down; often a moral"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Realistic fiction",
+            "Could happen in real life"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Realistic fiction: Could happen in real life."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Folktale",
+            "Passed down; often a moral"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Folktale: Passed down; often a moral."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A genre is a type of story."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A genre is a type of story."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Realistic fiction is invented but could happen in everyday life."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Realistic fiction is invented but could happen in everyday life."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A folktale is a traditional story passed down over time; it often has animal characters and teaches a moral."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A folktale is a traditional story passed down over time; it often has animal characters and teaches a moral."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A talking animal is a useful clue, not a requirement."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A talking animal is a useful clue, not a requirement."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A pupil finds a stray dog near school and asks an adult to help find its owner."
+          ],
+          [
+            "Answer",
+            "Realistic fiction"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A pupil finds a stray dog near school and asks an adult to help find its owner. — Which genre fits the story?",
+      "choices": {
+        "o0": "Realistic fiction",
+        "o1": "Folktale",
+        "o2": "Biography"
+      },
+      "right": "o0",
+      "wrong": "The invented events and characters could exist in real life.",
+      "then": {
+        "do": "reveal",
+        "say": "The invented events and characters could exist in real life."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Read these three details from a traditional tale."
+          ],
+          [
+            "Answer",
+            "A talking owl teaches a lesson."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Read these three details from a traditional tale. — Which detail best suggests a folktale?",
+      "choices": {
+        "o0": "A talking owl teaches a lesson.",
+        "o1": "The farmer wears shoes.",
+        "o2": "The home has walls."
+      },
+      "right": "o0",
+      "wrong": "A traditional tale often uses animal characters who teach a lesson.",
+      "then": {
+        "do": "reveal",
+        "say": "A traditional tale often uses animal characters who teach a lesson."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The tale was told by grandparents to their children for generations. — Choose the most likely folktale feature.",
+    "say": "The tale was told by grandparents to their children for generations. — Choose the most likely folktale feature.",
+    "choices": {
+      "o0": "A list of scientific facts",
+      "o1": "A lesson passed down over time",
+      "o2": "A real person’s dates of birth"
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "A lesson passed down over time",
+        "Traditional stories are passed between generations and often carry a lesson."
+      ]
+    ],
+    "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p2-e501-1",
+        "g5t1-en-p2-e501-2",
+        "g5t1-en-p2-e501-3"
+      ],
+      "label": "Fiction genres: realistic fiction or folktale?"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "order": 513,
+  "subject": "en",
+  "title": "Hooks, setting, mood and voice",
+  "label": "Hooks, setting, mood and voice",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "A hook grabs attention. You can open with sound, dialogue, a question, an -ing action, a setting or a flashback. Describe where and when, then show the characters. Mood is the feeling created for the reader; voice is the writer’s style.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Sound",
+          "Crack!"
+        ],
+        [
+          "Dialogue",
+          "“Wait!”"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Hooks, setting, mood and voice"
+          ],
+          [
+            "Discover",
+            "Crack!"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Sound”?",
+      "choices": {
+        "g0": "Crack!",
+        "g1": "“Wait!”"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Sound",
+            "Crack!"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Sound: Crack!."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Dialogue",
+            "“Wait!”"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Dialogue: “Wait!”."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Setting",
+            "An empty street at dusk"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Setting: An empty street at dusk."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A hook grabs attention."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A hook grabs attention."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "You can open with sound, dialogue, a question, an -ing action, a setting or a flashback."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "You can open with sound, dialogue, a question, an -ing action, a setting or a flashback."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Describe where and when, then show the characters."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Describe where and when, then show the characters."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Mood is the feeling created for the reader; voice is the writer’s style."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Mood is the feeling created for the reader; voice is the writer’s style."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "You are writing a story about a storm at sea."
+          ],
+          [
+            "Answer",
+            "Crash! A huge wave struck the boat."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "You are writing a story about a storm at sea. — Choose the sound hook.",
+      "choices": {
+        "o0": "Crash! A huge wave struck the boat.",
+        "o1": "We were on a boat.",
+        "o2": "The end."
+      },
+      "right": "o0",
+      "wrong": "Crash is an immediate sound, inviting the reader into the event.",
+      "then": {
+        "do": "reveal",
+        "say": "Crash is an immediate sound, inviting the reader into the event."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Write an exciting opening about exploring a cave."
+          ],
+          [
+            "Answer",
+            "“Stop! I heard something,” whispered a friend."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Write an exciting opening about exploring a cave. — Choose a dialogue hook.",
+      "choices": {
+        "o0": "The cave was big.",
+        "o1": "“Stop! I heard something,” whispered a friend.",
+        "o2": "It ended happily."
+      },
+      "right": "o1",
+      "wrong": "Spoken dialogue introduces action and tension immediately.",
+      "then": {
+        "do": "reveal",
+        "say": "Spoken dialogue introduces action and tension immediately."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Choose one sentence for the setting. — Which detail makes a gloomy mood?",
+    "say": "Choose one sentence for the setting. — Which detail makes a gloomy mood?",
+    "choices": {
+      "o0": "Golden sunlight warmed the crowded beach.",
+      "o1": "A dark fog covered the deserted road.",
+      "o2": "People laughed at a picnic."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "A dark fog covered the deserted road.",
+        "Dark fog and an empty road create a sad or uncertain feeling."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e513-1",
+        "g5t1-en-p2-e513-2",
+        "g5t1-en-p2-e513-3",
+        "g5t1-en-p2-e513-4"
+      ],
+      "label": "Hooks, setting, mood and voice"
+    }
+  ]
+}

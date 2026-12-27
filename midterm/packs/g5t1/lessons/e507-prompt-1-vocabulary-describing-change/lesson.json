@@ -1,0 +1,223 @@
+{
+  "order": 507,
+  "subject": "en",
+  "title": "Prompt 1 vocabulary: describing change",
+  "label": "Prompt 1 vocabulary: describing change",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "dull means boring or lacking colour. determined means not giving up on a goal. beaming means smiling brightly with joy. vibrant means full of life, energy and colour. chaos means complete mess or confusion.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "dull",
+          "boring or lacking colour"
+        ],
+        [
+          "determined",
+          "not giving up on a goal"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Prompt 1 vocabulary: describing change"
+          ],
+          [
+            "Discover",
+            "boring or lacking colour"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “dull”?",
+      "choices": {
+        "g0": "boring or lacking colour",
+        "g1": "not giving up on a goal"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "dull",
+            "boring or lacking colour"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "dull means boring or lacking colour."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "determined",
+            "not giving up on a goal"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "determined means not giving up on a goal."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "beaming",
+            "smiling brightly with joy"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "beaming means smiling brightly with joy."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "vibrant",
+            "full of life, energy and colour"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "vibrant means full of life, energy and colour."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "chaos",
+            "complete mess or confusion"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "chaos means complete mess or confusion."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The empty, grey playground looked ___ before we painted it."
+          ],
+          [
+            "Answer",
+            "dull"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The empty, grey playground looked ___ before we painted it. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "dull",
+        "o1": "vibrant",
+        "o2": "sparkling"
+      },
+      "right": "o0",
+      "wrong": "dull: boring or lacking colour.",
+      "then": {
+        "do": "reveal",
+        "say": "dull: boring or lacking colour."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Even when the work was tiring, she remained ___ to finish."
+          ],
+          [
+            "Answer",
+            "determined"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Even when the work was tiring, she remained ___ to finish. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "gloomy",
+        "o1": "determined",
+        "o2": "relieved"
+      },
+      "right": "o1",
+      "wrong": "determined: not giving up on a goal.",
+      "then": {
+        "do": "reveal",
+        "say": "determined: not giving up on a goal."
+      }
+    }
+  ],
+  "later": {
+    "ask": "After seeing the clean park, he was ___ with pride. — Choose the word or phrase that fits.",
+    "say": "After seeing the clean park, he was ___ with pride. — Choose the word or phrase that fits.",
+    "choices": {
+      "o0": "rotting",
+      "o1": "disintegrating",
+      "o2": "beaming"
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "beaming",
+        "beaming: smiling brightly with joy."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e507-1",
+        "g5t1-en-p2-e507-2",
+        "g5t1-en-p2-e507-3",
+        "g5t1-en-p2-e507-4",
+        "g5t1-en-p2-e507-5"
+      ],
+      "label": "Prompt 1 vocabulary: describing change"
+    }
+  ]
+}

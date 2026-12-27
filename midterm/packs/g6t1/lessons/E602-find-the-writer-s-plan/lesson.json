@@ -1,0 +1,222 @@
+{
+  "order": 602,
+  "subject": "en",
+  "title": "Find the writer's plan",
+  "label": "Paper 1 · Find the writer's plan",
+  "source": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Nonfiction Booklet, school model answers (to p. 26) · p. 18, PDF page 21 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Structure",
+          "Time order",
+          "Purpose",
+          "Point of view"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "ask": "Let's explore find the writer's plan. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Structure",
+          "Time order",
+          "Purpose",
+          "Point of view"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "do": "show",
+      "say": "This question asks for the text structure. Text structure is the plan the writer uses to put ideas in order.; The booklet gives these choices:; chronological order (events in the order they happened in time); cause and effect; problem and solution; compare and contrast; description; Biographies in the booklet use chronological order."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Structure",
+          "Time order",
+          "Purpose",
+          "Point of view"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "do": "show",
+      "say": "School answer about Roberto Clemente: chronological order, because The passage describes Clemente's life in the order that events happened, from his childhood in Puerto Rico and his baseball career to his achievements, humanitarian work, and death in 1972."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Structure",
+          "Time order",
+          "Purpose",
+          "Point of view"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "do": "show",
+      "say": "The author's purpose is the reason the writer wrote the text.; Nonfiction writers often write to inform (to give facts) or to explain.; Write the purpose in one sentence that names the topic."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Structure",
+          "Time order",
+          "Purpose",
+          "Point of view"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "do": "show",
+      "say": "School answers:; Deserts and People: The author's main purpose is to explain how human activities can harm desert ecosystems and how people can help protect and conserve deserts.; Jesse Owens: The author's purpose is to inform readers about Jesse Owens's life, his struggles, and his contributions as an athlete and role model."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Structure",
+          "Time order",
+          "Purpose",
+          "Point of view"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "do": "show",
+      "say": "The author's point of view is what the author thinks or feels about the topic.; Look at the words the author uses about the person or topic."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Structure",
+          "Time order",
+          "Purpose",
+          "Point of view"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "do": "show",
+      "say": "School answers:; How does the author feel about Mary McLeod Bethune? The author admires Bethune and presents her as an inspiring leader.; The author's point of view about desert development: The author believes that unplanned desert development is harmful. The author also believes that with careful planning and conservation, people and deserts can coexist."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "ask": "How is the passage about Mary McLeod Bethune organized?",
+      "choices": {
+        "a": "problem and solution",
+        "b": "cause and effect",
+        "c": "chronological order",
+        "d": "compare and contrast"
+      },
+      "right": "c",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The school answer is chronological order: her life is told in time order."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Find the writer's plan"
+      },
+      "ask": "How does the author feel about Mary McLeod Bethune?",
+      "choices": {
+        "a": "Bethune's work was not important.",
+        "b": "Bethune is an inspiring leader.",
+        "c": "He criticizes Bethune and makes fun of her.",
+        "d": "He is unsure whether Bethune made a difference."
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "This is the school answer."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which structure tells events in time order?",
+    "answer": [
+      [
+        "chronological order",
+        "The booklet distinguishes chronology as time order."
+      ]
+    ],
+    "source": "Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25; Nonfiction Booklet, school model answers (to p. 26) · p. 26, PDF page 29 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "chronological order",
+      "b": "cause and effect",
+      "c": "compare and contrast"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p1-e602-1",
+        "g6t1-en-p1-e602-2",
+        "g6t1-en-p1-e602-3",
+        "g6t1-en-p1-e602-extra4"
+      ],
+      "label": "Paper 1 · Find the writer's plan"
+    }
+  ]
+}

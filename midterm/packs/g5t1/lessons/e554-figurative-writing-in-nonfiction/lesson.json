@@ -1,0 +1,193 @@
+{
+  "order": 554,
+  "subject": "en",
+  "title": "Figurative writing in nonfiction",
+  "label": "Figurative writing in nonfiction",
+  "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44.",
+  "listen": "Nonfiction can still use language creatively. Find the exact phrase, identify the figure of speech, and explain its comparison or effect. Do not assume every phrase containing like is figurative; it must make a comparison.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Figure",
+          "Like a wheel"
+        ],
+        [
+          "Type",
+          "Simile"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Figurative writing in nonfiction"
+          ],
+          [
+            "Discover",
+            "Like a wheel"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Figure”?",
+      "choices": {
+        "g0": "Like a wheel",
+        "g1": "Simile"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Figure",
+            "Like a wheel"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Nonfiction can still use language creatively."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Type",
+            "Simile"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Find the exact phrase, identify the figure of speech, and explain its comparison or effect."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Meaning",
+            "Turns in circles"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Do not assume every phrase containing like is figurative; it must make a comparison."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The machines spun around like wheels."
+          ],
+          [
+            "Answer",
+            "Simile"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The machines spun around like wheels. — What is this figure of speech?",
+      "choices": {
+        "o0": "Idiom",
+        "o1": "Simile",
+        "o2": "Metaphor"
+      },
+      "right": "o1",
+      "wrong": "Like compares the circular motion to wheels.",
+      "then": {
+        "do": "reveal",
+        "say": "Like compares the circular motion to wheels."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The empty field welcomed visitors with open arms."
+          ],
+          [
+            "Answer",
+            "Personification"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The empty field welcomed visitors with open arms. — What is this figure of speech?",
+      "choices": {
+        "o0": "Personification",
+        "o1": "Onomatopoeia",
+        "o2": "Simile"
+      },
+      "right": "o0",
+      "wrong": "A field cannot welcome with human arms; a human action is assigned.",
+      "then": {
+        "do": "reveal",
+        "say": "A field cannot welcome with human arms; a human action is assigned."
+      }
+    }
+  ],
+  "later": {
+    "ask": "The library was a treasure chest of knowledge. — What does this metaphor suggest?",
+    "say": "The library was a treasure chest of knowledge. — What does this metaphor suggest?",
+    "choices": {
+      "o0": "It was locked with gold inside.",
+      "o1": "It held valuable information.",
+      "o2": "It was a wooden box."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "It held valuable information.",
+        "Knowledge is compared with treasure to suggest value."
+      ]
+    ],
+    "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p1-e554-1",
+        "g5t1-en-p1-e554-2",
+        "g5t1-en-p1-e554-3",
+        "g5t1-en-p1-e554-4",
+        "g5t1-en-p1-e554-5"
+      ],
+      "label": "Figurative writing in nonfiction"
+    }
+  ]
+}

@@ -1,0 +1,1122 @@
+{
+  "slug": "english-evidence",
+  "subject": "en",
+  "topic": "Reading Detective",
+  "title": "Reading Detective",
+  "tiers": {
+    "1": "First clue",
+    "2": "Make a connection",
+    "3": "Challenge"
+  },
+  "rules": [
+    {
+      "title": "Read and reason",
+      "text": "Choose an answer, see why it fits, and continue without a timer or penalty."
+    }
+  ],
+  "items": [
+    {
+      "prompt": "Which genre fits the story?",
+      "options": [
+        "Realistic fiction",
+        "Folktale",
+        "Biography"
+      ],
+      "answer": 0,
+      "hint": "The invented events and characters could exist in real life.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A pupil finds a stray dog near school and asks an adult to help find its owner."
+      },
+      "id": "g5t1-en-p2-e501-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which detail best suggests a folktale?",
+      "options": [
+        "A talking owl teaches a lesson.",
+        "The farmer wears shoes.",
+        "The home has walls."
+      ],
+      "answer": 0,
+      "hint": "A traditional tale often uses animal characters who teach a lesson.",
+      "visual": {
+        "mode": "evidence",
+        "context": "Read these three details from a traditional tale."
+      },
+      "id": "g5t1-en-p2-e501-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the most likely folktale feature.",
+      "options": [
+        "A list of scientific facts",
+        "A lesson passed down over time",
+        "A real person’s dates of birth"
+      ],
+      "answer": 1,
+      "hint": "Traditional stories are passed between generations and often carry a lesson.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The tale was told by grandparents to their children for generations."
+      },
+      "id": "g5t1-en-p2-e501-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "What is the setting?",
+      "options": [
+        "Two friends",
+        "A school garden, Monday afternoon",
+        "The lost bag"
+      ],
+      "answer": 1,
+      "hint": "Setting tells where and when. The friends are characters and the bag is the problem.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "On Monday afternoon, two friends searched the school garden for a lost bag."
+      },
+      "id": "g5t1-en-p2-e502-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "What is the problem?",
+      "options": [
+        "The rain ruined the picnic.",
+        "The family ate indoors.",
+        "It was an afternoon."
+      ],
+      "answer": 0,
+      "hint": "The problem interrupts the plan; moving indoors is the solution.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A rainy afternoon ruined the picnic. A family moved indoors and ate together."
+      },
+      "id": "g5t1-en-p2-e502-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which sentence explains the solution?",
+      "options": [
+        "The boat drifted away.",
+        "The dock was wooden.",
+        "The sailor pulled the boat back with a rope."
+      ],
+      "answer": 2,
+      "hint": "A solution shows the action that fixes the trouble.",
+      "visual": {
+        "mode": "evidence",
+        "context": "The dock was wooden. A small boat drifted away. The sailor pulled the boat back with a rope."
+      },
+      "id": "g5t1-en-p2-e502-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which point of view is used?",
+      "options": [
+        "First person",
+        "Third person",
+        "Second person"
+      ],
+      "answer": 0,
+      "hint": "I and my mark a narrator who is in the story.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "I packed my bag and hurried to the bus stop. My friend waved from the window."
+      },
+      "id": "g5t1-en-p2-e503-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "What trait is best supported?",
+      "options": [
+        "Careless",
+        "Determined",
+        "Dishonest"
+      ],
+      "answer": 1,
+      "hint": "She keeps trying after a setback; that is determination.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A runner fell, stood up, tied her shoe and finished the race."
+      },
+      "id": "g5t1-en-p2-e503-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which sentence supports “helpful”?",
+      "options": [
+        "A bell rang.",
+        "Another pupil lent a spare pencil.",
+        "The classroom had a clock."
+      ],
+      "answer": 1,
+      "hint": "Lending a pencil directly shows helpful behaviour.",
+      "visual": {
+        "mode": "evidence",
+        "context": "One pupil forgot a pencil. The following events happened."
+      },
+      "id": "g5t1-en-p2-e503-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "How does the character change?",
+      "options": [
+        "Confident to worried",
+        "Worried to confident",
+        "Excited to dishonest"
+      ],
+      "answer": 1,
+      "hint": "Hiding suggests worry; stepping forward and speaking clearly shows confidence.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "At first she hid behind the curtain. After rehearsing, she stepped forward and spoke clearly."
+      },
+      "id": "g5t1-en-p2-e503-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which is the strongest theme?",
+      "options": [
+        "The room had chairs.",
+        "Teamwork can solve problems.",
+        "All homework is easy."
+      ],
+      "answer": 1,
+      "hint": "The whole story shows how working together solves a problem.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A group could not finish alone. They shared their ideas and completed the task together."
+      },
+      "id": "g5t1-en-p2-e504-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "What does “reluctant” mean?",
+      "options": [
+        "Unwilling or hesitant",
+        "Very excited",
+        "Already asleep"
+      ],
+      "answer": 0,
+      "hint": "Hesitated is a clue that she did not want to enter.",
+      "visual": {
+        "mode": "vocab",
+        "context": "She was reluctant to enter the dark room; she hesitated at the door."
+      },
+      "id": "g5t1-en-p2-e504-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which words are the context clue?",
+      "options": [
+        "The route",
+        "It took hours, and every step was difficult.",
+        "Arduous"
+      ],
+      "answer": 1,
+      "hint": "The neighboring phrase explains arduous as difficult.",
+      "visual": {
+        "mode": "evidence",
+        "context": "The route was arduous; it took hours, and every step was difficult."
+      },
+      "id": "g5t1-en-p2-e504-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "What does “gloomy” suggest?",
+      "options": [
+        "Bright and joyful",
+        "Dark and sad",
+        "Noisy and crowded"
+      ],
+      "answer": 1,
+      "hint": "Gray skies and no smiles help infer dark and sad.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The park was gloomy after the storm; the sky was gray and no one smiled."
+      },
+      "id": "g5t1-en-p2-e504-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Name the figure of speech.",
+      "options": [
+        "Metaphor",
+        "Simile",
+        "Idiom"
+      ],
+      "answer": 1,
+      "hint": "Like compares the runner’s speed to a rocket.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The runner dashed like a rocket."
+      },
+      "id": "g5t1-en-p2-e505-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Name the figure of speech.",
+      "options": [
+        "Metaphor",
+        "Onomatopoeia",
+        "Simile"
+      ],
+      "answer": 0,
+      "hint": "The road is described as a ribbon without like or as.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The road was a silver ribbon."
+      },
+      "id": "g5t1-en-p2-e505-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Name the figure of speech.",
+      "options": [
+        "Idiom",
+        "Personification",
+        "Simile"
+      ],
+      "answer": 1,
+      "hint": "Wind is given a human action, whispering.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The wind whispered through the leaves."
+      },
+      "id": "g5t1-en-p2-e505-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Name the figure of speech.",
+      "options": [
+        "Onomatopoeia",
+        "Metaphor",
+        "Idiom"
+      ],
+      "answer": 0,
+      "hint": "Crash imitates the sound of breaking.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Crash! The vase hit the floor."
+      },
+      "id": "g5t1-en-p2-e505-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "What does the idiom mean?",
+      "options": [
+        "Drop the towel on the floor",
+        "Give up",
+        "Clean the floor"
+      ],
+      "answer": 1,
+      "hint": "Throw in the towel means give up; it is not about a real towel.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The coach told the team not to throw in the towel."
+      },
+      "id": "g5t1-en-p2-e505-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the genre.",
+      "options": [
+        "Folktale",
+        "Expository text",
+        "Biography"
+      ],
+      "answer": 1,
+      "hint": "It explains a real topic with facts and a diagram.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A passage explains how solar panels make electricity and has a labeled diagram."
+      },
+      "id": "g5t1-en-p1-e551-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the biography feature.",
+      "options": [
+        "Real dates and achievements",
+        "Talking animals",
+        "An invented magical setting"
+      ],
+      "answer": 0,
+      "hint": "Biographies describe real lives, often in time order.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A passage tells about a scientist’s early life and achievements."
+      },
+      "id": "g5t1-en-p1-e551-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Why is a subheading useful?",
+      "options": [
+        "It makes the topic harder.",
+        "It groups related information.",
+        "It proves the facts are invented."
+      ],
+      "answer": 1,
+      "hint": "The smaller headings help readers locate and organize facts.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A long article has sections titled Materials, How It Works and Benefits."
+      },
+      "id": "g5t1-en-p1-e551-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which detail is a text feature?",
+      "options": [
+        "A labeled diagram",
+        "An imaginary narrator",
+        "A talking bird"
+      ],
+      "answer": 0,
+      "hint": "A diagram is a feature that makes facts easier to understand.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Imagine an article with a picture, labels, dates and paragraphs."
+      },
+      "id": "g5t1-en-p1-e551-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which is the main idea?",
+      "options": [
+        "How solar panels are used",
+        "Only the weather",
+        "The colour of roofs"
+      ],
+      "answer": 0,
+      "hint": "All three details explain solar panels and their benefits.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Solar panels turn sunlight into electricity. They can help homes use less fuel. They work best where sunlight is strong."
+      },
+      "id": "g5t1-en-p1-e552-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What is the author’s main purpose?",
+      "options": [
+        "To inform and explain",
+        "To tell a fairy tale",
+        "To advertise a holiday"
+      ],
+      "answer": 0,
+      "hint": "It explains a real method with steps, not a fictional story.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A short article explains how to save water at home and gives three steps."
+      },
+      "id": "g5t1-en-p1-e552-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which event happened first?",
+      "options": [
+        "Opened a shop",
+        "Trained students",
+        "Learned carpentry"
+      ],
+      "answer": 2,
+      "hint": "2001 is the earliest date.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A builder learned carpentry in 2001, opened a shop in 2010, and trained students in 2015."
+      },
+      "id": "g5t1-en-p1-e552-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which sentence best supports the idea that the road is busy?",
+      "options": [
+        "The road has a blue sign.",
+        "Buses and taxis pass every minute.",
+        "The road is beside a garden."
+      ],
+      "answer": 1,
+      "hint": "Frequent buses and taxis provide direct evidence of traffic.",
+      "visual": {
+        "mode": "evidence",
+        "context": "Read the evidence about a town."
+      },
+      "id": "g5t1-en-p1-e552-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What does “demolished” mean?",
+      "options": [
+        "Painted carefully",
+        "Torn down",
+        "Carried home"
+      ],
+      "answer": 1,
+      "hint": "Demolished means destroy or tear down something built.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root moliri means to build. The damaged building was demolished."
+      },
+      "id": "g5t1-en-p1-e553-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Who are the inhabitants?",
+      "options": [
+        "People who live there",
+        "Visitors on a plane",
+        "People who sell books"
+      ],
+      "answer": 0,
+      "hint": "The root means live or dwell.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root habitare means to live. The inhabitants of the village met in the hall."
+      },
+      "id": "g5t1-en-p1-e553-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What is transportation?",
+      "options": [
+        "A way to carry people or goods",
+        "A type of tree",
+        "A place to sleep"
+      ],
+      "answer": 0,
+      "hint": "Portare points to carrying or moving people and goods.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root portare means to carry. The city improved its transportation."
+      },
+      "id": "g5t1-en-p1-e553-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What does solar relate to?",
+      "options": [
+        "The moon",
+        "The sun",
+        "The sea"
+      ],
+      "answer": 1,
+      "hint": "Solar comes from the idea of the sun.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root sol means sun. A solar heater warms water."
+      },
+      "id": "g5t1-en-p1-e553-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What does consume mean here?",
+      "options": [
+        "Give away",
+        "Use up",
+        "Build"
+      ],
+      "answer": 1,
+      "hint": "Consume means take in or use up.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root sumere means to take. These lamps consume electricity."
+      },
+      "id": "g5t1-en-p1-e553-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What did they do?",
+      "options": [
+        "Kept the books hidden",
+        "Gave books to help others",
+        "Read one book"
+      ],
+      "answer": 1,
+      "hint": "Donate means give something for a cause.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root donare means give. The students donated books."
+      },
+      "id": "g5t1-en-p1-e553-6",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What is this figure of speech?",
+      "options": [
+        "Idiom",
+        "Simile",
+        "Metaphor"
+      ],
+      "answer": 1,
+      "hint": "Like compares the circular motion to wheels.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The machines spun around like wheels."
+      },
+      "id": "g5t1-en-p1-e554-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What is this figure of speech?",
+      "options": [
+        "Personification",
+        "Onomatopoeia",
+        "Simile"
+      ],
+      "answer": 0,
+      "hint": "A field cannot welcome with human arms; a human action is assigned.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The empty field welcomed visitors with open arms."
+      },
+      "id": "g5t1-en-p1-e554-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What does this metaphor suggest?",
+      "options": [
+        "It was locked with gold inside.",
+        "It held valuable information.",
+        "It was a wooden box."
+      ],
+      "answer": 1,
+      "hint": "Knowledge is compared with treasure to suggest value.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The library was a treasure chest of knowledge."
+      },
+      "id": "g5t1-en-p1-e554-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Identify the device.",
+      "options": [
+        "Metaphor",
+        "Onomatopoeia",
+        "Idiom"
+      ],
+      "answer": 1,
+      "hint": "Click is a word that imitates the sound.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Click! The machine switched on."
+      },
+      "id": "g5t1-en-p1-e554-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What does “lend a hand” mean?",
+      "options": [
+        "Help someone",
+        "Give away a body part",
+        "Draw a hand"
+      ],
+      "answer": 0,
+      "hint": "The phrase means help, not literally lend a hand.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Neighbours lent a hand when the town cleaned the streets."
+      },
+      "id": "g5t1-en-p1-e554-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What are the “white sheep” in the poem?",
+      "options": [
+        "Real sheep",
+        "White clouds",
+        "White rocks"
+      ],
+      "answer": 1,
+      "hint": "Clouds are pictured as sheep; the poem is metaphorical.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "School poem Clouds describes white sheep on a blue hill; actually they are in the sky."
+      },
+      "id": "g5t1-en-p1-e555-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). Christina Rossetti, Clouds. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What is the figure of speech?",
+      "options": [
+        "Metaphor",
+        "Simile",
+        "Onomatopoeia"
+      ],
+      "answer": 0,
+      "hint": "A metaphor says one thing is another.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The poem calls the clouds sheep without using like or as."
+      },
+      "id": "g5t1-en-p1-e555-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). Christina Rossetti, Clouds. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which pair rhymes?",
+      "options": [
+        "hill and sheep",
+        "hill and still",
+        "still and go"
+      ],
+      "answer": 1,
+      "hint": "Hill and still end with the same sound.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "End words from Clouds: hill, still, sheep, go."
+      },
+      "id": "g5t1-en-p1-e555-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). Christina Rossetti, Clouds. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Is the rhyme scheme regular or irregular?",
+      "options": [
+        "Regular",
+        "Irregular",
+        "No rhymes at all"
+      ],
+      "answer": 1,
+      "hint": "The rhyme pattern changes between the parts, so it is irregular.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "End words in order: sheep, hill, stops, still, blows, slow, sheep, go."
+      },
+      "id": "g5t1-en-p1-e555-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). Christina Rossetti, Clouds. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the rhyming pair from the school poem.",
+      "options": [
+        "coat and float",
+        "coat and deep",
+        "key and high"
+      ],
+      "answer": 0,
+      "hint": "Coat and float end with the same sound.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Pairs are heard at the ends of its lines."
+      },
+      "id": "g5t1-en-p1-e556-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). The Sky’s Blanket. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which figure is used?",
+      "options": [
+        "Metaphor",
+        "Personification",
+        "Onomatopoeia"
+      ],
+      "answer": 1,
+      "hint": "Putting on a coat is a human action given to the sky.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "“The sky puts on its winter coat.”"
+      },
+      "id": "g5t1-en-p1-e556-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). The Sky’s Blanket. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which figure is used?",
+      "options": [
+        "Simile",
+        "Idiom",
+        "Metaphor"
+      ],
+      "answer": 0,
+      "hint": "Like links the stars and candles.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Stars float like candles."
+      },
+      "id": "g5t1-en-p1-e556-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). The Sky’s Blanket. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "What is the figure?",
+      "options": [
+        "Simile",
+        "Metaphor",
+        "Onomatopoeia"
+      ],
+      "answer": 1,
+      "hint": "It says the moon is a key without like/as.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The moon is called a golden key."
+      },
+      "id": "g5t1-en-p1-e556-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). The Sky’s Blanket. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which word is more likely stressed in the poem?",
+      "options": [
+        "the",
+        "is",
+        "night"
+      ],
+      "answer": 2,
+      "hint": "Night carries the central meaning; small function words often have less stress.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The night is quiet, cold and deep."
+      },
+      "id": "g5t1-en-p1-e556-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). The Sky’s Blanket. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "id": "g5t1-en-p1-e553-7",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "What does converts mean here?",
+      "options": [
+        "Changes into another form",
+        "Keeps exactly the same",
+        "Carries away"
+      ],
+      "answer": 0,
+      "hint": "Converts means changes from one form into another. The root vert means turn.",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. Additional source checks: B06 nonfiction PDF p25 (vert) and p47 (man), and school model answers 893080. · Original derived practice.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root vert means turn. A generator converts motion into electricity."
+      },
+      "paper": 1
+    },
+    {
+      "id": "g5t1-en-p1-e553-8",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What does manual tell you about the tool?",
+      "options": [
+        "It works by hand",
+        "It has an electric motor",
+        "It cannot be used"
+      ],
+      "answer": 0,
+      "hint": "Manual means operated by hand, not by an electric motor.",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. Building a Green Town root table. Additional source checks: B06 nonfiction PDF p25 (vert) and p47 (man), and school model answers 893080. · Original derived practice.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Root man means hand. A manual can opener has a handle you turn."
+      },
+      "paper": 1
+    },
+    {
+      "id": "g5t1-en-p1-e552-5",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which comparison fits the passage?",
+      "options": [
+        "Both places relate to her painting; New Mexico renewed her ideas.",
+        "She stopped painting in both places.",
+        "She felt equally inspired in both places."
+      ],
+      "answer": 0,
+      "hint": "Both places relate to the painter’s work; the contrast is her renewed inspiration in New Mexico.",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. B06 nonfiction PDF p20 author point of view, printed p37 comparison; teacher model 893080. · Original derived practice.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "In New York, a painter became well known but felt uninspired. New Mexico’s open landscapes renewed her ideas."
+      },
+      "paper": 1
+    },
+    {
+      "id": "g5t1-en-p1-e552-6",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "What point of view does this wording show?",
+      "options": [
+        "Admiring and positive",
+        "Angry and dismissive",
+        "Uninterested"
+      ],
+      "answer": 0,
+      "hint": "Remarkable effort and rebuilding together show an appreciative point of view.",
+      "sourceLabel": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44. B06 nonfiction PDF p20 author point of view, printed p37 comparison; teacher model 893080. · Original derived practice.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The author describes a town’s residents as making a remarkable effort to rebuild together after a storm."
+      },
+      "paper": 1
+    },
+    {
+      "id": "g5t1-en-p1-e553-9",
+      "paper": 1,
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "What does reinvent mean here?",
+      "options": [
+        "Remake in a new way",
+        "Leave unchanged",
+        "Forget about"
+      ],
+      "answer": 0,
+      "hint": "Remake in a new way is the context clue explaining reinvent.",
+      "visual": {
+        "mode": "vocab",
+        "context": "A town decided to rebuild and remake itself in a new way. It would reinvent its community."
+      },
+      "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
+    },
+    {
+      "id": "g5t1-en-p1-e553-10",
+      "paper": 1,
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "What does transmitting mean here?",
+      "options": [
+        "Sending or transferring",
+        "Destroying",
+        "Collecting in one place"
+      ],
+      "answer": 0,
+      "hint": "From one place to another suggests sending or transferring signals.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Computers help with transmitting signals from one place to another."
+      },
+      "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
+    },
+    {
+      "id": "g5t1-en-p1-e553-11",
+      "paper": 1,
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "What does astonishing mean?",
+      "options": [
+        "Amazing or surprising",
+        "Ordinary",
+        "Invisible"
+      ],
+      "answer": 0,
+      "hint": "Amazed is the nearby clue for astonishing.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The beautiful view was astonishing; everyone was amazed by it."
+      },
+      "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
+    },
+    {
+      "id": "g5t1-en-p1-e553-12",
+      "paper": 1,
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which is an antonym of built?",
+      "options": [
+        "Destroyed",
+        "Constructed",
+        "Stood"
+      ],
+      "answer": 0,
+      "hint": "Destroyed means torn down, the opposite of built.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Some buildings were built again after others were knocked down."
+      },
+      "sourceLabel": "B06 nonfiction booklet PDF pp8,17,19,20,35,37; school model answers 893080. A-Level Paper I. · Original derived practice."
+    },
+    {
+      "id": "g5t1-en-p1-e552-7",
+      "paper": 1,
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Choose the correct comparison and contrast.",
+      "options": [
+        "Both are dangerous; their warning times can differ.",
+        "Only hurricanes can cause damage.",
+        "Both always give the same warning time."
+      ],
+      "answer": 0,
+      "hint": "The shared idea is danger. The difference is that hurricanes often have longer warning than tornadoes.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Both storms can cause major damage. Hurricanes can often be predicted days ahead, while tornadoes may develop with little warning."
+      },
+      "sourceLabel": "B06 nonfiction booklet PDF p47; teacher model answers 893080 (printed p43), hurricanes and tornadoes comparison. A-Level Paper I. · Original derived practice."
+    },
+    {
+      "id": "g5t1-en-p1-e555-5",
+      "paper": 1,
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Choose the missing rhyming word.",
+      "options": [
+        "slow",
+        "still",
+        "go"
+      ],
+      "answer": 1,
+      "hint": "Still rhymes with hill; this is the matching end word in the school poem.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "On a blue hill / You all stand ___."
+      },
+      "sourceLabel": "Ministry Poetry 700548 and school model 700547; brief supplied excerpt, Clouds, A-Level Paper I. · Original derived practice."
+    },
+    {
+      "id": "g5t1-en-p1-e556-6",
+      "paper": 1,
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Choose the missing end word.",
+      "options": [
+        "asleep",
+        "float",
+        "goodbye"
+      ],
+      "answer": 0,
+      "hint": "Asleep rhymes with deep and completes the supplied school-poem line.",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The night is quiet, cold and deep / The busy world is fast ___."
+      },
+      "sourceLabel": "Ministry Poetry 700548 and school model 700547; brief supplied excerpt, The Sky’s Blanket, A-Level Paper I. · Original derived practice."
+    }
+  ],
+  "grade": 5
+}

@@ -1,0 +1,185 @@
+{
+  "order": 606,
+  "subject": "en",
+  "title": "Present continuous and stative verbs",
+  "label": "Paper 1 · Present continuous and stative verbs",
+  "source": "Grammar and Sentence Structure booklet · p. 14, PDF page 18; Grammar and Sentence Structure booklet · p. 15, PDF page 19 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 28, PDF page 32; Grammar booklet, school model answers (all first term) · p. 28, PDF page 32 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Now",
+          "Be + ing",
+          "State",
+          "Base verb"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present continuous and stative verbs"
+      },
+      "ask": "Let's explore present continuous and stative verbs. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Now",
+          "Be + ing",
+          "State",
+          "Base verb"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present continuous and stative verbs"
+      },
+      "do": "show",
+      "say": "The present continuous tense is for:; an action happening now: He's working at the moment.; the near future: I'm travelling to Paris soon.; a changing action: I'm getting better at English nowadays.; Form: am / is / are + verb + ing.; Signal words: now, at the moment, at the present time, this week, this month. Also Look! and Listen! in the exercises."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Now",
+          "Be + ing",
+          "State",
+          "Base verb"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present continuous and stative verbs"
+      },
+      "do": "show",
+      "say": "Spelling: a verb ending in e loses the e: smile, She is smiling at us. A verb ending consonant-vowel-consonant doubles the last letter: plan, They're planning to travel.; Negative: They aren't eating chocolate now. Question: What is he doing at the moment?"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Now",
+          "Be + ing",
+          "State",
+          "Base verb"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present continuous and stative verbs"
+      },
+      "do": "show",
+      "say": "Dynamic verbs show activities: drive, watch, listen.; Stative verbs show a state, not an action. They are about thoughts, emotions, ownership, beliefs and senses: think, love, dislike, have, own, be, believe, see, hear, smell.; Stative verbs are not used in the continuous form (no -ing)."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Now",
+          "Be + ing",
+          "State",
+          "Base verb"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present continuous and stative verbs"
+      },
+      "do": "show",
+      "say": "School answers: The flower smells nice. is correct. I see a bird on the tree branch. is correct. I'm loving this new book must become I love.; Some verbs change meaning and can be dynamic: I think it's a good idea (an opinion) and What are you thinking about? (an action). I am having pizza for dinner tonight. is also correct in the school answer."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present continuous and stative verbs"
+      },
+      "ask": "The students ______ in class at the moment.",
+      "choices": {
+        "a": "write",
+        "b": "are writing",
+        "c": "wrote",
+        "d": "have written"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "\"At the moment\" signals the present continuous. School answer: are writing."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present continuous and stative verbs"
+      },
+      "ask": "\"The flower is smelling nice.\" is a correct sentence.",
+      "choices": {
+        "a": "True",
+        "b": "False"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "Smell (a sense) is a stative verb here, so no -ing. The school answer chooses \"The flower smells nice.\""
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which is a stative verb in its ordinary meaning?",
+    "answer": [
+      [
+        "believe",
+        "Believe describes a state of mind, not an activity."
+      ]
+    ],
+    "source": "Grammar and Sentence Structure booklet · p. 28, PDF page 32; Grammar booklet, school model answers (all first term) · p. 28, PDF page 32 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "believe",
+      "b": "run",
+      "c": "dance"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e606-1",
+        "g6t1-en-p1-e606-2",
+        "g6t1-en-p1-e606-3"
+      ],
+      "label": "Paper 1 · Present continuous and stative verbs"
+    }
+  ]
+}

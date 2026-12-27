@@ -1,0 +1,10 @@
+# Grade 6 A-Level English — source and design map
+
+- School scope: Begoodboy Grade 6 A-Level Study Hub `grade-6/english/packs/mid-year-explained.html` (Wonders Nonfiction/Fiction, Grammar and Sentence Structure, Writing, school model answers; per-item original booklet/printed/PDF page citations in JSON). P1 nonfiction, grammar, argumentative; P2 fiction, vocabulary, poetry. O-Level excluded.
+- E601–E615 Paper 1, E616–E623 Paper 2; orders 601–615 and 701–708, prefix e6 in game IDs.
+- 67 scored school-pack questions (source keys retained) plus 14 explicitly labelled derived practice questions. The five shortened long-choice sets are equivalent paraphrases to fit phone widths, not transcription of new school keys.
+- Reusable visual explanation scene `english-g6-cards`; scene receives neutral labels from lesson content, not school answers. Shared games `english-evidence` / `english-workshop`.
+- Design references, behavior only: ReadWriteThink [Plot Diagram](https://www.readwritethink.org/classroom-resources/student-interactives/plot-diagram), [Story Map](https://www.readwritethink.org/classroom-resources/student-interactives/story?tab=2), [Persuasion Map](https://www.readwritethink.org/classroom-resources/student-interactives/persuasion); British Council [Present perfect experiences](https://learnenglishkids.britishcouncil.org/comment/81568). The school's four-paragraph balanced essay, not a stance-based persuasive model, determines the argument structure. No third-party implementation copied.
+- Scope note: The Study Hub's original school passages are authoritative for source detail; excerpt questions here preserve explicit source labels and distinguish school answers from worked-out/book rules. No free-writing scoring; argumentative planning is multiple-choice.
+
+- Additional mechanics: three tap-evidence exercises, one plot sequencing, four argument/sequence exercises. School case questions now carry short, sufficient source-based contexts where needed. The fiction idiom question's original speaker was verified in the actual B03 transcript as Bob, not Abraham; the prompt no longer attributes the quotation to the wrong character.

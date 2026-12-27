@@ -1,0 +1,289 @@
+{
+  "order": 611,
+  "subject": "en",
+  "title": "Clauses and sentence building",
+  "label": "Paper 1 · Clauses and sentence building",
+  "source": "Grammar and Sentence Structure booklet · p. 3, PDF page 7; Parts of Speech and Compound Sentences sheet, school model answers · p. 1, PDF page 1; Parts of Speech and Compound Sentences sheet, school model answers · p. 2, PDF page 2 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf; R04-parts-of-speech-compound-answers.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 4, PDF page 8; Grammar booklet, school model answers (all first term) · p. 4, PDF page 8 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 5, PDF page 9; Grammar booklet, school model answers (all first term) · p. 5, PDF page 9 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 6, PDF page 10 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 9, PDF page 13 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "ask": "Let's explore clauses and sentence building. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "A compound sentence joins two simple sentences with a comma and a coordinating conjunction, or with a semicolon.; The coordinating conjunctions are FANBOYS: for, and, nor, but, or, yet, so.; A semicolon (;) joins two parts with no conjunction. The second part gives more details about the first."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "From the booklet: I baked a cake, but it tasted horrible. I fixed the car; it wasn't working properly.; School answers: The phone was ringing, but nobody answered it. The floors are wet, so we walked carefully. The store closed early; we went home."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "A clause is a group of words with a subject and a verb.; An independent clause is a complete thought. It can be a sentence.; A dependent clause is not a complete thought. It cannot stand alone.; A subordinating conjunction joins them: after, although, as, because, until, when, while.; A complex sentence is one independent clause and one or more dependent clauses."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "From the booklet: When he woke up, he got dressed and went to the office.; Dependent clause: when he woke up. Independent clause: he got dressed and went to the office."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "A run-on sentence joins two independent clauses with no punctuation and no conjunction.; A comma splice joins two independent clauses with only a comma.; To fix it: add a conjunction after the comma, or use a period and make two sentences."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "Booklet: The blue jay is one of the many birds native to North America it is a member of the crow family. Fixed: ...North America. It is a member of the crow family.; School answer: The rain stopped, the children went outside to play. becomes The rain stopped, so the children went outside to play."
+    },
+    {
+      "name": "show7",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "A compound-complex sentence has two or more independent clauses and one or more dependent clauses."
+    },
+    {
+      "name": "show8",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "From the booklet: Although it was raining, we went outside, and we played soccer.; Dependent clause: Although it was raining; Independent clause 1: we went outside; Independent clause 2: we played soccer"
+    },
+    {
+      "name": "show9",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "To vary sentence beginnings means to start sentences in different ways, not always with the subject.; You can start with an adverbial phrase, an adjective phrase, a prepositional phrase or a gerund phrase. This makes writing flow better."
+    },
+    {
+      "name": "show10",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Clause 1",
+          "Connector",
+          "Clause 2",
+          "Punctuation"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "do": "show",
+      "say": "From the booklet:; Adverbial phrase: Without hesitation, the firefighter entered the building.; Adjective phrase: Exhausted after the marathon, Maya collapsed into the sofa.; Prepositional phrase: At the edge of the forest, a cabin stood quietly."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "ask": "Which word is a coordinating conjunction (FANBOYS)?",
+      "choices": {
+        "a": "because",
+        "b": "yet",
+        "c": "when",
+        "d": "although"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "FANBOYS: for, and, nor, but, or, yet, so. The others are subordinating conjunctions (book rule)."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Clauses and sentence building"
+      },
+      "ask": "Which ending makes a complex sentence? \"My family goes to the community theater ...\"",
+      "choices": {
+        "a": "on the weekend.",
+        "b": "when a new production opens.",
+        "c": "located in the school auditorium."
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "It is a clause with a subject and a verb. School answer: b."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which is the school's fix for \"I finished my homework I went to bed.\"?",
+    "answer": [
+      [
+        "I finished my homework, and I went to bed.",
+        "A comma and the conjunction and join the two clauses. School answer."
+      ]
+    ],
+    "source": "Grammar booklet, school model answers (all first term) · p. 5, PDF page 9 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "I finished my homework, and I went to bed.",
+      "b": "I finished my homework I went, to bed.",
+      "c": "I finished, my homework I went to bed."
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e611-1",
+        "g6t1-en-p1-e611-2",
+        "g6t1-en-p1-e611-3",
+        "g6t1-en-p1-e611-4"
+      ],
+      "label": "Paper 1 · Clauses and sentence building"
+    }
+  ]
+}

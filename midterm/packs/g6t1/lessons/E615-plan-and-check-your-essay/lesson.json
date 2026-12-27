@@ -1,0 +1,288 @@
+{
+  "order": 615,
+  "subject": "en",
+  "title": "Plan and check your essay",
+  "label": "Paper 1 · Plan and check your essay",
+  "source": "Writing Booklet, first term · p. 30, PDF page 32; Writing Booklet, first term · p. 31, PDF page 33 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 32, PDF page 34 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Class essay: Silver Lining with Dark Clouds (sports) · PDF page 1; School notice 'Re: Upcoming A Level Exams' (25 Dec 2026) [W11-grade-6-argumentative-writing-sports.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 42, PDF page 44; Writing Booklet, first term · p. 43, PDF page 45 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "ask": "Let's explore plan and check your essay. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "The booklet gives these steps when you get a topic:; Think about arguments and counterarguments.; Choose the strongest ideas.; Fill in the graphic organizer before you write your draft.; The organizer has boxes for: general statement, thesis, topic sentence, reason, elaboration, example, closing sentence, restate thesis, call for action."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "The booklet model is A Double-Edged Sword (online exams).; Look at how each body paragraph follows the parts in order.; Read the original school booklet model hereA Double-Edged Sword; In today’s world, younger, tech-savvy generations are increasingly exposed to online examinations. This debatable topic has both advantages and disadvantages that must be carefully examined.;"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "On one hand, online exams can be completed at the click of a button, making assessment more efficient and accessible. In other words, students are no longer required to travel to an exam hall or sit in a tense, stressful exam atmosphere, as they can complete their assessments from any location. For example, a student recovering from an illness can take an exam from home without missing it."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "Overall, this shows how online exams improve accessibility and convenience.; On the other hand, serious technical difficulties may occur. To illustrate, issues such as internet failure or system errors can suddenly interrupt the exam and affect performance. Specifically, a weak connection may bring the exam to a halt and cause students to lose answers."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "To sum up, this highlights how technical problems can seriously disrupt online assessments.; In conclusion, although online exams reflect educational progression and convenience, they also create serious challenges. The ball is in your court. Would you undergo online exams?; Original writing booklet · printed p. 32, PDF p. 34"
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "Body 2 from the model:; Topic sentence: On the other hand, serious technical difficulties may occur.; Elaboration: To illustrate, issues such as internet failure or system errors can suddenly interrupt the exam and affect performance.; Example: Specifically, a weak connection may bring the exam to a halt and cause students to lose answers.;"
+    },
+    {
+      "name": "show7",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "Closing sentence: To sum up, this highlights how technical problems can seriously disrupt online assessments."
+    },
+    {
+      "name": "show8",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "The class wrote Silver Lining with Dark Clouds about sports during the school year.; The teacher said: do not copy it. Use your own ideas and words, with the same layout."
+    },
+    {
+      "name": "show9",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "Its pros topic sentence: On one hand, many proponents believe that practicing sports during the scholastic year has numerous benefits.; Its cons topic sentence: On the other hand, many critics argue that playing sports has several drawbacks.; Its call for action: Ultimately, the final verdict is yours. Would you take up a sport or give it a miss?"
+    },
+    {
+      "name": "show10",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Plan",
+          "Draft",
+          "Review",
+          "Rubric"
+        ],
+        "index": 3,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "do": "show",
+      "say": "The writing rubric gives marks out of 20:; Ideas and Content: 8; Organization: 4; Sentence Fluency: 4; Conventions (grammar, spelling, punctuation): 4; For top marks in Organization: a clear structure in 4 paragraphs, and transition phrases that link the ideas."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "ask": "Before drafting an argumentative essay, what should you do?",
+      "choices": {
+        "a": "Plan pros and cons in the organizer",
+        "b": "Copy the model essay",
+        "c": "Write a conclusion only"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The writing booklet recommends planning arguments and counterarguments in the organizer first."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Plan and check your essay"
+      },
+      "ask": "Which writing criterion has 8 marks?",
+      "choices": {
+        "a": "Organization",
+        "b": "Conventions",
+        "c": "Ideas and Content"
+      },
+      "right": "c",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The school rubric allocates 8 marks to Ideas and Content."
+      }
+    }
+  ],
+  "later": {
+    "ask": "How should you treat the sports model?",
+    "answer": [
+      [
+        "Use the layout with your own ideas",
+        "The school notice says not to copy; use your own ideas and words with the model structure."
+      ]
+    ],
+    "source": "Class essay: Silver Lining with Dark Clouds (sports) · PDF page 1; School notice 'Re: Upcoming A Level Exams' (25 Dec 2026) [W11-grade-6-argumentative-writing-sports.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "Ignore the structure",
+      "b": "Use the layout with your own ideas",
+      "c": "Copy every sentence"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e615-1",
+        "g6t1-en-p1-e615-2",
+        "g6t1-en-p1-e615-3",
+        "g6t1-en-p1-e615-extra4"
+      ],
+      "label": "Paper 1 · Plan and check your essay"
+    }
+  ]
+}

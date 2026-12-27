@@ -1,0 +1,203 @@
+{
+  "order": 609,
+  "subject": "en",
+  "title": "Future forms and conditionals",
+  "label": "Paper 1 · Future forms and conditionals",
+  "source": "Grammar and Sentence Structure booklet · p. 31, PDF page 35; Grammar booklet, school model answers (all first term) · p. 31, PDF page 35 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 26, PDF page 30; Grammar booklet, school model answers (all first term) · p. 26, PDF page 30 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 27, PDF page 31; Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Condition",
+          "If",
+          "Truth",
+          "Future"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "ask": "Let's explore future forms and conditionals. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Condition",
+          "If",
+          "Truth",
+          "Future"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "do": "show",
+      "say": "Use will + verb for:; a decision made at the moment: It's raining! I will get an umbrella.; promises, offers, threats: I will call you when I arrive.; predictions: I'm sure you will love this movie.; formal statements: The president will visit the city next week.; Use be going to + verb for:; planned future actions: I'm going to study medicine at university.; predictions based on evidence: Look at those clouds! It's going to rain."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Condition",
+          "If",
+          "Truth",
+          "Future"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "do": "show",
+      "say": "Type 0 is for general truths and scientific facts.; Form: If + present simple, present simple.; If the sentence starts with the result, do not add a comma between the two parts."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Condition",
+          "If",
+          "Truth",
+          "Future"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "do": "show",
+      "say": "From the booklet: If you heat water, it boils.; School answers: If you mix red and blue, you get purple. If you heat ice, it melts."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Condition",
+          "If",
+          "Truth",
+          "Future"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "do": "show",
+      "say": "Type 1 is for something that can happen in the future if a condition is met.; Form: If + present simple, will + verb.; If the sentence starts with the result, do not add a comma: You will pass the exam if you study hard."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Condition",
+          "If",
+          "Truth",
+          "Future"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "do": "show",
+      "say": "From the booklet: If you study hard, you will pass the exam.; School answer: If she goes to work late, she won't attend the meeting."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "ask": "\"Look at those clouds! It ___ rain soon.\" The school answer is \"is going to\".",
+      "choices": {
+        "a": "True",
+        "b": "False"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "A prediction from evidence (the clouds) uses be going to. School answer."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Future forms and conditionals"
+      },
+      "ask": "If you ______ (mix) red and blue, you ______ (get) purple.",
+      "choices": {
+        "a": "mix / get",
+        "b": "mixed / got",
+        "c": "mix / will get",
+        "d": "will mix / get"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "A scientific fact uses type 0: present simple in both parts. School answer: mix, get."
+      }
+    }
+  ],
+  "later": {
+    "ask": "If I ______ (study), I ______ (pass) the test.",
+    "answer": [
+      [
+        "study / will pass",
+        "A possible future result uses type 1: if + present simple, will + verb. School answer."
+      ]
+    ],
+    "source": "Grammar booklet, school model answers (all first term) · p. 27, PDF page 31 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "study / pass",
+      "b": "study / will pass",
+      "c": "studied / passed",
+      "d": "will study / pass"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e609-1",
+        "g6t1-en-p1-e609-2",
+        "g6t1-en-p1-e609-3"
+      ],
+      "label": "Paper 1 · Future forms and conditionals"
+    }
+  ]
+}

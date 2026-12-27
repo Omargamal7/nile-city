@@ -1,0 +1,222 @@
+{
+  "order": 551,
+  "subject": "en",
+  "title": "Expository writing or biography?",
+  "label": "Expository writing or biography?",
+  "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44.",
+  "listen": "Nonfiction tells about real things. Expository text gives facts, definitions and explanations; headings, subheadings, charts, diagrams and photos organize ideas. A biography tells a real person’s life, often by dates and important achievements.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Expository",
+          "Facts and diagrams"
+        ],
+        [
+          "Biography",
+          "Life and dates"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Expository writing or biography?"
+          ],
+          [
+            "Discover",
+            "Facts and diagrams"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Expository”?",
+      "choices": {
+        "g0": "Facts and diagrams",
+        "g1": "Life and dates"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Expository",
+            "Facts and diagrams"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Expository: Facts and diagrams."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Biography",
+            "Life and dates"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Biography: Life and dates."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Nonfiction tells about real things."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Nonfiction tells about real things."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Expository text gives facts, definitions and explanations; headings, subheadings, charts, diagrams and photos organize ideas."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Expository text gives facts, definitions and explanations; headings, subheadings, charts, diagrams and photos organize ideas."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A biography tells a real person’s life, often by dates and important achievements."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A biography tells a real person’s life, often by dates and important achievements."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A passage explains how solar panels make electricity and has a labeled diagram."
+          ],
+          [
+            "Answer",
+            "Expository text"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A passage explains how solar panels make electricity and has a labeled diagram. — Choose the genre.",
+      "choices": {
+        "o0": "Folktale",
+        "o1": "Expository text",
+        "o2": "Biography"
+      },
+      "right": "o1",
+      "wrong": "It explains a real topic with facts and a diagram.",
+      "then": {
+        "do": "reveal",
+        "say": "It explains a real topic with facts and a diagram."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A passage tells about a scientist’s early life and achievements."
+          ],
+          [
+            "Answer",
+            "Real dates and achievements"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A passage tells about a scientist’s early life and achievements. — Choose the biography feature.",
+      "choices": {
+        "o0": "Real dates and achievements",
+        "o1": "Talking animals",
+        "o2": "An invented magical setting"
+      },
+      "right": "o0",
+      "wrong": "Biographies describe real lives, often in time order.",
+      "then": {
+        "do": "reveal",
+        "say": "Biographies describe real lives, often in time order."
+      }
+    }
+  ],
+  "later": {
+    "ask": "A long article has sections titled Materials, How It Works and Benefits. — Why is a subheading useful?",
+    "say": "A long article has sections titled Materials, How It Works and Benefits. — Why is a subheading useful?",
+    "choices": {
+      "o0": "It makes the topic harder.",
+      "o1": "It groups related information.",
+      "o2": "It proves the facts are invented."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "It groups related information.",
+        "The smaller headings help readers locate and organize facts."
+      ]
+    ],
+    "source": "School A-Level scope Paper I; Wonders Nonfiction booklet pp.3–7,14–39, model pp.41–44."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p1-e551-1",
+        "g5t1-en-p1-e551-2",
+        "g5t1-en-p1-e551-3",
+        "g5t1-en-p1-e551-4"
+      ],
+      "label": "Expository writing or biography?"
+    }
+  ]
+}

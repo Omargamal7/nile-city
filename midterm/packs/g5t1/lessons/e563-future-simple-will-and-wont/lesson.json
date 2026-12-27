@@ -1,0 +1,221 @@
+{
+  "order": 563,
+  "subject": "en",
+  "title": "Future simple: will and won’t",
+  "label": "Future simple: will and won’t",
+  "source": "School A-Level Paper I; Grammar booklet pp.64–66; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "Use will plus the base verb for a future prediction, promise or decision. The negative is will not or won’t. For a question, put will before the subject: Will you join us?",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Future",
+          "will + base verb"
+        ],
+        [
+          "Negative",
+          "won’t + base verb"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Future simple: will and won’t"
+          ],
+          [
+            "Discover",
+            "will + base verb"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Future”?",
+      "choices": {
+        "g0": "will + base verb",
+        "g1": "won’t + base verb"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Future",
+            "will + base verb"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Future: will + base verb."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Negative",
+            "won’t + base verb"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Negative: won’t + base verb."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Use will plus the base verb for a future prediction, promise or decision."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use will plus the base verb for a future prediction, promise or decision."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The negative is will not or won’t."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The negative is will not or won’t."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "For a question, put will before the subject: Will you join us?"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "For a question, put will before the subject: Will you join us?"
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Tomorrow we ___ the museum."
+          ],
+          [
+            "Answer",
+            "will visit"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Tomorrow we ___ the museum. — Choose the future form.",
+      "choices": {
+        "o0": "will visit",
+        "o1": "visited",
+        "o2": "will visited"
+      },
+      "right": "o0",
+      "wrong": "Will takes the base verb visit.",
+      "then": {
+        "do": "reveal",
+        "say": "Will takes the base verb visit."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "I ___ forget the address."
+          ],
+          [
+            "Answer",
+            "won’t"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "I ___ forget the address. — Choose the negative future form.",
+      "choices": {
+        "o0": "won’t",
+        "o1": "will not forgetting",
+        "o2": "won’t forgot"
+      },
+      "right": "o0",
+      "wrong": "Won’t is will not and takes the base verb forget.",
+      "then": {
+        "do": "reveal",
+        "say": "Won’t is will not and takes the base verb forget."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Will she ___ the team tomorrow? — Finish the question.",
+    "say": "Will she ___ the team tomorrow? — Finish the question.",
+    "choices": {
+      "o0": "join",
+      "o1": "joins",
+      "o2": "joined"
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "join",
+        "A future question uses will + subject + base verb."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.64–66; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e563-1",
+        "g5t1-en-p1-e563-2",
+        "g5t1-en-p1-e563-3"
+      ],
+      "label": "Future simple: will and won’t"
+    }
+  ]
+}

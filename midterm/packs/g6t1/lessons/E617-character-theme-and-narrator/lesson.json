@@ -1,0 +1,219 @@
+{
+  "order": 702,
+  "subject": "en",
+  "title": "Character, theme and narrator",
+  "label": "Paper 2 · Character, theme and narrator",
+  "source": "Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Character",
+          "Evidence",
+          "Narrator",
+          "Theme"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "ask": "Let's explore character, theme and narrator. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Character",
+          "Evidence",
+          "Narrator",
+          "Theme"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "do": "show",
+      "say": "A character trait is a word that describes what a character is like inside (for example friendly, caring, helpful).; Name the trait. Then give a detail from the story that shows it."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Character",
+          "Evidence",
+          "Narrator",
+          "Theme"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "do": "show",
+      "say": "School answer about Sophia in Smart Start: She is friendly and caring because she introduces herself and tries to make Alex feel comfortable.; Another: She is helpful and encouraging because she shows Alex how origami can help him understand math."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Character",
+          "Evidence",
+          "Narrator",
+          "Theme"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "do": "show",
+      "say": "The theme is the main message or lesson of the story.; Questions say: Infer the main theme and cite text evidence in support. Infer means work it out from clues. Text evidence means words copied from the story."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Character",
+          "Evidence",
+          "Narrator",
+          "Theme"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "do": "show",
+      "say": "School answers:; The Cricket and the Jaguar: Size does not determine strength, and no enemy is too small to matter. Evidence: There is no such thing as a small enemy.; Smart Start: Learning can become enjoyable when it connects to your interests."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Character",
+          "Evidence",
+          "Narrator",
+          "Theme"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "do": "show",
+      "say": "The narrator is the voice that tells the story.; A character's point of view is how that character sees things.; Look at the describing words the narrator uses for each character."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Character",
+          "Evidence",
+          "Narrator",
+          "Theme"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "do": "show",
+      "say": "School answer: the narrator favours Cricket. Cricket is described as happy, content, joyful, and triumphant, while Jaguar is bossy, cranky, and smug.; In The Fearsome Machine, Abraham does not trust the automobile and Bob welcomes it. School answer for the main message: People can change their opinions when they are willing to learn about new ideas."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "ask": "The theme of a story is its main message or lesson.",
+      "choices": {
+        "a": "True",
+        "b": "False"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The school answers give each theme as the story's lesson, for example \"Size does not determine strength.\""
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Character, theme and narrator"
+      },
+      "ask": "Which is the best evidence of a kind character?",
+      "choices": {
+        "a": "She helped a new pupil find his classroom.",
+        "b": "She had a blue bag.",
+        "c": "She sat beside a window."
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "A trait describes behaviour; helping someone is evidence of kindness."
+      }
+    }
+  ],
+  "later": {
+    "ask": "What tells the story?",
+    "answer": [
+      [
+        "the narrator",
+        "The narrator is the voice telling the story."
+      ]
+    ],
+    "source": "Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "the setting",
+      "b": "the title",
+      "c": "the narrator"
+    },
+    "right": "c"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p2-e617-1",
+        "g6t1-en-p2-e617-2",
+        "g6t1-en-p2-e617-3",
+        "g6t1-en-p2-e617-extra4"
+      ],
+      "label": "Paper 2 · Character, theme and narrator"
+    }
+  ]
+}

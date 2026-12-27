@@ -1,0 +1,203 @@
+{
+  "order": 605,
+  "subject": "en",
+  "title": "Present simple",
+  "label": "Paper 1 · Present simple",
+  "source": "Grammar and Sentence Structure booklet · p. 10, PDF page 14 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Routine",
+          "Subject",
+          "Base verb",
+          "S / es"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "ask": "Let's explore present simple. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Routine",
+          "Subject",
+          "Base verb",
+          "S / es"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "do": "show",
+      "say": "The present simple tense is for:; habits: I go to school five days a week.; routines: He reads 10 pages daily.; facts: They have a big house.; timetables: The train arrives at five o'clock.; Signal words (time expressions): always, usually, often, sometimes, rarely, never, daily, once a week, twice a week, every day, every week."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Routine",
+          "Subject",
+          "Base verb",
+          "S / es"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "do": "show",
+      "say": "With a singular subject (he, she, it, one person or thing), add s, es or ies to the verb.; s with most verbs: He plays tennis every week.; es with verbs ending in sh, ch, x, o or s: He brushes his hair.; ies with consonant + y (cross out the y): She studies hard before exams.; With a plural subject, I and you, use the verb with no s: They work hard daily.; Irregular: be becomes am, is, are. Have becomes have, has."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Routine",
+          "Subject",
+          "Base verb",
+          "S / es"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "do": "show",
+      "say": "Subject-verb agreement: the verb matches the subject.; The student writes an essay daily. (singular); The students write an essay daily. (plural)"
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Routine",
+          "Subject",
+          "Base verb",
+          "S / es"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "do": "show",
+      "say": "Negative: do not + verb (plural, I, you). Does not + verb (singular). The verb has no s.; Question: do + subject + verb. Does + subject + verb.; The verb be needs no helper: She isn't responsible. Is he responsible?"
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "timeline",
+        "labels": [
+          "Routine",
+          "Subject",
+          "Base verb",
+          "S / es"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "do": "show",
+      "say": "From the booklet: I don't like chocolate. She doesn't work on Fridays. Do you like chocolate? When does she work?"
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "ask": "My uncle ______ us every summer during the school vacation.",
+      "choices": {
+        "a": "visits",
+        "b": "is visiting",
+        "c": "visited",
+        "d": "has visited"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "\"Every summer\" is a habit, so present simple with s for a singular subject (worked out from the booklet rule; the sheet's answers are not posted yet)."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Present simple"
+      },
+      "ask": "Which sentence uses present simple for a routine?",
+      "choices": {
+        "a": "She walks to school daily.",
+        "b": "She is walking now.",
+        "c": "She walked yesterday."
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "A repeated routine takes the present simple."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Choose the correct negative: He ___ play on Fridays.",
+    "answer": [
+      [
+        "does not",
+        "With he/she/it, use does not + base verb."
+      ]
+    ],
+    "source": "Grammar and Sentence Structure booklet · p. 12, PDF page 16; Grammar and Sentence Structure booklet · p. 13, PDF page 17 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "do not",
+      "b": "did not",
+      "c": "does not"
+    },
+    "right": "c"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e605-1",
+        "g6t1-en-p1-e605-2",
+        "g6t1-en-p1-e605-3"
+      ],
+      "label": "Paper 1 · Present simple"
+    }
+  ]
+}

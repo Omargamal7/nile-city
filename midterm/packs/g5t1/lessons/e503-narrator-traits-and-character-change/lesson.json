@@ -1,0 +1,252 @@
+{
+  "order": 503,
+  "subject": "en",
+  "title": "Narrator, traits and character change",
+  "label": "Narrator, traits and character change",
+  "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained.",
+  "listen": "First person uses I, we, or my; the narrator takes part. Third person tells about others using he, she, or they. Infer a trait by looking at what a character does or says. A character may feel or act differently by the ending.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Action",
+          "Tries again"
+        ],
+        [
+          "Evidence",
+          "Does not give up"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Narrator, traits and character change"
+          ],
+          [
+            "Discover",
+            "Tries again"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Action”?",
+      "choices": {
+        "g0": "Tries again",
+        "g1": "Does not give up"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Action",
+            "Tries again"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Action: Tries again."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Evidence",
+            "Does not give up"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Evidence: Does not give up."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Trait",
+            "Determined"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Trait: Determined."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "First person uses I, we, or my; the narrator takes part."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "First person uses I, we, or my; the narrator takes part."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Third person tells about others using he, she, or they."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Third person tells about others using he, she, or they."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Infer a trait by looking at what a character does or says."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Infer a trait by looking at what a character does or says."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A character may feel or act differently by the ending."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A character may feel or act differently by the ending."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "I packed my bag and hurried to the bus stop. My friend waved from the window."
+          ],
+          [
+            "Answer",
+            "First person"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "I packed my bag and hurried to the bus stop. My friend waved from the window. — Which point of view is used?",
+      "choices": {
+        "o0": "First person",
+        "o1": "Third person",
+        "o2": "Second person"
+      },
+      "right": "o0",
+      "wrong": "I and my mark a narrator who is in the story.",
+      "then": {
+        "do": "reveal",
+        "say": "I and my mark a narrator who is in the story."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A runner fell, stood up, tied her shoe and finished the race."
+          ],
+          [
+            "Answer",
+            "Determined"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A runner fell, stood up, tied her shoe and finished the race. — What trait is best supported?",
+      "choices": {
+        "o0": "Careless",
+        "o1": "Determined",
+        "o2": "Dishonest"
+      },
+      "right": "o1",
+      "wrong": "She keeps trying after a setback; that is determination.",
+      "then": {
+        "do": "reveal",
+        "say": "She keeps trying after a setback; that is determination."
+      }
+    }
+  ],
+  "later": {
+    "ask": "One pupil forgot a pencil. The following events happened. — Which sentence supports “helpful”?",
+    "say": "One pupil forgot a pencil. The following events happened. — Which sentence supports “helpful”?",
+    "choices": {
+      "o0": "A bell rang.",
+      "o1": "Another pupil lent a spare pencil.",
+      "o2": "The classroom had a clock."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "Another pupil lent a spare pencil.",
+        "Lending a pencil directly shows helpful behaviour."
+      ]
+    ],
+    "source": "School A-Level scope, Paper II; Wonders Fiction booklet pp.2–6,13–25,32–44, model pp.60–63. Begoodboy Grade 5 English mid-year-explained."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p2-e503-1",
+        "g5t1-en-p2-e503-2",
+        "g5t1-en-p2-e503-3",
+        "g5t1-en-p2-e503-4"
+      ],
+      "label": "Narrator, traits and character change"
+    }
+  ]
+}

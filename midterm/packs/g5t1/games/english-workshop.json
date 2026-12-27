@@ -1,0 +1,1888 @@
+{
+  "slug": "english-workshop",
+  "subject": "en",
+  "topic": "Writer’s Workshop",
+  "title": "Writer’s Workshop",
+  "tiers": {
+    "1": "First clue",
+    "2": "Make a connection",
+    "3": "Challenge"
+  },
+  "rules": [
+    {
+      "title": "Read and reason",
+      "text": "Choose an answer, see why it fits, and continue without a timer or penalty."
+    }
+  ],
+  "items": [
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "sparkling stars",
+        "green trees",
+        "overflowing trash bins"
+      ],
+      "answer": 2,
+      "hint": "overflowing trash bins: bins that are too full and spilling.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The park was messy with ___ scattered near the path.",
+        "prefix": "The park was messy with",
+        "suffix": "scattered near the path."
+      },
+      "id": "g5t1-en-p2-e506-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "rumbling engines",
+        "laughter echoed",
+        "wooden wreck"
+      ],
+      "answer": 0,
+      "hint": "rumbling engines: deep, loud sounds from running vehicles.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The sound of ___ from the waiting trucks filled the street.",
+        "prefix": "The sound of",
+        "suffix": "from the waiting trucks filled the street."
+      },
+      "id": "g5t1-en-p2-e506-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "gentle breeze",
+        "deafening noise",
+        "quiet whisper"
+      ],
+      "answer": 1,
+      "hint": "deafening noise: a sound so loud that it nearly hurts.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The machinery made a ___ in the street.",
+        "prefix": "The machinery made a",
+        "suffix": "in the street."
+      },
+      "id": "g5t1-en-p2-e506-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "hold our breath",
+        "walk down memory lane",
+        "put on a thinking cap"
+      ],
+      "answer": 2,
+      "hint": "put on a thinking cap: think carefully to solve a problem.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The puzzle was tricky, so we had to ___ before deciding.",
+        "prefix": "The puzzle was tricky, so we had to",
+        "suffix": "before deciding."
+      },
+      "id": "g5t1-en-p2-e506-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "roll up your sleeves",
+        "throw in the towel",
+        "take a nap"
+      ],
+      "answer": 0,
+      "hint": "roll up your sleeves: get ready to work hard and help.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The organiser said, “ ___ and start cleaning!”",
+        "prefix": "The organiser said, “",
+        "suffix": "and start cleaning!”"
+      },
+      "id": "g5t1-en-p2-e506-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "dull",
+        "vibrant",
+        "sparkling"
+      ],
+      "answer": 0,
+      "hint": "dull: boring or lacking colour.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The empty, grey playground looked ___ before we painted it.",
+        "prefix": "The empty, grey playground looked",
+        "suffix": "before we painted it."
+      },
+      "id": "g5t1-en-p2-e507-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "gloomy",
+        "determined",
+        "relieved"
+      ],
+      "answer": 1,
+      "hint": "determined: not giving up on a goal.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Even when the work was tiring, she remained ___ to finish.",
+        "prefix": "Even when the work was tiring, she remained",
+        "suffix": "to finish."
+      },
+      "id": "g5t1-en-p2-e507-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "rotting",
+        "disintegrating",
+        "beaming"
+      ],
+      "answer": 2,
+      "hint": "beaming: smiling brightly with joy.",
+      "visual": {
+        "mode": "vocab",
+        "context": "After seeing the clean park, he was ___ with pride.",
+        "prefix": "After seeing the clean park, he was",
+        "suffix": "with pride."
+      },
+      "id": "g5t1-en-p2-e507-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "vibrant",
+        "dull",
+        "ancient"
+      ],
+      "answer": 0,
+      "hint": "vibrant: full of life, energy and colour.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The new mural made the neighbourhood look ___ and colourful.",
+        "prefix": "The new mural made the neighbourhood look",
+        "suffix": "and colourful."
+      },
+      "id": "g5t1-en-p2-e507-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "relief",
+        "chaos",
+        "peace"
+      ],
+      "answer": 1,
+      "hint": "chaos: complete mess or confusion.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Cars blocked the gate and everyone shouted; it was ___ at the entrance.",
+        "prefix": "Cars blocked the gate and everyone shouted; it was",
+        "suffix": "at the entrance."
+      },
+      "id": "g5t1-en-p2-e507-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "laughter echoed",
+        "dark clouds gathered",
+        "sunlight danced"
+      ],
+      "answer": 1,
+      "hint": "dark clouds gathered: stormy clouds began forming.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Before the storm, ___ above the boat.",
+        "prefix": "Before the storm,",
+        "suffix": "above the boat."
+      },
+      "id": "g5t1-en-p2-e508-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "the sea was still",
+        "the trees swayed",
+        "the sea was restless"
+      ],
+      "answer": 2,
+      "hint": "the sea was restless: the ocean was moving and unsettled.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The sailors held the rail because ___ and the waves rocked the ship.",
+        "prefix": "The sailors held the rail because",
+        "suffix": "and the waves rocked the ship."
+      },
+      "id": "g5t1-en-p2-e508-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "wooden wreck creaked",
+        "bright sun sparkled",
+        "picnic basket opened"
+      ],
+      "answer": 0,
+      "hint": "wooden wreck creaked: the old broken ship made cracking sounds.",
+      "visual": {
+        "mode": "vocab",
+        "context": "As we stepped onto the deck, the ___ under our feet.",
+        "prefix": "As we stepped onto the deck, the",
+        "suffix": "under our feet."
+      },
+      "id": "g5t1-en-p2-e508-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "a piece of cake",
+        "like finding a needle in a haystack",
+        "as easy as ABC"
+      ],
+      "answer": 1,
+      "hint": "like finding a needle in a haystack: something very difficult to find.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Searching a huge beach for one tiny key was ___ !",
+        "prefix": "Searching a huge beach for one tiny key was",
+        "suffix": "!"
+      },
+      "id": "g5t1-en-p2-e508-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "roll up my sleeves",
+        "walk down memory lane",
+        "hold my breath"
+      ],
+      "answer": 2,
+      "hint": "hold my breath: pause breathing briefly from tension or surprise.",
+      "visual": {
+        "mode": "vocab",
+        "context": "I had to ___ as I opened the mysterious chest.",
+        "prefix": "I had to",
+        "suffix": "as I opened the mysterious chest."
+      },
+      "id": "g5t1-en-p2-e508-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "cheerful",
+        "sparkling",
+        "rotting"
+      ],
+      "answer": 2,
+      "hint": "rotting: slowly breaking down with age or moisture.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The old ship smelled of ___ wood.",
+        "prefix": "The old ship smelled of",
+        "suffix": "wood."
+      },
+      "id": "g5t1-en-p2-e509-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "ancient",
+        "new",
+        "modern"
+      ],
+      "answer": 0,
+      "hint": "ancient: very old.",
+      "visual": {
+        "mode": "vocab",
+        "context": "We explored an ___ temple built thousands of years ago.",
+        "prefix": "We explored an",
+        "suffix": "temple built thousands of years ago."
+      },
+      "id": "g5t1-en-p2-e509-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "vibrant",
+        "gloomy",
+        "delightful"
+      ],
+      "answer": 1,
+      "hint": "gloomy: dark or sad.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The grey sky made the dark cave seem ___ and depressing.",
+        "prefix": "The grey sky made the dark cave seem",
+        "suffix": "and depressing."
+      },
+      "id": "g5t1-en-p2-e509-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "sparkled",
+        "mended",
+        "disintegrated"
+      ],
+      "answer": 2,
+      "hint": "disintegrated: broke into many small pieces.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The brittle statue ___ into dust when it fell.",
+        "prefix": "The brittle statue",
+        "suffix": "into dust when it fell."
+      },
+      "id": "g5t1-en-p2-e509-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "mesmerized",
+        "determined",
+        "bored"
+      ],
+      "answer": 0,
+      "hint": "mesmerized: so fascinated you can hardly look away.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The shining water was so beautiful that we were ___ by its glow.",
+        "prefix": "The shining water was so beautiful that we were",
+        "suffix": "by its glow."
+      },
+      "id": "g5t1-en-p2-e509-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "sunlight danced on the grass",
+        "dark clouds gathered",
+        "the wreck creaked"
+      ],
+      "answer": 0,
+      "hint": "sunlight danced on the grass: light moved gently across the ground.",
+      "visual": {
+        "mode": "vocab",
+        "context": "As clouds passed slowly, ___ in the garden.",
+        "prefix": "As clouds passed slowly,",
+        "suffix": "in the garden."
+      },
+      "id": "g5t1-en-p2-e510-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "deafening engines",
+        "laughter echoed in the air",
+        "rotting wood"
+      ],
+      "answer": 1,
+      "hint": "laughter echoed in the air: happy laughing sounds carried around.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The children were playing, and ___ around the field.",
+        "prefix": "The children were playing, and",
+        "suffix": "around the field."
+      },
+      "id": "g5t1-en-p2-e510-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "trash bins overflowed",
+        "shipwreck sank",
+        "green trees swayed slowly"
+      ],
+      "answer": 2,
+      "hint": "green trees swayed slowly: trees moved gently in the breeze.",
+      "visual": {
+        "mode": "vocab",
+        "context": "A soft breeze blew, and the ___ beside the path.",
+        "prefix": "A soft breeze blew, and the",
+        "suffix": "beside the path."
+      },
+      "id": "g5t1-en-p2-e510-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "walking down memory lane",
+        "throwing in the towel",
+        "finding a needle"
+      ],
+      "answer": 0,
+      "hint": "walking down memory lane: remembering good times in the past.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Looking through our old family photos felt like ___ again.",
+        "prefix": "Looking through our old family photos felt like",
+        "suffix": "again."
+      },
+      "id": "g5t1-en-p2-e510-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "holding her breath",
+        "grinning from ear to ear",
+        "looking gloomy"
+      ],
+      "answer": 1,
+      "hint": "grinning from ear to ear: smiling widely with joy.",
+      "visual": {
+        "mode": "vocab",
+        "context": "When she won the game, she was ___ with pride.",
+        "prefix": "When she won the game, she was",
+        "suffix": "with pride."
+      },
+      "id": "g5t1-en-p2-e510-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "ordinary",
+        "unforgettable",
+        "rotting"
+      ],
+      "answer": 1,
+      "hint": "unforgettable: so special it will always be remembered.",
+      "visual": {
+        "mode": "vocab",
+        "context": "That camping trip was an ___ experience that we will always remember.",
+        "prefix": "That camping trip was an",
+        "suffix": "experience that we will always remember."
+      },
+      "id": "g5t1-en-p2-e511-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "gloomy",
+        "ancient",
+        "relieved"
+      ],
+      "answer": 2,
+      "hint": "relieved: happy or calmer after worry ends.",
+      "visual": {
+        "mode": "vocab",
+        "context": "We were ___ when we found the lost keys.",
+        "prefix": "We were",
+        "suffix": "when we found the lost keys."
+      },
+      "id": "g5t1-en-p2-e511-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "cheerful",
+        "gloomy",
+        "dull"
+      ],
+      "answer": 0,
+      "hint": "cheerful: happy and friendly.",
+      "visual": {
+        "mode": "vocab",
+        "context": "Our ___ guide smiled and greeted everyone.",
+        "prefix": "Our",
+        "suffix": "guide smiled and greeted everyone."
+      },
+      "id": "g5t1-en-p2-e511-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "deafening",
+        "delightful",
+        "chaotic"
+      ],
+      "answer": 1,
+      "hint": "delightful: very pleasant and enjoyable.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The warm picnic was a ___ afternoon.",
+        "prefix": "The warm picnic was a",
+        "suffix": "afternoon."
+      },
+      "id": "g5t1-en-p2-e511-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the word or phrase that fits.",
+      "options": [
+        "rotting",
+        "dull",
+        "sparkling"
+      ],
+      "answer": 2,
+      "hint": "sparkling: shining brightly, or full of charm.",
+      "visual": {
+        "mode": "vocab",
+        "context": "The ___ water reflected the bright sunlight.",
+        "prefix": "The",
+        "suffix": "water reflected the bright sunlight."
+      },
+      "id": "g5t1-en-p2-e511-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which event should open the story?",
+      "options": [
+        "The class reaches the island on a sunny morning.",
+        "The class celebrates escaping.",
+        "The teacher solves the problem."
+      ],
+      "answer": 0,
+      "hint": "Begin with setting and characters before the conflict develops.",
+      "visual": {
+        "mode": "sequence",
+        "context": "Plan: a class visits an island, discovers a cave, gets lost, finds a way out."
+      },
+      "id": "g5t1-en-p2-e512-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which event is the climax?",
+      "options": [
+        "They pack lunch before the trip.",
+        "They realise the only path is blocked.",
+        "They arrive home safely."
+      ],
+      "answer": 1,
+      "hint": "The climax is the most intense moment and turning point.",
+      "visual": {
+        "mode": "sequence",
+        "context": "At the cave entrance, a group hears a rumble. Rocks fall and the path becomes blocked."
+      },
+      "id": "g5t1-en-p2-e512-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which action belongs in the falling action?",
+      "options": [
+        "They check the map and find another passage.",
+        "They greet each other at school.",
+        "They forget the entire incident."
+      ],
+      "answer": 0,
+      "hint": "Falling action follows the climax and moves toward a solution.",
+      "visual": {
+        "mode": "sequence",
+        "context": "A group is trapped by fallen rocks; they have a torch and a map."
+      },
+      "id": "g5t1-en-p2-e512-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which is a strong ending?",
+      "options": [
+        "The story began at school.",
+        "They felt relieved and learned to stay together.",
+        "A different group appears with a new problem."
+      ],
+      "answer": 1,
+      "hint": "The ending resolves the conflict and adds feelings or lessons.",
+      "visual": {
+        "mode": "sequence",
+        "context": "The group finds a safe passage and gets out of the cave."
+      },
+      "id": "g5t1-en-p2-e512-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the sound hook.",
+      "options": [
+        "Crash! A huge wave struck the boat.",
+        "We were on a boat.",
+        "The end."
+      ],
+      "answer": 0,
+      "hint": "Crash is an immediate sound, inviting the reader into the event.",
+      "visual": {
+        "mode": "sequence",
+        "context": "You are writing a story about a storm at sea."
+      },
+      "id": "g5t1-en-p2-e513-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose a dialogue hook.",
+      "options": [
+        "The cave was big.",
+        "“Stop! I heard something,” whispered a friend.",
+        "It ended happily."
+      ],
+      "answer": 1,
+      "hint": "Spoken dialogue introduces action and tension immediately.",
+      "visual": {
+        "mode": "sequence",
+        "context": "Write an exciting opening about exploring a cave."
+      },
+      "id": "g5t1-en-p2-e513-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which detail makes a gloomy mood?",
+      "options": [
+        "Golden sunlight warmed the crowded beach.",
+        "A dark fog covered the deserted road.",
+        "People laughed at a picnic."
+      ],
+      "answer": 1,
+      "hint": "Dark fog and an empty road create a sad or uncertain feeling.",
+      "visual": {
+        "mode": "sequence",
+        "context": "Choose one sentence for the setting."
+      },
+      "id": "g5t1-en-p2-e513-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which opening is a question hook?",
+      "options": [
+        "We ran home.",
+        "Have you ever found a strange letter?",
+        "Last summer was sunny."
+      ],
+      "answer": 1,
+      "hint": "A question invites the reader to think and want to know the answer.",
+      "visual": {
+        "mode": "sequence",
+        "context": "Pick a question that makes the reader curious."
+      },
+      "id": "g5t1-en-p2-e513-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose a strong verb instead of “went quickly.”",
+      "options": [
+        "sprinted",
+        "was",
+        "looked"
+      ],
+      "answer": 0,
+      "hint": "Sprinted shows a precise fast action.",
+      "visual": {
+        "mode": "edit",
+        "context": "The athlete ___ across the field.",
+        "prefix": "The athlete",
+        "suffix": "across the field."
+      },
+      "id": "g5t1-en-p2-e514-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which detail shows fear without naming it?",
+      "options": [
+        "The child clenched the torch with shaking hands.",
+        "The child was very scared.",
+        "The child had a torch."
+      ],
+      "answer": 0,
+      "hint": "Shaking hands and clutching a torch show fear through action.",
+      "visual": {
+        "mode": "sequence",
+        "context": "Improve: “The child was scared.”"
+      },
+      "id": "g5t1-en-p2-e514-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which sentence uses a sense of smell?",
+      "options": [
+        "A warm smell of fresh bread filled the air.",
+        "The basket was large.",
+        "They walked quickly."
+      ],
+      "answer": 0,
+      "hint": "The smell of bread lets the reader imagine being there.",
+      "visual": {
+        "mode": "sequence",
+        "context": "Add a sensory detail to a picnic story."
+      },
+      "id": "g5t1-en-p2-e514-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which word best links the next event?",
+      "options": [
+        "After that",
+        "However",
+        "Although"
+      ],
+      "answer": 0,
+      "hint": "After that signals the next event in chronological order.",
+      "visual": {
+        "mode": "edit",
+        "context": "The group packed the bags. ___, they climbed aboard.",
+        "prefix": "The group packed the bags.",
+        "suffix": "they climbed aboard."
+      },
+      "id": "g5t1-en-p2-e514-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which is an adverb showing how an action happens?",
+      "options": [
+        "eagerly",
+        "eager",
+        "excitement"
+      ],
+      "answer": 0,
+      "hint": "Eagerly tells how they waited; eager is an adjective.",
+      "visual": {
+        "mode": "edit",
+        "context": "The friends waited ___ by the gate.",
+        "prefix": "The friends waited",
+        "suffix": "by the gate."
+      },
+      "id": "g5t1-en-p2-e514-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Which change is revising?",
+      "options": [
+        "Add a specific setting and sensory detail.",
+        "Erase the title.",
+        "Count only the punctuation marks."
+      ],
+      "answer": 0,
+      "hint": "Revising improves the ideas and details, not merely surface errors.",
+      "visual": {
+        "mode": "sequence",
+        "context": "A first draft says, “We went there and had fun.”"
+      },
+      "id": "g5t1-en-p2-e515-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Choose the corrected sentence.",
+      "options": [
+        "we arrived early",
+        "We arrived early.",
+        "we arrived early?"
+      ],
+      "answer": 1,
+      "hint": "A statement begins with a capital letter and ends with a full stop.",
+      "visual": {
+        "mode": "edit",
+        "context": "Fix the punctuation and capital letter."
+      },
+      "id": "g5t1-en-p2-e515-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "What belongs in the final check?",
+      "options": [
+        "Add a new unrelated conflict.",
+        "Check the title, order, spelling and ending.",
+        "Remove the resolution."
+      ],
+      "answer": 1,
+      "hint": "Check organisation and language before handing in the final story.",
+      "visual": {
+        "mode": "sequence",
+        "context": "You have finished the four paragraphs."
+      },
+      "id": "g5t1-en-p2-e515-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1. · Original derived practice.",
+      "paper": 2
+    },
+    {
+      "prompt": "Select the past simple.",
+      "options": [
+        "visited",
+        "visit",
+        "visiting"
+      ],
+      "answer": 0,
+      "hint": "Last Friday is finished; visited is the regular past tense.",
+      "visual": {
+        "mode": "edit",
+        "context": "Last Friday we ___ our grandparents.",
+        "prefix": "Last Friday we",
+        "suffix": "our grandparents."
+      },
+      "id": "g5t1-en-p1-e557-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.5–12,90–91,94,96; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Supply the irregular past.",
+      "options": [
+        "finded",
+        "found",
+        "finds"
+      ],
+      "answer": 1,
+      "hint": "Find becomes found in past simple.",
+      "visual": {
+        "mode": "edit",
+        "context": "Yesterday the child ___ a lost bag.",
+        "prefix": "Yesterday the child",
+        "suffix": "a lost bag."
+      },
+      "id": "g5t1-en-p1-e557-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.5–12,90–91,94,96; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Complete the negative.",
+      "options": [
+        "played",
+        "playing",
+        "play"
+      ],
+      "answer": 2,
+      "hint": "Did not is already past, so the next verb is the base form.",
+      "visual": {
+        "mode": "edit",
+        "context": "They did not ___ outside yesterday.",
+        "prefix": "They did not",
+        "suffix": "outside yesterday."
+      },
+      "id": "g5t1-en-p1-e557-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.5–12,90–91,94,96; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Complete the question.",
+      "options": [
+        "read",
+        "reads",
+        "reading"
+      ],
+      "answer": 0,
+      "hint": "Did makes the question past; read is the base form.",
+      "visual": {
+        "mode": "edit",
+        "context": "Did you ___ the book yesterday?",
+        "prefix": "Did you",
+        "suffix": "the book yesterday?"
+      },
+      "id": "g5t1-en-p1-e557-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.5–12,90–91,94,96; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the correct past spelling.",
+      "options": [
+        "stoped",
+        "stopped",
+        "stops"
+      ],
+      "answer": 1,
+      "hint": "Stop doubles the final consonant before -ed.",
+      "visual": {
+        "mode": "edit",
+        "context": "She ___ the heavy door.",
+        "prefix": "She",
+        "suffix": "the heavy door."
+      },
+      "id": "g5t1-en-p1-e557-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.5–12,90–91,94,96; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which was in progress?",
+      "options": [
+        "were eating",
+        "eat",
+        "eats"
+      ],
+      "answer": 0,
+      "hint": "The specified past moment calls for were + eating.",
+      "visual": {
+        "mode": "edit",
+        "context": "At eight last night, we ___ dinner.",
+        "prefix": "At eight last night, we",
+        "suffix": "dinner."
+      },
+      "id": "g5t1-en-p1-e558-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.13–21; revision A pp.1–2; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Pick the interruption.",
+      "options": [
+        "hear",
+        "heard",
+        "was hear"
+      ],
+      "answer": 1,
+      "hint": "The completed short event uses past simple.",
+      "visual": {
+        "mode": "edit",
+        "context": "I was cycling when I ___ the bell.",
+        "prefix": "I was cycling when I",
+        "suffix": "the bell."
+      },
+      "id": "g5t1-en-p1-e558-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.13–21; revision A pp.1–2; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Finish the ongoing action.",
+      "options": [
+        "cleaned every day",
+        "was cleaning",
+        "is cleaning"
+      ],
+      "answer": 1,
+      "hint": "The room-cleaning was in progress when the phone rang.",
+      "visual": {
+        "mode": "edit",
+        "context": "While she ___ her room, the phone rang.",
+        "prefix": "While she",
+        "suffix": "her room, the phone rang."
+      },
+      "id": "g5t1-en-p1-e558-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.13–21; revision A pp.1–2; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Complete the question.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "answer": 1,
+      "hint": "You uses were in the past continuous.",
+      "visual": {
+        "mode": "edit",
+        "context": "What ___ you doing yesterday at seven?",
+        "prefix": "What",
+        "suffix": "you doing yesterday at seven?"
+      },
+      "id": "g5t1-en-p1-e558-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.13–21; revision A pp.1–2; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Complete the negative.",
+      "options": [
+        "was not",
+        "weren’t",
+        "didn’t were"
+      ],
+      "answer": 1,
+      "hint": "Plural boys require were; weren’t + playing is the negative.",
+      "visual": {
+        "mode": "edit",
+        "context": "The boys ___ playing at six because it was raining.",
+        "prefix": "The boys",
+        "suffix": "playing at six because it was raining."
+      },
+      "id": "g5t1-en-p1-e558-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.13–21; revision A pp.1–2; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the punctuation mark.",
+      "options": [
+        ".",
+        "?",
+        "!"
+      ],
+      "answer": 1,
+      "hint": "A direct question needs a question mark.",
+      "visual": {
+        "mode": "edit",
+        "context": "Where is the bus ___ ",
+        "prefix": "Where is the bus"
+      },
+      "id": "g5t1-en-p1-e559-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision B/C pp.2–3; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the strongest end mark.",
+      "options": [
+        "?",
+        "!",
+        ";"
+      ],
+      "answer": 1,
+      "hint": "The warning is an exclamation.",
+      "visual": {
+        "mode": "edit",
+        "context": "Watch out ___ ",
+        "prefix": "Watch out"
+      },
+      "id": "g5t1-en-p1-e559-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision B/C pp.2–3; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the correctly punctuated list.",
+      "options": [
+        "We packed bread juice, and water.",
+        "We packed bread, juice and water.",
+        "We packed, bread juice and water."
+      ],
+      "answer": 1,
+      "hint": "Commas separate items in a list; the comma before and is optional.",
+      "visual": {
+        "mode": "edit",
+        "context": "We packed our food and drinks before a trip."
+      },
+      "id": "g5t1-en-p1-e559-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision B/C pp.2–3; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the sentence with the opening comma.",
+      "options": [
+        "When the bell rang, we hurried outside.",
+        "When, the bell rang we hurried outside.",
+        "When the bell rang we, hurried outside."
+      ],
+      "answer": 0,
+      "hint": "The comma belongs after the complete introductory clause.",
+      "visual": {
+        "mode": "edit",
+        "context": "The opening clause tells when the action happens."
+      },
+      "id": "g5t1-en-p1-e559-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision B/C pp.2–3; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the correct sentence.",
+      "options": [
+        "Yes I can swim.",
+        "Yes, I can swim.",
+        "Yes I, can swim."
+      ],
+      "answer": 1,
+      "hint": "A comma separates yes from the rest of the reply.",
+      "visual": {
+        "mode": "edit",
+        "context": "A short reply begins with Yes."
+      },
+      "id": "g5t1-en-p1-e559-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision B/C pp.2–3; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the contraction.",
+      "options": [
+        "cant",
+        "can’t",
+        "can,t"
+      ],
+      "answer": 1,
+      "hint": "The apostrophe replaces the missing letters of cannot.",
+      "visual": {
+        "mode": "edit",
+        "context": "We ___ go outside because it is raining.",
+        "prefix": "We",
+        "suffix": "go outside because it is raining."
+      },
+      "id": "g5t1-en-p1-e560-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision D/F/G/H pp.4–8; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose plural possession.",
+      "options": [
+        "girl’s",
+        "girls’",
+        "girls"
+      ],
+      "answer": 1,
+      "hint": "Two girls means plural possessive, apostrophe after the s.",
+      "visual": {
+        "mode": "edit",
+        "context": "The two ___ bags were beside the door.",
+        "prefix": "The two",
+        "suffix": "bags were beside the door."
+      },
+      "id": "g5t1-en-p1-e560-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision D/F/G/H pp.4–8; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose singular possession.",
+      "options": [
+        "boys",
+        "boys’",
+        "boy’s"
+      ],
+      "answer": 2,
+      "hint": "One boy owns it: boy’s.",
+      "visual": {
+        "mode": "edit",
+        "context": "The ___ bicycle belonged to one boy.",
+        "prefix": "The",
+        "suffix": "bicycle belonged to one boy."
+      },
+      "id": "g5t1-en-p1-e560-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision D/F/G/H pp.4–8; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the mark before a list.",
+      "options": [
+        ";",
+        "? ",
+        ":"
+      ],
+      "answer": 2,
+      "hint": "The complete introduction takes a colon before its list.",
+      "visual": {
+        "mode": "edit",
+        "context": "Bring these supplies ___ a pencil, an eraser and paper.",
+        "prefix": "Bring these supplies",
+        "suffix": "a pencil, an eraser and paper."
+      },
+      "id": "g5t1-en-p1-e560-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision D/F/G/H pp.4–8; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Join the closely related statements.",
+      "options": [
+        ":",
+        ";",
+        "?"
+      ],
+      "answer": 1,
+      "hint": "Both sides are complete related sentences; a semicolon fits.",
+      "visual": {
+        "mode": "edit",
+        "context": "The sky darkened ___ we hurried home.",
+        "prefix": "The sky darkened",
+        "suffix": "we hurried home."
+      },
+      "id": "g5t1-en-p1-e560-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.38–44; revision D/F/G/H pp.4–8; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which is correctly punctuated direct speech?",
+      "options": [
+        "She said, “I am ready.”",
+        "She said I am ready.",
+        "She said, “i am ready”."
+      ],
+      "answer": 0,
+      "hint": "The reporting clause has a comma; exact spoken words begin with a capital and contain the full stop.",
+      "visual": {
+        "mode": "edit",
+        "context": "The reporter introduces a statement."
+      },
+      "id": "g5t1-en-p1-e561-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.45–47; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the correctly punctuated question.",
+      "options": [
+        "“May I go?” she asked.",
+        "“May I go”? she asked.",
+        "“May I go.” she asked."
+      ],
+      "answer": 0,
+      "hint": "The spoken question mark belongs inside the quotation marks.",
+      "visual": {
+        "mode": "edit",
+        "context": "A child asks for permission."
+      },
+      "id": "g5t1-en-p1-e561-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.45–47; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which sentence repeats exact spoken words?",
+      "options": [
+        "He said that he was tired.",
+        "He said, “I am tired.”",
+        "He was tired."
+      ],
+      "answer": 1,
+      "hint": "Direct speech quotes the exact words, whereas reported speech paraphrases.",
+      "visual": {
+        "mode": "edit",
+        "context": "Choose direct rather than reported speech."
+      },
+      "id": "g5t1-en-p1-e561-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.45–47; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the reporting punctuation.",
+      "options": [
+        "“Stop!” shouted the guide.",
+        "“Stop,” shouted the guide?",
+        "Stop! shouted “the guide.”"
+      ],
+      "answer": 0,
+      "hint": "The entire spoken warning and its exclamation mark sit inside the quotes.",
+      "visual": {
+        "mode": "edit",
+        "context": "The guide shouts a warning."
+      },
+      "id": "g5t1-en-p1-e561-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.45–47; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which reported version matches?",
+      "options": [
+        "She said that I am tired.",
+        "She said that she was tired.",
+        "She says she were tired."
+      ],
+      "answer": 1,
+      "hint": "Past reporting changes I to she and am to was.",
+      "visual": {
+        "mode": "edit",
+        "context": "A girl said, “I am tired.”"
+      },
+      "id": "g5t1-en-p1-e562-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.48–51; revision E/I; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which reported version matches?",
+      "options": [
+        "He said he would help the next day.",
+        "He said I will help tomorrow.",
+        "He said he helps yesterday."
+      ],
+      "answer": 0,
+      "hint": "Will becomes would and tomorrow becomes the next day.",
+      "visual": {
+        "mode": "edit",
+        "context": "He said, “I will help tomorrow.”"
+      },
+      "id": "g5t1-en-p1-e562-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.48–51; revision E/I; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which reported version matches?",
+      "options": [
+        "They said we can swim.",
+        "They said that they could swim.",
+        "They said that they swim yesterday."
+      ],
+      "answer": 1,
+      "hint": "We becomes they and can becomes could.",
+      "visual": {
+        "mode": "edit",
+        "context": "They said, “We can swim.”"
+      },
+      "id": "g5t1-en-p1-e562-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.48–51; revision E/I; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Change to direct speech.",
+      "options": [
+        "She said, “I am happy today.”",
+        "She said that she is happy.",
+        "She said, “She was happy yesterday.”"
+      ],
+      "answer": 0,
+      "hint": "Restore the original speaker’s I and the original time word today.",
+      "visual": {
+        "mode": "edit",
+        "context": "She said that she was happy that day."
+      },
+      "id": "g5t1-en-p1-e562-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.48–51; revision E/I; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which time phrase fits reported speech?",
+      "options": [
+        "then",
+        "next week",
+        "yesterday morning"
+      ],
+      "answer": 0,
+      "hint": "Now changes to then when the speech is reported later.",
+      "visual": {
+        "mode": "edit",
+        "context": "He said, “I am working now.” He said he was working ___."
+      },
+      "id": "g5t1-en-p1-e562-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.48–51; revision E/I; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the future form.",
+      "options": [
+        "will visit",
+        "visited",
+        "will visited"
+      ],
+      "answer": 0,
+      "hint": "Will takes the base verb visit.",
+      "visual": {
+        "mode": "edit",
+        "context": "Tomorrow we ___ the museum.",
+        "prefix": "Tomorrow we",
+        "suffix": "the museum."
+      },
+      "id": "g5t1-en-p1-e563-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.64–66; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the negative future form.",
+      "options": [
+        "won’t",
+        "will not forgetting",
+        "won’t forgot"
+      ],
+      "answer": 0,
+      "hint": "Won’t is will not and takes the base verb forget.",
+      "visual": {
+        "mode": "edit",
+        "context": "I ___ forget the address.",
+        "prefix": "I",
+        "suffix": "forget the address."
+      },
+      "id": "g5t1-en-p1-e563-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.64–66; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Finish the question.",
+      "options": [
+        "join",
+        "joins",
+        "joined"
+      ],
+      "answer": 0,
+      "hint": "A future question uses will + subject + base verb.",
+      "visual": {
+        "mode": "edit",
+        "context": "Will she ___ the team tomorrow?",
+        "prefix": "Will she",
+        "suffix": "the team tomorrow?"
+      },
+      "id": "g5t1-en-p1-e563-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.64–66; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Complete the if-clause.",
+      "options": [
+        "will rain",
+        "rains",
+        "rained"
+      ],
+      "answer": 1,
+      "hint": "A first conditional if-clause uses present simple.",
+      "visual": {
+        "mode": "edit",
+        "context": "If it ___ tomorrow, we will stay indoors.",
+        "prefix": "If it",
+        "suffix": "tomorrow, we will stay indoors."
+      },
+      "id": "g5t1-en-p1-e564-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.67–69; revision J; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Complete the result.",
+      "options": [
+        "will",
+        "did",
+        "are"
+      ],
+      "answer": 0,
+      "hint": "The result uses will plus a base verb.",
+      "visual": {
+        "mode": "edit",
+        "context": "If you study, you ___ do well.",
+        "prefix": "If you study, you",
+        "suffix": "do well."
+      },
+      "id": "g5t1-en-p1-e564-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.67–69; revision J; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which is a correct first conditional?",
+      "options": [
+        "If we leave early, we will catch the bus.",
+        "If we will leave early, we catch the bus.",
+        "If we left early, we catches the bus."
+      ],
+      "answer": 0,
+      "hint": "Present simple after if; will + base verb in the result.",
+      "visual": {
+        "mode": "edit",
+        "context": "A real future possibility and its result."
+      },
+      "id": "g5t1-en-p1-e564-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.67–69; revision J; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which sentence has the right punctuation?",
+      "options": [
+        "If the sun shines, we will go out.",
+        "If the sun shines we, will go out.",
+        "If, the sun shines we will go out."
+      ],
+      "answer": 0,
+      "hint": "Put the comma after the whole if-clause.",
+      "visual": {
+        "mode": "edit",
+        "context": "The if-clause comes first."
+      },
+      "id": "g5t1-en-p1-e564-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.67–69; revision J; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the conjunction for contrast.",
+      "options": [
+        "and",
+        "but",
+        "or"
+      ],
+      "answer": 1,
+      "hint": "But shows contrast between difficulty and success.",
+      "visual": {
+        "mode": "edit",
+        "context": "The task was hard, ___ we finished it.",
+        "prefix": "The task was hard,",
+        "suffix": "we finished it."
+      },
+      "id": "g5t1-en-p1-e565-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.75–77; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the conjunction for a choice.",
+      "options": [
+        "or",
+        "but",
+        "so"
+      ],
+      "answer": 0,
+      "hint": "Or offers two alternatives.",
+      "visual": {
+        "mode": "edit",
+        "context": "We can take the bus, ___ we can walk.",
+        "prefix": "We can take the bus,",
+        "suffix": "we can walk."
+      },
+      "id": "g5t1-en-p1-e565-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.75–77; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the conjunction for a result.",
+      "options": [
+        "but",
+        "or",
+        "so"
+      ],
+      "answer": 2,
+      "hint": "So introduces the consequence.",
+      "visual": {
+        "mode": "edit",
+        "context": "It was late, ___ we went home.",
+        "prefix": "It was late,",
+        "suffix": "we went home."
+      },
+      "id": "g5t1-en-p1-e565-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.75–77; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Which is a compound sentence?",
+      "options": [
+        "The children in the garden.",
+        "The children played, and their parents watched.",
+        "Running through the park."
+      ],
+      "answer": 1,
+      "hint": "Both halves have a subject and verb and are joined by and.",
+      "visual": {
+        "mode": "edit",
+        "context": "Look for two complete thoughts joined correctly."
+      },
+      "id": "g5t1-en-p1-e565-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.75–77; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the question tag.",
+      "options": [
+        "doesn’t she?",
+        "does she?",
+        "isn’t she?"
+      ],
+      "answer": 0,
+      "hint": "Positive present simple with she takes negative doesn’t she.",
+      "visual": {
+        "mode": "edit",
+        "context": "She likes apples, ___ ",
+        "prefix": "She likes apples,"
+      },
+      "id": "g5t1-en-p1-e566-1",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the question tag.",
+      "options": [
+        "weren’t they?",
+        "were they?",
+        "are they?"
+      ],
+      "answer": 1,
+      "hint": "Negative were takes positive were they.",
+      "visual": {
+        "mode": "edit",
+        "context": "They weren’t at school, ___ ",
+        "prefix": "They weren’t at school,"
+      },
+      "id": "g5t1-en-p1-e566-2",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the question tag.",
+      "options": [
+        "won’t we?",
+        "did we?",
+        "didn’t we?"
+      ],
+      "answer": 2,
+      "hint": "Past simple won takes negative didn’t we.",
+      "visual": {
+        "mode": "edit",
+        "context": "We won the match, ___ ",
+        "prefix": "We won the match,"
+      },
+      "id": "g5t1-en-p1-e566-3",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the question tag.",
+      "options": [
+        "can he?",
+        "is he?",
+        "can’t he?"
+      ],
+      "answer": 0,
+      "hint": "Negative can’t takes positive can he.",
+      "visual": {
+        "mode": "edit",
+        "context": "He can’t swim, ___ ",
+        "prefix": "He can’t swim,"
+      },
+      "id": "g5t1-en-p1-e566-4",
+      "tier": 1,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the special question tag.",
+      "options": [
+        "am I?",
+        "aren’t I?",
+        "isn’t I?"
+      ],
+      "answer": 1,
+      "hint": "The school special form is aren’t I?",
+      "visual": {
+        "mode": "edit",
+        "context": "I am early, ___ ",
+        "prefix": "I am early,"
+      },
+      "id": "g5t1-en-p1-e566-5",
+      "tier": 2,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    },
+    {
+      "prompt": "Choose the special question tag.",
+      "options": [
+        "will they?",
+        "don’t we?",
+        "shall we?"
+      ],
+      "answer": 2,
+      "hint": "Let’s uses the special tag shall we?",
+      "visual": {
+        "mode": "edit",
+        "context": "Let’s play outside, ___ ",
+        "prefix": "Let’s play outside,"
+      },
+      "id": "g5t1-en-p1-e566-6",
+      "tier": 3,
+      "type": "mcq",
+      "sourceLabel": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339. · Original derived practice.",
+      "paper": 1
+    }
+  ],
+  "grade": 5
+}

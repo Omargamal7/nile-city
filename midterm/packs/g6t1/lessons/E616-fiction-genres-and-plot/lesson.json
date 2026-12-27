@@ -1,0 +1,236 @@
+{
+  "order": 701,
+  "subject": "en",
+  "title": "Fiction genres and plot",
+  "label": "Paper 2 · Fiction genres and plot",
+  "source": "Wonders Fiction Booklet · p. 2, PDF page 5 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 9, PDF page 12 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "ask": "Let's explore fiction genres and plot. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "do": "show",
+      "say": "Fiction: stories that are made up by a writer.; The booklet lists eight fiction genres:; Realistic fiction: could happen in real life, with believable characters and events.; Fantasy: imaginary worlds with magic or magical creatures.; Folktale: traditional stories passed down by speaking, often teaching a lesson.; Myth: ancient stories that explain nature, gods, or how the world began.;"
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "do": "show",
+      "say": "Science fiction: based on advanced science or technology, often in the future or space.; Historical fiction: set in the past, with made-up characters but real historical settings or events.; Fairy tale: magical stories for children, often with royalty, talking animals and happy endings.; Tall tale: exaggerated, funny stories about larger-than-life characters."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "do": "show",
+      "say": "Many questions say: Circle two features that show the genre. The school answers give these:; Folktale (The Cricket and the Jaguar): It teaches a lesson. It is passed down from generation to generation.; Realistic fiction (Smart Start): It has dialogue that shows what the characters say.; Historical fiction (The Fearsome Machine): It has made-up characters. It is fictional, but the historical details are accurate and believable."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "do": "show",
+      "say": "School answer: most folktales end with the smaller character winning Because folktales often teach that intelligence, kindness, or courage can overcome strength."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "do": "show",
+      "say": "The plot is the events of the story in order. The school chart has five parts:; Exposition: the setting and characters are introduced.; Rising action: the conflict builds up.; Climax: the peak of the problem.; Falling action: the plan to fight (what happens after the peak).; Resolution: the lesson learnt (how it ends)."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "story",
+        "labels": [
+          "Exposition",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "do": "show",
+      "say": "School chart for The Cricket and the Jaguar:; Exposition: Cricket chirps in the hot sun. Jaguar wants to sleep.; Rising action: Jaguar threatens Cricket, but Cricket keeps chirping.; Climax: Jaguar declares war on all crickets.; Falling action: Cricket and the insects fight Jaguar and his allies.; Resolution: The insects win, and Jaguar leaves defeated."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "ask": "Which genre is set in the past, with made-up characters but real historical settings or events?",
+      "choices": {
+        "a": "fantasy",
+        "b": "historical fiction",
+        "c": "myth",
+        "d": "tall tale"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "This is the booklet's definition of historical fiction."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Fiction genres and plot"
+      },
+      "ask": "Which feature shows that \"The Cricket and the Jaguar\" is a folktale?",
+      "choices": {
+        "a": "It teaches a lesson.",
+        "b": "It is a true life story written by someone else.",
+        "c": "It is set in an actual past time and place."
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The school answer circles \"It teaches a lesson\" and \"It is passed down from generation to generation.\""
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which feature shows that \"The Fearsome Machine\" is historical fiction?",
+    "answer": [
+      [
+        "It is fictional with accurate and believable historical details.",
+        "This is one of the two school answers (the other is \"It has made-up characters\")."
+      ]
+    ],
+    "source": "Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "It has talking animals.",
+      "b": "It is fictional with accurate and believable historical details.",
+      "c": "It reports a real person's achievements."
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p2-e616-1",
+        "g6t1-en-p2-e616-2",
+        "g6t1-en-p2-e616-3",
+        "g6t1-en-p2-e616-4",
+        "g6t1-en-p2-e616-5"
+      ],
+      "label": "Paper 2 · Fiction genres and plot"
+    },
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p2-e616-extra1"
+      ],
+      "label": "Paper 2 · Fiction genres and plot"
+    }
+  ]
+}

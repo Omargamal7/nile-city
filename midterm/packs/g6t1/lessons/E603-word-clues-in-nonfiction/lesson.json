@@ -1,0 +1,189 @@
+{
+  "order": 603,
+  "subject": "en",
+  "title": "Word clues in nonfiction",
+  "label": "Paper 1 · Word clues in nonfiction",
+  "source": "Wonders Nonfiction Booklet · p. 20, PDF page 23; Nonfiction Booklet, school model answers (to p. 26) · p. 19, PDF page 22 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Nonfiction Booklet, school model answers (to p. 26) · p. 8, PDF page 11; Nonfiction Booklet, school model answers (to p. 26) · p. 22, PDF page 25 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Context",
+          "Clue",
+          "Meaning",
+          "Check"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Word clues in nonfiction"
+      },
+      "ask": "Let's explore word clues in nonfiction. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Context",
+          "Clue",
+          "Meaning",
+          "Check"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Word clues in nonfiction"
+      },
+      "do": "show",
+      "say": "Context clues: words near a new word that help you find its meaning.; Paragraph clues: context clues found in the other sentences of the same paragraph.; Steps: find the bold word. Underline the words around it that help. Write the meaning."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Context",
+          "Clue",
+          "Meaning",
+          "Check"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Word clues in nonfiction"
+      },
+      "do": "show",
+      "say": "From the booklet: Clemente was a Pirate for 18 seasons until his untimely death at age 38 in a tragic plane crash.; The clue is at age 38. That is young. School answer: untimely means happening too soon.; Another: He was a man of integrity who stood by what he believed. School answer: strong moral principles."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Context",
+          "Clue",
+          "Meaning",
+          "Check"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Word clues in nonfiction"
+      },
+      "do": "show",
+      "say": "A synonym is a word with the same meaning. An antonym is a word with the opposite meaning.; Read the whole sentence first. Then put each choice in place of the bold word and check the meaning."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "cards",
+        "labels": [
+          "Context",
+          "Clue",
+          "Meaning",
+          "Check"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Word clues in nonfiction"
+      },
+      "do": "show",
+      "say": "School answers:; Their motto is 'a vision for the future by conserving the past.' Conserving means saving and protecting.; Her determination and business skills made the school a success. A synonym of determination is persistence."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Word clues in nonfiction"
+      },
+      "ask": "\"Clemente was a powerhouse. He was a hard hitter...\" What does powerhouse mean here?",
+      "choices": {
+        "a": "a place where electricity is made",
+        "b": "a very strong and effective person",
+        "c": "a famous building",
+        "d": "a leader of a team"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The clue \"hard hitter\" shows he was strong. This is the school answer."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Word clues in nonfiction"
+      },
+      "ask": "\"Her determination and business skills made the school a success.\" What is a synonym of determination?",
+      "choices": {
+        "a": "laziness",
+        "b": "persistence",
+        "c": "forgetfulness",
+        "d": "curiosity"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The school answer is persistence."
+      }
+    }
+  ],
+  "later": {
+    "ask": "\"Humidity is the amount of water in the air. The air always has water in it, even though we cannot always see it.\" What does humidity most likely mean?",
+    "answer": [
+      [
+        "the amount of moisture in the air",
+        "The next words give the meaning: the amount of water in the air (worked out from the context clue in the passage)."
+      ]
+    ],
+    "source": "Wonders Nonfiction Booklet · p. 50, PDF page 53 [B07-nonfiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "how heavy the air is",
+      "b": "the temperature of the air",
+      "c": "the amount of moisture in the air",
+      "d": "the speed of the wind"
+    },
+    "right": "c"
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g6t1-en-p1-e603-1",
+        "g6t1-en-p1-e603-2",
+        "g6t1-en-p1-e603-3",
+        "g6t1-en-p1-e603-extra4"
+      ],
+      "label": "Paper 1 · Word clues in nonfiction"
+    }
+  ]
+}

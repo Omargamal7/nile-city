@@ -1,0 +1,203 @@
+{
+  "order": 613,
+  "subject": "en",
+  "title": "Build the balanced essay",
+  "label": "Paper 1 · Build the balanced essay",
+  "source": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 26, PDF page 28; Writing Booklet, first term · p. 28, PDF page 30 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 27, PDF page 29; Writing Booklet, first term · p. 32, PDF page 34 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Introduction",
+          "Pros",
+          "Cons",
+          "Conclusion"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "ask": "Let's explore build the balanced essay. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Introduction",
+          "Pros",
+          "Cons",
+          "Conclusion"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "do": "show",
+      "say": "An argumentative essay is also called a pros and cons essay.; It looks at both sides of a topic in a balanced way, with facts. The writer does not take sides.; Pros = in favor of the topic. Cons = against the topic."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Introduction",
+          "Pros",
+          "Cons",
+          "Conclusion"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "do": "show",
+      "say": "The essay has four paragraphs and 200 to 250 words.; Introduction: general statement + thesis statement; Body 1: pros; Body 2: cons; Closing: restate the thesis + strong closing (call for action); The booklet says the style is semi-formal and impersonal (not about yourself)."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Introduction",
+          "Pros",
+          "Cons",
+          "Conclusion"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "do": "show",
+      "say": "The booklet's note for the whole essay: facts, present tense, transitional words, strong reasons."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Introduction",
+          "Pros",
+          "Cons",
+          "Conclusion"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "do": "show",
+      "say": "Start with a strong general statement. It gets the reader's attention and stays neutral.; Then write the thesis statement. It says the topic has advantages and disadvantages."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Introduction",
+          "Pros",
+          "Cons",
+          "Conclusion"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "do": "show",
+      "say": "From the literary model: In today's world, younger, tech-savvy generations are increasingly exposed to online examinations. This debatable topic has both advantages and disadvantages that must be carefully examined.; Sentence 1 is the general statement. Sentence 2 is the thesis."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "ask": "How many paragraphs does an argumentative essay have?",
+      "choices": {
+        "a": "three",
+        "b": "four",
+        "c": "five"
+      },
+      "right": "b",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The booklet says argumentative essays are organized into four paragraphs."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Build the balanced essay"
+      },
+      "ask": "What two things are in the introduction?",
+      "choices": {
+        "a": "general statement and thesis statement",
+        "b": "topic sentence and example",
+        "c": "restated thesis and call for action"
+      },
+      "right": "a",
+      "wrong": "Read the clue again. Think about the rule or the evidence.",
+      "then": {
+        "do": "show",
+        "say": "The booklet says the introduction must include a general statement and a thesis statement."
+      }
+    }
+  ],
+  "later": {
+    "ask": "An argumentative essay should have 200 to 250 words.",
+    "answer": [
+      [
+        "True",
+        "The booklet gives a word count of 200-250 words."
+      ]
+    ],
+    "source": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "True",
+      "b": "False"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e613-1",
+        "g6t1-en-p1-e613-2",
+        "g6t1-en-p1-e613-3",
+        "g6t1-en-p1-e613-4",
+        "g6t1-en-p1-e613-extra5"
+      ],
+      "label": "Paper 1 · Build the balanced essay"
+    }
+  ]
+}
