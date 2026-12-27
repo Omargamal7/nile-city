@@ -14,15 +14,18 @@ function art(p,s,dry=false){
  return terrace+towels;
 }
 const state=(L,s,dry)=>['left','right'].forEach(k=>{
- const yes=dry&&s[k]==='wind';K.opacity(L,k+'dry',yes?1:0);K.opacity(L,k+'drops',yes?0:1);K.opacity(L,k+'mist',0);K.scale(L,k+'mist','translate(0,0)');K.scale(L,k+'cloth','skewX(0deg) scaleY(1)');
+ const windy=s[k]==='wind',fin=dry?(windy?1:.34):0;K.opacity(L,k+'dry',fin);K.opacity(L,k+'drops',dry?(windy?0:.55):1);K.opacity(L,k+'mist',0);K.scale(L,k+'mist','translate(0,0)');K.scale(L,k+'cloth','skewX(0deg) scaleY(1)');
 });
 scene('towels',{
  set:{left:'wind',right:'still'},things:[],
  draw:(L,s)=>L.full('<g stroke="none">'+art(P,s)+'</g>'),states:{wet:(L,s)=>state(L,s,false),dry:(L,s)=>state(L,s,true)},
- moves:{dry:{from:'wet',to:'dry',ms:5600,play:(L,s)=>['left','right'].filter(k=>s[k]==='wind').flatMap(k=>[
+ moves:{dry:{from:'wet',to:'dry',ms:5600,play:(L,s)=>['left','right'].flatMap(k=>s[k]==='wind'?[
  K.key(L,k+'cloth',[{transform:'skewX(0deg) scaleY(1)'},{transform:'skewX(-7deg) scaleY(.96)',offset:.14},{transform:'skewX(3deg) scaleY(1)',offset:.29},{transform:'skewX(-6deg) scaleY(.95)',offset:.43},{transform:'skewX(4deg) scaleY(1)',offset:.58},{transform:'skewX(-4deg) scaleY(.97)',offset:.72},{transform:'skewX(2deg) scaleY(1)',offset:.87},{transform:'skewX(0deg) scaleY(1)'}],0,5600),
  K.key(L,k+'dry',[{opacity:0},{opacity:.12,offset:.3},{opacity:1}],0,5600),K.key(L,k+'drops',[{opacity:1},{opacity:0}],0,5600),
  K.key(L,k+'mist',[{opacity:0,transform:'translate(0,0)'},{opacity:.8,transform:'translate(15px,-8px)',offset:.2},{opacity:.45,transform:'translate(52px,-25px)',offset:.6},{opacity:0,transform:'translate(85px,-45px)'}],200,5000),K.key(L,k+'wind',[{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-8px)'},{transform:'translateX(0px)'}],0,5600)
+ ]:[
+ K.key(L,k+'dry',[{opacity:0},{opacity:.12,offset:.55},{opacity:.34}],0,5600),K.key(L,k+'drops',[{opacity:1},{opacity:.55}],0,5600),
+ K.key(L,k+'mist',[{opacity:0,transform:'translate(0,0)'},{opacity:.32,transform:'translate(0,-10px)',offset:.30},{opacity:.18,transform:'translate(4px,-24px)',offset:.68},{opacity:0,transform:'translate(6px,-32px)'}],400,5600)
  ])}},
  cover:s=>K.svg(art(P+'c',s))
 });
