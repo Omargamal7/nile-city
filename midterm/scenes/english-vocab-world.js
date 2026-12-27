@@ -66,11 +66,11 @@ const backdrop=(kind,on)=>{
  return a+actor(stage)
 }
 function art(s,on){
- let o=frame();if(s.variant==='practice'&&!on)return o+rect(43,75,474,154,'#dee6d8','#a6b7aa',10)+path('M110 116Q180 91 280 118Q380 91 450 116V203Q380 176 280 202Q180 176 110 203Z','#f8f2d9','#bca77c',3)+line(280,118,280,202,'#bca77c',3)+txt(280,169,'?',42,'#53716e',800,'middle');
+ let o=frame();if(s.variant==='practice'&&!on)return o+rect(43,75,474,154,'#dee6d8','#a6b7aa',10)+path('M110 116Q180 91 280 118Q380 91 450 116V203Q380 176 280 202Q180 176 110 203Z','#f8f2d9','#bca77c',3)+line(280,118,280,202,'#bca77c',3)+txt(280,169,'?',42,'#365853',800,'middle');
  o+=textLines(s.title,42,53,476,30);
  o+=group(40,91,backdrop(s.illustration,on));
  if(on&&s.tag)o+=rect(36,244,488,35,'#285b53','none',8)+txt(280,269,s.tag,29,'#fff6df',800,'middle');
- else o+=rect(36,244,488,35,'#e8e4ce','#b9b49b',8)+txt(280,269,'?',29,'#567472',800,'middle');
+ else o+=rect(36,244,488,35,'#e8e4ce','#b9b49b',8)+txt(280,269,'?',29,'#365853',800,'middle');
  return o
 }
 const get=L=>L.one('[data-vocab]');
