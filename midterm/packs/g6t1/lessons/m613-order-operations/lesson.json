@@ -4,7 +4,7 @@
   "title": "Exponents and the order of operations",
   "label": "Exponents and the order of operations",
   "source": "Grade 6 Term 1 Maths. HW pp25–26,70–71,76; CW pp66–69; NOV p1 Q2/Q3(c); M p27 A Q2.3, p29 C Q2.3. · Source-based practice, not exam questions.",
-  "listen": "In 5², 5 is the base and 2 is the exponent: multiply the base by itself twice. Powers aren't base × exponent. Work inside brackets first, then exponents, then multiplication and division left to right, then addition and subtraction left to right. Equal-precedence operations do not swap order.",
+  "listen": "In 5², 5 is the base and 2 is the exponent: use 5 as a factor twice: 5 × 5. Powers aren't base × exponent. Work inside brackets first, then exponents, then multiplication and division left to right, then addition and subtraction left to right. Equal-precedence operations do not swap order.",
   "asks": {
     "guess": "Explore",
     "use": "Try a new case",
@@ -96,7 +96,7 @@
         ]
       },
       "do": "turn",
-      "say": "In 5², 5 is the base and 2 is the exponent: multiply the base by itself twice. Powers aren't base × exponent. Work inside brackets first, then exponents, then multiplication and division left to right, then addition and subtraction left to right. Equal-precedence operations do not swap order.",
+      "say": "In 5², 5 is the base and 2 is the exponent: use 5 as a factor twice: 5 × 5. Powers aren't base × exponent. Work inside brackets first, then exponents, then multiplication and division left to right, then addition and subtraction left to right. Equal-precedence operations do not swap order.",
       "next": "Use it"
     },
     {
@@ -159,22 +159,22 @@
     }
   ],
   "later": {
-    "ask": "36÷6×3=?",
+    "ask": "Evaluate 20−2×(3²+1).",
     "answer": [
       [
-        "18",
-        "Divide and multiply left to right: 36÷6=6; 6×3=18."
+        "0",
+        "Inside the brackets, 3²=9, then 9+1=10. Multiply 2×10=20, then 20−20=0."
       ]
     ],
-    "source": "Our own question based on HW pp25–26,70–71,76; CW pp66–69; NOV p1 Q2/Q3(c); M p27 A Q2.3, p29 C Q2.3.",
+    "source": "Our own question based on HW pp25–26,70–71,76; CW pp66–69; NOV p1 Q2/Q3(c); M p27 A Q2.3, p29 C Q2.3. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "2",
-      "o1": "6",
-      "o2": "108",
-      "o3": "18"
+      "a": "0",
+      "b": "4",
+      "c": "10",
+      "d": "18"
     },
-    "right": "o3",
-    "say": "36÷6×3=?"
+    "right": "a",
+    "say": "Evaluate 20−2×(3²+1)."
   },
   "games": [
     {

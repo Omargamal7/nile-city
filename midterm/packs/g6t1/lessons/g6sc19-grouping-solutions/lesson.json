@@ -100,20 +100,20 @@
   }
  ],
  "later": {
-  "ask": "In a saltwater solution, which is the solvent?",
-  "say": "In a saltwater solution, which substance is the solvent?",
+  "ask": "A virtual cup contains sugar dissolved in water. Which substance is the solute?",
+  "say": "A virtual cup contains sugar dissolved in water. Which substance is the solute?",
   "choices": {
-   "a": "Salt",
-   "b": "Water",
-   "c": "Litmus"
+   "a": "The water",
+   "b": "The sugar",
+   "c": "The cup"
   },
   "right": "b",
   "answer": [
    [
-    "Water",
-    "Solvent in saltwater"
+    "The sugar",
+    "The solute is the substance dissolved. Water is the solvent."
    ]
   ],
-  "source": "Grade 6 Science School Binder (B02), Lesson 9-1, pp. 58–59, exercises 116–117"
+  "source": "Grade 6 Science School Binder (B02), Lesson 9-1, pp. 58–59, exercises 116–117 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

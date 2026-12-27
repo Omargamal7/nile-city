@@ -106,20 +106,20 @@
   }
  ],
  "later": {
-  "ask": "What does the contrasting white residue tell us?",
-  "say": "What does the contrasting white residue tell us compared with the starting aluminium?",
+  "ask": "Two virtual investigations finish with solid residues. Dish A recovers sugar from its solution; dish B contains a new solid with properties unlike the metal that reacted. Which is better evidence of a chemical change?",
+  "say": "Two virtual investigations finish with solid residues. Dish A recovers sugar from its solution; dish B contains a new solid with properties unlike the metal that reacted. Which is better evidence of a chemical change?",
   "choices": {
-   "a": "The original aluminium has been regenerated unchanged",
-   "b": "It has different properties from the starting aluminium",
-   "c": "All matter vanished forever"
+   "a": "Dish A, because recovering unchanged sugar forms a new chemical",
+   "b": "Dish B, because a substance with different properties formed",
+   "c": "Both, because every evaporation creates a new substance"
   },
   "right": "b",
   "answer": [
    [
-    "It has different properties from the starting aluminium",
-    "Meaning of the white residue"
+    "Dish B, because a substance with different properties formed",
+    "Recovering unchanged dissolved sugar is physical separation; a solid with new properties after a reaction is evidence of chemical change."
    ]
   ],
-  "source": "Grade 6 Science School Binder (B02), Lesson 10-2, pp. 67, 69, exercise 123"
+  "source": "Grade 6 Science School Binder (B02), Lesson 10-2, pp. 67, 69, exercise 123 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

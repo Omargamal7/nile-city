@@ -87,21 +87,21 @@
     }
   ],
   "later": {
-    "ask": "Gas enters an inverted water-filled jar. What happens to the water level?",
-    "say": "Gas enters an inverted water-filled jar. What happens to the water level?",
+    "ask": "A virtual container holds about 500 mL of ordinary air. Using the school approximation that one-fifth of air is oxygen, about how much oxygen is inside?",
+    "say": "A virtual container holds about 500 mL of ordinary air. Using the school approximation that one-fifth of air is oxygen, about how much oxygen is inside?",
     "answer": [
       [
-        "It falls.",
-        "Water level"
+        "100 mL",
+        "One-fifth of 500 mL is 100 mL. Oxygen is about 21% of ordinary air, so this is an approximation."
       ]
     ],
-    "source": "B02 physical pp5-6 exercises 75-77; originally written school-aligned practice",
+    "source": "B02 physical pp5-6 exercises 75-77; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Rises",
-      "b": "Falls",
-      "c": "Always stays unchanged"
+      "a": "100 mL",
+      "b": "400 mL",
+      "c": "500 mL"
     },
-    "right": "b"
+    "right": "a"
   },
   "games": [
     {

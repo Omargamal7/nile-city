@@ -80,21 +80,21 @@
     }
   ],
   "later": {
-    "ask": "What is the role of the large intestine in the binder?",
-    "say": "What is the role of the large intestine in the binder?",
+    "ask": "In a digestion model, the large intestine recovers less water than usual while the earlier stages still work. What is likely to happen to the remaining material?",
+    "say": "In a digestion model, the large intestine recovers less water than usual while the earlier stages still work. What is likely to happen to the remaining material?",
     "answer": [
       [
-        "Absorbs water from remaining food material.",
-        "Large intestine role"
+        "It becomes wetter",
+        "The large intestine normally removes water from remaining food material; less water absorption leaves it wetter."
       ]
     ],
-    "source": "B02 physical pp20-22 exercises 86-87; originally written school-aligned practice",
+    "source": "B02 physical pp20-22 exercises 86-87; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Pumps blood",
-      "b": "Absorbs water from remaining food material",
-      "c": "Brings air into lungs"
+      "a": "It becomes dry immediately",
+      "b": "It becomes inhaled air",
+      "c": "It becomes wetter"
     },
-    "right": "b"
+    "right": "c"
   },
   "games": [
     {

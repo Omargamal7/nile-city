@@ -4,7 +4,7 @@
   "title": "Divisible or not?",
   "label": "Divisible or not?",
   "source": "Grade 6 Term 1 Maths. HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3. · Source-based practice, not exam questions.",
-  "listen": "Divisibility means sharing a whole number into equal groups with nothing left. 24 is divisible by 6 because 24 ÷ 6 = 4 exactly. A factor divides a number exactly; a multiple is the result of multiplying. Six is a factor of 24, and 24 is a multiple of six. Check the final digit for 2 (0,2,4,6,8), 5 (0 or 5), 10 (0); add digits for 3 or 9; for 4 check the last two digits; for 6 check both 2 and 3. Start with these clues before dividing.",
+  "listen": "Divisibility means sharing a whole number into equal groups with nothing left. 24 is divisible by 6 because 24 ÷ 6 = 4 exactly. A factor divides a number exactly; a multiple is the result of multiplying. Six is a factor of 24, and 24 is a multiple of six. Check the final digit for 2 (0,2,4,6,8), 5 (0 or 5), 10 (0); for 3 or 9, add the digits and see whether their sum is divisible by 3 or 9 respectively; for 4, check whether the last two digits form a number divisible by 4; for 6, check divisibility by both 2 and 3. Start with these clues before dividing.",
   "asks": {
     "guess": "Explore",
     "use": "Try a new case",
@@ -75,7 +75,7 @@
         ]
       },
       "do": "turn",
-      "say": "Divisibility means sharing a whole number into equal groups with nothing left. 24 is divisible by 6 because 24 ÷ 6 = 4 exactly. A factor divides a number exactly; a multiple is the result of multiplying. Six is a factor of 24, and 24 is a multiple of six. Check the final digit for 2 (0,2,4,6,8), 5 (0 or 5), 10 (0); add digits for 3 or 9; for 4 check the last two digits; for 6 check both 2 and 3. Start with these clues before dividing.",
+      "say": "Divisibility means sharing a whole number into equal groups with nothing left. 24 is divisible by 6 because 24 ÷ 6 = 4 exactly. A factor divides a number exactly; a multiple is the result of multiplying. Six is a factor of 24, and 24 is a multiple of six. Check the final digit for 2 (0,2,4,6,8), 5 (0 or 5), 10 (0); for 3 or 9, add the digits and see whether their sum is divisible by 3 or 9 respectively; for 4, check whether the last two digits form a number divisible by 4; for 6, check divisibility by both 2 and 3. Start with these clues before dividing.",
       "next": "Use it"
     },
     {
@@ -132,22 +132,22 @@
     }
   ],
   "later": {
-    "ask": "Which is a factor of 56?",
+    "ask": "A shop needs a bundle count divisible by both 4 and 5. Which count fits?",
     "answer": [
       [
-        "7",
-        "7 × 8 = 56, so dividing 56 by 7 leaves nothing."
+        "80",
+        "80 ends in zero, so it is divisible by 5. Its last two digits, 80, are also divisible by 4."
       ]
     ],
-    "source": "Our own question based on HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3.",
+    "source": "Our own question based on HW pp1–2,7,9; CW p3; OCT p1 Q1–3, p2 Q9/Q11; DIV; M week 1 p3 B Q2.3. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "9",
-      "o1": "6",
-      "o2": "10",
-      "o3": "7"
+      "a": "45",
+      "b": "80",
+      "c": "66",
+      "d": "74"
     },
-    "right": "o3",
-    "say": "Which is a factor of 56?"
+    "right": "b",
+    "say": "A shop needs a bundle count divisible by both 4 and 5. Which count fits?"
   },
   "games": [
     {

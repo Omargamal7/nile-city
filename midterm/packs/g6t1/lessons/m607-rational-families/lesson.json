@@ -4,7 +4,7 @@
   "title": "Number families and rational forms",
   "label": "Number families and rational forms",
   "source": "Grade 6 Term 1 Maths. HW required pp13–14; CW pp29,33; M p16 A Q2.3. · Source-based practice, not exam questions.",
-  "listen": "Whole numbers are 0,1,2,...; the school explicitly defines N={0,1,2,…} as natural numbers and C={1,2,3,…} as counting numbers (CW p29). Integers also include negatives. Rational numbers can be written a/b with integer a,b and b≠0. Fractions, terminating decimals, repeating decimals, and integers are rational. A number can belong to more than one family.",
+  "listen": "Whole numbers start at zero and continue 1, 2, 3, and so on. In our course, natural numbers N={0,1,2,…} include zero, while counting numbers C={1,2,3,…} start at one. Integers also include negatives. Rational numbers can be written a/b with integer a,b and b≠0. Fractions, terminating decimals, repeating decimals, and integers are rational. A number can belong to more than one family.",
   "asks": {
     "guess": "Explore",
     "use": "Try a new case",
@@ -92,7 +92,7 @@
         ]
       },
       "do": "turn",
-      "say": "Whole numbers are 0,1,2,...; the school explicitly defines N={0,1,2,…} as natural numbers and C={1,2,3,…} as counting numbers (CW p29). Integers also include negatives. Rational numbers can be written a/b with integer a,b and b≠0. Fractions, terminating decimals, repeating decimals, and integers are rational. A number can belong to more than one family.",
+      "say": "Whole numbers start at zero and continue 1, 2, 3, and so on. In our course, natural numbers N={0,1,2,…} include zero, while counting numbers C={1,2,3,…} start at one. Integers also include negatives. Rational numbers can be written a/b with integer a,b and b≠0. Fractions, terminating decimals, repeating decimals, and integers are rational. A number can belong to more than one family.",
       "next": "Use it"
     },
     {
@@ -149,22 +149,22 @@
     }
   ],
   "later": {
-    "ask": "Which denominator is forbidden in a rational representation?",
+    "ask": "Which number belongs to the rational numbers Q but not the integers Z?",
     "answer": [
       [
-        "0",
-        "The denominator cannot be zero; division by zero is undefined."
+        "7/4",
+        "7/4 is rational because it is a ratio of integers with nonzero denominator. It is not an integer, because 7/4=1.75."
       ]
     ],
-    "source": "Our own question based on HW required pp13–14; CW pp29,33; M p16 A Q2.3.",
+    "source": "Our own question based on HW required pp13–14; CW pp29,33; M p16 A Q2.3. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "0",
-      "o1": "1",
-      "o2": "2",
-      "o3": "−3"
+      "a": "−8",
+      "b": "7/4",
+      "c": "0",
+      "d": "12"
     },
-    "right": "o0",
-    "say": "Which denominator is forbidden in a rational representation?"
+    "right": "b",
+    "say": "Which number belongs to the rational numbers Q but not the integers Z?"
   },
   "games": [
     {

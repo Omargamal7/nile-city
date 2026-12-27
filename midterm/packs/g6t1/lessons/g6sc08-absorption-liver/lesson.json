@@ -39,7 +39,7 @@
         "ask": "Tap the villi surface to inspect absorption and the liver."
       },
       "do": "compare_villi",
-      "say": "After digestion, small nutrients and water pass through the intestinal wall into the body; this is absorption. Most nutrient absorption takes place in the small intestine. Tiny finger-like villi provide much more surface and contain blood vessels. In the binder's blood pathway, absorbed nutrients enter the blood and pass through the liver first; the liver processes and stores some nutrients and makes them available when needed. It helps break down harmful substances for removal. The liver also produces bile: it separates fat into tiny droplets so digestion and absorption can happen more efficiently. Do not equate bile itself with completely digesting fat, or claim all absorbed fats go immediately to the liver. Worked: The villus-covered surface has more exposed area than a smooth wall of the same width, offering more places for nutrients to pass into the body.",
+      "say": "After digestion, small nutrients and water pass through the intestinal wall into the body; this is absorption. Most nutrient absorption takes place in the small intestine. Tiny finger-like villi provide much more surface and contain blood vessels. Many absorbed nutrients enter the blood and pass through the liver first. The liver processes and stores some nutrients and makes them available when the body needs them. It helps break down harmful substances for removal. The liver also produces bile: it separates fat into tiny droplets so digestion and absorption can happen more efficiently. Bile helps fat digestion, but does not digest fat completely by itself. Not all absorbed fats travel straight to the liver. For example, the villus-covered surface has more exposed area than a smooth wall of the same width, offering more places for nutrients to pass into the body.",
       "next": "Try one"
     },
     {
@@ -68,19 +68,19 @@
     }
   ],
   "later": {
-    "ask": "What does absorption mean?",
-    "say": "What does absorption mean?",
+    "ask": "A virtual digestion model shows a big fat droplet entering the small intestine. What would bile do to that droplet?",
+    "say": "A virtual digestion model shows a big fat droplet entering the small intestine. What would bile do to that droplet?",
     "answer": [
       [
-        "Nutrients passing from intestine into the body.",
-        "Absorption"
+        "Separate it into many tiny droplets",
+        "Bile breaks large fat droplets into smaller droplets, giving digestive substances more surface to work on."
       ]
     ],
-    "source": "B02 physical pp24-25 exercises 90-92; originally written school-aligned practice",
+    "source": "B02 physical pp24-25 exercises 90-92; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Nutrients passing from intestine into the body",
-      "b": "Food being cut by teeth",
-      "c": "Air moving into lungs"
+      "a": "Separate it into many tiny droplets",
+      "b": "Turn it immediately into oxygen",
+      "c": "Move it back into the mouth"
     },
     "right": "a"
   },

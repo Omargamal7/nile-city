@@ -149,22 +149,22 @@
     }
   ],
   "later": {
-    "ask": "Which pair is relatively prime?",
+    "ask": "One light flashes every 8 rounds and another every 14 rounds. They flash together now. After how many rounds will they next flash together?",
     "answer": [
       [
-        "8,9",
-        "8 and 9 share only factor 1, even though neither is prime."
+        "56",
+        "8=2³ and 14=2×7. The least common multiple is 2³×7=56."
       ]
     ],
-    "source": "Our own question based on HW pp3–4,6–8,10; CW pp7–8; OCT pp1–2 Q6–10; M pp2–4,7–8.",
+    "source": "Our own question based on HW pp3–4,6–8,10; CW pp7–8; OCT pp1–2 Q6–10; M pp2–4,7–8. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "9,15",
-      "o1": "4,10",
-      "o2": "14,21",
-      "o3": "8,9"
+      "a": "22",
+      "b": "28",
+      "c": "56",
+      "d": "112"
     },
-    "right": "o3",
-    "say": "Which pair is relatively prime?"
+    "right": "c",
+    "say": "One light flashes every 8 rounds and another every 14 rounds. They flash together now. After how many rounds will they next flash together?"
   },
   "games": [
     {
