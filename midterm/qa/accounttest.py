@@ -787,25 +787,51 @@ def main():
             localStorage.setItem(k, JSON.stringify(c));
         }""")
         ov2_coins = 91
+        # Close the contender after its durable write. Otherwise it can generate a new
+        # valid conflict while the test resolves the previous one.
+        ov2.close()
         wait_for(ov1, "NileAccount.getState().state === 'tab-conflict'")
         ov1.locator('#naStatusBtn').click()
         ov1.get_by_role('button', name='Load other tab’s progress').click()
         ov1.get_by_role('button', name='Yes, load other tab').click()
-        wait_for(ov1, "NileAccount.getState().state !== 'tab-conflict'")
-        ov1.locator('#nileAcctDialog .na-close').click()
+        # Multiple genuinely divergent journals are now recovered one at a time.
+        # First verify the requested choice before resolving any additional journal.
         check('Load other tab loads other coins, safety-backups live local snapshot, keeps event', ov1.evaluate("""([live, other]) => {
             const c = JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5'));
             return clubBank.coins === other
                 && c.backupSafety?.envelope?.all?.house?.coins === live
                 && c.events.some(e => e.id === 'ev-tab1-other1');
         }""", [ov1_live, ov2_coins]))
+        extra = ov1.evaluate("""() => Object.keys(localStorage).filter(k=>k.startsWith('nileAccount.v1.tab.') && k.endsWith('.g5.child-5')).map(k=>JSON.parse(localStorage.getItem(k)).envelope)""")
+        # If the browser did not naturally retain a second journal, seed one
+        # distinct candidate using the same serialized shape as the real journal.
+        if not extra:
+            ov1.evaluate("""() => { const c=JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')); const e=JSON.parse(JSON.stringify(c.envelope)); e.all.house.coins=42; localStorage.setItem('nileAccount.v1.tab.extra-test.g5.child-5',JSON.stringify({v:1,tabId:'extra-test',profile:c.profile,revision:c.revision,highestServerRev:c.highestServerRev,seq:c.seq+1,envelope:e,events:[],sentEventIds:[],pending:null,at:Math.floor(Date.now()/1000),writtenAt:Date.now()})); }""")
+            extra=ov1.evaluate("""() => Object.keys(localStorage).filter(k=>k.startsWith('nileAccount.v1.tab.') && k.endsWith('.g5.child-5')).map(k=>JSON.parse(localStorage.getItem(k)).envelope)""")
+            ov1.reload(wait_until='domcontentloaded')
+            wait_for(ov1, "NileAccount.getState().state === 'tab-conflict'")
+            ov1.locator('#naStatusBtn').click()
+        prior=ov1.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).backupSafety.envelope")
+        for _ in range(len(extra)):
+            if ov1.evaluate("NileAccount.getState().state") != 'tab-conflict': break
+            ov1.get_by_role('button', name='Keep this tab’s progress').click()
+            ov1.get_by_role('button', name='Yes, keep this tab').click()
+        wait_for(ov1, "NileAccount.getState().state !== 'tab-conflict'")
+        check('all distinct resolved safety snapshots remain recoverable', ov1.evaluate("""([prior,extra,other])=>{const c=JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')); const copies=[c.backupSafety?.envelope,...Object.keys(localStorage).filter(k=>k.startsWith('nileAccount.v1.safety.g5.child-5.')).map(k=>JSON.parse(localStorage.getItem(k)).backup.envelope)].map(x=>JSON.stringify(x)); return c.envelope.all.house.coins===other && [prior,...extra].every(x=>copies.includes(JSON.stringify(x)));}""", [prior,extra,ov2_coins]))
+        prior_export = ov1.get_by_role('button', name=f'Export earlier backup ({prior["all"]["house"]["coins"]} coins)', exact=True).first
+        with ov1.expect_download() as download_info:
+            prior_export.click()
+        exported = Path(download_info.value.path()).read_text(encoding='utf-8').strip().splitlines()[-1]
+        check('earlier safety NC3 export contains exact preserved snapshot', exported.startswith('NC3-g5-child-5 ') and json.loads(exported.split(' ',1)[1])['all'] == prior['all'])
+        ov1.locator('#nileAcctDialog .na-close').click()
 
         # Test save ack racing with another tab write (and verify after reload!)
-        ctx_ov.set_offline(False)
-        ov1.evaluate("Object.defineProperty(navigator, 'onLine', { get: () => true, configurable: true }); window.dispatchEvent(new Event('online'))")
         backend.hold_next_save = True
-        ov1.evaluate("NileAccount.syncNow(); void 0")
-        ov1.wait_for_timeout(150)
+        ctx_ov.set_offline(False)
+        ov1.evaluate("Object.defineProperty(navigator, 'onLine', { get: () => true, configurable: true }); window.dispatchEvent(new Event('online')); NileAccount.syncNow(); void 0")
+        for _ in range(100):
+            if backend.held_saves: break
+            ov1.wait_for_timeout(100)
         assert backend.held_saves, 'expected held save for ack-race test'
         # Simulate another tab writing a newer version while ov1's POST save is in-flight!
         ov1.evaluate("""() => {
@@ -823,7 +849,9 @@ def main():
         # Reload both tabs offline and verify 77 is still preserved!
         ctx_ov.set_offline(True)
         ov1.reload(wait_until='domcontentloaded')
-        ov2.reload(wait_until='domcontentloaded')
+        ov2 = ctx_ov.new_page()
+        ov2.add_init_script(f"sessionStorage.setItem('nileAccount.v1.session', {json.dumps(sess_ov)});")
+        ov2.goto(CANONICAL + '/', wait_until='domcontentloaded')
         check('after reload of both tabs, newer other-tab value 77 is preserved',
               ov1.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).envelope.all.house.coins === 77")
               and ov2.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).envelope.all.house.coins === 77"))
@@ -1356,6 +1384,30 @@ def main():
               and pfa.evaluate("NileAccount.getState().localWriteFailed === true && NileAccount.getState().state === 'error' && clubBank.coins === " + str(fa_coins)))
         pfa.evaluate("() => { Storage.prototype.setItem = window._origSetFa; }")
         ctx_fa.close()
+
+        # 32. Neon review: a denied browser storage getter must not abort guest boot or saves.
+        denied = browser.new_context(viewport={'width':390,'height':844})
+        route_app(denied, backend, full_html_web, leaks)
+        pd = denied.new_page()
+        pd.add_init_script("""() => { for(const n of ['localStorage','sessionStorage']) Object.defineProperty(window,n,{configurable:true,get(){throw new DOMException('denied','SecurityError')}}); }""")
+        requests_before=len(backend.requests)
+        pd.goto(CANONICAL+'/',wait_until='domcontentloaded')
+        check('denied storage getters keep guest boot available', pd.evaluate("!!window.NileAccount && !NileAccount.isSignedIn()"))
+        pd.evaluate("clubBank.answer({game:'kit',id:'denied-storage',right:true,ms:3000})")
+        check('denied storage guest action stays in memory without API calls', pd.evaluate('clubBank.coins===5') and len(backend.requests)==requests_before)
+        denied.close()
+
+        # 33. Neon review: clean-cache telemetry queue must survive a competing tab write.
+        ce=browser.new_context(viewport={'width':390,'height':844})
+        route_app(ce,backend,full_html_web,leaks)
+        pe=ce.new_page();pe.goto(CANONICAL+'/',wait_until='domcontentloaded')
+        ui_auth(pe,'login',5,'synth-g5','pass-g5-test');wait_for(pe,"NileAccount.isSignedIn() && NileAccount.getState().state==='synced'")
+        pe.locator('#nileAcctDialog .na-close').click();ce.set_offline(True)
+        pe.evaluate("""() => { window.dispatchEvent(new Event('offline')); NileAccount.recordEvent({id:'ev-storage-t1',kind:'lesson',action:'completed',code:'lesson:ar02',label:'Queued in clean tab'}); const k='nileAccount.v1.cache.g5.child-5',c=JSON.parse(localStorage.getItem(k)); c.writer='t2-storage-event'; c.seq++;c.writtenAt=Date.now()+2000;c.envelope.all.house.coins+=5;c.events=[];const v=JSON.stringify(c);localStorage.setItem(k,v);window.dispatchEvent(new StorageEvent('storage',{key:k,newValue:v,storageArea:localStorage})); }""")
+        check('clean local telemetry is durably journaled before adopting competing progress', pe.evaluate("NileAccount.getState().state==='tab-conflict' && Object.keys(localStorage).some(k=>k.startsWith('nileAccount.v1.tab.') && JSON.parse(localStorage.getItem(k)).events.some(e=>e.id==='ev-storage-t1'))"))
+        pe.locator('#naStatusBtn').click();pe.get_by_role('button',name='Load other tab’s progress').click();pe.get_by_role('button',name='Yes, load other tab').click()
+        check('explicit conflict resolution retains queued telemetry union', pe.evaluate("JSON.parse(localStorage.getItem('nileAccount.v1.cache.g5.child-5')).events.some(e=>e.id==='ev-storage-t1')"))
+        ce.close()
 
         ctx2.close()
         ctx.close()

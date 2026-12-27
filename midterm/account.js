@@ -14,6 +14,8 @@
  const CACHE_PREFIX = 'nileAccount.v1.cache.'
  const LOCK_PREFIX = 'nileAccount.v1.lock.'
  const TAB_JOURNAL_PREFIX = 'nileAccount.v1.tab.'
+ const SAFETY_ARCHIVE_PREFIX = 'nileAccount.v1.safety.'
+ const MAX_SAFETY_ARCHIVES = 6
  const MAX_DATA_BYTES = 512 * 1024
  const MAX_BODY_BYTES = 516 * 1024
  const MAX_EVENTS_BATCH = 20
@@ -47,9 +49,9 @@
  }
  const tabId = makeId()
 
- const safeGet = (store, k) => { try { return store.getItem(k) } catch { return null } }
- const safeSet = (store, k, v) => { try { store.setItem(k, v); return true } catch { return false } }
- const safeDel = (store, k) => { try { store.removeItem(k); return true } catch { return false } }
+ const safeGet = (store, k) => { try { return window[store].getItem(k) } catch { return null } }
+ const safeSet = (store, k, v) => { try { window[store].setItem(k, v); return true } catch { return false } }
+ const safeDel = (store, k) => { try { window[store].removeItem(k); return true } catch { return false } }
  const parseJson = (s, fb = null) => { if (typeof s !== 'string' || !s) return fb; try { return JSON.parse(s) } catch { return fb } }
 
  const validToken = t => typeof t === 'string' && /^[a-f0-9]{64}$/.test(t)
@@ -230,14 +232,14 @@
  function readGuestSlot(p) {
   let core = null, all = {}, bad = false
   if (!isLite()) {
-   const rawCore = safeGet(localStorage, legacyCoreKey(p))
+   const rawCore = safeGet('localStorage', legacyCoreKey(p))
    if (rawCore) {
     const parsed = parseJson(rawCore, null)
     if (validCore(parsed)) core = parsed
     else { bad = true; core = blankCore() }
    } else core = blankCore()
   }
-  const rawAll = safeGet(localStorage, legacyAllKey(p))
+  const rawAll = safeGet('localStorage', legacyAllKey(p))
   if (rawAll) {
    const parsed = parseJson(rawAll, null)
    if (isObj(parsed)) all = parsed
@@ -265,25 +267,25 @@
  // Session storage (token lives ONLY here).
  function readSession() {
   if (!authAllowed()) return null
-  const raw = safeGet(sessionStorage, SESSION_KEY)
+  const raw = safeGet('sessionStorage', SESSION_KEY)
   if (!raw) return null
   const s = parseJson(raw, null)
   if (!isObj(s) || !validToken(s.token) || !Number.isInteger(s.expires) || !validProfile(s.profile)) {
-   safeDel(sessionStorage, SESSION_KEY)
+   safeDel('sessionStorage', SESSION_KEY)
    return null
   }
   if (s.expires <= nowSec()) {
-   safeDel(sessionStorage, SESSION_KEY)
+   safeDel('sessionStorage', SESSION_KEY)
    return null
   }
   return s
  }
  function writeSession(token, expires, profile) {
   if (!authAllowed() || !validToken(token) || !Number.isInteger(expires) || !validProfile(profile)) return false
-  return safeSet(sessionStorage, SESSION_KEY, JSON.stringify({ token, expires, profile: { id: profile.id, grade: profile.grade, name: profile.name, role: profile.role } }))
+  return safeSet('sessionStorage', SESSION_KEY, JSON.stringify({ token, expires, profile: { id: profile.id, grade: profile.grade, name: profile.name, role: profile.role } }))
  }
  function clearSession() {
-  safeDel(sessionStorage, SESSION_KEY)
+  safeDel('sessionStorage', SESSION_KEY)
  }
 
  // Per-profile cache storage (never contains token or password).
@@ -307,9 +309,9 @@
   }
  }
  function readCache(grade, id) {
-  const raw = safeGet(localStorage, cacheKey(grade, id))
-  if (!raw) return null
-  const c = parseJson(raw, null)
+  return normalizeCache(parseJson(safeGet('localStorage', cacheKey(grade, id)), null), grade, id)
+ }
+ function normalizeCache(c, grade, id) {
   if (!isObj(c) || c.v !== 1 || !validProfile(c.profile, grade) || c.profile.id !== id) return null
   if (!Number.isInteger(c.revision) || c.revision < 0 || !Number.isInteger(c.seq) || c.seq < 0) return null
   if (!validEnvelope(c.envelope)) return null
@@ -344,7 +346,7 @@
   const stamp = Math.max(Date.now(), lastWrittenStamp + 1)
   obj.writer = tabId
   obj.writtenAt = stamp
-  const ok = safeSet(localStorage, cacheKey(grade, id), JSON.stringify(obj))
+  const ok = safeSet('localStorage', cacheKey(grade, id), JSON.stringify(obj))
   if (ok) {
    lastWrittenStamp = stamp
    localWriteFailed = false
@@ -366,16 +368,19 @@
    events: active?.profile?.role === 'child' ? clone(cache?.events || []) : [],
    sentEventIds: active?.profile?.role === 'child' ? clone(cache?.sentEventIds || []) : [],
    pending: cache?.pending ? clone(cache.pending) : null,
+   conflict: cache?.conflict ? clone(cache.conflict) : null,
+   backupSafety: cache?.backupSafety ? clone(cache.backupSafety) : null,
+   dirty: !!cache?.dirty,
    at: nowSec(),
    writtenAt: Date.now(),
    ...extra
   }
-  const ok = safeSet(localStorage, tabJournalKey(grade, id), JSON.stringify(entry))
+  const ok = safeSet('localStorage', tabJournalKey(grade, id), JSON.stringify(entry))
   if (!ok) { localWriteFailed = true; lost = true }
   return ok
  }
  function clearTabJournal(grade, id) {
-  safeDel(localStorage, tabJournalKey(grade, id))
+  safeDel('localStorage', tabJournalKey(grade, id))
  }
  function listTabJournals(grade, id) {
   const suffix = '.g' + grade + '.' + id
@@ -384,7 +389,7 @@
    for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i)
     if (!k || !k.startsWith(TAB_JOURNAL_PREFIX) || !k.endsWith(suffix)) continue
-    const entry = parseJson(safeGet(localStorage, k), null)
+    const entry = parseJson(safeGet('localStorage', k), null)
     if (!isObj(entry) || entry.v !== 1 || !isObj(entry.profile) || entry.profile.id !== id || entry.profile.grade !== grade) continue
     if (!validEnvelope(entry.envelope)) continue
     out.push({ key: k, entry })
@@ -406,13 +411,13 @@
   const items = listTabJournals(grade, id)
   for (const item of items) {
    if (journalDiffersFromCache(item.entry, targetCache)) return item
-   safeDel(localStorage, item.key)
+   safeDel('localStorage', item.key)
   }
   return null
  }
  function checkOtherTabClobber(grade, id) {
   if (tabConflictRemote && syncState === 'tab-conflict') return true
-  const raw = safeGet(localStorage, cacheKey(grade, id))
+  const raw = safeGet('localStorage', cacheKey(grade, id))
   if (!raw) return false
   const stored = parseJson(raw, null)
   if (!isObj(stored) || stored.v !== 1) return false
@@ -437,17 +442,17 @@
  // Short lease lock so two open tabs don't race POST save simultaneously.
  function acquireLease(grade, id) {
   const k = lockKey(grade, id), now = Date.now()
-  const cur = parseJson(safeGet(localStorage, k), null)
+  const cur = parseJson(safeGet('localStorage', k), null)
   if (isObj(cur) && cur.tabId !== tabId && typeof cur.until === 'number' && cur.until > now) return false
-  const ok = safeSet(localStorage, k, JSON.stringify({ tabId, until: now + LEASE_MS }))
+  const ok = safeSet('localStorage', k, JSON.stringify({ tabId, until: now + LEASE_MS }))
   if (!ok) return true
-  const verify = parseJson(safeGet(localStorage, k), null)
+  const verify = parseJson(safeGet('localStorage', k), null)
   return isObj(verify) && verify.tabId === tabId
  }
  function releaseLease(grade, id) {
   const k = lockKey(grade, id)
-  const cur = parseJson(safeGet(localStorage, k), null)
-  if (isObj(cur) && cur.tabId === tabId) safeDel(localStorage, k)
+  const cur = parseJson(safeGet('localStorage', k), null)
+  if (isObj(cur) && cur.tabId === tabId) safeDel('localStorage', k)
  }
 
  // API client (always credentials:'omit', cache:'no-store', Authorization Bearer on protected routes).
@@ -1333,7 +1338,7 @@
   const prev = { active, cache, syncState, syncDetail, needsInitialPull, authExpired, lost, localWriteFailed, pendingReauthProfile, tabConflictRemote, autoRetries, throttleUntil, lastWrittenStamp }
   const hadGuestCache = !!guestCache
   if (!guestCache) captureGuestFromMemory()
-  const rawStored = safeGet(localStorage, cacheKey(profile.grade, profile.id))
+  const rawStored = safeGet('localStorage', cacheKey(profile.grade, profile.id))
   const existing = readCache(profile.grade, profile.id)
   if (rawStored && !existing && rejectCorruptCache) {
    throw Error('Saved progress for this account could not be verified.')
@@ -1500,9 +1505,46 @@
  }
 
  // Conflict resolution actions (explicit confirmation required, never merges coins).
+ // A resolution may discover more than one divergent tab. Preserve every earlier
+ // safety copy before replacing the latest one. Never silently evict archived data.
+ function listSafetyArchives() {
+  if (!active) return []
+  const prefix = SAFETY_ARCHIVE_PREFIX + 'g' + active.grade + '.' + active.profile.id + '.'
+  const out = []
+  try {
+   for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)
+    if (!k || !k.startsWith(prefix)) continue
+    const x = parseJson(safeGet('localStorage', k), null)
+    if (x?.v === 1 && x.grade === active.grade && x.profile === active.profile.id && validEnvelope(x.backup?.envelope)) out.push({ key: k, backup: x.backup })
+   }
+  } catch { return [] }
+  return out.sort((a,b) => (b.backup.at || 0) - (a.backup.at || 0))
+ }
+ function archivePriorSafety(next, candidates) {
+  if (!active) return false
+  const archives = listSafetyArchives()
+  const seen = new Set(archives.map(x => JSON.stringify(x.backup.envelope)))
+  const nextJson = JSON.stringify(next)
+  for (const prior of candidates) {
+   if (!validEnvelope(prior?.envelope)) continue
+   const sig = JSON.stringify(prior.envelope)
+   if (sig === nextJson || seen.has(sig)) continue
+   if (seen.size >= MAX_SAFETY_ARCHIVES || !safeSet('localStorage',
+     SAFETY_ARCHIVE_PREFIX + 'g' + active.grade + '.' + active.profile.id + '.' + makeId(),
+     JSON.stringify({v:1, grade:active.grade, profile:active.profile.id, backup:clone(prior)}))) {
+    syncDetail = 'Earlier safety copies cannot be archived yet. Export an earlier backup and remove its saved copy, then retry. No progress was replaced.'
+    renderStatusOnly()
+    return false
+   }
+   seen.add(sig)
+  }
+  return true
+ }
  function saveSafetyBackup(env) {
-  if (!cache) return
+  if (!cache || !archivePriorSafety(env, [cache.backupSafety])) return false
   cache.backupSafety = { at: nowSec(), revision: cache.revision, envelope: clone(env) }
+  return true
  }
  function resolveKeepCloud() {
   const c = cache?.conflict
@@ -1515,6 +1557,7 @@
    writeTabJournal(active.grade, active.profile.id, snapshotCurrentEnvelope())
    return
   }
+  if (!archivePriorSafety(prevLocal, [cache.backupSafety])) return
   try {
    applyEnvelope(remoteEnv, { render: true })
   } catch {
@@ -1525,7 +1568,7 @@
    renderStatusOnly()
    return
   }
-  saveSafetyBackup(prevLocal)
+  cache.backupSafety = { at: nowSec(), revision: cache.revision, envelope: clone(prevLocal) }
   cache.envelope = remoteEnv
   cache.revision = remoteRev
   cache.highestServerRev = Math.max(cache.highestServerRev || 0, remoteRev)
@@ -1566,7 +1609,7 @@
   const remoteRev = c.revision
   const prevSafety = cache.backupSafety
   const prevDirty = cache.dirty
-  saveSafetyBackup(c.remoteData)
+  if (!saveSafetyBackup(c.remoteData)) return
   cache.conflict = null
   cache.pending = {
    mutationId: makeId(),
@@ -1642,6 +1685,7 @@
   other.events = union.events
   other.sentEventIds = union.sentEventIds
   other.highestServerRev = Math.max(localHighRev, other.highestServerRev || 0, other.revision || 0)
+  if (!archivePriorSafety(liveLocal, [cache?.backupSafety, other.backupSafety])) return
   other.backupSafety = { at: nowSec(), revision: cache?.revision ?? 0, envelope: clone(liveLocal) }
   // Apply other tab's snapshot into memory with rollback if invalid/fails.
   applyEnvelope(other.envelope, { render: true })
@@ -1657,7 +1701,7 @@
    renderStatusOnly()
    return
   }
-  if (resolvedKey) safeDel(localStorage, resolvedKey)
+  if (resolvedKey) safeDel('localStorage', resolvedKey)
   clearTabJournal(active.grade, active.profile.id)
   const nextJournal = discoverTabJournal(active.grade, active.profile.id, cache)
   if (nextJournal) {
@@ -1684,7 +1728,7 @@
   const liveLocal = snapshotCurrentEnvelope()
   const resolvedKey = tabConflictRemote?._journalKey || null
   const fromJournal = !!tabConflictRemote?._fromJournal
-  const rawStored = parseJson(safeGet(localStorage, cacheKey(active.grade, active.profile.id)), null)
+  const rawStored = parseJson(safeGet('localStorage', cacheKey(active.grade, active.profile.id)), null)
   const other = fromJournal
    ? tabConflictRemote
    : (isObj(rawStored) && rawStored.v === 1 && rawStored.writer !== tabId && validEnvelope(rawStored.envelope))
@@ -1694,6 +1738,7 @@
   const otherRev = other?.revision || 0
   // Safety-backup the other tab's snapshot before replacing shared cache.
   if (other?.envelope && validEnvelope(other.envelope)) {
+   if (!archivePriorSafety(other.envelope, [cache.backupSafety, other.backupSafety])) return
    cache.backupSafety = { at: nowSec(), revision: otherRev, envelope: clone(other.envelope) }
    cache.highestServerRev = Math.max(cache.highestServerRev || 0, other.highestServerRev || 0, otherRev)
    const union = mergeEventsUnique(cache.events, other.events, cache.sentEventIds, other.sentEventIds)
@@ -1723,7 +1768,7 @@
    renderStatusOnly()
    return
   }
-  if (resolvedKey) safeDel(localStorage, resolvedKey)
+  if (resolvedKey) safeDel('localStorage', resolvedKey)
   clearTabJournal(active.grade, active.profile.id)
   const nextJournal = discoverTabJournal(active.grade, active.profile.id, cache)
   if (nextJournal) {
@@ -1818,8 +1863,9 @@
   // On the small build, keep existing cloud core intact if backup had core:null.
   const nextEnv = makeEnvelope(env.core == null && isLite() ? cache.envelope.core : env.core, env.all)
   if (!validEnvelope(nextEnv)) throw Error('This backup is damaged.')
+  if (!archivePriorSafety(prev, [cache.backupSafety])) throw Error(syncDetail)
   applyEnvelope(nextEnv, { render: true })
-  saveSafetyBackup(prev)
+  cache.backupSafety = { at: nowSec(), revision: cache.revision, envelope: clone(prev) }
   cache.envelope = nextEnv
   cache.seq = (cache.seq || 0) + 1
   cache.dirty = true
@@ -2186,6 +2232,31 @@
   setTimeout(() => { if (dialogEl?.open) (reauth ? pf.inp : nf.inp).focus({ preventScroll: true }) }, 0)
  }
 
+ function renderSafetyArchive(body) {
+  if (!active) return
+  const entries = listSafetyArchives()
+  if (!entries.length) return
+  const section = el('div', { className: 'na-section' }, el('strong', { textContent: 'Earlier safety backups' }),
+   el('p', { className: 'na-hint', textContent: 'Each copy stays here until you export it and explicitly remove it. Import a saved NC3 file to recover its progress.' }))
+  for (const entry of entries) {
+   const b = entry.backup
+   const remove = el('button', { type: 'button', className: 'na-btn', disabled: true, textContent: 'Remove exported copy' })
+   const exp = el('button', { type: 'button', className: 'na-btn', textContent: `Export earlier backup (${countCoins(b.envelope.all)} coins)` })
+   exp.addEventListener('click', () => {
+    downloadTextFile(`nile-city-g${active.grade}-${active.profile.id}-safety-${entry.key.split('.').at(-1)}.txt`, buildEnvelopeBackupText(b.envelope, 'earlier safety copy'))
+    remove.disabled = false
+    setMsg('Backup export requested. Verify your saved file before removing the browser copy.', 'warn')
+   })
+   remove.addEventListener('click', () => {
+    if (remove.disabled || !active || !listSafetyArchives().some(x => x.key === entry.key)) return
+    if (!safeDel('localStorage', entry.key)) { setMsg('Could not remove this browser copy.', 'warn'); return }
+    renderDialog()
+    setMsg('Exported browser copy removed.', 'ok')
+   })
+   section.append(el('div', { className: 'na-card' }, el('span', { textContent: `${countCoins(b.envelope.all)} coins · ${countLessons(b.envelope.all)} finished lessons · ${fmtTime(b.at)}` }), el('div', { className:'na-actions' }, exp, remove)))
+  }
+  body.append(section)
+ }
  function renderPanelView(body) {
   if (!active || !cache) { dialogMode = 'auth'; renderAuthView(body); return }
   const live = el('p', { id: 'naLive', role: 'status', 'aria-live': 'polite', className: 'na-live' + (dialogMsgKind ? ' na-' + dialogMsgKind : dialogMsg ? ' na-note' : ''), textContent: dialogMsg })
@@ -2253,6 +2324,7 @@
   })
   actions.append(bkBtn, impGuestBtn, outBtn)
   body.append(actions, live)
+  renderSafetyArchive(body)
  }
 
  function renderConflictView(body) {
@@ -2330,6 +2402,7 @@
   if (!remoteMatched) body.append(el('p', { className: 'na-hint', textContent: 'Cloud preview must load and match revision ' + c.revision + ' before replacing cloud progress.' }))
   else if (localWriteFailed && !remoteExported) body.append(el('p', { className: 'na-hint', textContent: `Storage is full on this device — export the cloud copy of rev ${c.revision} first before replacing cloud.` }))
   body.append(el('div', { className: 'na-actions' }, ...btns), confirmBox, live)
+  renderSafetyArchive(body)
  }
 
  function renderTabConflictView(body) {
@@ -2397,6 +2470,7 @@
    confirmBox,
    live
   )
+  renderSafetyArchive(body)
  }
 
  function renderBackupView(body) {
@@ -2593,7 +2667,7 @@
    if (active) { persistAccountLocal(); return }
    const beforeLost = lost
    origSave()
-   const persisted = safeGet(localStorage, legacyCoreKey(player))
+   const persisted = safeGet('localStorage', legacyCoreKey(player))
    const failed = (lost && !beforeLost) || (persisted !== JSON.stringify(data()))
    captureGuestFromMemory(failed)
   }
@@ -2603,7 +2677,7 @@
    if (active) { persistAccountLocal(); return }
    const beforeLost = lost
    origSaveClub()
-   const persisted = safeGet(localStorage, legacyAllKey(player))
+   const persisted = safeGet('localStorage', legacyAllKey(player))
    const failed = (lost && !beforeLost) || (persisted !== JSON.stringify(shelf()))
    captureGuestFromMemory(failed)
   }
@@ -2663,34 +2737,78 @@
   }
  }
 
- // Cross-tab storage listener.
+ // Cross-tab storage listener. Never adopt an unvalidated cache or discard a local
+ // queue, conflict, safety snapshot, or newer observed server revision.
  window.addEventListener('storage', e => {
   if (!active || !cache || e.key !== cacheKey(active.grade, active.profile.id)) return
-  const remote = parseJson(e.newValue, null)
-  if (!isObj(remote) || remote.v !== 1 || remote.writer === tabId || !validEnvelope(remote.envelope)) return
-  if (cache.dirty || syncState === 'tab-conflict' || localWriteFailed) {
+  const grade = active.grade, id = active.profile.id
+  const remote = normalizeCache(parseJson(e.newValue, null), grade, id)
+  if (!remote || remote.writer === tabId) return
+  const conflict = () => {
    tabConflictRemote = remote
-   writeTabJournal(active.grade, active.profile.id, snapshotCurrentEnvelope())
+   cache.highestServerRev = Math.max(cache.highestServerRev || 0, remote.highestServerRev || 0, remote.revision || 0)
+   const ok = writeTabJournal(grade, id, snapshotCurrentEnvelope())
    if (!authExpired) {
     syncState = 'tab-conflict'
-    syncDetail = 'Progress changed in another open tab. Both copies are kept safe.'
+    syncDetail = ok ? 'Progress changed in another open tab. Both copies are kept safe.' : 'Another tab changed and storage is full. Export this tab before closing.'
    }
    cancelTimers()
    renderStatusOnly()
    if (dialogEl?.open && dialogMode === 'panel' && !authExpired) { dialogMode = 'tab-conflict'; renderDialog() }
-   return
   }
-  if ((remote.revision || 0) >= cache.revision && (remote.seq || 0) >= cache.seq) {
-   cache = remote
-   cache.highestServerRev = Math.max(cache.highestServerRev || 0, remote.highestServerRev || 0, remote.revision || 0)
-   lastWrittenStamp = Math.max(lastWrittenStamp, remote.writtenAt || 0)
-   try { applyEnvelope(cache.envelope, { render: typeof rView !== 'undefined' && rView === 'learn' }) } catch {}
-   if (!authExpired) {
-    syncState = cache.conflict ? 'conflict' : (cache.dirty || cache.pending) ? 'pending' : (cache.revision > 0 ? 'synced' : 'local')
-    syncDetail = 'Updated from another tab.'
+  const remoteKnown = new Set([...(remote.sentEventIds || []), ...(remote.events || []).map(ev => ev?.id).filter(Boolean)])
+  const hasUnsent = active.profile.role === 'child' && cache.events.some(ev => !remoteKnown.has(ev?.id))
+  if (cache.dirty || cache.pending || cache.conflict || syncState === 'tab-conflict' || localWriteFailed || inflightSave || inflightEvents || hasUnsent) {
+   conflict(); return
+  }
+  if ((remote.revision || 0) < cache.revision || (remote.seq || 0) < cache.seq) return
+  const old = cache
+  const next = remote
+  next.profile = { ...active.profile }
+  next.highestServerRev = Math.max(old.highestServerRev || 0, next.highestServerRev || 0, next.revision || 0)
+  const union = mergeEventsUnique(next.events, old.events, next.sentEventIds, old.sentEventIds)
+  next.events = union.events
+  next.sentEventIds = union.sentEventIds
+  if (old.backupSafety?.envelope) {
+   if (!next.backupSafety?.envelope) next.backupSafety = clone(old.backupSafety)
+   else if (!archivePriorSafety(next.backupSafety.envelope, [old.backupSafety])) { conflict(); return }
+  }
+  try {
+   applyEnvelope(next.envelope, { render: typeof rView !== 'undefined' && rView === 'learn' })
+  } catch {
+   conflict(); return
+  }
+  // Metadata only needs a shared write when it differs; don't overwrite a still newer
+  // write that arrived while this storage event was being handled.
+  const needsMetaWrite = JSON.stringify(next) !== e.newValue
+  cache = next
+  lastWrittenStamp = Math.max(lastWrittenStamp, remote.writtenAt || 0)
+  if (needsMetaWrite) {
+   const newestRaw = safeGet('localStorage', e.key)
+   if (newestRaw !== e.newValue) {
+    const newest = normalizeCache(parseJson(newestRaw, null), grade, id)
+    if (newest) {
+     tabConflictRemote = newest
+     cache.highestServerRev = Math.max(cache.highestServerRev || 0, newest.highestServerRev || 0, newest.revision || 0)
+     writeTabJournal(grade, id, snapshotCurrentEnvelope())
+     if (!authExpired) { syncState = 'tab-conflict'; syncDetail = 'Another tab saved newer progress. Both copies are kept safe.' }
+     cancelTimers()
+     renderStatusOnly()
+     return
+    }
    }
-   renderStatusOnly()
+   if (newestRaw !== e.newValue || !writeCacheRaw(grade, id, cache)) {
+    writeTabJournal(grade, id, snapshotCurrentEnvelope())
+    if (!authExpired) { syncState = 'error'; syncDetail = 'Updated in this tab, but browser storage could not safely save it. Export a backup.' }
+    renderStatusOnly()
+    return
+   }
   }
+  if (!authExpired) {
+   syncState = cache.conflict ? 'conflict' : (cache.dirty || cache.pending) ? 'pending' : (cache.revision > 0 ? 'synced' : 'local')
+   syncDetail = 'Updated from another tab.'
+  }
+  renderStatusOnly()
  })
 
  window.addEventListener('online', () => {
