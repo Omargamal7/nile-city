@@ -64,16 +64,16 @@ function salivaView(){
 
   <g transform="translate(88,68)">
    <rect x="0" y="0" width="148" height="176" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="74" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Tube A: Water + Starch</text>
-   <rect x="52" y="38" width="44" height="102" rx="16" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+   <text x="74" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a"><tspan x="74" y="18">Tube A:</tspan><tspan x="74" y="35">Water + Starch</tspan></text>
+   <rect x="52" y="46" width="44" height="94" rx="16" fill="#fff" stroke="#475569" stroke-width="2.5"/>
    <rect id="${P}tube-water" x="55" y="76" width="38" height="60" rx="12" fill="#fde68a"/>
    <text id="${P}tag-water" x="74" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">Before iodine</text>
   </g>
 
   <g transform="translate(324,68)">
    <rect x="0" y="0" width="148" height="176" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="74" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Tube B: Saliva + Starch</text>
-   <rect x="52" y="38" width="44" height="102" rx="16" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+   <text x="74" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a"><tspan x="74" y="18">Tube B:</tspan><tspan x="74" y="35">Saliva + Starch</tspan></text>
+   <rect x="52" y="46" width="44" height="94" rx="16" fill="#fff" stroke="#475569" stroke-width="2.5"/>
    <rect id="${P}tube-saliva" x="55" y="76" width="38" height="60" rx="12" fill="#fde68a"/>
    <text id="${P}tag-saliva" x="74" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">Before iodine</text>
   </g>
@@ -198,8 +198,8 @@ scene('g6sc-gut-journey',{
  things:['bolus','dropper','villus'],
  draw:(L,set)=>L.full(build(set))+
   L.piece('bolus',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[97,54,106,86],{tap:"Food bolus",also:'disabled'})+
-  L.piece('dropper',"<svg viewBox=\"0 0 140 135\" stroke=\"none\"><g transform=\"translate(70 23)\"><ellipse cy=\"13\" rx=\"12\" ry=\"17\" fill=\"#92400e\" stroke=\"#451a03\" stroke-width=\"2\"/><rect x=\"-5\" y=\"27\" width=\"10\" height=\"49\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 51H5V72L0 81L-5 72Z\" fill=\"#b45309\"/><path d=\"M0 86Q-7 96 0 99Q7 96 0 86\" fill=\"#b45309\"/></g></svg>",[280,53,140,135],{tap:"Iodine dropper",also:'disabled'})+
-  L.piece('villus',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[155,73,190,172],{tap:"Villi surface",also:'disabled'}),
+  L.piece('dropper',"<svg viewBox=\"0 0 140 135\" stroke=\"none\"><g transform=\"translate(70 23)\"><ellipse cy=\"13\" rx=\"12\" ry=\"17\" fill=\"#92400e\" stroke=\"#451a03\" stroke-width=\"2\"/><rect x=\"-5\" y=\"27\" width=\"10\" height=\"49\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M-5 51H5V72L0 81L-5 72Z\" fill=\"#b45309\"/><path d=\"M0 86Q-7 96 0 99Q7 96 0 86\" fill=\"#b45309\"/></g></svg>",[280,75,104,120],{tap:"Iodine dropper",also:'disabled'})+
+  L.piece('villus',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[155,116,190,115],{tap:"Villi surface",also:'disabled'}),
  states,
  moves:{
   swallow_food:mv('path_guess','path_oesophagus',2100),
