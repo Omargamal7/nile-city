@@ -62,6 +62,9 @@ if course['first']:
 else:
  mark='const tracks=';at=base.index(mark)+len(mark);_,end=json.JSONDecoder().raw_decode(base[at:]);base=base[:at]+dump(audio)+base[at+end:]
 sub('Nile City Club · Grade 5</title>','Nile City · '+course['name']+'</title>')
+# The legacy shell's visible grade and navigation title must follow the open pack, not Grade 5.
+sub('<span class="tag">Grade 5</span>','<span class="tag">Grade ${openPack.grade}</span>')
+sub("document.title=(game<0?'Nile City':g.title)+' · Grade 5'","document.title=(game<0?'Nile City':g.title)+' · '+openPack.name")
 from pilot_build import bundles,course_source,lesson_css,pilot_sources
 sub('</style></head>',files('revision.css')+'\n'+''.join((P/s).with_suffix('.css').read_text()+'\n' for s in course['scripts'] if (P/s).with_suffix('.css').exists())+files('pilot.css pair.css coreGames.css account.css')+lesson_css()+'</style></head>')
 sub("const scope=btn.closest('dialog') || tutor","const scope=btn.closest('dialog') || btn.closest('.revision') || tutor")
