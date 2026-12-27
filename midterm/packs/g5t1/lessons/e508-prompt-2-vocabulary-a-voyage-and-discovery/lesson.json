@@ -11,41 +11,28 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-vocab-world",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-vocab-world",
     "set": {
-      "cards": [
-        [
-          "dark clouds gathered",
-          "stormy clouds began forming"
-        ],
-        [
-          "the sea was restless",
-          "the ocean was moving and unsettled"
-        ]
-      ],
-      "given": 2
+      "title": "dark clouds gathered",
+      "tag": "Storm clouds form",
+      "illustration": "clouds",
+      "fx": "shift"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Prompt 2 vocabulary: a voyage and discovery"
-          ],
-          [
-            "Discover",
-            "stormy clouds began forming"
-          ]
-        ],
-        "given": 1
+        "title": "",
+        "tag": "Storm clouds form",
+        "illustration": "clouds",
+        "fx": "shift",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “dark clouds gathered”?",
       "choices": {
         "g0": "stormy clouds began forming",
@@ -56,96 +43,100 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "dark clouds gathered",
-            "stormy clouds began forming"
-          ]
-        ],
-        "given": 0
+        "title": "dark clouds gathered",
+        "tag": "Storm clouds form",
+        "illustration": "clouds",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "dark clouds gathered means stormy clouds began forming."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "dark clouds gathered means stormy clouds began forming. Watch the dark clouds gather above the boat."
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "the sea was restless",
-            "the ocean was moving and unsettled"
-          ]
-        ],
-        "given": 0
+        "title": "the sea was restless",
+        "tag": "Unsettled moving sea",
+        "illustration": "restless",
+        "fx": "sway"
       },
-      "do": "reveal",
-      "say": "the sea was restless means the ocean was moving and unsettled."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "the sea was restless means the ocean was moving and unsettled. The waves grow and rock the boat."
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "wooden wreck creaked",
-            "the old broken ship made cracking sounds"
-          ]
-        ],
-        "given": 0
+        "title": "wooden wreck creaked",
+        "tag": "Cracking wood sounds",
+        "illustration": "creak",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "wooden wreck creaked means the old broken ship made cracking sounds."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "wooden wreck creaked means the old broken ship made cracking sounds. An old wreck creaks as its wood shifts."
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "like finding a needle in a haystack",
-            "something very difficult to find"
-          ]
-        ],
-        "given": 0
+        "title": "like finding a needle in a haystack",
+        "tag": "Very hard to find",
+        "illustration": "needle",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "like finding a needle in a haystack means something very difficult to find."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "like finding a needle in a haystack means something very difficult to find. It is an idiom: imagine searching a haystack for one tiny needle."
     },
     {
       "name": "show5",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "hold my breath",
-            "pause breathing briefly from tension or surprise"
-          ]
-        ],
-        "given": 0
+        "title": "hold my breath",
+        "tag": "Pause breathing briefly",
+        "illustration": "breath",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "hold my breath means pause breathing briefly from tension or surprise."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "hold my breath means pause breathing briefly from tension or surprise. Surprise can make someone pause their breath briefly."
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Before the storm, ___ above the boat."
-          ],
-          [
-            "Answer",
-            "dark clouds gathered"
-          ]
-        ],
-        "given": 1
+        "title": "dark clouds gathered",
+        "tag": "Storm clouds form",
+        "illustration": "clouds",
+        "fx": "shift",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Before the storm, ___ above the boat. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "laughter echoed",
@@ -155,27 +146,21 @@
       "right": "o1",
       "wrong": "dark clouds gathered: stormy clouds began forming.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "dark clouds gathered: stormy clouds began forming."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The sailors held the rail because ___ and the waves rocked the ship."
-          ],
-          [
-            "Answer",
-            "the sea was restless"
-          ]
-        ],
-        "given": 1
+        "title": "the sea was restless",
+        "tag": "Unsettled moving sea",
+        "illustration": "restless",
+        "fx": "sway",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The sailors held the rail because ___ and the waves rocked the ship. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "the sea was still",
@@ -185,7 +170,7 @@
       "right": "o2",
       "wrong": "the sea was restless: the ocean was moving and unsettled.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "the sea was restless: the ocean was moving and unsettled."
       }
     }

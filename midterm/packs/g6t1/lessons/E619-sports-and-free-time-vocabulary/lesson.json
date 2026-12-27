@@ -4,7 +4,7 @@
   "title": "Sports and free time vocabulary",
   "label": "Paper 2 · Sports and free time vocabulary",
   "source": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 33, PDF page 36 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 33, PDF page 36; Fiction Booklet, school model answers (to p. 36) · p. 32, PDF page 35 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-vocab-world",
+  "scene": "english-g6-vocab-world",
   "paper": 2,
   "steps": [
     {
@@ -24,11 +24,11 @@
       },
       "free": true,
       "next": "Show me",
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "show1",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Writing vocabulary",
         "icon": "document",
@@ -45,7 +45,7 @@
     },
     {
       "name": "show1b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Vocabulary: 10 marks",
         "icon": "document",
@@ -62,7 +62,7 @@
     },
     {
       "name": "show2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Boost",
         "icon": "boost",
@@ -79,7 +79,7 @@
     },
     {
       "name": "show2b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Reduce",
         "icon": "reduce",
@@ -96,7 +96,7 @@
     },
     {
       "name": "show2b3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Expense",
         "icon": "expense",
@@ -113,7 +113,7 @@
     },
     {
       "name": "show2b4",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Play a vital role",
         "icon": "vital",
@@ -130,7 +130,7 @@
     },
     {
       "name": "show2b5",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Opponents",
         "icon": "opponents",
@@ -147,7 +147,7 @@
     },
     {
       "name": "show2b6",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Proponents",
         "icon": "proponents",
@@ -164,7 +164,7 @@
     },
     {
       "name": "show2b7",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Time-consuming",
         "icon": "time",
@@ -181,7 +181,7 @@
     },
     {
       "name": "show3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Physical exhaustion",
         "icon": "exhaustion",
@@ -198,7 +198,7 @@
     },
     {
       "name": "show4",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "After long running",
         "icon": "exhaustion",
@@ -215,7 +215,7 @@
     },
     {
       "name": "show5",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Meaning of an idiom",
         "icon": "document",
@@ -232,7 +232,7 @@
     },
     {
       "name": "show5b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Give it your all",
         "icon": "effort",
@@ -249,7 +249,7 @@
     },
     {
       "name": "show5b3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Push too hard",
         "icon": "overdo",
@@ -266,7 +266,7 @@
     },
     {
       "name": "show6",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "The final match",
         "icon": "effort",
@@ -283,7 +283,7 @@
     },
     {
       "name": "show6b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Too much training",
         "icon": "overdo",
@@ -321,7 +321,7 @@
         "do": "show",
         "say": "Play a vital role means to have an important part. School answer: d."
       },
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "fresh",
@@ -346,7 +346,7 @@
         "do": "show",
         "say": "Boost means to increase or improve. School answer: a."
       },
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     }
   ],
   "later": {

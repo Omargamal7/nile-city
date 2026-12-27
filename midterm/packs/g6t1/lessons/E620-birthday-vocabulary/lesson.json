@@ -4,7 +4,7 @@
   "title": "Birthday vocabulary",
   "label": "Paper 2 · Birthday vocabulary",
   "source": "Wonders Fiction Booklet · p. 37, PDF page 40 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 37, PDF page 40; Fiction Booklet, school model answers (to p. 36) · p. 35, PDF page 38 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-vocab-world",
+  "scene": "english-g6-vocab-world",
   "paper": 2,
   "steps": [
     {
@@ -24,11 +24,11 @@
       },
       "free": true,
       "next": "Show me",
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "show1",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Pressure to impress",
         "icon": "pressure",
@@ -45,7 +45,7 @@
     },
     {
       "name": "show1b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Create memories",
         "icon": "memories",
@@ -62,7 +62,7 @@
     },
     {
       "name": "show1b3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Strengthen bonds",
         "icon": "bonds",
@@ -79,7 +79,7 @@
     },
     {
       "name": "show1b4",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Show appreciation",
         "icon": "thanks",
@@ -96,7 +96,7 @@
     },
     {
       "name": "show1b5",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Exclusion",
         "icon": "exclusion",
@@ -113,7 +113,7 @@
     },
     {
       "name": "show1b6",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Feel valued",
         "icon": "valued",
@@ -130,7 +130,7 @@
     },
     {
       "name": "show2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "A thank-you note",
         "icon": "thanks",
@@ -147,7 +147,7 @@
     },
     {
       "name": "show3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Cost an arm and a leg",
         "icon": "cost",
@@ -164,7 +164,7 @@
     },
     {
       "name": "show3b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Count your blessings",
         "icon": "blessings",
@@ -181,7 +181,7 @@
     },
     {
       "name": "show3b3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "A debt of gratitude",
         "icon": "gratitude",
@@ -198,7 +198,7 @@
     },
     {
       "name": "show3b4",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "A pain in the neck",
         "icon": "slow",
@@ -215,7 +215,7 @@
     },
     {
       "name": "show4",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "The luxury car",
         "icon": "costcar",
@@ -232,7 +232,7 @@
     },
     {
       "name": "show4b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "A slow computer",
         "icon": "slow",
@@ -270,7 +270,7 @@
         "do": "show",
         "say": "Exclusion is feeling left out. School answer."
       },
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "fresh",
@@ -295,7 +295,7 @@
         "do": "show",
         "say": "Strengthen bonds means to make relationships closer. School answer."
       },
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     }
   ],
   "later": {

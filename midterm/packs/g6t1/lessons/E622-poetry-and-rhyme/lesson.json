@@ -4,23 +4,29 @@
   "title": "Poetry and rhyme",
   "label": "Paper 2 · Poetry and rhyme",
   "source": "Ministry Poetry sheet, school model answers · PDF page 2 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 3 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Ministry Poetry sheet, school model answers · PDF page 7 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-poetry-desk",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "Poetry and rhyme",
+        "kind": "imagery",
+        "icons": [
+          "flower",
+          "bird"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "labels": [
+          "Flower",
+          "Bird"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": "practice"
       },
       "ask": "Let's explore poetry and rhyme. Which approach would you like?",
       "choices": {
@@ -28,175 +34,584 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-poetry-desk"
     },
     {
       "name": "show1",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "All Things Bright",
+        "kind": "imagery",
+        "icons": [
+          "flower",
+          "mountain"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "labels": [
+          "Nature",
+          "Beautiful"
+        ],
+        "words": [],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "The Ministry poem is All Things Bright and Beautiful by Cecil Frances Alexander. It has four verses. A verse is a group of lines in a poem."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The Ministry poem is All Things Bright and Beautiful by Cecil Frances Alexander."
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "What is a verse?",
+        "kind": "verse",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "All things bright",
+          "All creatures great",
+          "All things wise",
+          "The Lord God"
+        ],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "It has four verses. A verse is a group of lines in a poem."
     },
     {
       "name": "show2",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "Verse 1",
+        "kind": "verse",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "All things bright",
+          "All creatures great",
+          "All things wise",
+          "The Lord God"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "All things bright and beautiful, / All creatures great and small, / All things wise and wonderful, / The Lord God made them all.; Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings.; The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky;"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "All things bright and beautiful, / All creatures great and small, / All things wise and wonderful, / The Lord God made them all."
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Verse 2",
+        "kind": "verse",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "Each little flower",
+          "Each little bird",
+          "He made their glowing",
+          "He made their tiny"
+        ],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Each little flower that opens, / Each little bird that sings, / He made their glowing colors, / He made their tiny wings."
+    },
+    {
+      "name": "show2b3",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Verse 3",
+        "kind": "verse",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "The purple-headed",
+          "The river running",
+          "The sunset, and",
+          "That brightens up"
+        ],
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The purple-headed mountain, / The river running by, / The sunset, and the morning, / That brightens up the sky"
     },
     {
       "name": "show3",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "Verse 4",
+        "kind": "verse",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "The cold wind",
+          "The pleasant summer",
+          "The ripe fruits",
+          "He made them"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "The cold wind in the winter, / The pleasant summer sun, / The ripe fruits in the garden, / He made them every one."
     },
     {
       "name": "show4",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "Rhyme",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "sings",
+          "wings"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "Rhyme: the last word of a line in a poem rhymes with the last word in another line. Rhyming words end with the same sound."
     },
     {
       "name": "show5",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "School rhyme pair",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "beautiful",
+          "wonderful"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "School model pair",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "School answer, the rhyming words in the poem:; beautiful, wonderful; sings, wings; sky, by; sun, one"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answer, the rhyming words in the poem: beautiful, wonderful"
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "School rhyme pair",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "sings",
+          "wings"
+        ],
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "sings, wings"
+    },
+    {
+      "name": "show5b3",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "School rhyme pair",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "sky",
+          "by"
+        ],
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "sky, by"
+    },
+    {
+      "name": "show5b4",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "School rhyme pair",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "sun",
+          "one"
+        ],
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "sun, one"
     },
     {
       "name": "show6",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "A rhyme pattern",
+        "kind": "scheme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "beautiful",
+          "small",
+          "wonderful",
+          "all"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "",
+        "start": 1,
+        "groups": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "A rhyming scheme is the pattern of rhymes in a poem.; The sheet says: a rhyming scheme is regular if it has the same pattern in all of the poem. If the pattern is different, the poem does not have a regular rhyming scheme."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "A rhyming scheme is the pattern of rhymes in a poem."
+    },
+    {
+      "name": "show6b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Compare verse endings",
+        "kind": "scheme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "opens",
+          "sings",
+          "colors",
+          "wings"
+        ],
+        "tag": "",
+        "start": 1,
+        "groups": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The sheet says: a rhyming scheme is regular if it has the same pattern in all of the poem."
+    },
+    {
+      "name": "show6b3",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Different patterns",
+        "kind": "schemeCompare",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "Verse 1",
+          "Verse 2"
+        ],
+        "tag": "Patterns change",
+        "start": 1,
+        "groups": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "If the pattern is different, the poem does not have a regular rhyming scheme."
     },
     {
       "name": "show7",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "School model answer",
+        "kind": "schemeCompare",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "Verse 1",
+          "Verse 2"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "Not regular",
+        "start": 1,
+        "groups": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "School answer for this poem: The rhyming scheme isn't regular."
     },
     {
       "name": "show8",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "Find new rhyme words",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "great",
+          "late",
+          "eight"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "Another question asks for two words that rhyme with a word from the poem. The new words do not have to be in the poem."
     },
     {
       "name": "show9",
+      "scene": "english-poetry-desk",
       "set": {
-        "mode": "poetry",
-        "labels": [
-          "small ↔ all",
-          "sings ↔ wings",
-          "sky ↔ by",
-          "sun ↔ bun"
+        "title": "Rhymes with great",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "great",
+          "late",
+          "eight"
         ],
-        "index": 3,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers:; great: late, eight; bird: heard, third; sun: bun, fun; fruit: flute, suit"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: great: late, eight"
+    },
+    {
+      "name": "show9b2",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Rhymes with bird",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "bird",
+          "heard",
+          "third"
+        ],
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "bird: heard, third"
+    },
+    {
+      "name": "show9b3",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Rhymes with sun",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "sun",
+          "bun",
+          "fun"
+        ],
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "sun: bun, fun"
+    },
+    {
+      "name": "show9b4",
+      "scene": "english-poetry-desk",
+      "set": {
+        "title": "Rhymes with fruit",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "fruit",
+          "flute",
+          "suit"
+        ],
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "fruit: flute, suit"
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "title": "Find the rhyme",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "sings",
+          "wings"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": "practice"
       },
       "ask": "Which word rhymes with \"sings\" in the poem?",
       "choices": {
@@ -209,22 +624,26 @@
       "then": {
         "do": "show",
         "say": "School answer: sings and wings."
-      }
+      },
+      "scene": "english-poetry-desk"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "title": "Find the rhyme",
+        "kind": "rhyme",
+        "icons": [],
+        "labels": [],
+        "words": [
+          "sky",
+          "by"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Poetry and rhyme"
+        "tag": "Same ending sound",
+        "start": 1,
+        "groups": [],
+        "shuffle": [],
+        "variant": "practice"
       },
       "ask": "Which word rhymes with \"sky\" in the poem?",
       "choices": {
@@ -237,7 +656,8 @@
       "then": {
         "do": "show",
         "say": "School answer: sky and by."
-      }
+      },
+      "scene": "english-poetry-desk"
     }
   ],
   "later": {

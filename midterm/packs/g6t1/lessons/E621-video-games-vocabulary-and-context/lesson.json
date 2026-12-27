@@ -4,7 +4,7 @@
   "title": "Video games vocabulary and context",
   "label": "Paper 2 · Video games vocabulary and context",
   "source": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 21, PDF page 24 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-vocab-world",
+  "scene": "english-g6-vocab-world",
   "paper": 2,
   "steps": [
     {
@@ -24,11 +24,11 @@
       },
       "free": true,
       "next": "Show me",
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "show1",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Addiction",
         "icon": "addiction",
@@ -45,7 +45,7 @@
     },
     {
       "name": "show1b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Aggression",
         "icon": "aggression",
@@ -62,7 +62,7 @@
     },
     {
       "name": "show1b3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Social isolation",
         "icon": "isolation",
@@ -79,7 +79,7 @@
     },
     {
       "name": "show1b4",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Moderation",
         "icon": "moderation",
@@ -96,7 +96,7 @@
     },
     {
       "name": "show1b5",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Problem-solving",
         "icon": "puzzle",
@@ -113,7 +113,7 @@
     },
     {
       "name": "show1b6",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Quick thinking",
         "icon": "quick",
@@ -130,7 +130,7 @@
     },
     {
       "name": "show2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Hand-eye coordination",
         "icon": "coordination",
@@ -147,7 +147,7 @@
     },
     {
       "name": "show2b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Encourage creativity",
         "icon": "creativity",
@@ -164,7 +164,7 @@
     },
     {
       "name": "show3",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "A way to unwind",
         "icon": "unwind",
@@ -181,7 +181,7 @@
     },
     {
       "name": "show3b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Get carried away",
         "icon": "carried",
@@ -198,7 +198,7 @@
     },
     {
       "name": "show4",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "A calm break",
         "icon": "unwind",
@@ -215,7 +215,7 @@
     },
     {
       "name": "show5",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Context clues",
         "icon": "context",
@@ -233,7 +233,7 @@
     },
     {
       "name": "show5b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Find the clue",
         "icon": "context",
@@ -251,7 +251,7 @@
     },
     {
       "name": "show6",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Alex and Sophia",
         "icon": "smile",
@@ -268,7 +268,7 @@
     },
     {
       "name": "show6b2",
-      "scene": "english-vocab-world",
+      "scene": "english-g6-vocab-world",
       "set": {
         "title": "Granted",
         "icon": "smile",
@@ -306,7 +306,7 @@
         "do": "show",
         "say": "Moderation means not too much or too little (booklet definition)."
       },
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     },
     {
       "name": "fresh",
@@ -330,7 +330,7 @@
         "do": "show",
         "say": "The booklet defines get carried away as becoming too involved or excited."
       },
-      "scene": "english-vocab-world"
+      "scene": "english-g6-vocab-world"
     }
   ],
   "later": {
