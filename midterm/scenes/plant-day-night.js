@@ -22,13 +22,13 @@ function stageSvg(set){
  <g id="pgPhoto" opacity="1">
   <path d="M124 108H198" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><polygon points="196,100 212,108 196,116" fill="#facc15"/>
   <path d="M292 108H366" stroke="#34d399" stroke-width="5" stroke-linecap="round"/><polygon points="364,100 380,108 364,116" fill="#34d399"/>
-  <rect x="92" y="88" width="44" height="22" rx="6" fill="#0f172a"/><text x="114" y="103" text-anchor="middle" fill="#fde047" font-family="system-ui,sans-serif" font-size="12" font-weight="800">CO₂</text>
+  <g id="pgPhotoIn" opacity="0"><circle cx="128" cy="108" r="5" fill="#fde047" stroke="#fff" stroke-width="1.2"/><circle cx="292" cy="108" r="5" fill="#34d399" stroke="#fff" stroke-width="1.2"/></g><rect x="92" y="88" width="44" height="22" rx="6" fill="#0f172a"/><text x="114" y="103" text-anchor="middle" fill="#fde047" font-family="system-ui,sans-serif" font-size="12" font-weight="800">CO₂</text>
   <rect x="384" y="88" width="38" height="22" rx="6" fill="#0f172a"/><text x="403" y="103" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="12" font-weight="800">O₂</text>
  </g>
  <g id="pgResp" opacity="1">
   <path d="M124 172H198" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><polygon points="196,165 210,172 196,179" fill="#38bdf8"/>
   <path d="M292 172H366" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/><polygon points="364,165 378,172 364,179" fill="#fb923c"/>
-  <rect x="94" y="180" width="38" height="22" rx="6" fill="#0f172a"/><text x="113" y="195" text-anchor="middle" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="12" font-weight="800">O₂</text>
+  <g id="pgRespIn" opacity="0"><circle cx="128" cy="172" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><circle cx="292" cy="172" r="4.5" fill="#fb923c" stroke="#fff" stroke-width="1.2"/></g><rect x="94" y="180" width="38" height="22" rx="6" fill="#0f172a"/><text x="113" y="195" text-anchor="middle" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="12" font-weight="800">O₂</text>
   <rect x="382" y="180" width="44" height="22" rx="6" fill="#0f172a"/><text x="404" y="195" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="12" font-weight="800">CO₂</text>
  </g>
  <g id="pgBars" opacity="${showBars?1:0}">
@@ -39,31 +39,33 @@ function stageSvg(set){
   <rect id="pgBarCO2" x="502" y="146" width="22" height="52" rx="6" fill="#fb923c"/>
   <text x="473" y="218" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="12" font-weight="800">O₂</text>
   <text x="513" y="218" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="12" font-weight="800">CO₂</text>
- </g>`
+ </g><g id="pgWrong" opacity="0"><circle cx="424" cy="52" r="18" fill="#7f1d1d" stroke="#fecaca" stroke-width="2"/><path d="M415 43L433 61M433 43L415 61" stroke="#fff" stroke-linecap="round" stroke-width="4"/></g>`
 }
 function setBar(el,h){el.setAttribute('y',String(198-h));el.setAttribute('height',String(h))}
 function apply(L,set,k){
  const night=k==='night'||k==='wrongStop'
  L.one('#pgSkyNight').style.opacity=night?1:0
- L.one('#pgPhoto').style.opacity=night?.14:(k==='dayNet'||k==='bagAfter'?1:.88)
- L.one('#pgResp').style.opacity=k==='wrongStop'?.12:1
+ L.one('#pgPhoto').style.opacity=night?0:1
+ L.one('#pgResp').style.opacity=1;L.one('#pgWrong').style.opacity=k.startsWith('wrong')?1:0;L.one('#pgPhotoIn').style.opacity=0;L.one('#pgRespIn').style.opacity=0
  L.one('#pgBag').style.opacity=(set.bag||k==='bagBefore'||k==='bagAfter'||k==='wrongCO2Up')?1:0
  L.one('#pgBars').style.opacity=(set.bars!=='hidden'||k==='bagBefore'||k==='bagAfter'||k==='wrongCO2Up')?1:0
  if(k==='bagAfter'){setBar(L.one('#pgBarO2'),80);setBar(L.one('#pgBarCO2'),28)}
- else if(k==='wrongCO2Up'){setBar(L.one('#pgBarO2'),38);setBar(L.one('#pgBarCO2'),78)}
+ else if(k==='wrongCO2Up'){setBar(L.one('#pgBarO2'),54);setBar(L.one('#pgBarCO2'),50)}
  else if(k==='night'){setBar(L.one('#pgBarO2'),42);setBar(L.one('#pgBarCO2'),68)}
  else{setBar(L.one('#pgBarO2'),54);setBar(L.one('#pgBarCO2'),50)}
  L.show('sky',1)
 }
+function gasMotion(L,id,from,to,cycles=2){const f=(x,o,offset)=>({opacity:o,transform:'translateX('+x+'px)',offset});let frames=[];for(let i=0;i<cycles;i++){const m=(i)/cycles,n=(i+1)/cycles,w=n-m;frames.push(f(0,0,m),f(8,1,m+.12*w),f(61,1,m+.88*w),f(72,0,n-.01*w),f(0,0,n));}return [L.one(id),frames,from,to]}
+function barMotion(L,id,scale,from,to){let f=s=>({transform:'scaleY('+s+')',transformBox:'fill-box',transformOrigin:'center bottom'});return [L.one(id),[f(1),f(scale)],from,to]}
 scene('plant-day-night',{
  set:{bag:false,bars:'shown'},
  things:['sky'],
  draw:(L,set)=>L.full(stageSvg(set))+L.piece('sky',skyBtn,[56,52,96,96],{tap:'Day and night switch',also:'disabled'}),
  states:Object.fromEntries(['day','dayNet','night','bagBefore','bagAfter','wrongStop','wrongCO2Up'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
-  dayFlow:{from:'day',to:'dayNet',ms:2200,play:L=>[[L.one('#pgPhoto'),[{transform:'translateX(-6px)'},{transform:'translateX(6px)',offset:.5},{transform:'translateX(0)'}],0,2200],[L.one('#pgResp'),[{opacity:.7},{opacity:1}],0,2200]]},
-  toNight:{from:'dayNet',to:'night',ms:2400,play:L=>[[L.one('#pgSkyNight'),[{opacity:0},{opacity:1}],0,1600],[L.one('#pgPhoto'),[{opacity:1},{opacity:.14}],0,1600]]},
-  bagSun:{from:'bagBefore',to:'bagAfter',ms:2600,play:L=>[[L.one('#pgPhoto'),[{opacity:.6},{opacity:1}],0,2600]]},
+  dayFlow:{from:'day',to:'dayNet',ms:3200,play:L=>[gasMotion(L,'#pgPhotoIn',0,3100),gasMotion(L,'#pgRespIn',100,3150)]},
+  toNight:{from:'dayNet',to:'night',ms:3400,play:L=>[[L.one('#pgSkyNight'),[{opacity:0},{opacity:1,offset:.47},{opacity:1}],0,3400],[L.one('#pgPhoto'),[{opacity:1},{opacity:0,offset:.35},{opacity:0}],800,3400],gasMotion(L,'#pgRespIn',0,3300)]},
+  bagSun:{from:'bagBefore',to:'bagAfter',ms:3500,play:L=>[gasMotion(L,'#pgPhotoIn',0,3250),gasMotion(L,'#pgRespIn',120,3300),barMotion(L,'#pgBarO2',80/54,300,3500),barMotion(L,'#pgBarCO2',28/50,300,3500)]},
   oopsStop:{from:'day',to:'wrongStop',ms:900,play:()=>[]},
   oopsCO2:{from:'bagBefore',to:'wrongCO2Up',ms:900,play:()=>[]}
  },
