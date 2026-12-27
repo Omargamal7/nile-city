@@ -4,6 +4,14 @@ No live account or service access; all tests exercise isolated offline data.
 from pathlib import Path
 import os,json,time
 from playwright.sync_api import sync_playwright,Error
+from visualgate import VisualAudit
+visual=VisualAudit()
+
+def native_tap(page,expr):
+ e=page.evaluate_handle(expr).as_element()
+ assert e is not None,expr
+ e.tap(timeout=5000)
+ e.dispose()
 
 ROOT=Path(__file__).resolve().parents[2]
 SIZES=[(360,640),(390,664),(800,1280),(1024,768),(1366,768)]
@@ -28,25 +36,31 @@ def health(p,errors,where):
 def play_questions(f,want,wrong=False):
  for n,item in enumerate(want):
   until(f,'club.probe.id==='+json.dumps(item))
+  visual.check(f,f'linked English {item} ready')
   if wrong and n==0:
-   f.evaluate('club.probe.wrong[0].click()')
+   native_tap(f,'club.probe.wrong[0]')
    until(f,'club.probe.said || !!club.probe.right?.length')
-   if not f.evaluate('club.probe.said'):f.evaluate('club.probe.right[0].click()')
-  else:f.evaluate('club.probe.right[0].click()')
+   if not f.evaluate('club.probe.said'):native_tap(f,'club.probe.right[0]')
+  else:native_tap(f,'club.probe.right[0]')
   until(f,'club.probe.said && !!club.probe.next || !!club.probe.over')
-  if f.evaluate('!!club.probe.next'):f.evaluate('club.probe.next.click()')
+  visual.check(f,f'linked English {item} feedback')
+  if f.evaluate('!!club.probe.next'):native_tap(f,'club.probe.next')
  until(f,'!!club.probe.over')
 def lesson_play(p,k,wrong):
  p.evaluate("(k)=>{pairRate=24;lessonStart(k,'again')}",k)
- end=time.monotonic()+40;states=[]
+ end=time.monotonic()+60;states=[];checked=set()
  while time.monotonic()<end:
   at=p.evaluate('(k)=>lessonData(k).at',k)
   if not states or states[-1]!=at:states.append(at)
   if at in ('door','menu'):break
-  if p.evaluate('lessonPath.length'):
-   p.evaluate("""wrong=>{const q=lessonPath[0],w=q.wrong.filter(x=>!x.disabled);(wrong&&w.length&&!q.right.classList.contains('pkLit')?w[0]:q.right).click()}""",wrong)
-  elif p.evaluate("!!document.querySelector('.pair .pkGo')"):
-   p.evaluate("document.querySelector('.pair .pkGo').click()")
+  has_choice=p.evaluate('lessonPath.length>0');has_next=p.evaluate("!!document.querySelector('.pair .pkGo')")
+  if has_choice or has_next:
+   state=(at,has_choice)
+   if state not in checked:
+    visual.check(p,f'English {k} {p.viewport_size} {at} '+('ready' if has_choice else 'feedback'));checked.add(state)
+  if has_choice:
+   native_tap(p,"(()=>{const q=lessonPath[0],w=q.wrong.filter(x=>!x.disabled);return "+str(wrong).lower()+"&&w.length&&!q.right.classList.contains('pkLit')?w[0]:q.right})()")
+  elif has_next:native_tap(p,"document.querySelector('.pair .pkGo')")
   p.wait_for_timeout(45)
  assert at=='door',(k,states)
  assert p.evaluate('(k)=>!!lessonData(k).finished',k),k
@@ -102,7 +116,7 @@ with sync_playwright() as pw:
      until(p,'lessonData('+json.dumps(k)+').at==="menu"')
      assert p.evaluate('([k,j])=>!!lessonData(k).played?.[j]',[k,j])
    p.evaluate("(k)=>lessonStart(k,'day')",k);until(p,'lessonPath.length>0')
-   p.evaluate('lessonPath[0].right.click()')
+   native_tap(p,'lessonPath[0].right')
    assert p.evaluate('(k)=>!!lessonData(k).day.date',k)
    p.evaluate('clearRoom();home()');health(p,errors,k)
    print('PASS',grade,k,'right/wrong lesson, linked game, recall',flush=True)
@@ -120,13 +134,24 @@ with sync_playwright() as pw:
       if f.evaluate('!!club.probe.over'):break
       until(f,'!!club.probe.id && !club.probe.said')
       assert f.evaluate('club.probe.id') in legal,(grade,paper,f.evaluate('club.probe.id'))
-      f.evaluate('club.probe.wrong[0].click()' if i==0 else 'club.probe.right[0].click()')
+      item=f.evaluate('club.probe.id');visual.check(f,f'English {grade} {slug} paper{paper} {w}x{h} {item} ready')
+      native_tap(f,'club.probe.wrong[0]' if i==0 else 'club.probe.right[0]')
       until(f,'club.probe.said || !!club.probe.right?.length')
-      if not f.evaluate('club.probe.said'):f.evaluate('club.probe.right[0].click()')
+      if not f.evaluate('club.probe.said'):native_tap(f,'club.probe.right[0]')
       until(f,'!!club.probe.next || !!club.probe.over')
-      if f.evaluate('!!club.probe.next'):f.evaluate('club.probe.next.click()')
+      visual.check(f,f'English {grade} {slug} paper{paper} {w}x{h} {item} feedback')
+      if f.evaluate('!!club.probe.next'):native_tap(f,'club.probe.next')
      else:raise AssertionError('standalone game never ended')
      health(p,errors,(grade,slug,paper,w,h))
    print('PASS',grade,'both games both papers at',w,h,flush=True)
+  # Lesson typography at the smallest phone and both tablet orientations, not
+  # just the earlier 390px linked-route run. Avoid rerunning linked game banks.
+  for w,h in ((360,640),(800,1280),(1024,768),(1366,768)):
+   p.set_viewport_size({'width':w,'height':h})
+   for k in sorted(data):
+    if os.getenv('ENGLISH_LESSONS') and k not in os.environ['ENGLISH_LESSONS'].split():continue
+    p.evaluate('clearRoom();home()');lesson_play(p,k,False);health(p,errors,(grade,k,w,h))
+   print('PASS English lesson native visual routes',grade,w,h,flush=True)
   print('PASS grade',grade,len(data),'English lessons',len(all_ids),'game questions',flush=True)
  b.close()
+visual.finish()

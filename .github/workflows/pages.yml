@@ -40,11 +40,29 @@ jobs:
       - name: Test Grade 6 lessons, games and profile separation
         timeout-minutes: 20
         run: python3 -u midterm/qa/g6test.py
+      - name: Native Grade 6 touch and rendered typography gate
+        id: native_g6_visual
+        timeout-minutes: 20
+        env:
+          NILE_VISUAL_REPORT: qa-reports/g6-native-visual.json
+        run: |
+          python3 -u midterm/qa/visualgate.py
+          python3 -u midterm/qa/g6touchtest.py
       - name: Test both grades’ A-Level English papers and practice
+        if: success() || steps.native_g6_visual.conclusion == 'failure'
         timeout-minutes: 55
+        env:
+          NILE_VISUAL_REPORT: qa-reports/english-visual.json
         run: |
           python3 -u midterm/qa/english_matrix.py
           python3 -u midterm/qa/englishtest.py
+      - name: Retain rendered typography diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lesson-visual-quality
+          path: qa-reports/*.json
+          if-no-files-found: ignore
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'

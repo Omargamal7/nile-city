@@ -5,6 +5,8 @@ lesson routes. No real account, no network, no sound required.
 from pathlib import Path
 import os,json,time
 from playwright.sync_api import sync_playwright
+from visualgate import VisualAudit
+visual=VisualAudit()
 
 ROOT=Path(__file__).resolve().parents[2]
 PACK=ROOT/'midterm/packs/g6t1'
@@ -51,6 +53,7 @@ with sync_playwright() as pw:
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(w,h,k,at)
     assert not errors,(w,h,k,at,errors)
     where=f'{w}x{h} {k} {at}'
+    visual.check(p,where+' '+('ready' if probe else 'feedback'))
     if probe and probe['scene']:
      assert s.get('do') and not s.get('choices') and at not in started,where
      assert p.evaluate('document.querySelector(".pkStage").dataset.sceneAction')=='ready'
@@ -91,3 +94,4 @@ with sync_playwright() as pw:
    assert not errors,(w,h,k,errors)
   print(f'PASS {w}x{h}: 46 complete lesson routes, native stage={stage_count}, native fallback={fallback_count}, replays={replays}, marked correct={marked}',flush=True)
  b.close()
+visual.finish()
