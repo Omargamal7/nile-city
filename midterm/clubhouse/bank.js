@@ -91,6 +91,19 @@ const clubBank=(()=>{
    tell({event:'put',place:z,id:item});return true
   },
   homeHost(){if(typeof NileHomeHost==='undefined'||typeof NileHomeCatalog==='undefined'||typeof NileHomeLayout==='undefined')return null;return NileHomeHost.create({bank,tell,buy:id=>me.buy(id),catalog:NileHomeCatalog,layout:NileHomeLayout})},
+  // Authenticated Study Hub receipts add only the not-yet-applied cumulative delta.
+  // A separate ledger from lesson/game rewards; guest shelves never receive these grants.
+  studyCredit(r){
+   const p=typeof NileAccount==='object'?NileAccount.getProfile():null
+   if(!p||!r||r.profile!==p.id||r.grade!==p.grade||!Number.isSafeInteger(r.total)||r.total<0||r.total>=1e9||typeof r.proof!=='string'||!(/^[a-f0-9]{64}$/).test(r.proof))return 0
+   const b=bank(),old=b.studyCredits
+   if(old&&(old.profile!==p.id||old.grade!==p.grade||!Number.isSafeInteger(old.total)||old.total<0))return 0
+   const n=r.total-(old?.total||0)
+   if(n<=0||!Number.isSafeInteger(b.coins)||b.coins<0||b.coins+n>=1e9)return 0
+   b.coins+=n;b.studyCredits={profile:r.profile,grade:r.grade,total:r.total,proof:r.proof}
+   tell({event:'study-credit',coins:n})
+   return n
+  },
   dress(slot,id){const b=bank();if(id&&!b.own[id])return false;if(id)b.wear[slot]=id;else delete b.wear[slot];tell({event:'wear',slot,id});return true}
  }
  return me
