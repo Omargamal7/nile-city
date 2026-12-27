@@ -52,7 +52,7 @@
         "variant": ""
       },
       "do": "first",
-      "say": "Sort the data before finding median (middle; average middle two if even). For the five-number summary: minimum, lower quartile Q1 (median of lower half), median Q2, upper quartile Q3 (median of upper half), maximum. For odd-sized sets exclude the overall median from each half: CW pp162–163 explicitly demonstrates this with 17 data points and Q1=2.5, Q2=5, Q3=7.5. Box extends Q1 to Q3, middle line Q2, whiskers to min/max as in the school's elementary diagrams. Do not teach alternate outlier-whisker convention without instruction."
+      "say": "Sort the data before finding the median: take the middle value, or average the middle two if there is an even number of values. For the five-number summary: minimum, lower quartile Q1 (median of lower half), median Q2, upper quartile Q3 (median of upper half), maximum. For an odd number of observations, exclude the overall median from each half. In this example with 17 data points, Q1=2.5, Q2=5, Q3=7.5. The box extends from Q1 to Q3, the middle line marks Q2, and the whiskers reach the minimum and maximum."
     },
     {
       "name": "show2",
@@ -121,7 +121,7 @@
         "kind": 1,
         "variant": "summary"
       },
-      "ask": "For summary (1,3,5,9,12), upper quartile?",
+      "ask": "The five-number summary is (1,3,5,9,12). What is the upper quartile?",
       "choices": {
         "a": "3",
         "b": "5",
@@ -137,21 +137,21 @@
     }
   ],
   "later": {
-    "ask": "For 1,3,5,7,9,11,13,15, Q1=?",
+    "ask": "After sorting nine observations, the values are 2,4,4,6,8,10,12,14,16. Using the school's rule of excluding the overall median from the halves, what is Q3?",
     "answer": [
       [
-        "4",
-        "Lower half is 1,3,5,7; Q1=(3+5)÷2=4."
+        "13",
+        "The overall median is 8. Exclude it; the upper half is 10,12,14,16. Q3=(12+14)÷2=13."
       ]
     ],
-    "source": "M622; HW pp49–54; CW p162,169; M pp58–60 Q2.3–5.",
+    "source": "M622; HW pp49–54; CW p162,169; M pp58–60 Q2.3–5. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "4",
-      "b": "5",
-      "c": "6",
+      "a": "12",
+      "b": "13",
+      "c": "14",
       "d": "8"
     },
-    "right": "a"
+    "right": "b"
   },
   "games": [
     {

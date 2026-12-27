@@ -42,7 +42,7 @@
         "variant": ""
       },
       "do": "first",
-      "say": "An inequality can have many solutions. < excludes the boundary and points to smaller values; ≤ includes the boundary. > and ≥ work to the right. If the domain is integers Z, mark only integer dots; if it is natural numbers N, negative values are excluded and zero is included by the school convention (CW p29). For all rational values, a ray with open or closed boundary is appropriate. When multiplying or dividing by a negative number, reverse the inequality sign; avoid that extension if not needed in the first example."
+      "say": "An inequality can have many solutions. < excludes the boundary and points to smaller values; ≤ includes the boundary. > and ≥ work to the right. If the allowed numbers are integers Z, mark only integer dots. If they are natural numbers N, exclude negative values and include zero. For a rational-number domain, use a ray with an open or closed boundary to show the allowed side. When multiplying or dividing by a negative number, reverse the inequality sign."
     },
     {
       "name": "show2",
@@ -119,21 +119,21 @@
     }
   ],
   "later": {
-    "ask": "Solve 2x≥10.",
+    "ask": "Three equal crates must weigh at least 18 kg altogether. If each weighs x kg, which condition must x satisfy?",
     "answer": [
       [
-        "x≥5",
-        "Divide both sides by positive 2; x≥5. Five is included."
+        "x≥6",
+        "At least 18 means 3x≥18. Divide both sides by positive 3 to get x≥6; exactly 6 is included."
       ]
     ],
-    "source": "M616; HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5.",
+    "source": "M616; HW pp30–33,74–75; CW p101; NOV p2 Q6–7; M p38 A Q2.5. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "x≥5",
-      "b": "x≤5",
-      "c": "x>20",
-      "d": "x<5"
+      "a": "x≤6",
+      "b": "x>18",
+      "c": "x≥6",
+      "d": "x<6"
     },
-    "right": "a"
+    "right": "c"
   },
   "games": [
     {

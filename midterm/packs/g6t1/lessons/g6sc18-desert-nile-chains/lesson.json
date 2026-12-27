@@ -97,15 +97,20 @@
   }
  ],
  "later": {
-  "ask": "Which organism is a primary consumer in the binder's desert example?",
-  "say": "Which organism is a primary consumer in the binder's desert example?",
+  "ask": "Imagine this dry-land food chain: a green shrub, a plant-eating beetle and a beetle-eating lizard. Which organism is the primary consumer?",
+  "say": "Imagine this dry-land food chain: a green shrub, a plant-eating beetle and a beetle-eating lizard. Which organism is the primary consumer?",
   "choices": {
-   "a": "Grasshopper",
-   "b": "Shrub",
-   "c": "Grass"
+   "a": "The shrub",
+   "b": "The lizard",
+   "c": "The beetle"
   },
-  "right": "a",
-  "answer": [["Grasshopper", "Desert primary consumer"]],
-  "source": "Grade 6 Science School Binder (B02), Lesson 8-1, pp. 53–56, exercises 114–115"
+  "right": "c",
+  "answer": [
+   [
+    "The beetle",
+    "The beetle eats the producer (green shrub), so it is the primary consumer; the lizard is a secondary consumer."
+   ]
+  ],
+  "source": "Grade 6 Science School Binder (B02), Lesson 8-1, pp. 53–56, exercises 114–115 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }

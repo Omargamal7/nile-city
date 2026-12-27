@@ -152,22 +152,22 @@
     }
   ],
   "later": {
-    "ask": "Which statement is true?",
+    "ask": "A player wants to build 60 using only prime factors. Which expression is its prime factorisation?",
     "answer": [
       [
-        "2 is the only even prime",
-        "Every other even number is divisible by 2 and itself; 2 alone is even and prime."
+        "2×2×3×5",
+        "2, 2, 3 and 5 are all prime, and 2×2×3×5=60. Four is not prime."
       ]
     ],
-    "source": "Our own question based on HW pp3–4,7,9; CW pp7–8; OCT p1 Q4–5; M p2 A Q2.1.",
+    "source": "Our own question based on HW pp3–4,7,9; CW pp7–8; OCT p1 Q4–5; M p2 A Q2.1. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "1 is prime",
-      "o1": "2 is composite",
-      "o2": "all odd numbers are prime",
-      "o3": "2 is the only even prime"
+      "a": "2×2×3×5",
+      "b": "4×3×5",
+      "c": "2×3×5",
+      "d": "2×2×3×3"
     },
-    "right": "o3",
-    "say": "Which statement is true?"
+    "right": "a",
+    "say": "A player wants to build 60 using only prime factors. Which expression is its prime factorisation?"
   },
   "games": [
     {
