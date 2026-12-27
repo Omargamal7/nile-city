@@ -48,7 +48,11 @@ function pathView(){
   <rect x="394" y="210" width="108" height="44" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
   <text x="448" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">Rectum → Anus</text>
 
-  <circle id="${P}bolus" cx="97" cy="94" r="10" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+  <g id="${P}bolus" transform="translate(97 94)">
+   <circle r="10" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+   <circle cx="-2" cy="-3" r="3" fill="#ffedd5"/>
+  </g>
+  <path id="${P}food-track" d="M97 94 H434 V162 H281 V232 H448" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="8 6" opacity=".45"/>
   <text id="${P}path-note" x="113" y="238" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Start: Mouth</text>
  </g>`;
 }
@@ -74,7 +78,7 @@ function salivaView(){
    <text id="${P}tag-saliva" x="74" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Before iodine</text>
   </g>
 
-  <text id="${P}saliva-msg" x="280" y="264" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Iodine turns blue-black if starch remains</text>
+  <g id="${P}dropper-a" opacity="0"><path d="M149 85 L149 126" stroke="#475569" stroke-width="7" stroke-linecap="round"/><ellipse cx="149" cy="81" rx="9" ry="12" fill="#b45309"/><path d="M386 85 L386 126" stroke="#475569" stroke-width="7" stroke-linecap="round"/><ellipse cx="386" cy="81" rx="9" ry="12" fill="#b45309"/></g><g id="${P}iodine-drops" style="opacity:0"><path d="M162 115 q-6 8 0 11 q6 -3 0 -11" fill="#b45309"/><path d="M398 115 q-6 8 0 11 q6 -3 0 -11" fill="#b45309"/></g><text id="${P}saliva-msg" x="280" y="264" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Virtual iodine test</text>
  </g>`;
 }
 
@@ -86,11 +90,16 @@ function villiView(){
   <g transform="translate(46,68)">
    <rect width="214" height="168" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
    <text x="107" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#713f12">Folded Villi Surface</text>
-   <path d="M18 128 Q32 62 46 128 Q60 62 74 128 Q88 62 102 128 Q116 62 130 128 Q144 62 158 128 Q172 62 186 128" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+   <path d="M15 127 Q32 51 49 127 Q66 51 83 127 Q100 51 117 127 Q134 51 151 127 Q168 51 185 127 L185 132 H15 Z" fill="#fde68a" stroke="#ca8a04" stroke-width="3"/>
+   <path d="M16 131 H189" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
+   <path d="M30 130 Q20 88 32 85 Q44 88 35 130 M65 130 Q55 88 66 85 Q78 88 70 130 M99 130 Q89 88 100 85 Q111 88 104 130 M134 130 Q124 88 134 85 Q147 88 139 130 M168 130 Q158 88 169 85 Q180 88 173 130" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+   ${[32,66,100,134,169].map((x,i)=>`<circle id="${P}nutrient-${i}" cx="${x}" cy="61" r="5" fill="#16a34a" stroke="#14532d" stroke-width="1.3" style="transform-box:fill-box;transform-origin:center"/>`).join('')}
+   <text x="107" y="43" text-anchor="middle" font-size="12" fill="#166534" font-weight="800">Nutrients</text>
+   <text x="107" y="147" text-anchor="middle" font-size="11" fill="#991b1b" font-weight="800">Blood vessel</text>
    <circle cx="46" cy="112" r="4" fill="#dc2626"/>
    <circle cx="102" cy="112" r="4" fill="#dc2626"/>
    <circle cx="158" cy="112" r="4" fill="#dc2626"/>
-   <text x="107" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">Huge surface area + blood</text>
+   
   </g>
 
   <g transform="translate(292,68)">
@@ -98,13 +107,13 @@ function villiView(){
    <text x="111" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Liver &amp; Bile</text>
    <path d="M36 96 C36 60 112 52 178 72 C194 92 174 122 110 120 C68 120 36 114 36 96 Z" fill="url(#${P}liver)"/>
    <text x="110" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Liver</text>
-   <circle cx="62" cy="138" r="7" fill="#84cc16"/>
-   <circle cx="80" cy="142" r="5" fill="#84cc16"/>
-   <circle cx="96" cy="136" r="6" fill="#84cc16"/>
-   <text x="150" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#4d7c0f">Bile splits fat drops</text>
+   <circle id="${P}fat-large" cx="47" cy="141" r="13" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+   <g id="${P}fat-small" opacity="0">${[[47,133],[37,142],[56,145],[48,153]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>`).join('')}</g>
+   <g id="${P}bile-drop" opacity="0"><circle cx="70" cy="124" r="5" fill="#84cc16" stroke="#4d7c0f" stroke-width="1.3"/></g>
+   <text x="145" y="141" text-anchor="middle" font-size="11" font-weight="800" fill="#4d7c0f">Bile + fat</text>
   </g>
 
-  <text id="${P}villi-note" x="280" y="260" text-anchor="middle" font-size="11" font-weight="800" fill="#7c2d12">Small nutrients cross villi into blood</text>
+  <text id="${P}villi-note" x="280" y="260" text-anchor="middle" font-size="11" font-weight="800" fill="#7c2d12">Nutrients and bile</text>
  </g>`;
 }
 
@@ -125,7 +134,7 @@ function showMode(name){
 }
 function moveBolus(cx,cy,note){
  const b=document.getElementById(P+'bolus'),n=document.getElementById(P+'path-note');
- if(b){b.setAttribute('cx',String(cx));b.setAttribute('cy',String(cy));}
+ if(b){b.setAttribute('transform',`translate(${cx} ${cy})`);}
  if(n)n.textContent=note;
 }
 
@@ -135,12 +144,43 @@ const states={
  path_stomach:()=>{showMode('path');moveBolus(434,94,'Stomach (upper-left)');},
  path_small:()=>{showMode('path');moveBolus(281,164,'Small intestine: absorb');},
  path_large:()=>{showMode('path');moveBolus(281,232,'Large intestine: water');},
- saliva_ready:()=>{showMode('saliva');const w=document.getElementById(P+'tube-water'),s=document.getElementById(P+'tube-saliva'),tw=document.getElementById(P+'tag-water'),ts=document.getElementById(P+'tag-saliva');if(w)w.setAttribute('fill','#fde68a');if(s)s.setAttribute('fill','#fde68a');if(tw)tw.textContent='Before iodine';if(ts)ts.textContent='Before iodine';},
- saliva_iodine:()=>{showMode('saliva');const w=document.getElementById(P+'tube-water'),s=document.getElementById(P+'tube-saliva'),tw=document.getElementById(P+'tag-water'),ts=document.getElementById(P+'tag-saliva');if(w)w.setAttribute('fill','#1e1b4b');if(s)s.setAttribute('fill','#d97706');if(tw)tw.textContent='Blue-black (starch)';if(ts)ts.textContent='Yellow-brown (broken down)';},
- villi_show:()=>{showMode('villi');}
+ saliva_ready:()=>{showMode('saliva');const w=document.getElementById(P+'tube-water'),s=document.getElementById(P+'tube-saliva'),tw=document.getElementById(P+'tag-water'),ts=document.getElementById(P+'tag-saliva');if(w)w.setAttribute('fill','#fde68a');if(s)s.setAttribute('fill','#fde68a');if(tw)tw.textContent='Before iodine';if(ts)ts.textContent='Before iodine';const m=document.getElementById(P+'saliva-msg');if(m)m.textContent='Virtual iodine test';setDrops(false);},
+ saliva_iodine:()=>{showMode('saliva');const w=document.getElementById(P+'tube-water'),s=document.getElementById(P+'tube-saliva'),tw=document.getElementById(P+'tag-water'),ts=document.getElementById(P+'tag-saliva');if(w)w.setAttribute('fill','#1e1b4b');if(s)s.setAttribute('fill','#d97706');if(tw)tw.textContent='Blue-black (starch)';if(ts)ts.textContent='Yellow-brown (less starch)';const m=document.getElementById(P+'saliva-msg');if(m)m.textContent='Blue-black: starch remains';setDrops(false);},
+ villi_ready:()=>{showMode('villi');setVilli(false);},
+ villi_show:()=>{showMode('villi');setVilli(true);}
 };
 
-const mv=(from,to,ms=1300)=>({from,to,ms,play:()=>[],cues:()=>[[Math.round(ms*0.5),()=>states[to]?.()]]});
+const el=id=>document.querySelector('.S-g6sc-gut-journey #'+P+id);
+function setDrops(on){for(const id of ['dropper-a','iodine-drops']){const e=el(id);if(e)e.style.opacity=on?'1':'0';}}
+function setVilli(on){
+ for(let i=0;i<5;i++){const n=el('nutrient-'+i);if(n){n.style.transform=on?'translateY(69px)':'translateY(0px)';}}
+ const l=el('fat-large'),s=el('fat-small'),b=el('bile-drop');if(l)l.style.opacity=on?'0':'1';if(s)s.style.opacity=on?'1':'0';if(b)b.style.opacity=on?'1':'0';
+}
+const tween=(id,frames,start,end)=>[el(id),frames,start,end];
+const shift=(x=0,y=0)=>({transform:'translate('+x+'px,'+y+'px)'});
+const bolusPos={path_guess:[97,94],path_oesophagus:[261,94],path_stomach:[434,94],path_small:[281,164],path_large:[281,232]};
+function motion(from,to,ms){
+ let a=[];
+ if(bolusPos[from]&&bolusPos[to]){
+  const [x,y]=bolusPos[from],[u,v]=bolusPos[to];
+  // WAAPI CSS transform supersedes the SVG transform attribute. Use absolute coordinates.
+  let frames=[shift(x,y),shift(u,v)];
+  if(to==='path_small')frames=[shift(x,y),{...shift(434,94),offset:.32},{...shift(434,162),offset:.58},shift(u,v)];
+  a.push(tween('bolus',frames,0,ms*.9));
+ }else if(to==='saliva_iodine'){
+  a.push(tween('dropper-a',[{opacity:0},{opacity:1,offset:.16},{opacity:1,offset:.5},{opacity:0}],0,ms*.74));
+  a.push(tween('iodine-drops',[{opacity:0,transform:'translateY(0px)'},{opacity:1,offset:.12,transform:'translateY(0px)'},{opacity:1,offset:.75,transform:'translateY(60px)'},{opacity:0,transform:'translateY(60px)'}],ms*.2,ms*.63));
+  a.push(tween('tube-water',[{fill:'#fde68a'},{fill:'#1e1b4b'}],ms*.55,ms*.88));
+  a.push(tween('tube-saliva',[{fill:'#fde68a'},{fill:'#d97706'}],ms*.55,ms*.88));
+ }else if(to==='villi_show'){
+  for(let i=0;i<5;i++)a.push(tween('nutrient-'+i,[shift(),{...shift(0,30),offset:.4},shift(0,69)],i*130,ms*.53+i*130));
+  a.push(tween('bile-drop',[{opacity:0,transform:'translateY(-35px)'},{opacity:1,transform:'translateY(0px)'}],ms*.46,ms*.69));
+  a.push(tween('fat-large',[{opacity:1},{opacity:0}],ms*.65,ms*.84));
+  a.push(tween('fat-small',[{opacity:0},{opacity:1}],ms*.68,ms*.91));
+ }
+ return a.filter(x=>x[0]);
+}
+const mv=(from,to,ms=1800)=>({from,to,ms,play:()=>motion(from,to,ms)});
 
 scene('g6sc-gut-journey',{
  set:{mode:'path'},
@@ -151,12 +191,12 @@ scene('g6sc-gut-journey',{
   `<div class="pkPiece" id="villus" style="left:155px;top:150px;width:180px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Villi surface" data-tap="villus"></div>`,
  states,
  moves:{
-  swallow_food:mv('path_guess','path_oesophagus',1200),
+  swallow_food:mv('path_guess','path_oesophagus',2100),
   to_stomach:mv('path_oesophagus','path_stomach',1200),
-  to_small_int:mv('path_stomach','path_small',1200),
-  to_large_int:mv('path_small','path_large',1200),
-  add_iodine_both:mv('saliva_ready','saliva_iodine',1400),
-  compare_villi:mv('villi_show','villi_show',1000)
+  to_small_int:mv('path_oesophagus','path_small',2600),
+  to_large_int:mv('path_small','path_large',1900),
+  add_iodine_both:mv('saliva_ready','saliva_iodine',3000),
+  compare_villi:mv('villi_ready','villi_show',3800)
  },
  cover:set=>build(set)
 });
