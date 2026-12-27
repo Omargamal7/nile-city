@@ -124,3 +124,6 @@
  .house .hSpot:active svg{scale:.92}
  .house .hSpot svg{transition:scale .12s}
 }
+
+/* My Home entry is only rendered when the new engine and art bundle are ready. */
+.hMyHomeEntry{width:100%;margin:.7rem 0;background:#24464a;color:#fff4da}.hMyHomeEntry strong{font-size:1.25rem}

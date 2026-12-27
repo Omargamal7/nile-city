@@ -1,0 +1,2 @@
+# Vendored Three.js
+Original pinned npm source three@0.178.0, three/build/three.cjs, MIT (THREE-LICENSE.txt). Bundled as classic-script global NileHomeThree using esbuild@0.25.5 with --format=iife --global-name=NileHomeThree --platform=browser --minify --legal-comments=inline. Output SHA256 917a4d00925ecd40dcb38cdc0686b501fe297c721cc6cc2f7eba998c498c1fa0. No external runtime dependency. Revision 178 and WebGLRenderer/Group exports verified. Do not duplicate this library in engine/art modules.

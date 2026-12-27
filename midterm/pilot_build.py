@@ -70,8 +70,25 @@ def scene_lesson(p):
   o['later']['say']=key('Later',o['later'].get('say',o['later']['ask']))
   o['later']['answer']=[{'text':t,'part':part,'key':key('Later'+'ABCDEF'[n],t)} for n,(t,part) in enumerate(o['later']['answer'])]
  return "sceneLesson({id:'"+i+"',..."+text(o)+'})',lines
+def home_ready():
+ h=r/'clubhouse'/'home'
+ return all((h/f).is_file() for f in ('vendor/three.min.js','catalog/items.js','catalog/layout.js','adapter/host.js','engine/index.js','art/index.js','ui/index.js','ui/home.css'))
+def home_sources():
+ if not home_ready():return []
+ h=r/'clubhouse'/'home'
+ # Engine and art expose private global namespaces via their self-contained index.js.
+ # Additional dependencies must be listed explicitly in package files.json, in order.
+ def package(name):
+  d=h/name
+  manifest=d/'files.json'
+  files=json.loads(manifest.read_text()) if manifest.exists() else ['index.js']
+  assert isinstance(files,list) and files and 'index.js' in files and len(set(files))==len(files),name
+  for f in files:assert isinstance(f,str) and f.endswith('.js') and not f.startswith('/') and '..' not in Path(f).parts and (d/f).is_file(),(name,f)
+  return [(d/f).read_text() for f in files]
+ return ['/*\n'+(h/'vendor/THREE-LICENSE.txt').read_text()+'\n*/']+[(h/f).read_text() for f in ('vendor/three.min.js','catalog/items.js','catalog/layout.js','adapter/host.js')]+package('engine')+package('art')+[(h/'ui/index.js').read_text()]
 def lesson_css():
  out=(r/'rule.css').read_text()+((r/'clubhouse'/'house.css').read_text() if (r/'clubhouse'/'house.css').exists() else '')
+ if home_ready():out+='\n'+(r/'clubhouse'/'home'/'ui'/'home.css').read_text()
  for p in lesson_folders():
   if (p/'lesson.js').exists() and (p/'lesson.css').exists():
    css=(p/'lesson.css').read_text();mine='.L-'+lesson_id(p)
@@ -110,6 +127,7 @@ def pilot_sources(audio,small=False):
  for n,w in waiting().items():print('waits for the scene',n+':','; '.join(k+' '+', '.join(v) for k,v in w.items() if v))
  # The clubhouse: things and missions are data, the rest is drawn by houseArt.js, garden.js and house.js.
  js.insert(0,'const clubThings='+json.dumps(json.loads((r/'clubhouse'/'things.json').read_text()),ensure_ascii=False)+',clubMissions='+json.dumps(missions(c),ensure_ascii=False)+';')
+ js+=home_sources()
  js+=[(r/'clubhouse'/f).read_text() for f in ('houseArt.js','garden.js','house.js') if (r/'clubhouse'/f).exists()]
  silent=[]
  for p in lesson_folders():

@@ -12,7 +12,7 @@ const clubBank=(()=>{
   return b
  }
  const tell=what=>{saveClub();for(const f of listeners)f(what)}
- const things=()=>typeof clubThings==='undefined'?[]:clubThings
+ const things=()=>[...(typeof clubThings==='undefined'?[]:clubThings),...(typeof NileHomeCatalog==='undefined'?[]:Object.values(NileHomeCatalog).map(t=>({id:t.id,name:t.label,kind:'home',room:'home',price:t.price}))) ]
  const missions=()=>typeof clubMissions==='undefined'?[]:clubMissions
  const fits=(m,game)=>m.game==='*'||[].concat(m.game).includes(game)
  // How far a mission is. A daily one starts again every day; the others keep their count.
@@ -86,6 +86,7 @@ const clubBank=(()=>{
    b.put[z]=item
    tell({event:'put',place:z,id:item});return true
   },
+  homeHost(){if(typeof NileHomeHost==='undefined'||typeof NileHomeCatalog==='undefined'||typeof NileHomeLayout==='undefined')return null;return NileHomeHost.create({bank,tell,buy:id=>me.buy(id),catalog:NileHomeCatalog,layout:NileHomeLayout})},
   dress(slot,id){const b=bank();if(id&&!b.own[id])return false;if(id)b.wear[slot]=id;else delete b.wear[slot];tell({event:'wear',slot,id});return true}
  }
  return me

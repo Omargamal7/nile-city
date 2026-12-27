@@ -1,0 +1,26 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path');
+const root=path.resolve(__dirname,'../..');
+const initial={house:{coins:150,own:{'locker-bench':1},put:{'pitch:1':'locker-bench'},wear:{kit:'red-kit'},q:{test:{right:'2026-12-26'}},m:{},day:{}},other:{kept:true}};
+let saved=JSON.parse(JSON.stringify(initial)),writes=0;
+const ctx=vm.createContext({window:null,shelf:()=>saved,saveClub:()=>writes++,today:()=>'2026-12-27',openPack:{first:true},clubThings:[],clubMissions:[],console});ctx.window=ctx;
+for(const f of ['home/catalog/items.js','home/catalog/layout.js','home/adapter/host.js','bank.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx);
+const host=vm.runInContext('clubBank.homeHost()',ctx);
+let snap=host.snapshot();assert.equal(snap.coins,150);assert.equal(snap.state.items.length,6);assert.equal(saved.house.put['pitch:1'],'locker-bench');assert.equal(saved.house.own['locker-bench'],1);assert.equal(writes,1);host.snapshot();assert.equal(writes,1);
+assert.equal(host.buy('home-chair'),true);assert.equal(host.snapshot().coins,115);assert.equal(host.snapshot().available['home-chair'],1);
+let s=host.snapshot().state;s.serial++;s.items.push({instanceId:'h7',typeId:'home-chair',x:-1.5,z:1,r:0});assert.equal(host.commit('place',s).ok,true);assert.equal(saved.house.put['home:h7'],'home-chair');assert.equal(host.snapshot().available['home-chair'],0);
+let dup=host.snapshot().state;dup.serial++;dup.items.push({instanceId:'h8',typeId:'home-chair',x:-1.5,z:2.4,r:0});assert.equal(host.commit('place',dup).ok,false);assert.equal(host.snapshot().coins,115);
+let move=host.snapshot().state;move.items.find(x=>x.instanceId==='h7').z=2.4;move.items.find(x=>x.instanceId==='h7').r=1;assert.equal(host.commit('move',move).ok,true);let blocked=host.snapshot().state;blocked.items.find(x=>x.instanceId==='h7').x=-4;blocked.items.find(x=>x.instanceId==='h7').z=-3;assert.equal(host.commit('move',blocked).ok,false);
+let st=host.snapshot().state;st.items=st.items.filter(x=>x.instanceId!=='h7');assert.equal(host.commit('store',st).ok,true);assert.equal(host.snapshot().available['home-chair'],1);assert.equal(saved.house.own['home-chair'],1);
+let again=host.snapshot().state;again.serial++;again.items.push({instanceId:'h8',typeId:'home-chair',x:-1.5,z:2.4,r:1});assert.equal(host.commit('place',again).ok,true);assert.equal(host.snapshot().coins,115);assert.equal(saved.house.put['home:h8'],'home-chair');
+let bad=host.snapshot().state;bad.items.find(x=>x.instanceId==='h8').typeId='home-sofa';assert.equal(host.commit('move',bad).ok,false);let fake=host.snapshot().state;fake.serial++;fake.items.push({instanceId:'explode:bad',typeId:'home-chair',x:0,z:0,r:0});assert.equal(host.commit('place',fake).ok,false);
+const json=JSON.stringify(saved);saved=JSON.parse(json);const reopened=vm.runInContext('clubBank.homeHost()',ctx).snapshot();assert.equal(reopened.coins,115);assert.equal(reopened.state.items.find(x=>x.instanceId==='h8').r,1);assert.equal(saved.house.wear.kit,'red-kit');assert.equal(saved.house.q.test.right,'2026-12-26');assert.equal(saved.other.kept,true);
+console.log('PASS starter preserves legacy, one-time purchase, single debit, placement/rotation/store/re-place, ownership/overlap rejection, reload and unrelated state.');
+// Actual NC2 read validator: accepts valid modern and previous backup, rejects orphan links,
+// malformed layout and over-owned duplicates before writing storage.
+ctx.pilotSmall=true;ctx.player=0;
+vm.runInContext(fs.readFileSync(path.join(root,'../saveCode.js'),'utf8'),ctx);
+ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;assert(vm.runInContext('saveSound(candidate)',ctx));
+ctx.candidate.house.homeV1.items[0].x=123;assert.equal(vm.runInContext('saveSound(candidate)',ctx),false);
+ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;delete ctx.candidate.house.put['home:h8'];assert.equal(vm.runInContext('saveSound(candidate)',ctx),false);
+ctx.candidate=JSON.parse(JSON.stringify(initial));delete ctx.candidate.other;assert(vm.runInContext('saveSound(candidate)',ctx));
+console.log('PASS actual NC2 validation preserves compatibility and rejects damaged home state.');
