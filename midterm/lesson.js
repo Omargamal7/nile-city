@@ -136,9 +136,13 @@ function lessonPaper(o,n,q){
 }
 function lessonMenu(o){
  const L=o.L,d=L.data,page=!pilotSmall&&!!revBank[o.page]
+ // Source-verified Arabic practice pages are optional. Keep the established page
+ // link when no list exists, and expose each listed valid page once in the full build.
+ const pages=!pilotSmall&&o.subject==='ar'&&Array.isArray(o.practicePages)?[...new Set([o.page,...o.practicePages])].filter(k=>typeof k==='string'&&/^ar\d+$/.test(k)&&revBank[k]?.items?.length):[]
+ const examLinks=pages.length?pages.map((k,i)=>['Practice exam page '+k.slice(2),`midLesson('${k}');beginPlay(0)`,i?'pill':'pill primary']):page?[['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary']]:[]
  pairScreen(0,`<div class="pkStage pkLow"><div class="pkPiece pkBack">${o.cover()}</div></div>`,`<h2>${o.menu||o.title}</h2>
  <p>${lessonDue(o.id)?'Your new challenge is ready.':d.day?.date?'You did the challenge. Say it to someone at home.':o.later?'A new challenge comes on another day.':''}</p>
- <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],page&&['Open exam page '+o.page.slice(2),`midLesson('${o.page}')`,'pill primary'],...lessonGames(o).map((g,i)=>[clubNames[g.game],`lessonGame('${o.id}',${i})`,'pill']),o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')
+ <div class="pkMenu">${[lessonDue(o.id)&&['New challenge',`lessonStart('${o.id}','day')`,'pill primary'],...examLinks,...lessonGames(o).map((g,i)=>[clubNames[g.game],`lessonGame('${o.id}',${i})`,'pill']),o.school?.length&&['School question again',`lessonStart('${o.id}','q1')`,'pill'],['Play the lesson again',`lessonStart('${o.id}','again')`,'pill']].filter(Boolean).map(([l,c,s])=>revBtn(l,c,s)).join('')}</div><p class="pkSay" hidden></p>`,'pkPaper')
  pairBeat=null
 }
 
