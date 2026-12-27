@@ -41,6 +41,10 @@
    </div>
   </div>`
  }
+ let myHomeMounted=null
+ const myHomeReady=()=>typeof NileHomeUI!=='undefined'&&typeof NileHomeEngine!=='undefined'&&typeof NileHomeArt!=='undefined'&&typeof NileHomeThree!=='undefined'&&typeof NileHomeHost!=='undefined'
+ const renderMyHome=()=>'<section class="house"><div id="hMyHomeMount"></div></section>'
+ const myHomeEntry=()=>myHomeReady()?'<button type="button" class="hCardBtn hMyHomeEntry" data-go="myhome"><strong>🏡 My Home</strong><span>Walk, furnish and relax in your own home</span></button>':''
  const renderHome=()=>{
   const ms=missions(),ready=ms.filter(m=>m.ready)
   const roomCounts={pitch:countRoom('pitch'),museum:countRoom('museum'),cafe:countRoom('cafe'),clinic:countRoom('clinic')}
@@ -48,6 +52,7 @@
   const nextM=ms.filter(m=>!m.got).sort((a,b)=>(b.ready-a.ready)||((b.at/b.n)-(a.at/a.n)))[0]
   return `<section class="house hHome">${header('home')}
    <div class="hHeroWrap">${houseClubhouseScene({wear,style:design(),readyCount:ready.length,gardenCount:countGarden(),roomCounts})}</div>
+   ${myHomeEntry()}
    <div class="hRoomRow">
     ${Object.entries(ROOM_INFO).map(([id,r])=>`<button type="button" class="hRoomBtn" style="--rc:${r.color}" onclick="houseOpen('${id}')"><strong>${r.short}</strong><span>${roomCounts[id]} / 12</span></button>`).join('')}
    </div>
@@ -258,18 +263,33 @@
  }
 
  window.houseOpen=(view='home',keepTools=false)=>{
+  if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
+  if(view==='myhome'&&!myHomeReady())view='home'
   if(curView==='garden'&&view!=='garden')houseGarden.destroy()
   // The same screen drawn again stays where he was, down the page and along the rows of buttons.
   const same=view===curView&&document.querySelector('.house'),top=same?scrollY:0,along=same?[...document.querySelectorAll('.house .hFilter,.house .hTrayItems')].map(e=>e.scrollLeft):[]
   if(view!==curView&&!keepTools)resetTools()
   curView=view
-  const html=view==='missions'?renderMissions()
+  const html=view==='myhome'?renderMyHome()
+   :view==='missions'?renderMissions()
    :view==='garden'?renderGarden()
    :view==='shop'?renderShop()
    :view==='outfit'?renderOutfit()
    :ROOM_INFO[view]?renderRoom(view)
    :renderHome()
   revMain('house',html)
+  if(view==='myhome'){
+   const place=document.getElementById('hMyHomeMount')
+   try{
+    if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL2 unavailable')
+    myHomeMounted=NileHomeUI.mount(place,{THREE:NileHomeThree,layout:NileHomeLayout,catalog:NileHomeCatalog,art:NileHomeArt,engine:NileHomeEngine,host:clubBank.homeHost(),onBack:()=>houseOpen('home')})
+   }catch(e){
+    if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
+    place.textContent='My Home could not open on this device. Your clubhouse and progress are still available.'
+    const b=document.createElement('button');b.type='button';b.className='hBtn';b.textContent='Return to clubhouse';b.onclick=()=>houseOpen('home');place.append(b)
+   }
+   return
+  }
   if(same){document.querySelectorAll('.house .hFilter,.house .hTrayItems').forEach((e,i)=>{e.scrollLeft=along[i]||0});if(view!=='garden')scrollTo(0,top)}
   // Bind clickable doors inside clubhouse SVG
   document.querySelectorAll('.house [data-go]').forEach(el=>{

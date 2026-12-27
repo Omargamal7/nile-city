@@ -95,7 +95,8 @@
   const ku=e=>{if(!supported.includes(e.key.toLowerCase()))return;keys.delete(e.key.toLowerCase());keyMove()};
   const hidden=()=>{if(document.hidden)stopJoy()};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);window.addEventListener('blur',stopJoy);document.addEventListener('visibilitychange',hidden);
   const ro=new ResizeObserver(()=>controller.resize());ro.observe(stage);
-  function dispose(){if(disposed)return;disposed=true;stopJoy();ro.disconnect();window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);window.removeEventListener('blur',stopJoy);document.removeEventListener('visibilitychange',hidden);controller.dispose();root.remove()}
+  const mo=new MutationObserver(()=>{if(!root.isConnected)dispose()});mo.observe(document.body,{childList:true,subtree:true});
+  function dispose(){if(disposed)return;disposed=true;stopJoy();ro.disconnect();mo.disconnect();window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);window.removeEventListener('blur',stopJoy);document.removeEventListener('visibilitychange',hidden);controller.dispose();root.remove()}
   refreshCoins();switchMode('explore');
   return {dispose,controller};
  }
