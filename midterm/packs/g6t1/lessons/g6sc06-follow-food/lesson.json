@@ -56,7 +56,7 @@
     },
     {
       "name": "try",
-      "at": "path_small",
+      "at": "path_guess",
       "ask": "Which organ is the main place nutrients are absorbed?",
       "choices": {
         "a": "Small intestine",
@@ -68,7 +68,7 @@
     },
     {
       "name": "fresh",
-      "at": "path_oesophagus",
+      "at": "path_guess",
       "ask": "Which tube leads food specifically from the mouth to the stomach?",
       "choices": {
         "a": "Trachea",
