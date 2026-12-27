@@ -21,11 +21,11 @@ function pathView(){
   <text x="280" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">Food Path vs Air Path</text>
 
   <rect x="52" y="72" width="90" height="44" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
-  <text x="97" y="99" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Mouth</text>
+  <text x="97" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Mouth</text>
 
   <line x1="142" y1="94" x2="206" y2="94" stroke="#ea580c" stroke-width="6"/>
   <rect x="206" y="72" width="110" height="44" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
-  <text x="261" y="99" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Oesophagus</text>
+  <text x="261" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Oesophagus</text>
 
   <line x1="115" y1="116" x2="115" y2="164" stroke="#0284c7" stroke-width="4" stroke-dasharray="5 4"/>
   <rect x="52" y="164" width="122" height="40" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
@@ -33,24 +33,24 @@ function pathView(){
 
   <line x1="316" y1="94" x2="366" y2="94" stroke="#ea580c" stroke-width="6"/>
   <rect x="366" y="68" width="136" height="54" rx="22" fill="#fdba74" stroke="#9a3412" stroke-width="2.5"/>
-  <text x="434" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#7c2d12">Stomach</text>
-  <text x="434" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">(upper-left)</text>
+  <text x="434" y="87" text-anchor="middle" font-size="16" font-weight="800" fill="#7c2d12">Stomach</text>
+  <text x="434" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">(upper-left)</text>
 
   <path d="M434 122 L434 162 L352 162" fill="none" stroke="#ea580c" stroke-width="6"/>
   <rect x="210" y="142" width="142" height="44" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-  <text x="281" y="168" text-anchor="middle" font-size="16" font-weight="800" fill="#713f12">Small Intestine</text>
+  <text x="281" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#713f12">Small Intestine</text>
 
   <line x1="281" y1="186" x2="281" y2="210" stroke="#16a34a" stroke-width="6"/>
   <rect x="210" y="210" width="142" height="44" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-  <text x="281" y="236" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">Large Intestine</text>
+  <text x="281" y="224" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">Large Intestine</text>
 
   <line x1="352" y1="232" x2="394" y2="232" stroke="#64748b" stroke-width="6"/>
   <rect x="394" y="210" width="108" height="44" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
   <text x="448" y="236" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">Rectum → Anus</text>
 
   <g id="${P}bolus" transform="translate(97 94)">
-   <circle r="10" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
-   <circle cx="-2" cy="-3" r="3" fill="#ffedd5"/>
+   <circle r="6.5" fill="#f97316" stroke="#7c2d12" stroke-width="2"/>
+   <circle cx="-1.5" cy="-2" r="2" fill="#ffedd5"/>
   </g>
   <path id="${P}food-track" d="M97 94 H434 V162 H281 V232 H448" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="8 6" opacity=".45"/>
   <text id="${P}path-note" x="113" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">Start: Mouth</text>
