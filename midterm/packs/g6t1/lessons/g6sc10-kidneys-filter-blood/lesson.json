@@ -68,21 +68,21 @@
     }
   ],
   "later": {
-    "ask": "Which route removes carbon dioxide from the body?",
-    "say": "Which route removes carbon dioxide from the body?",
+    "ask": "In a virtual urinary-system model, urine has just left a kidney. Which route takes it out of the body in the correct order?",
+    "say": "In a virtual urinary-system model, urine has just left a kidney. Which route takes it out of the body in the correct order?",
     "answer": [
       [
-        "Lungs.",
-        "CO₂ exit route"
+        "Ureter, bladder, urethra",
+        "A ureter carries urine from the kidney to the bladder, where it is stored; the urethra carries it out."
       ]
     ],
-    "source": "B02 physical pp31-32 exercises 96-97; originally written school-aligned practice",
+    "source": "B02 physical pp31-32 exercises 96-97; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "Lungs",
-      "b": "Ureter",
-      "c": "Rectum"
+      "a": "Bladder, ureter, kidney",
+      "b": "Ureter, bladder, urethra",
+      "c": "Urethra, lung, bladder"
     },
-    "right": "a"
+    "right": "b"
   },
   "games": [
     {

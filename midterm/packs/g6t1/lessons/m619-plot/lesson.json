@@ -125,21 +125,21 @@
     }
   ],
   "later": {
-    "ask": "If x is number of pupils, what axes convention is correct?",
+    "ask": "A relationship is y=3x−1. Which point should be plotted when x=3?",
     "answer": [
       [
-        "x horizontal, y vertical",
-        "x is horizontal and y vertical; count data are isolated points."
+        "(3,8)",
+        "Substitute x=3: y=3×3−1=8. Ordered pairs show x first, then y: (3,8)."
       ]
     ],
-    "source": "M619; HW pp38–41; CW p125; M week10, pp44–45.",
+    "source": "M619; HW pp38–41; CW p125; M week10, pp44–45. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "x horizontal, y vertical",
-      "b": "both vertical",
-      "c": "y starts left regardless of x",
-      "d": "x always equals y"
+      "a": "(8,3)",
+      "b": "(3,9)",
+      "c": "(3,8)",
+      "d": "(3,2)"
     },
-    "right": "a"
+    "right": "c"
   },
   "games": [
     {

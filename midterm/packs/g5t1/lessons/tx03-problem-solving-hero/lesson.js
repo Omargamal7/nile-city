@@ -1,7 +1,7 @@
 // A hero finds the cause, thinks of a fix, tests it, and tries again. The text: book pages 25 and 26. School questions: sheet pages 8 and 13.
 const toy=L=>L.full(table+towers)+layer(L,'bent',bentDeck)+layer(L,'flat',flatDeck,false)+layer(L,'block',block,false)+layer(L,'bus',bus)
 const weak=L=>{L.show('bent',1);L.show('flat',0);L.show('block',0);at(L,'bus',0,39);at(L,'block',0,0)}
-course({id:'tx03',order:113,title:'How a hero fixes a problem',label:'بَطَلُ حَلِّ الْمُشْكِلَاتِ',page:'ar7',
+course({id:'tx03',order:113,title:'How a hero fixes a problem',label:'بَطَلُ حَلِّ الْمُشْكِلَاتِ',page:'ar7',practicePages:["ar7","ar8","ar13","ar32"],
  cover:cover(table+towers+flatDeck+block+bus),
  asks:{guess:'Where does the bridge need help?',use:'Which plan fixes the cause',fresh:'The hole in the net'},names:{ends:'At the ends',mid:'In the middle',more:'Open the tap more',soft:'Stop, I am bad at this'},
  listen:'“A hero looks for the cause. He thinks of a fix, he tries it, and if it does not work he tries another one.”',

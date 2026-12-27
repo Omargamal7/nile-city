@@ -109,22 +109,22 @@
     }
   ],
   "later": {
-    "ask": "Which integer is strictly between −3 and 0?",
+    "ask": "On a lift display, level −6 is six floors below street level. A second lift is the same distance on the other side of zero. What signed level is it on?",
     "answer": [
       [
-        "−2",
-        "−2 is strictly greater than −3 and smaller than 0; endpoints are excluded."
+        "+6",
+        "Opposites lie equally far from zero on opposite sides. The opposite of −6 is +6."
       ]
     ],
-    "source": "Our own question based on HW required pp11–12,18–19; CW p29; M p11 A Q2.5, p12 B Q2.3; R06 integers activity.",
+    "source": "Our own question based on HW required pp11–12,18–19; CW p29; M p11 A Q2.5, p12 B Q2.3; R06 integers activity. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "o0": "−3",
-      "o1": "0",
-      "o2": "1",
-      "o3": "−2"
+      "a": "−6",
+      "b": "0",
+      "c": "+6",
+      "d": "+12"
     },
-    "right": "o3",
-    "say": "Which integer is strictly between −3 and 0?"
+    "right": "c",
+    "say": "On a lift display, level −6 is six floors below street level. A second lift is the same distance on the other side of zero. What signed level is it on?"
   },
   "games": [
     {
