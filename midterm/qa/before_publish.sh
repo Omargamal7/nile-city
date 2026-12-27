@@ -19,4 +19,7 @@ echo kit mine egypt glitch penalty-shootout plural-crafting spot-the-foul egypt-
 run second-pack python3 midterm/qa/packtest.py
 run columns python3 midterm/qa/columnstest.py   # carrying: every piece is there, ten move, the rest stays
 run website python3 midterm/qa/webtest.py
+if [ -f midterm/clubhouse/home/engine/index.js ] && [ -f midterm/clubhouse/home/art/index.js ]; then
+  run my-home python3 midterm/qa/hometest.py
+fi
 [ ! -e "$out/failed" ]
