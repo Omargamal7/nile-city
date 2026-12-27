@@ -39,8 +39,8 @@
    else if(!practice)out+=P(`M214 ${y+(rowH-5)/2}h143`,'none','#b9a788',1.4,'3 4');
   });
   if(strips.length){const i=Math.max(0,Math.min(strips.length-1,s.targetSlot<0?0:s.targetSlot)),t=strips[i];
-   if(!practice||show)out+='<g data-essay-strip="">'+note(396,96,132,t,A)+'</g>';
-   if(show&&s.targetSlot>=0){let y=y0+Math.min(n-1,s.targetSlot)*rowH+(rowH-5)/2;out+=P(`M396 136L390 ${y}`,'none',M,3)+C(390,y,5,M);}
+   if(!show&&!practice)out+='<g data-essay-strip="">'+note(396,96,132,t,A)+'</g>';
+   if(show&&s.targetSlot>=0){let y=y0+Math.min(n-1,s.targetSlot)*rowH+(rowH-5)/2;out+=C(410,y,12,M)+P(`M404 ${y}l4 4 8-9`,'none',ink,2.6);}
    if(practice&&!show)out+=note(396,96,132,'?',A);
   }
   return out
