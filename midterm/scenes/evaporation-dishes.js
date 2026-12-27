@@ -1,5 +1,5 @@
 // Two virtual evaporation dishes (no real heating): saltwater leaves solid crystals while carbonated sparkling water releases dissolved CO2 gas.
-const box=(v,b)=>pairKit.box(v,b,'aria-hidden="true"')
+const box=(v,b)=>pairKit.box(v,'<g stroke="none">'+b+'</g>','aria-hidden="true"')
 const airTap=box('0 0 100 100','<path d="M22 58h44a10 10 0 1 0-10-10M18 42h32a8 8 0 1 1-8 8M26 72h36" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>')
 function art(){
  return `<defs>
@@ -43,7 +43,7 @@ function apply(L,set,k){
 scene('evaporation-dishes',{
  set:{},
  things:['air'],
- draw:L=>L.full(art())+L.piece('air',airTap,[496,52,96,96],{tap:'Evaporation step',also:'disabled'}),
+ draw:L=>L.full('<g stroke="none">'+art()+'</g>')+L.piece('air',airTap,[496,52,96,96],{tap:'Evaporation step',also:'disabled'}),
  states:Object.fromEntries(['full','evaporating','saltDry','gasEscaping','bothDry'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   drySalt:{from:'full',to:'saltDry',ms:3300,play:L=>[[L.one('#edVapA'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(-8px)',offset:.55},{opacity:.1,transform:'translateY(-15px)'}],0,3300],[L.one('#edLiqA'),[{opacity:1,transform:'scaleY(1)'},{opacity:.7,transform:'scaleY(.35)',offset:.6},{opacity:0,transform:'scaleY(.02)'}],300,3300],[L.one('#edCrystals'),[{opacity:0,transform:'scale(.1)'},{opacity:1,transform:'scale(1)'}],1700,3300]]},
