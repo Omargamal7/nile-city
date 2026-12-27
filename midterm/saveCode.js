@@ -2,8 +2,10 @@
 // Codes from before (NC1-) hold only Film Studio, Nile Diner and Rescue Egypt, and still work.
 // The small Lessons page has no Film Studio, Nile Diner or Rescue Egypt. Its backups say core:null, and each page takes the backups of the other.
 const saveLite=()=>pilotSmall
-const saveCode=()=>'NC2-'+player+' '+JSON.stringify({core:saveLite()?null:data(),all:shelf()})
-const backupRow=()=>`<div class="row">${revBtn('Back up everything','transfer(false)')}${revBtn('Restore a backup','transfer(true)')}</div>`
+const guestBackupScoped=()=>typeof gradeGuestHost!=='undefined'&&gradeGuestHost
+const guestBackupPrefix=()=>guestBackupScoped()?'NC2-g'+gradeGuestGrade+'-':'NC2-'
+const saveCode=()=>guestBackupPrefix()+player+' '+JSON.stringify({core:saveLite()?null:data(),all:shelf()})
+const backupRow=()=>`<div class="row">${revBtn('Back up everything','transfer(false)')}${revBtn('Restore a backup','transfer(true)')}</div>${guestBackupScoped()&&!(typeof NileAccount==='object'&&NileAccount.isSignedIn())&&gradeGuestLegacyBackup(player)?'<p>Earlier shared guest data is kept safely. Lessons have been separated by grade; older coins and clubhouse items need a reviewed import, not an automatic copy.</p><div class="row">'+revBtn('Download earlier guest data','gradeGuestExportLegacy()')+'</div>':''}`
 // Every part of a backup must have the shape that the game itself writes. One bad part, and nothing is taken.
 function saveSound(all){
  const box=v=>!!v&&typeof v==='object'&&!Array.isArray(v),boxes=v=>box(v)&&Object.values(v).every(box),count=v=>Number.isInteger(v)&&v>=0&&v<1e9,text=v=>typeof v==='string'&&v.length<200
@@ -11,15 +13,20 @@ function saveSound(all){
  if(!box(all))return false
  const flag=v=>typeof v==='boolean',date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v&&v<=today()
  const {house,mid,pilots,likes,viewed}=all
- return maybe(house,h=>box(h)&&(typeof NileHomeHost==='undefined'||NileHomeHost.validateBackup(h,typeof NileHomeCatalog==='undefined'?null:NileHomeCatalog,typeof NileHomeLayout==='undefined'?null:NileHomeLayout))&&maybe(h.coins,count)&&maybe(h.own,v=>each(v,count))&&maybe(h.put,v=>each(v,text))&&maybe(h.wear,v=>each(v,text))&&maybe(h.q,v=>each(v,q=>box(q)&&maybe(q.right,date)&&maybe(q.miss,date)))&&maybe(h.m,v=>each(v,m=>box(m)&&count(m.n)&&maybe(m.ready,flag)&&maybe(m.got,date)&&maybe(m.date,date)))&&maybe(h.day,d=>box(d)&&maybe(d.date,date)&&(d.date===today()?count(d.coins)&&count(d.run)&&each(d.q,n=>n===1)&&each(d.games,count):maybe(d.coins,count)&&maybe(d.run,count)&&maybe(d.q,v=>each(v,n=>n===1))&&maybe(d.games,v=>each(v,count)))))
+ return maybe(house,h=>box(h)&&(typeof NileHomeHost==='undefined'||NileHomeHost.validateBackup(h,typeof NileHomeCatalog==='undefined'?null:NileHomeCatalog,typeof NileHomeLayout==='undefined'?null:NileHomeLayout))&&maybe(h.coins,count)&&maybe(h.lessonAwards,a=>box(a)&&Object.entries(a).every(([k,v])=>/^[A-Za-z0-9_-]{1,40}\/[A-Za-z0-9_-]{1,80}$/.test(k)&&box(v)&&Object.keys(v).every(x=>['half','finish'].includes(x)&&v[x]===true)&&(!v.finish||v.half)))&&maybe(h.own,v=>each(v,count))&&maybe(h.put,v=>each(v,text))&&maybe(h.wear,v=>each(v,text))&&maybe(h.q,v=>each(v,q=>box(q)&&maybe(q.right,date)&&maybe(q.miss,date)))&&maybe(h.m,v=>each(v,m=>box(m)&&count(m.n)&&maybe(m.ready,flag)&&maybe(m.got,date)&&maybe(m.date,date)))&&maybe(h.day,d=>box(d)&&maybe(d.date,date)&&(d.date===today()?count(d.coins)&&count(d.run)&&each(d.q,n=>n===1)&&each(d.games,count):maybe(d.coins,count)&&maybe(d.run,count)&&maybe(d.q,v=>each(v,n=>n===1))&&maybe(d.games,v=>each(v,count)))))
   &&maybe(mid,m=>box(m)&&['marks','later','notes','pages','peek'].every(k=>maybe(m[k],box)))
-  &&maybe(pilots,p=>boxes(p)&&Object.values(p).every(d=>maybe(d.at,text)&&['run','school','first','latest','day','games','played'].every(k=>maybe(d[k],box))))
+  &&maybe(pilots,p=>boxes(p)&&Object.values(p).every(d=>maybe(d.at,text)&&maybe(d.rewardTrail,t=>box(t)&&text(t.at)&&count(t.done)&&t.done<=100)&&['run','school','first','latest','day','games','played'].every(k=>maybe(d[k],box))))
   &&maybe(likes,box)&&maybe(viewed,box)
   &&maybe(all.packs,p=>boxes(p)&&Object.values(p).every(v=>!v.packs&&saveSound(v)))
   &&Object.entries(all).every(([k,v])=>k==='sound'?typeof v==='boolean':box(v))
 }
 function readCode(text){
- const raw=text.trim().split('\n').at(-1).trim(),m=raw.match(/^NC([12])-([01]) (\{.*\})$/)
+ const raw=text.trim().split('\n').at(-1).trim(),g=raw.match(/^NC([12])-g([56])-([01]) (\{.*\})$/)
+ if(guestBackupScoped()){
+  if(!g&&/^NC[12]-[01] /.test(raw))throw Error('This older guest backup has no grade identity. Keep the original file for a reviewed import.')
+  if(g&&Number(g[2])!==gradeGuestGrade)throw Error('This guest backup belongs to another grade.')
+ }
+ const m=guestBackupScoped()?(g&&[g[0],g[1],g[3],g[4]]):raw.match(/^NC([12])-([01]) (\{.*\})$/)
  if(!m)throw Error('This is not a Nile City backup, or a part of it is missing.')
  if(+m[2]!==player)throw Error('This backup belongs to Player '+(+m[2]+1)+'. Switch player first.')
  let v;try{v=JSON.parse(m[3])}catch{throw Error('A part of the backup is missing. Copy the whole text again.')}
@@ -56,7 +63,8 @@ var transfer=restore=>{
    // Validate and draw the candidate without writing either storage key. The two
    // profile keys must then be committed together or restored to their old values.
    const lite=saveLite(),old=[lite?null:users[player],shelves[player]],wasLost=lost
-   const keys=lite?['nilePilot.'+player]:[key(player),'nileClub.extra.'+player]
+   const scoped=(prefix)=>typeof gradeGuestKey==='function'?gradeGuestKey(prefix,player):prefix+player
+   const keys=lite?[scoped('nilePilot.')]:[key(player),scoped('nileClub.extra.')]
    const oldText=keys.map(k=>localStorage.getItem(k)),written=[]
    const coreSave=lite?null:save,clubSave=saveClub
    let committed=false

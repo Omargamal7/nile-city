@@ -167,7 +167,7 @@
  const lockKey = (grade, id) => LOCK_PREFIX + 'g' + grade + '.' + id
  const tabJournalKey = (grade, id) => TAB_JOURNAL_PREFIX + tabId + '.g' + grade + '.' + id
  const legacyCoreKey = p => typeof key === 'function' ? key(p) : 'nileClub.v1.' + p
- const legacyAllKey = p => isLite() ? 'nilePilot.' + p : 'nileClub.extra.' + p
+ const legacyAllKey = p => typeof gradeGuestKey === 'function' ? gradeGuestKey(isLite() ? 'nilePilot.' : 'nileClub.extra.', p) : (isLite() ? 'nilePilot.' + p : 'nileClub.extra.' + p)
 
  const countLessons = all => {
   if (!isObj(all)) return 0
@@ -278,6 +278,18 @@
  function readSession() {
   if (!authAllowed()) return null
   const raw = safeGet('sessionStorage', SESSION_KEY)
+  // An older G5 route accepted G6 sessions. Move that token to its correct
+  // namespace before rejecting it here; never overwrite an existing valid G6 session.
+  if (raw && PACK_GRADE === 5) {
+   const old = parseJson(raw, null)
+   if (isObj(old) && validToken(old.token) && Number.isInteger(old.expires) && old.expires > nowSec() && validProfile(old.profile, 6)) {
+    const g6key = LEGACY_SESSION_KEY + '.g6'
+    const current = parseJson(safeGet('sessionStorage', g6key), null)
+    if ((isObj(current) && validToken(current.token) && Number.isInteger(current.expires) && current.expires > nowSec() && validProfile(current.profile,6)) ||
+        safeSet('sessionStorage', g6key, raw)) safeDel('sessionStorage', SESSION_KEY)
+    return null
+   }
+  }
   if (!raw && PACK_GRADE === 6) {
    const legacy = parseJson(safeGet('sessionStorage', LEGACY_SESSION_KEY), null)
    if (isObj(legacy) && validToken(legacy.token) && Number.isInteger(legacy.expires) && legacy.expires > nowSec() && validProfile(legacy.profile, 6)) {
@@ -286,7 +298,7 @@
   }
   if (!raw) return null
   const s = parseJson(raw, null)
-  if (!isObj(s) || !validToken(s.token) || !Number.isInteger(s.expires) || !validProfile(s.profile, PACK_GRADE === 6 ? 6 : undefined)) {
+  if (!isObj(s) || !validToken(s.token) || !Number.isInteger(s.expires) || !validProfile(s.profile, PACK_GRADE)) {
    safeDel('sessionStorage', SESSION_KEY)
    return null
   }
@@ -297,7 +309,7 @@
   return s
  }
  function writeSession(token, expires, profile) {
-  if (!authAllowed() || !validToken(token) || !Number.isInteger(expires) || !validProfile(profile)) return false
+  if (!authAllowed() || !validToken(token) || !Number.isInteger(expires) || !validProfile(profile, PACK_GRADE)) return false
   return safeSet('sessionStorage', SESSION_KEY, JSON.stringify({ token, expires, profile: { id: profile.id, grade: profile.grade, name: profile.name, role: profile.role } }))
  }
  function clearSession() {
@@ -474,6 +486,7 @@
  // API client (always credentials:'omit', cache:'no-store', Authorization Bearer on protected routes).
  async function apiCall(grade, route, { method = 'GET', body, token, timeoutMs = 15000 } = {}) {
   if (!authAllowed()) throw Object.assign(Error('Cloud accounts work only on https://nilecity.pages.dev.'), { status: 403, local: true })
+  if (grade !== PACK_GRADE) throw Object.assign(Error(`Use a Grade ${PACK_GRADE} account here.`), { status: 400, local: true })
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
   const isLogout = route === 'logout'
@@ -1379,6 +1392,7 @@
 
  // Transactional activation of an authenticated profile: apply/render BEFORE committing identity or session.
  function activateProfile(profile, token, expires, { render = true, rejectCorruptCache = false } = {}) {
+  if (!validProfile(profile, PACK_GRADE)) throw Error(`Use a Grade ${PACK_GRADE} account here.`)
   const prev = { active, cache, syncState, syncDetail, needsInitialPull, authExpired, lost, localWriteFailed, pendingReauthProfile, tabConflictRemote, autoRetries, throttleUntil, lastWrittenStamp }
   const hadGuestCache = !!guestCache
   if (!guestCache) captureGuestFromMemory()
@@ -1449,7 +1463,7 @@
  // Login / register / re-auth handler.
  async function submitAuth(mode, grade, rawName, password, confirm, myAuthGen) {
   if (!authAllowed()) throw Error('Cloud accounts work only on https://nilecity.pages.dev.')
-  if (PACK_GRADE === 6 && grade !== 6) throw Error('Use a Grade 6 Study Hub account here. Open Grade 5 from the home screen for a Grade 5 account.')
+  if (grade !== PACK_GRADE) throw Error(`Use a Grade ${PACK_GRADE} Study Hub account here.`)
   const name = validateUsername(rawName)
   validatePassword(password, mode === 'register' ? confirm : undefined)
   const gen = accountGen
@@ -1890,7 +1904,13 @@
    if (!validEnvelope(env)) throw Error('This backup is damaged.')
    return { kind: 'NC3', sourceLabel: `${active.profile.name} (Grade ${grade} backup)`, env }
   }
-  const m12 = raw.match(/^NC([12])-([01]) (\{.*\})$/)
+  const m12grade = raw.match(/^NC([12])-g([56])-([01]) (\{.*\})$/)
+  if (m12grade && Number(m12grade[2]) !== PACK_GRADE) throw Error('This guest backup belongs to another grade.')
+  // Old unscoped guest files may contain both grades and a shared economy.
+  // Do not silently import them into a named profile.
+  const m12old = raw.match(/^NC([12])-([01]) (\{.*\})$/)
+  if (m12old) throw Error('This older guest backup has no grade identity. Keep the original file for a reviewed import.')
+  const m12 = m12grade && [m12grade[0], m12grade[1], m12grade[3], m12grade[4]]
   if (m12) {
    let parsed
    try { parsed = JSON.parse(m12[3]) } catch { throw Error('A part of the backup is missing. Copy the whole text again.') }
@@ -2089,7 +2109,7 @@
  function gradeFieldset(onChange) {
   const fs = el('fieldset', { className: 'na-fieldset' }, el('legend', { textContent: 'Account grade' }))
   const grid = el('div', { className: 'na-grade-grid' })
-  for (const g of (PACK_GRADE === 6 ? [6] : [5, 6])) {
+  for (const g of [PACK_GRADE]) {
    const inp = el('input', { type: 'radio', name: 'naGrade', id: 'naGrade' + g, value: String(g), checked: dialogGrade === g })
    inp.addEventListener('change', () => {
     if (inp.checked) {
@@ -2600,7 +2620,7 @@
    ),
    el('section', { className: 'na-section' },
     el('h2', { textContent: 'Restore or import a backup' }),
-    el('p', { className: 'na-hint', textContent: 'Accepts this account’s NC3 backup, or an NC1/NC2 guest backup with preview first.' }),
+    el('p', { className: 'na-hint', textContent: 'Accepts this account’s NC3 backup, or a same-grade guest backup with preview first.' }),
     el('div', { className: 'na-actions' }, fileLbl),
     impArea,
     el('div', { className: 'na-actions' }, checkBtn)
@@ -2767,7 +2787,7 @@
    if (!pop) return
    const foot = el('div', { className: 'na-guest-acct' },
     el('p', { className: 'na-hint', textContent: authAllowed()
-     ? 'Use a Grade 5 or Grade 6 Study Hub account to sync privately across devices.'
+     ? `Use a Grade ${PACK_GRADE} Study Hub account to sync privately across devices.`
      : 'Cloud accounts work on https://nilecity.pages.dev. Guest players stay saved on this device.' })
    )
    const b = el('button', { type: 'button', className: 'na-btn na-btn-primary', textContent: authAllowed() ? 'Sign in or create account' : 'About cloud accounts' })

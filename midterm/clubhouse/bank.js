@@ -1,5 +1,6 @@
 // The club's bank: what he earned, what he owns, where it stands, and how far each mission is. Nothing here draws anything.
-// Only the games pay. Lessons and Exam Mode stay free of coins. He is never paid for guessing fast, for help, or for the same question twice on one day,
+// Games pay for recall; an explanation pays two one-time completion milestones, independent of accuracy. Exam Mode stays free of coins.
+// He is never paid for guessing fast in games, for game help, or for the same game question twice on one day,
 // and nothing he has can be lost.
 const clubBank=(()=>{
  const pay={first:5,fixed:3,recall:10},cap=150,quick=1200          // coins; the most for one day from single answers; an answer faster than this pays nothing
@@ -45,6 +46,18 @@ const clubBank=(()=>{
     else if(m.kind==='games')count(m,Object.keys(b.day.games).length)
    }
    tell({event:'answer',game,id,right,coins,why,row:b.day.run,fast:alone&&!fair})
+   return coins
+  },
+  // One-time explanation reward flags share the same save envelope as coins.
+  // This mutates, but deliberately does not save: the caller commits the route
+  // trail and the award together in its ordinary lesson save.
+  lessonAwardState(id){const b=bank(),k=openPack.id+'/'+id;return {...(b.lessonAwards?.[k]||{})}},
+  lessonAward(id,milestone){
+   if(!/^[A-Za-z0-9_-]{1,80}$/.test(id)||!['half','finish'].includes(milestone))return 0
+   const b=bank(),k=openPack.id+'/'+id,awards=b.lessonAwards??={},a=awards[k]??={}
+   if(a[milestone]||(milestone==='finish'&&!a.half))return 0
+   const coins=milestone==='half'?5:10
+   a[milestone]=true;b.coins+=coins
    return coins
   },
   // Did he ever get this question right by himself?

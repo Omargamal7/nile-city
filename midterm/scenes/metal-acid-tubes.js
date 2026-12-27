@@ -7,7 +7,7 @@ function tube(x,tag,metalSvg,reactSvg){
   <path d="M-42 132Q0 140 42 132V220A42 20 0 0 1-42 220Z" fill="#38bdf8" fill-opacity=".3"/>
   ${metalSvg}${reactSvg}
   <rect x="-30" y="253" width="60" height="28" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
-  <text x="0" y="274" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="20" font-weight="800">${tag}</text>
+  <text x="0" y="274" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="800">${tag}</text>
  </g>`
 }
 function art(){

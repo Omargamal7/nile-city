@@ -27,7 +27,7 @@ function art(){
   <rect width="560" height="244" rx="12" fill="#102536"/>
   ${[['Acidic','#fca5a5','#ef4444','#ef4444'],['Alkaline','#93c5fd','#2563eb','#2563eb'],['Neutral','#e2e8f0','#ef4444','#2563eb']].map(([label,col,r,b],i)=>`<g id="lcResult${i}" transform="translate(${102+178*i} 0)" opacity="0">
     <rect x="-78" y="44" width="156" height="190" rx="14" fill="#1e3a52" stroke="${col}" stroke-width="2"/>
-    <text x="0" y="64" text-anchor="middle" font-weight="800" fill="${col}" font-size="16">${label}</text>
+    <text x="0" y="64" text-anchor="middle" font-weight="800" fill="${col}" font-size="22">${label}</text>
     <path d="M-55 126L-49 210Q0 218 49 210L55 126Z" fill="#e0f2fe" fill-opacity=".18" stroke="#bae6fd" stroke-width="2.2"/>
     <path d="M-50 163Q0 169 50 163L45 207Q0 215-45 207Z" fill="#7dd3fc" fill-opacity=".3"/>
     <g id="lcPair${i}"><rect x="-29" y="88" width="19" height="95" rx="3" fill="#ef4444" stroke="#fff" stroke-width="1.4"/><rect id="lcR${i}" x="-29" y="163" width="19" height="20" rx="2" fill="${r}"/><rect x="10" y="88" width="19" height="95" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1.4"/><rect id="lcB${i}" x="10" y="163" width="19" height="20" rx="2" fill="${b}"/></g>

@@ -17,6 +17,8 @@ function defs(){
    <stop offset="45%" stop-color="#bae6fd" stop-opacity=".14"/>
    <stop offset="100%" stop-color="#ffffff" stop-opacity=".42"/>
   </linearGradient>
+  <radialGradient id="${P}shadow"><stop offset="0%" stop-color="#334155" stop-opacity=".34"/><stop offset="100%" stop-color="#334155" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${P}wax"><stop offset="0%" stop-color="#dc9b34"/><stop offset="28%" stop-color="#fff1bd"/><stop offset="72%" stop-color="#fce4a2"/><stop offset="100%" stop-color="#cf8c35"/></linearGradient>
   <radialGradient id="${P}flame" cx="50%" cy="70%" r="55%">
    <stop offset="0%" stop-color="#fffef0"/>
    <stop offset="45%" stop-color="#fde047"/>
@@ -49,8 +51,11 @@ function candleJar(id,cx,label,kind){
    : `<path d="M${cx-48} 214 L${cx-48} 96 Q${cx} 74 ${cx+48} 96 L${cx+48} 214 Z" fill="url(#${P}glass)" stroke="#334155" stroke-width="2.8"/>
       <rect x="${cx-52}" y="210" width="104" height="6" rx="2" fill="#1e293b"/>`;
  return `<g id="${P}${id}">
+  <ellipse cx="${cx}" cy="218" rx="67" ry="13" fill="url(#${P}shadow)"/>
   ${jar}
-  <rect x="${cx-12}" y="160" width="24" height="52" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M${cx-39} 106V197" stroke="#fff" stroke-opacity=".78" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M${cx+40} 110V197" stroke="#8fafc2" stroke-opacity=".48" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <rect x="${cx-12}" y="160" width="24" height="52" rx="4" fill="url(#${P}wax)" stroke="#d97706" stroke-width="1.5"/>
   <ellipse cx="${cx}" cy="160" rx="12" ry="3.5" fill="#fde68a"/>
   <line x1="${cx}" y1="160" x2="${cx}" y2="152" stroke="#1e293b" stroke-width="2"/>
   <g id="${P}${id}-flame" style="transform-box:fill-box;transform-origin:center bottom">${flameSvg(cx,148,1,1)}</g>
@@ -60,12 +65,12 @@ function candleJar(id,cx,label,kind){
    <path d="M${cx+22} 135 Q${cx+42} 110 ${cx+47} 83" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
    <path d="M${cx+38} 91 L${cx+47} 83 L${cx+50} 96" fill="none" stroke="#ea580c" stroke-width="3"/>
   </g>`}
-  <rect x="${cx-34}" y="226" width="68" height="22" rx="6" fill="#0f172a" opacity=".85"/>
-  <text x="${cx}" y="241" text-anchor="middle" font-size="14" font-weight="700" fill="#f8fafc">${label}</text>
+  <rect x="${cx-64}" y="231" width="128" height="35" rx="8" fill="#0f172a" opacity=".85"/>
+  <text x="${cx}" y="255" text-anchor="middle" font-size="22" font-weight="700" fill="#f8fafc">${label}</text>
   <g id="${P}${id}-o2" transform="translate(${cx-36},56)">
    <rect width="72" height="10" rx="5" fill="#cbd5e1"/>
    <rect id="${P}${id}-bar" width="64" height="10" rx="5" fill="#0ea5e9"/>
-   <text x="36" y="-5" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">O₂</text>
+   <text x="36" y="-5" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">O₂</text>
   </g>
  </g>`;
 }
@@ -192,7 +197,9 @@ function showLayer(name){
   const el=document.getElementById(P+'layer-'+k);
   if(el)el.style.display=(k===name)?'inline':'none';
  }
+ if(name==='candles')for(const k of ['open','gap','sealed']){const e=document.getElementById(P+k+'-o2');if(e)e.style.visibility='visible'}
 }
+function hideOxygen(){for(const k of ['open','gap','sealed']){const e=document.getElementById(P+k+'-o2');if(e)e.style.visibility='hidden'}}
 function setCandle(id,flameOp,scale,barW,barColor){
  const f=document.getElementById(P+id+'-flame');
  if(f){f.style.opacity=String(flameOp);f.style.transform=`scale(${scale})`;f.style.transformOrigin='center bottom';}
@@ -211,6 +218,8 @@ const states={
  open_burn:()=>{showLayer('candles');setCandle('open',1,1.08,66,'#0ea5e9');setCandle('gap',0.72,0.75,38,'#f59e0b');setCandle('sealed',0.08,0.2,10,'#ef4444');},
  gap_dim:()=>{showLayer('candles');setCandle('open',1,1.08,66,'#0ea5e9');setCandle('gap',0.65,0.68,36,'#f59e0b');setCandle('sealed',0.05,0.15,8,'#ef4444');},
  sealed_out:()=>{showLayer('candles');setCandle('open',1,1.08,66,'#0ea5e9');setCandle('gap',0.65,0.68,36,'#f59e0b');setCandle('sealed',0,0.1,6,'#ef4444');},
+ sealed_question:()=>{states.sealed_out();hideOxygen()},
+ open_question:()=>{states.open_burn();hideOxygen()},
  air_mix_guess:()=>{showLayer('mix');const n=document.getElementById(P+'bar-n2'),o=document.getElementById(P+'bar-o2');if(n)n.setAttribute('width','1');if(o)o.setAttribute('width','1');labels(false);setGas(true,'Air?','#bae6fd',0.85,0.9);},
  air_mix_bars:()=>{showLayer('mix');const n=document.getElementById(P+'bar-n2'),o=document.getElementById(P+'bar-o2');if(n)n.setAttribute('width','128');if(o)o.setAttribute('width','35');labels(true);setGas(true,'Room air','#bae6fd',1,1);},
  jar_oxygen:()=>{showLayer('mix');const n=document.getElementById(P+'bar-n2'),o=document.getElementById(P+'bar-o2');if(n)n.setAttribute('width','128');if(o)o.setAttribute('width','35');labels(true);setGas(true,'Oxygen (O₂)','#7dd3fc',1,1.22);},
@@ -281,8 +290,19 @@ function holdTracks(tracks,ms){
 }
 const mv=(from,to,ms=1800)=>({from,to,ms,play:()=>motion(from,to,ms),cues:()=>to==='bellows_solar'?[[Math.round(ms*.24),()=>showLayer('solar')]]:[]});
 
+function diagramLabels(L,set,k){
+ if(L.one('.pkStage')?.clientWidth>=530)return [];
+ if(['open_guess','open_burn','gap_dim','sealed_out','sealed_question','open_question'].includes(k))return [];
+ if(k==='air_mix_guess')return [['Air mix (100 parts)','N₂  ?','O₂  ?','Other ?','CO₂ & water vapour vary'],['Test Jar','Air?']];
+ if(['air_mix_bars','jar_oxygen','jar_nitrogen','jar_co2'].includes(k))return [['Air mix (100 parts)','N₂  78','O₂  21','Other 1','CO₂ & water vapour vary'],['Test Jar',({air_mix_bars:'Room air',jar_oxygen:'Oxygen (O₂)',jar_nitrogen:'Nitrogen (N₂)',jar_co2:'Carbon dioxide'})[k]]];
+ if(k==='water_start'||k==='water_displaced')return [k==='water_start'?'Water fills jar':'Gas displaces water','Gas tube'];
+ if(k==='lime_clear'||k==='lime_milky')return [['Jar A: After Burning',k==='lime_clear'?'Clear limewater':'Milky! CO₂ present'],['Control (No Candle)','Stays clear'],['Gas changes','O₂','CO₂']];
+ if(k==='bellows_solar')return [['Bellows + furnace','More O₂ · hotter flame'],['Benban Solar Plant','Sunlight → electricity']];
+ return [];
+}
 scene('g6sc-air-chamber',{
  set:{mode:'candles'},
+ labels:diagramLabels,
  things:['jar','gasBtn','tube','bellows'],
  draw:(L,set)=>L.full(build(set))+
   L.piece('jar',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[450,83,114,137],{tap:"Sealed jar",also:'disabled'})+

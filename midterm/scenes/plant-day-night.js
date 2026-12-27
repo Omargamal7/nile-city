@@ -22,14 +22,14 @@ function stageSvg(set){
  <g id="pgPhoto" opacity="1">
   <path d="M124 108H198" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><polygon points="196,100 212,108 196,116" fill="#facc15"/>
   <path d="M292 108H366" stroke="#34d399" stroke-width="5" stroke-linecap="round"/><polygon points="364,100 380,108 364,116" fill="#34d399"/>
-  <g id="pgPhotoIn" opacity="0"><circle cx="128" cy="108" r="5" fill="#fde047" stroke="#fff" stroke-width="1.2"/><circle cx="292" cy="108" r="5" fill="#34d399" stroke="#fff" stroke-width="1.2"/></g><rect x="92" y="88" width="44" height="22" rx="6" fill="#0f172a"/><text x="114" y="103" text-anchor="middle" fill="#fde047" font-family="system-ui,sans-serif" font-size="15" font-weight="800">CO₂</text>
-  <rect x="384" y="88" width="38" height="22" rx="6" fill="#0f172a"/><text x="403" y="103" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="15" font-weight="800">O₂</text>
+  <g id="pgPhotoIn" opacity="0"><circle cx="128" cy="108" r="5" fill="#fde047" stroke="#fff" stroke-width="1.2"/><circle cx="292" cy="108" r="5" fill="#34d399" stroke="#fff" stroke-width="1.2"/></g><rect x="83" y="77" width="56" height="29" rx="6" fill="#0f172a"/><text x="111" y="99" text-anchor="middle" fill="#fde047" font-family="system-ui,sans-serif" font-size="22" font-weight="800">CO₂</text>
+  <rect x="381" y="77" width="46" height="29" rx="6" fill="#0f172a"/><text x="404" y="99" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="22" font-weight="800">O₂</text>
  </g>
  <g id="pgResp" opacity="1">
   <path d="M124 172H198" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><polygon points="196,165 210,172 196,179" fill="#38bdf8"/>
   <path d="M292 172H366" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/><polygon points="364,165 378,172 364,179" fill="#fb923c"/>
-  <g id="pgRespIn" opacity="0"><circle cx="128" cy="172" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><circle cx="292" cy="172" r="4.5" fill="#fb923c" stroke="#fff" stroke-width="1.2"/></g><rect x="94" y="180" width="38" height="22" rx="6" fill="#0f172a"/><text x="113" y="195" text-anchor="middle" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="15" font-weight="800">O₂</text>
-  <rect x="382" y="180" width="44" height="22" rx="6" fill="#0f172a"/><text x="404" y="195" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="15" font-weight="800">CO₂</text>
+  <g id="pgRespIn" opacity="0"><circle cx="128" cy="172" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><circle cx="292" cy="172" r="4.5" fill="#fb923c" stroke="#fff" stroke-width="1.2"/></g><rect x="88" y="182" width="48" height="29" rx="6" fill="#0f172a"/><text x="112" y="204" text-anchor="middle" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="22" font-weight="800">O₂</text>
+  <rect x="378" y="182" width="56" height="29" rx="6" fill="#0f172a"/><text x="406" y="204" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="22" font-weight="800">CO₂</text>
  </g>
  <g id="pgBars" opacity="${showBars?1:0}">
   <rect x="444" y="76" width="98" height="156" rx="12" fill="#0f172a" fill-opacity=".88" stroke="#475569" stroke-width="2"/>
@@ -37,8 +37,8 @@ function stageSvg(set){
   <rect id="pgBarO2" x="462" y="142" width="22" height="56" rx="6" fill="#34d399"/>
   <rect x="502" y="104" width="22" height="94" rx="6" fill="#1e293b"/>
   <rect id="pgBarCO2" x="502" y="146" width="22" height="52" rx="6" fill="#fb923c"/>
-  <text x="473" y="218" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="15" font-weight="800">O₂</text>
-  <text x="513" y="218" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="15" font-weight="800">CO₂</text>
+  <text x="473" y="218" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="22" font-weight="800">O₂</text>
+  <text x="513" y="218" text-anchor="middle" fill="#fdba74" font-family="system-ui,sans-serif" font-size="22" font-weight="800">CO₂</text>
  </g><g id="pgWrong" opacity="0"><circle cx="424" cy="52" r="18" fill="#7f1d1d" stroke="#fecaca" stroke-width="2"/><path d="M415 43L433 61M433 43L415 61" stroke="#fff" stroke-linecap="round" stroke-width="4"/></g>`
 }
 function setBar(el,h){el.setAttribute('y',String(198-h));el.setAttribute('height',String(h))}
@@ -60,7 +60,7 @@ function barMotion(L,id,scale,from,to){let f=s=>({transform:'scaleY('+s+')',tran
 scene('plant-day-night',{
  set:{bag:false,bars:'shown'},
  things:['sky'],
- draw:(L,set)=>L.full('<g stroke="none">'+stageSvg(set)+'</g>')+L.piece('sky',skyBtn,[56,52,96,96],{tap:'Day and night switch',also:'disabled'}),
+ draw:(L,set)=>L.full('<g stroke="none">'+stageSvg(set)+'</g>')+L.piece('sky',skyBtn,[518,3,80,80],{tap:'Day and night switch',also:'disabled'}),
  states:Object.fromEntries(['day','dayNet','night','bagBefore','bagAfter','wrongStop','wrongCO2Up'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   dayFlow:{from:'day',to:'dayNet',ms:3200,play:L=>[gasMotion(L,'#pgPhotoIn',0,3100),gasMotion(L,'#pgRespIn',100,3150)]},

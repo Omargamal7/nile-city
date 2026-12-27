@@ -20,7 +20,7 @@ function art(set){
   <rect x="-38" y="-44" width="76" height="88" rx="16" fill="#0f172a" stroke="${col}" stroke-width="3"/>
   <path d="${d}" fill="${col}" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   <circle id="feReceived${i}" cx="0" cy="-28" r="7" fill="#fde047" opacity="${i===0?1:.12}"/>
-  <text x="0" y="65" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="800">${label}</text>
+  <text x="0" y="65" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="800">${label}</text>
  </g>`}).join('')
  const fwd=xs.slice(0,-1).map((x,i)=>{const x2=xs[i+1];return `<g><path d="M${x+42} 164H${x2-48}" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><polygon points="${x2-50},155 ${x2-38},164 ${x2-50},173" fill="#4ade80"/></g>`}).join('')
  const rev=xs.slice(0,-1).map((x,i)=>{const x2=xs[i+1];return `<g><path d="M${x+48} 164H${x2-42}" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/><polygon points="${x+50},155 ${x+38},164 ${x+50},173" fill="#fb923c"/></g>`}).join('')
@@ -51,7 +51,7 @@ function apply(L,set,k){
 scene('food-energy-arrows',{
  set:{chain:'grass5'},
  things:['energy'],
- draw:(L,set)=>L.full('<g stroke="none">'+art(set)+'</g>')+L.piece('energy',tokenTap,[496,48,96,96],{tap:'Energy token',also:'disabled'}),
+ draw:(L,set)=>L.full('<g stroke="none">'+art(set)+'</g>')+L.piece('energy',tokenTap,[520,4,76,76],{tap:'Energy token',also:'disabled'}),
  states:Object.fromEntries(['mystery','arrows','moved','apex','wrongBack'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   showArrows:{from:'mystery',to:'arrows',ms:1800,play:L=>[[L.one('#feFwd'),[{opacity:0},{opacity:1}],0,1800]]},

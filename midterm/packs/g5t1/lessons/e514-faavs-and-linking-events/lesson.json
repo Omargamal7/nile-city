@@ -11,284 +11,178 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-plot-mountain",
+    "scene": "english-document",
     "set": {
-      "stages": [
-        [
-          "F",
-          "Figurative language"
-        ],
-        [
-          "A",
-          "Adverbs"
-        ],
-        [
-          "A",
-          "Adjectives"
-        ],
-        [
-          "V",
-          "Strong verbs"
-        ],
-        [
-          "S",
-          "Sense words"
-        ]
-      ],
-      "focus": 2,
-      "look": "timeline"
+      "kind": "edit",
+      "title": "Make writing vivid",
+      "beforeText": "The child ran.",
+      "afterText": "The child ran like the wind.",
+      "chip": "Add comparison",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "FAAVS and linking events"
-          ],
-          [
-            "Discover",
-            "Figurative language"
-          ]
-        ],
-        "given": 1
+        "kind": "edit",
+        "title": "Make it vivid",
+        "beforeText": "The child ran.",
+        "afterText": "The child ran like the wind.",
+        "chip": "",
+        "variant": ""
       },
-      "at": "closed",
-      "ask": "Which description might fit “F”?",
+      "ask": "Which opening makes the action more vivid?",
       "choices": {
-        "g0": "Figurative language",
-        "g1": "Adverbs"
+        "a": "A comparison",
+        "b": "A plain word"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "F",
-            "Figurative language"
-          ],
-          [
-            "A",
-            "Adverbs"
-          ],
-          [
-            "A",
-            "Adjectives"
-          ],
-          [
-            "V",
-            "Strong verbs"
-          ],
-          [
-            "S",
-            "Sense words"
-          ]
-        ],
-        "focus": 0,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "F: Figurative language",
+        "beforeText": "The child ran.",
+        "afterText": "The child ran like the wind.",
+        "chip": "Add comparison",
+        "variant": ""
       },
-      "do": "focus",
-      "say": "F: Figurative language."
+      "do": "show",
+      "say": "F is figurative language. A comparison makes the action vivid: the child ran like the wind.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the figurative addition."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "F",
-            "Figurative language"
-          ],
-          [
-            "A",
-            "Adverbs"
-          ],
-          [
-            "A",
-            "Adjectives"
-          ],
-          [
-            "V",
-            "Strong verbs"
-          ],
-          [
-            "S",
-            "Sense words"
-          ]
-        ],
-        "focus": 1,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "A: Adverbs",
+        "beforeText": "The child waited.",
+        "afterText": "The child waited eagerly.",
+        "chip": "Add eagerly",
+        "variant": ""
       },
-      "do": "focus",
-      "say": "A: Adverbs."
+      "do": "show",
+      "say": "The first A is adverbs: tell how an action happens. Waited becomes waited eagerly.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the adverb."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "F",
-            "Figurative language"
-          ],
-          [
-            "A",
-            "Adverbs"
-          ],
-          [
-            "A",
-            "Adjectives"
-          ],
-          [
-            "V",
-            "Strong verbs"
-          ],
-          [
-            "S",
-            "Sense words"
-          ]
-        ],
-        "focus": 2,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "A: Adjectives",
+        "beforeText": "A road lay ahead.",
+        "afterText": "A deserted road lay ahead.",
+        "chip": "Add deserted",
+        "variant": ""
       },
-      "do": "focus",
-      "say": "A: Adjectives."
+      "do": "show",
+      "say": "The second A is adjectives: describe a noun. A road becomes a deserted road.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the adjective."
+      }
     },
     {
       "name": "show4",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "F",
-            "Figurative language"
-          ],
-          [
-            "A",
-            "Adverbs"
-          ],
-          [
-            "A",
-            "Adjectives"
-          ],
-          [
-            "V",
-            "Strong verbs"
-          ],
-          [
-            "S",
-            "Sense words"
-          ]
-        ],
-        "focus": 3,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "V: Strong verbs",
+        "beforeText": "She walked slowly.",
+        "afterText": "She crept forward.",
+        "chip": "Replace verb",
+        "variant": ""
       },
-      "do": "focus",
-      "say": "V: Strong verbs."
+      "do": "show",
+      "say": "V means strong verbs. Instead of walked slowly, try crept. A strong verb can make the action more precise.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the stronger verb."
+      }
     },
     {
       "name": "show5",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "F",
-            "Figurative language"
-          ],
-          [
-            "A",
-            "Adverbs"
-          ],
-          [
-            "A",
-            "Adjectives"
-          ],
-          [
-            "V",
-            "Strong verbs"
-          ],
-          [
-            "S",
-            "Sense words"
-          ]
-        ],
-        "focus": 4,
-        "look": "timeline"
+        "kind": "edit",
+        "title": "S: Sense words",
+        "beforeText": "Bread was nearby.",
+        "afterText": "The smell of fresh bread filled the air.",
+        "chip": "Add a sense",
+        "variant": ""
       },
-      "do": "focus",
-      "say": "S: Sense words."
-    },
-    {
-      "name": "rule1",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "FAAVS means Figurative language, Adverbs, Adjectives, Verbs and Sense words."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "FAAVS means Figurative language, Adverbs, Adjectives, Verbs and Sense words."
+      "do": "show",
+      "say": "S means sense words. Help readers imagine what they could smell, hear, touch, taste or see.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the sensory detail."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Show feelings through actions, and use transitional words to link events in order."
-          ]
-        ],
-        "given": 0
+        "kind": "edit",
+        "title": "Show the feeling",
+        "beforeText": "He was nervous.",
+        "afterText": "His fingers fidgeted.",
+        "chip": "Show action",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Show feelings through actions, and use transitional words to link events in order."
+      "do": "show",
+      "say": "Show feelings through actions. Rather than saying he was nervous, describe nervous fingers fidgeting.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the action detail."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Use past tense verbs for a past narrative."
-          ]
+        "kind": "structure",
+        "title": "Link past events",
+        "events": [
+          "First we arrived.",
+          "Then we explored.",
+          "Finally we left."
         ],
-        "given": 0
+        "tag": "Chronological order",
+        "layout": "time"
       },
-      "do": "reveal",
-      "say": "Use past tense verbs for a past narrative."
+      "do": "show",
+      "say": "Use past-tense verbs for a past story and connect the events in order.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the transition words."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The athlete ___ across the field."
-          ],
-          [
-            "Answer",
-            "sprinted"
-          ]
-        ],
-        "given": 1
+        "kind": "edit",
+        "title": "Choose a strong verb",
+        "beforeText": "The athlete ___ across the field.",
+        "afterText": "The athlete sprinted across the field.",
+        "chip": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The athlete ___ across the field. — Choose a strong verb instead of “went quickly.”",
       "choices": {
         "o0": "sprinted",
@@ -296,29 +190,26 @@
         "o2": "looked"
       },
       "right": "o0",
-      "wrong": "Sprinted shows a precise fast action.",
+      "wrong": {
+        "o1": "Was describes a state, not fast movement across the field.",
+        "o2": "Looked describes seeing, not running quickly."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Sprinted shows a precise fast action."
+        "do": "show",
+        "say": "Sprinted is a strong, precise verb for running quickly across the field."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Improve: “The child was scared.”"
-          ],
-          [
-            "Answer",
-            "The child clenched the torch with shaking hands."
-          ]
-        ],
-        "given": 1
+        "kind": "edit",
+        "title": "Show fear",
+        "beforeText": "The child was scared.",
+        "afterText": "The child clenched the torch with shaking hands.",
+        "chip": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Improve: “The child was scared.” — Which detail shows fear without naming it?",
       "choices": {
         "o0": "The child clenched the torch with shaking hands.",
@@ -326,10 +217,13 @@
         "o2": "The child had a torch."
       },
       "right": "o0",
-      "wrong": "Shaking hands and clutching a torch show fear through action.",
+      "wrong": {
+        "o1": "Very scared names the feeling but does not show the reader an action.",
+        "o2": "Having a torch alone does not show fear. Shaking hands make the fear visible."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Shaking hands and clutching a torch show fear through action."
+        "do": "show",
+        "say": "Clenched the torch with shaking hands shows fear through a physical action."
       }
     }
   ],

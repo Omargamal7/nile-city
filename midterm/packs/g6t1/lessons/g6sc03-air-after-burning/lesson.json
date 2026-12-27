@@ -49,7 +49,7 @@
     },
     {
       "name": "try",
-      "at": "lime_milky",
+      "at": "lime_clear",
       "ask": "Which change is expected during candle combustion?",
       "choices": {
         "a": "Oxygen rises, CO₂ falls",
@@ -61,7 +61,7 @@
     },
     {
       "name": "fresh",
-      "at": "lime_milky",
+      "at": "lime_clear",
       "ask": "Which test result indicates carbon dioxide in the described experiment?",
       "choices": {
         "a": "Limewater becomes milky",
