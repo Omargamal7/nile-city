@@ -15,9 +15,9 @@ function art(s,show){
  const active=i=>show&&i===ix;
  const tile=(x,y,w,h,i)=>R(x,y,w,h,col(i,active(i)),active(i)?'#ffe8a9':'#7ca1ae',12)+T(x+w/2,y+h/2+7,a[i],24,txtcol(active(i)),w-12);
  if(s.mode==='story'){
-   let points=a.map((_,i)=>[62+i*436/Math.max(1,a.length-1),220-Math.sin(i*Math.PI/Math.max(1,a.length-1))*90]);
+   let points=a.map((_,i)=>[72+i*416/Math.max(1,a.length-1),220-Math.sin(i*Math.PI/Math.max(1,a.length-1))*90]);
    for(let i=1;i<points.length;i++)out+=L(...points[i-1],...points[i],show?'#dfbd74':'#628999',6);
-   for(let i=0;i<points.length;i++){let [x,y]=points[i];out+=dot(x,y,active(i)?13:8,col(i,active(i)));out+=T(x,y+(i===0||i===points.length-1?46:-35),a[i],22,active(i)?'#ffe7a4':'#e7f2f6',105)}
+   for(let i=0;i<points.length;i++){let [x,y]=points[i];out+=dot(x,y,active(i)?13:8,col(i,active(i)));out+=T(x,y+(i===0||i===points.length-1?46:-35),a[i],22,active(i)?'#ffe7a4':'#e7f2f6',i===0||i===points.length-1?124:108)}
  }else if(s.mode==='timeline'){
    out+=L(48,172,510,172,'#a1c4ce',6)+'<path d="M510 172l-16 -9v18z" fill="#a1c4ce"/>';
    let step=416/Math.max(1,a.length-1);
