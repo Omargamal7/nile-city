@@ -81,7 +81,7 @@ with sync_playwright() as pw:
      assert s.get('choices'),(where,'unexpected answer probe')
      assert not p.evaluate('!!document.querySelector(".pkStage .pkSceneHit")'),(where,'choice screen looks like a picture action')
      assert p.evaluate('document.querySelector(".pkStage").dataset.sceneAction')=='static'
-     if at=='use' and probe['wrong'] and not used_wrong:
+     if at in ('use','try') and probe['wrong'] and not used_wrong:
       tap('lessonPath[0].wrong.find(b=>!b.disabled)',where+' wrong');used_wrong=True
      else:
       tap('lessonPath[0].right',where+' answer');marked+=not s.get('free')
@@ -90,6 +90,8 @@ with sync_playwright() as pw:
    else:raise AssertionError((w,h,k,'stuck',seen))
    expect={s['name'] for s in d['steps'] if s.get('do') and not s.get('choices')}
    assert started==expect,(w,h,k,expect-started,started-expect)
+   if 'fresh' in expected and any(s['name'] in ('use','try') and len(s.get('choices',{}))>1 and not s.get('free') for s in d['steps']):
+    assert used_wrong and 'fresh' in seen,(w,h,k,'wrong→fresh route missing',seen)
    assert p.evaluate('(k)=>!!lessonData(k).finished',k),(w,h,k)
    assert not errors,(w,h,k,errors)
   print(f'PASS {w}x{h}: 46 complete lesson routes, native stage={stage_count}, native fallback={fallback_count}, replays={replays}, marked correct={marked}',flush=True)
