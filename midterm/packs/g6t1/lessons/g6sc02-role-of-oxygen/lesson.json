@@ -83,7 +83,7 @@
     },
     {
       "name": "fresh",
-      "at": "air_mix_bars",
+      "at": "air_mix_guess",
       "ask": "Which gas makes up about one-fifth of air?",
       "choices": {
         "a": "Oxygen",

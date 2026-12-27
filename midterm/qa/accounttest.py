@@ -77,6 +77,7 @@ class MockBackend:
         self.save_attempts = 0
         self.seed_child(5, 'child-5', 'synth-g5', 'Synth G5', 'pass-g5-test')
         self.seed_child(6, 'child-6', 'synth-g6', 'Synth G6', 'pass-g6-test')
+        self.seed_child(5, 'child-5b', 'synth-g5b', 'Synth G5B', 'pass-g5b-test')
 
     def release_held(self):
         fns = list(self.held_saves)
@@ -331,7 +332,7 @@ def main():
         return re.sub(r'data:image/[^;]+;base64,[A-Za-z0-9+/=]{1000,}', pixel, html)
     full_html_web = compact_bitmaps((SITE / 'index.html').read_text(encoding='utf-8')).encode('utf-8')
     # Small build: keep exact JS/HTML/CSS/validators; trim large image and audio payloads for CDP routing.
-    lite_raw = compact_bitmaps((BUILD / 'Nile-City-Two-Lessons.html').read_text(encoding='utf-8'))
+    lite_raw = compact_bitmaps((SITE / 'Nile-City-Two-Lessons.html').read_text(encoding='utf-8'))
     lite_raw = re.sub(r'"audio":"[A-Za-z0-9+/=]{1000,}"', '"audio":""', lite_raw)
     lite_html_web = lite_raw.replace(
         "media-src data:;",
@@ -393,10 +394,10 @@ def main():
             player = 0; game = -1;
         }""")
         guest_before = page.evaluate("""() => ({
-            v0: localStorage.getItem('nileClub.v1.0'),
-            e0: localStorage.getItem('nileClub.extra.0'),
-            v1: localStorage.getItem('nileClub.v1.1'),
-            e1: localStorage.getItem('nileClub.extra.1'),
+            v0: localStorage.getItem('nileClub.v1.g5.0'),
+            e0: localStorage.getItem('nileClub.extra.g5.0'),
+            v1: localStorage.getItem('nileClub.v1.g5.1'),
+            e1: localStorage.getItem('nileClub.extra.g5.1'),
         })""")
         check('guest slots populated', all(guest_before.values()), guest_before)
 
@@ -409,9 +410,8 @@ def main():
 
         # 3. Account choices clearly identify the currently displayed pack.
         page.locator('#naStatusBtn').click()
-        page.locator('label[for="naGrade6"]').click()
-        note_g6 = page.locator('#naGradeNote').inner_text()
-        check('Grade 6 note clarifies current Grade 5 pack', 'Grade 5 learning pack' in note_g6 and 'matching grade' in note_g6, note_g6)
+        note_g5 = page.locator('#naGradeNote').inner_text()
+        check('Grade 5 route exposes only Grade 5 account', page.locator('#naGrade5').count() == 1 and page.locator('#naGrade6').count() == 0 and 'Grade 5 lessons' in note_g5, note_g5)
         page.locator('#nileAcctDialog .na-close').click()
 
         # 4. Login Grade 5 family child (synth-g5), check credentials:'omit' / token only in sessionStorage / no guest auto-upload.
@@ -434,10 +434,10 @@ def main():
         check('per-profile g5 cache created & guest not auto-uploaded', tok_check['cacheScoped'] and tok_check['coins'] == 0, tok_check)
         check('no POST save auto-uploaded guest data on login', not any(r['method'] == 'POST' and r['sub'] == 'save' for r in backend.requests))
         check('guest legacy keys completely untouched after login', page.evaluate("""() => ({
-            v0: localStorage.getItem('nileClub.v1.0'),
-            e0: localStorage.getItem('nileClub.extra.0'),
-            v1: localStorage.getItem('nileClub.v1.1'),
-            e1: localStorage.getItem('nileClub.extra.1'),
+            v0: localStorage.getItem('nileClub.v1.g5.0'),
+            e0: localStorage.getItem('nileClub.extra.g5.0'),
+            v1: localStorage.getItem('nileClub.v1.g5.1'),
+            e1: localStorage.getItem('nileClub.extra.g5.1'),
         })""") == guest_before)
 
         # 5. Mutate whole envelope (core + all + house + all.packs) and emit family telemetry.
@@ -496,7 +496,7 @@ def main():
         wait_for(page, "NileAccount.getState().state === 'synced' && NileAccount.getState().revision === 4", timeout=15000)
         check('concurrent edit during ack persists without losing mutation', backend.saves[(5, 'child-5')]['data']['all']['house']['coins'] == 25, backend.saves[(5, 'child-5')]['data']['all']['house']['coins'])
 
-        # 7. Stale response after account switch + Grade 6 Friend account (no telemetry!) + zero leakage.
+        # 7. Stale response after account switch + Grade 5 Friend account (no telemetry!) + zero leakage.
         backend.hold_next_save = True
         page.evaluate("clubBank.answer({game:'kit', id:'a-stale', right:true, ms:3000})")
         page.evaluate("NileAccount.syncNow(); void 0")
@@ -511,25 +511,25 @@ def main():
         page.get_by_role('button', name='Sign out to Guest', exact=True).click()
         wait_for(page, "!NileAccount.isSignedIn()")
         check('framed game destroyed on switch', page.locator('iframe').count() == 0)
-        # Register & sign into Grade 6 friend (sam-friend) while Account A save is still delayed.
-        ui_auth(page, 'register', 6, 'sam-friend', 'friend-pw-99')
-        wait_for(page, "NileAccount.isSignedIn() && NileAccount.getProfile()?.grade === 6 && NileAccount.getProfile()?.role === 'friend'")
+        # Register & sign into Grade 5 friend (sam-friend) while Account A save is still delayed.
+        ui_auth(page, 'register', 5, 'sam-friend', 'friend-pw-99')
+        wait_for(page, "NileAccount.isSignedIn() && NileAccount.getProfile()?.grade === 5 && NileAccount.getProfile()?.role === 'friend'")
         page.locator('#nileAcctDialog .na-close').click()
         # Now release Account A's stale ack!
         backend.release_held()
         page.wait_for_timeout(300)
-        check('no cross-account leakage from stale save ack', page.evaluate("NileAccount.getProfile().grade === 6 && clubBank.coins === 0 && !shelf().packs?.sample"))
+        check('no cross-account leakage from stale save ack', page.evaluate("NileAccount.getProfile().grade === 5 && clubBank.coins === 0 && !shelf().packs?.sample"))
         # Friend saves cloud progress, emits ZERO events.
         ev_count_before = len(backend.events)
-        ev_reqs_before = len([r for r in backend.requests if r['sub'] == 'events' and r['grade'] == 6])
+        ev_reqs_before = len([r for r in backend.requests if r['sub'] == 'events' and r['grade'] == 5])
         page.evaluate("""() => {
             clubBank.answer({game:'kit', id:'f-q1', right:true, ms:3000});
             NileAccount.recordEvent({kind:'lesson', action:'completed', code:'lesson:ar01', label:'Should not send'});
         }""")
         page.evaluate('NileAccount.syncNow()')
         wait_for(page, "NileAccount.getState().state === 'synced' && NileAccount.getState().revision === 1")
-        ev_reqs_after = len([r for r in backend.requests if r['sub'] == 'events' and r['grade'] == 6])
-        check('friend cloud save works on g6 API', any(v['data']['all']['house']['coins'] == 5 for (g, _), v in backend.saves.items() if g == 6))
+        ev_reqs_after = len([r for r in backend.requests if r['sub'] == 'events' and r['grade'] == 5])
+        check('friend cloud save works on g5 API', any(v['data']['all']['house']['coins'] == 5 for (g, _), v in backend.saves.items() if g == 5 and _ != 'child-5'))
         check('friend sends ZERO dashboard telemetry events', ev_reqs_after == ev_reqs_before and len(backend.events) == ev_count_before)
 
         # 8. Cross-device reload (fresh context logs into Account A and pulls rev 5 = 30 coins since a-stale committed on server before switch!).
@@ -615,7 +615,7 @@ def main():
 
         # 11. NC3 account backup association & reject cross-account import.
         code_g5 = page.evaluate("NileAccount.buildAccountBackupCode()")
-        check('NC3 backup associated with g6 friend and contains no token/password', code_g5.startswith('NC3-g6-') and 'friend-pw-99' not in code_g5 and json.loads(page.evaluate("sessionStorage.getItem('nileAccount.v1.session')"))['token'] not in code_g5)
+        check('NC3 backup associated with g5 friend and contains no token/password', code_g5.startswith('NC3-g5-') and 'friend-pw-99' not in code_g5 and json.loads(page.evaluate("sessionStorage.getItem('nileAccount.v1.session')"))['token'] not in code_g5)
         check('cross-account NC3 import rejected', page.evaluate("""() => { try { NileAccount.parseImportCode('NC3-g5-child-5 {"version":1,"profile":{"id":"child-5","grade":5,"name":"x"},"core":null,"all":{}}'); return false; } catch (e) { return e.message.includes('another account'); } }"""))
 
         # 12. Small build preserves full-build cloud core intact!
@@ -665,10 +665,10 @@ def main():
         page.evaluate("NileAccount.signOut()")
         wait_for(page, "!NileAccount.isSignedIn()")
         check('guest legacy keys unchanged after sign-out from both accounts', page.evaluate("""() => ({
-            v0: localStorage.getItem('nileClub.v1.0'),
-            e0: localStorage.getItem('nileClub.extra.0'),
-            v1: localStorage.getItem('nileClub.v1.1'),
-            e1: localStorage.getItem('nileClub.extra.1'),
+            v0: localStorage.getItem('nileClub.v1.g5.0'),
+            e0: localStorage.getItem('nileClub.extra.g5.0'),
+            v1: localStorage.getItem('nileClub.v1.g5.1'),
+            e1: localStorage.getItem('nileClub.extra.g5.1'),
         })""") == guest_before)
 
         # 15. Multi-tab divergent edit conflict detection (duplicated tab shares sessionStorage).
@@ -697,14 +697,14 @@ def main():
               'tab-conflict' in (t1_st, t2_st), (t1_st, t2_st))
         clean_tab = t1 if t2_st == 'tab-conflict' else t2
         clean_tab.evaluate("""() => {
-            localStorage.setItem('nileClub.extra.0', JSON.stringify({house:{coins:7,own:{chicken:1,sunflower:1,grass:4},put:{},wear:{},q:{},m:{},day:{date:today(),coins:0,q:{},games:{},run:0}}}));
+            localStorage.setItem('nileClub.extra.g5.0', JSON.stringify({house:{coins:7,own:{chicken:1,sunflower:1,grass:4},put:{},wear:{},q:{},m:{},day:{date:today(),coins:0,q:{},games:{},run:0}}}));
         }""")
         clean_tab.locator('#naStatusBtn').click()
         clean_tab.get_by_role('button', name='Import guest slot').click()
         clean_tab.get_by_role('button', name='Preview Player 1').click()
         check('guest import preview shows coins and confirmation before copying', '7 coins' in clean_tab.locator('#nileAcctDialog').inner_text())
         clean_tab.get_by_role('button', name='Cancel', exact=True).click()
-        check('guest slot untouched after cancel', clean_tab.evaluate("JSON.parse(localStorage.getItem('nileClub.extra.0')).house.coins === 7"))
+        check('guest slot untouched after cancel', clean_tab.evaluate("JSON.parse(localStorage.getItem('nileClub.extra.g5.0')).house.coins === 7"))
         ctx_tab.close()
 
         # 16. Verify Replace cloud with this device option on CAS 409 (fresh ctx so no throttle).
@@ -929,7 +929,7 @@ def main():
         pgf.evaluate("""() => {
             const orig = Storage.prototype.setItem;
             Storage.prototype.setItem = function(k, v) {
-                if (k === 'nileClub.extra.0') throw new DOMException('Full', 'QuotaExceededError');
+                if (k === 'nileClub.extra.g5.0') throw new DOMException('Full', 'QuotaExceededError');
                 return orig.call(this, k, v);
             };
             clubBank.answer({game:'kit', id:'guest-mem-only', right:true, ms:3000});
@@ -956,24 +956,24 @@ def main():
         pev.evaluate("NileAccount.recordEvent({id:'ev-g5-stale-fin', kind:'lesson', action:'completed', code:'lesson:ar05', label:'G5 Stale'}); NileAccount.syncNow(); void 0")
         pev.wait_for_timeout(150)
         assert backend.held_events, 'expected held g5 events'
-        # Switch to child-6!
+        # Switch to child-5b!
         pev.evaluate("NileAccount.signOut()")
         wait_for(pev, "!NileAccount.isSignedIn()")
-        ui_auth(pev, 'login', 6, 'synth-g6', 'pass-g6-test')
-        wait_for(pev, "NileAccount.isSignedIn() && NileAccount.getProfile()?.id === 'child-6'")
+        ui_auth(pev, 'login', 5, 'synth-g5b', 'pass-g5b-test')
+        wait_for(pev, "NileAccount.isSignedIn() && NileAccount.getProfile()?.id === 'child-5b'")
         pev.locator('#nileAcctDialog .na-close').click()
         backend.hold_next_events = True
         pev.evaluate("NileAccount.recordEvent({id:'ev-g6-active-fin', kind:'lesson', action:'completed', code:'lesson:ar06', label:'G6 Active'}); NileAccount.syncNow(); void 0")
         pev.wait_for_timeout(150)
         assert backend.held_events, 'expected held g6 events'
         # Now release child-5's stale events response!
-        g6_ev_before = len([r for r in backend.requests if r['sub'] == 'events' and r['grade'] == 6])
+        g6_ev_before = len([r for r in backend.requests if r['sub'] == 'events' and 'ev-g6-active-fin' in json.dumps(r['body'])])
         backend.held_events.pop(0)()
         pev.wait_for_timeout(150)
-        # Try triggering another syncNow for child-6 while child-6's event request is STILL in-flight!
+        # Try triggering another syncNow for child-5b while child-5b's event request is STILL in-flight!
         pev.evaluate("NileAccount.syncNow(); void 0")
         pev.wait_for_timeout(150)
-        g6_ev_after = len([r for r in backend.requests if r['sub'] == 'events' and r['grade'] == 6])
+        g6_ev_after = len([r for r in backend.requests if r['sub'] == 'events' and 'ev-g6-active-fin' in json.dumps(r['body'])])
         check('stale inflightEvents finally does not allow duplicate request for new profile', g6_ev_after == g6_ev_before == 1, (g6_ev_before, g6_ev_after))
         backend.release_held_events()
         ctx_ev.close()
@@ -1050,7 +1050,7 @@ def main():
         pag.wait_for_timeout(300)
         check('delayed login after Guest cancel does not activate or save sessionStorage',
               pag.evaluate("!NileAccount.isSignedIn() && !sessionStorage.getItem('nileAccount.v1.session')"))
-        # Grade change cancels in-flight login too!
+        # Switching to Create account cancels in-flight login too; no other grade is selectable.
         pag.locator('#naStatusBtn').click()
         pag.fill('#naUsername', 'synth-g5')
         pag.fill('#naPassword', 'pass-g5-test')
@@ -1060,10 +1060,10 @@ def main():
             if backend.held_logins: break
             pag.wait_for_timeout(100)
         assert backend.held_logins, 'expected second held login'
-        pag.locator('label[for="naGrade6"]').click()
+        pag.locator('.na-tabs').get_by_role('button', name='Create account', exact=True).click()
         backend.release_held_logins()
         pag.wait_for_timeout(300)
-        check('delayed login after Grade switch does not activate or save sessionStorage',
+        check('delayed login after auth-mode switch does not activate or save sessionStorage',
               pag.evaluate("!NileAccount.isSignedIn() && !sessionStorage.getItem('nileAccount.v1.session')"))
         ctx_ag.close()
 

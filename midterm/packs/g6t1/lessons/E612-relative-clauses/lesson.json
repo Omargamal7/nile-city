@@ -4,23 +4,29 @@
   "title": "Relative clauses",
   "label": "Paper 1 · Relative clauses",
   "source": "Grammar and Sentence Structure booklet · p. 61, PDF page 65; Grammar booklet, school model answers (all first term) · p. 61, PDF page 65 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Present Perfect and Relative Pronouns sheet, school model answers · p. 1, PDF page 1; Present Perfect and Relative Pronouns sheet, school model answers · p. 2, PDF page 2 · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-sentence-lab",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Noun",
-          "Relative clause",
-          "Who / which",
-          "Whose / where"
+        "kind": "relative",
+        "title": "Link more details",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "A noun",
+          "More detail"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Relative clauses"
+        "after": [
+          "noun",
+          "who",
+          "detail"
+        ],
+        "icons": [],
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "Let's explore relative clauses. Which approach would you like?",
       "choices": {
@@ -28,90 +34,401 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-sentence-lab"
     },
     {
       "name": "show1",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Noun",
-          "Relative clause",
-          "Who / which",
-          "Whose / where"
+        "kind": "roles",
+        "title": "People or things",
+        "rows": [
+          [
+            "person",
+            "who"
+          ],
+          [
+            "thing",
+            "which"
+          ]
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Relative clauses"
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "person",
+          "thing"
+        ],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "A relative pronoun starts a relative clause. The clause tells more about a noun.; who: for people; which: for things, objects and animals; that: can be used instead of who or which; whose: replaces a possessive (his, her, its, their) for people, animals or things; when: for time; where: for place"
+      "say": "A relative pronoun starts a relative clause. The clause tells more about a noun. who: for people; which: for things, objects and animals",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b2",
+      "set": {
+        "kind": "roles",
+        "title": "Link or ownership",
+        "rows": [
+          [
+            "person / thing",
+            "that"
+          ],
+          [
+            "Her mother",
+            "whose"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "person",
+          "person"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "that: can be used instead of who or which; whose: replaces a possessive (his, her, its, their) for people, animals or things",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b3",
+      "set": {
+        "kind": "roles",
+        "title": "Time or place",
+        "rows": [
+          [
+            "Time",
+            "when"
+          ],
+          [
+            "Place",
+            "where"
+          ]
+        ],
+        "labels": [],
+        "before": [],
+        "after": [],
+        "icons": [
+          "time",
+          "place"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "when: for time; where: for place",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Noun",
-          "Relative clause",
-          "Who / which",
-          "Whose / where"
+        "kind": "relative",
+        "title": "Person and action",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Doctor",
+          "Cures patients"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Relative clauses"
+        "after": [
+          "person",
+          "who",
+          "cures"
+        ],
+        "icons": [
+          "person"
+        ],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: A doctor is a person who cures patients. This is the pet which I bought yesterday. This is the hospital where my aunt works."
+      "say": "From the booklet: A doctor is a person who cures patients.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b2",
+      "set": {
+        "kind": "relative",
+        "title": "Thing and detail",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Pet",
+          "I bought it"
+        ],
+        "after": [
+          "pet",
+          "which",
+          "I bought"
+        ],
+        "icons": [
+          "thing"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "This is the pet which I bought yesterday.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show2b3",
+      "set": {
+        "kind": "relative",
+        "title": "Place and detail",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "Hospital",
+          "Aunt works there"
+        ],
+        "after": [
+          "hospital",
+          "where",
+          "aunt works"
+        ],
+        "icons": [
+          "place"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "This is the hospital where my aunt works.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show3",
       "set": {
-        "mode": "chain",
+        "kind": "join",
+        "title": "Find the same person",
+        "rows": [],
         "labels": [
-          "Noun",
-          "Relative clause",
-          "Who / which",
-          "Whose / where"
+          "Same person"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Relative clauses"
+        "before": [
+          "The girl",
+          "Her mother"
+        ],
+        "after": [
+          "Girl",
+          "Her"
+        ],
+        "icons": [
+          "person"
+        ],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "Step 1: find the word that is the same in both sentences.; Step 2: replace the second one (he, it, her, there, then) with the right relative pronoun.; Step 3: put the clause right after the noun it describes."
+      "say": "Step 1: find the word that is the same in both sentences.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b2",
+      "set": {
+        "kind": "relative",
+        "title": "Replace the pronoun",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "The girl",
+          "Her mother"
+        ],
+        "after": [
+          "girl",
+          "whose",
+          "mother"
+        ],
+        "icons": [
+          "person"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Step 2: replace the second one (he, it, her, there, then) with the right relative pronoun.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b3",
+      "set": {
+        "kind": "relative",
+        "title": "Attach after the noun",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "The girl",
+          "mother teaches"
+        ],
+        "after": [
+          "girl",
+          "whose",
+          "mother teaches"
+        ],
+        "icons": [
+          "person"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Step 3: put the clause right after the noun it describes.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show4",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Noun",
-          "Relative clause",
-          "Who / which",
-          "Whose / where"
+        "kind": "relative",
+        "title": "Ownership",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "The girl",
+          "Her mother"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Relative clauses"
+        "after": [
+          "girl",
+          "whose",
+          "mother teaches"
+        ],
+        "icons": [
+          "person"
+        ],
+        "focus": -1,
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers:; The girl won the spelling competition. Her mother is a teacher. becomes The girl whose mother is a teacher won the spelling competition.; The library is very popular. We study there after school. becomes The library where we study after school is very popular.; I remember the afternoon. We received our exam results then. becomes I remember the afternoon when we received our exam results."
+      "say": "School answers: The girl won the spelling competition. Her mother is a teacher. becomes The girl whose mother is a teacher won the spelling competition.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show4b2",
+      "set": {
+        "kind": "relative",
+        "title": "Place",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "The library",
+          "Study there"
+        ],
+        "after": [
+          "library",
+          "where",
+          "we study"
+        ],
+        "icons": [
+          "place"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "The library is very popular. We study there after school. becomes The library where we study after school is very popular.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show4b3",
+      "set": {
+        "kind": "relative",
+        "title": "Time",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "The afternoon",
+          "Results then"
+        ],
+        "after": [
+          "afternoon",
+          "when",
+          "results came"
+        ],
+        "icons": [
+          "time"
+        ],
+        "focus": -1,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "I remember the afternoon. We received our exam results then. becomes I remember the afternoon when we received our exam results.",
+      "scene": "english-sentence-lab",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "relative",
+        "title": "Woman and car",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "The woman",
+          "Her car"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Relative clauses"
+        "after": [
+          "woman",
+          "whose",
+          "car"
+        ],
+        "icons": [
+          "person"
+        ],
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "She is the woman ______ car was stolen last week.",
       "choices": {
@@ -124,22 +441,31 @@
       "then": {
         "do": "show",
         "say": "Whose replaces a possessive (her car). School answer."
-      }
+      },
+      "scene": "english-sentence-lab"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "relative",
+        "title": "Café and lunch",
+        "rows": [],
+        "labels": [],
+        "before": [
+          "The café",
+          "Lunch there"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Relative clauses"
+        "after": [
+          "café",
+          "where",
+          "we ate"
+        ],
+        "icons": [
+          "place"
+        ],
+        "focus": -1,
+        "variant": "practice"
       },
       "ask": "This is the café ______ we had lunch last week.",
       "choices": {
@@ -152,7 +478,8 @@
       "then": {
         "do": "show",
         "say": "A café is a place, so where. School answer."
-      }
+      },
+      "scene": "english-sentence-lab"
     }
   ],
   "later": {
