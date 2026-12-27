@@ -8,6 +8,8 @@ function scene(name,o){
 // The build turns every spoken text of lesson.json into the key of its recording, so here say, ask and wrong are keys.
 function sceneLesson(o){
  const names=o.steps.map(s=>s.name),kindOf=s=>s.scene||o.scene
+ // Only Grade 6 Science and Maths use the new explicit demonstration controls.
+ const touchDemo=openPack.grade===6&&['sc','ma'].includes(o.subject)
  // A step is checked when the game opens, so a missing state or movement is found by the first test.
  for(const s of o.steps){
   const c=scenes[kindOf(s)],where=`Lesson ${o.id}, step ${s.name}: scene ${kindOf(s)} `
@@ -31,14 +33,30 @@ function sceneLesson(o){
    if(!m)return L.play(key)
    return L.play(key,{least:m.ms,before:()=>{state(m.from);m.before?.(L,set)},move:()=>L.still()?[]:m.play(L,set),cues:[...(L.still()?[]:m.cues?.(L,set)||[]),[m.ms,()=>state(m.to)]]})
   }
-  const act=(name,key)=>L.run(async()=>{L.next();await play(name,key);L.next(go(s.next),next)})
-  L.screen(n,`<div class="scScene S-${kindOf(s)}">${c.draw(L,set)}</div>`)
+  const act=(name,key,interactive=false)=>L.run(async()=>{
+   if(interactive)L.stageStatic('playing')
+   L.next()
+   if(interactive){
+    const status=document.createElement('span');status.className='g6SceneBusy';status.setAttribute('role','status');status.textContent='Showing animation…';L.one('.pkDo').append(status)
+   }
+   await play(name,key)
+   if(interactive){
+    const replay=()=>act(name,key,true)
+    L.next(go(s.next),next,'↻ Replay animation',replay)
+    L.sceneReplay(replay)
+   }else L.next(go(s.next),next)
+  })
+  L.screen(n,`<div class="scScene S-${kindOf(s)}">${c.draw(L,set)}</div>`,'',touchDemo?'g6Scene '+(s.choices?'g6SceneChoice':'g6SceneDemo'):'')
   state(s.at||c.moves[s.do]?.from||c.moves[s.then?.do]?.from||Object.keys(c.states)[0])
+  if(touchDemo)L.stageStatic()
   if(s.choices){
    await L.choose(s.name,L.buttons(s.choices,s.look||(Object.values(s.choices).some(t=>t.length>12)?'one':'')),s.right||Object.keys(s.choices)[0],{ask:s.ask,wrong:s.wrong,free:s.free,oops:k=>{const m=s.oops?.[k];if(m)state(c.moves[m].to)}})
    return s.then?act(s.then.do,s.then.say):L.next(go(s.next),next)
   }
-  // He starts the movement himself: he taps a thing in the picture.
+  // Every Grade 6 ungraded movement has its own deliberate picture action,
+  // plus a large ordinary button. No progress or score is recorded for starting.
+  if(touchDemo&&s.do){await L.sceneAction(s.tap||{});return act(s.do,s.say,true)}
+  // Preserve the established Grade 5 behaviour and any non-movement screens.
   if(s.tap)await L.touch(s.tap.thing,s.tap.ask)
   return act(s.do,s.say)
  }]))
