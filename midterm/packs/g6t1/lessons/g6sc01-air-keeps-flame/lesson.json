@@ -52,7 +52,7 @@
     },
     {
       "name": "try",
-      "at": "sealed_out",
+      "at": "sealed_question",
       "ask": "What is the missing condition when a candle in a sealed jar goes out with wax still left?",
       "choices": {
         "a": "More wax",
@@ -68,7 +68,7 @@
     },
     {
       "name": "fresh",
-      "at": "open_burn",
+      "at": "open_question",
       "ask": "The same candle is in an open jar. What supports the flame?",
       "choices": {
         "a": "Fresh air",
