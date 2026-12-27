@@ -1,0 +1,227 @@
+{
+  "order": 706,
+  "subject": "en",
+  "title": "Video games vocabulary and context",
+  "label": "Paper 2 · Video games vocabulary and context",
+  "source": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 21, PDF page 24 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 2,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Games",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "ask": "Let's explore video games vocabulary and context. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Games",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "do": "show",
+      "say": "addiction: a strong dependence on an activity or habit that is hard to stop; aggression: hostile or violent behavior toward others; social isolation: being separated from other people; moderation: doing something in a balanced way, not too much or too little; problem-solving skills: the ability to find solutions to difficult situations; develop quick thinking: to improve the ability to make fast decisions;"
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Games",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "do": "show",
+      "say": "enhance hand-eye coordination: to improve using your hands and eyes together; encourage creativity: to inspire imaginative and original thinking"
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Games",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "do": "show",
+      "say": "a great way to unwind: a good method to relax and relieve stress; get carried away: to become too involved or too excited about something"
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Games",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "do": "show",
+      "say": "From the booklet exercise: Taking deep breaths and listening to music is a great way to unwind."
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Games",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "do": "show",
+      "say": "If you meet a word you do not know, use context clues. They are the words around it.; Underline the clue. Then write the meaning."
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "chain",
+        "labels": [
+          "Games",
+          "Word",
+          "Meaning",
+          "Use"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "do": "show",
+      "say": "From the booklet: Alex recognized that Sophia was making an effort to put him at ease, so he granted her a quick smile.; School answer: granted means gave."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "ask": "It's important to eat in ______; too much junk food can be harmful.",
+      "choices": {
+        "a": "moderation",
+        "b": "opponents",
+        "c": "social isolation",
+        "d": "quick thinking"
+      },
+      "right": "a",
+      "wrong": "Moderation means not too much or too little (booklet definition).",
+      "then": {
+        "do": "show",
+        "say": "Moderation means not too much or too little (booklet definition)."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Video games vocabulary and context"
+      },
+      "ask": "Which means becoming too involved or excited?",
+      "choices": {
+        "a": "get carried away",
+        "b": "boost",
+        "c": "moderation"
+      },
+      "right": "a",
+      "wrong": "The booklet defines get carried away as becoming too involved or excited.",
+      "then": {
+        "do": "show",
+        "say": "The booklet defines get carried away as becoming too involved or excited."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which means being separated from other people?",
+    "answer": [
+      [
+        "social isolation",
+        "Social isolation is separation from others."
+      ]
+    ],
+    "source": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html · derived practice (not a school answer)",
+    "choices": {
+      "a": "quick thinking",
+      "b": "moderation",
+      "c": "social isolation"
+    },
+    "right": "c"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p2-e621-1",
+        "g6t1-en-p2-e621-2",
+        "g6t1-en-p2-e621-3",
+        "g6t1-en-p2-e621-review1",
+        "g6t1-en-p2-e621-review2",
+        "g6t1-en-p2-e621-review3",
+        "g6t1-en-p2-e621-review4",
+        "g6t1-en-p2-e621-review5",
+        "g6t1-en-p2-e621-review6",
+        "g6t1-en-p2-e621-review7"
+      ],
+      "label": "Paper 2 · Video games vocabulary and context"
+    }
+  ]
+}

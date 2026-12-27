@@ -1,0 +1,223 @@
+{
+  "order": 562,
+  "subject": "en",
+  "title": "Reported speech: changes in person and time",
+  "label": "Reported speech: changes in person and time",
+  "source": "School A-Level Paper I; Grammar booklet pp.48–51; revision E/I; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "Reported speech tells what was said without quotation marks. With a past reporting verb, school examples often backshift present to past, will to would, can to could; pronouns change to match the speaker, and now/today/tomorrow may become then/that day/the next day. Preserve the meaning and viewpoint.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "I am ready",
+          "She said she was ready"
+        ],
+        [
+          "Tomorrow",
+          "The next day"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Reported speech: changes in person and time"
+          ],
+          [
+            "Discover",
+            "She said she was ready"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “I am ready”?",
+      "choices": {
+        "g0": "She said she was ready",
+        "g1": "The next day"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "I am ready",
+            "She said she was ready"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "I am ready: She said she was ready."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Tomorrow",
+            "The next day"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Tomorrow: The next day."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Reported speech tells what was said without quotation marks."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Reported speech tells what was said without quotation marks."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "With a past reporting verb, school examples often backshift present to past, will to would, can to could; pronouns change to match the speaker, and now/today/tomorrow may become then/that day/the next day."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "With a past reporting verb, school examples often backshift present to past, will to would, can to could; pronouns change to match the speaker, and now/today/tomorrow may become then/that day/the next day."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Preserve the meaning and viewpoint."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Preserve the meaning and viewpoint."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A girl said, “I am tired.”"
+          ],
+          [
+            "Answer",
+            "She said that she was tired."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A girl said, “I am tired.” — Which reported version matches?",
+      "choices": {
+        "o0": "She said that I am tired.",
+        "o1": "She said that she was tired.",
+        "o2": "She says she were tired."
+      },
+      "right": "o1",
+      "wrong": "Past reporting changes I to she and am to was.",
+      "then": {
+        "do": "reveal",
+        "say": "Past reporting changes I to she and am to was."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "He said, “I will help tomorrow.”"
+          ],
+          [
+            "Answer",
+            "He said he would help the next day."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "He said, “I will help tomorrow.” — Which reported version matches?",
+      "choices": {
+        "o0": "He said he would help the next day.",
+        "o1": "He said I will help tomorrow.",
+        "o2": "He said he helps yesterday."
+      },
+      "right": "o0",
+      "wrong": "Will becomes would and tomorrow becomes the next day.",
+      "then": {
+        "do": "reveal",
+        "say": "Will becomes would and tomorrow becomes the next day."
+      }
+    }
+  ],
+  "later": {
+    "ask": "They said, “We can swim.” — Which reported version matches?",
+    "say": "They said, “We can swim.” — Which reported version matches?",
+    "choices": {
+      "o0": "They said we can swim.",
+      "o1": "They said that they could swim.",
+      "o2": "They said that they swim yesterday."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "They said that they could swim.",
+        "We becomes they and can becomes could."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.48–51; revision E/I; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e562-1",
+        "g5t1-en-p1-e562-2",
+        "g5t1-en-p1-e562-3",
+        "g5t1-en-p1-e562-4",
+        "g5t1-en-p1-e562-5"
+      ],
+      "label": "Reported speech: changes in person and time"
+    }
+  ]
+}

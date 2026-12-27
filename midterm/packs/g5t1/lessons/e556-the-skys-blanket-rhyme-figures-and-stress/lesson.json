@@ -1,0 +1,254 @@
+{
+  "order": 556,
+  "subject": "en",
+  "title": "The Sky’s Blanket: rhyme, figures and stress",
+  "label": "The Sky’s Blanket: rhyme, figures and stress",
+  "source": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). The Sky’s Blanket.",
+  "listen": "The second school poem uses pairs of rhyming lines. The sky putting on a coat gives it a human action (personification); stars compared to candles with like is a simile; a moon described as a key is a metaphor. Important meaning words often receive stress when read aloud.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "deep",
+          "asleep"
+        ],
+        [
+          "coat",
+          "float"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "The Sky’s Blanket: rhyme, figures and stress"
+          ],
+          [
+            "Discover",
+            "asleep"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “deep”?",
+      "choices": {
+        "g0": "asleep",
+        "g1": "float"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "deep",
+            "asleep"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "deep: asleep."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "coat",
+            "float"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "coat: float."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "key",
+            "me"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "key: me."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "high",
+            "goodbye"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "high: goodbye."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The second school poem uses pairs of rhyming lines."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The second school poem uses pairs of rhyming lines."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "The sky putting on a coat gives it a human action (personification); stars compared to candles with like is a simile; a moon described as a key is a metaphor."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "The sky putting on a coat gives it a human action (personification); stars compared to candles with like is a simile; a moon described as a key is a metaphor."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Important meaning words often receive stress when read aloud."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Important meaning words often receive stress when read aloud."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Pairs are heard at the ends of its lines."
+          ],
+          [
+            "Answer",
+            "coat and float"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Pairs are heard at the ends of its lines. — Choose the rhyming pair from the school poem.",
+      "choices": {
+        "o0": "coat and float",
+        "o1": "coat and deep",
+        "o2": "key and high"
+      },
+      "right": "o0",
+      "wrong": "Coat and float end with the same sound.",
+      "then": {
+        "do": "reveal",
+        "say": "Coat and float end with the same sound."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "“The sky puts on its winter coat.”"
+          ],
+          [
+            "Answer",
+            "Personification"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "“The sky puts on its winter coat.” — Which figure is used?",
+      "choices": {
+        "o0": "Metaphor",
+        "o1": "Personification",
+        "o2": "Onomatopoeia"
+      },
+      "right": "o1",
+      "wrong": "Putting on a coat is a human action given to the sky.",
+      "then": {
+        "do": "reveal",
+        "say": "Putting on a coat is a human action given to the sky."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Stars float like candles. — Which figure is used?",
+    "say": "Stars float like candles. — Which figure is used?",
+    "choices": {
+      "o0": "Simile",
+      "o1": "Idiom",
+      "o2": "Metaphor"
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "Simile",
+        "Like links the stars and candles."
+      ]
+    ],
+    "source": "School A-Level scope Paper I; Ministry Poetry Sheet (700548) and Model Answers (700547). The Sky’s Blanket."
+  },
+  "games": [
+    {
+      "game": "english-evidence",
+      "items": [
+        "g5t1-en-p1-e556-1",
+        "g5t1-en-p1-e556-2",
+        "g5t1-en-p1-e556-3",
+        "g5t1-en-p1-e556-4",
+        "g5t1-en-p1-e556-5",
+        "g5t1-en-p1-e556-6"
+      ],
+      "label": "The Sky’s Blanket: rhyme, figures and stress"
+    }
+  ]
+}

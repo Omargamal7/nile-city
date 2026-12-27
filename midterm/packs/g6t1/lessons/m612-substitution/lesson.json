@@ -15,19 +15,17 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "m²+2",
-          "m=5"
-        ],
-        "blocks": [
-          "25",
-          "+2"
-        ],
-        "result": "27"
+        "mode": "steps",
+        "lines": [
+          "m² + 2    m = 5",
+          "5² + 2",
+          "25 + 2",
+          "27"
+        ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "If m=5, what does m stand for?",
       "choices": {
         "g0": "5",
@@ -38,36 +36,32 @@
     },
     {
       "name": "show1",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "m²+2",
-          "m=5"
-        ],
-        "blocks": [
-          "25",
-          "+2"
-        ],
-        "result": "27"
+        "mode": "steps",
+        "lines": [
+          "m² + 2    m = 5",
+          "5² + 2",
+          "25 + 2",
+          "27"
+        ]
       },
-      "do": "turn",
+      "do": "show",
       "say": "Replace m by 5: 5²+2=25+2=27."
     },
     {
       "name": "show2",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "3x+4",
-          "x=−2"
-        ],
-        "blocks": [
-          "3(−2)",
-          "+4"
-        ],
-        "result": "−2"
+        "mode": "steps",
+        "lines": [
+          "3x + 4    x = −2",
+          "3(−2) + 4",
+          "−6 + 4",
+          "−2"
+        ]
       },
-      "do": "turn",
+      "do": "show",
       "say": "Put a negative replacement in brackets: 3(−2)+4=−6+4=−2."
     },
     {
@@ -87,16 +81,17 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "4x + 3; x = 2"
-        ],
-        "blocks": [
+        "mode": "steps",
+        "lines": [
+          "4x + 3    x = 2",
+          "4×2 + 3",
+          "8 + 3",
           "11"
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "4x+3 when x=2?",
       "choices": {
         "o0": "14",
@@ -107,22 +102,23 @@
       "right": "o2",
       "wrong": "Replace x by 2: 4×2+3=8+3=11.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "Replace x by 2: 4×2+3=8+3=11."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "algebra-manipulatives",
       "set": {
-        "words": [
-          "a² + 1; a = 3"
-        ],
-        "blocks": [
+        "mode": "steps",
+        "lines": [
+          "a² + 1    a = 3",
+          "3² + 1",
+          "9 + 1",
           "10"
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "a²+1 when a=3?",
       "choices": {
         "o0": "10",
@@ -133,7 +129,7 @@
       "right": "o0",
       "wrong": "Replace a by 3: 3×3+1=9+1=10.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "Replace a by 3: 3×3+1=9+1=10."
       }
     }
@@ -166,5 +162,17 @@
       ],
       "label": "Substitute a number for a letter"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "algebra-manipulatives",
+    "set": {
+      "mode": "steps",
+      "lines": [
+        "m² + 2    m = 5",
+        "5² + 2",
+        "25 + 2",
+        "27"
+      ]
+    }
+  }
 }

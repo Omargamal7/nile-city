@@ -1,0 +1,269 @@
+{
+  "order": 566,
+  "subject": "en",
+  "title": "Question tags: switch positive and negative",
+  "label": "Question tags: switch positive and negative",
+  "source": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "A question tag checks something. Match the subject and helping verb. Positive sentence uses negative tag; negative sentence uses positive tag. With no helper, use do/does (present) or did (past). Special forms: I am → aren’t I?; Let’s → shall we?",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "She likes apples",
+          "doesn’t she?"
+        ],
+        [
+          "He isn’t late",
+          "is he?"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Question tags: switch positive and negative"
+          ],
+          [
+            "Discover",
+            "doesn’t she?"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “She likes apples”?",
+      "choices": {
+        "g0": "doesn’t she?",
+        "g1": "is he?"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "She likes apples",
+            "doesn’t she?"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "She likes apples: doesn’t she?."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "He isn’t late",
+            "is he?"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "He isn’t late: is he?."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Let’s",
+            "shall we?"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Let’s: shall we?."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A question tag checks something."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A question tag checks something."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Match the subject and helping verb."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Match the subject and helping verb."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Positive sentence uses negative tag; negative sentence uses positive tag."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Positive sentence uses negative tag; negative sentence uses positive tag."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "With no helper, use do/does (present) or did (past)."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "With no helper, use do/does (present) or did (past)."
+    },
+    {
+      "name": "rule5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Special forms: I am → aren’t I?; Let’s → shall we?"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Special forms: I am → aren’t I?; Let’s → shall we?"
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "She likes apples, ___ "
+          ],
+          [
+            "Answer",
+            "doesn’t she?"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "She likes apples, ___  — Choose the question tag.",
+      "choices": {
+        "o0": "doesn’t she?",
+        "o1": "does she?",
+        "o2": "isn’t she?"
+      },
+      "right": "o0",
+      "wrong": "Positive present simple with she takes negative doesn’t she.",
+      "then": {
+        "do": "reveal",
+        "say": "Positive present simple with she takes negative doesn’t she."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "They weren’t at school, ___ "
+          ],
+          [
+            "Answer",
+            "were they?"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "They weren’t at school, ___  — Choose the question tag.",
+      "choices": {
+        "o0": "weren’t they?",
+        "o1": "were they?",
+        "o2": "are they?"
+      },
+      "right": "o1",
+      "wrong": "Negative were takes positive were they.",
+      "then": {
+        "do": "reveal",
+        "say": "Negative were takes positive were they."
+      }
+    }
+  ],
+  "later": {
+    "ask": "We won the match, ___  — Choose the question tag.",
+    "say": "We won the match, ___  — Choose the question tag.",
+    "choices": {
+      "o0": "won’t we?",
+      "o1": "did we?",
+      "o2": "didn’t we?"
+    },
+    "right": "o2",
+    "answer": [
+      [
+        "didn’t we?",
+        "Past simple won takes negative didn’t we."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.78–82; revision K; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e566-1",
+        "g5t1-en-p1-e566-2",
+        "g5t1-en-p1-e566-3",
+        "g5t1-en-p1-e566-4",
+        "g5t1-en-p1-e566-5",
+        "g5t1-en-p1-e566-6"
+      ],
+      "label": "Question tags: switch positive and negative"
+    }
+  ]
+}

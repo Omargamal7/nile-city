@@ -1,0 +1,193 @@
+{
+  "order": 559,
+  "subject": "en",
+  "title": "Punctuation: capitals, end marks and commas",
+  "label": "Punctuation: capitals, end marks and commas",
+  "source": "School A-Level Paper I; Grammar booklet pp.38–44; revision B/C pp.2–3; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "Begin a sentence with a capital. A statement ends in a full stop, a question with a question mark, a strong exclamation with an exclamation mark. Use commas in lists, after introductory clauses and after yes/no when appropriate.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Statement",
+          "The bus arrived."
+        ],
+        [
+          "Question",
+          "Where is the bus?"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Punctuation: capitals, end marks and commas"
+          ],
+          [
+            "Discover",
+            "The bus arrived."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Statement”?",
+      "choices": {
+        "g0": "The bus arrived.",
+        "g1": "Where is the bus?"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Statement",
+            "The bus arrived."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Begin a sentence with a capital."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Question",
+            "Where is the bus?"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A statement ends in a full stop, a question with a question mark, a strong exclamation with an exclamation mark."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Exclamation",
+            "Watch out!"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Use commas in lists, after introductory clauses and after yes/no when appropriate."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Where is the bus ___ "
+          ],
+          [
+            "Answer",
+            "?"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Where is the bus ___  — Choose the punctuation mark.",
+      "choices": {
+        "o0": ".",
+        "o1": "?",
+        "o2": "!"
+      },
+      "right": "o1",
+      "wrong": "A direct question needs a question mark.",
+      "then": {
+        "do": "reveal",
+        "say": "A direct question needs a question mark."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Watch out ___ "
+          ],
+          [
+            "Answer",
+            "!"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Watch out ___  — Choose the strongest end mark.",
+      "choices": {
+        "o0": "?",
+        "o1": "!",
+        "o2": ";"
+      },
+      "right": "o1",
+      "wrong": "The warning is an exclamation.",
+      "then": {
+        "do": "reveal",
+        "say": "The warning is an exclamation."
+      }
+    }
+  ],
+  "later": {
+    "ask": "We packed our food and drinks before a trip. — Choose the correctly punctuated list.",
+    "say": "We packed our food and drinks before a trip. — Choose the correctly punctuated list.",
+    "choices": {
+      "o0": "We packed bread juice, and water.",
+      "o1": "We packed bread, juice and water.",
+      "o2": "We packed, bread juice and water."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "We packed bread, juice and water.",
+        "Commas separate items in a list; the comma before and is optional."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.38–44; revision B/C pp.2–3; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e559-1",
+        "g5t1-en-p1-e559-2",
+        "g5t1-en-p1-e559-3",
+        "g5t1-en-p1-e559-4",
+        "g5t1-en-p1-e559-5"
+      ],
+      "label": "Punctuation: capitals, end marks and commas"
+    }
+  ]
+}

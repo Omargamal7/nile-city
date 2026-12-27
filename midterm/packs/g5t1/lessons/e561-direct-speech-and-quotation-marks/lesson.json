@@ -1,0 +1,237 @@
+{
+  "order": 561,
+  "subject": "en",
+  "title": "Direct speech and quotation marks",
+  "label": "Direct speech and quotation marks",
+  "source": "School A-Level Paper I; Grammar booklet pp.45–47; Mid-Year Grammar Revision Sheet 773339.",
+  "listen": "Direct speech repeats exact words. Put spoken words inside quotation marks. With a reporting clause before speech, use a comma followed by the opening quotation mark and a capital. A question or exclamation keeps its mark inside the quotation.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "Reporting clause",
+          "She said,"
+        ],
+        [
+          "Spoken words",
+          "“I am ready.”"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Direct speech and quotation marks"
+          ],
+          [
+            "Discover",
+            "She said,"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “Reporting clause”?",
+      "choices": {
+        "g0": "She said,",
+        "g1": "“I am ready.”"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Reporting clause",
+            "She said,"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Reporting clause: She said,."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Spoken words",
+            "“I am ready.”"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Spoken words: “I am ready.”."
+    },
+    {
+      "name": "rule1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Direct speech repeats exact words."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Direct speech repeats exact words."
+    },
+    {
+      "name": "rule2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "Put spoken words inside quotation marks."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "Put spoken words inside quotation marks."
+    },
+    {
+      "name": "rule3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "With a reporting clause before speech, use a comma followed by the opening quotation mark and a capital."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "With a reporting clause before speech, use a comma followed by the opening quotation mark and a capital."
+    },
+    {
+      "name": "rule4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Remember",
+            "A question or exclamation keeps its mark inside the quotation."
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "A question or exclamation keeps its mark inside the quotation."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The reporter introduces a statement."
+          ],
+          [
+            "Answer",
+            "She said, “I am ready.”"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The reporter introduces a statement. — Which is correctly punctuated direct speech?",
+      "choices": {
+        "o0": "She said, “I am ready.”",
+        "o1": "She said I am ready.",
+        "o2": "She said, “i am ready”."
+      },
+      "right": "o0",
+      "wrong": "The reporting clause has a comma; exact spoken words begin with a capital and contain the full stop.",
+      "then": {
+        "do": "reveal",
+        "say": "The reporting clause has a comma; exact spoken words begin with a capital and contain the full stop."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "A child asks for permission."
+          ],
+          [
+            "Answer",
+            "“May I go?” she asked."
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "A child asks for permission. — Choose the correctly punctuated question.",
+      "choices": {
+        "o0": "“May I go?” she asked.",
+        "o1": "“May I go”? she asked.",
+        "o2": "“May I go.” she asked."
+      },
+      "right": "o0",
+      "wrong": "The spoken question mark belongs inside the quotation marks.",
+      "then": {
+        "do": "reveal",
+        "say": "The spoken question mark belongs inside the quotation marks."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Choose direct rather than reported speech. — Which sentence repeats exact spoken words?",
+    "say": "Choose direct rather than reported speech. — Which sentence repeats exact spoken words?",
+    "choices": {
+      "o0": "He said that he was tired.",
+      "o1": "He said, “I am tired.”",
+      "o2": "He was tired."
+    },
+    "right": "o1",
+    "answer": [
+      [
+        "He said, “I am tired.”",
+        "Direct speech quotes the exact words, whereas reported speech paraphrases."
+      ]
+    ],
+    "source": "School A-Level Paper I; Grammar booklet pp.45–47; Mid-Year Grammar Revision Sheet 773339."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p1-e561-1",
+        "g5t1-en-p1-e561-2",
+        "g5t1-en-p1-e561-3",
+        "g5t1-en-p1-e561-4"
+      ],
+      "label": "Direct speech and quotation marks"
+    }
+  ]
+}

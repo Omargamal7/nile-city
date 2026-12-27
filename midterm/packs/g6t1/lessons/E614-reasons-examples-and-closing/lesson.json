@@ -1,0 +1,239 @@
+{
+  "order": 614,
+  "subject": "en",
+  "title": "Reasons, examples and closing",
+  "label": "Paper 1 · Reasons, examples and closing",
+  "source": "Writing Booklet, first term · p. 27, PDF page 29; Writing Booklet, first term · p. 31, PDF page 33 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 28, PDF page 30; Writing Booklet, first term · p. 32, PDF page 34; Prompt 3 classwork: Every Rose Has Its Thorns (social media) · PDF page 3 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Writing Booklet, first term · p. 29, PDF page 31 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+  "scene": "english-g6-cards",
+  "paper": 1,
+  "steps": [
+    {
+      "name": "guess",
+      "at": "neutral",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "ask": "Let's explore reasons, examples and closing. Which approach would you like?",
+      "choices": {
+        "a": "See an example",
+        "b": "Work it out"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "do": "show",
+      "say": "Body 1 gives the pros. Body 2 gives the cons of the same topic.; Each body paragraph has these parts in order:; topic sentence; reason; elaboration (explain the reason more); example; closing sentence; Use transition words so the reader can follow."
+    },
+    {
+      "name": "show2",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 0,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "do": "show",
+      "say": "From the model's organizer (pros): reason complete with a click of a button; elaboration complete from any location; example take exams from home when sick; closing sentence improve accessibility and convenience."
+    },
+    {
+      "name": "show3",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "do": "show",
+      "say": "The closing has two parts:; Restate the thesis: say the thesis again in different words.; Call for action: give the decision to the reader."
+    },
+    {
+      "name": "show4",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "do": "show",
+      "say": "Model closings from the school:; The ball is in your court. Would you undergo online exams?; The final verdict is yours. What will you choose?"
+    },
+    {
+      "name": "show5",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "do": "show",
+      "say": "Transition words link ideas. The booklet groups them:; giving pros and cons: First, To begin with, Second, Next, Another reason, Finally, Most importantly; elaborating: To elaborate, To illustrate, In other words, This means, Simply put; examples: For example, For instance, In particular, Specifically, In fact; presenting the cons: On the other hand, By contrast, On the contrary, Alternatively;"
+    },
+    {
+      "name": "show6",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "do": "show",
+      "say": "concluding: In conclusion, To sum it up, All things considered, As can be seen"
+    },
+    {
+      "name": "show7",
+      "set": {
+        "mode": "argument",
+        "labels": [
+          "Reason",
+          "Explain",
+          "Example",
+          "Close"
+        ],
+        "index": 2,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "do": "show",
+      "say": "More expressions: benefits and drawbacks, pros and cons, merits and demerits, highlights and challenges, opponents and proponents, upside and downside."
+    },
+    {
+      "name": "use",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "ask": "What does Body paragraph 1 discuss?",
+      "choices": {
+        "a": "the pros",
+        "b": "the cons",
+        "c": "the call for action"
+      },
+      "right": "a",
+      "wrong": "Body 1 is the pros. Body 2 is the cons (booklet).",
+      "then": {
+        "do": "show",
+        "say": "Body 1 is the pros. Body 2 is the cons (booklet)."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "neutral",
+      "set": {
+        "mode": "practice",
+        "labels": [
+          "Read",
+          "Choose",
+          "Check",
+          "Explain"
+        ],
+        "index": 1,
+        "selected": 0,
+        "heading": "Reasons, examples and closing"
+      },
+      "ask": "Which sentence is a call for action?",
+      "choices": {
+        "a": "The ball is in your court. Would you undergo online exams?",
+        "b": "In today's world, young people increasingly face online exams.",
+        "c": "For example, an ill student can take an exam from home."
+      },
+      "right": "a",
+      "wrong": "A call for action puts the decision in the reader's hands (booklet model closing).",
+      "then": {
+        "do": "show",
+        "say": "A call for action puts the decision in the reader's hands (booklet model closing)."
+      }
+    }
+  ],
+  "later": {
+    "ask": "Which transition is used to present the cons?",
+    "answer": [
+      [
+        "On the other hand",
+        "The booklet lists On the other hand under transitions when presenting the cons."
+      ]
+    ],
+    "source": "Writing Booklet, first term · p. 29, PDF page 31 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+    "choices": {
+      "a": "To begin with",
+      "b": "On the other hand",
+      "c": "For instance"
+    },
+    "right": "b"
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g6t1-en-p1-e614-1",
+        "g6t1-en-p1-e614-2",
+        "g6t1-en-p1-e614-3",
+        "g6t1-en-p1-e614-4",
+        "g6t1-en-p1-e614-extra5",
+        "g6t1-en-p1-e614-extra6"
+      ],
+      "label": "Paper 1 · Reasons, examples and closing"
+    }
+  ]
+}

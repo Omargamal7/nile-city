@@ -25,7 +25,7 @@ jobs:
           LC_ALL: C.UTF-8
         run: python3 build.py && python3 build.py sample && python3 midterm/web_build.py
       - name: Test in Chrome, before anything is published
-        timeout-minutes: 30
+        timeout-minutes: 45
         run: |
           pip install playwright
           playwright install --with-deps chromium
@@ -40,6 +40,11 @@ jobs:
       - name: Test Grade 6 lessons, games and profile separation
         timeout-minutes: 20
         run: python3 -u midterm/qa/g6test.py
+      - name: Test both grades’ A-Level English papers and practice
+        timeout-minutes: 55
+        run: |
+          python3 -u midterm/qa/english_matrix.py
+          python3 -u midterm/qa/englishtest.py
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'

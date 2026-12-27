@@ -1,0 +1,223 @@
+{
+  "order": 508,
+  "subject": "en",
+  "title": "Prompt 2 vocabulary: a voyage and discovery",
+  "label": "Prompt 2 vocabulary: a voyage and discovery",
+  "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1.",
+  "listen": "dark clouds gathered means stormy clouds began forming. the sea was restless means the ocean was moving and unsettled. wooden wreck creaked means the old broken ship made cracking sounds. like finding a needle in a haystack means something very difficult to find. hold my breath means pause breathing briefly from tension or surprise.",
+  "asks": {
+    "guess": "Explore",
+    "use": "Try a new case",
+    "fresh": "One fresh case"
+  },
+  "names": {},
+  "scene": "e5-learning-map",
+  "cover": {
+    "scene": "e5-learning-map",
+    "set": {
+      "cards": [
+        [
+          "dark clouds gathered",
+          "stormy clouds began forming"
+        ],
+        [
+          "the sea was restless",
+          "the ocean was moving and unsettled"
+        ]
+      ],
+      "given": 2
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Explore",
+            "Prompt 2 vocabulary: a voyage and discovery"
+          ],
+          [
+            "Discover",
+            "stormy clouds began forming"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Which description might fit “dark clouds gathered”?",
+      "choices": {
+        "g0": "stormy clouds began forming",
+        "g1": "the ocean was moving and unsettled"
+      },
+      "free": true,
+      "next": "Show me"
+    },
+    {
+      "name": "show1",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "dark clouds gathered",
+            "stormy clouds began forming"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "dark clouds gathered means stormy clouds began forming."
+    },
+    {
+      "name": "show2",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "the sea was restless",
+            "the ocean was moving and unsettled"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "the sea was restless means the ocean was moving and unsettled."
+    },
+    {
+      "name": "show3",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "wooden wreck creaked",
+            "the old broken ship made cracking sounds"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "wooden wreck creaked means the old broken ship made cracking sounds."
+    },
+    {
+      "name": "show4",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "like finding a needle in a haystack",
+            "something very difficult to find"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "like finding a needle in a haystack means something very difficult to find."
+    },
+    {
+      "name": "show5",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "hold my breath",
+            "pause breathing briefly from tension or surprise"
+          ]
+        ],
+        "given": 0
+      },
+      "do": "reveal",
+      "say": "hold my breath means pause breathing briefly from tension or surprise."
+    },
+    {
+      "name": "use",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "Before the storm, ___ above the boat."
+          ],
+          [
+            "Answer",
+            "dark clouds gathered"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "Before the storm, ___ above the boat. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "laughter echoed",
+        "o1": "dark clouds gathered",
+        "o2": "sunlight danced"
+      },
+      "right": "o1",
+      "wrong": "dark clouds gathered: stormy clouds began forming.",
+      "then": {
+        "do": "reveal",
+        "say": "dark clouds gathered: stormy clouds began forming."
+      }
+    },
+    {
+      "name": "fresh",
+      "scene": "e5-learning-map",
+      "set": {
+        "cards": [
+          [
+            "Read",
+            "The sailors held the rail because ___ and the waves rocked the ship."
+          ],
+          [
+            "Answer",
+            "the sea was restless"
+          ]
+        ],
+        "given": 1
+      },
+      "at": "closed",
+      "ask": "The sailors held the rail because ___ and the waves rocked the ship. — Choose the word or phrase that fits.",
+      "choices": {
+        "o0": "the sea was still",
+        "o1": "the trees swayed",
+        "o2": "the sea was restless"
+      },
+      "right": "o2",
+      "wrong": "the sea was restless: the ocean was moving and unsettled.",
+      "then": {
+        "do": "reveal",
+        "say": "the sea was restless: the ocean was moving and unsettled."
+      }
+    }
+  ],
+  "later": {
+    "ask": "As we stepped onto the deck, the ___ under our feet. — Choose the word or phrase that fits.",
+    "say": "As we stepped onto the deck, the ___ under our feet. — Choose the word or phrase that fits.",
+    "choices": {
+      "o0": "wooden wreck creaked",
+      "o1": "bright sun sparkled",
+      "o2": "picnic basket opened"
+    },
+    "right": "o0",
+    "answer": [
+      [
+        "wooden wreck creaked",
+        "wooden wreck creaked: the old broken ship made cracking sounds."
+      ]
+    ],
+    "source": "School A-Level Paper II; Wonders Fiction pp.46–58; Model Exam pp.60–63; B04 Grade 5 Writing Booklet, term 1."
+  },
+  "games": [
+    {
+      "game": "english-workshop",
+      "items": [
+        "g5t1-en-p2-e508-1",
+        "g5t1-en-p2-e508-2",
+        "g5t1-en-p2-e508-3",
+        "g5t1-en-p2-e508-4",
+        "g5t1-en-p2-e508-5"
+      ],
+      "label": "Prompt 2 vocabulary: a voyage and discovery"
+    }
+  ]
+}

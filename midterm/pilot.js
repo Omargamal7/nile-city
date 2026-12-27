@@ -1,14 +1,15 @@
 // Learn Mode shares the two local profiles, never the revision marks.
 // The pair lesson is in pair.js. Every other lesson is a folder in midterm/packs/g5t1/lessons and shows up here by itself, in the order it gives.
 const pilotLessons=!openPack.pair?{}:{a:{title:'Who gets the thanks?',subject:'ar',order:103,label:'المُثَنَّى',page:'ar17',cover:()=>pairPitch('thank')}}
-const lessonGroups=Object.values(openPack.subjects).flatMap(s=>s.groups)
+const lessonGroups=s=>openPack.subjects[s]?.groups||[]
 const pilotAll=()=>({...pilotLessons,...lessons})
 const pilotDue=k=>k==='a'?pairDue():lessonDue(k)
 function pilotStart(k,at){if(k==='a')pairStart(at);else lessonStart(k,at)}
 // Under each subject the tiles stand in groups, by the order numbers of the lessons (pack.json).
-const pilotGroup=n=>lessonGroups.filter(g=>n>=g[0]).sort((a,b)=>a[0]-b[0]).pop()?.[1]||'Lessons'
+const pilotGroup=(s,n)=>lessonGroups(s).filter(g=>n>=g[0]).sort((a,b)=>a[0]-b[0]).pop()?.[1]||'Lessons'
 function home(){
  const all=pilotAll(),subjects=Object.keys(openPack.subjects),names=Object.fromEntries(subjects.map(s=>[s,openPack.subjects[s].name]))
+ const paperJumps=all&&subjects.includes('en')?openPack.subjects.en.groups.map(([n,label],i)=>`<button onclick="document.getElementById('pEn-${i}')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${label}</button>`).join(''):''
  const tile=k=>{
   const a=all[k]
   return `<button class="pTile p${a.subject==='ar'?'a':'w'}" data-pilot="${k}" onclick="pilotStart('${k}')"><div class="pArt">${a.cover().replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</div><div class="pDesc"><small>${names[a.subject]}</small><strong>${a.title}</strong><span ${tongue(a.label)}>${a.label}</span></div><div class="pGo">${k==='a'?pairLabel():lessonLabel(k)} ${icon('next',18)}</div></button>`
@@ -19,12 +20,12 @@ function home(){
  ${courseSwitch()}
  ${pilotSmall||!openPack.games.length?'':`<div class="row center">${revBtn(icon('die')+' Practice · '+gamesLabel(),'originalCity()','pill')}</div>`}
  ${pilotHouse()}
- <div class="pJump">${subjects.filter(s=>Object.values(all).some(o=>o.subject===s)).map(s=>`<button onclick="document.getElementById('pS-${s}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${names[s]}</button>`).join('')}</div>
+ <div class="pJump">${subjects.filter(s=>Object.values(all).some(o=>o.subject===s)).map(s=>`<button onclick="document.getElementById('pS-${s}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${names[s]}</button>`).join('')}${paperJumps}</div>
  ${subjects.map(s=>{
   const mine=Object.keys(all).filter(k=>all[k].subject===s).sort((x,y)=>all[x].order-all[y].order)
   if(!mine.length)return ''
-  const rows=[...new Set(mine.map(k=>pilotGroup(all[k].order)))].map(g=>[g,mine.filter(k=>pilotGroup(all[k].order)===g)])
-  return `<h2 class="pSubject" id="pS-${s}">${names[s]}</h2>`+rows.map(([g,ks])=>`<h3 class="pGroup">${g}</h3><div class="pTiles pMany">${ks.map(tile).join('')}</div>`).join('')}).join('')}
+  const rows=[...new Set(mine.map(k=>pilotGroup(s,all[k].order)))].map(g=>[g,mine.filter(k=>pilotGroup(s,all[k].order)===g)])
+  return `<h2 class="pSubject" id="pS-${s}">${names[s]}</h2>`+rows.map(([g,ks],i)=>`<h3 class="pGroup" ${s==='en'?'id="pEn-'+i+'"':''}>${g}</h3><div class="pTiles pMany">${ks.map(tile).join('')}</div>`).join('')}).join('')}
  <div class="row launchrow center">${revBtn(icon('book',18)+' Learning notes','pilotNotes()')}${pilotSmall?'':(revRadio.length?revBtn(speaker()+' Listening stories','radioMenu()'):'')+revBtn(icon('die')+' '+gamesLabel(),'originalCity()')}</div>${typeof offlineLine==='function'?offlineLine():''}</div>`,'home')
 }
 // The way to the clubhouse: missions, coins, garden and shop.
