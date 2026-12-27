@@ -15,19 +15,14 @@
   "steps": [
     {
       "name": "guess",
-      "scene": "number-line",
+      "scene": "signed-number-lab",
       "set": {
-        "from": "-10",
-        "to": "10",
-        "points": [
-          "-8",
-          "8"
-        ],
-        "stops": [
-          "0"
+        "mode": "below",
+        "values": [
+          -8
         ]
       },
-      "at": "empty",
+      "at": "neutral",
       "ask": "At 8 m below sea level, which sign?",
       "choices": {
         "g0": "Minus",
@@ -38,48 +33,41 @@
     },
     {
       "name": "show1",
-      "scene": "number-line",
+      "scene": "signed-number-lab",
       "set": {
-        "from": "-10",
-        "to": "10",
-        "points": [
-          "-8",
-          "8"
-        ],
-        "stops": [
-          "0"
+        "mode": "opposite",
+        "values": [
+          -8,
+          8
         ]
       },
-      "do": "drop",
+      "do": "show",
       "say": "Eight metres below sea level is −8. Its opposite +8 is the same distance on the other side."
     },
     {
       "name": "rule",
-      "scene": "word-blocks",
+      "scene": "signed-number-lab",
       "set": {
-        "words": [
-          "Above zero, below zero, opposite"
-        ],
-        "blocks": [
-          "Reference zero"
+        "mode": "opposite",
+        "values": [
+          -8,
+          8
         ]
       },
-      "do": "turn",
+      "do": "show",
       "say": "Zero is the reference. Positive numbers can describe heights above sea level or temperatures above freezing; negative numbers can describe below. Integers are whole-number steps including negatives and zero. Opposites have equal distance from zero on opposite sides; their sum is zero. Zero is its own opposite.",
       "next": "Use it"
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "signed-number-lab",
       "set": {
-        "words": [
-          "7 below zero"
-        ],
-        "blocks": [
-          "−7"
+        "mode": "below",
+        "values": [
+          -7
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "A temperature 7° below zero?",
       "choices": {
         "o0": "+7",
@@ -90,22 +78,21 @@
       "right": "o2",
       "wrong": "Below zero has a minus sign, so 7 below is −7.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "Below zero has a minus sign, so 7 below is −7."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "signed-number-lab",
       "set": {
-        "words": [
-          "Opposite of −13"
-        ],
-        "blocks": [
-          "13"
+        "mode": "opposite",
+        "values": [
+          -13,
+          13
         ]
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Opposite of −13?",
       "choices": {
         "o0": "13",
@@ -116,7 +103,7 @@
       "right": "o0",
       "wrong": "The opposite at the same distance on the other side of zero is +13.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "The opposite at the same distance on the other side of zero is +13."
       }
     }
@@ -149,5 +136,14 @@
       ],
       "label": "Above zero, below zero, opposite"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "signed-number-lab",
+    "set": {
+      "mode": "below",
+      "values": [
+        -8
+      ]
+    }
+  }
 }

@@ -4,7 +4,7 @@
   "title": "Find the missing value",
   "label": "Find the missing value",
   "source": "Grade 6 Maths draft M615. HW pp28–29; CW p95; NOV p2 Q5; M p38 A Q2.4, p40.",
-  "scene": "grade6-coordinate-grid",
+  "scene": "math-balance-line",
   "steps": [
     {
       "name": "guess",
@@ -41,7 +41,7 @@
         "kind": 0,
         "variant": ""
       },
-      "do": "show",
+      "do": "first",
       "say": "An equation says two expressions have the same value. Solving finds the input that makes it true. Think of a balanced scale: do the same operation to both sides. Undo addition with subtraction, multiplication with division. Substitute back to verify."
     },
     {
@@ -145,5 +145,19 @@
       ],
       "label": "Find the missing value"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "math-balance-line",
+    "set": {
+      "mode": "eq",
+      "values": [
+        2,
+        3,
+        13
+      ],
+      "label": "2m + 3 = 13",
+      "kind": 0,
+      "variant": ""
+    }
+  }
 }

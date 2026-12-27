@@ -4,7 +4,7 @@
   "title": "Ask a statistical question, read a frequency table",
   "label": "Ask a statistical question, read a frequency table",
   "source": "Grade 6 Maths draft M620. HW required pp42–43; CW p134; M week12 pp53–55.",
-  "scene": "grade6-data-display",
+  "scene": "math-statistics-workshop",
   "steps": [
     {
       "name": "guess",
@@ -18,7 +18,12 @@
         ],
         "label": "Fruit categories",
         "kind": 0,
-        "variant": ""
+        "variant": "",
+        "labels": [
+          "Apple",
+          "Mango",
+          "Banana"
+        ]
       },
       "ask": "Ready to explore?",
       "choices": {
@@ -39,9 +44,14 @@
         ],
         "label": "Fruit categories",
         "kind": 0,
-        "variant": ""
+        "variant": "",
+        "labels": [
+          "Apple",
+          "Mango",
+          "Banana"
+        ]
       },
-      "do": "show",
+      "do": "first",
       "say": "A statistical question expects variability across responses. \"What time did today's lesson begin?\" has one exact answer; \"How many minutes did each pupil spend reading yesterday?\" has many possible answers. Data may be numerical (minutes) or categorical (favourite colour). Frequency is how many observations have a value/category. A bar graph has separate bars for categories."
     },
     {
@@ -55,7 +65,12 @@
         ],
         "label": "Fruit categories",
         "kind": 0,
-        "variant": ""
+        "variant": "",
+        "labels": [
+          "Apple",
+          "Mango",
+          "Banana"
+        ]
       },
       "do": "show",
       "say": "Favourite fruit: apple 4, mango 7, banana 3. The total is 4+7+3=14. Mango is most frequent. \"Favourite fruit\" is categorical data, even though counts are numbers.",
@@ -145,5 +160,24 @@
       ],
       "label": "Ask a statistical question, read a frequency table"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "math-statistics-workshop",
+    "set": {
+      "mode": "bars",
+      "values": [
+        4,
+        7,
+        3
+      ],
+      "label": "Fruit categories",
+      "kind": 0,
+      "variant": "",
+      "labels": [
+        "Apple",
+        "Mango",
+        "Banana"
+      ]
+    }
+  }
 }
