@@ -60,7 +60,7 @@ function barMotion(L,id,scale,from,to){let f=s=>({transform:'scaleY('+s+')',tran
 scene('plant-day-night',{
  set:{bag:false,bars:'shown'},
  things:['sky'],
- draw:(L,set)=>L.full('<g stroke="none">'+stageSvg(set)+'</g>')+L.piece('sky',skyBtn,[53,3,80,80],{tap:'Day and night switch',also:'disabled'}),
+ draw:(L,set)=>L.full('<g stroke="none">'+stageSvg(set)+'</g>')+L.piece('sky',skyBtn,[518,3,80,80],{tap:'Day and night switch',also:'disabled'}),
  states:Object.fromEntries(['day','dayNet','night','bagBefore','bagAfter','wrongStop','wrongCO2Up'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   dayFlow:{from:'day',to:'dayNet',ms:3200,play:L=>[gasMotion(L,'#pgPhotoIn',0,3100),gasMotion(L,'#pgRespIn',100,3150)]},
