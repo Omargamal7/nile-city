@@ -11,7 +11,7 @@ const nfmt=n=>Math.round(n*100)/100;
 function dataArt(s,open=true,choice=null){
 let a=s.values||[],kind=s.kind||0,mode=s.mode||"dots",reveal=!open,sel=choice==null?null:String(choice);
 let out=rect(10,10,540,280,"#0d263b",19,"#50809a")+rect(18,18,524,44,"#143b52",12);
-let title={eq:"Balance workshop",ineq:"Number line",rule:"Airlift terminal",grid:"Flight grid",bars:"Stadium records",dots:"Dot plot",hist:"Histogram intervals",box:"Data bench",mean:"Sharing station",spread:"Stadium observations"}[mode]||"Maths";
+let title={eq:"Balance workshop",ineq:"Number line",rule:"Airlift terminal",grid:"Flight grid",bars:"Stadium records",dots:"Dot plot",hist:open?"Data intervals":"Histogram intervals",box:"Data bench",mean:"Sharing station",spread:"Stadium observations"}[mode]||"Maths";
 out+=text(280,46,title,22,"#e8f7f4");
 const marker=(x,y,t,c="#ffd271")=>rect(x-23,y-19,46,36,"#223d4a",6,c)+text(x,y+6,t,16,c);
 const base=(lo,hi,y=222)=>{let z=x=>53+(x-lo)/(hi-lo||1)*454;out+=line(49,y,513,y,"#afc6cd",3);let inc=Math.max(1,Math.ceil((hi-lo)/10));for(let n=lo;n<=hi;n+=inc)out+=line(z(n),y-6,z(n),y+6)+text(z(n),y+27,n,14);return z};
@@ -43,8 +43,8 @@ let [x,y]=a.map(Number),gx=n=>94+n*47,gy=n=>239-n*20;for(let i=0;i<=8;i++){out+=
 out+=line(gx(0),gy(0),gx(8)+15,gy(0),"#b5d3dc",3)+line(gx(0),gy(0),gx(0),gy(8)-10,"#b5d3dc",3)+text(494,257,"x",16)+text(73,73,"y",16);
 if(reveal){out+=line(gx(0),gy(0),gx(x),gy(0),"#ffd271",4)+line(gx(x),gy(0),gx(x),gy(y),"#ffd271",4)+dot(gx(x),gy(y),10,"#64ddbd")+text(gx(x)+12,gy(y)-12,"("+x+", "+y+")",16,"#64ddbd","start");let p=sel?.match(/\((-?\d+),\s*(-?\d+)\)/);if(p&&+p[1]!==x||p&&+p[2]!==y)out+=dot(gx(+p[1]),gy(+p[2]),7,"#ffc273")}
 }
-else if(mode==="bars"||mode==="hist"){let hi=Math.max(...a,1),w=mode==="hist"?119:84;out+=line(81,239,484,239,"#c0d2d6",2);for(let i=0;i<=hi;i+=Math.max(1,Math.ceil(hi/5)))out+=text(67,239-i/hi*142+4,i,12);
-a.forEach((v,i)=>{let x=101+i*(mode==="hist"?119:130),y=239-v/hi*142;out+=rect(x,y,w,239-y,i===1?"#36aa9c":"#3a82a5",mode==="hist"?0:6)+text(x+w/2,259,mode==="hist"?i*10+"–<"+(i+1)*10:["A","B","C"][i],14);if(reveal)out+=text(x+w/2,y-8,v,17,"#ffd271")});
+else if(mode==="bars"||mode==="hist"){let hi=Math.max(...a,1),w=mode==="hist"?119:84;out+=line(81,239,484,239,"#c0d2d6",2);for(let i=0;i<=hi;i+=Math.max(1,Math.ceil(hi/5)))out+=text(67,239-i/hi*124+4,i,16);
+a.forEach((v,i)=>{let x=101+i*(mode==="hist"?119:130),y=239-v/hi*124;out+=rect(x,y,w,239-y,i===1?"#36aa9c":"#3a82a5",mode==="hist"?0:6)+text(x+w/2,259,mode==="hist"?i*10+"–<"+(i+1)*10:["A","B","C"][i],18);if(reveal)out+=text(x+w/2,y-8,v,20,"#ffd271")});
 if(reveal)out+=text(280,83,"Total: "+a.reduce((p,v)=>p+v,0),18,"#64ddbd");
 }
 else if(mode==="mean"&&s.variant==="total-count"){out+=card(135,104,290,55,"Total: "+a[0]);out+=text(280,187,a[1]+" equal trays",19);if(reveal)out+=text(280,237,"Each = "+a[0]+" ÷ "+a[1]+" = "+nfmt(a[0]/a[1]),24,"#64ddbd")}
