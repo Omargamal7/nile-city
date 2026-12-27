@@ -4,24 +4,26 @@
   "title": "Fiction genres and plot",
   "label": "Paper 2 · Fiction genres and plot",
   "source": "Wonders Fiction Booklet · p. 2, PDF page 5 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 8, PDF page 11; Fiction Booklet, school model answers (to p. 36) · p. 19, PDF page 22; Fiction Booklet, school model answers (to p. 36) · p. 25, PDF page 28 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 9, PDF page 12 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-fiction-lab",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Exposition",
-          "Rising action",
-          "Climax",
-          "Falling action",
-          "Resolution"
+        "kind": "genre",
+        "title": "Fiction worlds",
+        "icons": [
+          "school",
+          "magic"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Realistic",
+          "Fantasy"
+        ],
+        "tag": "Explore stories",
+        "stage": 0,
+        "variant": "practice"
       },
       "ask": "Let's explore fiction genres and plot. Which approach would you like?",
       "choices": {
@@ -29,130 +31,632 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-fiction-lab"
     },
     {
       "name": "show1",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Exposition",
-          "Rising action",
-          "Climax",
-          "Falling action",
-          "Resolution"
+        "kind": "genre",
+        "title": "Fiction genres",
+        "icons": [
+          "school",
+          "magic"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Real life?",
+          "Imagined world"
+        ],
+        "tag": "Made-up stories",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "Fiction: stories that are made up by a writer.; The booklet lists eight fiction genres:; Realistic fiction: could happen in real life, with believable characters and events.; Fantasy: imaginary worlds with magic or magical creatures.; Folktale: traditional stories passed down by speaking, often teaching a lesson.; Myth: ancient stories that explain nature, gods, or how the world began.;"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Fiction: stories that are made up by a writer. The booklet lists eight fiction genres:"
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Realistic fiction",
+        "icons": [
+          "school"
+        ],
+        "labels": [
+          "Believable events"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Realistic fiction: could happen in real life, with believable characters and events."
+    },
+    {
+      "name": "show1b3",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Fantasy",
+        "icons": [
+          "magic"
+        ],
+        "labels": [
+          "Magic world"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Fantasy: imaginary worlds with magic or magical creatures."
+    },
+    {
+      "name": "show1b4",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Folktale",
+        "icons": [
+          "oral"
+        ],
+        "labels": [
+          "Passed down"
+        ],
+        "tag": "Teaches a lesson",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Folktale: traditional stories passed down by speaking, often teaching a lesson."
+    },
+    {
+      "name": "show1b5",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Myth",
+        "icons": [
+          "myth"
+        ],
+        "labels": [
+          "Ancient story"
+        ],
+        "tag": "Explains nature",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Myth: ancient stories that explain nature, gods, or how the world began."
     },
     {
       "name": "show2",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Exposition",
-          "Rising action",
-          "Climax",
-          "Falling action",
-          "Resolution"
+        "kind": "genre",
+        "title": "Science fiction",
+        "icons": [
+          "space"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Advanced science"
+        ],
+        "tag": "Future or space",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "Science fiction: based on advanced science or technology, often in the future or space.; Historical fiction: set in the past, with made-up characters but real historical settings or events.; Fairy tale: magical stories for children, often with royalty, talking animals and happy endings.; Tall tale: exaggerated, funny stories about larger-than-life characters."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Science fiction: based on advanced science or technology, often in the future or space."
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Historical fiction",
+        "icons": [
+          "history"
+        ],
+        "labels": [
+          "Real past setting"
+        ],
+        "tag": "Made-up characters",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Historical fiction: set in the past, with made-up characters but real historical settings or events."
+    },
+    {
+      "name": "show2b3",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Fairy tale",
+        "icons": [
+          "fairy"
+        ],
+        "labels": [
+          "Magic and royalty"
+        ],
+        "tag": "Often happy ending",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Fairy tale: magical stories for children, often with royalty, talking animals and happy endings."
+    },
+    {
+      "name": "show2b4",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Tall tale",
+        "icons": [
+          "tall"
+        ],
+        "labels": [
+          "Larger than life"
+        ],
+        "tag": "Exaggeration",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Tall tale: exaggerated, funny stories about larger-than-life characters."
     },
     {
       "name": "show3",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Exposition",
-          "Rising action",
-          "Climax",
-          "Falling action",
-          "Resolution"
+        "kind": "genre",
+        "title": "Genre clues",
+        "icons": [
+          "oral",
+          "school"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Clue 1",
+          "Clue 2"
+        ],
+        "tag": "Look for features",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "Many questions say: Circle two features that show the genre. The school answers give these:; Folktale (The Cricket and the Jaguar): It teaches a lesson. It is passed down from generation to generation.; Realistic fiction (Smart Start): It has dialogue that shows what the characters say.; Historical fiction (The Fearsome Machine): It has made-up characters. It is fictional, but the historical details are accurate and believable."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Many questions say: Circle two features that show the genre. The school answers give these:"
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Folktale clues",
+        "icons": [
+          "oral",
+          "cricket"
+        ],
+        "labels": [
+          "Passed down",
+          "A lesson"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Folktale (The Cricket and the Jaguar): It teaches a lesson. It is passed down from generation to generation."
+    },
+    {
+      "name": "show3b3",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Realistic features",
+        "icons": [
+          "school",
+          "greeting"
+        ],
+        "labels": [
+          "Believable",
+          "Dialogue"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Realistic fiction (Smart Start): It has dialogue that shows what the characters say."
+    },
+    {
+      "name": "show3b4",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "genre",
+        "title": "Historical details",
+        "icons": [
+          "history",
+          "car"
+        ],
+        "labels": [
+          "Past setting",
+          "Fictional roles"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Historical fiction (The Fearsome Machine): It has made-up characters. It is fictional, but the historical details are accurate and believable."
     },
     {
       "name": "show4",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Exposition",
-          "Rising action",
-          "Climax",
-          "Falling action",
-          "Resolution"
+        "kind": "genre",
+        "title": "A folktale lesson",
+        "icons": [
+          "victory"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Small can win"
+        ],
+        "tag": "Strength is not size",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "School answer: most folktales end with the smaller character winning Because folktales often teach that intelligence, kindness, or courage can overcome strength."
     },
     {
       "name": "show5",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Exposition",
-          "Rising action",
-          "Climax",
-          "Falling action",
-          "Resolution"
+        "kind": "plot",
+        "title": "The plot unfolds",
+        "icons": [
+          "cricket"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Story begins"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "The plot is the events of the story in order. The school chart has five parts:; Exposition: the setting and characters are introduced.; Rising action: the conflict builds up.; Climax: the peak of the problem.; Falling action: the plan to fight (what happens after the peak).; Resolution: the lesson learnt (how it ends)."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The plot is the events of the story in order. The school chart has five parts:"
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "Opening the story",
+        "icons": [
+          "cricket"
+        ],
+        "labels": [
+          "Exposition"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Exposition: the setting and characters are introduced."
+    },
+    {
+      "name": "show5b3",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "Conflict grows",
+        "icons": [
+          "threat"
+        ],
+        "labels": [
+          "Rising action"
+        ],
+        "tag": "",
+        "stage": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Rising action: the conflict builds up."
+    },
+    {
+      "name": "show5b4",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "Peak of conflict",
+        "icons": [
+          "threat"
+        ],
+        "labels": [
+          "Climax"
+        ],
+        "tag": "",
+        "stage": 2,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Climax: the peak of the problem."
+    },
+    {
+      "name": "show5b5",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "After the peak",
+        "icons": [
+          "insects"
+        ],
+        "labels": [
+          "Falling action"
+        ],
+        "tag": "",
+        "stage": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Falling action: the plan to fight (what happens after the peak)."
+    },
+    {
+      "name": "show5b6",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "How it ends",
+        "icons": [
+          "victory"
+        ],
+        "labels": [
+          "Resolution"
+        ],
+        "tag": "",
+        "stage": 4,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Resolution: the lesson learnt (how it ends)."
     },
     {
       "name": "show6",
+      "scene": "english-fiction-lab",
       "set": {
-        "mode": "story",
-        "labels": [
-          "Exposition",
-          "Rising action",
-          "Climax",
-          "Falling action",
-          "Resolution"
+        "kind": "plot",
+        "title": "Cricket and Jaguar",
+        "icons": [
+          "cricket"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Five plot parts"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
       },
       "do": "show",
-      "say": "School chart for The Cricket and the Jaguar:; Exposition: Cricket chirps in the hot sun. Jaguar wants to sleep.; Rising action: Jaguar threatens Cricket, but Cricket keeps chirping.; Climax: Jaguar declares war on all crickets.; Falling action: Cricket and the insects fight Jaguar and his allies.; Resolution: The insects win, and Jaguar leaves defeated."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School chart for The Cricket and the Jaguar:"
+    },
+    {
+      "name": "show6b2",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "Chirping in the sun",
+        "icons": [
+          "cricket"
+        ],
+        "labels": [
+          "Exposition"
+        ],
+        "tag": "",
+        "stage": 0,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Exposition: Cricket chirps in the hot sun. Jaguar wants to sleep."
+    },
+    {
+      "name": "show6b3",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "Jaguar threatens",
+        "icons": [
+          "threat"
+        ],
+        "labels": [
+          "Rising action"
+        ],
+        "tag": "",
+        "stage": 1,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Rising action: Jaguar threatens Cricket, but Cricket keeps chirping."
+    },
+    {
+      "name": "show6b4",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "Jaguar declares war",
+        "icons": [
+          "threat"
+        ],
+        "labels": [
+          "Climax"
+        ],
+        "tag": "",
+        "stage": 2,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Climax: Jaguar declares war on all crickets."
+    },
+    {
+      "name": "show6b5",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "Insects fight back",
+        "icons": [
+          "insects"
+        ],
+        "labels": [
+          "Falling action"
+        ],
+        "tag": "",
+        "stage": 3,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Falling action: Cricket and the insects fight Jaguar and his allies."
+    },
+    {
+      "name": "show6b6",
+      "scene": "english-fiction-lab",
+      "set": {
+        "kind": "plot",
+        "title": "The insects win",
+        "icons": [
+          "victory"
+        ],
+        "labels": [
+          "Resolution"
+        ],
+        "tag": "",
+        "stage": 4,
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Resolution: The insects win, and Jaguar leaves defeated."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "genre",
+        "title": "Genre detective",
+        "icons": [
+          "history"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Historical fiction"
+        ],
+        "tag": "Real past setting",
+        "stage": 0,
+        "variant": "practice"
       },
       "ask": "Which genre is set in the past, with made-up characters but real historical settings or events?",
       "choices": {
@@ -166,22 +670,24 @@
       "then": {
         "do": "show",
         "say": "This is the booklet's definition of historical fiction."
-      }
+      },
+      "scene": "english-fiction-lab"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "genre",
+        "title": "Story clue",
+        "icons": [
+          "victory"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Fiction genres and plot"
+        "labels": [
+          "Teaches a lesson"
+        ],
+        "tag": "Folktale feature",
+        "stage": 0,
+        "variant": "practice"
       },
       "ask": "Tiny Cricket and the insects defeat Jaguar after he underestimates them. — Which folktale feature can you infer from this plot?",
       "choices": {
@@ -194,7 +700,8 @@
       "then": {
         "do": "show",
         "say": "The plot shows that size does not determine strength. This is the lesson the school answer identifies."
-      }
+      },
+      "scene": "english-fiction-lab"
     }
   ],
   "later": {

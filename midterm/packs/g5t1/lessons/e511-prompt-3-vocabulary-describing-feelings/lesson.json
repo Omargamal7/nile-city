@@ -11,41 +11,28 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-vocab-world",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-vocab-world",
     "set": {
-      "cards": [
-        [
-          "unforgettable",
-          "so special it will always be remembered"
-        ],
-        [
-          "relieved",
-          "happy or calmer after worry ends"
-        ]
-      ],
-      "given": 2
+      "title": "unforgettable",
+      "tag": "Always remembered",
+      "illustration": "unforgettable",
+      "fx": "pulse"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Prompt 3 vocabulary: describing feelings"
-          ],
-          [
-            "Discover",
-            "so special it will always be remembered"
-          ]
-        ],
-        "given": 1
+        "title": "",
+        "tag": "Always remembered",
+        "illustration": "unforgettable",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “unforgettable”?",
       "choices": {
         "g0": "so special it will always be remembered",
@@ -56,96 +43,100 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "unforgettable",
-            "so special it will always be remembered"
-          ]
-        ],
-        "given": 0
+        "title": "unforgettable",
+        "tag": "Always remembered",
+        "illustration": "unforgettable",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "unforgettable means so special it will always be remembered."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "unforgettable means so special it will always be remembered. A special memory stands out among the others."
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "relieved",
-            "happy or calmer after worry ends"
-          ]
-        ],
-        "given": 0
+        "title": "relieved",
+        "tag": "Calmer after worry",
+        "illustration": "relieved",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "relieved means happy or calmer after worry ends."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "relieved means happy or calmer after worry ends. A worried person feels better when the lost keys are found."
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "cheerful",
-            "happy and friendly"
-          ]
-        ],
-        "given": 0
+        "title": "cheerful",
+        "tag": "Happy and friendly",
+        "illustration": "cheerful",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "cheerful means happy and friendly."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "cheerful means happy and friendly. The two friends greet each other happily."
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "delightful",
-            "very pleasant and enjoyable"
-          ]
-        ],
-        "given": 0
+        "title": "delightful",
+        "tag": "Very enjoyable",
+        "illustration": "delightful",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "delightful means very pleasant and enjoyable."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "delightful means very pleasant and enjoyable. A pleasant sight or experience brings joy."
     },
     {
       "name": "show5",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "sparkling",
-            "shining brightly, or full of charm"
-          ]
-        ],
-        "given": 0
+        "title": "sparkling",
+        "tag": "Shining brightly",
+        "illustration": "sparkling",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "sparkling means shining brightly, or full of charm."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "sparkling means shining brightly, or full of charm. Little points of light glint on the jewel."
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "That camping trip was an ___ experience that we will always remember."
-          ],
-          [
-            "Answer",
-            "unforgettable"
-          ]
-        ],
-        "given": 1
+        "title": "unforgettable",
+        "tag": "Always remembered",
+        "illustration": "unforgettable",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "That camping trip was an ___ experience that we will always remember. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "ordinary",
@@ -155,27 +146,21 @@
       "right": "o1",
       "wrong": "unforgettable: so special it will always be remembered.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "unforgettable: so special it will always be remembered."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "We were ___ when we found the lost keys."
-          ],
-          [
-            "Answer",
-            "relieved"
-          ]
-        ],
-        "given": 1
+        "title": "relieved",
+        "tag": "Calmer after worry",
+        "illustration": "relieved",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "We were ___ when we found the lost keys. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "gloomy",
@@ -185,7 +170,7 @@
       "right": "o2",
       "wrong": "relieved: happy or calmer after worry ends.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "relieved: happy or calmer after worry ends."
       }
     }

@@ -4,23 +4,23 @@
   "title": "Present continuous and stative verbs",
   "label": "Paper 1 · Present continuous and stative verbs",
   "source": "Grammar and Sentence Structure booklet · p. 14, PDF page 18; Grammar and Sentence Structure booklet · p. 15, PDF page 19 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 28, PDF page 32; Grammar booklet, school model answers (all first term) · p. 28, PDF page 32 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-action-state",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Now",
-          "Be + ing",
-          "State",
-          "Base verb"
+        "title": "Now or a state",
+        "icons": [
+          "work",
+          "flower"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present continuous and stative verbs"
+        "labels": [
+          "Working",
+          "Smells"
+        ],
+        "tag": ""
       },
       "ask": "Let's explore present continuous and stative verbs. Which approach would you like?",
       "choices": {
@@ -28,90 +28,431 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-action-state"
     },
     {
       "name": "show1",
+      "scene": "english-action-state",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Now",
-          "Be + ing",
-          "State",
-          "Base verb"
+        "title": "Happening now",
+        "icons": [
+          "work"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present continuous and stative verbs"
+        "labels": [
+          "Working"
+        ],
+        "tag": "At the moment"
       },
       "do": "show",
-      "say": "The present continuous tense is for:; an action happening now: He's working at the moment.; the near future: I'm travelling to Paris soon.; a changing action: I'm getting better at English nowadays.; Form: am / is / are + verb + ing.; Signal words: now, at the moment, at the present time, this week, this month. Also Look! and Listen! in the exercises."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The present continuous tense is for:; an action happening now: He's working at the moment.;"
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-action-state",
+      "set": {
+        "title": "Near future",
+        "icons": [
+          "trip"
+        ],
+        "labels": [
+          "Travelling"
+        ],
+        "tag": "Soon"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "the near future: I'm travelling to Paris soon.;"
+    },
+    {
+      "name": "show1b3",
+      "scene": "english-action-state",
+      "set": {
+        "title": "Changing action",
+        "icons": [
+          "growth"
+        ],
+        "labels": [
+          "Getting better"
+        ],
+        "tag": "Nowadays"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "a changing action: I'm getting better at English nowadays.;"
+    },
+    {
+      "name": "show1b4",
+      "scene": "english-grammar",
+      "set": {
+        "kind": "examples",
+        "title": "Build the tense",
+        "examples": [
+          [
+            "I + work",
+            "am working"
+          ],
+          [
+            "He + work",
+            "is working"
+          ],
+          [
+            "They",
+            "are working"
+          ]
+        ]
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Form: am / is / are + verb + ing.;"
+    },
+    {
+      "name": "show1b5",
+      "scene": "english-grammar",
+      "set": {
+        "kind": "tokens",
+        "title": "Time clues",
+        "before": [
+          "now",
+          "this week"
+        ],
+        "after": [
+          "am",
+          "is",
+          "are"
+        ],
+        "chip": "+ ing",
+        "focus": -1
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Signal words: now, at the moment, at the present time, this week, this month. Also Look! and Listen! in the exercises."
     },
     {
       "name": "show2",
+      "scene": "english-grammar",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Now",
-          "Be + ing",
-          "State",
-          "Base verb"
+        "kind": "tokens",
+        "title": "Drop the final e",
+        "before": [
+          "smile"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present continuous and stative verbs"
+        "after": [
+          "smiling"
+        ],
+        "chip": "+ ing",
+        "focus": 0
       },
       "do": "show",
-      "say": "Spelling: a verb ending in e loses the e: smile, She is smiling at us. A verb ending consonant-vowel-consonant doubles the last letter: plan, They're planning to travel.; Negative: They aren't eating chocolate now. Question: What is he doing at the moment?"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Spelling: a verb ending in e loses the e: smile, She is smiling at us."
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-grammar",
+      "set": {
+        "kind": "tokens",
+        "title": "Double the letter",
+        "before": [
+          "plan"
+        ],
+        "after": [
+          "planning"
+        ],
+        "chip": "+ ing",
+        "focus": 0
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "A verb ending consonant-vowel-consonant doubles the last letter: plan, They're planning to travel.;"
+    },
+    {
+      "name": "show2b3",
+      "scene": "english-grammar",
+      "set": {
+        "kind": "tokens",
+        "title": "Make it negative",
+        "before": [
+          "They",
+          "are",
+          "eating"
+        ],
+        "after": [
+          "They",
+          "aren’t",
+          "eating"
+        ],
+        "chip": "not",
+        "focus": -1
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Negative: They aren't eating chocolate now."
+    },
+    {
+      "name": "show2b4",
+      "scene": "english-grammar",
+      "set": {
+        "kind": "tokens",
+        "title": "Ask a question",
+        "before": [
+          "He",
+          "is",
+          "doing"
+        ],
+        "after": [
+          "What",
+          "is",
+          "he",
+          "doing?"
+        ],
+        "chip": "?",
+        "focus": 1
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Question: What is he doing at the moment?"
     },
     {
       "name": "show3",
+      "scene": "english-action-state",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Now",
-          "Be + ing",
-          "State",
-          "Base verb"
+        "title": "Dynamic verbs",
+        "icons": [
+          "drive",
+          "listen"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present continuous and stative verbs"
+        "labels": [
+          "Driving",
+          "Listening"
+        ],
+        "tag": "Actions"
       },
       "do": "show",
-      "say": "Dynamic verbs show activities: drive, watch, listen.; Stative verbs show a state, not an action. They are about thoughts, emotions, ownership, beliefs and senses: think, love, dislike, have, own, be, believe, see, hear, smell.; Stative verbs are not used in the continuous form (no -ing)."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Dynamic verbs show activities: drive, watch, listen.;"
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-action-state",
+      "set": {
+        "title": "A state",
+        "icons": [
+          "think",
+          "state"
+        ],
+        "labels": [
+          "Thoughts",
+          "Feelings"
+        ],
+        "tag": "Not an activity"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Stative verbs show a state, not an action."
+    },
+    {
+      "name": "show3b3",
+      "scene": "english-action-state",
+      "set": {
+        "title": "State meanings",
+        "icons": [
+          "book",
+          "bird"
+        ],
+        "labels": [
+          "Like / own",
+          "See / hear"
+        ],
+        "tag": "Thoughts and senses"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "They are about thoughts, emotions, ownership, beliefs and senses: think, love, dislike, have, own, be, believe, see, hear, smell.;"
+    },
+    {
+      "name": "show3b4",
+      "scene": "english-grammar",
+      "set": {
+        "kind": "examples",
+        "title": "Ordinary state forms",
+        "examples": [
+          [
+            "believe",
+            "believe"
+          ],
+          [
+            "love",
+            "love"
+          ],
+          [
+            "own",
+            "own"
+          ]
+        ]
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Stative verbs are not used in the continuous form (no -ing)."
     },
     {
       "name": "show4",
+      "scene": "english-action-state",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Now",
-          "Be + ing",
-          "State",
-          "Base verb"
+        "title": "A sense or state",
+        "icons": [
+          "flower"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present continuous and stative verbs"
+        "labels": [
+          "Smells nice"
+        ],
+        "tag": "No -ing here"
       },
       "do": "show",
-      "say": "School answers: The flower smells nice. is correct. I see a bird on the tree branch. is correct. I'm loving this new book must become I love.; Some verbs change meaning and can be dynamic: I think it's a good idea (an opinion) and What are you thinking about? (an action). I am having pizza for dinner tonight. is also correct in the school answer."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: The flower smells nice. is correct."
+    },
+    {
+      "name": "show4b2",
+      "scene": "english-action-state",
+      "set": {
+        "title": "Seeing a bird",
+        "icons": [
+          "bird"
+        ],
+        "labels": [
+          "I see a bird"
+        ],
+        "tag": "No -ing here"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "I see a bird on the tree branch. is correct."
+    },
+    {
+      "name": "show4b3",
+      "scene": "english-grammar",
+      "set": {
+        "kind": "tokens",
+        "title": "A love of books",
+        "before": [
+          "I’m",
+          "loving"
+        ],
+        "after": [
+          "I",
+          "love"
+        ],
+        "chip": "state",
+        "focus": -1
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "I'm loving this new book must become I love.;"
+    },
+    {
+      "name": "show4b4",
+      "scene": "english-action-state",
+      "set": {
+        "title": "Two meanings",
+        "icons": [
+          "opinion",
+          "think"
+        ],
+        "labels": [
+          "Opinion",
+          "Thinking"
+        ],
+        "tag": "Context changes meaning"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Some verbs change meaning and can be dynamic: I think it's a good idea (an opinion) and What are you thinking about? (an action)."
+    },
+    {
+      "name": "show4b5",
+      "scene": "english-action-state",
+      "set": {
+        "title": "Having dinner",
+        "icons": [
+          "pizza"
+        ],
+        "labels": [
+          "Having pizza"
+        ],
+        "tag": "An activity"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "I am having pizza for dinner tonight. is also correct in the school answer."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "title": "The students",
+        "icons": [
+          "students"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present continuous and stative verbs"
+        "labels": [
+          "Are writing"
+        ],
+        "tag": "At the moment"
       },
       "ask": "The students ______ in class at the moment.",
       "choices": {
@@ -125,22 +466,21 @@
       "then": {
         "do": "show",
         "say": "\"At the moment\" signals the present continuous. School answer: are writing."
-      }
+      },
+      "scene": "english-action-state"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "title": "The flower",
+        "icons": [
+          "flower"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present continuous and stative verbs"
+        "labels": [
+          "Smells nice"
+        ],
+        "tag": "No -ing here"
       },
       "ask": "\"The flower is smelling nice.\" is a correct sentence.",
       "choices": {
@@ -152,7 +492,8 @@
       "then": {
         "do": "show",
         "say": "Smell (a sense) is a stative verb here, so no -ing. The school answer chooses \"The flower smells nice.\""
-      }
+      },
+      "scene": "english-action-state"
     }
   ],
   "later": {

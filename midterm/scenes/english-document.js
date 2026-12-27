@@ -1,7 +1,7 @@
 // Generic document reading desk. Text and selected evidence come from lesson settings, not this scene.
 ;(()=>{
 const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const D={kind:'document',title:'',subtitle:'',body:[],caption:'',byline:'',pages:[],focus:'page',tag:'',image:'',imageLabel:'',events:[],selected:0,labels:[],layout:'',word:'',context:[],clueIndex:0,icons:[],prefix:1};
+const D={kind:'document',title:'',subtitle:'',body:[],caption:'',byline:'',pages:[],focus:'page',tag:'',image:'',imageLabel:'',events:[],selected:0,labels:[],layout:'',word:'',context:[],clueIndex:0,icons:[],prefix:1,variant:'',beforeText:'',afterText:'',chip:''};
 const R=(x,y,w,h,f,s='none',rx=12)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+s+'" stroke-width="2"/>';
 const T=(x,y,t,size=30,color='#233445',anchor='start',weight=650)=>'<text stroke="none" x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-weight="'+weight+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+E(t)+'</text>';
 const L=(x,y,u,v,c='#e5b963',w=5)=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" d="M'+x+' '+y+'L'+u+' '+v+'"/>';
@@ -106,9 +106,36 @@ function device(s,on){
 }
 
 function soundwords(s,on){let out=board()+paper(22,16,516,270);out+=lines(s.title,42,54,474,31,'#233445',1,800);(s.events||[]).slice(0,4).forEach((word,i)=>{let x=43+(i%2)*246,y=78+Math.floor(i/2)*69;out+=R(x,y,225,56,'#e9ead7','#b3b8a6',8);const n=Math.max(1,s.prefix||1),a=String(word).slice(0,n),b=String(word).slice(n);out+='<text stroke="none" x="'+(x+112.5)+'" y="'+(y+38)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="31" font-weight="750" fill="#233445"><tspan fill="'+(on?'#a46b25':'#233445')+'">'+E(a)+'</tspan>'+E(b)+'</text>'});if(on&&s.tag)out+=R(36,240,488,39,'#275b57','none',8)+T(280,268,s.tag,29,'#fff8e7','middle',800);return out;}
-const art=(s,on)=>'<g stroke="none">'+(s.kind==='compare'?compare(s,on):s.kind==='sequence'?sequence(s,on):s.kind==='features'?features(s,on):s.kind==='structure'?structure(s,on):s.kind==='clue'?clue(s,on):s.kind==='device'?device(s,on):s.kind==='soundwords'?soundwords(s,on):doc(s,on))+'</g>';
+// Plot and revision tools: all displayed phases and words come from lesson settings.
+function plotPoints(s){
+ const n=Math.min(5,(s.labels||[]).length),y=s.kind==='process'?[143,143,143,143,143]:[184,137,99,137,184];
+ return Array.from({length:n},(_,i)=>[72+i*104,y[i]]);
+}
+function plotArt(s,on){
+ let out=board()+paper(22,16,516,270);out+=lines(s.title,42,54,474,31,'#233445',1,800);
+ const p=plotPoints(s),n=p.length,i=Math.max(0,Math.min(n-1,s.selected||0)),j=on?i:Math.max(0,i-1);
+ if(n){const shape='M'+p.map(a=>a.join(' ')).join('L');if(s.kind==='plot')out+='<path d="'+shape+'L510 228H52Z" fill="#cddcce" stroke="none"/><path d="'+shape+'" stroke="#548575" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';else out+='<path d="'+shape+'" stroke="#9fbcb2" stroke-width="6" fill="none" stroke-linecap="round"/>';
+ p.forEach(([x,y],k)=>{out+=circle(x,y,17,on&&k===i?'#b7792c':'#47786e')+T(x,y+10,k+1,29,'#fff8df','middle',800)+T(x,y+48,s.labels[k],29,'#233445','middle',750)});
+ if(on||s.variant!=='practice'){const [x,y]=p[j];out+='<g data-plot-marker="" transform="translate('+x+' '+(y-27)+')"><circle r="11" fill="#d89d42" stroke="#fff4d2" stroke-width="3"/><path d="M0 9l-6 10h12z" fill="#d89d42"/></g>'}
+ }
+ if(on&&s.events?.[i])out+=R(36,240,488,39,'#275b57','none',8)+T(280,268,s.events[i],29,'#fff8e7','middle',800);
+ else out+=R(36,240,488,39,'#e9ead7','#b3b8a6',8)+T(280,268,'?',29,'#233445','middle',800);
+ return out
+}
+function editArt(s,on){
+ let out=board()+paper(22,16,516,270);out+=lines(s.title,42,54,474,31,'#233445',1,800);
+ out+=R(40,69,480,77,'#f0e1c7','#bda78a',8)+lines(s.beforeText,53,102,452,29,'#233445',2,700);
+ // A strip is the visual action; its wording is set by the lesson, never the scene.
+ if(s.chip&&!on)out+='<g data-edit-strip="">'+R(155,151,250,40,'#e8c583','#a66d31',8)+T(280,179,s.chip,29,'#233445','middle',800)+'</g>';
+ else out+=L(280,148,280,183,'#a66d31',5)+'<path d="M280 185l-10-14h20z" fill="#a66d31"/>';
+ if(on)out+=R(40,196,480,78,'#dce8d8','#71967d',8)+lines(s.afterText,53,231,452,29,'#213f38',2,750);
+ else out+=R(40,196,480,78,'#eee8d5','#bda78a',8)+T(280,245,'?',36,'#6b8180','middle',800);
+ return out
+}
+
+const art=(s,on)=>'<g stroke="none">'+(s.kind==='compare'?compare(s,on):s.kind==='sequence'?sequence(s,on):s.kind==='features'?features(s,on):s.kind==='structure'?structure(s,on):s.kind==='clue'?clue(s,on):s.kind==='device'?device(s,on):s.kind==='soundwords'?soundwords(s,on):s.kind==='plot'||s.kind==='process'?plotArt(s,on):s.kind==='edit'?editArt(s,on):doc(s,on))+'</g>';
 const get=L=>L.one('[data-engdoc]');
 const render=(L,s,on)=>{get(L).innerHTML=art(s,on)};
-const hit=s=>s.kind==='clue'?[280,65+s.clueIndex*54,480,85]:s.kind==='structure'?[280,64,474,150]:s.kind==='device'||s.kind==='soundwords'?[280,75,472,155]:s.kind==='compare'?[140+s.selected*273,52,252,220]:s.kind==='sequence'?[280,70,470,165]:s.focus==='heading'?[280,47,500,89]:s.focus==='caption'?[395,118,245,132]:[280,42,500,230];
-scene('english-document',{set:D,things:['target'],draw:(L,s)=>L.full('<g data-engdoc="">'+art(s,false)+'</g>')+L.piece('target','<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="transparent"/></svg>',hit(s),{tap:'Inspect the picture',also:'disabled'}),states:{neutral:(L,s)=>render(L,s,false),shown:(L,s)=>render(L,s,true)},moves:{show:{from:'neutral',to:'shown',ms:1000,play:(L,s)=>[[get(L),[{opacity:1},{opacity:.85},{opacity:1}],0,600]],cues:(L,s)=>[[600,()=>render(L,s,true)]]}},cover:s=>'<svg viewBox="0 0 560 300" stroke="none" aria-hidden="true">'+art(s,false)+'</svg>'});
+const hit=s=>s.kind==='plot'||s.kind==='process'?(()=>{let p=plotPoints(s),i=Math.max(0,Math.min(p.length-1,s.selected||0));return [p[i][0],p[i][1]-40,100,85]})():s.kind==='edit'?[280,144,270,83]:s.kind==='clue'?[280,65+s.clueIndex*54,480,85]:s.kind==='structure'?[280,64,474,150]:s.kind==='device'||s.kind==='soundwords'?[280,75,472,155]:s.kind==='compare'?[140+s.selected*273,52,252,220]:s.kind==='sequence'?[280,70,470,165]:s.focus==='heading'?[280,47,500,89]:s.focus==='caption'?[395,118,245,132]:[280,42,500,230];
+scene('english-document',{set:D,things:['target'],draw:(L,s)=>L.full('<g data-engdoc="">'+art(s,false)+'</g>')+L.piece('target','<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="transparent"/></svg>',hit(s),{tap:'Inspect the picture',also:'disabled'}),states:{neutral:(L,s)=>render(L,s,false),shown:(L,s)=>render(L,s,true)},moves:{show:{from:'neutral',to:'shown',ms:1000,play:(L,s)=>{let m=L.one('[data-plot-marker]'),e=L.one('[data-edit-strip]');if(m){let p=plotPoints(s),i=Math.max(0,Math.min(p.length-1,s.selected||0)),j=Math.max(0,i-1),from=p[j],to=p[i];return [[m,[{transform:'translate('+from[0]+'px,'+(from[1]-27)+'px)'},{transform:'translate('+to[0]+'px,'+(to[1]-27)+'px)'}],10,800]]}if(e)return [[e,[{transform:'translateY(0px)'},{transform:'translateY(32px)',opacity:0}],100,780]];return [[get(L),[{opacity:1},{opacity:.85},{opacity:1}],0,600]]},cues:(L,s)=>[[(s.kind==='plot'||s.kind==='process'||s.kind==='edit')?850:600,()=>render(L,s,true)]]}},cover:s=>'<svg viewBox="0 0 560 300" stroke="none" aria-hidden="true">'+art(s,false)+'</svg>'});
 })();
