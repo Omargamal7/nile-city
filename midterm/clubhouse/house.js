@@ -25,7 +25,7 @@
   const filled=total>10?Math.round((at/total)*n):at
   return `<span class="hDots" role="img" aria-label="${at} of ${total}">${Array.from({length:n},(_,i)=>`<i class="${i<filled?'on':''}"></i>`).join('')}</span>`
  }
- const countRoom=r=>[1,2,3,4,5,6].filter(i=>!!clubBank.put[r+':'+i]).length
+ const countRoom=r=>spots.filter(i=>!!clubBank.put[r+':'+i]).length
  const countGarden=()=>Object.keys(clubBank.put).filter(k=>k.startsWith('garden:')).length
  const header=(active)=>{
   const ready=missions().filter(m=>m.ready).length
@@ -47,9 +47,9 @@
   const wear=clubBank.wear
   const nextM=ms.filter(m=>!m.got).sort((a,b)=>(b.ready-a.ready)||((b.at/b.n)-(a.at/a.n)))[0]
   return `<section class="house hHome">${header('home')}
-   <div class="hHeroWrap">${houseClubhouseScene({wear,readyCount:ready.length,gardenCount:countGarden(),roomCounts})}</div>
+   <div class="hHeroWrap">${houseClubhouseScene({wear,style:design(),readyCount:ready.length,gardenCount:countGarden(),roomCounts})}</div>
    <div class="hRoomRow">
-    ${Object.entries(ROOM_INFO).map(([id,r])=>`<button type="button" class="hRoomBtn" style="--rc:${r.color}" onclick="houseOpen('${id}')"><strong>${r.short}</strong><span>${roomCounts[id]} / 6</span></button>`).join('')}
+    ${Object.entries(ROOM_INFO).map(([id,r])=>`<button type="button" class="hRoomBtn" style="--rc:${r.color}" onclick="houseOpen('${id}')"><strong>${r.short}</strong><span>${roomCounts[id]} / 12</span></button>`).join('')}
    </div>
    <div class="hQuick">
     <button type="button" class="hCardBtn ${ready.length?'hGlow':''}" onclick="houseOpen('missions')">
@@ -58,7 +58,7 @@
      ${nextM?dots(nextM.at,nextM.n):''}
     </button>
     <button type="button" class="hCardBtn hOutfitBtn" onclick="houseOpen('outfit')">
-     ${houseAvatar(wear,46)}
+     ${houseAvatar(wear,64,design())}
      <div><strong>Player</strong><span>Change outfit</span></div>
     </button>
    </div>
@@ -69,7 +69,7 @@
   const owned=list.filter(t=>(clubBank.own[t.id]||0)>0)
   return `<section class="house">${header('home')}
    <div class="hSpread"><h2>Player outfit</h2><button type="button" class="hBtn" onclick="houseOpen('home')">Back</button></div>
-   <div class="hOutfitStage">${houseAvatar(wear,130)}<p>Tap an outfit to put it on or take it off.</p></div>
+   <div class="hOutfitStage">${houseAvatar(wear,210,design())}<div class="hTools">${cycle('hair',['Waves','Curls','Crop'])}${cycle('skin',['Honey','Bronze','Umber','Peach'])}${cycle('specs',['No glasses','Glasses'])}</div><p>Tap an outfit to put it on or take it off.</p></div>
    <div class="hGrid">${owned.length?owned.map(t=>{
     const slot=houseWearSlot[t.id]||'kit',on=wear[slot]===t.id
     return `<div class="hTile ${on?'hOwned':''}"><div class="hPic">${houseArt[t.id]||''}</div><b>${escH(t.name)}</b><button type="button" class="hBtn ${on?'hAlt':'hGo'}" onclick="clubBank.dress('${slot}',${on?'null':`'${t.id}'`});houseOpen('outfit')">${on?'Take off':'Wear'}</button></div>`
@@ -121,33 +121,94 @@
    }).join(''):`<p class="hEmpty">No missions here yet.</p>`}</div>
   </section>`
  }
- const renderRoom=(room)=>{
-  const info=ROOM_INFO[room],ownList=(typeof clubThings!=='undefined'?clubThings:[]).filter(t=>t.room===room&&(clubBank.own[t.id]||0)>0)
-  const slots=[1,2,3,4,5,6].map(i=>{
-   const id=clubBank.put[room+':'+i],t=id?byId(id):null
-   return `<button type="button" class="hSlot ${id?'filled':''} ${roomSlot===i?'sel':''}" onclick="housePickSlot('${room}',${i})" aria-label="${info.slots[i-1]}${t?': '+t.name:', empty'}">
-    ${id&&houseArt[id]?houseArt[id]:`<span class="hPlus">+</span>`}
-    <small>${t?escH(t.name):escH(info.slots[i-1])}</small>
+ // The six original keys stay exactly where they were. Extra spaces fill the
+ // rest of the floor. Only the location changes when two pieces trade places.
+ const spots=[1,2,3,4,5,6,7,8,9,10,11,12]
+ let placing='',moving=false,preview=false
+ const resetTools=()=>{roomSlot=0;placing='';moving=false;preview=false}
+ const design=()=>shelf().house?.design
+ const choice=(key,n)=>{
+  const v=design()?.[key]
+  return Number.isInteger(v)&&v>=0&&v<n?v:0
+ }
+ const cycle=(key,options)=>`<button class="hBtn" onclick="houseStyle('${key}',${options.length})">${options[choice(key,options.length)]} ↻</button>`
+ window.houseStyle=(key,n)=>{
+  const h=shelf().house
+  if(!h.design||typeof h.design!=='object'||Array.isArray(h.design))h.design={}
+  h.design[key]=(choice(key,n)+1)%n
+  saveClub();houseOpen(curView)
+ }
+ const renderRoom=room=>{
+  const info=ROOM_INFO[room],put=clubBank.put,own=clubBank.own
+  const available=clubThings.filter(t=>t.kind==='place'&&t.room===room&&own[t.id]&&clubBank.left(t.id)>0)
+  const selected=byId(put[room+':'+roomSlot])
+  const slots=spots.map(i=>{
+   const id=put[room+':'+i],t=byId(id)
+   if(!t&&preview)return ''
+   const row=Math.floor((i-1)/4),col=(i-1)%4
+   const x=50+(col-1.5)*(20+row*1.7),y=41+row*22
+   const name=info.slots[i-1]||'Floor '+i
+   const active=i===roomSlot
+   return `<button class="hSpot ${t?'filled':''} ${active?'sel':''}" style="left:${x}%;top:${y}%;width:${19+row*1.6}%" data-spot="${i}" aria-label="${name}${t?': '+escH(t.name):', empty'}" onclick="houseTarget(${i})">
+    ${t?houseFurniture(t,choice('angle-'+t.id,3)):'<span>+</span>'}
    </button>`
   }).join('')
-  const picker=roomSlot?`<div class="hPicker">
-   <div class="hSpread"><strong>${escH(info.slots[roomSlot-1])}</strong><button type="button" class="hBtn" onclick="houseCloseSlot('${room}')">Done</button></div>
-   <div class="hPickRow">
-    ${clubBank.put[room+':'+roomSlot]?`<button type="button" class="hBtn hAlt" onclick="clubBank.set('${room}:${roomSlot}',null);houseOpen('${room}')">Pick up</button>`:''}
-    ${ownList.map(t=>{
-     const left=clubBank.left(t.id),here=clubBank.put[room+':'+roomSlot]===t.id
-     return `<button type="button" class="hPickItem ${here?'on':''}" ${(left<1&&!here)?'disabled':''} onclick="clubBank.set('${room}:${roomSlot}','${t.id}');houseCloseSlot('${room}')">
-      <div class="hMini">${houseArt[t.id]||''}</div><span>${escH(t.name)}</span>
-     </button>`
-    }).join('')}
-    ${!ownList.length?`<p class="hEmpty">You own nothing for this room yet. <button type="button" class="hLink" onclick="houseOpen('shop')">Open Shop</button></p>`:''}
-   </div>
-  </div>`:''
-  return `<section class="house">${header('home')}
-   <div class="hSpread"><h2>${info.name}</h2><button type="button" class="hBtn" onclick="houseOpen('home')">House</button></div>
-   <div class="hRoomStage">${houseRoomBackdrop(room)}<div class="hSlots">${slots}</div></div>
-   ${picker}
+  const action=(label,code)=>`<button class="hBtn" onclick="${code}">${label}</button>`
+  const prompt=placing?'Place '+byId(placing).name+' · tap + or replace a piece':
+   moving?'Tap + to move or a piece to swap':selected?selected.name:roomSlot?'Choose a piece below':available.length?'Tap + or choose from your inventory':countRoom(room)?'Tap a piece to move, turn or store it':'Visit the shop or style your room below'
+  return `<section class="house hBuilder">${header('home')}
+   <div class="hSpread"><h2>${info.name}</h2>${action(preview?'Edit':'View','houseTool(\'view\')')}</div>
+   <div class="hRoomStage ${moving||placing?'aim':''}">${houseRoomBackdrop(room,choice(room+'Light',3),choice(room+'Floor',3),choice(room+'Rug',3))}${slots}</div>
+   ${preview?'':`<div class="hPicker">
+    <div class="hSpread"><strong role="status">${escH(prompt)}</strong>
+    ${roomSlot||placing?action('Cancel',"houseTool('reset')"):''}</div>
+    ${selected&&!moving?`<div class="hTools">${action('Move / swap',"houseTool('move')")}${action('Turn',"houseStyle('angle-"+selected.id+"',3)")}<button class="hBtn" aria-label="Pick up" title="Store in inventory" onclick="houseTool('store')">Store</button></div>`:''}
+    ${moving?'':`<div class="hSpread"><b>${selected?'Replace & store current':'Inventory'}</b>${action('Shop for room',"houseRoomShop()")}</div>
+    <div class="hPickRow">${available.map(t=>`<button class="hPickItem ${placing===t.id?'on':''}" onclick="houseChoose('${t.id}')" aria-label="${escH(t.name)}"><div class="hMini">${houseArt[t.id]}</div>${escH(t.name)}</button>`).join('')||'<span>Nothing in storage for this room.</span>'}</div>`}
+    <div class="hTools">${cycle(room+'Light',['Day','Sunset','Night'])}${cycle(room+'Floor',['Original','Oak','Slate'])}${cycle(room+'Rug',['No rug','Sun rug','River rug'])}</div>
+   </div>`}
   </section>`
+ }
+ window.houseTool=tool=>{
+  if(tool==='move')moving=true
+  else{
+   const view=tool==='view'&&!preview
+   if(tool==='store')clubBank.set(curView+':'+roomSlot,null)
+   resetTools();preview=view
+  }
+  houseOpen(curView)
+ }
+ window.houseTarget=i=>{
+  const key=curView+':'+i
+  if(moving||placing){
+   const ok=moving?clubBank.moveFurniture(curView,roomSlot,i):clubBank.set(key,placing)
+   if(ok)sound.sfx('craft')
+   resetTools()
+  }else{preview=false;roomSlot=i}
+  houseOpen(curView)
+ }
+ window.houseChoose=id=>{
+  const t=byId(id)
+  if(!t||t.room!==curView||t.kind!=='place'||clubBank.left(id)<1)return
+  placing=id
+  if(roomSlot)houseTarget(roomSlot)
+  else{
+   houseOpen(curView)
+   document.querySelector('.hRoomStage').scrollIntoView({block:'nearest'})
+  }
+ }
+ window.houseFurnish=id=>{
+  const t=byId(id)
+  if(!t||t.kind!=='place'||!clubBank.own[id])return
+  resetTools()
+  if(clubBank.left(id)>0)placing=id
+  else roomSlot=spots.find(i=>clubBank.put[t.room+':'+i]===id)||0
+  houseOpen(t.room,true)
+ }
+ window.houseRoomShop=()=>{
+  const lastRoom=curView
+  shopCat='room';houseOpen('shop')
+  document.querySelector('.hTile[data-room="'+lastRoom+'"]')?.scrollIntoView({block:'start'})
  }
  const renderGarden=()=>{
   const all=(typeof clubThings!=='undefined'?clubThings:[]).filter(t=>t.room==='garden'&&t.kind===gardenCat&&(clubBank.own[t.id]||0)>0)
@@ -183,10 +244,10 @@
    <div class="hGrid">${list.map(t=>{
     const own=clubBank.own[t.id]||0,miss=Math.max(0,t.price-clubBank.coins),isOnceOwned=t.once&&own>0
     const slot=houseWearSlot[t.id]
-    const btn=isOnceOwned?(slot?`<button type="button" class="hBtn ${wear[slot]===t.id?'hAlt':'hGo'}" onclick="clubBank.dress('${slot}',${wear[slot]===t.id?'null':`'${t.id}'`});houseOpen('shop')">${wear[slot]===t.id?'Wearing':'Wear'}</button>`:`<span class="hGot">Owned</span>`)
+    const btn=isOnceOwned?(slot?`<button type="button" class="hBtn ${wear[slot]===t.id?'hAlt':'hGo'}" onclick="clubBank.dress('${slot}',${wear[slot]===t.id?'null':`'${t.id}'`});houseOpen('shop')">${wear[slot]===t.id?'Wearing':'Wear'}</button>`:`<span class="hGot">Owned</span><button class="hBtn hGo" onclick="houseFurnish('${t.id}')">${clubBank.left(t.id)?'Place':'Find'} · ${ROOM_INFO[t.room].short}</button>`)
      :miss>0?`<span class="hMiss">${miss} more coins</span>`
      :`<button type="button" class="hBtn hGold" onclick="houseBuy('${t.id}')">Get · ${t.price}</button>`
-    return `<article class="hTile ${isOnceOwned?'hOwned':''}">
+    return `<article data-room="${t.room}" class="hTile ${isOnceOwned?'hOwned':''}">
      <div class="hPic">${houseArt[t.id]||''}</div>
      <b>${escH(t.name)}${t.many>1?` <small>×${t.many}</small>`:''}</b>
      <span class="hPrice">${houseCoinIcon(16)} ${t.price}${own?` · Own ${own}`:''}</span>
@@ -196,11 +257,11 @@
   </section>`
  }
 
- window.houseOpen=(view='home')=>{
+ window.houseOpen=(view='home',keepTools=false)=>{
   if(curView==='garden'&&view!=='garden')houseGarden.destroy()
   // The same screen drawn again stays where he was, down the page and along the rows of buttons.
   const same=view===curView&&document.querySelector('.house'),top=same?scrollY:0,along=same?[...document.querySelectorAll('.house .hFilter,.house .hTrayItems')].map(e=>e.scrollLeft):[]
-  if(view!==curView)roomSlot=0
+  if(view!==curView&&!keepTools)resetTools()
   curView=view
   const html=view==='missions'?renderMissions()
    :view==='garden'?renderGarden()
@@ -231,8 +292,6 @@
  window.houseSetSCat=c=>{shopCat=c;houseOpen('shop')}
  window.houseSetGCat=c=>{gardenCat=c;houseGarden.select(null);houseOpen('garden')}
  window.houseGardenTool=t=>{houseGarden.select(t);document.querySelectorAll('.hTray .hChip,.hTray .hTrayBtn').forEach(b=>b.classList.remove('on'));houseOpen('garden')}
- window.housePickSlot=(r,i)=>{roomSlot=i;houseOpen(r)}
- window.houseCloseSlot=r=>{roomSlot=0;houseOpen(r)}
  window.houseClaim=id=>{if(clubBank.claim(id))sound.sfx('coin');houseOpen('missions')}
  window.houseBuy=id=>{if(clubBank.buy(id))sound.sfx('craft');houseOpen('shop')}
 

@@ -114,37 +114,132 @@ const houseArt={
  'space-helmet':hSvg(`<circle cx="40" cy="38" r="28" fill="#eef4fa"/><rect x="20" y="24" width="40" height="26" rx="13" fill="#4aa8e0"/><path d="M26 30q8-5 14 0" fill="none" stroke="#d4f3ff" stroke-width="3.5"/><rect x="22" y="60" width="36" height="9" rx="4" fill="#c5ced6"/>`)
 }
 
-function houseAvatar(wear={},size=96){
+// Separate portrait renderer shared by the wardrobe, player card and house.
+let housePortraitId=0
+function houseAvatar(wear={},size=96,style={}){
+ const prefix='hp'+(++housePortraitId)
  const kit=wear.kit||'default',hat=wear.hat||'',boots=wear.boots||'',band=wear.band||''
- const kc={default:'#ff865f','red-kit':'#e34545','blue-kit':'#2d76d6','goalkeeper-kit':'#32c77f','doctor-coat':'#fffdf7'}[kit]||'#ff865f'
+ const kc={'red-kit':'#fa3a40','blue-kit':'#1886ff','goalkeeper-kit':'#32c77f','doctor-coat':'#fffdf7'}[kit]||'#ff865f'
  const num={'red-kit':'10','blue-kit':'9','goalkeeper-kit':'1'}[kit]||''
- const bc=boots==='golden-boots'?'#ffdb58':'#fffdf4'
+ const skin=['#f0b07a','#cc804f','#925033','#ffd2a4'][Number.isInteger(style?.skin)?style.skin:0]||'#f0b07a'
+ const shade=(key,c)=>`<radialGradient id="${prefix+key}" cx=".35" cy=".23" r=".8"><stop stop-color="${c}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="#251a30"/></radialGradient>`
+ const fill=k=>'url(#'+prefix+k+')'
  const hatSvg=hat==='chef-hat'?`<rect x="34" y="18" width="32" height="12" rx="3" fill="#fffdf7"/><path d="M34 18q-10-6-4-15q10-6 14 0q6-7 12 0q10-6 14 0q6 9-4 15Z" fill="#fffdf7"/>`
   :hat==='explorer-hat'?`<ellipse cx="50" cy="24" rx="28" ry="8" fill="#c9934f"/><path d="M34 23q0-16 16-16t16 16Z" fill="#e0aa63"/><path d="M34 19h32" stroke="#7a4c26" stroke-width="4"/>`
   :hat==='space-helmet'?`<circle cx="50" cy="40" r="25" fill="#eef4fa" fill-opacity=".35"/><rect x="31" y="29" width="38" height="22" rx="11" fill="#4aa8e0" fill-opacity=".32"/><path d="M36 33q7-4 12 0" fill="none" stroke="#fff" stroke-width="3"/>`:''
  const bandSvg=band==='captain-armband'?`<rect x="17" y="70" width="12" height="9" rx="2" fill="#ffdb58" stroke-width="2"/><text x="23" y="78" text-anchor="middle" fill="#e34545" font-size="8" font-weight="900" stroke="none">C</text>`:''
  const doctorCross=kit==='doctor-coat'?`<path d="M50 61v32" stroke-width="2.5"/><path d="M57 73h6m-3-3v6" stroke="#e84b3c" stroke-width="2.5"/>`:''
- return hSvg(`<rect x="34" y="88" width="13" height="22" rx="5" fill="#325078"/><rect x="53" y="88" width="13" height="22" rx="5" fill="#325078"/>
- <rect x="29" y="106" width="19" height="10" rx="5" fill="${bc}"/><rect x="52" y="106" width="19" height="10" rx="5" fill="${bc}"/>
- <rect x="19" y="61" width="12" height="28" rx="6" fill="#f0b07a"/><rect x="69" y="61" width="12" height="28" rx="6" fill="#f0b07a"/>${bandSvg}
- <rect x="29" y="58" width="42" height="36" rx="12" fill="${kc}"/>${doctorCross}${num?`<text x="50" y="83" text-anchor="middle" fill="${kit==='blue-kit'?'#ffdb58':'#fffdf7'}" font-size="18" font-weight="800" stroke="none">${num}</text>`:''}
- <circle cx="50" cy="40" r="21" fill="#f0b07a"/>
- <path d="M29 36q0-20 21-19t21 19q-12-9-22-4q-10-4-20 4Z" fill="#422923"/>
- <circle cx="43" cy="40" r="2.6" fill="${hInk}" stroke="none"/><circle cx="57" cy="40" r="2.6" fill="${hInk}" stroke="none"/>
- <path d="M44 49q6 5 12 0" fill="none" stroke-width="2.8"/>${hatSvg}`,'0 0 100 120','hAvatar').replace('>',` width="${size}" height="${Math.round(size*1.2)}">`)
+ const hair=style?.hair===1?Array.from({length:9},(_,i)=>`<circle cx="${30+i*5}" cy="${21+(i-4)**2*.55}" r="7" fill="${fill('hair')}" stroke="none"/>`).join(''):
+  style?.hair===2?`<path d="M27 35q1-23 23-23t23 23Q50 24 27 35" fill="${fill('hair')}"/>`:
+  `<path d="M26 40Q16 21 34 18L31 11l12 4q20-13 31 2l-6 1q13 6 5 22l-9-15q-14 12-29 5Z" fill="${fill('hair')}"/><path d="M33 24q7 3 18-4" fill="none" stroke="#945b40" stroke-width="2"/>`
+ return hSvg(`<defs>${shade('skin',skin)}${shade('kit',kc)}${shade('hair','#533126')}${shade('boot',boots==='golden-boots'?'#ffdc41':'#f6fbff')}${shade('denim','#365685')}</defs>
+ <g stroke="#291f30" stroke-width="1.3">
+ <ellipse cx="50" cy="114" rx="31" ry="5" fill="#091534" stroke="none" opacity=".4"/>
+ ${[0,1].map(i=>`<g transform="translate(${i*100}) scale(${1-i*2} 1)">
+ <path d="M34 88h13l-3 21H31Z" fill="${fill('skin')}"/><path d="M32 98h13l-1 10H31Z" fill="#ecf7ff"/>
+ <path d="M45 105q-7 2-12-2-12 1-10 10h23Z" fill="${fill('boot')}"/><path d="M25 112h19M32 106l4 2" stroke="#617897"/>
+ <path d="M24 69l-6 15q-3 10 6 9l10-18" fill="${fill('skin')}"/>
+ <path d="M39 59q-14-2-20 13l13 7 8-11" fill="${fill('kit')}"/>
+ <path d="M21 70l12 6" stroke="#fff" stroke-width="2"/>
+ </g>`).join('')}
+ <path d="M32 82h36l2 14H54l-4-6-4 6H30Z" fill="${fill('denim')}"/>
+ <path d="M31 61q19-10 38 0l-1 26q-18 4-36 0Z" fill="${fill('kit')}"/>
+ <path d="M39 60q11 14 22 0" stroke="#fff" stroke-width="3" fill="none"/>
+ ${doctorCross}${bandSvg}${num?`<text x="50" y="83" text-anchor="middle" fill="white" font-size="18" font-weight="900" stroke="none">${num}</text>`:''}
+ <circle cx="26" cy="42" r="6" fill="${fill('skin')}"/><circle cx="74" cy="42" r="6" fill="${fill('skin')}"/>
+ <rect x="25" y="15" width="50" height="48" rx="22" fill="${fill('skin')}"/>${hair}
+ ${[39,61].map(x=>`<g transform="translate(${x} 41)"><path d="M-5-7q5-4 10-1" fill="none" stroke-width="2.2"/><ellipse rx="5" ry="6" fill="white" stroke="none"/><ellipse rx="3.5" ry="5" fill="#231725"/><circle cx="-1" cy="-2" r="1.6" fill="white" stroke="none"/><ellipse cy="9" rx="5" ry="2" fill="#ff6249" opacity=".34" stroke="none"/></g>`).join('')}
+ <path d="M43 51q7 3 14 0-7 11-14 0Z" fill="#fff"/>
+ ${style?.specs===1?'<g fill="none" stroke-width="2"><circle cx="39" cy="41" r="9"/><circle cx="61" cy="41" r="9"/><path d="M48 41h4"/></g>':''}
+ ${hatSvg}</g>`,'0 0 100 120','hAvatar').replace('>',` width="${size}" height="${size*1.2}">`)
 }
-
-function houseRoomBackdrop(room){
- const p={
-  pitch:`<rect width="560" height="250" fill="#dff5e6" stroke="none"/><rect y="180" width="560" height="70" fill="#58ba4a" stroke="none"/><path d="M0 180h560" stroke-width="3"/><path d="M120 180l-50 70M280 180v70M440 180l50 70" stroke="#fffdf7" stroke-width="4" opacity=".6"/><rect x="38" y="34" width="120" height="84" rx="10" fill="#a8e7fa"/><path d="M98 34v84M38 76h120" stroke-width="2.5"/><rect x="402" y="34" width="120" height="84" rx="10" fill="#a8e7fa"/><path d="M462 34v84M402 76h120" stroke-width="2.5"/><path d="M210 180V108h140v72" fill="#e8fff0" stroke="#172e4d" stroke-width="3"/>`,
-  museum:`<rect width="560" height="250" fill="#f7e9cb" stroke="none"/><rect y="180" width="560" height="70" fill="#d9a85c" stroke="none"/><path d="M0 180h560" stroke-width="3"/><rect x="46" y="42" width="38" height="138" rx="4" fill="#ead8b2"/><rect x="476" y="42" width="38" height="138" rx="4" fill="#ead8b2"/><path d="M196 180V94a84 84 0 0 1 168 0v86Z" fill="#e8cfa0" stroke-width="3"/><circle cx="280" cy="40" r="14" fill="#ffdb58" stroke-width="2.5"/>`,
-  cafe:`<rect width="560" height="250" fill="#fff1d6" stroke="none"/><rect y="180" width="560" height="70" fill="#c98e54" stroke="none"/><path d="M0 180h560" stroke-width="3"/><path d="M0 0h560v40q-35 20-70 0t-70 0-70 0-70 0-70 0-70 0-70 0-70 0Z" fill="#ff7452" stroke-width="3"/><rect x="74" y="76" width="120" height="74" rx="8" fill="#a8e7fa"/><rect x="366" y="76" width="120" height="74" rx="8" fill="#a8e7fa"/>`,
-  clinic:`<rect width="560" height="250" fill="#e6f7fb" stroke="none"/><rect y="180" width="560" height="70" fill="#b4dce8" stroke="none"/><path d="M0 180h560" stroke-width="3"/><circle cx="280" cy="70" r="30" fill="#fffdf7"/><path d="M280 54v32M264 70h32" stroke="#e84b3c" stroke-width="10"/><rect x="46" y="54" width="90" height="72" rx="8" fill="#fffdf7"/><rect x="424" y="54" width="90" height="72" rx="8" fill="#fffdf7"/>`
- }
- return hSvg(p[room]||p.pitch,'0 0 560 250','hRoomBg')
+// A fixed perspective camera. The floor widens towards the viewer, matching
+// the three rows of touch targets in renderRoom. No external images or fonts.
+function houseRoomBackdrop(room,light,floor,rug){
+ const [wall,trim,base,accent]={
+  pitch:['#08556c','#72ffd8','#138267','#e2ff8e'],
+  museum:['#964b32','#ffda80','#ba7744','#ffd267'],
+  cafe:['#983344','#ffb267','#ac5236','#ffe5af'],
+  clinic:['#176292','#98ffff','#58a6b8','#83fff1']
+ }[room]
+ const wood=floor===1||(!floor&&room==='cafe')
+ const ground=[base,'#af6334','#365372'][floor]
+ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const sky=['#4bbef7','#fc7962','#1c2057'][light],haze=['#ffefc2','#ffd175','#795099'][light]
+ const grad=(id,a,b,x=0)=>`<linearGradient id="hr${id}" x2="${x}" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+ const theme={
+  pitch:`<g fill="#122e49">${repeat(2,i=>`<g transform="translate(${95+i*371} 30)">${repeat(3,j=>`<g transform="translate(${j*27})"><rect width="25" height="108" rx="3" stroke="#528595" fill="url(#hrWall)"/><path d="M6 9h13M6 14h13M6 19h13M19 46v10" stroke="#061d39" stroke-width="3"/><path d="M2 104h21" stroke="${trim}"/></g>`)}</g>`)}</g>
+   <path d="M290 13h60v43q-4 18-30 28-26-10-30-28Z" fill="#143253" stroke="${accent}" stroke-width="4"/><path d="M320 23l7 15 17 2-13 12 4 16-15-8-15 8 4-16-13-12 17-2Z" fill="${accent}"/>`,
+  museum:`<path d="M175 119l60-70 62 70 40-47 42 47 38-69 50 69" fill="#e5a158"/><path d="M235 49l-14 70h76M417 50l-18 69h68" fill="#994830"/>
+   ${repeat(4,i=>`<g transform="translate(${[99,154,451,506][i]} 8)"><rect x="4" y="16" width="30" height="118" fill="url(#hrBrass)"/><path d="M-4 0h46l-9 27H5ZM1 129h36l6 15H-5Z" fill="url(#hrBrass)"/><path d="M3 13h32M6 23h27M6 116h27" stroke="#146071" stroke-width="6"/></g>`)}
+   <circle cx="320" cy="56" r="28" fill="#ffdf69" stroke="#ffefbc" stroke-width="4"/>`,
+  cafe:`<path d="M96 8h448v130H96Z" fill="url(#hrTile)" opacity=".35"/>${repeat(15,i=>`<path d="M${95+i*30} 8h30v32q-15 23-30 0Z" fill="${i%2?'#ffedd1':'#e34342'}"/>`)}
+   ${repeat(2,i=>`<g transform="translate(${116+334*i} 65)"><rect width="74" height="59" rx="6" fill="#213b46" stroke="#ec9a52" stroke-width="6"/><path d="M12 14h50m-50 10h30m-30 10h44M12 44h25" stroke="#fff2bf" stroke-width="3"/></g>`)}`,
+  clinic:`<rect x="97" y="18" width="446" height="119" fill="url(#hrTile)" opacity=".22"/>
+   ${repeat(2,i=>`<g transform="translate(${112+334*i} 44)"><rect width="82" height="62" rx="10" fill="#eafaff"/><path d="M41 10v42M20 31h42" stroke="#ff5268" stroke-width="14"/></g>`)}
+   <path d="M230 82h42l10-14 14 24 20-52 13 67 17-37 12 12h55" stroke="${trim}" stroke-width="6" fill="none"/>`
+ }[room]
+ const panels=repeat(2,i=>`<g transform="translate(${i*640}) scale(${1-i*2} 1)">
+  <path d="M0 0h95v149L0 239Z" fill="url(#hrWall)"/>
+  ${repeat(7,j=>`<path d="M${j*13} 0v${235-j*12}" stroke="#071229" stroke-opacity=".32" stroke-width="6"/>`)}
+  <path d="M0 208l94-76M0 25l94 7" stroke="${trim}" stroke-width="5"/>
+  <path d="M12 50l65-4v74l-65 50Z" fill="url(#hrSky)" stroke="#122338" stroke-width="8"/>
+  <path d="M44 50v97M14 111l62-27" stroke="#142f45" stroke-width="5"/>
+  <path d="M95 146L0 239" stroke="#0e182a" stroke-width="12"/></g>`)
+ return `<svg class="hRoomBg" aria-hidden="true" viewBox="0 0 640 480">
+  <defs>
+   ${grad('Sky',sky,haze)}${grad('Wall',wall,'#101934',.45)}${grad('Ground','#101b31',ground,.15)}
+   <linearGradient id="hrBrass"><stop stop-color="#914429"/><stop offset=".35" stop-color="#ffec9b"/><stop offset="1" stop-color="#b65e29"/></linearGradient>
+   <radialGradient id="hrGlow"><stop stop-color="#fff8bf" stop-opacity=".94"/><stop offset="1" stop-color="#ffd984" stop-opacity="0"/></radialGradient>
+   <radialGradient id="hrEdge" r=".66"><stop offset=".52" stop-color="#09152b" stop-opacity="0"/><stop offset="1" stop-color="#081029" stop-opacity=".73"/></radialGradient>
+   <pattern id="hrTile" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0h24" stroke="#fff" stroke-width="2" fill="none"/></pattern>
+   <pattern id="hrGrain" width="53" height="37" patternUnits="userSpaceOnUse">${repeat(55,i=>`<path d="M${(i*13)%53} ${(i*17)%37}h${wood?12:2}" stroke="${i%2?'white':'black'}" opacity=".12"/>`)}</pattern>
+  </defs>
+  <rect width="640" height="480" fill="url(#hrWall)"/>
+  <rect x="202" y="17" width="236" height="108" rx="24" fill="url(#hrSky)" stroke="#152233" stroke-width="10"/>
+  <circle cx="390" cy="65" r="${room==='museum'?0:13}" fill="#fff8c1"/>
+  ${repeat(20,i=>`<rect x="${210+i*11}" y="${77+i*19%30}" width="11" height="38" fill="#25345c" opacity=".5"/>`)}
+  <path d="M206 107h228v15H206Z" fill="#459cca"/><path d="M212 113h124m16 5h73" stroke="#ffefae" stroke-width="2"/>
+  ${theme}
+  <rect y="149" width="640" height="331" fill="url(#hrGround)"/>
+  <path d="M0 151h640" stroke="${trim}" stroke-width="6"/>
+  ${repeat(13,i=>`<path d="M${80+i*40} 155L${-160+i*80} 480h80L${120+i*40} 155Z" fill="${i%2?'#ffffff':'#020d24'}" opacity=".07"/>`)}
+  ${repeat(wood?18:6,i=>`<path d="M0 ${156+(wood?1:3)*i*(10+i*(wood ? .5 : 2))}h640" stroke="#051126" stroke-width="2" opacity=".24"/>`)}
+  <rect y="155" width="640" height="325" fill="url(#hrGrain)"/>
+  ${room==='pitch'?`<g fill="none" stroke="#dbffdb" stroke-width="4" opacity=".62"><path d="M100 178h440l87 270H13ZM63 300h514"/><ellipse cx="320" cy="300" rx="82" ry="49"/></g>`:''}
+  ${rug?`<ellipse cx="320" cy="315" rx="215" ry="115" fill="${rug===1?'#ba4143':'#11688c'}" stroke="#fcd48b" stroke-width="6"/><ellipse cx="320" cy="315" rx="196" ry="102" fill="none" stroke="#ffedb6" stroke-dasharray="4 7" stroke-width="6"/><path d="M150 315l170-81 170 81-170 81Z" fill="none" stroke="#ffdc87" stroke-width="8"/>`:''}
+  ${panels}
+  <path d="M0 0h640l-96 20H96Z" fill="#0f172e"/>
+  <rect width="640" height="480" fill="url(#hrEdge)"/>
+  <rect width="640" height="480" fill="${['#ffdc9d','#ff7244','#111055'][light]}" opacity="${[.04,.18,.36][light]}"/>
+  ${repeat(2,i=>`<g transform="translate(${148+i*344})"><path d="M0 0v30" stroke="#101528" stroke-width="5"/><path d="M-13 37l-90 260H103L13 37Z" fill="url(#hrGlow)" opacity=".22"/><circle cy="43" r="76" fill="url(#hrGlow)" opacity=".72"/><circle cy="41" r="10" fill="#fffde4"/><path d="M-24 40q24-44 48 0Z" fill="url(#hrBrass)"/></g>`)}
+  <path d="M5 168l152 141 273 171H69L5 246Z" fill="#fff1bc" opacity="${[.15,.11,.03][light]}"/>
+ </svg>`
 }
-
-function houseClubhouseScene({wear={},readyCount=0,gardenCount=0,roomCounts={}}){
+function houseFurniture(t,angle){
+ const plinth=t.room==='museum',ball=t.id==='match-ball'
+ const stand=plinth||t.id==='neon-sign'||t.id==='first-aid-box'
+ // Share the catalogue silhouettes while giving the room models their own materials.
+ const raw=houseArt[t.id],materials=new Map()
+ const art=raw.slice(raw.indexOf('>')+1,raw.lastIndexOf('</svg>')).replace(/fill="(#[a-f0-9]{6})"/gi,(_,color)=>{
+  if(!materials.has(color))materials.set(color,'hf-'+t.id+'-'+materials.size)
+  return 'fill="url(#'+materials.get(color)+')"'
+ })
+ const defs=Array.from(materials,([color,id])=>`<linearGradient id="${id}" x2=".35" y2="1">
+  <stop stop-color="white"/><stop offset=".17" stop-color="${color}"/>
+  <stop offset=".64" stop-color="${color}"/><stop offset="1" stop-color="#2b2036"/></linearGradient>`).join('')
+ const scale=ball ? .7 : stand ? .86 : 1.08
+ return `<svg viewBox="0 0 100 90" aria-hidden="true">
+  <defs>${defs}</defs><ellipse cx="53" cy="80" rx="${ball?23:38}" ry="7" fill="#050b22" opacity=".43"/>
+  <g transform="translate(50 78) skewY(${[0,-10,10][angle]}) scale(${angle ? .88 : 1} 1) translate(-50 -78)">
+   ${stand?'<path d="M15 64h70v14H15Z" fill="url(#hrBrass)"/><ellipse cx="50" cy="65" rx="35" ry="7" fill="#fff0b6"/>':''}
+   <g transform="translate(50 ${stand?65:78}) scale(${scale}) translate(-40 -69)" stroke="#132039" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(${angle===1?-5:5} 2)" style="filter:brightness(.48)">${art}</g>${art}
+   </g>
+  </g>
+ </svg>`
+}
+function houseClubhouseScene({wear={},style={},readyCount=0,gardenCount=0,roomCounts={}}){
  const shine=readyCount>0?`<g class="hShine" transform="translate(500 58)"><circle r="24" fill="#ffdb58"/><path d="M0-13l4 8 9 1-6 6 2 9-9-5-9 5 2-9-6-6 9-1Z" fill="#fffdf4" stroke-width="2"/></g><text x="500" y="99" text-anchor="middle" fill="${hInk}" font-size="14" font-weight="800" stroke="none">${readyCount} ready!</text>`:''
  const door=(x,id,label,color,cnt)=>`<g class="hDoor" data-go="${id}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} 138)">`+
   `<rect x="-46" y="-4" width="92" height="74" rx="10" fill="${color}"/>`+
@@ -153,7 +248,7 @@ function houseClubhouseScene({wear={},readyCount=0,gardenCount=0,roomCounts={}})
   `<rect x="-44" y="72" width="88" height="22" rx="11" fill="${hInk}" stroke="none"/>`+
   `<text x="0" y="88" text-anchor="middle" fill="#fffdf7" font-size="12.5" font-weight="700" stroke="none">${label}</text>`+
   (cnt?`<circle cx="34" cy="-6" r="12" fill="#ffdb58" stroke-width="2.5"/><text x="34" y="-2" text-anchor="middle" fill="${hInk}" font-size="12" font-weight="800" stroke="none">${cnt}</text>`:'')+`</g>`
- const av=houseAvatar(wear,74).replace('<svg','<g transform="translate(263 144) scale(.74)"><svg').replace('</svg>','</svg></g>')
+ const av=houseAvatar(wear,94,style).replace('<svg','<g transform="translate(253 123)"><svg').replace('</svg>','</svg></g>')
  return hSvg(`
   <rect width="600" height="318" fill="#82dcf5" stroke="none"/>
   <circle cx="88" cy="56" r="28" fill="#ffdb58" stroke="#f09b16" stroke-width="4"/>
