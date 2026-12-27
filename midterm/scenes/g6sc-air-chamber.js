@@ -285,10 +285,10 @@ scene('g6sc-air-chamber',{
  set:{mode:'candles'},
  things:['jar','gasBtn','tube','bellows'],
  draw:(L,set)=>L.full(build(set))+
-  `<div class="pkPiece" id="jar" style="left:450px;top:145px;width:96px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Sealed jar" data-tap="jar"></div>`+
-  `<div class="pkPiece" id="gasBtn" style="left:426px;top:125px;width:120px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Test jar" data-tap="gasBtn"></div>`+
-  `<div class="pkPiece" id="tube" style="left:280px;top:130px;width:140px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Gas tube" data-tap="tube"></div>`+
-  `<div class="pkPiece" id="bellows" style="left:140px;top:130px;width:140px;height:120px;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Bellows" data-tap="bellows"></div>`,
+  L.piece('jar',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[450,83,114,137],{tap:"Sealed jar",also:'disabled'})+
+  L.piece('gasBtn',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[426,88,138,132],{tap:"Test jar",also:'disabled'})+
+  L.piece('tube',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[208,154,168,96],{tap:"Gas tube",also:'disabled'})+
+  L.piece('bellows',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[140,98,150,120],{tap:"Bellows",also:'disabled'}),
  states,
  moves:{
   burn_compare:mv('open_guess','sealed_out',3000),
