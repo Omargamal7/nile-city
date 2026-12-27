@@ -119,7 +119,8 @@ def pilot_sources(audio,small=False):
  c=load();en,ar=[get(P/'pilot'/f) if (P/'pilot'/f).exists() else {} for f in ('lines.txt','arabic.txt')]
  for lang,table in [('en',en),('ar',ar)]:
   for k in table:assert 'mid-'+lang+'-pilot-'+k in audio,k
- js=[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','arabicPractice.js','door.js','ruleKit.js','textKit.js','scene.js')]
+ practice_map=json.loads((P/'practice-audio-map.json').read_text()) if (P/'practice-audio-map.json').exists() else {}
+ js=['const arabicPracticeAudioMap='+text(practice_map)+';']+[(r/f).read_text() for f in ('pairArt.js','weatherArt.js','pilot.js','pair.js','clubhouse/bank.js','games/sound.js','lesson.js','arabicPractice.js','door.js','ruleKit.js','textKit.js','scene.js')]
  # The unscored writing studio only ships with a supported full English pack.
  # Its offline HTML is JSON-escaped (including closing script tags) and its
  # parent adapter keeps draft text outside the synced competitive save envelope.

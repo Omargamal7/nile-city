@@ -22,8 +22,10 @@ window.addEventListener('message',e=>{
  }
  if(door.arabic&&m.event==='arabic-stop'){arabicPractice.stopOwner(frame);return}
  if(door.arabic&&m.event==='arabic-read'){
-  if(typeof m.text!=='string'||m.text.length>4000)return;
-  const id=m.id;arabicPractice.read({text:m.text,owner:frame,notify:message=>{if(frame.isConnected&&clubFrames.get(frame)===door)frame.contentWindow.postMessage({event:'arabic-status',id,message},'*')}});return
+  const texts=Array.isArray(m.parts)?m.parts:typeof m.text==='string'?[m.text]:[];
+  if(!texts.length||texts.length>64||texts.some(t=>typeof t!=='string'||t.length>4000)||texts.reduce((n,t)=>n+t.length,0)>20000)return;
+  const choices=m.mode==='choices',id=m.id;
+  arabicPractice.readParts({parts:texts.map((text,i)=>({text,label:choices?'Choice '+(i+1):i?'Question context '+i:'Question'})),owner:frame,notify:message=>{if(frame.isConnected&&clubFrames.get(frame)===door)frame.contentWindow.postMessage({event:'arabic-status',id,message},'*')}});return
  }
  if(m.event==='sound'){shelf().sound=m.on===true;saveClub();return}
  if(m.event==='progress'){
