@@ -69,24 +69,17 @@
     },
     {
       "name": "show2",
-      "scene": "sort-cards",
+      "scene": "factor-workbench",
       "set": {
-        "cards": [
-          "1",
-          "2",
-          "35"
-        ],
-        "boxes": [
-          "Prime",
-          "Not prime"
-        ],
-        "into": [
+        "mode": "prime",
+        "values": [
           1,
-          0,
-          1
-        ]
+          2,
+          35
+        ],
+        "variant": ""
       },
-      "do": "sort",
+      "do": "show",
       "say": "A prime has exactly two positive factors; 1 is neither prime nor composite. 35=5×7."
     },
     {
@@ -106,16 +99,18 @@
     },
     {
       "name": "use",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "Prime candidate"
+        "mode": "prime",
+        "values": [
+          1,
+          21,
+          17,
+          27
         ],
-        "blocks": [
-          "17"
-        ]
+        "variant": ""
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Which is prime?",
       "choices": {
         "o0": "1",
@@ -126,22 +121,21 @@
       "right": "o2",
       "wrong": "17 can make only 1 × 17; 1 itself is not prime.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "17 can make only 1 × 17; 1 itself is not prime."
       }
     },
     {
       "name": "fresh",
-      "scene": "word-blocks",
+      "scene": "factor-workbench",
       "set": {
-        "words": [
-          "36 / factor tree"
+        "mode": "prime",
+        "values": [
+          36
         ],
-        "blocks": [
-          "2²×3²"
-        ]
+        "variant": "tree"
       },
-      "at": "words",
+      "at": "neutral",
       "ask": "Prime factorisation of 36?",
       "choices": {
         "o0": "2²×3²",
@@ -152,7 +146,7 @@
       "right": "o0",
       "wrong": "2 × 2 × 3 × 3 = 36; each factor is prime.",
       "then": {
-        "do": "turn",
+        "do": "show",
         "say": "2 × 2 × 3 × 3 = 36; each factor is prime."
       }
     }
