@@ -11,41 +11,50 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "Statement",
-          "The bus arrived."
-        ],
-        [
-          "Question",
-          "Where is the bus?"
-        ]
+      "kind": "edit",
+      "title": "Start a sentence",
+      "before": [
+        "today",
+        "is",
+        "sunny."
       ],
-      "given": 2
+      "after": [
+        "Today",
+        "is",
+        "sunny."
+      ],
+      "beforeFocus": [
+        0
+      ],
+      "afterFocus": [
+        0
+      ],
+      "action": "Capital letter",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Punctuation: capitals, end marks and commas"
-          ],
-          [
-            "Discover",
-            "The bus arrived."
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Statement”?",
       "choices": {
         "g0": "The bus arrived.",
@@ -56,66 +65,268 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Statement",
-            "The bus arrived."
-          ]
+        "kind": "edit",
+        "title": "Start a sentence",
+        "before": [
+          "today",
+          "is",
+          "sunny."
         ],
-        "given": 0
+        "after": [
+          "Today",
+          "is",
+          "sunny."
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          0
+        ],
+        "action": "Capital letter",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Begin a sentence with a capital."
+      "do": "show",
+      "say": "Start a sentence with a capital letter.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Question",
-            "Where is the bus?"
-          ]
+        "kind": "edit",
+        "title": "Statement",
+        "before": [
+          "The",
+          "bus",
+          "arrived"
         ],
-        "given": 0
+        "after": [
+          "The",
+          "bus",
+          "arrived."
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Full stop",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "A statement ends in a full stop, a question with a question mark, a strong exclamation with an exclamation mark."
+      "do": "show",
+      "say": "A statement ends with a full stop.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show2B",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Question",
+        "before": [
+          "Where",
+          "is",
+          "my",
+          "bag"
+        ],
+        "after": [
+          "Where",
+          "is",
+          "my",
+          "bag?"
+        ],
+        "beforeFocus": [
+          3
+        ],
+        "afterFocus": [
+          3
+        ],
+        "action": "Question mark",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A question ends with a question mark.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show2C",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Exclamation",
+        "before": [
+          "What",
+          "a",
+          "surprise"
+        ],
+        "after": [
+          "What",
+          "a",
+          "surprise!"
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Exclamation mark",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A strong exclamation uses an exclamation mark.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Exclamation",
-            "Watch out!"
-          ]
+        "kind": "edit",
+        "title": "Commas in a list",
+        "before": [
+          "I",
+          "packed",
+          "bread",
+          "juice",
+          "and",
+          "water."
         ],
-        "given": 0
+        "after": [
+          "I",
+          "packed",
+          "bread,",
+          "juice",
+          "and",
+          "water."
+        ],
+        "beforeFocus": [
+          2,
+          3,
+          5
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Separate items",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Use commas in lists, after introductory clauses and after yes/no when appropriate."
+      "do": "show",
+      "say": "Commas separate items in a list. Use and before the final item.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show4",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Opening clause",
+        "before": [
+          "After",
+          "school",
+          "we",
+          "played."
+        ],
+        "after": [
+          "After",
+          "school,",
+          "we",
+          "played."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "Add comma",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Use a comma after an introductory clause or phrase when appropriate.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "show5",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Yes and no",
+        "before": [
+          "Yes",
+          "I",
+          "will",
+          "help."
+        ],
+        "after": [
+          "Yes,",
+          "I",
+          "will",
+          "help."
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          0
+        ],
+        "action": "Add comma",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A comma can follow yes or no at the beginning of a response.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Where is the bus ___ "
-          ],
-          [
-            "Answer",
-            "?"
-          ]
+        "kind": "edit",
+        "title": "Choose an end mark",
+        "before": [
+          "Where",
+          "is",
+          "the",
+          "bus",
+          "___"
         ],
-        "given": 1
+        "after": [
+          "Where",
+          "is",
+          "the",
+          "bus?"
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          3
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Where is the bus ___  — Choose the punctuation mark.",
       "choices": {
         "o0": ".",
@@ -125,27 +336,32 @@
       "right": "o1",
       "wrong": "A direct question needs a question mark.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "A direct question needs a question mark."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Watch out ___ "
-          ],
-          [
-            "Answer",
-            "!"
-          ]
+        "kind": "edit",
+        "title": "Choose an end mark",
+        "before": [
+          "Watch",
+          "out",
+          "___"
         ],
-        "given": 1
+        "after": [
+          "Watch",
+          "out!"
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          1
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Watch out ___  — Choose the strongest end mark.",
       "choices": {
         "o0": "?",
@@ -155,7 +371,7 @@
       "right": "o1",
       "wrong": "The warning is an exclamation.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The warning is an exclamation."
       }
     }

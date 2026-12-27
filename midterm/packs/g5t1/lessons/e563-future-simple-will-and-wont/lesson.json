@@ -11,41 +11,53 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "Future",
-          "will + base verb"
-        ],
-        [
-          "Negative",
-          "won’t + base verb"
-        ]
+      "kind": "time",
+      "title": "A future action",
+      "mode": "point",
+      "labels": [
+        "Now",
+        "Future"
       ],
-      "given": 2
+      "events": [
+        "",
+        "Tomorrow"
+      ],
+      "icon": "clock",
+      "after": [
+        "We",
+        "will",
+        "play."
+      ],
+      "afterFocus": [
+        1,
+        2
+      ],
+      "mark": 420,
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Future simple: will and won’t"
-          ],
-          [
-            "Discover",
-            "will + base verb"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Future”?",
       "choices": {
         "g0": "will + base verb",
@@ -56,96 +68,230 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Future",
-            "will + base verb"
-          ]
+        "kind": "time",
+        "title": "A future action",
+        "mode": "point",
+        "labels": [
+          "Now",
+          "Future"
         ],
-        "given": 0
+        "events": [
+          "",
+          "Tomorrow"
+        ],
+        "icon": "clock",
+        "after": [
+          "We",
+          "will",
+          "play."
+        ],
+        "afterFocus": [
+          1,
+          2
+        ],
+        "mark": 420,
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Future: will + base verb."
+      "do": "show",
+      "say": "Future simple uses will plus the base verb for a prediction, promise or decision.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the picture to see the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Negative",
-            "won’t + base verb"
-          ]
+        "kind": "edit",
+        "title": "Future form",
+        "before": [
+          "visit"
         ],
-        "given": 0
+        "after": [
+          "will",
+          "visit"
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          0,
+          1
+        ],
+        "action": "Add will",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Negative: won’t + base verb."
+      "do": "show",
+      "say": "Use will with the base verb: will visit, not will visited.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Use will plus the base verb for a future prediction, promise or decision."
-          ]
+        "kind": "edit",
+        "title": "Future negative",
+        "before": [
+          "I",
+          "will",
+          "forget."
         ],
-        "given": 0
+        "after": [
+          "I",
+          "will",
+          "not",
+          "forget."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1,
+          2
+        ],
+        "action": "Add not",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Use will plus the base verb for a future prediction, promise or decision."
+      "do": "show",
+      "say": "Add not after will to make a negative.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "The negative is will not or won’t."
-          ]
+        "kind": "edit",
+        "title": "Contract will not",
+        "before": [
+          "will",
+          "not"
         ],
-        "given": 0
+        "after": [
+          "won’t"
+        ],
+        "beforeFocus": [
+          0,
+          1
+        ],
+        "afterFocus": [
+          0
+        ],
+        "action": "Contract",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "The negative is will not or won’t."
+      "do": "show",
+      "say": "Will not can be shortened to won’t. Keep the main verb in its base form.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "For a question, put will before the subject: Will you join us?"
-          ]
+        "kind": "edit",
+        "title": "Future question",
+        "before": [
+          "You",
+          "will",
+          "help."
         ],
-        "given": 0
+        "after": [
+          "Will",
+          "you",
+          "help?"
+        ],
+        "beforeFocus": [
+          0,
+          1
+        ],
+        "afterFocus": [
+          0,
+          1
+        ],
+        "action": "Move will first",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "For a question, put will before the subject: Will you join us?"
+      "do": "show",
+      "say": "For a question, put will before the subject.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "rule4",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Base verb after will",
+        "before": [
+          "She",
+          "will",
+          "joins",
+          "us."
+        ],
+        "after": [
+          "She",
+          "will",
+          "join",
+          "us."
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Use base verb",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "After will, use join, not joins or joined.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Tomorrow we ___ the museum."
-          ],
-          [
-            "Answer",
-            "will visit"
-          ]
+        "kind": "edit",
+        "title": "Future simple",
+        "before": [
+          "Tomorrow",
+          "we",
+          "___",
+          "the",
+          "museum."
         ],
-        "given": 1
+        "after": [
+          "Tomorrow",
+          "we",
+          "will",
+          "visit",
+          "the",
+          "museum."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          2,
+          3
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Tomorrow we ___ the museum. — Choose the future form.",
       "choices": {
         "o0": "will visit",
@@ -155,27 +301,37 @@
       "right": "o0",
       "wrong": "Will takes the base verb visit.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Will takes the base verb visit."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "I ___ forget the address."
-          ],
-          [
-            "Answer",
-            "won’t"
-          ]
+        "kind": "edit",
+        "title": "Future negative",
+        "before": [
+          "I",
+          "___",
+          "forget",
+          "the",
+          "address."
         ],
-        "given": 1
+        "after": [
+          "I",
+          "won’t",
+          "forget",
+          "the",
+          "address."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          1
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "I ___ forget the address. — Choose the negative future form.",
       "choices": {
         "o0": "won’t",
@@ -185,7 +341,7 @@
       "right": "o0",
       "wrong": "Won’t is will not and takes the base verb forget.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Won’t is will not and takes the base verb forget."
       }
     }

@@ -11,41 +11,48 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-poetry-lines",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-poetry-lines",
     "set": {
-      "cards": [
+      "kind": "rhyme",
+      "title": "First rhyme pair",
+      "rows": [
         [
-          "deep",
-          "asleep"
+          "The",
+          "night",
+          "is",
+          "quiet,",
+          "cold",
+          "and",
+          "deep."
         ],
         [
-          "coat",
-          "float"
+          "The",
+          "busy",
+          "world",
+          "is",
+          "fast",
+          "asleep."
         ]
       ],
-      "given": 2
+      "tag": "deep / asleep",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "The Sky’s Blanket: rhyme, figures and stress"
-          ],
-          [
-            "Discover",
-            "asleep"
-          ]
-        ],
-        "given": 1
+        "kind": "image",
+        "title": "Explore the poem",
+        "icons": [],
+        "labels": [],
+        "tag": "",
+        "line": "Read and choose.",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “deep”?",
       "choices": {
         "g0": "asleep",
@@ -56,126 +63,304 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "First rhyme pair",
+        "rows": [
           [
-            "deep",
-            "asleep"
+            "The",
+            "night",
+            "is",
+            "quiet,",
+            "cold",
+            "and",
+            "deep."
+          ],
+          [
+            "The",
+            "busy",
+            "world",
+            "is",
+            "fast",
+            "asleep."
           ]
         ],
-        "given": 0
+        "tag": "deep / asleep",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "deep: asleep."
+      "do": "show",
+      "say": "Deep and asleep rhyme at the ends of these first two lines.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "Second rhyme pair",
+        "rows": [
           [
-            "coat",
-            "float"
+            "The",
+            "sky",
+            "puts",
+            "on",
+            "its",
+            "winter",
+            "coat,"
+          ],
+          [
+            "Where",
+            "silver",
+            "stars",
+            "like",
+            "candles",
+            "float."
           ]
         ],
-        "given": 0
+        "tag": "coat / float",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "coat: float."
+      "do": "show",
+      "say": "Coat and float rhyme in the next two lines.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "Third rhyme pair",
+        "rows": [
           [
-            "key",
-            "me"
+            "The",
+            "moon",
+            "is",
+            "a",
+            "bright,",
+            "golden",
+            "key"
+          ],
+          [
+            "That",
+            "opens",
+            "dreams",
+            "for",
+            "you",
+            "and",
+            "me."
           ]
         ],
-        "given": 0
+        "tag": "key / me",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "key: me."
+      "do": "show",
+      "say": "Key and me have the same ending sound.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "Fourth rhyme pair",
+        "rows": [
           [
-            "high",
-            "goodbye"
+            "It",
+            "watches",
+            "from",
+            "its",
+            "home",
+            "so",
+            "high,"
+          ],
+          [
+            "Until",
+            "it",
+            "finally",
+            "says",
+            "goodbye."
           ]
         ],
-        "given": 0
+        "tag": "high / goodbye",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "high: goodbye."
+      "do": "show",
+      "say": "High and goodbye rhyme.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "The second school poem uses pairs of rhyming lines."
-          ]
+        "kind": "scheme",
+        "title": "Pairs through the poem",
+        "ends": [
+          "deep",
+          "asleep",
+          "coat",
+          "float",
+          "key",
+          "me",
+          "high",
+          "goodbye"
         ],
-        "given": 0
+        "groups": [
+          "A",
+          "A",
+          "B",
+          "B",
+          "C",
+          "C",
+          "D",
+          "D"
+        ],
+        "tag": "A A B B C C D D"
       },
-      "do": "reveal",
-      "say": "The second school poem uses pairs of rhyming lines."
+      "do": "show",
+      "say": "The poem The Sky’s Blanket uses pairs of rhyming lines. Its rhyme scheme is A A B B C C D D.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "The sky putting on a coat gives it a human action (personification); stars compared to candles with like is a simile; a moon described as a key is a metaphor."
-          ]
+        "kind": "image",
+        "title": "Sky puts on a coat",
+        "icons": [
+          "sky",
+          "coat"
         ],
-        "given": 0
+        "labels": [
+          "Sky",
+          "Coat"
+        ],
+        "tag": "Personification",
+        "line": "",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "The sky putting on a coat gives it a human action (personification); stars compared to candles with like is a simile; a moon described as a key is a metaphor."
+      "do": "show",
+      "say": "The sky putting on a coat gives it a human action. That is personification.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
+    },
+    {
+      "name": "rule2B",
+      "at": "neutral",
+      "set": {
+        "kind": "image",
+        "title": "Stars like candles",
+        "icons": [
+          "star",
+          "candle"
+        ],
+        "labels": [
+          "Stars",
+          "Candles"
+        ],
+        "tag": "Simile",
+        "line": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Silver stars like candles float. The stars are compared to candles using like, a simile.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
+    },
+    {
+      "name": "rule2C",
+      "at": "neutral",
+      "set": {
+        "kind": "image",
+        "title": "Moon is a golden key",
+        "icons": [
+          "moon",
+          "key"
+        ],
+        "labels": [
+          "Moon",
+          "Key"
+        ],
+        "tag": "Metaphor",
+        "line": "",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "The moon is a bright, golden key. Calling the moon a key without like or as is a metaphor.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Important meaning words often receive stress when read aloud."
-          ]
+        "kind": "stress",
+        "title": "Read the line aloud",
+        "line": "The night is quiet, cold and deep.",
+        "focus": [
+          1,
+          3,
+          4,
+          6
         ],
-        "given": 0
+        "tag": "Meaning words"
       },
-      "do": "reveal",
-      "say": "Important meaning words often receive stress when read aloud."
+      "do": "show",
+      "say": "Important meaning words often receive stress when read aloud. Here, night, quiet, cold and deep can receive emphasis.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "Choose the rhyme",
+        "rows": [
           [
-            "Read",
-            "Pairs are heard at the ends of its lines."
+            "The",
+            "sky",
+            "puts",
+            "on",
+            "its",
+            "winter",
+            "coat,"
           ],
           [
-            "Answer",
-            "coat and float"
+            "Where",
+            "silver",
+            "stars",
+            "like",
+            "candles",
+            "float."
           ]
         ],
-        "given": 1
+        "tag": "coat / float",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Pairs are heard at the ends of its lines. — Choose the rhyming pair from the school poem.",
       "choices": {
         "o0": "coat and float",
@@ -185,27 +370,28 @@
       "right": "o0",
       "wrong": "Coat and float end with the same sound.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Coat and float end with the same sound."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "“The sky puts on its winter coat.”"
-          ],
-          [
-            "Answer",
-            "Personification"
-          ]
+        "kind": "image",
+        "title": "Read the line",
+        "icons": [
+          "sky",
+          "coat"
         ],
-        "given": 1
+        "labels": [
+          "Sky",
+          "Coat"
+        ],
+        "tag": "Personification",
+        "line": "The sky puts on its winter coat.",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "“The sky puts on its winter coat.” — Which figure is used?",
       "choices": {
         "o0": "Metaphor",
@@ -215,7 +401,7 @@
       "right": "o1",
       "wrong": "Putting on a coat is a human action given to the sky.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Putting on a coat is a human action given to the sky."
       }
     }

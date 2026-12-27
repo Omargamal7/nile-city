@@ -968,7 +968,45 @@
         "mode": "edit",
         "context": "Last Friday we ___ our grandparents.",
         "prefix": "Last Friday we",
-        "suffix": "our grandparents."
+        "suffix": "our grandparents.",
+        "repair": {
+          "group": "e557",
+          "label": "Past simple",
+          "kind": "fill",
+          "before": [
+            "Last Friday we ",
+            "___",
+            " our grandparents."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Last Friday we ",
+            "visited",
+            " our grandparents."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Last Friday we ",
+              "visited",
+              " our grandparents."
+            ],
+            [
+              "Last Friday we ",
+              "visit",
+              " our grandparents."
+            ],
+            [
+              "Last Friday we ",
+              "visiting",
+              " our grandparents."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e557-1",
       "tier": 1,
@@ -989,7 +1027,45 @@
         "mode": "edit",
         "context": "Yesterday the child ___ a lost bag.",
         "prefix": "Yesterday the child",
-        "suffix": "a lost bag."
+        "suffix": "a lost bag.",
+        "repair": {
+          "group": "e557",
+          "label": "Past simple",
+          "kind": "fill",
+          "before": [
+            "Yesterday the child ",
+            "___",
+            " a lost bag."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Yesterday the child ",
+            "found",
+            " a lost bag."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Yesterday the child ",
+              "finded",
+              " a lost bag."
+            ],
+            [
+              "Yesterday the child ",
+              "found",
+              " a lost bag."
+            ],
+            [
+              "Yesterday the child ",
+              "finds",
+              " a lost bag."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e557-2",
       "tier": 2,
@@ -1010,7 +1086,45 @@
         "mode": "edit",
         "context": "They did not ___ outside yesterday.",
         "prefix": "They did not",
-        "suffix": "outside yesterday."
+        "suffix": "outside yesterday.",
+        "repair": {
+          "group": "e557",
+          "label": "Past simple",
+          "kind": "fill",
+          "before": [
+            "They did not ",
+            "___",
+            " outside yesterday."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "They did not ",
+            "play",
+            " outside yesterday."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "They did not ",
+              "played",
+              " outside yesterday."
+            ],
+            [
+              "They did not ",
+              "playing",
+              " outside yesterday."
+            ],
+            [
+              "They did not ",
+              "play",
+              " outside yesterday."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e557-3",
       "tier": 3,
@@ -1031,7 +1145,45 @@
         "mode": "edit",
         "context": "Did you ___ the book yesterday?",
         "prefix": "Did you",
-        "suffix": "the book yesterday?"
+        "suffix": "the book yesterday?",
+        "repair": {
+          "group": "e557",
+          "label": "Past simple",
+          "kind": "fill",
+          "before": [
+            "Did you ",
+            "___",
+            " the book yesterday?"
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Did you ",
+            "read",
+            " the book yesterday?"
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Did you ",
+              "read",
+              " the book yesterday?"
+            ],
+            [
+              "Did you ",
+              "reads",
+              " the book yesterday?"
+            ],
+            [
+              "Did you ",
+              "reading",
+              " the book yesterday?"
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e557-4",
       "tier": 1,
@@ -1052,7 +1204,45 @@
         "mode": "edit",
         "context": "She ___ the heavy door.",
         "prefix": "She",
-        "suffix": "the heavy door."
+        "suffix": "the heavy door.",
+        "repair": {
+          "group": "e557",
+          "label": "Past simple",
+          "kind": "fill",
+          "before": [
+            "She ",
+            "___",
+            " the heavy door."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "She ",
+            "stopped",
+            " the heavy door."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "She ",
+              "stoped",
+              " the heavy door."
+            ],
+            [
+              "She ",
+              "stopped",
+              " the heavy door."
+            ],
+            [
+              "She ",
+              "stops",
+              " the heavy door."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e557-5",
       "tier": 2,
@@ -1073,7 +1263,45 @@
         "mode": "edit",
         "context": "At eight last night, we ___ dinner.",
         "prefix": "At eight last night, we",
-        "suffix": "dinner."
+        "suffix": "dinner.",
+        "repair": {
+          "group": "e558",
+          "label": "Past continuous",
+          "kind": "fill",
+          "before": [
+            "At eight last night, we ",
+            "___",
+            " dinner."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "At eight last night, we ",
+            "were eating",
+            " dinner."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "At eight last night, we ",
+              "were eating",
+              " dinner."
+            ],
+            [
+              "At eight last night, we ",
+              "eat",
+              " dinner."
+            ],
+            [
+              "At eight last night, we ",
+              "eats",
+              " dinner."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e558-1",
       "tier": 1,
@@ -1094,7 +1322,45 @@
         "mode": "edit",
         "context": "I was cycling when I ___ the bell.",
         "prefix": "I was cycling when I",
-        "suffix": "the bell."
+        "suffix": "the bell.",
+        "repair": {
+          "group": "e558",
+          "label": "Past continuous",
+          "kind": "fill",
+          "before": [
+            "I was cycling when I ",
+            "___",
+            " the bell."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "I was cycling when I ",
+            "heard",
+            " the bell."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "I was cycling when I ",
+              "hear",
+              " the bell."
+            ],
+            [
+              "I was cycling when I ",
+              "heard",
+              " the bell."
+            ],
+            [
+              "I was cycling when I ",
+              "was hear",
+              " the bell."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e558-2",
       "tier": 2,
@@ -1115,7 +1381,45 @@
         "mode": "edit",
         "context": "While she ___ her room, the phone rang.",
         "prefix": "While she",
-        "suffix": "her room, the phone rang."
+        "suffix": "her room, the phone rang.",
+        "repair": {
+          "group": "e558",
+          "label": "Past continuous",
+          "kind": "fill",
+          "before": [
+            "While she ",
+            "___",
+            " her room, the phone rang."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "While she ",
+            "was cleaning",
+            " her room, the phone rang."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "While she ",
+              "cleaned every day",
+              " her room, the phone rang."
+            ],
+            [
+              "While she ",
+              "was cleaning",
+              " her room, the phone rang."
+            ],
+            [
+              "While she ",
+              "is cleaning",
+              " her room, the phone rang."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e558-3",
       "tier": 3,
@@ -1136,7 +1440,45 @@
         "mode": "edit",
         "context": "What ___ you doing yesterday at seven?",
         "prefix": "What",
-        "suffix": "you doing yesterday at seven?"
+        "suffix": "you doing yesterday at seven?",
+        "repair": {
+          "group": "e558",
+          "label": "Past continuous",
+          "kind": "fill",
+          "before": [
+            "What ",
+            "___",
+            " you doing yesterday at seven?"
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "What ",
+            "were",
+            " you doing yesterday at seven?"
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "What ",
+              "was",
+              " you doing yesterday at seven?"
+            ],
+            [
+              "What ",
+              "were",
+              " you doing yesterday at seven?"
+            ],
+            [
+              "What ",
+              "are",
+              " you doing yesterday at seven?"
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e558-4",
       "tier": 1,
@@ -1157,7 +1499,45 @@
         "mode": "edit",
         "context": "The boys ___ playing at six because it was raining.",
         "prefix": "The boys",
-        "suffix": "playing at six because it was raining."
+        "suffix": "playing at six because it was raining.",
+        "repair": {
+          "group": "e558",
+          "label": "Past continuous",
+          "kind": "fill",
+          "before": [
+            "The boys ",
+            "___",
+            " playing at six because it was raining."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The boys ",
+            "weren’t",
+            " playing at six because it was raining."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "The boys ",
+              "was not",
+              " playing at six because it was raining."
+            ],
+            [
+              "The boys ",
+              "weren’t",
+              " playing at six because it was raining."
+            ],
+            [
+              "The boys ",
+              "didn’t were",
+              " playing at six because it was raining."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e558-5",
       "tier": 2,
@@ -1177,7 +1557,45 @@
       "visual": {
         "mode": "edit",
         "context": "Where is the bus ___ ",
-        "prefix": "Where is the bus"
+        "prefix": "Where is the bus",
+        "repair": {
+          "group": "e559",
+          "label": "Punctuation",
+          "kind": "fill",
+          "before": [
+            "Where is the bus ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Where is the bus",
+            "?",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Where is the bus",
+              ".",
+              ""
+            ],
+            [
+              "Where is the bus",
+              "?",
+              ""
+            ],
+            [
+              "Where is the bus",
+              "!",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e559-1",
       "tier": 1,
@@ -1197,7 +1615,45 @@
       "visual": {
         "mode": "edit",
         "context": "Watch out ___ ",
-        "prefix": "Watch out"
+        "prefix": "Watch out",
+        "repair": {
+          "group": "e559",
+          "label": "Punctuation",
+          "kind": "fill",
+          "before": [
+            "Watch out ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Watch out",
+            "!",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Watch out",
+              "?",
+              ""
+            ],
+            [
+              "Watch out",
+              "!",
+              ""
+            ],
+            [
+              "Watch out",
+              ";",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e559-2",
       "tier": 2,
@@ -1216,7 +1672,28 @@
       "hint": "Commas separate items in a list; the comma before and is optional.",
       "visual": {
         "mode": "edit",
-        "context": "We packed our food and drinks before a trip."
+        "context": "We packed our food and drinks before a trip.",
+        "repair": {
+          "group": "e559",
+          "label": "Punctuation",
+          "kind": "replace",
+          "before": [
+            "We packed ",
+            "bread juice,",
+            " and water."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "We packed ",
+            "bread, juice",
+            " and water."
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e559-3",
       "tier": 3,
@@ -1235,7 +1712,26 @@
       "hint": "The comma belongs after the complete introductory clause.",
       "visual": {
         "mode": "edit",
-        "context": "The opening clause tells when the action happens."
+        "context": "The opening clause tells when the action happens.",
+        "repair": {
+          "group": "e559",
+          "label": "Punctuation",
+          "kind": "replace",
+          "before": [
+            "When, the bell rang",
+            " we hurried outside."
+          ],
+          "targets": [
+            0
+          ],
+          "after": [
+            "When the bell rang,",
+            " we hurried outside."
+          ],
+          "changed": [
+            0
+          ]
+        }
       },
       "id": "g5t1-en-p1-e559-4",
       "tier": 1,
@@ -1254,7 +1750,26 @@
       "hint": "A comma separates yes from the rest of the reply.",
       "visual": {
         "mode": "edit",
-        "context": "A short reply begins with Yes."
+        "context": "A short reply begins with Yes.",
+        "repair": {
+          "group": "e559",
+          "label": "Punctuation",
+          "kind": "replace",
+          "before": [
+            "Yes",
+            " I can swim."
+          ],
+          "targets": [
+            0
+          ],
+          "after": [
+            "Yes,",
+            " I can swim."
+          ],
+          "changed": [
+            0
+          ]
+        }
       },
       "id": "g5t1-en-p1-e559-5",
       "tier": 2,
@@ -1275,7 +1790,45 @@
         "mode": "edit",
         "context": "We ___ go outside because it is raining.",
         "prefix": "We",
-        "suffix": "go outside because it is raining."
+        "suffix": "go outside because it is raining.",
+        "repair": {
+          "group": "e560",
+          "label": "Apostrophes & marks",
+          "kind": "fill",
+          "before": [
+            "We ",
+            "___",
+            " go outside because it is raining."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "We ",
+            "can’t",
+            " go outside because it is raining."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "We ",
+              "cant",
+              " go outside because it is raining."
+            ],
+            [
+              "We ",
+              "can’t",
+              " go outside because it is raining."
+            ],
+            [
+              "We ",
+              "can,t",
+              " go outside because it is raining."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e560-1",
       "tier": 1,
@@ -1296,7 +1849,45 @@
         "mode": "edit",
         "context": "The two ___ bags were beside the door.",
         "prefix": "The two",
-        "suffix": "bags were beside the door."
+        "suffix": "bags were beside the door.",
+        "repair": {
+          "group": "e560",
+          "label": "Apostrophes & marks",
+          "kind": "fill",
+          "before": [
+            "The two ",
+            "___",
+            " bags were beside the door."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The two ",
+            "girls’",
+            " bags were beside the door."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "The two ",
+              "girl’s",
+              " bags were beside the door."
+            ],
+            [
+              "The two ",
+              "girls’",
+              " bags were beside the door."
+            ],
+            [
+              "The two ",
+              "girls",
+              " bags were beside the door."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e560-2",
       "tier": 2,
@@ -1317,7 +1908,45 @@
         "mode": "edit",
         "context": "The ___ bicycle belonged to one boy.",
         "prefix": "The",
-        "suffix": "bicycle belonged to one boy."
+        "suffix": "bicycle belonged to one boy.",
+        "repair": {
+          "group": "e560",
+          "label": "Apostrophes & marks",
+          "kind": "fill",
+          "before": [
+            "The ",
+            "___",
+            " bicycle belonged to one boy."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The ",
+            "boy’s",
+            " bicycle belonged to one boy."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "The ",
+              "boys",
+              " bicycle belonged to one boy."
+            ],
+            [
+              "The ",
+              "boys’",
+              " bicycle belonged to one boy."
+            ],
+            [
+              "The ",
+              "boy’s",
+              " bicycle belonged to one boy."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e560-3",
       "tier": 3,
@@ -1338,7 +1967,45 @@
         "mode": "edit",
         "context": "Bring these supplies ___ a pencil, an eraser and paper.",
         "prefix": "Bring these supplies",
-        "suffix": "a pencil, an eraser and paper."
+        "suffix": "a pencil, an eraser and paper.",
+        "repair": {
+          "group": "e560",
+          "label": "Apostrophes & marks",
+          "kind": "fill",
+          "before": [
+            "Bring these supplies ",
+            "___",
+            " a pencil, an eraser and paper."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Bring these supplies",
+            ":",
+            " a pencil, an eraser and paper."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Bring these supplies",
+              ";",
+              " a pencil, an eraser and paper."
+            ],
+            [
+              "Bring these supplies",
+              "?",
+              " a pencil, an eraser and paper."
+            ],
+            [
+              "Bring these supplies",
+              ":",
+              " a pencil, an eraser and paper."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e560-4",
       "tier": 1,
@@ -1359,7 +2026,45 @@
         "mode": "edit",
         "context": "The sky darkened ___ we hurried home.",
         "prefix": "The sky darkened",
-        "suffix": "we hurried home."
+        "suffix": "we hurried home.",
+        "repair": {
+          "group": "e560",
+          "label": "Apostrophes & marks",
+          "kind": "fill",
+          "before": [
+            "The sky darkened ",
+            "___",
+            " we hurried home."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The sky darkened",
+            ";",
+            " we hurried home."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "The sky darkened",
+              ":",
+              " we hurried home."
+            ],
+            [
+              "The sky darkened",
+              ";",
+              " we hurried home."
+            ],
+            [
+              "The sky darkened",
+              "?",
+              " we hurried home."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e560-5",
       "tier": 2,
@@ -1378,7 +2083,26 @@
       "hint": "The reporting clause has a comma; exact spoken words begin with a capital and contain the full stop.",
       "visual": {
         "mode": "edit",
-        "context": "The reporter introduces a statement."
+        "context": "The reporter introduces a statement.",
+        "repair": {
+          "group": "e561",
+          "label": "Direct speech",
+          "kind": "replace",
+          "before": [
+            "She ",
+            "said I am ready."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "She ",
+            "said, “I am ready.”"
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e561-1",
       "tier": 1,
@@ -1397,7 +2121,28 @@
       "hint": "The spoken question mark belongs inside the quotation marks.",
       "visual": {
         "mode": "edit",
-        "context": "A child asks for permission."
+        "context": "A child asks for permission.",
+        "repair": {
+          "group": "e561",
+          "label": "Direct speech",
+          "kind": "replace",
+          "before": [
+            "“May I ",
+            "go”?",
+            " she asked."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "“May I ",
+            "go?”",
+            " she asked."
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e561-2",
       "tier": 2,
@@ -1416,7 +2161,26 @@
       "hint": "Direct speech quotes the exact words, whereas reported speech paraphrases.",
       "visual": {
         "mode": "edit",
-        "context": "Choose direct rather than reported speech."
+        "context": "Choose direct rather than reported speech.",
+        "repair": {
+          "group": "e561",
+          "label": "Direct speech",
+          "kind": "transform",
+          "before": [
+            "He said ",
+            "that he was tired."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "He ",
+            "said, “I am tired.”"
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e561-3",
       "tier": 3,
@@ -1435,7 +2199,30 @@
       "hint": "The entire spoken warning and its exclamation mark sit inside the quotes.",
       "visual": {
         "mode": "edit",
-        "context": "The guide shouts a warning."
+        "context": "The guide shouts a warning.",
+        "repair": {
+          "group": "e561",
+          "label": "Direct speech",
+          "kind": "replace",
+          "before": [
+            "“Stop,”",
+            " shouted the guide",
+            "?"
+          ],
+          "targets": [
+            0,
+            2
+          ],
+          "after": [
+            "“Stop!”",
+            " shouted the guide",
+            "."
+          ],
+          "changed": [
+            0,
+            2
+          ]
+        }
       },
       "id": "g5t1-en-p1-e561-4",
       "tier": 1,
@@ -1454,7 +2241,26 @@
       "hint": "Past reporting changes I to she and am to was.",
       "visual": {
         "mode": "edit",
-        "context": "A girl said, “I am tired.”"
+        "context": "A girl said, “I am tired.”",
+        "repair": {
+          "group": "e562",
+          "label": "Reported speech",
+          "kind": "transform",
+          "before": [
+            "A girl said, ",
+            "“I am tired.”"
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "She said that ",
+            "she was tired."
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e562-1",
       "tier": 1,
@@ -1473,7 +2279,26 @@
       "hint": "Will becomes would and tomorrow becomes the next day.",
       "visual": {
         "mode": "edit",
-        "context": "He said, “I will help tomorrow.”"
+        "context": "He said, “I will help tomorrow.”",
+        "repair": {
+          "group": "e562",
+          "label": "Reported speech",
+          "kind": "transform",
+          "before": [
+            "He said, ",
+            "“I will help tomorrow.”"
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "He said ",
+            "he would help the next day."
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e562-2",
       "tier": 2,
@@ -1492,7 +2317,26 @@
       "hint": "We becomes they and can becomes could.",
       "visual": {
         "mode": "edit",
-        "context": "They said, “We can swim.”"
+        "context": "They said, “We can swim.”",
+        "repair": {
+          "group": "e562",
+          "label": "Reported speech",
+          "kind": "transform",
+          "before": [
+            "They said, ",
+            "“We can swim.”"
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "They said that ",
+            "they could swim."
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e562-3",
       "tier": 3,
@@ -1511,7 +2355,26 @@
       "hint": "Restore the original speaker’s I and the original time word today.",
       "visual": {
         "mode": "edit",
-        "context": "She said that she was happy that day."
+        "context": "She said that she was happy that day.",
+        "repair": {
+          "group": "e562",
+          "label": "Reported speech",
+          "kind": "transform",
+          "before": [
+            "She said ",
+            "that she was happy that day."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "She ",
+            "said, “I am happy today.”"
+          ],
+          "changed": [
+            1
+          ]
+        }
       },
       "id": "g5t1-en-p1-e562-4",
       "tier": 1,
@@ -1530,7 +2393,45 @@
       "hint": "Now changes to then when the speech is reported later.",
       "visual": {
         "mode": "edit",
-        "context": "He said, “I am working now.” He said he was working ___."
+        "context": "He said, “I am working now.” He said he was working ___.",
+        "repair": {
+          "group": "e562",
+          "label": "Reported speech",
+          "kind": "fill",
+          "before": [
+            "He said, “I am working now.” He said he was working ",
+            "___",
+            "."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "He said, “I am working now.” He said he was working ",
+            "then",
+            "."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "He said, “I am working now.” He said he was working ",
+              "then",
+              "."
+            ],
+            [
+              "He said, “I am working now.” He said he was working ",
+              "next week",
+              "."
+            ],
+            [
+              "He said, “I am working now.” He said he was working ",
+              "yesterday morning",
+              "."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e562-5",
       "tier": 2,
@@ -1551,7 +2452,45 @@
         "mode": "edit",
         "context": "Tomorrow we ___ the museum.",
         "prefix": "Tomorrow we",
-        "suffix": "the museum."
+        "suffix": "the museum.",
+        "repair": {
+          "group": "e563",
+          "label": "Future simple",
+          "kind": "fill",
+          "before": [
+            "Tomorrow we ",
+            "___",
+            " the museum."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Tomorrow we ",
+            "will visit",
+            " the museum."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Tomorrow we ",
+              "will visit",
+              " the museum."
+            ],
+            [
+              "Tomorrow we ",
+              "visited",
+              " the museum."
+            ],
+            [
+              "Tomorrow we ",
+              "will visited",
+              " the museum."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e563-1",
       "tier": 1,
@@ -1572,7 +2511,45 @@
         "mode": "edit",
         "context": "I ___ forget the address.",
         "prefix": "I",
-        "suffix": "forget the address."
+        "suffix": "forget the address.",
+        "repair": {
+          "group": "e563",
+          "label": "Future simple",
+          "kind": "fill",
+          "before": [
+            "I ",
+            "___",
+            " forget the address."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "I ",
+            "won’t",
+            " forget the address."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "I ",
+              "won’t",
+              " forget the address."
+            ],
+            [
+              "I ",
+              "will not forgetting",
+              " forget the address."
+            ],
+            [
+              "I ",
+              "won’t forgot",
+              " forget the address."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e563-2",
       "tier": 2,
@@ -1593,7 +2570,45 @@
         "mode": "edit",
         "context": "Will she ___ the team tomorrow?",
         "prefix": "Will she",
-        "suffix": "the team tomorrow?"
+        "suffix": "the team tomorrow?",
+        "repair": {
+          "group": "e563",
+          "label": "Future simple",
+          "kind": "fill",
+          "before": [
+            "Will she ",
+            "___",
+            " the team tomorrow?"
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Will she ",
+            "join",
+            " the team tomorrow?"
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Will she ",
+              "join",
+              " the team tomorrow?"
+            ],
+            [
+              "Will she ",
+              "joins",
+              " the team tomorrow?"
+            ],
+            [
+              "Will she ",
+              "joined",
+              " the team tomorrow?"
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e563-3",
       "tier": 3,
@@ -1614,7 +2629,45 @@
         "mode": "edit",
         "context": "If it ___ tomorrow, we will stay indoors.",
         "prefix": "If it",
-        "suffix": "tomorrow, we will stay indoors."
+        "suffix": "tomorrow, we will stay indoors.",
+        "repair": {
+          "group": "e564",
+          "label": "First conditional",
+          "kind": "fill",
+          "before": [
+            "If it ",
+            "___",
+            " tomorrow, we will stay indoors."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "If it ",
+            "rains",
+            " tomorrow, we will stay indoors."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "If it ",
+              "will rain",
+              " tomorrow, we will stay indoors."
+            ],
+            [
+              "If it ",
+              "rains",
+              " tomorrow, we will stay indoors."
+            ],
+            [
+              "If it ",
+              "rained",
+              " tomorrow, we will stay indoors."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e564-1",
       "tier": 1,
@@ -1635,7 +2688,45 @@
         "mode": "edit",
         "context": "If you study, you ___ do well.",
         "prefix": "If you study, you",
-        "suffix": "do well."
+        "suffix": "do well.",
+        "repair": {
+          "group": "e564",
+          "label": "First conditional",
+          "kind": "fill",
+          "before": [
+            "If you study, you ",
+            "___",
+            " do well."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "If you study, you ",
+            "will",
+            " do well."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "If you study, you ",
+              "will",
+              " do well."
+            ],
+            [
+              "If you study, you ",
+              "did",
+              " do well."
+            ],
+            [
+              "If you study, you ",
+              "are",
+              " do well."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e564-2",
       "tier": 2,
@@ -1654,7 +2745,34 @@
       "hint": "Present simple after if; will + base verb in the result.",
       "visual": {
         "mode": "edit",
-        "context": "A real future possibility and its result."
+        "context": "A real future possibility and its result.",
+        "repair": {
+          "group": "e564",
+          "label": "First conditional",
+          "kind": "replace",
+          "before": [
+            "If we ",
+            "will leave",
+            " early, we ",
+            "catch",
+            " the bus."
+          ],
+          "targets": [
+            1,
+            3
+          ],
+          "after": [
+            "If we ",
+            "leave",
+            " early, we ",
+            "will catch",
+            " the bus."
+          ],
+          "changed": [
+            1,
+            3
+          ]
+        }
       },
       "id": "g5t1-en-p1-e564-3",
       "tier": 3,
@@ -1673,7 +2791,34 @@
       "hint": "Put the comma after the whole if-clause.",
       "visual": {
         "mode": "edit",
-        "context": "The if-clause comes first."
+        "context": "The if-clause comes first.",
+        "repair": {
+          "group": "e564",
+          "label": "First conditional",
+          "kind": "replace",
+          "before": [
+            "If the sun ",
+            "shines",
+            " ",
+            "we,",
+            " will go out."
+          ],
+          "targets": [
+            1,
+            3
+          ],
+          "after": [
+            "If the sun ",
+            "shines,",
+            " ",
+            "we",
+            " will go out."
+          ],
+          "changed": [
+            1,
+            3
+          ]
+        }
       },
       "id": "g5t1-en-p1-e564-4",
       "tier": 1,
@@ -1694,7 +2839,45 @@
         "mode": "edit",
         "context": "The task was hard, ___ we finished it.",
         "prefix": "The task was hard,",
-        "suffix": "we finished it."
+        "suffix": "we finished it.",
+        "repair": {
+          "group": "e565",
+          "label": "Compound sentences",
+          "kind": "fill",
+          "before": [
+            "The task was hard, ",
+            "___",
+            " we finished it."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "The task was hard, ",
+            "but",
+            " we finished it."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "The task was hard, ",
+              "and",
+              " we finished it."
+            ],
+            [
+              "The task was hard, ",
+              "but",
+              " we finished it."
+            ],
+            [
+              "The task was hard, ",
+              "or",
+              " we finished it."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e565-1",
       "tier": 1,
@@ -1715,7 +2898,45 @@
         "mode": "edit",
         "context": "We can take the bus, ___ we can walk.",
         "prefix": "We can take the bus,",
-        "suffix": "we can walk."
+        "suffix": "we can walk.",
+        "repair": {
+          "group": "e565",
+          "label": "Compound sentences",
+          "kind": "fill",
+          "before": [
+            "We can take the bus, ",
+            "___",
+            " we can walk."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "We can take the bus, ",
+            "or",
+            " we can walk."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "We can take the bus, ",
+              "or",
+              " we can walk."
+            ],
+            [
+              "We can take the bus, ",
+              "but",
+              " we can walk."
+            ],
+            [
+              "We can take the bus, ",
+              "so",
+              " we can walk."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e565-2",
       "tier": 2,
@@ -1736,7 +2957,45 @@
         "mode": "edit",
         "context": "It was late, ___ we went home.",
         "prefix": "It was late,",
-        "suffix": "we went home."
+        "suffix": "we went home.",
+        "repair": {
+          "group": "e565",
+          "label": "Compound sentences",
+          "kind": "fill",
+          "before": [
+            "It was late, ",
+            "___",
+            " we went home."
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "It was late, ",
+            "so",
+            " we went home."
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "It was late, ",
+              "but",
+              " we went home."
+            ],
+            [
+              "It was late, ",
+              "or",
+              " we went home."
+            ],
+            [
+              "It was late, ",
+              "so",
+              " we went home."
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e565-3",
       "tier": 3,
@@ -1775,7 +3034,45 @@
       "visual": {
         "mode": "edit",
         "context": "She likes apples, ___ ",
-        "prefix": "She likes apples,"
+        "prefix": "She likes apples,",
+        "repair": {
+          "group": "e566",
+          "label": "Question tags",
+          "kind": "fill",
+          "before": [
+            "She likes apples, ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "She likes apples, ",
+            "doesn’t she?",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "She likes apples, ",
+              "doesn’t she?",
+              ""
+            ],
+            [
+              "She likes apples, ",
+              "does she?",
+              ""
+            ],
+            [
+              "She likes apples, ",
+              "isn’t she?",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e566-1",
       "tier": 1,
@@ -1795,7 +3092,45 @@
       "visual": {
         "mode": "edit",
         "context": "They weren’t at school, ___ ",
-        "prefix": "They weren’t at school,"
+        "prefix": "They weren’t at school,",
+        "repair": {
+          "group": "e566",
+          "label": "Question tags",
+          "kind": "fill",
+          "before": [
+            "They weren’t at school, ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "They weren’t at school, ",
+            "were they?",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "They weren’t at school, ",
+              "weren’t they?",
+              ""
+            ],
+            [
+              "They weren’t at school, ",
+              "were they?",
+              ""
+            ],
+            [
+              "They weren’t at school, ",
+              "are they?",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e566-2",
       "tier": 2,
@@ -1815,7 +3150,45 @@
       "visual": {
         "mode": "edit",
         "context": "We won the match, ___ ",
-        "prefix": "We won the match,"
+        "prefix": "We won the match,",
+        "repair": {
+          "group": "e566",
+          "label": "Question tags",
+          "kind": "fill",
+          "before": [
+            "We won the match, ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "We won the match, ",
+            "didn’t we?",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "We won the match, ",
+              "won’t we?",
+              ""
+            ],
+            [
+              "We won the match, ",
+              "did we?",
+              ""
+            ],
+            [
+              "We won the match, ",
+              "didn’t we?",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e566-3",
       "tier": 3,
@@ -1835,7 +3208,45 @@
       "visual": {
         "mode": "edit",
         "context": "He can’t swim, ___ ",
-        "prefix": "He can’t swim,"
+        "prefix": "He can’t swim,",
+        "repair": {
+          "group": "e566",
+          "label": "Question tags",
+          "kind": "fill",
+          "before": [
+            "He can’t swim, ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "He can’t swim, ",
+            "can he?",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "He can’t swim, ",
+              "can he?",
+              ""
+            ],
+            [
+              "He can’t swim, ",
+              "is he?",
+              ""
+            ],
+            [
+              "He can’t swim, ",
+              "can’t he?",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e566-4",
       "tier": 1,
@@ -1855,7 +3266,45 @@
       "visual": {
         "mode": "edit",
         "context": "I am early, ___ ",
-        "prefix": "I am early,"
+        "prefix": "I am early,",
+        "repair": {
+          "group": "e566",
+          "label": "Question tags",
+          "kind": "fill",
+          "before": [
+            "I am early, ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "I am early, ",
+            "aren’t I?",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "I am early, ",
+              "am I?",
+              ""
+            ],
+            [
+              "I am early, ",
+              "aren’t I?",
+              ""
+            ],
+            [
+              "I am early, ",
+              "isn’t I?",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e566-5",
       "tier": 2,
@@ -1875,7 +3324,45 @@
       "visual": {
         "mode": "edit",
         "context": "Let’s play outside, ___ ",
-        "prefix": "Let’s play outside,"
+        "prefix": "Let’s play outside,",
+        "repair": {
+          "group": "e566",
+          "label": "Question tags",
+          "kind": "fill",
+          "before": [
+            "Let’s play outside, ",
+            "___",
+            ""
+          ],
+          "targets": [
+            1
+          ],
+          "after": [
+            "Let’s play outside, ",
+            "shall we?",
+            ""
+          ],
+          "changed": [
+            1
+          ],
+          "attempts": [
+            [
+              "Let’s play outside, ",
+              "will they?",
+              ""
+            ],
+            [
+              "Let’s play outside, ",
+              "don’t we?",
+              ""
+            ],
+            [
+              "Let’s play outside, ",
+              "shall we?",
+              ""
+            ]
+          ]
+        }
       },
       "id": "g5t1-en-p1-e566-6",
       "tier": 3,

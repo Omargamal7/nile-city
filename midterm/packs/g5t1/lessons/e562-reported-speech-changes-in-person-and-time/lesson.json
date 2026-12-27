@@ -11,41 +11,57 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "I am ready",
-          "She said she was ready"
-        ],
-        [
-          "Tomorrow",
-          "The next day"
-        ]
+      "kind": "edit",
+      "title": "Remove quote marks",
+      "before": [
+        "“I",
+        "am",
+        "ready,”",
+        "she",
+        "said."
       ],
-      "given": 2
+      "after": [
+        "She",
+        "said",
+        "she",
+        "was",
+        "ready."
+      ],
+      "beforeFocus": [
+        0,
+        1,
+        2
+      ],
+      "afterFocus": [
+        2,
+        3
+      ],
+      "action": "Retell the words",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Reported speech: changes in person and time"
-          ],
-          [
-            "Discover",
-            "She said she was ready"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “I am ready”?",
       "choices": {
         "g0": "She said she was ready",
@@ -56,96 +72,381 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "I am ready",
-            "She said she was ready"
-          ]
+        "kind": "edit",
+        "title": "Remove quote marks",
+        "before": [
+          "“I",
+          "am",
+          "ready,”",
+          "she",
+          "said."
         ],
-        "given": 0
+        "after": [
+          "She",
+          "said",
+          "she",
+          "was",
+          "ready."
+        ],
+        "beforeFocus": [
+          0,
+          1,
+          2
+        ],
+        "afterFocus": [
+          2,
+          3
+        ],
+        "action": "Retell the words",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "I am ready: She said she was ready."
+      "do": "show",
+      "say": "Reported speech retells what someone said without using quotation marks.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Tomorrow",
-            "The next day"
-          ]
+        "kind": "edit",
+        "title": "Change the viewpoint",
+        "before": [
+          "“We",
+          "are",
+          "ready,”",
+          "they",
+          "said."
         ],
-        "given": 0
+        "after": [
+          "They",
+          "said",
+          "they",
+          "were",
+          "ready."
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Change pronouns",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Tomorrow: The next day."
+      "do": "show",
+      "say": "When we retell the words, we becomes they for those speakers.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Reported speech tells what was said without quotation marks."
-          ]
+        "kind": "edit",
+        "title": "Backshift present",
+        "before": [
+          "“I",
+          "am",
+          "tired,”",
+          "he",
+          "said."
         ],
-        "given": 0
+        "after": [
+          "He",
+          "said",
+          "he",
+          "was",
+          "tired."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          3
+        ],
+        "action": "am → was",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Reported speech tells what was said without quotation marks."
+      "do": "show",
+      "say": "With a past reporting verb, am or is often becomes was, and are becomes were.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "With a past reporting verb, school examples often backshift present to past, will to would, can to could; pronouns change to match the speaker, and now/today/tomorrow may become then/that day/the next day."
-          ]
+        "kind": "edit",
+        "title": "Backshift future",
+        "before": [
+          "“I",
+          "will",
+          "help,”",
+          "he",
+          "said."
         ],
-        "given": 0
+        "after": [
+          "He",
+          "said",
+          "he",
+          "would",
+          "help."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          3
+        ],
+        "action": "will → would",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "With a past reporting verb, school examples often backshift present to past, will to would, can to could; pronouns change to match the speaker, and now/today/tomorrow may become then/that day/the next day."
+      "do": "show",
+      "say": "With past reporting, will changes to would in these school examples.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "rule2B",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Backshift can",
+        "before": [
+          "“I",
+          "can",
+          "run,”",
+          "she",
+          "said."
+        ],
+        "after": [
+          "She",
+          "said",
+          "she",
+          "could",
+          "run."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          3
+        ],
+        "action": "can → could",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Can becomes could in these school examples.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "rule2C",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Backshift have",
+        "before": [
+          "“I",
+          "have",
+          "a",
+          "pen,”",
+          "he",
+          "said."
+        ],
+        "after": [
+          "He",
+          "said",
+          "he",
+          "had",
+          "a",
+          "pen."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          3
+        ],
+        "action": "have → had",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Have or has becomes had in these school examples.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Preserve the meaning and viewpoint."
-          ]
+        "kind": "edit",
+        "title": "Change time words",
+        "before": [
+          "tomorrow",
+          "/",
+          "now",
+          "/",
+          "today"
         ],
-        "given": 0
+        "after": [
+          "the",
+          "next",
+          "day",
+          "/",
+          "then",
+          "/",
+          "that",
+          "day"
+        ],
+        "beforeFocus": [
+          0,
+          2,
+          4
+        ],
+        "afterFocus": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7
+        ],
+        "action": "Change viewpoint",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Preserve the meaning and viewpoint."
+      "do": "show",
+      "say": "Tomorrow becomes the next day; now becomes then; today becomes that day when the viewpoint changes.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "rule4",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Change place words",
+        "before": [
+          "here",
+          "/",
+          "this",
+          "/",
+          "these"
+        ],
+        "after": [
+          "there",
+          "/",
+          "that",
+          "/",
+          "those"
+        ],
+        "beforeFocus": [
+          0,
+          2,
+          4
+        ],
+        "afterFocus": [
+          0,
+          2,
+          4
+        ],
+        "action": "Change viewpoint",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "The school table also changes here to there, this to that and these to those.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
+    },
+    {
+      "name": "rule5",
+      "at": "neutral",
+      "set": {
+        "kind": "edit",
+        "title": "Retell or quote",
+        "before": [
+          "She",
+          "said",
+          "she",
+          "was",
+          "happy."
+        ],
+        "after": [
+          "She",
+          "said,",
+          "“I",
+          "am",
+          "happy.”"
+        ],
+        "beforeFocus": [
+          2,
+          3
+        ],
+        "afterFocus": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "action": "Restore direct speech",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "A school direct-speech exercise restores the speaker’s viewpoint, quotation marks and punctuation.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A girl said, “I am tired.”"
-          ],
-          [
-            "Answer",
-            "She said that she was tired."
-          ]
+        "kind": "edit",
+        "title": "Reported speech",
+        "before": [
+          "A",
+          "girl",
+          "says",
+          "she",
+          "is",
+          "tired."
         ],
-        "given": 1
+        "after": [
+          "She",
+          "said",
+          "that",
+          "she",
+          "was",
+          "tired."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          3,
+          4
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A girl said, “I am tired.” — Which reported version matches?",
       "choices": {
         "o0": "She said that I am tired.",
@@ -155,27 +456,44 @@
       "right": "o1",
       "wrong": "Past reporting changes I to she and am to was.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Past reporting changes I to she and am to was."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "He said, “I will help tomorrow.”"
-          ],
-          [
-            "Answer",
-            "He said he would help the next day."
-          ]
+        "kind": "edit",
+        "title": "Reported speech",
+        "before": [
+          "He",
+          "promises",
+          "to",
+          "help",
+          "tomorrow."
         ],
-        "given": 1
+        "after": [
+          "He",
+          "said",
+          "he",
+          "would",
+          "help",
+          "the",
+          "next",
+          "day."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "He said, “I will help tomorrow.” — Which reported version matches?",
       "choices": {
         "o0": "He said he would help the next day.",
@@ -185,7 +503,7 @@
       "right": "o0",
       "wrong": "Will becomes would and tomorrow becomes the next day.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Will becomes would and tomorrow becomes the next day."
       }
     }

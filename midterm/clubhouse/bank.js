@@ -1,5 +1,6 @@
 // The club's bank: what he earned, what he owns, where it stands, and how far each mission is. Nothing here draws anything.
-// Only the games pay. Lessons and Exam Mode stay free of coins. He is never paid for guessing fast, for help, or for the same question twice on one day,
+// Games pay for recall; an explanation pays two one-time completion milestones, independent of accuracy. Exam Mode stays free of coins.
+// He is never paid for guessing fast in games, for game help, or for the same game question twice on one day,
 // and nothing he has can be lost.
 const clubBank=(()=>{
  const pay={first:5,fixed:3,recall:10},cap=150,quick=1200          // coins; the most for one day from single answers; an answer faster than this pays nothing
@@ -47,6 +48,18 @@ const clubBank=(()=>{
    tell({event:'answer',game,id,right,coins,why,row:b.day.run,fast:alone&&!fair})
    return coins
   },
+  // One-time explanation reward flags share the same save envelope as coins.
+  // This mutates, but deliberately does not save: the caller commits the route
+  // trail and the award together in its ordinary lesson save.
+  lessonAwardState(id){const b=bank(),k=openPack.id+'/'+id;return {...(b.lessonAwards?.[k]||{})}},
+  lessonAward(id,milestone){
+   if(!/^[A-Za-z0-9_-]{1,80}$/.test(id)||!['half','finish'].includes(milestone))return 0
+   const b=bank(),k=openPack.id+'/'+id,awards=b.lessonAwards??={},a=awards[k]??={}
+   if(a[milestone]||(milestone==='finish'&&!a.half))return 0
+   const coins=milestone==='half'?5:10
+   a[milestone]=true;b.coins+=coins
+   return coins
+  },
   // Did he ever get this question right by himself?
   knows(game,id){return !!bank().q[me.key(game,id)]?.right},
   // The first pack keeps its short keys, so nothing that was saved before is lost.
@@ -91,6 +104,19 @@ const clubBank=(()=>{
    tell({event:'put',place:z,id:item});return true
   },
   homeHost(){if(typeof NileHomeHost==='undefined'||typeof NileHomeCatalog==='undefined'||typeof NileHomeLayout==='undefined')return null;return NileHomeHost.create({bank,tell,buy:id=>me.buy(id),catalog:NileHomeCatalog,layout:NileHomeLayout})},
+  // Authenticated Study Hub receipts add only the not-yet-applied cumulative delta.
+  // A separate ledger from lesson/game rewards; guest shelves never receive these grants.
+  studyCredit(r){
+   const p=typeof NileAccount==='object'?NileAccount.getProfile():null
+   if(!p||!r||r.profile!==p.id||r.grade!==p.grade||!Number.isSafeInteger(r.total)||r.total<0||r.total>=1e9||typeof r.proof!=='string'||!(/^[a-f0-9]{64}$/).test(r.proof))return 0
+   const b=bank(),old=b.studyCredits
+   if(old&&(old.profile!==p.id||old.grade!==p.grade||!Number.isSafeInteger(old.total)||old.total<0))return 0
+   const n=r.total-(old?.total||0)
+   if(n<=0||!Number.isSafeInteger(b.coins)||b.coins<0||b.coins+n>=1e9)return 0
+   b.coins+=n;b.studyCredits={profile:r.profile,grade:r.grade,total:r.total,proof:r.proof}
+   tell({event:'study-credit',coins:n})
+   return n
+  },
   dress(slot,id){const b=bank();if(id&&!b.own[id])return false;if(id)b.wear[slot]=id;else delete b.wear[slot];tell({event:'wear',slot,id});return true}
  }
  return me

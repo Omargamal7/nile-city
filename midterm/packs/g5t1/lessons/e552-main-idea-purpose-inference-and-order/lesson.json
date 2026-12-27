@@ -11,46 +11,37 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-plot-mountain",
+    "scene": "english-document",
     "set": {
-      "stages": [
-        [
-          "First",
-          "Find the topic"
-        ],
-        [
-          "Details",
-          "Read supporting facts"
-        ],
-        [
-          "Main idea",
-          "Combine what the details show"
-        ]
+      "kind": "structure",
+      "title": "Building a Green Town",
+      "events": [
+        "Reused wreckage",
+        "Used renewable energy",
+        "Built efficient homes"
       ],
-      "focus": 2,
-      "look": "timeline"
+      "layout": "list",
+      "tag": "A greener town",
+      "icons": []
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Main idea, purpose, inference and order"
-          ],
-          [
-            "Discover",
-            "Plants need light"
-          ]
+        "kind": "document",
+        "title": "Explore the idea",
+        "body": [
+          "Read and choose."
         ],
-        "given": 1
+        "tag": "",
+        "subtitle": "",
+        "focus": "page",
+        "image": ""
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Detail 1”?",
       "choices": {
         "g0": "Plants need light",
@@ -61,210 +52,232 @@
     },
     {
       "name": "show1",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "First",
-            "Find the topic"
-          ],
-          [
-            "Details",
-            "Read supporting facts"
-          ],
-          [
-            "Main idea",
-            "Combine what the details show"
-          ]
+        "kind": "structure",
+        "title": "Building a Green Town",
+        "events": [
+          "Reused wreckage",
+          "Used renewable energy",
+          "Built efficient homes"
         ],
-        "focus": 0,
-        "look": "timeline"
+        "layout": "list",
+        "tag": "A greener town",
+        "icons": []
       },
-      "do": "focus",
-      "say": "Detail 1: Plants need light."
+      "do": "show",
+      "say": "The school article gives several details about rebuilding Greensburg. All support one main idea.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "First",
-            "Find the topic"
-          ],
-          [
-            "Details",
-            "Read supporting facts"
-          ],
-          [
-            "Main idea",
-            "Combine what the details show"
-          ]
+        "kind": "structure",
+        "title": "Why the details fit",
+        "events": [
+          "Rebuilt homes",
+          "Renewable power"
         ],
-        "focus": 1,
-        "look": "timeline"
+        "layout": "link",
+        "tag": "Green rebuilding",
+        "icons": []
       },
-      "do": "focus",
-      "say": "Detail 2: Plants need water."
+      "do": "show",
+      "say": "A main idea includes the rebuilt town and its green choices, not just one kind of energy.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "First",
-            "Find the topic"
-          ],
-          [
-            "Details",
-            "Read supporting facts"
-          ],
-          [
-            "Main idea",
-            "Combine what the details show"
-          ]
+        "kind": "document",
+        "title": "A green town",
+        "body": [
+          "How Greensburg rebuilt after a tornado."
         ],
-        "focus": 2,
-        "look": "timeline"
+        "tag": "Main idea",
+        "subtitle": "",
+        "focus": "page",
+        "image": ""
       },
-      "do": "focus",
-      "say": "Main idea: How plants grow."
+      "do": "show",
+      "say": "Choose the main idea that fits most of the passage.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Choose the main idea that fits most of the passage, not just one detail."
-          ]
+        "kind": "document",
+        "title": "Solar energy",
+        "body": [
+          "Sunlight becomes electricity or heat."
         ],
-        "given": 0
+        "tag": "Inform/explain",
+        "subtitle": "",
+        "focus": "page",
+        "image": "sun"
       },
-      "do": "reveal",
-      "say": "Choose the main idea that fits most of the passage, not just one detail."
+      "do": "show",
+      "say": "An expository author aims to inform or explain. This sentence gives a factual explanation.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Expository writing aims to inform or explain."
-          ]
+        "kind": "structure",
+        "title": "O’Keeffe’s dates",
+        "events": [
+          "1917: first visit",
+          "1928: recognised artist",
+          "1929: returns to Taos"
         ],
-        "given": 0
+        "layout": "time",
+        "tag": "Time order",
+        "icons": []
       },
-      "do": "reveal",
-      "say": "Expository writing aims to inform or explain."
+      "do": "show",
+      "say": "Chronological order follows dates and time words. Put these events in time order.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Chronological order uses dates or time words."
-          ]
+        "kind": "clue",
+        "title": "Infer from evidence",
+        "word": "",
+        "context": [
+          "She was not happy.",
+          "Ideas were drying up.",
+          "She needed a change."
         ],
-        "given": 0
+        "clueIndex": 1,
+        "tag": "Needed inspiration"
       },
-      "do": "reveal",
-      "say": "Chronological order uses dates or time words."
-    },
-    {
-      "name": "rule4",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Infer an idea only when the passage gives supporting evidence."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Infer an idea only when the passage gives supporting evidence."
+      "do": "show",
+      "say": "An inference needs evidence. The passage says her ideas were drying up; she needed fresh inspiration.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "goCompare",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "New York",
-            "Known painter; ideas drying up"
-          ],
-          [
-            "New Mexico",
-            "Renewed by open space and light"
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "New York",
+            "body": [
+              "Recognition as a painter."
+            ],
+            "tag": "Less inspired"
+          },
+          {
+            "title": "New Mexico",
+            "body": [
+              "Renewed her ideas."
+            ],
+            "tag": "Fresh ideas"
+          }
         ],
-        "given": 0
+        "selected": 0,
+        "focus": "page"
       },
-      "do": "reveal",
-      "say": "Both places were important in Georgia O’Keeffe’s painting life. New York brought recognition but she felt less inspired; New Mexico renewed her ideas. Compare the shared feature, then contrast the difference."
+      "do": "show",
+      "say": "Both places mattered to Georgia O’Keeffe’s painting. New York brought recognition; New Mexico renewed her ideas.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "goView",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Evidence",
-            "Residents worked together to rebuild"
-          ],
-          [
-            "Author’s point of view",
-            "Admiring and positive"
-          ]
+        "kind": "clue",
+        "title": "Author viewpoint",
+        "word": "",
+        "context": [
+          "Residents chose to rebuild.",
+          "Worked with experts.",
+          "Stronger, better, greener."
         ],
-        "given": 0
+        "clueIndex": 2,
+        "tag": "Positive viewpoint"
       },
-      "do": "reveal",
-      "say": "Building a Green Town describes residents choosing to rebuild and cooperating with experts. The school model calls the author’s viewpoint positive and admiring."
+      "do": "show",
+      "say": "The author admires the residents’ work and describes the successful green town positively.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "goStorm",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Both",
-            "Dangerous storms"
-          ],
-          [
-            "Contrast",
-            "Hurricanes: often forecast; tornadoes: sometimes little warning"
-          ]
+        "kind": "compare",
+        "pages": [
+          {
+            "title": "Hurricanes",
+            "body": [
+              "Forecast days ahead."
+            ],
+            "tag": "More warning"
+          },
+          {
+            "title": "Tornadoes",
+            "body": [
+              "May develop quickly."
+            ],
+            "tag": "Little warning"
+          }
         ],
-        "given": 0
+        "selected": 0,
+        "focus": "page"
       },
-      "do": "reveal",
-      "say": "The teacher model compares hurricanes and tornadoes as dangerous storms. Hurricanes are often forecast days ahead; tornadoes may develop with little warning."
+      "do": "show",
+      "say": "Both storms are dangerous. The school text explains that hurricanes can be predicted days ahead, whereas tornadoes may provide little warning.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the evidence in the picture."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Solar panels turn sunlight into electricity. They can help homes use less fuel. They work best where sunlight is strong."
-          ],
-          [
-            "Answer",
-            "How solar panels are used"
-          ]
+        "kind": "clue",
+        "title": "Choose the main idea",
+        "word": "",
+        "context": [
+          "Solar panels make electricity.",
+          "They can reduce fuel use.",
+          "Sunlight helps them work."
         ],
-        "given": 1
+        "clueIndex": 0,
+        "tag": "Solar panel uses"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Solar panels turn sunlight into electricity. They can help homes use less fuel. They work best where sunlight is strong. — Which is the main idea?",
       "choices": {
         "o0": "How solar panels are used",
@@ -274,27 +287,24 @@
       "right": "o0",
       "wrong": "All three details explain solar panels and their benefits.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "All three details explain solar panels and their benefits."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A short article explains how to save water at home and gives three steps."
-          ],
-          [
-            "Answer",
-            "To inform and explain"
-          ]
+        "kind": "document",
+        "title": "Author’s purpose",
+        "body": [
+          "How to save water at home."
         ],
-        "given": 1
+        "tag": "Inform and explain",
+        "subtitle": "",
+        "focus": "page",
+        "image": ""
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A short article explains how to save water at home and gives three steps. — What is the author’s main purpose?",
       "choices": {
         "o0": "To inform and explain",
@@ -304,7 +314,7 @@
       "right": "o0",
       "wrong": "It explains a real method with steps, not a fictional story.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "It explains a real method with steps, not a fictional story."
       }
     }

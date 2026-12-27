@@ -11,41 +11,53 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "Visit",
-          "Visited"
-        ],
-        [
-          "Go",
-          "Went"
-        ]
+      "kind": "time",
+      "title": "Finished in the past",
+      "mode": "point",
+      "labels": [
+        "Past",
+        "Now"
       ],
-      "given": 2
+      "events": [
+        "",
+        "Completed"
+      ],
+      "icon": "clock",
+      "after": [
+        "I",
+        "visited",
+        "my",
+        "aunt."
+      ],
+      "afterFocus": [
+        1
+      ],
+      "mark": 165,
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Past simple: completed actions"
-          ],
-          [
-            "Discover",
-            "Visited"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Visit”?",
       "choices": {
         "g0": "Visited",
@@ -56,126 +68,224 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Visit",
-            "Visited"
-          ]
+        "kind": "time",
+        "title": "Finished in the past",
+        "mode": "point",
+        "labels": [
+          "Past",
+          "Now"
         ],
-        "given": 0
+        "events": [
+          "",
+          "Completed"
+        ],
+        "icon": "clock",
+        "after": [
+          "I",
+          "visited",
+          "my",
+          "aunt."
+        ],
+        "afterFocus": [
+          1
+        ],
+        "mark": 165,
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Visit: Visited."
+      "do": "show",
+      "say": "Past simple describes an action that finished in the past.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the picture to see the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Go",
-            "Went"
-          ]
+        "kind": "edit",
+        "title": "Regular past",
+        "before": [
+          "visit"
         ],
-        "given": 0
+        "after": [
+          "visited"
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          0
+        ],
+        "action": "Add -ed",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Go: Went."
+      "do": "show",
+      "say": "Most regular verbs add -ed. Visit becomes visited.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Did + go",
-            "Not did went"
-          ]
+        "kind": "edit",
+        "title": "Irregular past",
+        "before": [
+          "go"
         ],
-        "given": 0
+        "after": [
+          "went"
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          0
+        ],
+        "action": "Change the form",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Did + go: Not did went."
+      "do": "show",
+      "say": "Some verbs change differently. Go becomes went; not goed.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Use past simple for completed events."
-          ]
+        "kind": "edit",
+        "title": "Negative past",
+        "before": [
+          "I",
+          "played."
         ],
-        "given": 0
+        "after": [
+          "I",
+          "did",
+          "not",
+          "play."
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1,
+          2,
+          3
+        ],
+        "action": "Add did not",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Use past simple for completed events."
+      "do": "show",
+      "say": "Use did not and the base verb for a past negative. Play stays in its base form.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Most regular verbs add -ed, but irregular verbs change differently."
-          ]
+        "kind": "edit",
+        "title": "Did + base verb",
+        "before": [
+          "Did",
+          "you",
+          "went?"
         ],
-        "given": 0
+        "after": [
+          "Did",
+          "you",
+          "go?"
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Use base verb",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Most regular verbs add -ed, but irregular verbs change differently."
+      "do": "show",
+      "say": "Did already marks the past. Use go, not went, after did.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "With did or didn’t, use the base verb: did go, didn’t go."
-          ]
+        "kind": "edit",
+        "title": "Ask a question",
+        "before": [
+          "You",
+          "watched",
+          "TV."
         ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "With did or didn’t, use the base verb: did go, didn’t go."
-    },
-    {
-      "name": "rule4",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Questions put did before the subject."
-          ]
+        "after": [
+          "Did",
+          "you",
+          "watch",
+          "TV?"
         ],
-        "given": 0
+        "beforeFocus": [
+          0,
+          1
+        ],
+        "afterFocus": [
+          0,
+          1,
+          2
+        ],
+        "action": "Move did first",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Questions put did before the subject."
+      "do": "show",
+      "say": "Put did before the subject and change the main verb to its base form.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Last Friday we ___ our grandparents."
-          ],
-          [
-            "Answer",
-            "visited"
-          ]
+        "kind": "edit",
+        "title": "Past simple",
+        "before": [
+          "Last",
+          "Friday",
+          "we",
+          "___",
+          "our",
+          "grandparents."
         ],
-        "given": 1
+        "after": [
+          "We",
+          "visited",
+          "our",
+          "grandparents."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          1
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Last Friday we ___ our grandparents. — Select the past simple.",
       "choices": {
         "o0": "visited",
@@ -185,27 +295,40 @@
       "right": "o0",
       "wrong": "Last Friday is finished; visited is the regular past tense.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Last Friday is finished; visited is the regular past tense."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Yesterday the child ___ a lost bag."
-          ],
-          [
-            "Answer",
-            "found"
-          ]
+        "kind": "edit",
+        "title": "Irregular past",
+        "before": [
+          "Yesterday",
+          "the",
+          "child",
+          "___",
+          "a",
+          "lost",
+          "bag."
         ],
-        "given": 1
+        "after": [
+          "The",
+          "child",
+          "found",
+          "a",
+          "lost",
+          "bag."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          2
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Yesterday the child ___ a lost bag. — Supply the irregular past.",
       "choices": {
         "o0": "finded",
@@ -215,7 +338,7 @@
       "right": "o1",
       "wrong": "Find becomes found in past simple.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Find becomes found in past simple."
       }
     }

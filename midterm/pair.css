@@ -106,3 +106,20 @@ button.pkPiece.pkLit:before{border:5px solid #ffce1f!important;box-shadow:0 0 0 
 
 /* Replay remains a native full-stage accessible hit area; its text badge must not cover the diagram. */
 .pair.g6Scene .pkStage[data-scene-action="replay"] .pkSceneHit span{display:none}
+/* Explanation milestones, not a timer or score. Compact and noninteractive. */
+.pkReward{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:4px 7px;border:1px solid #b6944b;border-radius:9px;background:#fff3ce;color:#563815;font:650 16px/1.2 system-ui,sans-serif;text-align:center}
+.pkReward span[aria-hidden=true]{display:inline-grid;place-items:center;width:18px;height:18px;color:#70430c;background:#f3c04d;border:2px solid #ad7c20;border-radius:50%;font-size:11px}
+.pkReward strong{font-weight:850}
+.pkRewardWin{background:#e9f7dc;border-color:#6c9252;color:#284d20}
+
+/* Grade 6 demo feedback on a narrow phone: keep both full-size actions in one
+   row, including when the reward milestone strip adds height. No caption or
+   diagram is shortened, and marked-choice layouts are unchanged. */
+@media (max-width:699px){
+ .pair.g6SceneDemo .pkWork:has(>.pkDo>.pkGo + .pkMore){gap:6px}
+ .pair.g6SceneDemo .pkWork:has(>.pkDo>.pkGo + .pkMore)>.pkLines:empty,
+ .pair.g6SceneDemo .pkWork:has(>.pkDo>.pkGo + .pkMore)>.pkLines:has(>.pkDiagramLabels[hidden]):not(:has(>:not([hidden]))){display:none}
+ .pair.g6SceneDemo .pkDo:has(>.pkGo + .pkMore){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;justify-items:stretch;min-height:52px}
+ .pair.g6SceneDemo .pkDo:has(>.pkGo + .pkMore)>:is(.pkGo,.pkMore){width:100%;min-width:0;min-height:52px;padding:4px 8px;white-space:normal;overflow-wrap:normal;line-height:1.2;text-align:center}
+ .pair.g6SceneDemo .pkDo:has(>.pkGo + .pkMore)>.pkGo{font-size:18px}
+}

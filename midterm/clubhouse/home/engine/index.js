@@ -138,7 +138,15 @@
     const groundPoint = new THREE.Vector3();
 
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.level !== 'low', alpha: true, powerPreference: 'low-power' });
+      // The actual scene canvas is the only WebGL context we allocate. A failed
+      // renderer is distinct from a later art/state error (the UI explains each).
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.level !== 'low', alpha: true, powerPreference: 'low-power' });
+      } catch (error) {
+        const failure = new Error('My Home renderer could not start WebGL 2');
+        failure.code = 'webgl-unavailable';
+        throw failure;
+      }
       renderer.setPixelRatio(renderDpr);
       if (THREE.SRGBColorSpace && 'outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
       if (THREE.ACESFilmicToneMapping != null && 'toneMapping' in renderer) renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -162,8 +170,18 @@
       updateCamera();
       resize();
     } catch (error) {
+      // Initialization is not a normal close: do not commit a partial avatar or
+      // touch saved state. Release anything already allocated before retry.
+      disposed = true;
+      if (frameHandle) { caf(frameHandle); frameHandle = 0; }
+      for (const record of itemVisuals.values()) disposeItemVisual(record);
+      itemVisuals.clear();
+      if (avatarVisual && typeof avatarVisual.dispose === 'function') safeCall(avatarVisual.dispose.bind(avatarVisual));
+      if (world && typeof world.dispose === 'function') safeCall(world.dispose.bind(world));
       if (renderer && renderer.dispose) safeCall(renderer.dispose.bind(renderer));
-      throw new Error('NileHomeEngine could not initialise WebGL/art: ' + error.message);
+      if (renderer && renderer.forceContextLoss) safeCall(renderer.forceContextLoss.bind(renderer));
+      if (error?.code === 'webgl-unavailable') throw error;
+      throw new Error('NileHomeEngine could not initialise WebGL/art: ' + (error?.message || String(error)));
     }
 
     function emitStatus(code, extra = {}) {

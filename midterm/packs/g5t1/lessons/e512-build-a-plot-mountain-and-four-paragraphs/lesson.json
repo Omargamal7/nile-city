@@ -11,239 +11,255 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-document",
   "cover": {
-    "scene": "e5-plot-mountain",
+    "scene": "english-document",
     "set": {
-      "stages": [
-        [
-          "Exposition",
-          "Introduce"
-        ],
-        [
-          "Rising action",
-          "Problem grows"
-        ],
-        [
-          "Climax",
-          "Turning point"
-        ],
-        [
-          "Falling action",
-          "Solve it"
-        ],
-        [
-          "Resolution",
-          "Finish and reflect"
-        ]
+      "kind": "plot",
+      "title": "Plot mountain",
+      "labels": [
+        "Intro",
+        "Rise",
+        "Peak",
+        "Fall",
+        "End"
       ],
-      "focus": 2,
-      "look": "mountain"
+      "events": [
+        "Class visits an island",
+        "Explores a cave",
+        "Path becomes blocked",
+        "Finds another passage",
+        "Everyone gets out safely"
+      ],
+      "selected": 2,
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Build a plot mountain and four paragraphs"
-          ],
-          [
-            "Discover",
-            "Introduce"
-          ]
+        "kind": "plot",
+        "title": "Island adventure",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
         ],
-        "given": 1
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 0,
+        "variant": "practice"
       },
-      "at": "closed",
-      "ask": "Which description might fit “Exposition”?",
+      "ask": "Where does a story usually begin?",
       "choices": {
-        "g0": "Introduce",
-        "g1": "Problem grows"
+        "a": "Introducing the people and place",
+        "b": "Solving the problem before it begins"
       },
       "free": true,
       "next": "Show me"
     },
     {
       "name": "show1",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Exposition",
-            "Introduce"
-          ],
-          [
-            "Rising action",
-            "Problem grows"
-          ],
-          [
-            "Climax",
-            "Turning point"
-          ],
-          [
-            "Falling action",
-            "Solve it"
-          ],
-          [
-            "Resolution",
-            "Finish and reflect"
-          ]
-        ],
-        "focus": 0,
-        "look": "mountain"
+        "kind": "features",
+        "title": "Four paragraphs",
+        "labels": [
+          "Introduction",
+          "Body 1: Rising action",
+          "Body 2: Falling action",
+          "Ending / resolution"
+        ]
       },
-      "do": "focus",
-      "say": "A narrative has a catchy title and four paragraphs."
+      "do": "show",
+      "say": "For the school narrative, use a catchy title, four paragraphs and 250 to 300 words. The plot mountain helps plan the events.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the paragraph organizer."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Exposition",
-            "Introduce"
-          ],
-          [
-            "Rising action",
-            "Problem grows"
-          ],
-          [
-            "Climax",
-            "Turning point"
-          ],
-          [
-            "Falling action",
-            "Solve it"
-          ],
-          [
-            "Resolution",
-            "Finish and reflect"
-          ]
+        "kind": "plot",
+        "title": "Island adventure",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
         ],
-        "focus": 1,
-        "look": "mountain"
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 0,
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Introduction: hook, characters and setting."
+      "do": "show",
+      "say": "The exposition introduces the characters and setting. Start this practice story with a class arriving on an island.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the beginning of the mountain."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Exposition",
-            "Introduce"
-          ],
-          [
-            "Rising action",
-            "Problem grows"
-          ],
-          [
-            "Climax",
-            "Turning point"
-          ],
-          [
-            "Falling action",
-            "Solve it"
-          ],
-          [
-            "Resolution",
-            "Finish and reflect"
-          ]
+        "kind": "plot",
+        "title": "Island adventure",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
         ],
-        "focus": 2,
-        "look": "mountain"
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 1,
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Body 1: rising events, conflict, climax."
+      "do": "show",
+      "say": "Body one builds rising action. The class finds a cave and events become more tense.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the rising action."
+      }
+    },
+    {
+      "name": "show3B",
+      "at": "neutral",
+      "set": {
+        "kind": "plot",
+        "title": "Island adventure",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
+        ],
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 2,
+        "variant": ""
+      },
+      "do": "show",
+      "say": "The climax is the most intense moment, the turning point. Rocks block the cave path.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the peak of the mountain."
+      }
     },
     {
       "name": "show4",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Exposition",
-            "Introduce"
-          ],
-          [
-            "Rising action",
-            "Problem grows"
-          ],
-          [
-            "Climax",
-            "Turning point"
-          ],
-          [
-            "Falling action",
-            "Solve it"
-          ],
-          [
-            "Resolution",
-            "Finish and reflect"
-          ]
+        "kind": "plot",
+        "title": "Island adventure",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
         ],
-        "focus": 3,
-        "look": "mountain"
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 3,
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Body 2: deal with the climax and work toward a solution."
+      "do": "show",
+      "say": "Body two details reactions at the climax and falling action. The group checks a map and finds another passage toward the exit.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the falling action."
+      }
     },
     {
       "name": "show5",
-      "scene": "e5-plot-mountain",
+      "at": "neutral",
       "set": {
-        "stages": [
-          [
-            "Exposition",
-            "Introduce"
-          ],
-          [
-            "Rising action",
-            "Problem grows"
-          ],
-          [
-            "Climax",
-            "Turning point"
-          ],
-          [
-            "Falling action",
-            "Solve it"
-          ],
-          [
-            "Resolution",
-            "Finish and reflect"
-          ]
+        "kind": "plot",
+        "title": "Island adventure",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
         ],
-        "focus": 4,
-        "look": "mountain"
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 4,
+        "variant": ""
       },
-      "do": "focus",
-      "say": "Ending: resolution, feelings, lesson and final thought."
+      "do": "show",
+      "say": "The ending gives resolution, feelings, the lesson and a final thought. Everyone gets out safely and learns to stay together.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the resolution."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "Plan: a class visits an island, discovers a cave, gets lost, finds a way out."
-          ],
-          [
-            "Answer",
-            "The class reaches the island on a sunny morning."
-          ]
+        "kind": "plot",
+        "title": "Order the story",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
         ],
-        "given": 1
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 0,
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Plan: a class visits an island, discovers a cave, gets lost, finds a way out. — Which event should open the story?",
       "choices": {
         "o0": "The class reaches the island on a sunny morning.",
@@ -251,29 +267,38 @@
         "o2": "The teacher solves the problem."
       },
       "right": "o0",
-      "wrong": "Begin with setting and characters before the conflict develops.",
+      "wrong": {
+        "o1": "Celebrating escape happens after the conflict is solved, at the ending.",
+        "o2": "Solving the problem belongs later, after introducing the class and island."
+      },
       "then": {
-        "do": "reveal",
-        "say": "Begin with setting and characters before the conflict develops."
+        "do": "show",
+        "say": "The class reaches the island on a sunny morning. That introduces the people and place before the conflict."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "At the cave entrance, a group hears a rumble. Rocks fall and the path becomes blocked."
-          ],
-          [
-            "Answer",
-            "They realise the only path is blocked."
-          ]
+        "kind": "plot",
+        "title": "The cave story",
+        "labels": [
+          "Intro",
+          "Rise",
+          "Peak",
+          "Fall",
+          "End"
         ],
-        "given": 1
+        "events": [
+          "Class visits an island",
+          "Explores a cave",
+          "Path becomes blocked",
+          "Finds another passage",
+          "Everyone gets out safely"
+        ],
+        "selected": 2,
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "At the cave entrance, a group hears a rumble. Rocks fall and the path becomes blocked. — Which event is the climax?",
       "choices": {
         "o0": "They pack lunch before the trip.",
@@ -281,10 +306,13 @@
         "o2": "They arrive home safely."
       },
       "right": "o1",
-      "wrong": "The climax is the most intense moment and turning point.",
+      "wrong": {
+        "o0": "Packing lunch happens before the conflict and does not build the peak of tension.",
+        "o2": "Arriving home safely is the resolution, after the problem is solved."
+      },
       "then": {
-        "do": "reveal",
-        "say": "The climax is the most intense moment and turning point."
+        "do": "show",
+        "say": "The climax is when they realise the only path is blocked. It is the most tense moment."
       }
     }
   ],

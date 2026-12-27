@@ -11,41 +11,28 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-vocab-world",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-vocab-world",
     "set": {
-      "cards": [
-        [
-          "rotting",
-          "slowly breaking down with age or moisture"
-        ],
-        [
-          "ancient",
-          "very old"
-        ]
-      ],
-      "given": 2
+      "title": "rotting",
+      "tag": "Breaking down slowly",
+      "illustration": "rotting",
+      "fx": "pulse"
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Prompt 2 vocabulary: under the sea"
-          ],
-          [
-            "Discover",
-            "slowly breaking down with age or moisture"
-          ]
-        ],
-        "given": 1
+        "title": "",
+        "tag": "Breaking down slowly",
+        "illustration": "rotting",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “rotting”?",
       "choices": {
         "g0": "slowly breaking down with age or moisture",
@@ -56,96 +43,100 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "rotting",
-            "slowly breaking down with age or moisture"
-          ]
-        ],
-        "given": 0
+        "title": "rotting",
+        "tag": "Breaking down slowly",
+        "illustration": "rotting",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "rotting means slowly breaking down with age or moisture."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "rotting means slowly breaking down with age or moisture. The damaged wood darkens and decays over time."
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "ancient",
-            "very old"
-          ]
-        ],
-        "given": 0
+        "title": "ancient",
+        "tag": "Very old",
+        "illustration": "ancient",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "ancient means very old."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "ancient means very old. The worn temple is an example of a very old building."
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "gloomy",
-            "dark or sad"
-          ]
-        ],
-        "given": 0
+        "title": "gloomy",
+        "tag": "Dark or sad",
+        "illustration": "gloomy",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "gloomy means dark or sad."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "gloomy means dark or sad. The scene becomes darker and the face shows sadness."
     },
     {
       "name": "show4",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "disintegrated",
-            "broke into many small pieces"
-          ]
-        ],
-        "given": 0
+        "title": "disintegrated",
+        "tag": "Breaks into pieces",
+        "illustration": "disintegrate",
+        "fx": "shift"
       },
-      "do": "reveal",
-      "say": "disintegrated means broke into many small pieces."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "disintegrated means broke into many small pieces. The old object breaks apart rather than staying whole."
     },
     {
       "name": "show5",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "mesmerized",
-            "so fascinated you can hardly look away"
-          ]
-        ],
-        "given": 0
+        "title": "mesmerized",
+        "tag": "Cannot look away",
+        "illustration": "mesmerized",
+        "fx": "pulse"
       },
-      "do": "reveal",
-      "say": "mesmerized means so fascinated you can hardly look away."
+      "at": "neutral",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the illustration to see what changes."
+      },
+      "do": "show",
+      "say": "mesmerized means so fascinated you can hardly look away. A glowing treasure catches the viewer’s attention."
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The old ship smelled of ___ wood."
-          ],
-          [
-            "Answer",
-            "rotting"
-          ]
-        ],
-        "given": 1
+        "title": "rotting",
+        "tag": "Breaking down slowly",
+        "illustration": "rotting",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The old ship smelled of ___ wood. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "cheerful",
@@ -155,27 +146,21 @@
       "right": "o2",
       "wrong": "rotting: slowly breaking down with age or moisture.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "rotting: slowly breaking down with age or moisture."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
+      "scene": "english-vocab-world",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "We explored an ___ temple built thousands of years ago."
-          ],
-          [
-            "Answer",
-            "ancient"
-          ]
-        ],
-        "given": 1
+        "title": "ancient",
+        "tag": "Very old",
+        "illustration": "ancient",
+        "fx": "pulse",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "We explored an ___ temple built thousands of years ago. — Choose the word or phrase that fits.",
       "choices": {
         "o0": "ancient",
@@ -185,7 +170,7 @@
       "right": "o0",
       "wrong": "ancient: very old.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "ancient: very old."
       }
     }

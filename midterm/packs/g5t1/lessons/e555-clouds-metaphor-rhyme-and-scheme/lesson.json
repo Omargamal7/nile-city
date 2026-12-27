@@ -11,41 +11,38 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-poetry-lines",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-poetry-lines",
     "set": {
-      "cards": [
-        [
-          "hill",
-          "still"
-        ],
-        [
-          "slow",
-          "go"
-        ]
+      "kind": "image",
+      "title": "White sheep, blue hill",
+      "icons": [
+        "sheep",
+        "cloud"
       ],
-      "given": 2
+      "labels": [
+        "Sheep",
+        "Clouds"
+      ],
+      "tag": "Metaphor",
+      "line": "",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Clouds: metaphor, rhyme and scheme"
-          ],
-          [
-            "Discover",
-            "still"
-          ]
-        ],
-        "given": 1
+        "kind": "image",
+        "title": "Explore the poem",
+        "icons": [],
+        "labels": [],
+        "tag": "",
+        "line": "Read and choose.",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “hill”?",
       "choices": {
         "g0": "still",
@@ -56,126 +53,172 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "hill",
-            "still"
-          ]
+        "kind": "image",
+        "title": "White sheep, blue hill",
+        "icons": [
+          "sheep",
+          "cloud"
         ],
-        "given": 0
+        "labels": [
+          "Sheep",
+          "Clouds"
+        ],
+        "tag": "Metaphor",
+        "line": "",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "hill: still."
+      "do": "show",
+      "say": "In the school poem Clouds, Christina Rossetti calls white clouds sheep on a blue hill. The hill is the sky. The picture compares them without like or as: a metaphor.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "Listen to the ends",
+        "rows": [
           [
-            "slow",
-            "go"
+            "On",
+            "a",
+            "blue",
+            "hill,"
+          ],
+          [
+            "You",
+            "all",
+            "stand",
+            "still."
           ]
         ],
-        "given": 0
+        "tag": "hill / still",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "slow: go."
+      "do": "show",
+      "say": "Hill and still rhyme because the last sounds match.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "show3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "Listen to the ends",
+        "rows": [
           [
-            "Pattern",
-            "Changes"
+            "You",
+            "walk",
+            "away",
+            "slow."
+          ],
+          [
+            "Where",
+            "do",
+            "you",
+            "go?"
           ]
         ],
-        "given": 0
+        "tag": "slow / go",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Pattern: Changes."
+      "do": "show",
+      "say": "Slow and go rhyme. We compare end sounds, not just spelling.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "The poem Clouds compares white clouds to sheep on a blue hill; that is a metaphor."
-          ]
+        "kind": "scheme",
+        "title": "Clouds: end words",
+        "ends": [
+          "sheep",
+          "hill",
+          "stops",
+          "still",
+          "blows",
+          "slow",
+          "sheep",
+          "go"
         ],
-        "given": 0
+        "groups": [
+          "",
+          "A",
+          "",
+          "A",
+          "",
+          "B",
+          "",
+          "B"
+        ],
+        "tag": "Irregular pattern"
       },
-      "do": "reveal",
-      "say": "The poem Clouds compares white clouds to sheep on a blue hill; that is a metaphor."
+      "do": "show",
+      "say": "The school sheet treats the rhyme pattern as irregular. Hill and still rhyme; slow and go rhyme, but there is no regular matching pattern through all eight lines.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
+        "kind": "rhyme",
+        "title": "Sound, not spelling",
+        "rows": [
           [
-            "Remember",
-            "End words rhyme when they share a sound."
+            "You",
+            "walk",
+            "away",
+            "slow."
+          ],
+          [
+            "Where",
+            "do",
+            "you",
+            "go?"
           ]
         ],
-        "given": 0
+        "tag": "Same ending sound",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "End words rhyme when they share a sound."
-    },
-    {
-      "name": "rule3",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "The school sheet treats the poem’s rhyme pattern as irregular."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "The school sheet treats the poem’s rhyme pattern as irregular."
-    },
-    {
-      "name": "rule4",
-      "scene": "e5-learning-map",
-      "set": {
-        "cards": [
-          [
-            "Remember",
-            "Compare sounds, not simply spelling."
-          ]
-        ],
-        "given": 0
-      },
-      "do": "reveal",
-      "say": "Compare sounds, not simply spelling."
+      "do": "show",
+      "say": "Slow and go have different spellings but their end sounds match.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the poem picture or line endings."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "School poem Clouds describes white sheep on a blue hill; actually they are in the sky."
-          ],
-          [
-            "Answer",
-            "White clouds"
-          ]
+        "kind": "image",
+        "title": "Read the comparison",
+        "icons": [
+          "sheep",
+          "cloud"
         ],
-        "given": 1
+        "labels": [
+          "Sheep",
+          "Clouds"
+        ],
+        "tag": "White clouds",
+        "line": "White sheep on a blue hill",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "School poem Clouds describes white sheep on a blue hill; actually they are in the sky. — What are the “white sheep” in the poem?",
       "choices": {
         "o0": "Real sheep",
@@ -185,27 +228,28 @@
       "right": "o1",
       "wrong": "Clouds are pictured as sheep; the poem is metaphorical.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "Clouds are pictured as sheep; the poem is metaphorical."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The poem calls the clouds sheep without using like or as."
-          ],
-          [
-            "Answer",
-            "Metaphor"
-          ]
+        "kind": "image",
+        "title": "Read the comparison",
+        "icons": [
+          "sheep",
+          "cloud"
         ],
-        "given": 1
+        "labels": [
+          "Sheep",
+          "Clouds"
+        ],
+        "tag": "Metaphor",
+        "line": "White sheep on a blue hill",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The poem calls the clouds sheep without using like or as. — What is the figure of speech?",
       "choices": {
         "o0": "Metaphor",
@@ -215,7 +259,7 @@
       "right": "o0",
       "wrong": "A metaphor says one thing is another.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "A metaphor says one thing is another."
       }
     }
