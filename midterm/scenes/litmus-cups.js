@@ -1,5 +1,5 @@
 // Solute particles spreading uniformly in water solvent, and virtual clear cups tested with paired red and blue litmus strips.
-const box=(v,b)=>pairKit.box(v,b,'aria-hidden="true"')
+const box=(v,b)=>pairKit.box(v,'<g stroke="none">'+b+'</g>','aria-hidden="true"')
 const stripTap=box('0 0 100 100','<rect x="26" y="14" width="18" height="72" rx="4" fill="#ef4444" stroke="#fff" stroke-width="2"/><rect x="56" y="14" width="18" height="72" rx="4" fill="#3b82f6" stroke="#fff" stroke-width="2"/>')
 function art(){
  return `<defs>
@@ -52,7 +52,7 @@ function test(L,k){let a=[[L.one('#lcStrips'),[{transform:'translate(0,-34px)'},
 scene('litmus-cups',{
  set:{},
  things:['strips'],
- draw:L=>L.full(art())+L.piece('strips',stripTap,[496,52,96,96],{tap:'Paired litmus strips',also:'disabled'}),
+ draw:L=>L.full('<g stroke="none">'+art()+'</g>')+L.piece('strips',stripTap,[496,52,96,96],{tap:'Paired litmus strips',also:'disabled'}),
  states:Object.fromEntries(['clump','uniform','clean','acid','neutral','alkali','all'].map(k=>[k,(L,set)=>apply(L,set,k)])),
  moves:{
   dissolve:{from:'clump',to:'uniform',ms:3000,play:L=>{const start=[[-10,224],[0,226],[10,224],[-4,216],[6,216],[0,220]],end=[[-28,172],[18,168],[-8,192],[28,202],[-24,214],[8,222]];return end.map(([x,y],i)=>[L.one('#lcSolute'+i),[{transform:'translate(0,0)'},{transform:`translate(${x-start[i][0]}px,${y-start[i][1]}px)`}],i*95,3000])}},
