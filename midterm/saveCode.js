@@ -27,6 +27,7 @@ function readCode(text){
  if(m[1]==='1'&&saveLite())throw Error('This older backup has only games that are not on this page.')
  if(core==null?m[1]==='1':!saveLite()&&!verified(core))throw Error('This backup is damaged.')
  if(m[1]==='2'&&!saveSound(all))throw Error('This backup is damaged.')
+ if(all?.house?.studyCredits!==undefined)throw Error('Study Hub coins belong to their original cloud account. Sign in there to restore an account backup.')
  return {core:core&&!saveLite()?{log:core.log,plays:core.plays,shop:core.shop}:null,all}
 }
 var transfer=restore=>{
