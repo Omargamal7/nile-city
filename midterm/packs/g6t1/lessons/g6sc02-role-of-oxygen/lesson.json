@@ -1,125 +1,125 @@
 {
- "order": 302,
- "subject": "sc",
- "title": "The role of oxygen",
- "label": "Air is a mixture",
- "source": "B02 physical pp5-6 exercises 75-77; originally written school-aligned practice",
- "listen": "Air is a mixture: about 78 nitrogen, 21 oxygen, and 1 other gases.",
- "asks": {
-  "guess": "Is air all oxygen?",
-  "try": "Which gas supports burning",
-  "fresh": "One-fifth of air"
- },
- "names": {
-  "yes": "All oxygen",
-  "no": "A mixture"
- },
- "scene": "g6sc-air-chamber",
- "set": {
-  "g6sc-air-chamber": {
-   "mode": "gases"
-  }
- },
- "steps": [
-  {
-   "name": "guess",
-   "at": "air_mix_guess",
-   "ask": "Fresh air is invisible; is it all oxygen?",
-   "choices": {
-    "yes": "Yes, all oxygen",
-    "no": "No, a mixture of gases"
-   },
-   "free": true,
-   "next": "Show the bars"
-  },
-  {
-   "name": "explain",
-   "do": "reveal_mix",
-   "say": "Air is a mixture rather than one gas. About 78 parts of every 100 are nitrogen, about 21 oxygen and about one other gases (including carbon dioxide; water vapour varies). Oxygen supports ordinary burning and is needed for respiration. Nitrogen and carbon dioxide do not support the candle's combustion.",
-   "next": "Test the gases"
-  },
-  {
-   "name": "worked",
-   "do": "test_oxygen",
-   "say": "A flame behaves differently depending on the gas surrounding it. Compare equal gas amounts rather than changing the gas and the container at the same time. A glowing incense stick brightens in oxygen; in the book's carbon dioxide jar it goes out. The gas, not the stick, explains the difference. This is a virtual lab; no gas cylinder handling.",
-   "next": "See water displacement"
-  },
-  {
-   "name": "water",
-   "set": {
-    "mode": "water"
-   },
-   "tap": {
-    "thing": "tube",
-    "ask": "Tap the gas tube to watch gas enter the inverted water jar."
-   },
-   "do": "displace_water",
-   "say": "The binder depicts gas displacing water in an inverted collecting jar: gas takes up space, so the water level falls.",
-   "next": "Try one"
-  },
-  {
-   "name": "try",
-   "at": "jar_co2",
-   "ask": "Which jar should support combustion of a candle?",
-   "choices": {
-    "a": "Nitrogen",
-    "b": "Carbon dioxide",
-    "c": "Oxygen"
-   },
-   "right": "c",
-   "wrong": {
-    "a": "Nitrogen does not support ordinary burning.",
-    "b": "Carbon dioxide puts the flame out."
-   },
-   "next": "Continue",
-   "oops": {
-    "a": "test_nitrogen",
-    "b": "test_co2"
-   },
-   "then": {
-    "do": "test_oxygen",
-    "say": "Oxygen supports ordinary burning and is needed for respiration."
-   }
-  },
-  {
-   "name": "fresh",
-   "at": "air_mix_guess",
-   "ask": "Which gas makes up about one-fifth of air?",
-   "choices": {
-    "a": "Oxygen",
-    "b": "Nitrogen",
-    "c": "Carbon dioxide"
-   },
-   "right": "a",
-   "wrong": "Look at the bar: about 21 parts in 100 is roughly one-fifth."
-  }
- ],
- "later": {
-  "ask": "Gas enters an inverted water-filled jar. What happens to the water level?",
-  "say": "Gas enters an inverted water-filled jar. What happens to the water level?",
-  "answer": [
-   [
-    "It falls.",
-    "Water level"
-   ]
-  ],
+  "order": 302,
+  "subject": "sc",
+  "title": "The role of oxygen",
+  "label": "Air is a mixture",
   "source": "B02 physical pp5-6 exercises 75-77; originally written school-aligned practice",
-  "choices": {
-   "a": "Rises",
-   "b": "Falls",
-   "c": "Always stays unchanged"
+  "listen": "Air is a mixture: about 78 nitrogen, 21 oxygen, and 1 other gases.",
+  "asks": {
+    "guess": "Is air all oxygen?",
+    "try": "Which gas supports burning",
+    "fresh": "One-fifth of air"
   },
-  "right": "b"
- },
- "games": [
-  {
-   "game": "air-chamber-detective",
-   "items": [
-    "g6t1-sc02-1",
-    "g6t1-sc02-2",
-    "g6t1-sc02-3"
-   ],
-   "label": "Air Chamber Detective"
-  }
- ]
+  "names": {
+    "yes": "All oxygen",
+    "no": "A mixture"
+  },
+  "scene": "g6sc-air-chamber",
+  "set": {
+    "g6sc-air-chamber": {
+      "mode": "gases"
+    }
+  },
+  "steps": [
+    {
+      "name": "guess",
+      "at": "air_mix_guess",
+      "ask": "Fresh air is invisible; is it all oxygen?",
+      "choices": {
+        "yes": "Yes, all oxygen",
+        "no": "No, a mixture of gases"
+      },
+      "free": true,
+      "next": "Show the bars"
+    },
+    {
+      "name": "explain",
+      "do": "reveal_mix",
+      "say": "Air is a mixture rather than one gas. About 78 parts of every 100 are nitrogen, about 21 oxygen and about one other gases (including carbon dioxide; water vapour varies). Oxygen supports ordinary burning and is needed for respiration. Nitrogen and carbon dioxide do not support the candle's combustion.",
+      "next": "Test the gases"
+    },
+    {
+      "name": "worked",
+      "do": "test_oxygen",
+      "say": "A flame behaves differently depending on the gas surrounding it. Compare equal gas amounts rather than changing the gas and the container at the same time. A glowing incense stick brightens in oxygen; in the book's carbon dioxide jar it goes out. The gas, not the stick, explains the difference. This is a virtual lab; no gas cylinder handling.",
+      "next": "See water displacement"
+    },
+    {
+      "name": "water",
+      "set": {
+        "mode": "water"
+      },
+      "tap": {
+        "thing": "tube",
+        "ask": "Tap the gas tube to watch gas enter the inverted water jar."
+      },
+      "do": "displace_water",
+      "say": "The binder depicts gas displacing water in an inverted collecting jar: gas takes up space, so the water level falls.",
+      "next": "Try one"
+    },
+    {
+      "name": "try",
+      "at": "jar_co2",
+      "ask": "Which jar should support combustion of a candle?",
+      "choices": {
+        "a": "Nitrogen",
+        "b": "Carbon dioxide",
+        "c": "Oxygen"
+      },
+      "right": "c",
+      "wrong": {
+        "a": "Nitrogen does not support ordinary burning.",
+        "b": "Carbon dioxide puts the flame out."
+      },
+      "next": "Continue",
+      "oops": {
+        "a": "test_nitrogen",
+        "b": "test_co2"
+      },
+      "then": {
+        "do": "test_oxygen",
+        "say": "Oxygen supports ordinary burning and is needed for respiration."
+      }
+    },
+    {
+      "name": "fresh",
+      "at": "air_mix_guess",
+      "ask": "Which gas makes up about one-fifth of air?",
+      "choices": {
+        "a": "Oxygen",
+        "b": "Nitrogen",
+        "c": "Carbon dioxide"
+      },
+      "right": "a",
+      "wrong": "Look at the bar: about 21 parts in 100 is roughly one-fifth."
+    }
+  ],
+  "later": {
+    "ask": "A virtual container holds about 500 mL of ordinary air. Using the school approximation that one-fifth of air is oxygen, about how much oxygen is inside?",
+    "say": "A virtual container holds about 500 mL of ordinary air. Using the school approximation that one-fifth of air is oxygen, about how much oxygen is inside?",
+    "answer": [
+      [
+        "100 mL",
+        "One-fifth of 500 mL is 100 mL. Oxygen is about 21% of ordinary air, so this is an approximation."
+      ]
+    ],
+    "source": "B02 physical pp5-6 exercises 75-77; originally written school-aligned practice · New original next-day transfer question (not a copied game or school exam question).",
+    "choices": {
+      "a": "100 mL",
+      "b": "400 mL",
+      "c": "500 mL"
+    },
+    "right": "a"
+  },
+  "games": [
+    {
+      "game": "air-chamber-detective",
+      "items": [
+        "g6t1-sc02-1",
+        "g6t1-sc02-2",
+        "g6t1-sc02-3"
+      ],
+      "label": "Air Chamber Detective"
+    }
+  ]
 }

@@ -128,21 +128,21 @@
     }
   ],
   "later": {
-    "ask": "Travel times 10,11,12,13,60 minutes; best centre for typical travel time?",
+    "ask": "Waiting times are 4,5,5,6,30 minutes. The last value changes to 60. Which measure changes by 30 minutes?",
     "answer": [
       [
-        "median 12",
-        "Median is 12. Mean=(10+11+12+13+60)÷5=21.2; the isolated 60 pulls it upward."
+        "Range",
+        "The range changes from 30−4=26 to 60−4=56, an increase of 30. Median and mode stay 5; the mean increases by 6."
       ]
     ],
-    "source": "M624; HW pp55–60,78–85 final revision; CW pp191,198; M pp68–70 Q2.2, p70 C Q1.2.",
+    "source": "M624; HW pp55–60,78–85 final revision; CW pp191,198; M pp68–70 Q2.2, p70 C Q1.2. · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "median 12",
-      "b": "range 50",
-      "c": "mean 21.2",
-      "d": "maximum 60"
+      "a": "Median",
+      "b": "Mode",
+      "c": "Range",
+      "d": "Mean"
     },
-    "right": "a"
+    "right": "c"
   },
   "games": [
     {

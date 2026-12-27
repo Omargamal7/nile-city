@@ -134,7 +134,7 @@ function pairNext(label,go,small,goSmall){
  const box=pairOne('.pkDo')
  box.innerHTML=(label?`<button class="pill primary pkGo">${label}</button>`:'')+(small?`<button class="pill tiny pkMore">${small}</button>`:'')
  if(label)pairOne('.pkGo').onclick=go
- if(small)pairOne('.pkMore').onclick=goSmall
+ if(small){const b=pairOne('.pkMore'),support=pairNow.k==='a'&&/^(q[123]|day)$/.test(pairData().at)&&/I am stuck|I need my first lines/i.test(small);if(support){b.classList.add('apPairHelp');b.hidden=!arabicPractice.settings().hints;b.onclick=()=>{if(arabicPractice.settings().hints)goSmall()}}else b.onclick=goSmall}
 }
 // The stage is 560 by 300. Every piece is its own picture, placed by its middle, so it can slide.
 function pairPiece(id,body,[x,y,w,h],{tap,shown=true,also=''}={}){
@@ -528,6 +528,10 @@ const pairSheet=(page,line,task='')=>`<div class="pkSheet"><small>Arabic sheet �
 const pairFoot=()=>`<footer class="pkFoot">${pairNow.foot()}</footer>`
 function pairPaper(stage,work,kind=''){
  pairScreen(0,stage,`<div class="pkLines">${work}</div><p class="pkSay" role="status"></p><div class="pkDo"></div>${pairFoot()}`,'pkPaper '+kind)
+ if(pairNow.k==='a'&&/^(q[123]|day)$/.test(pairData().at)&&/[\u0600-\u06FF]/.test(work)){
+  const at=pairData().at,initial=!!pairOne('.pkSheet'),key=initial?({q1:'mid-ar-pilot-pairSentence',q2:'mid-ar-pilot-aq1',q3:'mid-ar-pilot-aq2'}[at]||null):null;
+  arabicPractice.mount(pairOne('.pkLines'),{text:()=>pairOne('.pkLine,.pkSheet')?.textContent||'',key,hint:'Identify the word and its role in the sentence before writing its ending.',onChange:s=>{pairAll('.pkStrip.pkClosed,.apPairHelp').forEach(b=>b.hidden=!s.hints)}})
+ }
 }
 // The two students stand on red and the two messages on white, as in the sentence.
 function pairWriters(){
@@ -584,9 +588,7 @@ pairScreens.q1=()=>{
  pairPaper('',pairSheet(17,'كتب <u>الطالبان</u> رسالتَين','أعرب ما تحته خط.'))
  pairNext('Next '+icon('next',19),who)
  pairDo(async()=>{
-  const task=pairOne('.pkTaskLine');task.classList.remove('on')
-  await pairPlay('ar-pairSentence',{lead:300,tail:300,say:''})
-  task.classList.add('on');await pairPlay('en-pairMeans')
+  const task=pairOne('.pkTaskLine');task.classList.add('on');
  })
 }
 pairScreens.q2=()=>{
@@ -597,7 +599,7 @@ pairScreens.q2=()=>{
   pairSay('Write the new line under your first one. Tap a strip only if you need it.')
   pairAll('.pkStrip').forEach(b=>b.onclick=()=>{
    const i=+b.dataset.i
-   if(b.classList.contains('pkClosed')){b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);pairKeep(d=>{const q=d.school[2]??={};q.strips=[...new Set([...(q.strips||[]),i])]})}
+   if(b.classList.contains('pkClosed')){if(!arabicPractice.settings().hints)return;b.classList.remove('pkClosed');b.innerHTML=pairStrip(a,i);pairKeep(d=>{const q=d.school[2]??={};q.strips=[...new Set([...(q.strips||[]),i])]})}
    else if(b.classList.toggle('pkCovered'))return
    pairSay('Hear it. Say it. Tap it to cover it. Then write it.')
    pairDo(()=>pairHearStrip(a,i))
@@ -620,7 +622,7 @@ pairScreens.q2=()=>{
  }
  pairPaper('',pairSheet(18,'كتب الطالبان <u>رسالتَينِ</u>'))
  pairNext('Next '+icon('next',19),other)
- pairDo(()=>pairPlay('ar-aq1',{lead:300,say:''}))
+ // The school question is read only when the pupil taps Read aloud.
 }
 pairScreens.q3=()=>{
  const a=pairAnswers.did,moved=()=>{pairPut('letters',330)}
@@ -636,7 +638,7 @@ pairScreens.q3=()=>{
   pairDo(()=>pairPlay('en-pairMine',go))
  }
  pairNext('Next '+icon('next',19),write)
- pairDo(async()=>{await pairPlay('ar-aq2',{lead:300,say:''});await pairWait(400,{lead:1600,...go})})
+ pairDo(()=>pairWait(400,{lead:1600,...go}))
 }
 pairScreens.menu=()=>{
  const d=pairData()

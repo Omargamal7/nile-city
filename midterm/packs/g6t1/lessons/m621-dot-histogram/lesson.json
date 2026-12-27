@@ -128,21 +128,21 @@
     }
   ],
   "later": {
-    "ask": "Frequencies 4,9,6. Most frequent interval is",
+    "ask": "A dot plot has 1 dot above 2, 4 dots above 3, and 2 dots above 5. Which data value occurs most often?",
     "answer": [
       [
-        "second",
-        "The second interval has 9, larger than 4 or 6."
+        "3",
+        "The greatest frequency is four dots above the value 3, so 3 is the most frequent data value."
       ]
     ],
-    "source": "M621; HW pp44–48,54; CW pp139,169; M p54 B Q2.1–3, p55 C Q2.1–3 (graph pack exact links).",
+    "source": "M621; HW pp44–48,54; CW pp139,169; M p54 B Q2.1–3, p55 C Q2.1–3 (graph pack exact links). · New original next-day transfer question (not a copied game or school exam question).",
     "choices": {
-      "a": "first",
-      "b": "third",
-      "c": "all",
-      "d": "second"
+      "a": "2",
+      "b": "4",
+      "c": "3",
+      "d": "5"
     },
-    "right": "d"
+    "right": "c"
   },
   "games": [
     {

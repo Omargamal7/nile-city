@@ -110,20 +110,20 @@
   }
  ],
  "later": {
-  "ask": "Trace the main path from soil:",
-  "say": "Trace the main path of water from the soil through a plant.",
+  "ask": "In a plant model, the roots are surrounded by water but the xylem in the stem is blocked. What change would you expect in the upper leaves?",
+  "say": "In a plant model, the roots are surrounded by water but the xylem in the stem is blocked. What change would you expect in the upper leaves?",
   "choices": {
-   "a": "Leaf → root → stem",
-   "b": "Root → stem → leaf",
-   "c": "Flower → soil → root"
+   "a": "More roots grow directly through each leaf",
+   "b": "Water reaches them normally through xylem anyway",
+   "c": "Less water reaches them"
   },
-  "right": "b",
+  "right": "c",
   "answer": [
    [
-    "Root → stem → leaf",
-    "Path of water"
+    "Less water reaches them",
+    "Xylem is the main route carrying water and dissolved minerals upward. Blocking that route reduces water reaching upper leaves."
    ]
   ],
-  "source": "Grade 6 Science School Binder (B02), Lesson 6-2, pp. 45–48, exercise 108"
+  "source": "Grade 6 Science School Binder (B02), Lesson 6-2, pp. 45–48, exercise 108 · New original next-day transfer question (not a copied game or school exam question)."
  }
 }
