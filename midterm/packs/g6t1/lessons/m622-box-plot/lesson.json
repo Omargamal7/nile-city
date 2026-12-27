@@ -4,7 +4,7 @@
   "title": "Five-number summary and box plot",
   "label": "Five-number summary and box plot",
   "source": "Grade 6 Maths draft M622. HW pp49–54; CW p162,169; M pp58–60 Q2.3–5.",
-  "scene": "grade6-data-display",
+  "scene": "math-statistics-workshop",
   "steps": [
     {
       "name": "guess",
@@ -51,7 +51,7 @@
         "kind": 3,
         "variant": ""
       },
-      "do": "show",
+      "do": "first",
       "say": "Sort the data before finding median (middle; average middle two if even). For the five-number summary: minimum, lower quartile Q1 (median of lower half), median Q2, upper quartile Q3 (median of upper half), maximum. For odd-sized sets exclude the overall median from each half: CW pp162–163 explicitly demonstrates this with 17 data points and Q1=2.5, Q2=5, Q3=7.5. Box extends Q1 to Q3, middle line Q2, whiskers to min/max as in the school's elementary diagrams. Do not teach alternate outlier-whisker convention without instruction."
     },
     {
@@ -89,7 +89,7 @@
         ],
         "label": "Median of 2,4,8,10",
         "kind": 0,
-        "variant": ""
+        "variant": "median"
       },
       "ask": "Median of 2,4,8,10?",
       "choices": {
@@ -119,7 +119,7 @@
         ],
         "label": "Five-number summary",
         "kind": 1,
-        "variant": ""
+        "variant": "summary"
       },
       "ask": "For summary (1,3,5,9,12), upper quartile?",
       "choices": {
@@ -163,5 +163,24 @@
       ],
       "label": "Five-number summary and box plot"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "math-statistics-workshop",
+    "set": {
+      "mode": "box",
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "label": "Five-number summary",
+      "kind": 3,
+      "variant": ""
+    }
+  }
 }

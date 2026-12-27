@@ -4,7 +4,7 @@
   "title": "Median, mode, range, outliers — choose a useful measure",
   "label": "Median, mode, range, outliers — choose a useful measure",
   "source": "Grade 6 Maths draft M624. HW pp55–60,78–85 final revision; CW pp191,198; M pp68–70 Q2.2, p70 C Q1.2.",
-  "scene": "grade6-data-display",
+  "scene": "math-statistics-workshop",
   "steps": [
     {
       "name": "guess",
@@ -80,7 +80,7 @@
         ],
         "label": "Range",
         "kind": 0,
-        "variant": ""
+        "variant": "range"
       },
       "ask": "Range of 6,3,10,4?",
       "choices": {
@@ -110,7 +110,7 @@
         ],
         "label": "Mode",
         "kind": 1,
-        "variant": ""
+        "variant": "mode"
       },
       "ask": "Mode of 2,5,5,6,8?",
       "choices": {
@@ -154,5 +154,21 @@
       ],
       "label": "Median, mode, range, outliers — choose a useful measure"
     }
-  ]
+  ],
+  "cover": {
+    "scene": "math-statistics-workshop",
+    "set": {
+      "mode": "spread",
+      "values": [
+        2,
+        4,
+        4,
+        5,
+        20
+      ],
+      "label": "Centre and spread",
+      "kind": 3,
+      "variant": ""
+    }
+  }
 }
