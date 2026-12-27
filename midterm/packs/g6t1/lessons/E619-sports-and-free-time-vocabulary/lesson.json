@@ -4,23 +4,18 @@
   "title": "Sports and free time vocabulary",
   "label": "Paper 2 · Sports and free time vocabulary",
   "source": "Wonders Fiction Booklet · p. 2, PDF page 3; Wonders Fiction Booklet · p. 65, PDF page 68; Wonders Fiction Booklet · p. 66, PDF page 69 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 33, PDF page 36 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Wonders Fiction Booklet · p. 33, PDF page 36; Fiction Booklet, school model answers (to p. 36) · p. 32, PDF page 35 [B03-fiction-booklet.pdf; M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-vocab-world",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Sports",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "Sports and free time",
+        "icon": "effort",
+        "label": "Vocabulary practice",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "Let's explore sports and free time vocabulary. Which approach would you like?",
       "choices": {
@@ -28,124 +23,290 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-vocab-world"
     },
     {
       "name": "show1",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Sports",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "Writing vocabulary",
+        "icon": "document",
+        "label": "Three word lists",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "The vocabulary in the exam is the Vocabulary for Writing pages of the fiction booklet. There are three word lists, one for each writing prompt.; In the fiction model exam, vocabulary is out of 10. It has three kinds of questions: fill in the gaps from a box, choose the correct answer, and true or false."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "The vocabulary in the exam is the Vocabulary for Writing pages of the fiction booklet. There are three word lists, one for each writing prompt."
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Vocabulary: 10 marks",
+        "icon": "document",
+        "label": "Three question types",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "In the fiction model exam, vocabulary is out of 10. It has three kinds of questions: fill in the gaps from a box, choose the correct answer, and true or false."
     },
     {
       "name": "show2",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Sports",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "Boost",
+        "icon": "boost",
+        "label": "Increase or improve",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "boost: to increase or improve something, making it stronger or better; reduce: to make something smaller, less, or lower; expense: the amount of money needed to buy or do something; play a vital role: to have an important part in something; opponents: people who disagree with, compete against, or fight against something; proponents: supporters, advocates; time-consuming: taking a lot of time to complete;"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "boost: to increase or improve something, making it stronger or better"
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Reduce",
+        "icon": "reduce",
+        "label": "Make smaller",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "reduce: to make something smaller, less, or lower"
+    },
+    {
+      "name": "show2b3",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Expense",
+        "icon": "expense",
+        "label": "Money needed",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "expense: the amount of money needed to buy or do something"
+    },
+    {
+      "name": "show2b4",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Play a vital role",
+        "icon": "vital",
+        "label": "An important part",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "play a vital role: to have an important part in something"
+    },
+    {
+      "name": "show2b5",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Opponents",
+        "icon": "opponents",
+        "label": "Opposing sides",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "opponents: people who disagree with, compete against, or fight against something"
+    },
+    {
+      "name": "show2b6",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Proponents",
+        "icon": "proponents",
+        "label": "Supporters",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "proponents: supporters, advocates"
+    },
+    {
+      "name": "show2b7",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Time-consuming",
+        "icon": "time",
+        "label": "Takes a long time",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "time-consuming: taking a lot of time to complete"
     },
     {
       "name": "show3",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Sports",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "Physical exhaustion",
+        "icon": "exhaustion",
+        "label": "Extreme tiredness",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "physical exhaustion: extreme tiredness of the body after a lot of activity"
     },
     {
       "name": "show4",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Sports",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "After long running",
+        "icon": "exhaustion",
+        "label": "Physical exhaustion",
+        "tag": "Very tired body",
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "School answer: After running for three hours without a break, he collapsed from physical exhaustion."
     },
     {
       "name": "show5",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Sports",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "Meaning of an idiom",
+        "icon": "document",
+        "label": "The whole meaning",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "An idiom does not mean what each word says. Learn the whole meaning.; give it your all: to try as hard as you can; push oneself too hard: to make yourself do more than your body or mind can handle, often leading to stress, exhaustion, or injury"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "An idiom does not mean what each word says. Learn the whole meaning."
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Give it your all",
+        "icon": "effort",
+        "label": "Try your hardest",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "give it your all: to try as hard as you can"
+    },
+    {
+      "name": "show5b3",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Push too hard",
+        "icon": "overdo",
+        "label": "Beyond your limits",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "push oneself too hard: to make yourself do more than your body or mind can handle, often leading to stress, exhaustion, or injury"
     },
     {
       "name": "show6",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Sports",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "The final match",
+        "icon": "effort",
+        "label": "Give it your all",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "School answers: She decided to give it her all during the final match. Tammy pushed herself too hard during training and ended up injuring her ankle."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answers: She decided to give it her all during the final match."
+    },
+    {
+      "name": "show6b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Too much training",
+        "icon": "overdo",
+        "label": "Pushed too hard",
+        "tag": "Do not overdo it",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Tammy pushed herself too hard during training and ended up injuring her ankle."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "Communication skills",
+        "icon": "vital",
+        "label": "Play a vital role",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "Good communication skills ______ in building strong relationships.",
       "choices": {
@@ -159,22 +320,18 @@
       "then": {
         "do": "show",
         "say": "Play a vital role means to have an important part. School answer: d."
-      }
+      },
+      "scene": "english-vocab-world"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Sports and free time vocabulary"
+        "title": "Water and energy",
+        "icon": "boost",
+        "label": "Boost",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "Drinking enough water can ______ your energy and focus.",
       "choices": {
@@ -188,7 +345,8 @@
       "then": {
         "do": "show",
         "say": "Boost means to increase or improve. School answer: a."
-      }
+      },
+      "scene": "english-vocab-world"
     }
   ],
   "later": {

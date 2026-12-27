@@ -4,23 +4,18 @@
   "title": "Video games vocabulary and context",
   "label": "Paper 2 · Video games vocabulary and context",
   "source": "Wonders Fiction Booklet · p. 40, PDF page 43 [B03-fiction-booklet.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Fiction Booklet, school model answers (to p. 36) · p. 21, PDF page 24 [M05-fiction-booklet-annotated-to-p36.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-vocab-world",
   "paper": 2,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Games",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "Video game words",
+        "icon": "moderation",
+        "label": "Explore meanings",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "Let's explore video games vocabulary and context. Which approach would you like?",
       "choices": {
@@ -28,124 +23,275 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-vocab-world"
     },
     {
       "name": "show1",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Games",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "Addiction",
+        "icon": "addiction",
+        "label": "Hard to stop",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "addiction: a strong dependence on an activity or habit that is hard to stop; aggression: hostile or violent behavior toward others; social isolation: being separated from other people; moderation: doing something in a balanced way, not too much or too little; problem-solving skills: the ability to find solutions to difficult situations; develop quick thinking: to improve the ability to make fast decisions;"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "addiction: a strong dependence on an activity or habit that is hard to stop"
+    },
+    {
+      "name": "show1b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Aggression",
+        "icon": "aggression",
+        "label": "Hostile behavior",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "aggression: hostile or violent behavior toward others"
+    },
+    {
+      "name": "show1b3",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Social isolation",
+        "icon": "isolation",
+        "label": "Separated from others",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "social isolation: being separated from other people"
+    },
+    {
+      "name": "show1b4",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Moderation",
+        "icon": "moderation",
+        "label": "Keep a balance",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "moderation: doing something in a balanced way, not too much or too little"
+    },
+    {
+      "name": "show1b5",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Problem-solving",
+        "icon": "puzzle",
+        "label": "Find a solution",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "problem-solving skills: the ability to find solutions to difficult situations"
+    },
+    {
+      "name": "show1b6",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Quick thinking",
+        "icon": "quick",
+        "label": "Make fast decisions",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "develop quick thinking: to improve the ability to make fast decisions"
     },
     {
       "name": "show2",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Games",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "Hand-eye coordination",
+        "icon": "coordination",
+        "label": "Hands and eyes together",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "enhance hand-eye coordination: to improve using your hands and eyes together; encourage creativity: to inspire imaginative and original thinking"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "enhance hand-eye coordination: to improve using your hands and eyes together"
+    },
+    {
+      "name": "show2b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Encourage creativity",
+        "icon": "creativity",
+        "label": "Original ideas",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "encourage creativity: to inspire imaginative and original thinking"
     },
     {
       "name": "show3",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Games",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "A way to unwind",
+        "icon": "unwind",
+        "label": "Relax",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "a great way to unwind: a good method to relax and relieve stress; get carried away: to become too involved or too excited about something"
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "a great way to unwind: a good method to relax and relieve stress"
+    },
+    {
+      "name": "show3b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Get carried away",
+        "icon": "carried",
+        "label": "Too involved or excited",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "get carried away: to become too involved or too excited about something"
     },
     {
       "name": "show4",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Games",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "A calm break",
+        "icon": "unwind",
+        "label": "A great way to unwind",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
       "say": "From the booklet exercise: Taking deep breaths and listening to music is a great way to unwind."
     },
     {
       "name": "show5",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Games",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "Context clues",
+        "icon": "context",
+        "label": "Nearby words",
+        "tag": "",
+        "variant": "",
+        "clue": "Nearby words"
       },
       "do": "show",
-      "say": "If you meet a word you do not know, use context clues. They are the words around it.; Underline the clue. Then write the meaning."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "If you meet a word you do not know, use context clues. They are the words around it."
+    },
+    {
+      "name": "show5b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Find the clue",
+        "icon": "context",
+        "label": "Meaning from context",
+        "tag": "",
+        "variant": "",
+        "clue": "Nearby words"
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "Underline the clue. Then write the meaning."
     },
     {
       "name": "show6",
+      "scene": "english-vocab-world",
       "set": {
-        "mode": "chain",
-        "labels": [
-          "Games",
-          "Word",
-          "Meaning",
-          "Use"
-        ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "Alex and Sophia",
+        "icon": "smile",
+        "label": "A quick smile",
+        "tag": "",
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: Alex recognized that Sophia was making an effort to put him at ease, so he granted her a quick smile.; School answer: granted means gave."
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "From the booklet: Alex recognized that Sophia was making an effort to put him at ease, so he granted her a quick smile."
+    },
+    {
+      "name": "show6b2",
+      "scene": "english-vocab-world",
+      "set": {
+        "title": "Granted",
+        "icon": "smile",
+        "label": "Gave",
+        "tag": "",
+        "variant": ""
+      },
+      "do": "show",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      },
+      "say": "School answer: granted means gave."
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "Eating habits",
+        "icon": "moderationFood",
+        "label": "Moderation",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "It's important to eat in ______; too much junk food can be harmful.",
       "choices": {
@@ -159,22 +305,18 @@
       "then": {
         "do": "show",
         "say": "Moderation means not too much or too little (booklet definition)."
-      }
+      },
+      "scene": "english-vocab-world"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
-        ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Video games vocabulary and context"
+        "title": "Too excited",
+        "icon": "carried",
+        "label": "Get carried away",
+        "tag": "",
+        "variant": "practice"
       },
       "ask": "Which means becoming too involved or excited?",
       "choices": {
@@ -187,7 +329,8 @@
       "then": {
         "do": "show",
         "say": "The booklet defines get carried away as becoming too involved or excited."
-      }
+      },
+      "scene": "english-vocab-world"
     }
   ],
   "later": {
