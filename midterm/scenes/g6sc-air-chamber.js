@@ -2,7 +2,7 @@
 // Pure inline SVG; zero external assets; zero lesson-specific sentences or right-answer knowledge.
 ;(()=>{
 const P='g6ac-';
-const svgBox=(body)=>`<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
+const svgBox=(body)=>`<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" stroke="none" aria-hidden="true">${body}</svg>`;
 
 function defs(){
  return `<defs>
@@ -61,11 +61,11 @@ function candleJar(id,cx,label,kind){
    <path d="M${cx+38} 91 L${cx+47} 83 L${cx+50} 96" fill="none" stroke="#ea580c" stroke-width="3"/>
   </g>`}
   <rect x="${cx-34}" y="226" width="68" height="22" rx="6" fill="#0f172a" opacity=".85"/>
-  <text x="${cx}" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">${label}</text>
+  <text x="${cx}" y="241" text-anchor="middle" font-size="14" font-weight="700" fill="#f8fafc">${label}</text>
   <g id="${P}${id}-o2" transform="translate(${cx-36},56)">
    <rect width="72" height="10" rx="5" fill="#cbd5e1"/>
    <rect id="${P}${id}-bar" width="64" height="10" rx="5" fill="#0ea5e9"/>
-   <text x="36" y="-5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">O₂</text>
+   <text x="36" y="-5" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">O₂</text>
   </g>
  </g>`;
 }
@@ -73,27 +73,27 @@ function candleJar(id,cx,label,kind){
 function gasMixView(){
  return `<g id="${P}view-mix">
   <rect x="28" y="34" width="265" height="205" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-  <text x="160" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Air Mixture (per 100 parts)</text>
-  <text x="48" y="96" font-size="12" font-weight="700" fill="#334155" id="${P}label-n2">N₂  78</text>
+  <text x="160" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Air mix (100 parts)</text>
+  <text x="48" y="96" font-size="16" font-weight="700" fill="#334155" id="${P}label-n2">N₂  78</text>
   <rect x="108" y="83" width="164" height="18" rx="6" fill="#e2e8f0"/>
   <rect id="${P}bar-n2" x="108" y="83" width="128" height="18" rx="6" fill="#64748b"/>
-  <text x="48" y="142" font-size="12" font-weight="700" fill="#0369a1" id="${P}label-o2">O₂  21</text>
+  <text x="48" y="142" font-size="16" font-weight="700" fill="#0369a1" id="${P}label-o2">O₂  21</text>
   <rect x="108" y="129" width="164" height="18" rx="6" fill="#e2e8f0"/>
   <rect id="${P}bar-o2" x="108" y="129" width="35" height="18" rx="6" fill="#0ea5e9"/>
-  <text x="48" y="188" font-size="12" font-weight="700" fill="#475569" id="${P}label-other">Other 1</text>
+  <text x="48" y="188" font-size="16" font-weight="700" fill="#475569" id="${P}label-other">Other 1</text>
   <rect x="108" y="175" width="164" height="18" rx="6" fill="#e2e8f0"/>
   <rect id="${P}bar-ot" x="108" y="175" width="1.64" height="18" rx=".8" fill="#f59e0b"/>
-  <text x="160" y="220" text-anchor="middle" font-size="11" fill="#475569">CO₂ &amp; water vapour vary</text>
+  <text x="160" y="220" text-anchor="middle" font-size="14" fill="#475569">CO₂ &amp; water vapour vary</text>
 
   <g transform="translate(320,34)">
    <rect width="212" height="205" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="106" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Test Jar</text>
+   <text x="106" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Test Jar</text>
    <path d="M56 168 L56 64 Q106 46 156 64 L156 168 Z" fill="url(#${P}glass)" stroke="#334155" stroke-width="2.5"/>
    <rect id="${P}test-fill" x="58" y="62" width="96" height="104" rx="8" fill="#bae6fd" opacity=".3"/>
    <rect x="96" y="122" width="20" height="44" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
    <g id="${P}test-flame" style="transform-box:fill-box;transform-origin:center bottom">${flameSvg(106,112,1.15,1)}</g>
    <rect x="38" y="174" width="136" height="22" rx="6" fill="#0f172a"/>
-   <text id="${P}test-label" x="106" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">O₂ Gas</text>
+   <text id="${P}test-label" x="106" y="189" text-anchor="middle" font-size="14" font-weight="700" fill="#f8fafc">O₂ Gas</text>
   </g>
  </g>`;
 }
@@ -111,9 +111,9 @@ function waterView(){
    <circle cx="298" cy="100" r="7" fill="#fff" opacity=".85"/>
   </g>
   <rect x="196" y="20" width="168" height="24" rx="6" fill="#0f172a"/>
-  <text id="${P}water-label" x="280" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Inverted Water Jar</text>
+  <text id="${P}water-label" x="280" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#f8fafc">Inverted Water Jar</text>
   <path d="M130 220 Q165 220 190 212 L240 205 L268 188" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
-  <text x="115" y="256" font-size="12" font-weight="700" fill="#0f172a">Gas tube</text>
+  <text x="115" y="256" font-size="16" font-weight="700" fill="#0f172a">Gas tube</text>
  </g>`;
 }
 
@@ -121,27 +121,27 @@ function afterView(){
  return `<g id="${P}view-after">
   <g transform="translate(36,36)">
    <rect width="190" height="196" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="95" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Jar A: After Burning</text>
+   <text x="95" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Jar A: After Burning</text>
    <path d="M52 152 L52 72 L138 72 L138 152 Z" fill="url(#${P}glass)" stroke="#334155" stroke-width="2.4"/>
    <rect id="${P}lime-a" x="55" y="102" width="80" height="48" fill="#e7f3f4"/>
-   <text id="${P}lime-a-tag" x="95" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Clear limewater</text>
+   <text id="${P}lime-a-tag" x="95" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#0369a1">Clear limewater</text>
   </g>
   <g transform="translate(246,36)">
    <rect width="150" height="196" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="75" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Control (No Candle)</text>
+   <text x="75" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Control (No Candle)</text>
    <path d="M36 152 L36 72 L114 72 L114 152 Z" fill="url(#${P}glass)" stroke="#334155" stroke-width="2.4"/>
    <rect x="39" y="102" width="72" height="48" fill="#e7f3f4"/>
-   <text x="75" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Stays clear</text>
+   <text x="75" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#0369a1">Stays clear</text>
   </g>
   <g transform="translate(414,36)">
    <rect width="118" height="196" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-   <text x="59" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Gas changes</text>
+   <text x="59" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Gas changes</text>
    <rect x="15" y="42" width="30" height="118" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
    <rect x="73" y="42" width="30" height="118" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
    <rect id="${P}tube-o2" x="19" y="60" width="22" height="96" rx="4" fill="#0284c7"/>
    <rect id="${P}tube-co2" x="77" y="128" width="22" height="28" rx="4" fill="#f97316"/>
-   <text x="30" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">O₂</text>
-   <text x="88" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">CO₂</text>
+   <text x="30" y="180" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">O₂</text>
+   <text x="88" y="180" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">CO₂</text>
   </g>
  </g>`;
 }
@@ -150,22 +150,22 @@ function solarView(){
  return `<g id="${P}view-solar">
   <g transform="translate(30,36)">
    <rect width="236" height="196" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
-   <text x="118" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">Egyptian Bellows + Furnace</text>
+   <text x="118" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Bellows + furnace</text>
    <polygon points="40,148 110,126 110,168" fill="#7c2d12"/>
    <path d="M110 147 L154 147" stroke="#38bdf8" stroke-width="5" stroke-dasharray="6 4"/>
    <rect x="150" y="96" width="60" height="72" rx="8" fill="#78716c"/>
    ${flameSvg(180,92,1.2,1)}
-   <text x="118" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">More O₂ → Hotter flame</text>
+   <text x="118" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">More O₂ · hotter flame</text>
   </g>
   <g transform="translate(294,36)">
    <rect width="236" height="196" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
-   <text x="118" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Benban Solar Plant</text>
+   <text x="118" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">Benban Solar Plant</text>
    <circle cx="192" cy="60" r="18" fill="#facc15"/>
    <line x1="172" y1="74" x2="128" y2="104" stroke="#eab308" stroke-width="3" stroke-dasharray="5 4"/>
    <polygon points="44,148 100,104 188,104 142,148" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
    <line x1="92" y1="104" x2="72" y2="148" stroke="#93c5fd" stroke-width="1.5"/>
    <line x1="140" y1="104" x2="112" y2="148" stroke="#93c5fd" stroke-width="1.5"/>
-   <text x="118" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Sunlight → Electricity (no burning)</text>
+   <text x="118" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">Sunlight → electricity</text>
   </g>
  </g>`;
 }
@@ -217,7 +217,7 @@ const states={
  jar_nitrogen:()=>{states.air_mix_bars();setGas(false,'Nitrogen (N₂)','#cbd5e1',0,0.2);},
  jar_co2:()=>{states.air_mix_bars();setGas(false,'Carbon dioxide','#94a3b8',0,0.2);},
  water_start:()=>{showLayer('water');const w=document.getElementById(P+'inv-water'),b=document.getElementById(P+'inv-bubbles'),l=document.getElementById(P+'water-label');if(w){w.setAttribute('y','68');w.setAttribute('height','128');}if(b)b.style.opacity='0';if(l)l.textContent='Water fills jar';},
- water_displaced:()=>{showLayer('water');const w=document.getElementById(P+'inv-water'),b=document.getElementById(P+'inv-bubbles'),l=document.getElementById(P+'water-label');if(w){w.setAttribute('y','136');w.setAttribute('height','60');}if(b)b.style.opacity='1';if(l)l.textContent='Gas pushes water down';},
+ water_displaced:()=>{showLayer('water');const w=document.getElementById(P+'inv-water'),b=document.getElementById(P+'inv-bubbles'),l=document.getElementById(P+'water-label');if(w){w.setAttribute('y','136');w.setAttribute('height','60');}if(b)b.style.opacity='1';if(l)l.textContent='Gas displaces water';},
  lime_clear:()=>{showLayer('after');const la=document.getElementById(P+'lime-a'),lt=document.getElementById(P+'lime-a-tag'),tc=document.getElementById(P+'tube-co2');if(la)la.setAttribute('fill','#e7f3f4');if(lt)lt.textContent='Clear limewater';if(tc){tc.setAttribute('y','128');tc.setAttribute('height','28');tc.setAttribute('fill','#f97316');}setAfterO2(false);},
  lime_milky:()=>{showLayer('after');const la=document.getElementById(P+'lime-a'),lt=document.getElementById(P+'lime-a-tag'),tc=document.getElementById(P+'tube-co2');if(la)la.setAttribute('fill','#e1e5e8');if(lt)lt.textContent='Milky! CO₂ present';if(tc){tc.setAttribute('y','68');tc.setAttribute('height','88');tc.setAttribute('fill','#f97316');}setAfterO2(true);},
  bellows_solar:()=>{showLayer('solar');}
