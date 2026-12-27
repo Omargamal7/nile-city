@@ -11,41 +11,54 @@
     "fresh": "One fresh case"
   },
   "names": {},
-  "scene": "e5-learning-map",
+  "scene": "english-sentence-repair",
   "cover": {
-    "scene": "e5-learning-map",
+    "scene": "english-sentence-repair",
     "set": {
-      "cards": [
-        [
-          "Reporting clause",
-          "She said,"
-        ],
-        [
-          "Spoken words",
-          "“I am ready.”"
-        ]
+      "kind": "edit",
+      "title": "Reporting clause",
+      "before": [
+        "She",
+        "said",
+        "I",
+        "am",
+        "ready"
       ],
-      "given": 2
+      "after": [
+        "She",
+        "said,",
+        "I",
+        "am",
+        "ready"
+      ],
+      "beforeFocus": [
+        1
+      ],
+      "afterFocus": [
+        1
+      ],
+      "action": "Add comma",
+      "variant": ""
     }
   },
   "steps": [
     {
       "name": "guess",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Explore",
-            "Direct speech and quotation marks"
-          ],
-          [
-            "Discover",
-            "She said,"
-          ]
+        "kind": "edit",
+        "title": "Explore the idea",
+        "before": [
+          "Read",
+          "and",
+          "choose."
         ],
-        "given": 1
+        "after": [],
+        "beforeFocus": [],
+        "afterFocus": [],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "Which description might fit “Reporting clause”?",
       "choices": {
         "g0": "She said,",
@@ -56,111 +69,250 @@
     },
     {
       "name": "show1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Reporting clause",
-            "She said,"
-          ]
+        "kind": "edit",
+        "title": "Reporting clause",
+        "before": [
+          "She",
+          "said",
+          "I",
+          "am",
+          "ready"
         ],
-        "given": 0
+        "after": [
+          "She",
+          "said,",
+          "I",
+          "am",
+          "ready"
+        ],
+        "beforeFocus": [
+          1
+        ],
+        "afterFocus": [
+          1
+        ],
+        "action": "Add comma",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Reporting clause: She said,."
+      "do": "show",
+      "say": "When the reporting clause comes first, put a comma after it.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "show2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Spoken words",
-            "“I am ready.”"
-          ]
+        "kind": "edit",
+        "title": "Exact spoken words",
+        "before": [
+          "She",
+          "said,",
+          "I",
+          "am",
+          "ready"
         ],
-        "given": 0
+        "after": [
+          "She",
+          "said,",
+          "“I",
+          "am",
+          "ready.”"
+        ],
+        "beforeFocus": [
+          2,
+          3,
+          4
+        ],
+        "afterFocus": [
+          2,
+          4
+        ],
+        "action": "Add quote marks",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Spoken words: “I am ready.”."
+      "do": "show",
+      "say": "Direct speech repeats the exact words. Put the spoken words inside quotation marks.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule1",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Direct speech repeats exact words."
-          ]
+        "kind": "edit",
+        "title": "Capital inside speech",
+        "before": [
+          "He",
+          "asked,",
+          "“may",
+          "I",
+          "go?”"
         ],
-        "given": 0
+        "after": [
+          "He",
+          "asked,",
+          "“May",
+          "I",
+          "go?”"
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Capital first word",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Direct speech repeats exact words."
+      "do": "show",
+      "say": "The exact spoken sentence starts with a capital letter inside quotation marks.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule2",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "Put spoken words inside quotation marks."
-          ]
+        "kind": "edit",
+        "title": "Question inside marks",
+        "before": [
+          "“May",
+          "I",
+          "go”?",
+          "she",
+          "asked."
         ],
-        "given": 0
+        "after": [
+          "“May",
+          "I",
+          "go?”",
+          "she",
+          "asked."
+        ],
+        "beforeFocus": [
+          2
+        ],
+        "afterFocus": [
+          2
+        ],
+        "action": "Move ? inside",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "Put spoken words inside quotation marks."
+      "do": "show",
+      "say": "The question mark belongs to the spoken question, inside the closing quotation marks.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule3",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "With a reporting clause before speech, use a comma followed by the opening quotation mark and a capital."
-          ]
+        "kind": "edit",
+        "title": "Exclamation inside marks",
+        "before": [
+          "“Stop”!",
+          "he",
+          "shouted."
         ],
-        "given": 0
+        "after": [
+          "“Stop!”",
+          "he",
+          "shouted."
+        ],
+        "beforeFocus": [
+          0
+        ],
+        "afterFocus": [
+          0
+        ],
+        "action": "Move ! inside",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "With a reporting clause before speech, use a comma followed by the opening quotation mark and a capital."
+      "do": "show",
+      "say": "The exclamation mark belongs inside when it is part of the exact spoken words.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "rule4",
-      "scene": "e5-learning-map",
+      "at": "neutral",
       "set": {
-        "cards": [
-          [
-            "Remember",
-            "A question or exclamation keeps its mark inside the quotation."
-          ]
+        "kind": "edit",
+        "title": "Direct vs reported",
+        "before": [
+          "He",
+          "said",
+          "he",
+          "was",
+          "tired."
         ],
-        "given": 0
+        "after": [
+          "He",
+          "said,",
+          "“I",
+          "am",
+          "tired.”"
+        ],
+        "beforeFocus": [
+          2,
+          3
+        ],
+        "afterFocus": [
+          2,
+          3,
+          4
+        ],
+        "action": "Show exact words",
+        "variant": ""
       },
-      "do": "reveal",
-      "say": "A question or exclamation keeps its mark inside the quotation."
+      "do": "show",
+      "say": "Direct speech gives the speaker’s exact words; reported speech retells them.",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the word or mark to make the change."
+      }
     },
     {
       "name": "use",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "The reporter introduces a statement."
-          ],
-          [
-            "Answer",
-            "She said, “I am ready.”"
-          ]
+        "kind": "edit",
+        "title": "Direct speech",
+        "before": [
+          "A",
+          "speaker",
+          "says",
+          "something."
         ],
-        "given": 1
+        "after": [
+          "She",
+          "said,",
+          "“I",
+          "am",
+          "ready.”"
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          1,
+          2,
+          4
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "The reporter introduces a statement. — Which is correctly punctuated direct speech?",
       "choices": {
         "o0": "She said, “I am ready.”",
@@ -170,27 +322,36 @@
       "right": "o0",
       "wrong": "The reporting clause has a comma; exact spoken words begin with a capital and contain the full stop.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The reporting clause has a comma; exact spoken words begin with a capital and contain the full stop."
       }
     },
     {
       "name": "fresh",
-      "scene": "e5-learning-map",
       "set": {
-        "cards": [
-          [
-            "Read",
-            "A child asks for permission."
-          ],
-          [
-            "Answer",
-            "“May I go?” she asked."
-          ]
+        "kind": "edit",
+        "title": "Spoken question",
+        "before": [
+          "A",
+          "child",
+          "asks",
+          "permission."
         ],
-        "given": 1
+        "after": [
+          "“May",
+          "I",
+          "go?”",
+          "she",
+          "asked."
+        ],
+        "beforeFocus": [],
+        "afterFocus": [
+          2
+        ],
+        "action": "",
+        "variant": "practice"
       },
-      "at": "closed",
+      "at": "neutral",
       "ask": "A child asks for permission. — Choose the correctly punctuated question.",
       "choices": {
         "o0": "“May I go?” she asked.",
@@ -200,7 +361,7 @@
       "right": "o0",
       "wrong": "The spoken question mark belongs inside the quotation marks.",
       "then": {
-        "do": "reveal",
+        "do": "show",
         "say": "The spoken question mark belongs inside the quotation marks."
       }
     }
