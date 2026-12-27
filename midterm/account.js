@@ -477,7 +477,7 @@
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
   const isLogout = route === 'logout'
-  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?')
+  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate'
   const headers = { Accept: 'application/json' }
   if (isProtected || token) {
    if (!validToken(token)) throw Object.assign(Error('Sign in again to continue.'), { status: 401, local: true })
@@ -1168,8 +1168,12 @@
    await reconcileWithCloud(gen)
    return
   }
-  await refreshStudyRewards(gen,{force:!!opts.manual})
+  const force=!!(opts.manual||opts.forceRewards)
+  await refreshStudyRewards(gen,{force})
   await flushSave(gen, opts)
+  // A reconnect can follow an offline spend or immutable lost-ACK retry.
+  // Check again after the earlier save settles, not only before it.
+  if(force&&gen===accountGen&&syncState==='synced'&&await refreshStudyRewards(gen,{force:true}))await flushSave(gen,opts)
   if (gen === accountGen && active && !authExpired && active.profile.role === 'child') await flushEvents(gen)
  }
 
@@ -1903,7 +1907,7 @@
   }
   throw Error('This is not a Nile City backup, or a part of it is missing.')
  }
- function applyImportedEnvelope(env) {
+ async function applyImportedEnvelope(env) {
   if (!active || !cache) throw Error('Not signed in.')
   const prev = clone(cache.envelope)
   // On the small build, keep existing cloud core intact if backup had core:null.
@@ -1912,6 +1916,13 @@
   const marker=nextEnv.all.house?.studyCredits
   if(marker&&(marker.profile!==active.profile.id||marker.grade!==active.grade))throw Error('Study Hub coins belong to a different account.')
   if(studyTotal(nextEnv)<studyTotal(prev))throw Error('This backup predates your Study Hub coin history. Restoring it could lose spent coins or duplicate grants; keep your current cloud save.')
+  if(marker){
+   if(!hasValidBearer()||navigator.onLine===false)throw Error('Connect and sign in to verify this Study Hub coin receipt before restoring.')
+   const gen=accountGen,cur=cache,seq=cache.seq,checked=dialogRestoreChecked,{grade,profile,token}=active
+   const verified=await apiCall(grade,'rewards/validate',{method:'POST',body:{profile:profile.id,receipt:marker},token})
+   if(gen!==accountGen||cache!==cur||cache.seq!==seq||!active||active.profile.id!==profile.id||active.grade!==grade||active.token!==token||authExpired||!dialogEl?.open||dialogMode!=='backup'||dialogRestoreChecked!==checked||checkOtherTabClobber(grade,profile.id))throw Error('Your progress, account or backup preview changed during verification. Preview it again.')
+   if(verified?.ok!==true||verified.total!==marker.total)throw Error('The Study Hub coin receipt could not be verified.')
+  }
   if (!archivePriorSafety(prev, [cache.backupSafety])) throw Error(syncDetail)
   applyEnvelope(nextEnv, { render: true })
   cache.backupSafety = { at: nowSec(), revision: cache.revision, envelope: clone(prev) }
@@ -2557,7 +2568,7 @@
    impArea.value = await f.text()
    checkBtn.click()
   })
-  checkBtn.addEventListener('click', () => {
+  checkBtn.addEventListener('click', async () => {
    try {
     const parsed = parseImportCode(impArea.value)
     if (dialogRestoreChecked !== impArea.value) {
@@ -2566,7 +2577,8 @@
      checkBtn.textContent = `Yes, import into ${active.profile.name}`
      return
     }
-    const r = applyImportedEnvelope(parsed.env)
+    checkBtn.disabled=true
+    const r = await applyImportedEnvelope(parsed.env)
     dialogRestoreChecked = ''
     checkBtn.textContent = 'Preview import'
     if (r?.tabConflict) setMsg('Imported in this tab only because another open tab changed. Review the other tab changes before syncing.', 'warn')
@@ -2575,7 +2587,7 @@
    } catch (e) {
     resetImp()
     setMsg(e.message + ' Nothing was changed.', 'err')
-   }
+   } finally { checkBtn.disabled=false }
   })
 
   body.append(
@@ -2616,20 +2628,21 @@
    const btn = el('button', { type: 'button', className: 'na-btn', textContent: `Preview Player ${p + 1}` })
    btn.addEventListener('click', () => {
     const env = makeEnvelope(slot.core == null ? (isLite() ? cache.envelope.core : blankCore()) : slot.core, slot.all)
-    if (!validEnvelope(env)) { setMsg(`Guest Player ${p + 1} data could not be verified.`, 'err'); return }
+    if (!validEnvelope(env)||env.all.house?.studyCredits!==undefined) { setMsg(`Guest Player ${p + 1} data could not be verified or contains account-bound Study Hub coins.`, 'err'); return }
     const cancel = el('button', { type: 'button', className: 'na-btn', autofocus: true, textContent: 'Cancel' })
     const yes = el('button', { type: 'button', className: 'na-btn na-btn-warn', textContent: `Yes, copy into ${active.profile.name}` })
     cancel.addEventListener('click', () => confirmBox.replaceChildren())
-    yes.addEventListener('click', () => {
+    yes.addEventListener('click', async () => {
      try {
-      const r = applyImportedEnvelope(env)
+      yes.disabled=true
+      const r = await applyImportedEnvelope(env)
       confirmBox.replaceChildren()
       if (r?.tabConflict) setMsg(`Copied Guest Player ${p + 1} in this tab only because another tab changed. Review tab changes before syncing.`, 'warn')
       else if (r?.storageFailed) setMsg(`Copied Guest Player ${p + 1} in this tab only because browser storage is full. Export a backup now.`, 'warn')
       else setMsg(`Copied Guest Player ${p + 1} into ${active.profile.name}. Guest Player ${p + 1} was kept untouched.`, 'ok')
      } catch (e) {
       setMsg(e.message + ' Nothing was changed.', 'err')
-     }
+     } finally {yes.disabled=false}
     })
     confirmBox.replaceChildren(
      el('p', { className: 'na-warn', textContent: `Copy Guest Player ${p + 1} (${countLessons(env.all)} finished lessons, ${countCoins(env.all)} coins) into ${active.profile.name} (Grade ${active.grade})? This replaces this account’s current progress on this device; a safety copy is kept locally.` }),
@@ -2867,7 +2880,7 @@
   autoRetries = 0
   if (syncState === 'offline' || syncState === 'error' || syncState === 'pending') {
    if (needsInitialPull) resumeOnlineCheck(accountGen)
-   else flushAll(accountGen)
+   else flushAll(accountGen,{forceRewards:true})
   } else {const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})}
  })
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&active&&hasValidBearer()){const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})}})
