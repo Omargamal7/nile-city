@@ -4,23 +4,23 @@
   "title": "Present perfect",
   "label": "Paper 1 · Present perfect",
   "source": "Grammar and Sentence Structure booklet · p. 47, PDF page 51 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 47, PDF page 51; Grammar booklet, school model answers (all first term) · p. 48, PDF page 52 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html; Grammar and Sentence Structure booklet · p. 49, PDF page 53; Present Perfect and Relative Pronouns sheet, school model answers · p. 3, PDF page 3 [B04-grade-6-grammar-and-sentence-structure-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
-  "scene": "english-g6-cards",
+  "scene": "english-time-choices",
   "paper": 1,
   "steps": [
     {
       "name": "guess",
       "at": "neutral",
       "set": {
-        "mode": "timeline",
+        "kind": "duration",
+        "title": "Earlier and now",
         "labels": [
-          "Earlier",
-          "Today",
-          "Since / for",
-          "Have + participle"
+          "Past",
+          "Now",
+          ""
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present perfect"
+        "icons": [],
+        "result": "",
+        "variant": ""
       },
       "ask": "Let's explore present perfect. Which approach would you like?",
       "choices": {
@@ -28,124 +28,440 @@
         "b": "Work it out"
       },
       "free": true,
-      "next": "Show me"
+      "next": "Show me",
+      "scene": "english-time-choices"
     },
     {
       "name": "show1",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Earlier",
-          "Today",
-          "Since / for",
-          "Have + participle"
+        "kind": "examples",
+        "title": "Perfect form",
+        "before": [],
+        "after": [],
+        "examples": [
+          [
+            "has",
+            "finished"
+          ],
+          [
+            "have",
+            "seen"
+          ],
+          [
+            "has",
+            "written"
+          ]
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present perfect"
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
       },
       "do": "show",
-      "say": "Form: has / have + past participle (the third form of the verb, for example finished, seen, written).; Uses:; a past action with no definite time: Kim has bought a new mobile phone.; an action that started in the past and continues now: I've been an art student for two years.; a past action with a result now: She has broken her arm so she can't play basketball.; an action that just happened: They have just finished their homework."
+      "say": "Form: has / have + past participle (the third form of the verb, for example finished, seen, written).",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b2",
+      "set": {
+        "kind": "result",
+        "title": "No exact past time",
+        "labels": [
+          "Earlier",
+          "Now",
+          "Past action"
+        ],
+        "icons": [
+          "phone",
+          "phone"
+        ],
+        "result": "has bought",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Uses: a past action with no definite time: Kim has bought a new mobile phone.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b3",
+      "set": {
+        "kind": "duration",
+        "title": "Still continuing",
+        "labels": [
+          "Start",
+          "Now",
+          "Two years"
+        ],
+        "icons": [
+          "book",
+          "book"
+        ],
+        "result": "for two years",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "an action that started in the past and continues now: I've been an art student for two years.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b4",
+      "set": {
+        "kind": "result",
+        "title": "Result now",
+        "labels": [
+          "Before",
+          "Now",
+          "Past event"
+        ],
+        "icons": [
+          "arm",
+          "arm"
+        ],
+        "result": "has broken",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "a past action with a result now: She has broken her arm so she can't play basketball.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show1b5",
+      "set": {
+        "kind": "result",
+        "title": "Just finished",
+        "labels": [
+          "Before",
+          "Now",
+          "Just now"
+        ],
+        "icons": [
+          "book",
+          "check"
+        ],
+        "result": "have finished",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "an action that just happened: They have just finished their homework.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show2",
       "set": {
-        "mode": "timeline",
+        "kind": "duration",
+        "title": "Time expressions",
         "labels": [
-          "Earlier",
-          "Today",
-          "Since / for",
-          "Have + participle"
+          "Past",
+          "Now",
+          "Since / for"
         ],
-        "index": 0,
-        "selected": 0,
-        "heading": "Present perfect"
+        "icons": [
+          "house",
+          "house"
+        ],
+        "result": "Already · yet",
+        "variant": ""
       },
       "do": "show",
-      "say": "Signal words: for, since, already, ever, never, yet, just, always, before, recently."
+      "say": "Signal words: for, since, already, ever, never, yet, just, always, before, recently.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show3",
       "set": {
-        "mode": "timeline",
+        "kind": "duration",
+        "title": "A time period",
         "labels": [
-          "Earlier",
-          "Today",
-          "Since / for",
-          "Have + participle"
+          "Start",
+          "Now",
+          "A week"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present perfect"
+        "icons": [
+          "house",
+          "house"
+        ],
+        "result": "for a week",
+        "variant": ""
       },
       "do": "show",
-      "say": "For + a period of time: for 10 minutes, for a week, for many years, for a long time.; Since + a starting point: since 2010, since 8:00 am, since Monday, since yesterday, since I was a child.; Yet is used in negative sentences and questions. It usually comes at the end: I haven't finished my homework yet. Has the bus arrived yet?"
+      "say": "For + a period of time: for 10 minutes, for a week, for many years, for a long time.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b2",
+      "set": {
+        "kind": "duration",
+        "title": "A start point",
+        "labels": [
+          "2010",
+          "Now",
+          "Since"
+        ],
+        "icons": [
+          "house",
+          "house"
+        ],
+        "result": "since 2010",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "Since + a starting point: since 2010, since 8:00 am, since Monday, since yesterday, since I was a child.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show3b3",
+      "set": {
+        "kind": "tokens",
+        "title": "Yet goes at the end",
+        "before": [
+          "not",
+          "finished"
+        ],
+        "after": [
+          "not",
+          "finished",
+          "yet"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
+      },
+      "do": "show",
+      "say": "Yet is used in negative sentences and questions. It usually comes at the end: I haven't finished my homework yet. Has the bus arrived yet?",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show4",
       "set": {
-        "mode": "timeline",
+        "kind": "duration",
+        "title": "Start and duration",
         "labels": [
-          "Earlier",
-          "Today",
-          "Since / for",
-          "Have + participle"
+          "2020",
+          "2026",
+          "Six years"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present perfect"
+        "icons": [
+          "house",
+          "house"
+        ],
+        "result": "since 2020",
+        "variant": ""
       },
       "do": "show",
-      "say": "From the booklet: I have lived in this city since 2020. (starting point) I have lived in this city for six years. (period of time); School answers: We have known each other since 2018. They have waited for two hours."
+      "say": "From the booklet: I have lived in this city since 2020. (starting point) I have lived in this city for six years. (period of time)",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show4b2",
+      "set": {
+        "kind": "duration",
+        "title": "Two expressions",
+        "labels": [
+          "Start",
+          "Now",
+          "Two hours"
+        ],
+        "icons": [
+          "house",
+          "house"
+        ],
+        "result": "for two hours",
+        "variant": ""
+      },
+      "do": "show",
+      "say": "School answers: We have known each other since 2018. They have waited for two hours.",
+      "scene": "english-time-choices",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show5",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Earlier",
-          "Today",
-          "Since / for",
-          "Have + participle"
+        "kind": "tokens",
+        "title": "Negative perfect",
+        "before": [
+          "has",
+          "done"
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Present perfect"
+        "after": [
+          "hasn’t",
+          "done",
+          "yet"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
       },
       "do": "show",
-      "say": "Negative: has / have + not + past participle: He hasn't done his work yet.; Question: has / have + subject + past participle: Have they eaten chocolate before?; Ever and already go between the subject and the past participle: Have you ever ridden a horse?"
+      "say": "Negative: has / have + not + past participle: He hasn't done his work yet.",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b2",
+      "set": {
+        "kind": "tokens",
+        "title": "Perfect question",
+        "before": [
+          "They",
+          "have",
+          "eaten"
+        ],
+        "after": [
+          "Have",
+          "they",
+          "eaten?"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
+      },
+      "do": "show",
+      "say": "Question: has / have + subject + past participle: Have they eaten chocolate before?",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
+    },
+    {
+      "name": "show5b3",
+      "set": {
+        "kind": "tokens",
+        "title": "Ever in the middle",
+        "before": [
+          "Have",
+          "you",
+          "ridden?"
+        ],
+        "after": [
+          "Have",
+          "you",
+          "ever",
+          "ridden?"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
+      },
+      "do": "show",
+      "say": "Ever and already go between the subject and the past participle: Have you ever ridden a horse?",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "show6",
       "set": {
-        "mode": "timeline",
-        "labels": [
-          "Earlier",
-          "Today",
-          "Since / for",
-          "Have + participle"
+        "kind": "examples",
+        "title": "Correct the form",
+        "before": [],
+        "after": [],
+        "examples": [
+          [
+            "has wrote",
+            "has written"
+          ],
+          [
+            "ever saw",
+            "ever seen"
+          ],
+          [
+            "already",
+            "yet"
+          ]
         ],
-        "index": 2,
-        "selected": 0,
-        "heading": "Present perfect"
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
       },
       "do": "show",
-      "say": "School corrections: She has wrote three emails today becomes has written. Have you ever saw a shooting star? becomes Have you ever seen a shooting star? They haven't finished their homework already becomes yet."
+      "say": "School corrections: She has wrote three emails today becomes has written. Have you ever saw a shooting star? becomes Have you ever seen a shooting star? They haven't finished their homework already becomes yet.",
+      "scene": "english-grammar",
+      "tap": {
+        "thing": "target",
+        "ask": "Tap the highlighted picture to explore."
+      }
     },
     {
       "name": "use",
       "at": "neutral",
       "set": {
-        "mode": "practice",
+        "kind": "duration",
+        "title": "A home through time",
         "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+          "1995",
+          "Now",
+          ""
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present perfect"
+        "icons": [
+          "house",
+          "house"
+        ],
+        "result": "since 1995",
+        "variant": "practice"
       },
       "ask": "My grandparents have lived in the same house ___ 1995. — Choose the missing time word.",
       "choices": {
@@ -159,22 +475,31 @@
       "then": {
         "do": "show",
         "say": "1995 is a starting point, so since."
-      }
+      },
+      "scene": "english-time-choices"
     },
     {
       "name": "fresh",
       "at": "neutral",
       "set": {
-        "mode": "practice",
-        "labels": [
-          "Read",
-          "Choose",
-          "Check",
-          "Explain"
+        "kind": "tokens",
+        "title": "Invitation",
+        "before": [
+          "She",
+          "…",
+          "yet"
         ],
-        "index": 1,
-        "selected": 0,
-        "heading": "Present perfect"
+        "after": [
+          "hasn’t",
+          "sent",
+          "yet"
+        ],
+        "examples": [],
+        "labels": [],
+        "icons": [],
+        "tag": "",
+        "chip": "",
+        "focus": -1
       },
       "ask": "She ___ the invitation yet. — Choose the present perfect negative used in the school grammar rule.",
       "choices": {
@@ -188,7 +513,8 @@
       "then": {
         "do": "show",
         "say": "The present perfect negative is has not plus the past participle sent."
-      }
+      },
+      "scene": "english-grammar"
     }
   ],
   "later": {

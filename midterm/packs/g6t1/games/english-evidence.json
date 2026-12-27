@@ -7,17 +7,17 @@
     "1": {
       "nameEn": "Explore",
       "nameAr": "",
-      "count": 13
+      "count": 16
     },
     "2": {
       "nameEn": "Practice",
       "nameAr": "",
-      "count": 11
+      "count": 17
     },
     "3": {
       "nameEn": "Challenge",
       "nameAr": "",
-      "count": 12
+      "count": 17
     }
   },
   "items": [
@@ -1217,6 +1217,141 @@
       "visual": {
         "mode": "comprehend",
         "context": "Choose a phrase that joins apparently opposite meanings."
+      }
+    },
+    {
+      "id": "g6t1-en-p1-e601-narrative",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which nonfiction genre best fits this account?",
+      "promptEn": "Which nonfiction genre best fits this account?",
+      "options": [
+        "biography",
+        "expository text",
+        "narrative nonfiction",
+        "autobiography"
+      ],
+      "answer": 2,
+      "hint": "Narrative nonfiction tells a true experience as a narrative while giving factual information. A biography instead centers on a person's life and achievements.",
+      "sourceLabel": "Begoodboy Grade 6 English / B07-nonfiction-booklet.pdf, printed p.2 / PDF p.5 — school definition; original derived practice scenario, not a school exam question or posted school key.",
+      "answerBasis": "derived",
+      "paper": 1,
+      "lesson": "E601",
+      "visual": {
+        "mode": "comprehend",
+        "context": "A visitor recounts her real trip to a nature reserve, telling true events in story order and explaining what she saw.",
+        "clue": {
+          "ask": "Tap the words that show this is a real experience told as a story.",
+          "options": [
+            "A visitor",
+            "telling true events in story order",
+            "explaining what she saw"
+          ],
+          "answer": 1,
+          "why": "True events told in story order identify a factual narrative."
+        },
+        "evidence": "telling true events in story order"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-simile",
+      "tier": 1,
+      "type": "mcq",
+      "prompt": "Which figure of speech is used?",
+      "promptEn": "Which figure of speech is used?",
+      "options": [
+        "metaphor",
+        "simile",
+        "onomatopoeia",
+        "personification"
+      ],
+      "answer": 1,
+      "hint": "As bright as the sun compares her smile with the sun using as, so it is a simile.",
+      "sourceLabel": "Begoodboy Grade 6 English / B03-fiction-booklet.pdf, printed p.3 / PDF p.6 — exact school booklet example and definition; derived recognition practice, not an official exam question.",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "comprehend",
+        "context": "Her smile was as bright as the sun.",
+        "clue": {
+          "ask": "Tap the words that make the comparison.",
+          "options": [
+            "Her smile",
+            "as bright as the sun"
+          ],
+          "answer": 1,
+          "why": "As introduces the comparison."
+        },
+        "evidence": "as bright as the sun"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-metaphor",
+      "tier": 2,
+      "type": "mcq",
+      "prompt": "Which figure of speech is used?",
+      "promptEn": "Which figure of speech is used?",
+      "options": [
+        "personification",
+        "simile",
+        "metaphor",
+        "onomatopoeia"
+      ],
+      "answer": 2,
+      "hint": "The classroom is described as a zoo without like or as: a metaphor suggesting noisy, unruly activity.",
+      "sourceLabel": "Begoodboy Grade 6 English / B03-fiction-booklet.pdf, printed p.3 / PDF p.6 — exact school booklet example and definition; derived recognition practice, not an official exam question.",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The classroom was a zoo after the teacher left.",
+        "clue": {
+          "ask": "Tap the words that say one thing is another.",
+          "options": [
+            "The classroom",
+            "was a zoo",
+            "after the teacher left"
+          ],
+          "answer": 1,
+          "why": "Was a zoo gives the classroom another identity, rather than using like or as."
+        },
+        "evidence": "was a zoo"
+      }
+    },
+    {
+      "id": "g6t1-en-p2-e618-onomatopoeia",
+      "tier": 3,
+      "type": "mcq",
+      "prompt": "Which figure of speech is used?",
+      "promptEn": "Which figure of speech is used?",
+      "options": [
+        "simile",
+        "onomatopoeia",
+        "idiom",
+        "metaphor"
+      ],
+      "answer": 1,
+      "hint": "Ticked imitates the sound of a clock, so it is onomatopoeia.",
+      "sourceLabel": "Begoodboy Grade 6 English / B03-fiction-booklet.pdf, printed p.3 / PDF p.6 — exact school booklet example and definition; derived recognition practice, not an official exam question.",
+      "answerBasis": "derived",
+      "paper": 2,
+      "lesson": "E618",
+      "visual": {
+        "mode": "comprehend",
+        "context": "The clock ticked steadily on the wall.",
+        "clue": {
+          "ask": "Tap the word that imitates a sound.",
+          "options": [
+            "clock",
+            "ticked",
+            "wall"
+          ],
+          "answer": 1,
+          "why": "Ticked echoes a clock's ticking sound."
+        },
+        "evidence": "ticked"
       }
     }
   ],

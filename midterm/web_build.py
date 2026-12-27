@@ -13,6 +13,25 @@ SITE = Path(os.getenv('SITE') or r / 'site')   # the test of two packs builds it
 if SITE.exists():
     shutil.rmtree(SITE)
 
+def scope_guest(page, c, lite=False):
+    """Canonical-only grade-scoped guest keys; both downloadable and hosted fallback stay compatible."""
+    def sub(old, new):
+        nonlocal page
+        assert page.count(old) == 1, (old, page.count(old))
+        page = page.replace(old, new)
+    guest = (r / 'web' / 'guest-grade.js').read_text()
+    for marker, value in {'@GRADE@': c['grade'], '@PACK@': c['id'], '@FIRST@': c['first'], '@GAMES@': c['games']}.items():
+        guest = guest.replace(marker, json.dumps(value))
+    prefix = 'nilePilot.' if lite else 'nileClub.extra.'
+    sub("localStorage.getItem('" + prefix + "'+p)", "gradeGuestRead('" + prefix + "',p)")
+    sub("localStorage.setItem('" + prefix + "'+player,", "localStorage.setItem(gradeGuestKey('" + prefix + "',player),")
+    if lite:
+        sub("const getClubData=", guest + "\nconst getClubData=")
+    else:
+        sub("localStorage.getItem(key(p))", "gradeGuestRead('nileClub.v1.',p)")
+        sub("const key=p=>'nileClub.v1.'+p", guest + "\nconst key=p=>gradeGuestKey('nileClub.v1.',p)")
+    return page
+
 def make(pack):
     site = SITE if pack == START else SITE / pack
     (site / 'a').mkdir(parents=True)
@@ -43,6 +62,7 @@ def make(pack):
     sub('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="nile-version" content="@VERSION@"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">')
     sub("img-src data:;", "img-src 'self' data:;")
     sub('\nhome()\n</script>', '\n' + (r / 'web' / 'offline.js').read_text().replace('@MB@', str(round(size / 1e6))) + '\nhome()\n</script>')
+    page = scope_guest(page, load(pack))
     others = [{'name': load(i)['name'], 'href': ('' if pack == START else '../') + ('./' if i == START else i + '/')} for i in every() if i != pack]
     sub('const courseOthers=[]', 'const courseOthers=' + json.dumps(others))
     # Every pack has its own store on the device. The first one keeps the names it always had, so nothing is downloaded again.
@@ -62,7 +82,11 @@ def make(pack):
         manifest['short_name']='Nile City G'+str(load(pack)['grade'])
     (site/'manifest.webmanifest').write_text(json.dumps(manifest,separators=(',',':')))
     for f in ('Nile-City-Two-Lessons.html', 'Read-me.txt', 'Coverage.csv'):
-        if (out_dir(pack) / f).exists(): shutil.copyfile(out_dir(pack) / f, site / f)
+        if (out_dir(pack) / f).exists():
+            if f == 'Nile-City-Two-Lessons.html':
+                (site / f).write_text(scope_guest((out_dir(pack) / f).read_text(), load(pack), lite=True))
+            else:
+                shutil.copyfile(out_dir(pack) / f, site / f)
     print('website', pack, version, (site / 'index.html').stat().st_size, 'bytes;', n, 'recordings,', len(order), 'files,', size, 'bytes')
 
 for pack in every():

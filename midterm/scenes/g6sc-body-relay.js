@@ -12,9 +12,10 @@ function defs(){
   <linearGradient id="${P}lung" x1="0" y1="0" x2="0" y2="1">
    <stop offset="0%" stop-color="#fda4af"/><stop offset="100%" stop-color="#fb7185"/>
   </linearGradient>
-  <linearGradient id="${P}kidney" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
-  </linearGradient>
+  <radialGradient id="${P}kidney" cx=".37" cy=".28" r=".75">
+   <stop offset="0%" stop-color="#e8a36f"/><stop offset="45%" stop-color="#b45336"/><stop offset="100%" stop-color="#742b22"/>
+  </radialGradient>
+  <radialGradient id="${P}organShadow"><stop offset="0%" stop-color="#5b211d" stop-opacity=".3"/><stop offset="100%" stop-color="#5b211d" stop-opacity="0"/></radialGradient>
   <linearGradient id="${P}clearLime" x1="0" y1="0" x2="0" y2="1">
    <stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#38bdf8"/>
   </linearGradient>
@@ -55,25 +56,27 @@ function breathView(){
 function lungsView(){
  return `<g id="${P}layer-lungs">
   <rect x="26" y="24" width="290" height="252" rx="14" fill="#fff" stroke="#bae6fd" stroke-width="2"/>
-  <text x="171" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Lungs &amp; Diaphragm</text>
+  <text x="171" y="48" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">Lungs &amp; Diaphragm</text>
   <rect x="160" y="60" width="22" height="50" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-  <text x="112" y="84" text-anchor="end" font-size="16" font-weight="700" fill="#334155">Trachea</text>
+  <text x="136" y="84" text-anchor="end" font-size="22" font-weight="700" fill="#334155">Trachea</text>
   <g id="${P}lung-pair" style="transform-box:fill-box;transform-origin:center top" transform="translate(0,0)">
    <path d="M160 108 C122 108 92 138 92 178 C92 204 114 216 146 212 C160 210 162 192 162 160 Z" fill="url(#${P}lung)" stroke="#be123c" stroke-width="2"/>
    <path d="M182 108 C220 108 250 138 250 178 C250 204 228 216 196 212 C182 210 180 192 180 160 Z" fill="url(#${P}lung)" stroke="#be123c" stroke-width="2"/>
+   <path d="M171 106Q155 123 133 146M171 106Q188 123 209 146M133 146L117 171M133 146L144 173M209 146L195 172M209 146L229 173" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round" opacity=".73"/>
+   <path d="M111 165Q105 183 113 193M230 165Q238 183 230 193" fill="none" stroke="#ffe4e6" stroke-width="4" stroke-linecap="round" opacity=".85"/>
   </g>
   <path id="${P}diaphragm" style="transform-box:fill-box;transform-origin:center bottom" d="M88 228 Q171 210 254 228" fill="none" stroke="#7c3aed" stroke-width="8" stroke-linecap="round"/>
-  <text id="${P}diaph-label" x="171" y="256" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">Diaphragm</text>
+  <text id="${P}diaph-label" x="171" y="260" text-anchor="middle" font-size="21" font-weight="800" fill="#6d28d9">Diaphragm</text>
   <text id="${P}air-dir" x="205" y="76" text-anchor="start" font-size="14" font-weight="800" fill="#0369a1"></text><g id="${P}trachea-flow" opacity="0"><path d="M171 68 V99" stroke="#0369a1" stroke-width="4" marker-end="url(#${P}arrow-blue)"/><circle cx="171" cy="79" r="4" fill="#7dd3fc"/></g>
 
   <rect x="334" y="24" width="200" height="122" rx="14" fill="#fff" stroke="#fda4af" stroke-width="2"/>
   <text x="434" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#9f1239">Alveoli Gas Swap</text>
   <circle cx="394" cy="96" r="28" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
   <text x="394" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">Air sac</text>
-  <path d="M424 88 L478 88" stroke="#dc2626" stroke-width="3" marker-end="url(#${P}arrow-red)"/>
+  <g id="${P}alveoli-arrows"><path d="M424 88 L478 88" stroke="#dc2626" stroke-width="3" marker-end="url(#${P}arrow-red)"/>
   <text x="451" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">O₂ →</text>
   <path d="M478 106 L424 106" stroke="#2563eb" stroke-width="3" marker-end="url(#${P}arrow-blue)"/>
-  <text x="451" y="121" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">← CO₂</text>
+  <text x="451" y="121" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">← CO₂</text></g>
   <rect x="478" y="64" width="32" height="64" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><circle id="${P}alveoli-o2" cx="426" cy="88" r="4.5" fill="#dc2626"/><circle id="${P}alveoli-co2" cx="476" cy="106" r="4.5" fill="#2563eb"/>
   <text x="493" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#991b1b">Blood</text>
 
@@ -90,23 +93,23 @@ function lungsView(){
 function heartView(){
  return `<g id="${P}layer-heart">
   <rect x="24" y="22" width="512" height="256" rx="14" fill="#fff" stroke="#fecaca" stroke-width="2"/>
-  <text x="280" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Two Linked Blood Circuits</text>
+  <text x="280" y="46" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">Two Linked Blood Circuits</text>
 
   <rect x="48" y="88" width="110" height="90" rx="22" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
-  <text x="103" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#9f1239">Lungs</text>
-  <text x="103" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#be123c">+O₂  −CO₂</text>
+  <text x="103" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#9f1239">Lungs</text>
+  <text x="103" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">+O₂  −CO₂</text>
 
   <rect id="${P}heart-pump" x="220" y="76" width="120" height="114" rx="24" fill="#fee2e2" stroke="#b91c1c" stroke-width="3" style="transform-box:fill-box;transform-origin:center"/>
   <line x1="280" y1="78" x2="280" y2="188" stroke="#991b1b" stroke-width="2"/>
   <line x1="222" y1="132" x2="338" y2="132" stroke="#991b1b" stroke-width="2"/>
-  <text x="250" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">RA</text>
-  <text x="250" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">RV</text>
-  <text x="310" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">LA</text>
-  <text x="310" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">LV</text>
+  <text x="250" y="110" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">RA</text>
+  <text x="250" y="166" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">RV</text>
+  <text x="310" y="110" text-anchor="middle" font-size="22" font-weight="800" fill="#991b1b">LA</text>
+  <text x="310" y="166" text-anchor="middle" font-size="22" font-weight="800" fill="#991b1b">LV</text>
 
   <rect x="402" y="88" width="110" height="90" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="457" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">Body Cells</text>
-  <text x="457" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">−O₂  +CO₂</text>
+  <text x="457" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="#92400e">Body Cells</text>
+  <text x="457" y="151" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">−O₂  +CO₂</text>
 
   <path id="${P}loop-pulm" d="M220 164 Q170 164 158 148" fill="none" stroke="#2563eb" stroke-width="5" marker-end="url(#${P}arrow-blue)"/>
   <path id="${P}loop-pulm-ret" d="M158 112 Q180 62 310 76" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#${P}arrow-red)"/>
@@ -114,33 +117,35 @@ function heartView(){
   <path id="${P}loop-sys-ret" d="M402 112 Q370 62 250 76" fill="none" stroke="#2563eb" stroke-width="5" marker-end="url(#${P}arrow-blue)"/>
 
   <g id="${P}blood-packet" opacity="0"><circle id="${P}blood-color" r="8" fill="#2563eb" stroke="#fff" stroke-width="2"/><circle id="${P}oxygen-packet" r="4" fill="#f8fafc"/></g><rect x="48" y="206" width="464" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text id="${P}heart-note" x="280" y="228" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Red: O₂-rich · Blue: O₂-poor (diagram)</text>
-  <text id="${P}pulse-note" x="280" y="247" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">Rest pulse: steady</text>
+  <text id="${P}heart-note" x="280" y="227" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Red: O₂-rich · Blue: O₂-poor (diagram)</text>
+  <text id="${P}pulse-note" x="280" y="250" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c">Rest pulse: steady</text>
  </g>`;
 }
 
 function kidneyView(){
  return `<g id="${P}layer-kidney">
   <rect x="24" y="24" width="336" height="252" rx="14" fill="#fff" stroke="#fde68a" stroke-width="2"/>
-  <text x="192" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Excretory Pathway</text>
-  <ellipse cx="140" cy="108" rx="34" ry="26" transform="rotate(-15 140 108)" fill="url(#${P}kidney)" stroke="#451a03" stroke-width="2"/>
-  <ellipse cx="244" cy="108" rx="34" ry="26" transform="rotate(15 244 108)" fill="url(#${P}kidney)" stroke="#451a03" stroke-width="2"/>
-  <text x="192" y="73" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">Kidneys</text><path id="${P}kidney-blood-in" d="M65 93 Q88 105 106 108" stroke="#b91c1c" stroke-width="5" fill="none" marker-end="url(#${P}arrow-red)"/><path d="M106 121 Q86 126 65 138" stroke="#dc2626" stroke-width="4" fill="none" marker-end="url(#${P}arrow-red)"/><circle id="${P}waste-dot" cx="67" cy="93" r="6" fill="#eab308" opacity="0"/><circle id="${P}good-dot" cx="67" cy="93" r="5" fill="#dc2626" opacity="0"/>
+  <text x="192" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">Excretory Pathway</text>
+  <ellipse cx="140" cy="140" rx="39" ry="10" fill="url(#${P}organShadow)"/><ellipse cx="244" cy="140" rx="39" ry="10" fill="url(#${P}organShadow)"/>
+  <g id="${P}kidney-left"><path d="M143 81 C112 77 102 93 105 113 C108 137 130 145 150 137 C166 131 171 117 158 112 C146 109 147 104 159 98 C171 90 158 82 143 81Z" fill="url(#${P}kidney)" stroke="#6f2e24" stroke-width="2.8"/><path d="M125 88Q108 96 114 118" fill="none" stroke="#f7be92" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M156 104Q141 116 151 123" fill="none" stroke="#ffd9aa" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
+  <g transform="translate(384 0) scale(-1 1)"><path d="M143 81 C112 77 102 93 105 113 C108 137 130 145 150 137 C166 131 171 117 158 112 C146 109 147 104 159 98 C171 90 158 82 143 81Z" fill="url(#${P}kidney)" stroke="#6f2e24" stroke-width="2.8"/><path d="M125 88Q108 96 114 118" fill="none" stroke="#f7be92" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M156 104Q141 116 151 123" fill="none" stroke="#ffd9aa" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
+  <text x="192" y="71" text-anchor="middle" font-size="22" font-weight="800" fill="#78350f">Kidneys</text><path id="${P}kidney-blood-in" d="M65 93 Q88 105 106 108" stroke="#b91c1c" stroke-width="5" fill="none" marker-end="url(#${P}arrow-red)"/><path d="M106 121 Q86 126 65 138" stroke="#dc2626" stroke-width="4" fill="none" marker-end="url(#${P}arrow-red)"/><circle id="${P}waste-dot" cx="67" cy="93" r="6" fill="#eab308" opacity="0"/><circle id="${P}good-dot" cx="67" cy="93" r="5" fill="#dc2626" opacity="0"/>
   <path d="M148 132 L176 198" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
   <path d="M236 132 L208 198" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
-  <text x="72" y="181" font-size="14" font-weight="700" fill="#854d0e">Ureters</text>
-  <ellipse id="${P}bladder-fill" cx="192" cy="214" rx="38" ry="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
-  <text x="192" y="218" text-anchor="middle" font-size="14" font-weight="800" fill="#713f12">Bladder</text>
+  <text x="48" y="178" font-size="21" font-weight="700" fill="#854d0e">Ureters</text>
+  <ellipse id="${P}bladder-fill" cx="192" cy="214" rx="49" ry="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+  <text x="192" y="221" text-anchor="middle" font-size="21" font-weight="800" fill="#713f12">Bladder</text>
   <line x1="192" y1="238" x2="192" y2="264" stroke="#ca8a04" stroke-width="6" stroke-linecap="round"/>
-  <text x="234" y="256" font-size="14" font-weight="700" fill="#854d0e">Urethra</text>
-  <text id="${P}kidney-status" x="192" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">Urea + water → Urine</text>
+  <g id="${P}filter-evidence" opacity="0"><circle cx="77" cy="133" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.7"/><path d="M163 157q-7 9 0 12q7-3 0-12M221 157q-7 9 0 12q7-3 0-12" fill="#eab308" stroke="#a16207" stroke-width="1.1"/></g>
+  <text x="234" y="256" font-size="21" font-weight="700" fill="#854d0e">Urethra</text>
+  <text id="${P}kidney-status" x="236" y="176" text-anchor="middle" font-size="18" font-weight="800" fill="#92400e">Urea + water → Urine</text>
 
   <rect x="378" y="24" width="158" height="252" rx="14" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
-  <text x="457" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">CO₂ Exit</text>
+  <text x="457" y="50" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">CO₂ Exit</text>
   <path d="M446 92 C420 92 406 116 406 146 C406 168 424 176 446 172 Z" fill="url(#${P}lung)" stroke="#be123c" stroke-width="2"/>
   <path d="M468 92 C494 92 508 116 508 146 C508 168 490 176 468 172 Z" fill="url(#${P}lung)" stroke="#be123c" stroke-width="2"/>
-  <text x="457" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">Leaves via lungs</text>
-  <text x="457" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">(not urine)</text>
+  <text x="457" y="207" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1">Via lungs</text>
+  <text x="457" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">(not urine)</text>
  </g>`;
 }
 
@@ -150,16 +155,16 @@ function organsView(){
   <text x="280" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Cooperating Organs</text>
   <rect x="52" y="72" width="104" height="72" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
   <text x="104" y="104" text-anchor="middle" font-size="16" font-weight="800" fill="#9f1239">Lungs</text>
-  <text x="104" y="122" text-anchor="middle" font-size="14" fill="#be123c">Supply O₂</text>
+  <text id="${P}organ-o2" x="104" y="122" text-anchor="middle" font-size="14" fill="#be123c">Supply O₂</text>
   <rect x="228" y="72" width="104" height="72" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
   <text x="280" y="104" text-anchor="middle" font-size="16" font-weight="800" fill="#991b1b">Heart</text>
-  <text x="280" y="122" text-anchor="middle" font-size="14" fill="#b91c1c">Pumps blood</text>
+  <text id="${P}organ-pump" x="280" y="122" text-anchor="middle" font-size="14" fill="#b91c1c">Pumps blood</text>
   <rect x="404" y="72" width="104" height="72" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
   <text x="456" y="104" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">Intestines</text>
-  <text x="456" y="122" text-anchor="middle" font-size="14" fill="#b45309">Nutrients</text>
+  <text id="${P}organ-food" x="456" y="122" text-anchor="middle" font-size="14" fill="#b45309">Nutrients</text>
   <rect x="228" y="178" width="104" height="66" rx="14" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
   <text x="280" y="208" text-anchor="middle" font-size="16" font-weight="800" fill="#713f12">Kidneys</text>
-  <text x="280" y="226" text-anchor="middle" font-size="14" fill="#854d0e">Filter wastes</text>
+  <text id="${P}organ-waste" x="280" y="226" text-anchor="middle" font-size="14" fill="#854d0e">Filter wastes</text>
   <path d="M156 108 L228 108 M332 108 L404 108 M280 144 L280 178" stroke="#dc2626" stroke-width="5"/>
   <g id="${P}rib-cage" style="opacity:0">
    <rect x="42" y="60" width="300" height="96" rx="20" fill="none" stroke="#475569" stroke-width="4" stroke-dasharray="10 6"/><path d="M48 80 Q192 47 336 80 M48 101 Q192 68 336 101 M48 122 Q192 89 336 122 M48 143 Q192 110 336 143" fill="none" stroke="#94a3b8" stroke-opacity=".5" stroke-width="3"/>
@@ -167,7 +172,7 @@ function organsView(){
   </g>
   <rect x="404" y="182" width="104" height="58" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
   <text x="456" y="208" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">Molokhia</text>
-  <text x="456" y="225" text-anchor="middle" font-size="14" fill="#166534">Good nutrition</text>
+  <text id="${P}organ-nutrition" x="456" y="225" text-anchor="middle" font-size="14" fill="#166534">Good nutrition</text>
  </g>`;
 }
 
@@ -192,20 +197,23 @@ function showMode(name){
 const states={
  breath_guess:()=>{showMode('breath');const l=document.getElementById(P+'ex-lime'),t=document.getElementById(P+'ex-lime-tag');if(l)l.setAttribute('fill','#e7f3f4');if(t)t.textContent='Compare limewater';breathLabels(false);},
  breath_milky:()=>{showMode('breath');const l=document.getElementById(P+'ex-lime'),t=document.getElementById(P+'ex-lime-tag');if(l)l.setAttribute('fill','#e1e5e8');if(t)t.textContent='Turns cloudy sooner!';breathLabels(true);},
- lungs_guess:()=>{showMode('lungs');const d=document.getElementById(P+'diaphragm'),a=document.getElementById(P+'air-dir'),dl=document.getElementById(P+'diaph-label');if(d)d.setAttribute('d','M88 228 Q171 210 254 228');if(a)a.textContent='';if(dl)dl.textContent='Diaphragm';const lp=el('lung-pair');if(lp){lp.setAttribute('transform','translate(0,0)');lp.style.transform='scale(1)';}flow(0);gasSwap(false);},
- lungs_inhale:()=>{showMode('lungs');const d=document.getElementById(P+'diaphragm'),a=document.getElementById(P+'air-dir'),dl=document.getElementById(P+'diaph-label'),lp=document.getElementById(P+'lung-pair');if(d)d.setAttribute('d','M88 232 Q171 250 254 232');if(a)a.textContent='↓ Air enters';if(dl)dl.textContent='Down · more space';if(lp)lp.setAttribute('transform','translate(0,0)');if(lp)lp.style.transform='scale(1.1,1.10)';flow(1);gasSwap(true);},
- lungs_exhale:()=>{showMode('lungs');const d=document.getElementById(P+'diaphragm'),a=document.getElementById(P+'air-dir'),dl=document.getElementById(P+'diaph-label'),lp=document.getElementById(P+'lung-pair');if(d)d.setAttribute('d','M88 228 Q171 200 254 228');if(a)a.textContent='↑ Air leaves';if(dl)dl.textContent='Up · less space';if(lp)lp.setAttribute('transform','translate(0,0)');if(lp)lp.style.transform='scale(.93,.92)';flow(-1);gasSwap(true);},
+ lungs_guess:()=>{showMode('lungs');const ar=el('alveoli-arrows');if(ar)ar.style.visibility='visible';const d=document.getElementById(P+'diaphragm'),a=document.getElementById(P+'air-dir'),dl=document.getElementById(P+'diaph-label');if(d)d.setAttribute('d','M88 228 Q171 210 254 228');if(a)a.textContent='';if(dl)dl.textContent='Diaphragm';const lp=el('lung-pair');if(lp){lp.setAttribute('transform','translate(0,0)');lp.style.transform='scale(1)';}flow(0);gasSwap(false);},
+ lungs_question:()=>{states.lungs_guess();const ar=el('alveoli-arrows');if(ar)ar.style.visibility='hidden'},
+ lungs_inhale:()=>{showMode('lungs');const ar=el('alveoli-arrows');if(ar)ar.style.visibility='visible';const d=document.getElementById(P+'diaphragm'),a=document.getElementById(P+'air-dir'),dl=document.getElementById(P+'diaph-label'),lp=document.getElementById(P+'lung-pair');if(d)d.setAttribute('d','M88 232 Q171 250 254 232');if(a)a.textContent='↓ Air enters';if(dl)dl.textContent='Down · more space';if(lp)lp.setAttribute('transform','translate(0,0)');if(lp)lp.style.transform='scale(1.1,1.10)';flow(1);gasSwap(true);},
+ lungs_exhale:()=>{showMode('lungs');const ar=el('alveoli-arrows');if(ar)ar.style.visibility='visible';const d=document.getElementById(P+'diaphragm'),a=document.getElementById(P+'air-dir'),dl=document.getElementById(P+'diaph-label'),lp=document.getElementById(P+'lung-pair');if(d)d.setAttribute('d','M88 228 Q171 200 254 228');if(a)a.textContent='↑ Air leaves';if(dl)dl.textContent='Up · less space';if(lp)lp.setAttribute('transform','translate(0,0)');if(lp)lp.style.transform='scale(.93,.92)';flow(-1);gasSwap(true);},
  heart_both:()=>{showMode('heart');const p=document.getElementById(P+'pulse-note');if(p)p.textContent='Rest pulse: steady';heartState('both');},
  heart_pulmonary:()=>{showMode('heart');const p=document.getElementById(P+'pulse-note');if(p)p.textContent='Pulmonary: Heart ↔ Lungs';heartState('pulm');},
  heart_systemic:()=>{showMode('heart');const p=document.getElementById(P+'pulse-note');if(p)p.textContent='Systemic: Heart ↔ Body';heartState('sys');},
  heart_exercise:()=>{showMode('heart');const p=document.getElementById(P+'pulse-note');if(p)p.textContent='Exercise: faster pulse';heartState('both');},
  kidney_guess:()=>{showMode('kidney');const s=document.getElementById(P+'kidney-status');if(s)s.textContent='Blood arrives';kidneyState(false);},
  kidney_filter:()=>{showMode('kidney');const s=document.getElementById(P+'kidney-status');if(s)s.textContent='Waste + water';kidneyState(true);},
- organs_guess:()=>{showMode('organs');const r=document.getElementById(P+'rib-cage');if(r)r.style.opacity='0';},
- organs_ribs:()=>{showMode('organs');const r=document.getElementById(P+'rib-cage');if(r)r.style.opacity='1';}
+ organs_guess:()=>{showMode('organs');organsLabels(true);const r=document.getElementById(P+'rib-cage');if(r)r.style.opacity='0';},
+ organs_question:()=>{states.organs_guess();organsLabels(false)},
+ organs_ribs:()=>{showMode('organs');organsLabels(true);const r=document.getElementById(P+'rib-cage');if(r)r.style.opacity='1';}
 };
 
 const el=id=>document.querySelector('.S-g6sc-body-relay #'+P+id);
+function organsLabels(on){for(const id of ['organ-o2','organ-pump','organ-food','organ-waste','organ-nutrition']){const e=el(id);if(e)e.style.visibility=on?'visible':'hidden'}}
 function breathLabels(on){
  const a=el('ex-o2'),b=el('ex-co2-label'),bar=el('ex-co2-bar');
  if(a)a.textContent=on?'O₂ still there':'O₂ ?';if(b)b.textContent=on?'CO₂ higher':'CO₂ ?';if(bar)bar.setAttribute('width',on?'48':'6');
@@ -218,7 +226,7 @@ function heartState(which){
 }
 function kidneyState(on){
  for(const id of ['waste-dot','good-dot']){const e=el(id);if(e)e.style.opacity='0';}
- const b=el('bladder-fill');if(b)b.setAttribute('fill',on?'#facc15':'#fefce8');
+ const b=el('bladder-fill');if(b)b.setAttribute('fill',on?'#facc15':'#fefce8');const ev=el('filter-evidence');if(ev)ev.style.opacity=on?'1':'0';
 }
 const tween=(id,frames,start,end)=>[el(id),frames,start,end];
 const tr=(x,y,o=1)=>({transform:'translate('+x+'px,'+y+'px)',opacity:o});
@@ -264,8 +272,18 @@ function holdTracks(tracks,ms){
 }
 const mv=(from,to,ms=1800)=>({from,to,ms,play:()=>motion(from,to,ms)});
 
+function diagramLabels(L,set,k){
+ if(L.one('.pkStage')?.clientWidth>=530)return [];
+ if(k.startsWith('breath_'))return [['Inhaled Air (Room)','O₂ ~21%','CO₂ very low','Limewater stays clear'],['Exhaled Air (Breath)',k==='breath_milky'?'O₂ still there':'O₂ ?',k==='breath_milky'?'CO₂ higher':'CO₂ ?',k==='breath_milky'?'Turns cloudy sooner!':'Compare limewater']];
+ if(k.startsWith('lungs_'))return [['Lungs & Diaphragm','Trachea',k==='lungs_inhale'?'Down · more space':k==='lungs_exhale'?'Up · less space':'Diaphragm',...(k==='lungs_inhale'?['↓ Air enters']:k==='lungs_exhale'?['↑ Air leaves']:[])],['Alveoli Gas Swap','Air sac',...(k==='lungs_question'?[]:['O₂ →','← CO₂']),'Blood'],['Fish Gills in Water','Dissolved O₂ from water']];
+ if(k.startsWith('heart_'))return [['Two Linked Blood Circuits','RA','RV','LA','LV'],['Lungs','+O₂  −CO₂','Body Cells','−O₂  +CO₂'],['Red: O₂-rich · Blue: O₂-poor (diagram)',({heart_both:'Rest pulse: steady',heart_pulmonary:'Pulmonary: Heart ↔ Lungs',heart_systemic:'Systemic: Heart ↔ Body',heart_exercise:'Exercise: faster pulse'})[k]]];
+ if(k.startsWith('kidney_'))return [['Excretory Pathway','Kidneys','Ureters','Bladder','Urethra',k==='kidney_filter'?'Waste + water':'Blood arrives'],['CO₂ Exit','Via lungs','(not urine)']];
+ if(k.startsWith('organs_'))return [['Cooperating Organs'],['Lungs',...(k==='organs_question'?[]:['Supply O₂']),'Heart',...(k==='organs_question'?[]:['Pumps blood']),'Intestines',...(k==='organs_question'?[]:['Nutrients']),'Kidneys',...(k==='organs_question'?[]:['Filter wastes'])],['Molokhia',...(k==='organs_question'?[]:['Good nutrition']),...(k==='organs_ribs'?['Ribs protect heart & lungs']:[])]];
+ return [];
+}
 scene('g6sc-body-relay',{
  set:{mode:'breath'},
+ labels:diagramLabels,
  things:['bag','diaphragm','heart','kidney','ribs'],
  draw:(L,set)=>L.full(build(set))+
   L.piece('bag',"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" stroke=\"none\"><rect width=\"100\" height=\"100\" fill=\"transparent\"/></svg>",[360,75,130,95],{tap:"Exhaled air bag",also:'disabled'})+
