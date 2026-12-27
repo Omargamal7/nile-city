@@ -105,7 +105,7 @@
     let hidden = !!(doc && doc.hidden);
     let mode = 'explore';
     let cameraAngle = Math.PI / 4;
-    let zoom = 1;
+    let zoom = 1, viewBeforeAvatar=null;
     const homeBounds = Core.worldBounds(layout);
     let cameraTarget = { x: (homeBounds.minX + homeBounds.maxX) / 2, y: 0.7, z: (homeBounds.minZ + homeBounds.maxZ) / 2 };
     let renderer, scene, camera, world, avatarVisual;
@@ -136,20 +136,20 @@
     const groundPoint = new THREE.Vector3();
 
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.level !== 'low', alpha: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(quality.deviceDpr, quality.dpr, 1.25));
       if (THREE.SRGBColorSpace && 'outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
       if (THREE.ACESFilmicToneMapping != null && 'toneMapping' in renderer) renderer.toneMapping = THREE.ACESFilmicToneMapping;
       if ('toneMappingExposure' in renderer) renderer.toneMappingExposure = 1.0;
       if ('shadowMap' in renderer) renderer.shadowMap.enabled = false;
       scene = new THREE.Scene();
-      if (THREE.Color) scene.background = new THREE.Color(0x789597);
+      if (THREE.Color) scene.background = new THREE.Color(0x8eaba3);
       camera = new THREE.OrthographicCamera(-7, 7, 7, -7, 0.1, 80);
-      scene.add(new THREE.HemisphereLight(0xffe8c9, 0x526d82, 1.28));
-      const sun = new THREE.DirectionalLight(0xffe0b2, 2.25);
+      scene.add(new THREE.HemisphereLight(0xfff2de,0x5a6e84,1.00));
+      const sun = new THREE.DirectionalLight(0xffe9cc,2.35);
       sun.position.set(-6, 10, 7);
       scene.add(sun);
-      const fill = new THREE.DirectionalLight(0xb9dbe8, 0.38);
+      const fill = new THREE.DirectionalLight(0xb9dbe8,.50);
       fill.position.set(7, 5, -8);
       scene.add(fill);
       world = art.createWorld(THREE, layout, quality);
@@ -345,17 +345,24 @@
       const projectedDepth = sw * sx + sd * cz;
       const wallHeight = Math.max(2.75, ...(layout.walls || []).map(w => w.height || 0));
       const projectedHeight = (projectedDepth * 0.55 + wallHeight * 0.84 + 0.7) * 1.10;
-      const visibleHeight = Math.max(12.8, projectedHeight, projectedWidth / aspect) / zoom;
+      // Avatar customization is a portrait camera, not a tiny figure inside the whole floor plan.
+      // Compose towards the unobstructed right half; the left panel holds clothing choices.
+      let target=cameraTarget;
+      if(mode==='avatar'&&avatarRoot){
+        const offset=Core.screenToWorld(-.55,0,cameraAngle);
+        target={x:avatarRoot.position.x+offset.x,y:aspect<1?1.12:.85,z:avatarRoot.position.z+offset.z};
+      }
+      const visibleHeight = (mode==='avatar'?Math.max(3.4,2.1/aspect):Math.max(12.8,projectedHeight,projectedWidth/aspect)) / zoom;
       const halfH = visibleHeight / 2, halfW = halfH * aspect;
       camera.left = -halfW; camera.right = halfW; camera.top = halfH; camera.bottom = -halfH;
       const distance = 15.5;
       const cameraPosition = {
-        x: cameraTarget.x + Math.sin(cameraAngle) * distance,
-        y: cameraTarget.y + 10.2,
-        z: cameraTarget.z + Math.cos(cameraAngle) * distance
+        x: target.x + Math.sin(cameraAngle) * distance,
+        y: target.y + (mode==='avatar'?7.0:10.2),
+        z: target.z + Math.cos(cameraAngle) * distance
       };
       camera.position.set(cameraPosition.x, cameraPosition.y, cameraPosition.z);
-      camera.lookAt(cameraTarget.x, cameraTarget.y, cameraTarget.z);
+      camera.lookAt(target.x,target.y,target.z);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       const quadrant = ((Math.round(cameraAngle / (Math.PI / 2)) % 4) + 4) % 4;
@@ -366,7 +373,7 @@
       }
       if (world && typeof world.setView === 'function') {
         safeCall(world.setView.bind(world), {
-          angle: cameraAngle, quadrant, cameraPosition, position: cameraPosition, target: { ...cameraTarget }, zoom,
+          angle: cameraAngle, quadrant, cameraPosition, position: cameraPosition, target: { ...target }, zoom,
           obstacles: clone(layout.obstacles || []), occluders
         });
       }
@@ -952,7 +959,9 @@
         pathAction = null;
         clearPreview();
         if (nextMode !== 'explore') commitAvatar('mode-change');
-        mode = nextMode;
+        if(nextMode==='avatar'&&mode!=='avatar'){viewBeforeAvatar={zoom,target:{...cameraTarget},angle:cameraAngle};zoom=1;cameraAngle=avatarRoot.rotation.y+Math.PI/4;}
+        else if(mode==='avatar'&&nextMode!=='avatar'&&viewBeforeAvatar){zoom=viewBeforeAvatar.zoom;cameraTarget=viewBeforeAvatar.target;cameraAngle=viewBeforeAvatar.angle;viewBeforeAvatar=null;}
+        mode=nextMode;updateCamera();
         if (nextMode !== 'explore') setAvatarPose('idle', 'loop', 0);
       }
       dirty = true; requestFrame();
@@ -970,6 +979,13 @@
       // delta is signed: positive zooms in, negative zooms out.
       zoom = clamp(zoom * Math.exp(clamp(delta, -2, 2) * 0.12), 0.68, 1.8);
       updateCamera(); requestFrame(); return true;
+    }
+
+    function cameraOverview(){
+      if(disposed)return false;
+      zoom=1;
+      cameraTarget={x:(homeBounds.minX+homeBounds.maxX)/2,y:.7,z:(homeBounds.minZ+homeBounds.maxZ)/2};
+      updateCamera();requestFrame();return true;
     }
 
     function cameraPan(dx, dy) {
@@ -1271,6 +1287,7 @@
       cameraRotate,
       cameraZoom,
       cameraPan,
+      cameraOverview,
       preview,
       cancelPreview(){ if(disposed) return false; clearPreview(); requestFrame(); return true; },
       place,

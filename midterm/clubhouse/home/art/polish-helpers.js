@@ -92,3 +92,90 @@ function polishedFloorTexture(T, tr, kind, w, h, repX, repY) {
   if (T.SRGBColorSpace) tex.colorSpace = T.SRGBColorSpace; tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.anisotropy = 4;
   tex.repeat.set(repX > 0 ? repX : w && w < 32 ? Math.max(1, w / 2.2) : 1, repY > 0 ? repY : h && h < 32 ? Math.max(1, h / 2.2) : 1);
   return tex; }
+
+// Local, deterministic surface artwork. Each floor is one textured quad, not hundreds of tile meshes.
+// Texture coordinates cover the whole zone, so metres retain the same pattern scale in every room.
+function homeZoneSurface(T,tr,z) {
+  if(typeof document==='undefined')return null;
+  const w=z.xMax-z.xMin,d=z.zMax-z.zMin, isBed=z.id==='bedroom',out=z.id==='veranda';
+  const c=document.createElement('canvas');c.width=768;c.height=Math.max(128,Math.round(768*d/w));const x=c.getContext('2d');if(!x)return null;
+  const W=c.width,H=c.height,sc=W/w, sy=H/d;
+  let seed=3181+(isBed?97:out?314:0);
+  const R=()=>((seed=Math.imul(1664525,seed)+1013904223)|0)>>>0;
+  const u=()=>R()/4294967296;
+  const color=(c,n)=>'rgb('+c.map(v=>Math.max(0,Math.min(255,Math.round(v+n)))).join(',')+')';
+  const drawTile=(a,b,tw,th,base,grain=false)=>{
+    const n=(u()-.5)*19, gr=x.createLinearGradient(a,b,a+tw,b+th);
+    gr.addColorStop(0,color(base,n+5));gr.addColorStop(1,color(base,n-6));x.fillStyle=gr;x.fillRect(a+.8,b+.8,tw-1.6,th-1.6);
+    x.save();x.beginPath();x.rect(a+1,b+1,tw-2,th-2);x.clip();
+    if(grain){
+      for(let i=0;i<14;i++){let gy=b+u()*th;x.strokeStyle=i%4?'rgba(79,42,21,.12)':'rgba(255,233,194,.18)';x.lineWidth=.5+u();x.beginPath();x.moveTo(a,gy);x.bezierCurveTo(a+tw*.3,gy+(u()-.5)*5,a+tw*.6,gy+(u()-.5)*7,a+tw,gy);x.stroke();}
+    }else{
+      for(let i=0;i<6;i++){let gy=b+u()*th;x.strokeStyle='rgba(117,92,65,.07)';x.lineWidth=1+u()*2;x.beginPath();x.moveTo(a,gy);x.bezierCurveTo(a+tw*.35,gy+(u()-.5)*18,a+tw*.65,gy+(u()-.5)*15,a+tw,gy+(u()-.5)*8);x.stroke();}
+    }
+    x.restore();x.strokeStyle='rgba(255,248,230,.3)';x.strokeRect(a+1,b+1,tw-2,th-2);
+  };
+  if(isBed){
+    x.fillStyle='#7b5236';x.fillRect(0,0,W,H);
+    let dh=.32*sy,tw=1.48*sc;
+    for(let j=0;j<Math.ceil(H/dh);j++)for(let i=-1;i<Math.ceil(W/tw);i++)drawTile((i+(j%3)/3)*tw,j*dh,tw,dh,[177,128,77],true);
+    // Inlaid border around parquet.
+    x.strokeStyle='#8a5636';x.lineWidth=.045*sc;x.strokeRect(.18*sc,.18*sy,W-.36*sc,H-.36*sy);
+    x.strokeStyle='#dfba7f';x.lineWidth=.018*sc;x.strokeRect(.23*sc,.23*sy,W-.46*sc,H-.46*sy);
+  }else if(out){
+    x.fillStyle='#c2b7a1';x.fillRect(0,0,W,H);
+    const n=Math.max(1,Math.round(w/.65)),m=Math.max(1,Math.round(d/.65)),tw=W/n,th=H/m;
+    for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+      const a=i*tw,b=j*th;drawTile(a,b,tw,th,[225,218,191]);
+      const dx=tw*.28,dy=th*.28,cx=a+tw/2,cy=b+th/2;
+      x.fillStyle=(i+j)%2?'#2d737b':'#6c9c91';
+      x.beginPath();x.moveTo(cx,b+2);x.lineTo(a+tw-2,cy);x.lineTo(cx,b+th-2);x.lineTo(a+2,cy);x.closePath();x.fill();
+      x.fillStyle='#e6c384';x.beginPath();x.moveTo(cx,cy-dy);x.lineTo(cx+dx,cy);x.lineTo(cx,cy+dy);x.lineTo(cx-dx,cy);x.closePath();x.fill();
+      x.fillStyle='#a85b3a';x.beginPath();x.arc(cx,cy,Math.min(tw,th)*.10,0,7);x.fill();
+    }
+    x.strokeStyle='#235b60';x.lineWidth=.065*sc;x.strokeRect(.10*sc,.10*sy,W-.20*sc,H-.20*sy);
+    x.strokeStyle='#ecd29d';x.lineWidth=.025*sc;x.strokeRect(.19*sc,.19*sy,W-.38*sc,H-.38*sy);
+  }else{
+    x.fillStyle='#b3a384';x.fillRect(0,0,W,H);
+    const n=Math.max(1,Math.round(w/.75)),m=Math.max(1,Math.round(d/.75)),tw=W/n,th=H/m;
+    for(let j=0;j<m;j++)for(let i=0;i<n;i++){drawTile(i*tw,j*th,tw,th,[234,216,180]);if((i+j)%2===0){x.fillStyle='#b3a28b';x.fillRect(i*tw+tw-2,j*th+th-2,4,4)}}
+    x.strokeStyle='#80664a';x.lineWidth=.025*sc;x.strokeRect(.19*sc,.19*sy,W-.38*sc,H-.38*sy);
+    x.strokeStyle='#ae8153';x.lineWidth=.025*sc;x.strokeRect(.25*sc,.25*sy,W-.50*sc,H-.50*sy);
+  }
+  // Soft baked occlusion along room edges adds depth without expensive real-time shadow passes.
+  if(!out){
+    const edges=[[0,0,0,H*.085,0,0,W,H*.085],[0,H,0,H*.94,0,H*.94,W,H*.06],[0,0,W*.055,0,0,0,W*.055,H],[W,0,W*.945,0,W*.945,0,W*.055,H]];
+    for(const [a,b,e,f,l,t,ww,hh] of edges){let g=x.createLinearGradient(a,b,e,f);g.addColorStop(0,'rgba(63,40,23,.24)');g.addColorStop(1,'rgba(63,40,23,0)');x.fillStyle=g;x.fillRect(l,t,ww,hh);}
+  }
+  const t=tr.t(new T.CanvasTexture(c));if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
+}
+
+// Gentle shadow under the floating architectural model; self-contained and never pickable.
+function homeStageShadow(T,tr,root,spanX,spanZ,midX,midZ){
+  if(typeof document==='undefined')return;
+  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');if(!ctx)return;
+  const grad=ctx.createRadialGradient(128,128,42,128,128,126);grad.addColorStop(0,'rgba(38,47,39,.34)');grad.addColorStop(.55,'rgba(38,47,39,.25)');grad.addColorStop(1,'rgba(38,47,39,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,256,256);
+  const mat=tr.m(new T.MeshBasicMaterial({map:tr.t(new T.CanvasTexture(c)),transparent:true,depthWrite:false}));
+  const m=new T.Mesh(tr.g(new T.PlaneGeometry(spanX*1.7,spanZ*1.65)),mat);m.rotation.x=-Math.PI/2;m.position.set(midX,-.40,midZ);m.raycast=()=>{};root.add(m);
+}
+
+// Soft linen curtains are genuine curved geometry and live in the wall's visibility group.
+function homeCurtains(T,tr,group,op,side){
+  const sgn=side<0?-1:1,span=op.e-op.s, height=op.t-op.b;
+  if(span<.65||height<.5||typeof document==='undefined')return;
+  const rod=tr.m(new T.MeshStandardMaterial({color:0x8e653c,roughness:.48,metalness:.35}));
+  const linen=tr.m(new T.MeshStandardMaterial({color:0xf0dbc0,roughness:.97,side:T.DoubleSide}));
+  const beam=new T.Mesh(tr.g(new T.CylinderGeometry(.018,.018,span+.31,8)),rod);beam.rotation.z=Math.PI/2;beam.position.set((op.s+op.e)/2,op.t+.07,sgn*.17);group.add(beam);
+  for(const direction of [-1,1]){
+    const width=Math.min(.30,span*.21),ax=direction<0?op.s-.13:op.e+.13-width;
+    const pos=[],idx=[],cols=9,rows=4;
+    for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+      const u=i/cols,v=j/rows,fold=Math.sin(u*Math.PI*7)*.024;
+      const taper=Math.sin(v*Math.PI)*.045;
+      pos.push(ax+u*width+direction*taper,op.t+.035-v*(height+.23),sgn*(.145+fold));
+    }
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*(cols+1)+i;idx.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1)}
+    const geo=tr.g(new T.BufferGeometry());geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+    const curtain=new T.Mesh(geo,linen);curtain.raycast=()=>{};group.add(curtain);
+  }
+}
