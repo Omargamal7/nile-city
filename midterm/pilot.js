@@ -7,6 +7,21 @@ const pilotDue=k=>k==='a'?pairDue():lessonDue(k)
 function pilotStart(k,at){if(k==='a')pairStart(at);else lessonStart(k,at)}
 // Under each subject the tiles stand in groups, by the order numbers of the lessons (pack.json).
 const pilotGroup=(s,n)=>lessonGroups(s).filter(g=>n>=g[0]).sort((a,b)=>a[0]-b[0]).pop()?.[1]||'Lessons'
+// Written practice is an unscored local-only tool, never a game or a lesson answer.
+const pilotWritingPaper=()=>!pilotSmall&&typeof writingStudioHTML==='string'&&typeof NileWritingStudio==='object'?(Number(openPack.grade)===5?2:Number(openPack.grade)===6?1:0):0
+function pilotWritingButton(subject,group,i){
+ const paper=pilotWritingPaper()
+ if(subject!=='en'||!paper||group!=='Paper '+paper)return ''
+ const label=paper===2?'Narrative writing':'Argumentative writing'
+ return `<div class="row center" style="margin:8px 0 16px"><button class="pill primary" data-writing-paper="${paper}" onclick="pilotWritingOpen(${i})">Writing Studio · ${label}</button><small>Plan, draft and review · unscored · local only</small></div>`
+}
+function pilotWritingOpen(groupIndex){
+ const paper=pilotWritingPaper(),groups=openPack.subjects.en?.groups||[]
+ if(!paper||!Number.isInteger(groupIndex)||groups[groupIndex]?.[1]!=='Paper '+paper)return
+ const back=()=>{home();requestAnimationFrame(()=>document.getElementById('pEn-'+groupIndex)?.scrollIntoView({block:'start'}))}
+ revMain('writing',`<section aria-label="A-Level Writing Studio"><div id="writing-host"></div></section>`,'en')
+ NileWritingStudio.mount({host:document.getElementById('writing-host'),grade:Number(openPack.grade),html:writingStudioHTML,guestSlot:()=>player,onClose:back})
+}
 function home(){
  const all=pilotAll(),subjects=Object.keys(openPack.subjects),names=Object.fromEntries(subjects.map(s=>[s,openPack.subjects[s].name]))
  const paperJumps=all&&subjects.includes('en')?openPack.subjects.en.groups.map(([n,label],i)=>`<button onclick="document.getElementById('pEn-${i}')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${label}</button>`).join(''):''
@@ -25,7 +40,7 @@ function home(){
   const mine=Object.keys(all).filter(k=>all[k].subject===s).sort((x,y)=>all[x].order-all[y].order)
   if(!mine.length)return ''
   const rows=[...new Set(mine.map(k=>pilotGroup(s,all[k].order)))].map(g=>[g,mine.filter(k=>pilotGroup(s,all[k].order)===g)])
-  return `<h2 class="pSubject" id="pS-${s}">${names[s]}</h2>`+rows.map(([g,ks],i)=>`<h3 class="pGroup" ${s==='en'?'id="pEn-'+i+'"':''}>${g}</h3><div class="pTiles pMany">${ks.map(tile).join('')}</div>`).join('')}).join('')}
+  return `<h2 class="pSubject" id="pS-${s}">${names[s]}</h2>`+rows.map(([g,ks],i)=>`<h3 class="pGroup" ${s==='en'?'id="pEn-'+i+'"':''}>${g}</h3>${pilotWritingButton(s,g,i)}<div class="pTiles pMany">${ks.map(tile).join('')}</div>`).join('')}).join('')}
  <div class="row launchrow center">${revBtn(icon('book',18)+' Learning notes','pilotNotes()')}${pilotSmall?'':(revRadio.length?revBtn(speaker()+' Listening stories','radioMenu()'):'')+revBtn(icon('die')+' '+gamesLabel(),'originalCity()')}</div>${typeof offlineLine==='function'?offlineLine():''}</div>`,'home')
 }
 // The way to the clubhouse: missions, coins, garden and shop.
