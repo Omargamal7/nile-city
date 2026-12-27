@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nile Home Engine — neutral harness</title>
+<style>
+  :root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#1e2829;color:#f4ead7}
+  *{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:linear-gradient(145deg,#263637,#182224)}
+  #view{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+  header{position:fixed;z-index:2;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  header>*{pointer-events:auto}h1{font-size:15px;margin:0 12px 0 0;color:#f2d7a8}
+  button,select{border:1px solid #7f7665;background:#263638;color:#f5ebd8;border-radius:9px;padding:9px 12px;font:inherit;min-height:40px}
+  button:active{transform:translateY(1px)}button[aria-pressed=true]{background:#806044;border-color:#d5a66c}
+  #status{position:fixed;z-index:2;left:14px;bottom:14px;max-width:min(72vw,560px);padding:10px 13px;border:1px solid #74634e;border-radius:10px;background:#172324dd;color:#f2dfbd;pointer-events:none}
+  #joystick{position:fixed;z-index:3;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;border:2px solid #d7c39b99;background:#172324aa;touch-action:none;display:grid;place-items:center;user-select:none}
+  #joystick[hidden]{display:none}
+  #knob{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d7a8,#956b47);box-shadow:0 5px 16px #0008;pointer-events:none}
+  #controls{position:fixed;z-index:2;left:12px;top:64px;display:flex;gap:7px;flex-wrap:wrap;max-width:min(74vw,680px)}
+  #catalog{display:flex;gap:6px;flex-wrap:wrap}#catalog button{min-height:34px;padding:6px 10px;font-size:13px}
+  #help{position:fixed;right:145px;bottom:20px;color:#d9c9a9;font-size:12px;max-width:260px;text-align:right;pointer-events:none}
+  @media(max-width:620px){header{right:135px}h1{width:100%}#controls{top:94px;max-width:calc(100vw - 150px)}#status{max-width:calc(100vw - 160px);font-size:12px}#help{display:none}button,select{padding:7px 9px;min-height:36px;font-size:13px}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Neutral isometric test room"></canvas>
+<header>
+  <h1>Nile Home Engine · neutral fixture</h1>
+  <button id="explore" aria-pressed="true">Explore</button>
+  <button id="furnish" aria-pressed="false">Furnish</button>
+  <button id="avatar" aria-pressed="false">Avatar</button>
+  <button id="left">Rotate ◀</button><button id="right">Rotate ▶</button>
+  <button id="zoomIn">Zoom +</button><button id="zoomOut">Zoom −</button>
+</header>
+<section id="controls">
+  <select id="itemType" aria-label="Catalog item">
+    <option value="home-chair">Armchair · fixture stock 1</option>
+    <option value="home-lamp">Brass lamp · fixture stock 1</option>
+    <option value="home-shelf">Bookshelf · fixture stock 1</option>
+    <option value="home-rug">Woven carpet · fixture stock 1</option>
+  </select>
+  <button id="place">Place selected at demo spot</button>
+  <button id="move">Move selected</button><button id="rotate">Rotate selected</button>
+  <select id="instance" aria-label="Placed item"></select>
+  <button id="use">Use selected</button>
+  <button id="store">Store selected</button>
+  <button id="cancel">Cancel action</button>
+</section>
+<div id="status">Offline mock renderer. Drag the bottom-right stick to move.</div>
+<div id="help">Right-thumb movement · camera-relative<br>All stock and saves are mock-only.</div>
+<div id="joystick" aria-label="Right thumb joystick"><div id="knob"></div></div>
+<script src="../core.js"></script>
+<script src="../index.js"></script>
+<script src="fake-three.js"></script>
+<script src="stub-art.js"></script>
+<script src="mock-host.js"></script>
+<script src="harness.js"></script>
+</body>
+</html>
