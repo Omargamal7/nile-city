@@ -23,7 +23,26 @@ function sceneLesson(o){
  const picture=s=>{const c=scenes[kindOf(s)];return {c,set:{...c.set,...o.set?.[kindOf(s)],...s.set}}}
  const go=text=>(text||'Next')+' '+icon('next',19)
  const screens=Object.fromEntries(o.steps.map((s,i)=>[s.name,async L=>{
-  const {c,set}=picture(s),state=k=>c.states[k]?.(L,set)
+  const {c,set}=picture(s)
+  // Opt-in authored diagram labels, not inferred SVG text. Each state is
+  // the only source of its legend, so future answers never appear early.
+  const hasLabels=touchDemo&&typeof c.labels==='function'
+  let diagramNode,lastState,manualLabels=false,observer
+  const renderLabels=raw=>{
+   if(!hasLabels||!diagramNode?.isConnected)return
+   const work=L.one('.pkLines');if(!work)return
+   let legend=work.querySelector('.pkDiagramLabels')
+   if(!legend){legend=document.createElement('div');legend.className='pkDiagramLabels';legend.setAttribute('role','group');legend.setAttribute('aria-label','Diagram labels');work.append(legend)}
+   raw=Array.isArray(raw)?raw:[]
+   const groups=(Array.isArray(raw[0])?raw:[raw]).map(row=>row.filter(x=>typeof x==='string'&&x.trim())).filter(row=>row.length)
+   legend.replaceChildren(...groups.map(row=>{const group=document.createElement('div');group.className='pkDiagramRow';for(const text of new Set(row)){const item=document.createElement('p');item.textContent=text;group.append(item)}return group}))
+   legend.hidden=!groups.length
+  }
+  const state=k=>{
+   c.states[k]?.(L,set)
+   lastState=k;manualLabels=false
+   if(hasLabels)renderLabels(c.labels(L,set,k))
+  }
   const n=o.steps.slice(0,i+1).filter(x=>x.name!=='fresh').length
   // Where he goes next: the fresh case only after a wrong tap.
   const next=()=>{const f=o.steps.slice(i+1).find(x=>x.name!=='fresh'||L.data.run.wrong);f?L.to(f.name):L.finish()}
@@ -47,6 +66,12 @@ function sceneLesson(o){
    }else L.next(go(s.next),next)
   })
   L.screen(n,`<div class="scScene S-${kindOf(s)}">${c.draw(L,set)}</div>`,'',touchDemo?'g6Scene '+(s.choices?'g6SceneChoice':'g6SceneDemo'):'')
+  diagramNode=L.one('.scScene')
+  L.diagramLabels=raw=>{manualLabels=true;renderLabels(raw)}
+  if(hasLabels&&typeof ResizeObserver==='function'){
+   observer=new ResizeObserver(()=>{if(!diagramNode?.isConnected||L.data.at!==s.name){observer.disconnect();return}if(!manualLabels&&lastState)renderLabels(c.labels(L,set,lastState))})
+   observer.observe(diagramNode)
+  }
   state(s.at||c.moves[s.do]?.from||c.moves[s.then?.do]?.from||Object.keys(c.states)[0])
   if(touchDemo)L.stageStatic()
   if(s.choices){
