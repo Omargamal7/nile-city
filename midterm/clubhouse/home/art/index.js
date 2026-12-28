@@ -113,18 +113,25 @@
       for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillStyle=i%2?ivory:gold;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-23,-20);ctx.lineTo(0,-55);ctx.lineTo(23,-20);ctx.closePath();ctx.fill()}
       ctx.fillStyle=blue;ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill();ctx.fillStyle=gold;ctx.beginPath();ctx.arc(0,0,11,0,7);ctx.fill();ctx.restore();
       for(let y=0;y<h;y+=3){ctx.fillStyle='rgba(50,35,25,.052)';ctx.fillRect(0,y,w,1)}
+    } else if (kind === 'contact') {
+      // Broad contact under the sofa plinth, anchored to the item through moves.
+      ctx.filter='blur(7px)';
+      ctx.fillStyle='rgba(43,20,16,.56)';
+      ctx.fillRect(15,15,w-30,h-30);
+      ctx.clearRect(0,0,w,1);ctx.clearRect(0,h-1,w,1);
+      ctx.clearRect(0,0,1,h);ctx.clearRect(w-1,0,1,h);
     } else if (kind === 'shadow') {
       const gr = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
       gr.addColorStop(0,'rgba(34,22,10,.66)');gr.addColorStop(.34,'rgba(34,22,10,.44)');gr.addColorStop(.69,'rgba(34,22,10,.12)');gr.addColorStop(1,'rgba(34,22,10,0)');
       ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
     }
     const tx = new T.CanvasTexture(c);
-    if (T.SRGBColorSpace && kind !== 'shadow') tx.colorSpace = T.SRGBColorSpace;
+    if (T.SRGBColorSpace && kind !== 'shadow' && kind !== 'contact') tx.colorSpace = T.SRGBColorSpace;
     if (repX || repY) { tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(repX || 1, repY || 1); }
     return tr.t(tx);
   }
-  function addShadow(T, tr, parent, w, d, op) {
-    const tex = mkTex(T, tr, 'shadow', 128, 128);
+  function addShadow(T, tr, parent, w, d, op, kind='shadow') {
+    const tex = mkTex(T, tr, kind, 128, 128);
     const geo = tex ? tr.g(new T.PlaneGeometry(w, d)) : tr.g(new T.CircleGeometry(0.5, 14));
     const m = tr.m(new T.MeshBasicMaterial({ map: tex || null, color: tex ? 0xffffff : 0x261a0e, transparent: true, opacity: tex ? (op || 0.85) : (op || 0.85) * 0.28, depthWrite: false }));
     const mesh=addMesh(T,parent,geo,m,0,.018,0,-Math.PI/2,0,0,false,false);
@@ -251,6 +258,8 @@
       });
       const innerSide=inside(1)?1:-1, outerSide=-innerSide;
       const internal=inside(1)&&inside(-1);
+      const lounge=zones.find(z=>z.id==='living'&&z.xMin===w.a.x&&z.zMin===w.a.z);
+      const finishLength=lounge?(dx?lounge.xMax-lounge.xMin:lounge.zMax-lounge.zMin):0;
       const stubH=internal?.46:STUB_H;
       const panel=(x0,x1,y0,y1)=>{
         if(internal||x1-x0<.04)return;
@@ -287,7 +296,11 @@
           mkWallBox(upper, s - 0.02, o.e + 0.02, o.b - 0.022, o.b + 0.012, mSill, WALL_T + 0.075);
           if(windowViewMat)addMesh(THREE,upper,tr.g(new THREE.PlaneGeometry(o.e-s-2*ft,o.t-o.b-2*ft)),windowViewMat,(s+o.e)/2,(o.b+o.t)/2,-innerSide*.070,0,innerSide<0?Math.PI:0,0,false,false);
           mkWallBox(upper,s+ft,o.e-ft,o.b+ft,o.t-ft,mGlass,.016);
-          homeCurtains(THREE,tr,upper,o,innerSide);
+          homeCurtains(THREE,tr,upper,o,innerSide,o.e<=finishLength);
+          if(o.e<=finishLength){
+            mkWallBox(upper,s-.09,o.e+.09,o.b-.07,o.b,mBase,WALL_T+.105);
+            mkWallBox(upper,s-.04,o.e+.04,o.t,o.t+.045,mBase,WALL_T+.09);
+          }
           mkWallBox(upper, (s + o.e) / 2 - 0.012, (s + o.e) / 2 + 0.012, o.b + ft, o.t - ft, mBrass, 0.028);
           mkWallBox(upper, s + ft, o.e - ft, (o.b + o.t) / 2 - 0.012, (o.b + o.t) / 2 + 0.012, mBrass, 0.026);
         } else {
@@ -302,7 +315,10 @@
 
       const nx = -dz / len, nz = dx / len, mx = (w.a.x + w.b.x) / 2, mz = (w.a.z + w.b.z) / 2;
       const isOuter = (Math.abs(nx) > 0.7 && (Math.abs(mx - minX) < 0.25 || Math.abs(mx - maxX) < 0.25)) || (Math.abs(nz) > 0.7 && (Math.abs(mz - minZ) < 0.25 || Math.abs(mz - maxZ) < 0.25));
-      if(isOuter && typeof document!=='undefined' && typeof decorateHomeWall==='function')decorateHomeWall(THREE,tr,upper,len,H,ops,innerSide);
+      if(isOuter && typeof document!=='undefined'){
+        if(finishLength && ops.length)livingFinish(THREE,tr,upper,finishLength,H,ops[0],innerSide);
+        if(finishLength<len)decorateHomeWall(THREE,tr,upper,len,H,ops,innerSide);
+      }
       upper.userData.homeCutaway={kind:'wall',outer:isOuter,nx:nx*outerSide,nz:nz*outerSide};
       cutables.push({upper,mx,mz,nx:nx*outerSide,nz:nz*outerSide,isOuter,stub});
     });
@@ -362,17 +378,17 @@
     const mSage = mkMat(THREE, tr, PAL.sage, 0.84), mOchre = mkMat(THREE, tr, PAL.ochre, 0.82);
     const leg = (x, z, h, rt) => { addMesh(THREE, root, tr.g(new THREE.CylinderGeometry(rt || 0.024, (rt || 0.024) * 0.72, h, 8)), mWal, x, h / 2, z, 0, 0, 0, sh, sh); addMesh(THREE, root, tr.g(new THREE.CylinderGeometry((rt || 0.024) * 0.74, (rt || 0.024) * 0.72, 0.04, 8)), mBrass, x, 0.02, z, 0, 0, 0, false, false); };
     let interactions = [], stateFn = () => {}, ambientFn;
-    if (typeId !== 'home-rug') addShadow(THREE,tr,root,w*1.34,d*1.4,.95);
+    if (typeId !== 'home-rug') addShadow(THREE,tr,root,w*1.34,d*1.4,.95,typeId==='home-sofa'?'contact':'shadow');
     if (typeId === 'home-sofa') {
       [[-w / 2 + 0.14, -d / 2 + 0.14], [w / 2 - 0.14, -d / 2 + 0.14], [-w / 2 + 0.14, d / 2 - 0.14], [w / 2 - 0.14, d / 2 - 0.14]].forEach(p => leg(p[0], p[1], 0.18, 0.03));
       addMesh(THREE, root, bevel(THREE, tr, w, 0.14, d, 0.02, q), mWal, 0, 0.24, 0, 0, 0, 0, sh, sh);
-      const velvetMap=mkTex(THREE,tr,'velvet',96,96,2,2),sofaVelvet=mkMat(THREE,tr,0x356d72,.92,0,{map:velvetMap}),sofaPiping=mkMat(THREE,tr,0x61938f,.91,0,{map:velvetMap});
+      const velvetMap=mkTex(THREE,tr,'velvet',96,96,2,2),sofaVelvet=mkMat(THREE,tr,0x41979c,.92,0,{map:velvetMap}),sofaPiping=mkMat(THREE,tr,0x88c4ba,.91,0,{map:velvetMap});
       for(const side of [-1,1]){
         addMesh(THREE,root,bevel(THREE,tr,(w-.27)/2-.018,.14,d-.2,.045,q),sofaVelvet,side*(w-.27)/4,SEAT_Y-.07,.09,0,0,0,sh,sh);
         addMesh(THREE,root,tr.g(new THREE.BoxGeometry((w-.27)/2-.06,.008,.014)),sofaPiping,side*(w-.27)/4,SEAT_Y-.004,d/2-.07,0,0,0,sh,false);
       }
       addMesh(THREE, root, bevel(THREE, tr, w - 0.04, 0.56, 0.18, 0.04, q), sofaVelvet, 0, 0.58, -d / 2 + 0.11, -0.08, 0, 0, sh, sh);
-      [-1, 1].forEach(s => { addMesh(THREE, root, upholstery(THREE,tr,.19,.36,d-.04,q), sofaVelvet, s*(w/2-.095), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, upholstery(THREE,tr,.34,.31,.15,q), s < 0 ? mTerr : mInd, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
+      [-1, 1].forEach(s => { addMesh(THREE, root, upholstery(THREE,tr,.19,.36,d-.04,q), sofaVelvet, s*(w/2-.095), 0.48, 0.02, 0, 0, 0, sh, sh); addMesh(THREE, root, upholstery(THREE,tr,.34,.31,.15,q), s < 0 ? mOchre : mTerr, s * (w / 2 - 0.34), 0.58, -d / 2 + 0.27, -0.25, s * 0.24, 0, sh, sh); });
       for(const side of [-1,1])addMesh(THREE,root,upholstery(THREE,tr,(w-.26)/2-.025,.34,.14,q),sofaPiping,side*(w-.26)/4,.68,-d/2+.22,-.08,0,0,sh,sh);
       const throwMat=mkMat(THREE,tr,0xc69562,.93,0,{map:mkTex(THREE,tr,'fabric',64,64,1,2)});
       addMesh(THREE,root,bevel(THREE,tr,.20,.035,d*.48,.008,q),throwMat,w/2-.11,.655,.05,0,0,0,sh,false);
@@ -655,7 +671,7 @@
       interactions = [{ id: 'read', approach: { x: 0, z: d / 2 + 0.52 }, pose: { x: 0, y: 0, z: d / 2 + 0.46, facing: Math.PI }, durationMs: 5000, loop: true }];
     } else if (typeId === 'home-rug') {
       const tex = mkTex(THREE, tr, 'rug', 512, 256);
-      addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w, 0.014, d)), mkMat(THREE, tr, PAL.terracotta, 0.96, 0, { map: tex }), 0, 0.007, 0, 0, 0, 0, false, sh);
+      addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w, 0.014, d)), mkMat(THREE, tr, tex?0xffffff:PAL.terracotta, 0.96, 0, { map: tex }), 0, 0.007, 0, 0, 0, 0, false, sh);
       if (!tex) { addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w * 0.84, 0.004, d * 0.78)), mInd, 0, 0.015, 0, 0, 0, 0, false, false); addMesh(THREE, root, tr.g(new THREE.BoxGeometry(w * 0.3, 0.004, d * 0.42)), mOchre, 0, 0.017, 0, 0, 0, 0, false, false); }
       [-1, 1].forEach(s => { for (let i = -4; i <= 4; i++) addMesh(THREE, root, tr.g(new THREE.BoxGeometry(0.08, 0.006, 0.02)), mLin, s * (w / 2 + 0.035), 0.004, (i / 4.5) * (d / 2), 0, 0, 0, false, false); });
     } else {

@@ -155,6 +155,20 @@ function homeZoneSurface(T,tr,z,walls=[]) {
     }
     x.strokeStyle='#235b60';x.lineWidth=.065*sc;x.strokeRect(.10*sc,.10*sy,W-.20*sc,H-.20*sy);
     x.strokeStyle='#ecd29d';x.lineWidth=.025*sc;x.strokeRect(.19*sc,.19*sy,W-.38*sc,H-.38*sy);
+  }else if(z.id==='living'){
+    // Quarter-turn blocks of honey oak, with grain along each stave.
+    x.fillStyle='#895538';x.fillRect(0,0,W,H);
+    const block=.75*sc;
+    for(let j=0;j*block<H;j++)for(let i=0;i*block<W;i++){
+      x.save();x.translate((i+.5)*block,(j+.5)*block);
+      if((i+j)%2)x.rotate(Math.PI/2);
+      for(let k=0;k<3;k++)drawTile(-block/2,(k/3-.5)*block,block,block/3,[202,147,100],true);
+      x.restore();
+    }
+    for(const [edge,ink,width] of [[.16,'#885436',.09],[.22,'#efc990',.022]]){
+      x.strokeStyle=ink;x.lineWidth=width*sc;
+      x.strokeRect(edge*sc,edge*sy,W-2*edge*sc,H-2*edge*sy);
+    }
   }else{
     x.fillStyle='#b3a384';x.fillRect(0,0,W,H);
     const n=Math.max(1,Math.round(w/.75)),m=Math.max(1,Math.round(d/.75)),tw=W/n,th=H/m;
@@ -205,7 +219,7 @@ function homeStageShadow(T,tr,root,spanX,spanZ,midX,midZ){
 }
 
 // Soft linen curtains are genuine curved geometry and live in the wall's visibility group.
-function homeCurtains(T,tr,group,op,side){
+function homeCurtains(T,tr,group,op,side,living){
   const sgn=side<0?-1:1,span=op.e-op.s, height=op.t-op.b;
   if(span<.65||height<.5||typeof document==='undefined')return;
   const rod=tr.m(new T.MeshStandardMaterial({color:0x8e653c,roughness:.48,metalness:.35}));
@@ -218,18 +232,101 @@ function homeCurtains(T,tr,group,op,side){
     x.fillStyle='#b49b72';x.fillRect(0,118,64,2);x.fillStyle='#f7e7c6';x.fillRect(0,121,64,2);
     const t=tr.t(new T.CanvasTexture(c));if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;t.anisotropy=2;cache.curtainMap=t;
   }}
-  const linen=tr.m(new T.MeshStandardMaterial({color:cache.curtainMap?0xffffff:0xf0dbc0,map:cache.curtainMap||null,roughness:.97,side:T.DoubleSide}));
+  const linen=tr.m(new T.MeshStandardMaterial({color:living?0xffba75:cache.curtainMap?0xffffff:0xf0dbc0,map:cache.curtainMap||null,roughness:.97,side:T.DoubleSide}));
   const beam=new T.Mesh(tr.g(new T.CylinderGeometry(.018,.018,span+.31,8)),rod);beam.rotation.z=Math.PI/2;beam.position.set((op.s+op.e)/2,op.t+.07,sgn*.17);group.add(beam);
   for(const direction of [-1,1]){
-    const width=Math.min(.30,span*.21),ax=direction<0?op.s-.13:op.e+.13-width;
+    const width=living?Math.min(.43,span*.25):Math.min(.30,span*.21),ax=direction<0?op.s-.13:op.e+.13-width;
     const pos=[],uv=[],idx=[],cols=8,rows=2;
     for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
       const u=i/cols,v=j/rows,fold=Math.sin(u*Math.PI*7)*.024;
-      const taper=Math.sin(v*Math.PI)*.045;
-      pos.push(ax+u*width+direction*taper,op.t+.035-v*(height+.23),sgn*(.145+fold));uv.push(u,1-v);
+      const taper=Math.sin(v*Math.PI)*(living?.12:.045);
+      pos.push(ax+u*width+direction*taper,op.t+.035-v*(height+(living?.54:.23)),sgn*((living?.18:.145)+fold));uv.push(u,1-v);
     }
     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*(cols+1)+i;idx.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1)}
     const geo=tr.g(new T.BufferGeometry());geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
     const curtain=new T.Mesh(geo,linen);curtain.raycast=()=>{};group.add(curtain);
   }
+}
+
+// One baked finish per living wall. Cut the UVs around the real recess so
+// the glass, view, sill and moving camera keep their original depth.
+function livingFinish(T,tr,upper,length,H,op,side){
+  const c=document.createElement('canvas');
+  c.width=Math.round(length*96);c.height=Math.round(H*96);
+  const x=c.getContext('2d');if(!x)return;
+  x.scale(c.width/length,c.height/H);
+  const gradient=(a,b,colors)=>{
+    const g=x.createLinearGradient(0,a,0,b);
+    colors.forEach((ink,i)=>g.addColorStop(i/(colors.length-1),ink));
+    return g;
+  };
+  const rect=(ink,u,v,w,h)=>{x.fillStyle=ink;x.fillRect(u,v,w,h)};
+  const disc=(ink,u,v,r)=>{x.fillStyle=ink;x.beginPath();x.arc(u,v,r,0,Math.PI*2);x.fill()};
+  const rail=H-.88;
+  rect(gradient(0,rail,['#c99272','#ffdbad','#e69468']),0,0,length,rail);
+  // Wrap a sunset panorama around the sofa corner.
+  const sun=side>0?1.02:5.98;
+  disc('#fff4bd',sun,.91,.45);
+  for(const [layer,ink] of ['#da7959','#aa5150','#375e66'].entries()){
+    const y=1.12+layer*.23;
+    x.beginPath();x.moveTo(0,rail);
+    for(let i=0;i<=80;i++){
+      const u=i*length/80;
+      x.lineTo(u,y+.13*Math.sin(u*3+layer*2)+.06*Math.cos(u*5));
+    }
+    x.lineTo(length,rail);x.fillStyle=ink;x.fill();
+  }
+  // Date palms in silhouette, with overlapping, tapered leaflets.
+  function palm(u,v,size,lean){
+    x.save();x.translate(u,v);x.scale(size*lean,size);
+    x.fillStyle='#174853';
+    x.fill(new Path2D('M0 0 Q-.24 .43 -.17 1.5 L-.31 1.5 Q-.32 .44 0 0'));
+    for(let i=0;i<8;i++){
+      x.save();x.rotate(-2.48+i*.54);
+      x.scale(.78+.18*Math.cos(i*3),.8);
+      x.fill(new Path2D('M0 0 Q.45 -.35 .8 .17 L.63 .05 L.64 .12 L.48 -.01 L.5 .06 L.33 -.03 L.35 .02 Q.16 -.04 0 0'));
+      x.restore();
+    }
+    x.restore();
+  }
+  palm(.48,.73,.94,1);
+  if(side<0)palm(length-.52,.83,1.08,-1);
+  if(side<0)palm(length-1.18,1.22,.7,1);
+  x.strokeStyle='#803f36';x.lineWidth=.023;x.lineCap='round';
+  for(const [u,v] of [[sun+.23,.44],[sun+.48,.53],[sun+.55,.34]]){
+    x.beginPath();x.moveTo(u-.1,v);x.quadraticCurveTo(u-.04,v,u,v+.05);
+    x.quadraticCurveTo(u+.04,v-.02,u+.11,v-.02);x.stroke();
+  }
+  // Reeded oak below the brass rail. Bake ambient shade into the grooves.
+  rect(gradient(rail,H,['#66392c','#b97648','#865039']),0,rail,length,H-rail);
+  for(let u=0;u<length;u+=.09){
+    rect('#40242799',u,rail,.023,H-rail);
+    rect('#ffd18966',u+.025,rail,.012,H-rail);
+  }
+  for(const u of [0,length,op.s,op.e]){
+    const shade=x.createLinearGradient(u-.32,0,u+.32,0);
+    shade.addColorStop(0,'#401c2200');shade.addColorStop(.5,'#401c2266');shade.addColorStop(1,'#401c2200');
+    rect(shade,u-.32,0,.64,H);
+  }
+  // Let the original shared-wall picture meet plain plaster at the divider.
+  if(side>0){
+    const fade=x.createLinearGradient(length-1.55,0,length-.75,0);
+    fade.addColorStop(0,'#ead6b600');fade.addColorStop(1,'#ead6b6');
+    rect(fade,length-1.55,0,1.55,rail);
+  }else rect('#47253940',0,0,length,H);
+  const map=tr.t(new T.CanvasTexture(c));map.colorSpace=T.SRGBColorSpace;
+  const mat=tr.m(new T.MeshBasicMaterial({map}));
+  function strip(a,b,lo,hi){
+    const geo=tr.g(new T.PlaneGeometry(b-a,hi-lo)),uv=geo.attributes.uv;
+    for(let i=0;i<uv.count;i++){
+      const t=side>0?uv.getX(i):1-uv.getX(i);
+      uv.setXY(i,(a+t*(b-a))/length,(lo+uv.getY(i)*(hi-lo))/H);
+    }
+    const mesh=new T.Mesh(geo,mat);
+    mesh.position.set((a+b)/2,(lo+hi)/2,side*.106);
+    if(side<0)mesh.rotation.y=Math.PI;
+    upper.add(mesh);
+  }
+  strip(0,op.s,.16,H-.06);strip(op.e,length,.16,H-.06);
+  strip(op.s,op.e,.16,op.b);strip(op.s,op.e,op.t,H-.06);
 }
