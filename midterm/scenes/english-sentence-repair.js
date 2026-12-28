@@ -10,12 +10,12 @@ const P=(d,f,s='none',w=3)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-
 const ctx=document.createElement('canvas').getContext('2d');const font='system-ui,sans-serif';
 const board=()=>R(0,0,560,300,'#182d3d','none',0)+R(8,8,544,284,'#2b5266','#60879b',19)+R(22,16,516,270,'#fff7e3','#cbab6d',10)+R(35,24,490,5,'#d5ad60','none',2);
 function rowLayout(words,max=454,size=30){ctx.font='750 '+size+'px '+font;let rows=[],r=[],w=0;for(let [i,t] of words.entries()){let z=ctx.measureText(String(t)).width+10;if(w+z+6>max&&r.length){rows.push(r);r=[];w=0}r.push({i,t,w:z});w+=z+6}if(r.length)rows.push(r);return rows}
-function words(a,x,y,focus=[],accent=false){const rows=rowLayout(a);let out='';rows.slice(0,2).forEach((r,j)=>{let u=x;for(let t of r){let hi=focus.includes(t.i);if(hi)out+=R(u-3,y+j*35-27,t.w+3,34,accent?'#55927e':'#eac77e',accent?'#3d7767':'#ac8048',5);out+=T(u+2,y+j*35,t.t,30,hi&&accent?'#fff7df':'#263a48');u+=t.w+6}});return out}
+function words(a,x,y,focus=[],accent=false){const rows=rowLayout(a);let out='';rows.slice(0,2).forEach((r,j)=>{let u=x;for(let t of r){let hi=focus.includes(t.i);if(hi)out+=R(u-3,y+j*35-27,t.w+3,34,accent?'#2c6255':'#eac77e',accent?'#3d7767':'#ac8048',5);out+=T(u+2,y+j*35,t.t,30,hi&&accent?'#fff7df':'#263a48');u+=t.w+6}});return out}
 function edit(s,on){let o=board()+T(42,55,s.title,30);const practice=s.variant==='practice';o+=R(39,68,482,78,'#efe2c9','#c3aa85',9)+words(s.before,52,100,practice?[]:s.beforeFocus,false);
  if(s.action&&!practice&&!on)o+='<g data-repair-chip="">'+R(148,153,264,38,'#e9c47f','#ad7e41',8)+T(280,180,s.action,29,'#263a48','middle',800)+'</g>';
  else o+=L(280,151,280,185,'#a67a42',4)+P('M268 171H292L280 186Z','#a67a42');
  if(on)o+=R(39,196,482,78,'#dce9d9','#77a18a',9)+words(s.after,52,230,s.afterFocus,true);
- else o+=R(39,196,482,78,'#eee9d5','#bfae8e',9)+T(280,245,'?',40,'#587477','middle',800);
+ else o+=R(39,196,482,78,'#eee9d5','#bfae8e',9)+T(280,245,'?',40,'#365853','middle',800);
  return o}
 function miniIcon(name,x,y){let a='';if(name==='rain'){a=C(-13,-9,13,'#9ab6c4')+C(7,-15,19,'#9ab6c4')+C(27,-7,12,'#9ab6c4')+R(-24,-7,63,14,'#9ab6c4','none',6)+L(-14,14,-21,30,'#6399b5',4)+L(4,14,-3,30,'#6399b5',4)+L(22,14,15,30,'#6399b5',4)}
  else if(name==='bell'){a=P('M-22 14Q-14 5 -14 -7Q-14 -27 0 -29Q14 -27 14 -7Q14 5 22 14Z','#d4a153','#986d46',3)+C(0,20,6,'#a67b49')+P('M-29 -13q-12 10 0 20M29 -13q12 10 0 20','none','#bc8e4f',3)}
@@ -34,7 +34,7 @@ function timeline(s,on){let o=board()+T(42,55,s.title,30);const practice=s.varia
  }
  if(!practice&&!on)o+='<g data-time-cursor=>'+C(90,145,8,'#d8a35e')+'</g>';
  if(on){o+=R(40,210,480,61,'#dbe8d8','#82a68b',8)+words(s.after,52,237,s.afterFocus,true)}
- else o+=R(40,210,480,61,'#eee9d4','#c2b194',8)+T(280,251,'?',36,'#607a78','middle',800);
+ else o+=R(40,210,480,61,'#eee9d4','#c2b194',8)+T(280,251,'?',36,'#365853','middle',800);
  return o}
 const art=(s,on)=>'<g stroke="none">'+(s.kind==='time'?timeline(s,on):edit(s,on))+'</g>';
 const get=L=>L.one('[data-sentence-repair]'),render=(L,s,on)=>get(L).innerHTML=art(s,on);
