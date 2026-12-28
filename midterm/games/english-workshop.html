@@ -509,6 +509,13 @@ $('repairEntry').onclick=()=>{
 };
 $('repairToggle').onclick=()=>{if(n!==0||answered)return;storyMode=false;questMode=false;repairMode=!repairMode;repairGroup=null;begin(level)};
 club.bar({name:'Writer’s Workshop',levels:'#levels',rules:'#rules',tools:'#paperTools',gone:'h1'});
-if(club.part)begin(1);else showPicker();
+// A linked lesson opens in its dedicated practice mode when the exact bank IDs support it.
+if(club.part){
+ const linked=club.pick(DATA.items,[]);
+ if(linked.length&&linked.every(q=>questScenes[q.id]))questMode=true;
+ else if(linked.length&&linked.every(q=>Object.hasOwn(storyTarget,q.id)))storyMode=true;
+ else if(linked.some(q=>repairMeta(q)))repairMode=true;
+ begin(1);
+}else showPicker();
 </script>
 </body></html>
