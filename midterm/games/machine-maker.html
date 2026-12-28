@@ -21,10 +21,10 @@ art+=gears(210,180,28)+gears(286,180,37)+gears(362,180,28)+ln(280,217,280,232);
 if(i===null){art+=chip(150,234,260,'Awaiting a command')}
 else {let output=q.options[i];art+=R(24,230,512,48,ok?'good':'bad')+T(280,262,'Output: '+output,'strong');
 if(mode==='calculate'){let intermediate=g[1];art+=R(141,145,278,70,'chip')+T(280,176,intermediate)+T(280,201,g[2]||'','tiny')}
-else if(mode==='combine'){art+=R(96,145,368,65,'chip')+T(280,174,'5x + 3x → 8x')+T(280,199,'Constant stays 2','tiny')}
-else if(mode==='distribute'){art+=ln(109,138,180,173,'#f9ce80',3)+ln(109,138,390,173,'#f9ce80',3)+chip(102,165,154,'3 × y')+chip(306,165,154,'3 × (−4)')}
+else if(mode==='combine'){let comb=(g.length?g.join(' ')+' → ':'')+q.options[q.answer];art+=R(70,145,420,65,'chip')+T(280,174,comb,'tiny')+T(280,199,'Combine like terms only','tiny')}
+else if(mode==='distribute'){let dist=g.length>=2?(g[0]+' × '+g[1]):input;art+=ln(109,138,180,173,'#f9ce80',3)+ln(109,138,390,173,'#f9ce80',3)+chip(64,165,204,dist)+chip(292,165,204,q.options[q.answer])}
 else if(mode==='match'||mode==='parts'||mode==='classify'){art+=R(112,147,336,60,'chip')+T(280,183,ok?'Matching part':'Check the selected part')}
-else if(mode==='equiv'){art+=R(95,145,370,66,'chip')+T(280,184,'2x + 10 = 2x + 10')}}
+else if(mode==='equiv'){let eqText=g.length>=2?(g[0]+' = '+g[1]):input;art+=R(70,145,420,66,'chip')+T(280,184,eqText,'tiny')}}
 return frame('Machine maker • algebra works',art);
 }
 function begin(t){level=t;n=0;score=0;marks=[];round=club.pick(D.items,D.items.filter(x=>x.tier===t));if(!round.length)round=D.items;$('summary').hidden=true;$('play').hidden=false;show()}

@@ -42,10 +42,10 @@
         "image": ""
       },
       "at": "neutral",
-      "ask": "Which description might fit “Detail 1”?",
+      "ask": "Which detail best fits “Building a Green Town”?",
       "choices": {
-        "g0": "Plants need light",
-        "g1": "Plants need water"
+        "g0": "Used renewable energy",
+        "g1": "Cleared the town forest"
       },
       "free": true,
       "next": "Show me"

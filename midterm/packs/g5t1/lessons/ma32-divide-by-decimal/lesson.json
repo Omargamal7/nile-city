@@ -11,7 +11,7 @@
   {"name": "go1", "scene": "trays", "set": {"n": 6, "per": 2, "mode": "share", "look": "balls", "second": {"n": 60, "per": 20}}, "do": "twice", "say": "Ten times more balls and ten times more children. Everyone still gets the same."},
   {"name": "go2", "scene": "sum-lines", "set": {"lines": ["1.5 ÷ 0.04", "15 ÷ 0.4", "150 ÷ 4 = 37.5"]}, "do": "reveal", "say": "Go on until the number you divide by is whole. Do the same to both."},
   {"name": "go3", "scene": "sum-lines", "set": {"lines": ["77.43 ÷ 0.3", "7.743 ÷ 3", "774.3 ÷ 3 = 258.1"], "wrong": [1]}, "do": "reveal", "say": "Both points must go the same way.", "next": "Use it"},
-  {"name": "use", "set": {"whole": "9.6", "piece": "0.4", "times": 10, "fits": 24}, "at": "empty", "ask": "9.6 ÷ 0.4 = ?", "choices": {"r": "24", "l": "2.4", "h": "240"}, "look": "three", "right": "r", "wrong": "Times ten on both sides, so 264 divided by 22. The answer is the same, twelve.", "then": {"do": "grow", "say": "96 ÷ 4 = 24"}},
+  {"name": "use", "set": {"whole": "9.6", "piece": "0.4", "times": 10, "fits": 24}, "at": "empty", "ask": "9.6 ÷ 0.4 = ?", "choices": {"r": "24", "l": "2.4", "h": "240"}, "look": "three", "right": "r", "wrong": "Times ten on both sides, so 96 divided by 4. The answer is the same, twenty-four.", "then": {"do": "grow", "say": "96 ÷ 4 = 24"}},
   {"name": "fresh", "scene": "sum-lines", "set": {"lines": ["7.2 ÷ 0.03", "720 ÷ 3 = 240"]}, "at": "first", "ask": "7.2 ÷ 0.03 = ?", "choices": {"rf": "240", "lf": "24", "sf": "2.4"}, "look": "three", "right": "rf", "wrong": "Go on until the number you divide by is whole. Do the same to both.", "then": {"do": "reveal", "say": "720 ÷ 3 = 240"}}
  ],
  "later": {

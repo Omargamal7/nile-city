@@ -34,10 +34,10 @@
  function meet(s,k){
   let [a,b]=s.values,L=lcm(a,b),out=panel('COMMON DENOMINATOR')+T(280,82,a+'   |   '+b,26,gold);
   let w=445,X=80;
-  for(let row=0;row<2;row++){let q=row?b:a,y=120+row*75,c=row?pink:blue,n=L/q;
-   out+=T(47,y+8,q,20,c)+strip(X,y-12,w,36,q,0,c);
-   if(k>=1)out+=strip(X,y+26,w,22,L,0,c);
-   if(k>=2)out+=T(280,y+19,q+' × '+n+' = '+L,18,c);
+  for(let row=0;row<2;row++){let q=row?b:a,y=124+row*80,c=row?pink:blue,n=L/q;
+   out+=T(47,y+10,q,20,c)+strip(X,y-8,w,32,q,0,c);
+   if(k>=1)out+=strip(X,y+28,w,22,L,0,c);
+   if(k>=2)out+=T(280,y-14,q+' × '+n+' = '+L,16,c);
   }
   if(k===3)out+=T(280,282,'LCM = '+L,25,mint);
   return out;

@@ -52,7 +52,7 @@
         "variant": ""
       },
       "do": "first",
-      "say": "Sort the data before finding the median: take the middle value, or average the middle two if there is an even number of values. For the five-number summary: minimum, lower quartile Q1 (median of lower half), median Q2, upper quartile Q3 (median of upper half), maximum. For an odd number of observations, exclude the overall median from each half. In this example with 17 data points, Q1=2.5, Q2=5, Q3=7.5. The box extends from Q1 to Q3, the middle line marks Q2, and the whiskers reach the minimum and maximum."
+      "say": "Sort the data before finding the median: take the middle value, or average the middle two if there is an even number of values. For the five-number summary: minimum, lower quartile Q1 (median of lower half), median Q2, upper quartile Q3 (median of upper half), maximum. For an odd number of observations, exclude the overall median from each half. In this example with 8 data points (2, 4, 6, 8, 10, 12, 14, 16), Min=2, Q1=5, Q2=9, Q3=13, and Max=16. The box extends from Q1 to Q3, the middle line marks Q2, and the whiskers reach the minimum and maximum."
     },
     {
       "name": "show2",

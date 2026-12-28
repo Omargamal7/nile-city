@@ -367,17 +367,17 @@
         "kind": "edit",
         "title": "Question tag",
         "before": [
-          "She",
-          "likes",
-          "apples,",
+          "He",
+          "plays",
+          "football,",
           "___"
         ],
         "after": [
-          "She",
-          "likes",
-          "apples,",
+          "He",
+          "plays",
+          "football,",
           "doesn’t",
-          "she?"
+          "he?"
         ],
         "beforeFocus": [],
         "afterFocus": [
@@ -388,17 +388,17 @@
         "variant": "practice"
       },
       "at": "neutral",
-      "ask": "She likes apples, ___  — Choose the question tag.",
+      "ask": "He plays football, ___  — Choose the question tag.",
       "choices": {
-        "o0": "doesn’t she?",
-        "o1": "does she?",
-        "o2": "isn’t she?"
+        "o0": "doesn’t he?",
+        "o1": "does he?",
+        "o2": "isn’t he?"
       },
       "right": "o0",
-      "wrong": "Positive present simple with she takes negative doesn’t she.",
+      "wrong": "Positive present simple with he takes negative doesn’t he.",
       "then": {
         "do": "show",
-        "say": "Positive present simple with she takes negative doesn’t she."
+        "say": "Positive present simple with he takes negative doesn’t he."
       }
     },
     {
