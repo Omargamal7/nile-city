@@ -10,7 +10,9 @@ with sync_playwright() as pw:
   p.set_content(page_source(grade,bank))
   def open_link(repair):
    p.evaluate('(id)=>go({items:[id],label:"Single repair",after:"Back to lesson"})',qid);fr=p.frames[-1];fr.locator('#repairToggle').wait_for()
-   if repair:tap(fr.locator('#repairToggle'))
+   assert fr.evaluate('repairMode')
+   if not repair:tap(fr.locator('#repairToggle'))
+   assert fr.evaluate('repairMode')==repair
    return fr
   def answer_one(repair,wrong,key=False):
    fr=open_link(repair)

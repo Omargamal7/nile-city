@@ -49,9 +49,18 @@ def answer_question(f,item,wrong=False):
   visual.check(f,where+' clue→answer')
   native_tap(f,'club.probe.right[0]')
  else:
-  native_tap(f,'club.probe.wrong[0]' if wrong else 'club.probe.right[0]')
-  until(f,'club.probe.said || !!club.probe.right?.length')
-  if not f.evaluate('club.probe.said'):native_tap(f,'club.probe.right[0]')
+  # Illustrated and repair routes require 2+ genuine taps; repair inspection
+  # targets have no wrong choice. Exercise errors when the first scored choice exists.
+  tried_wrong=False
+  for step in range(12):
+   if f.evaluate('!!club.probe.said'):break
+   until(f,'!!club.probe.right?.length')
+   check_taps(f,item+' stage '+str(step))
+   visual.check(f,where+' stage '+str(step))
+   may_miss=wrong and not tried_wrong and f.evaluate('!!club.probe.wrong?.length')
+   native_tap(f,'club.probe.wrong[0]' if may_miss else 'club.probe.right[0]')
+   tried_wrong=tried_wrong or may_miss
+  else:raise AssertionError((item,'practice did not finish'))
  until(f,'club.probe.said && !!club.probe.next || !!club.probe.over')
  visual.check(f,where+' feedback')
  if f.evaluate('!!club.probe.next'):native_tap(f,'club.probe.next')
@@ -125,6 +134,9 @@ with sync_playwright() as pw:
      p.locator('.pkMenu button').nth(j).click();f=frame(p)
      until(f,'!!club.probe.id')
      assert f.evaluate('club.part.items')==want,k
+     if g['game']=='english-workshop':
+      expected=f.evaluate("round.every(q=>questScenes[q.id])?'quest':round.every(q=>Object.hasOwn(storyTarget,q.id))?'story':round.some(repairMeta)?'repair':'quiz'")
+      assert f.evaluate("questMode?'quest':storyMode?'story':repairMode?'repair':'quiz'")==expected,(k,expected)
      check_taps(f,k);play_questions(f,want,wrong=wrong)
      f.locator('.cbSchool').click()
      until(p,'lessonData('+json.dumps(k)+').at==="menu"')

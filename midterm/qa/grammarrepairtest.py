@@ -104,7 +104,7 @@ with sync_playwright() as pw:
    # Linked lesson retains normal concept-only items rather than silently dropping them.
    if grade=='g6t1':want=[q for q in bank['items'] if q['id'].startswith('g6t1-en-p1-e605-')]
    else:want=[q for q in bank['items'] if q['id'].startswith('g5t1-en-p1-e557-')]
-   p.evaluate('(ids)=>go({items:ids,label:"Linked lesson",after:"Back to lesson"})',[q['id'] for q in want]);fr=p.frames[-1];fr.locator('#repairToggle').wait_for();tap(fr.locator('#repairToggle'))
+   p.evaluate('(ids)=>go({items:ids,label:"Linked lesson",after:"Back to lesson"})',[q['id'] for q in want]);fr=p.frames[-1];fr.locator('#repairToggle').wait_for();assert fr.evaluate('repairMode')
    assert fr.evaluate('round.map(x=>x.id)')==[q['id'] for q in want]
    for j,q in enumerate(want):
     if q.get('visual',{}).get('repair'):play_repair(fr,p,q,j%2==1,f'{grade} {size} linked {q["id"]}')

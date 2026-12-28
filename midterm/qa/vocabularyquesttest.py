@@ -59,12 +59,13 @@ with sync_playwright() as pw:
   f.locator('#questEntry').tap();f.locator('#questSelect button').nth(i).tap()
   run(f,g[i*5:(i+1)*5],True,prefix=f'group{i+1}')
  p.evaluate('go({items:'+js([q['id'] for q in g[:3]])+',label:"Vocabulary"})');f=frame()
- assert f.locator('#questToggle').is_visible();f.locator('#questToggle').tap()
+ assert f.locator('#questToggle').is_visible();assert f.locator('#questPhotoGrid').is_visible()
  run(f,g[:3],False,prefix='lesson')
  f.locator('.cbSchool').tap();p.wait_for_timeout(100);assert ['school'] in p.evaluate('log')
  # Existing workshop route still available: exact same bank namespace and IDs.
  p.evaluate('go({items:'+js([g[0]['id']])+',label:"Vocabulary"})');f=frame()
- assert f.locator('#questToggle').is_visible() and not f.locator('#questPhotoGrid').is_visible()
+ assert f.locator('#questToggle').is_visible() and f.locator('#questPhotoGrid').is_visible()
+ f.locator('#questToggle').tap();assert not f.locator('#questPhotoGrid').is_visible()
  assert f.locator('#choices button').count()==3
  f.wait_for_timeout(1250);tap_probe(f);f.wait_for_function('club.probe.said')
  assert [x for x in p.evaluate('log') if x[0]=='answer']==[['answer',g[0]['id'],True]]
@@ -72,7 +73,7 @@ with sync_playwright() as pw:
  key='english-workshop/'+g[0]['id'];p.wait_for_timeout(100)
  assert p.evaluate('(k)=>!!store.house.q[k].right',key)
  balance=p.evaluate('clubBank.coins')
- p.evaluate('go({items:'+js([g[0]['id']])+',label:"Vocabulary"})');f=frame();f.locator('#questToggle').tap()
+ p.evaluate('go({items:'+js([g[0]['id']])+',label:"Vocabulary"})');f=frame();assert f.locator('#questPhotoGrid').is_visible()
  f.wait_for_timeout(1250);tap_probe(f);tap_probe(f);f.wait_for_function('club.probe.said');p.wait_for_timeout(100)
  assert p.evaluate('clubBank.coins')==balance
  assert p.evaluate('(k)=>Object.keys(store.house.q).filter(x=>x.endsWith(k)).length',g[0]['id'])==1
