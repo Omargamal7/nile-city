@@ -118,6 +118,10 @@ jobs:
           ENGLISH_GRADE: '5'
           NILE_VISUAL_REPORT: qa-reports/english-g5-visual.json
         run: python3 -u midterm/qa/englishtest.py
+      - name: Test Essay Architect touch and reward integrity
+        if: matrix.suite == 'english6'
+        timeout-minutes: 5
+        run: SIZE=0 python3 -u midterm/qa/essayarchitecttest.py
       - name: Test Grade 6 A-Level English papers and practice
         if: matrix.suite == 'english6'
         timeout-minutes: 55

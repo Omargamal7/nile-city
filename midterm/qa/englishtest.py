@@ -135,8 +135,8 @@ with sync_playwright() as pw:
      until(f,'!!club.probe.id')
      assert f.evaluate('club.part.items')==want,k
      if g['game']=='english-workshop':
-      expected=f.evaluate("round.every(q=>questScenes[q.id])?'quest':round.every(q=>Object.hasOwn(storyTarget,q.id))?'story':round.some(repairMeta)?'repair':'quiz'")
-      assert f.evaluate("questMode?'quest':storyMode?'story':repairMode?'repair':'quiz'")==expected,(k,expected)
+      expected=f.evaluate("round.every(q=>questScenes[q.id])?'quest':round.every(q=>Object.hasOwn(storyTarget,q.id))?'story':round.some(repairMeta)?'repair':round.some(essayMeta)?'essay':'quiz'")
+      assert f.evaluate("questMode?'quest':storyMode?'story':repairMode?'repair':essayMode?'essay':'quiz'")==expected,(k,expected)
      check_taps(f,k);play_questions(f,want,wrong=wrong)
      f.locator('.cbSchool').click()
      until(p,'lessonData('+json.dumps(k)+').at==="menu"')

@@ -1,0 +1,165 @@
+{
+  "status": "local_prototype",
+  "base": "PR214 7ae0fe23199f01b987f4a47bafba17bf1db07741; bank main f60ea4eb7ba6268990611f7dfbd719978e48d11d",
+  "grade": 6,
+  "paper": 1,
+  "canonical_game": "english-workshop",
+  "linked_lessons": [
+    "E613",
+    "E614",
+    "E615"
+  ],
+  "linked_unit_questions": 15,
+  "staged_questions": 8,
+  "items": [
+    {
+      "id": "g6t1-en-p1-e613-2",
+      "lesson": "E613",
+      "paper": 1,
+      "placement": {
+        "board": "outline",
+        "target": "intro",
+        "why": "The opening introduces the topic and states the neutral thesis.",
+        "topic": "Essay structure"
+      },
+      "sourceLabel": "Writing Booklet, first term · p. 26, PDF page 28 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book"
+    },
+    {
+      "id": "g6t1-en-p1-e614-2",
+      "lesson": "E614",
+      "paper": 1,
+      "placement": {
+        "board": "outline",
+        "target": "closing",
+        "why": "The invitation to the reader belongs in the closing, after both sides have been presented.",
+        "topic": "Online exams"
+      },
+      "sourceLabel": "Writing Booklet, first term · p. 32, PDF page 34 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book"
+    },
+    {
+      "id": "g6t1-en-p1-e614-3",
+      "lesson": "E614",
+      "paper": 1,
+      "placement": {
+        "board": "outline",
+        "target": "cons",
+        "why": "The transition signals the change from advantages to disadvantages in Body 2.",
+        "topic": "Essay structure"
+      },
+      "sourceLabel": "Writing Booklet, first term · p. 29, PDF page 31 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book"
+    },
+    {
+      "id": "g6t1-en-p1-e614-4",
+      "lesson": "E614",
+      "paper": 1,
+      "placement": {
+        "board": "body",
+        "target": "elaboration",
+        "why": "Elaboration explains the reason before the example makes it concrete.",
+        "topic": "Body paragraph structure"
+      },
+      "sourceLabel": "Writing Booklet, first term · p. 31, PDF page 33 [B06-grade-6-writing-booklet-first-term-2026-2027.pdf] · Begoodboy Grade 6 A-Level Study Hub, mid-year-explained.html",
+      "answerBasis": "book"
+    },
+    {
+      "id": "g6t1-en-p1-e613-extra5",
+      "lesson": "E613",
+      "paper": 1,
+      "placement": {
+        "board": "outline",
+        "target": "intro",
+        "why": "A neutral thesis introduces the two sides in the introduction; it does not argue for either side.",
+        "topic": "Online exams"
+      },
+      "sourceLabel": "Begoodboy B06-grade-6-writing-booklet-first-term-2026-2027.pdf, p.26–28 / PDF 28–30 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived"
+    },
+    {
+      "id": "g6t1-en-p1-e614-extra5",
+      "lesson": "E614",
+      "paper": 1,
+      "placement": {
+        "board": "body",
+        "target": "example",
+        "why": "An example follows the reason and its elaboration, before the closing sentence.",
+        "topic": "Online exams"
+      },
+      "sourceLabel": "Begoodboy B06-grade-6-writing-booklet-first-term-2026-2027.pdf, p.27 / PDF 29 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived"
+    },
+    {
+      "id": "g6t1-en-p1-e614-extra6",
+      "lesson": "E614",
+      "paper": 1,
+      "placement": {
+        "board": "body",
+        "target": "example",
+        "why": "An ill student taking an exam from home is a concrete example supporting the accessibility reason.",
+        "topic": "Online exams"
+      },
+      "sourceLabel": "Begoodboy B06-grade-6-writing-booklet-first-term-2026-2027.pdf, p.31 / PDF 33 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived"
+    },
+    {
+      "id": "g6t1-en-p1-e615-extra4",
+      "lesson": "E615",
+      "paper": 1,
+      "placement": {
+        "board": "outline",
+        "target": "closing",
+        "why": "A neutral call to action invites the reader to decide after considering both sides.",
+        "topic": "Sports during the school year"
+      },
+      "sourceLabel": "Begoodboy W11-grade-6-argumentative-writing-sports.pdf, class essay model p.1 · original derived exercise (not a school-answer transcript)",
+      "answerBasis": "derived"
+    }
+  ],
+  "next": "Apply after PR214 merges, independent review, full release CI and owner approval",
+  "verification": {
+    "status": "local_pass",
+    "viewports": [
+      [
+        360,
+        640
+      ],
+      [
+        390,
+        664
+      ],
+      [
+        800,
+        1280
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "all_sizes_passed": true,
+    "linked_questions_per_size": 15,
+    "standalone_questions_per_size": 8,
+    "source_equality": true,
+    "reward_first": 100,
+    "same_day_classic_replay_additional_award": 0,
+    "paper1_only": true,
+    "grade5_excluded": true,
+    "network_requests": 0,
+    "page_errors": 0,
+    "full_release_ci": false,
+    "independent_review": false,
+    "review_fix_all_sizes_passed": true,
+    "explicit_wrong_first_corrected_placement_cases": 42,
+    "critical_all_wrong_alternatives_at_360": [
+      "g6t1-en-p1-e614-2",
+      "g6t1-en-p1-e613-extra5"
+    ]
+  },
+  "review_correction": "If the first answer is incorrect, display the original wrong selection for comparison only and carry the exact corrected source card to the intended placement. Correct placement never overrides the wrong first-answer score."
+}

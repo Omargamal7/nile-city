@@ -1361,7 +1361,13 @@
       "lesson": "E613",
       "visual": {
         "mode": "argument",
-        "context": "What two things are in the introduction?"
+        "context": "What two things are in the introduction?",
+        "essayBuild": {
+          "board": "outline",
+          "target": "intro",
+          "why": "The opening introduces the topic and states the neutral thesis.",
+          "topic": "Essay structure"
+        }
       }
     },
     {
@@ -1447,7 +1453,13 @@
       "lesson": "E614",
       "visual": {
         "mode": "argument",
-        "context": "Which sentence is a call for action?"
+        "context": "Which sentence is a call for action?",
+        "essayBuild": {
+          "board": "outline",
+          "target": "closing",
+          "why": "The invitation to the reader belongs in the closing, after both sides have been presented.",
+          "topic": "Online exams"
+        }
       }
     },
     {
@@ -1469,7 +1481,13 @@
       "lesson": "E614",
       "visual": {
         "mode": "argument",
-        "context": "Which transition is used to present the cons?"
+        "context": "Which transition is used to present the cons?",
+        "essayBuild": {
+          "board": "outline",
+          "target": "cons",
+          "why": "The transition signals the change from advantages to disadvantages in Body 2.",
+          "topic": "Essay structure"
+        }
       }
     },
     {
@@ -1491,7 +1509,13 @@
       "lesson": "E614",
       "visual": {
         "mode": "argument",
-        "context": "In a body paragraph, what comes right after the reason?"
+        "context": "In a body paragraph, what comes right after the reason?",
+        "essayBuild": {
+          "board": "body",
+          "target": "elaboration",
+          "why": "Elaboration explains the reason before the example makes it concrete.",
+          "topic": "Body paragraph structure"
+        }
       }
     },
     {
@@ -1887,7 +1911,13 @@
       "lesson": "E613",
       "visual": {
         "mode": "argument",
-        "context": "Your topic is online exams. The introduction has explained that these are now common."
+        "context": "Your topic is online exams. The introduction has explained that these are now common.",
+        "essayBuild": {
+          "board": "outline",
+          "target": "intro",
+          "why": "A neutral thesis introduces the two sides in the introduction; it does not argue for either side.",
+          "topic": "Online exams"
+        }
       }
     },
     {
@@ -1909,7 +1939,13 @@
       "lesson": "E614",
       "visual": {
         "mode": "sequence",
-        "context": "Reason: online exams can be convenient. Elaboration: students need not travel to an exam hall."
+        "context": "Reason: online exams can be convenient. Elaboration: students need not travel to an exam hall.",
+        "essayBuild": {
+          "board": "body",
+          "target": "example",
+          "why": "An example follows the reason and its elaboration, before the closing sentence.",
+          "topic": "Online exams"
+        }
       }
     },
     {
@@ -1931,7 +1967,13 @@
       "lesson": "E614",
       "visual": {
         "mode": "argument",
-        "context": "A reason and elaboration are already written: online exams are accessible from different locations."
+        "context": "A reason and elaboration are already written: online exams are accessible from different locations.",
+        "essayBuild": {
+          "board": "body",
+          "target": "example",
+          "why": "An ill student taking an exam from home is a concrete example supporting the accessibility reason.",
+          "topic": "Online exams"
+        }
       }
     },
     {
@@ -1953,7 +1995,13 @@
       "lesson": "E615",
       "visual": {
         "mode": "argument",
-        "context": "Your balanced essay has considered the benefits and drawbacks of sports during the school year."
+        "context": "Your balanced essay has considered the benefits and drawbacks of sports during the school year.",
+        "essayBuild": {
+          "board": "outline",
+          "target": "closing",
+          "why": "A neutral call to action invites the reader to decide after considering both sides.",
+          "topic": "Sports during the school year"
+        }
       }
     },
     {

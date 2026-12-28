@@ -18,13 +18,13 @@ with sync_playwright() as pw:
      ids=game['items'][:8];assert ids
      p.evaluate('(ids)=>go({items:ids,label:"Linked practice"})',ids);fr=p.frames[-1];fr.wait_for_function('(ids)=>typeof club!=="undefined"&&club.part?.items?.join(",")===ids.join(",")&&!!club.probe.id',arg=ids,timeout=10000)
      assert fr.evaluate('round.map(q=>q.id)')==ids,(lesson,ids)
-     expect=fr.evaluate("round.every(q=>questScenes[q.id])?'quest':round.every(q=>Object.hasOwn(storyTarget,q.id))?'story':round.some(repairMeta)?'repair':'quiz'")
-     assert fr.evaluate("questMode?'quest':storyMode?'story':repairMode?'repair':'quiz'")==expect,(lesson,expect)
+     expect=fr.evaluate("round.every(q=>questScenes[q.id])?'quest':round.every(q=>Object.hasOwn(storyTarget,q.id))?'story':round.some(repairMeta)?'repair':round.some(essayMeta)?'essay':'quiz'")
+     assert fr.evaluate("questMode?'quest':storyMode?'story':repairMode?'repair':essayMode?'essay':'quiz'")==expect,(lesson,expect)
      modes[expect]+=1;print(lesson.parent.name,expect,flush=True)
      if expect!='quiz':
-      switch=fr.locator({'quest':'#questToggle','story':'#storyToggle','repair':'#repairToggle'}[expect]);assert switch.is_visible()
-      switch.tap();assert fr.evaluate('!questMode&&!storyMode&&!repairMode')
-      switch.tap();assert fr.evaluate("questMode||storyMode||repairMode")
+      switch=fr.locator({'quest':'#questToggle','story':'#storyToggle','repair':'#repairToggle','essay':'#essayToggle'}[expect]);assert switch.is_visible()
+      switch.tap();assert fr.evaluate('!questMode&&!storyMode&&!repairMode&&!essayMode')
+      switch.tap();assert fr.evaluate("questMode||storyMode||repairMode||essayMode")
      for n,id in enumerate(ids):
       fr.wait_for_function('(id)=>club.probe.id===id',arg=id)
       miss=n%2==1;missed=False
