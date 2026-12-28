@@ -193,11 +193,21 @@
       // Low surrounds beyond the walkable boundary maintain honest collision.
       for(const xx of [z.xMin-.055,z.xMax+.055])addMesh(THREE,root,tr.g(new THREE.BoxGeometry(.105,.15,d+.14)),masonry,xx,.075,cz,0,0,0,sh,sh);
       addMesh(THREE,root,tr.g(new THREE.BoxGeometry(w+.20,.15,.105)),masonry,cx,.075,z.zMax+.055,0,0,0,sh,sh);
-      // Trim a narrow hedge behind the property as a green silhouette, leaving the view open.
+      // A continuous low, layered hedge outside the walkable boundary.
+      // Smooth low-poly lobes replace detached "green beads"; no item IDs,
+      // collision surfaces, tall occluders, or plantable slots are introduced.
       const hedges=new THREE.Group();root.add(hedges);
-      for(let i=0;i<10;i++){
-        const g=tr.g(new THREE.SphereGeometry(.28,8,5));g.scale(1.35,1.0+(i%3)*.10,.54);
-        addMesh(THREE,hedges,g,i%2?leaf:leafLight,z.xMin+.50+i*(w-1)/9,.23,z.zMax+.125,0,0,0,false,false);
+      const deep=mkMat(THREE,tr,0x365f38,.96);
+      const count=Math.max(4,Math.ceil(w/.80)),step=w/count;
+      for(let i=0;i<count;i++){
+        const xx=z.xMin+(i+.5)*step, h=.24+(i%5)*.013;
+        const canopy=tr.g(new THREE.SphereGeometry(1,6,4));canopy.scale(step*.60,h,.145);
+        // Every lobe's minimum z is outside zMax, preserving the full garden.
+        addMesh(THREE,hedges,canopy,i%3===0?leaf:deep,xx,h*.78,z.zMax+.16,0,0,0,false,false);
+        if(i%3===0){
+          const crown=tr.g(new THREE.SphereGeometry(1,5,3));crown.scale(step*.41,.13,.095);
+          addMesh(THREE,hedges,crown,leafLight,xx+.03,h*1.46,z.zMax+.17,0,0,0,false,false);
+        }
       }
     }
     // Coordinator: local scenic glazing backing behind the true recessed opening, not a wall decal.

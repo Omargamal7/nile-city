@@ -118,22 +118,59 @@ function homeZoneSurface(T,tr,z,walls=[]) {
   if(garden){
     // A real playable lawn with earthy planting beds and generous open leisure area.
     // The visual borders are only floor surfaces; children can freely place rewards anywhere in the zone.
-    const grass=x.createLinearGradient(0,0,W,H);grass.addColorStop(0,'#8ca468');grass.addColorStop(.5,'#76955d');grass.addColorStop(1,'#698850');
+    // One baked garden surface: broad turf variation, hand-cut stone pavers,
+    // and genuine-looking soil furrows stay visible even at the overview scale.
+    const grass=x.createLinearGradient(0,0,W,H);grass.addColorStop(0,'#8fa86b');grass.addColorStop(.63,'#78985c');grass.addColorStop(1,'#678c50');
     x.fillStyle=grass;x.fillRect(0,0,W,H);
-    for(let i=0;i<2300;i++){const px=u()*W,py=u()*H; x.strokeStyle=i%3?'rgba(47,91,47,.12)':'rgba(240,235,170,.16)';x.lineWidth=.6;x.beginPath();x.moveTo(px,py);x.lineTo(px+(u()-.5)*3,py-1-u()*3);x.stroke()}
-    // Continuous curved stepping-stone path from the house to the garden, not a wall.
-    const path=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#c7b397');g.addColorStop(1,'#a99170');return g};
+    for(let i=0;i<16;i++){
+      const px=(i+.5)*W/16, g=x.createLinearGradient(px-W/32,0,px+W/32,0);
+      g.addColorStop(0,'rgba(213,226,154,0)');g.addColorStop(.5,i%2?'rgba(229,232,173,.125)':'rgba(44,77,39,.095)');g.addColorStop(1,'rgba(213,226,154,0)');
+      x.fillStyle=g;x.fillRect(px-W/32,0,W/16,H);
+    }
+    for(let i=0;i<2700;i++){const px=u()*W,py=u()*H; x.strokeStyle=i%3?'rgba(42,83,42,.19)':'rgba(246,241,181,.22)';x.lineWidth=.8;x.beginPath();x.moveTo(px,py);x.lineTo(px+(u()-.5)*3,py-1-u()*4);x.stroke()}
+    // Edge contact shading suggests the low stone surround and hedge without
+    // adding raycast geometry, fake rewards or obstacles in the playable lawn.
+    for(const [x0,y0,x1,y1,left,top,ww,hh] of [[0,0,0,18,0,0,W,18],[0,H,0,H-30,0,H-30,W,30],[0,0,14,0,0,0,14,H],[W,0,W-14,0,W-14,0,14,H]]){
+      const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(38,59,30,.24)');g.addColorStop(1,'rgba(38,59,30,0)');x.fillStyle=g;x.fillRect(left,top,ww,hh);
+    }
+    // Weathered limestone, individual shapes, subtly raised by baked occlusion.
     const stones=[[-.15,.38],[.10,1.03],[.12,1.68],[-.14,2.33],[-.08,2.98],[.10,3.63]];
-    for(const [dx,dz] of stones){const a=(w*.5+dx-.47)*sc,b=(dz-.22)*sy,tw=.94*sc,th=.44*sy;x.fillStyle='rgba(46,67,33,.23)';x.fillRect(a+2,b+3,tw,th);x.fillStyle=path(a,b,a+tw,b+th);x.beginPath();x.roundRect(a,b,tw,th,8);x.fill();x.strokeStyle='rgba(245,228,185,.5)';x.stroke()}
-    // Left planting strip and right sun terrace leave the central path open.
+    for(let i=0;i<stones.length;i++){
+      const [dx,dz]=stones[i], a=(w*.5+dx)*sc,b=dz*sy,tw=.94*sc,th=.44*sy;
+      x.save();x.translate(a,b);x.rotate((i%3-1)*.08);
+      x.fillStyle='rgba(39,64,34,.29)';x.beginPath();x.roundRect(-tw/2+1,-th/2+3,tw+2,th+2,8);x.fill();
+      const g=x.createLinearGradient(-tw/2,-th/2,tw/2,th/2);g.addColorStop(0,i%2?'#dfcfaa':'#d2c09c');g.addColorStop(1,'#a89472');x.fillStyle=g;
+      x.beginPath();x.roundRect(-tw/2,-th/2,tw,th,7+i%3);x.fill();
+      x.save();x.clip();for(let j=0;j<24;j++){x.fillStyle=j%2?'rgba(115,94,68,.18)':'rgba(255,242,210,.23)';x.fillRect(-tw/2+u()*tw,-th/2+u()*th,1+u()*4,.6+u()*1.5)}x.restore();
+      x.strokeStyle='rgba(246,231,193,.62)';x.lineWidth=1.4;x.beginPath();x.moveTo(-tw/2+8,-th/2+1);x.lineTo(tw/2-8,-th/2+1);x.stroke();x.restore();
+    }
+    // The left soil surface exactly matches the existing legal planting zone.
+    // Furrows are only a texture; purchased flowers remain the sole live crops.
     const bedX=.40*sc,bedY=.45*sy,bedW=2.55*sc,bedH=(d-.90)*sy;
-    x.fillStyle='rgba(37,70,32,.24)';x.fillRect(bedX-2,bedY-1,bedW+6,bedH+5);
-    x.fillStyle='#c0a27b';x.beginPath();x.roundRect(bedX,bedY,bedW,bedH,12);x.fill();
-    x.fillStyle='#76553a';x.beginPath();x.roundRect(bedX+4,bedY+4,bedW-8,bedH-8,8);x.fill();
-    for(let i=0;i<210;i++){x.fillStyle=i%2?'rgba(182,144,92,.16)':'rgba(40,31,18,.14)';x.fillRect(bedX+7+u()*(bedW-14),bedY+7+u()*(bedH-14),1+u()*4,1+u()*2)}
-    const px=(w-4.65)*sc,py=.40*sy,pw=4.22*sc,ph=(d-.8)*sy; x.fillStyle='#b09d7b';x.fillRect(px-3,py-3,pw+6,ph+6);
-    const nn=6,mm=5;for(let j=0;j<mm;j++)for(let i=0;i<nn;i++)drawTile(px+i*pw/nn,py+j*ph/mm,pw/nn,ph/mm,[216,203,169]);
-    x.strokeStyle='#9e7453';x.lineWidth=2;x.strokeRect(px+4,py+4,pw-8,ph-8);
+    x.fillStyle='rgba(37,70,32,.25)';x.beginPath();x.roundRect(bedX-2,bedY+1,bedW+6,bedH+5,12);x.fill();
+    const edging=x.createLinearGradient(bedX,bedY,bedX+bedW,bedY+bedH);
+    edging.addColorStop(0,'#dfc6a1');edging.addColorStop(1,'#b09a75');x.fillStyle=edging;x.beginPath();x.roundRect(bedX,bedY,bedW,bedH,11);x.fill();
+    x.strokeStyle='rgba(110,79,44,.34)';x.lineWidth=1.25;
+    for(let i=1;i<8;i++){const t=bedX+i*bedW/8;x.beginPath();x.moveTo(t,bedY+.5);x.lineTo(t,bedY+5.5);x.moveTo(t,bedY+bedH-5.5);x.lineTo(t,bedY+bedH-.5);x.stroke()}
+    for(let i=1;i<9;i++){const t=bedY+i*bedH/9;x.beginPath();x.moveTo(bedX+.5,t);x.lineTo(bedX+5.5,t);x.moveTo(bedX+bedW-5.5,t);x.lineTo(bedX+bedW-.5,t);x.stroke()}
+    const bx=bedX+5,by=bedY+5,bw=bedW-10,bh=bedH-10;
+    x.save();x.beginPath();x.roundRect(bx,by,bw,bh,7);x.clip();
+    x.fillStyle='#77543a';x.fillRect(bx,by,bw,bh);
+    for(let i=0;i<5;i++){
+      const fx=bx+i*bw/5,fw=bw/5,g=x.createLinearGradient(fx,0,fx+fw,0);
+      g.addColorStop(0,'#5f422e');g.addColorStop(.24,'#876043');g.addColorStop(.44,'#a37b53');g.addColorStop(.70,'#896044');g.addColorStop(1,'#654832');
+      x.fillStyle=g;x.fillRect(fx,by+4,fw,bh-8);
+    }
+    for(let i=0;i<650;i++){const xx=bx+u()*bw,yy=by+u()*bh;x.fillStyle=i%2?'rgba(198,159,104,.20)':'rgba(40,27,18,.20)';x.beginPath();x.ellipse(xx,yy,.6+u()*2.1,.4+u()*1.1,u()*.7,0,Math.PI*2);x.fill()}
+    const shade=x.createLinearGradient(0,by,0,by+bh);shade.addColorStop(0,'rgba(56,35,21,.27)');shade.addColorStop(.12,'rgba(56,35,21,0)');shade.addColorStop(.89,'rgba(56,35,21,0)');shade.addColorStop(1,'rgba(56,35,21,.28)');x.fillStyle=shade;x.fillRect(bx,by,bw,bh);x.restore();
+    // Warm running-bond sandstone terrace with an inlaid terracotta rim.
+    const px=(w-4.65)*sc,py=.40*sy,pw=4.22*sc,ph=(d-.8)*sy; x.fillStyle='rgba(53,71,43,.24)';x.fillRect(px-2,py,pw+7,ph+5);
+    x.fillStyle='#ab9572';x.fillRect(px-3,py-3,pw+6,ph+6);
+    x.save();x.beginPath();x.rect(px,py,pw,ph);x.clip();
+    const nn=6,mm=5,tw=pw/nn,th=ph/mm;
+    for(let j=0;j<mm;j++)for(let i=-1;i<nn;i++)drawTile(px+(i+j%2*.5)*tw,py+j*th,tw,th,[216,203,169]);
+    x.restore();x.strokeStyle='#ba956c';x.lineWidth=3;x.strokeRect(px+4,py+4,pw-8,ph-8);
+    x.strokeStyle='rgba(247,229,187,.63)';x.lineWidth=1;x.strokeRect(px+7,py+7,pw-14,ph-14);
     x.strokeStyle='#d2b88b';x.lineWidth=.10*sc;x.strokeRect(.07*sc,.07*sy,W-.14*sc,H-.14*sy);
   }else if(isBed){
     x.fillStyle='#7b5236';x.fillRect(0,0,W,H);
