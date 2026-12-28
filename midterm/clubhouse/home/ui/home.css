@@ -38,3 +38,12 @@
 @media(max-width:400px){.nh-root .nh-views button{padding:.4rem .35rem;font-size:.76rem}}
 
 .nh-stage{background:radial-gradient(ellipse at 50% 30%,#c3d5c5 0,#9bbab0 46%,#6e9593 100%)}
+
+/* Dedicated live placement feedback. The action bar must not obscure its reason. */
+.nh-placement{position:absolute;left:8px;right:8px;bottom:8px;max-width:540px;margin-inline:auto;padding:10px;display:grid;gap:8px;background:#173638;border:1px solid #b2cbba;border-radius:13px;box-shadow:0 4px 18px #122a3855;color:#fff5dc}
+.nh-placement .nh-placement-feedback{position:static;max-width:none;pointer-events:auto;font-size:1rem;font-weight:650;line-height:1.3;padding:8px 9px;background:#24484c;border-inline-start:4px solid #e7c77d;border-radius:6px;min-height:38px;overflow-wrap:break-word}
+.nh-placement[data-state=blocked] .nh-placement-feedback{background:#493b32;color:#fff1da;border-inline-start-color:#f5c18c}
+.nh-placement[data-state=valid] .nh-placement-feedback{background:#234d3c;color:#efffe9;border-inline-start-color:#9de1aa}
+.nh-placement-buttons{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:7px}
+.nh-root .nh-placement-buttons button{min-height:44px;padding:.4rem .25rem;font-size:.96rem}
+.nh-root .nh-placement-buttons button:disabled{background:#3c5653;color:#e8dfc9;opacity:1;border-color:#657b75;cursor:not-allowed}

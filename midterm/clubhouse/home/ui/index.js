@@ -38,6 +38,9 @@
   const note=el('div','nh-note','Move with the joystick, or tap the floor.');note.setAttribute('role','status');stage.append(note);
   const panel=el('aside','nh-panel');panel.hidden=true;stage.append(panel);
   const acts=el('div','nh-actions');acts.hidden=true;stage.append(acts);
+  const placementPanel=el('section','nh-placement');placementPanel.hidden=true;placementPanel.setAttribute('aria-label','Furniture placement');
+  note.id='nh-placement-feedback';note.setAttribute('aria-live','polite');note.setAttribute('aria-atomic','true');
+  const placementControls=el('div','nh-placement-buttons');placementPanel.append(placementControls);stage.append(placementPanel);
   const joy=el('div','nh-joystick'),knob=el('div','nh-knob');joy.append(knob);joy.setAttribute('aria-label','Movement joystick, right thumb');joy.title='Drag to move';stage.append(joy);
   const nav=el('nav','nh-nav'),explore=button('Explore',()=>switchMode('explore')),furnish=button('Furnish',()=>{if(mode==='furnish'&&!pending){panel.hidden=!panel.hidden;setNote(panel.hidden?'Tap furniture to move it, or Furnish to open the catalog.':'Choose something for your home.')}else switchMode('furnish')}),avatar=button('Avatar',()=>switchMode('avatar'));nav.append(explore,furnish,avatar);root.append(stage,nav);
   container.replaceChildren(root);
@@ -45,7 +48,7 @@
   const stock=()=>host.snapshot();
   const findItem=id=>controller.snapshot().items.find(i=>i.instanceId===id);
   function refreshCoins(){coins.textContent='◉ '+stock().coins+' coins'}
-  function stopPending(){pending=null;preview=null;if(controller?.cancelPreview)controller.cancelPreview();else if(mode==='furnish'&&controller){controller.setMode('explore');controller.setMode('furnish')}acts.hidden=true;acts.replaceChildren()}
+  function stopPending(){pending=null;preview=null;if(controller?.cancelPreview)controller.cancelPreview();else if(mode==='furnish'&&controller){controller.setMode('explore');controller.setMode('furnish')}acts.hidden=true;acts.replaceChildren();if(note.parentNode===placementPanel){note.classList.remove('nh-placement-feedback');stage.insertBefore(note,panel);}placementPanel.hidden=true;placementControls.replaceChildren();}
   function renderCatalog(){
    const catalogHead=el('div','nh-catalog-head'),hide=button('×',()=>{panel.hidden=true;setNote('Tap furniture to move it, or tap Furnish to open the catalog.')},'nh-hide-catalog');hide.setAttribute('aria-label','Hide catalog');hide.title='Hide catalog';catalogHead.append(el('h3','','Make it yours'),hide);
    panel.replaceChildren(catalogHead,el('p','nh-hint','Buy once. Move, store and place again freely.'));
@@ -73,14 +76,64 @@
    if(m==='furnish'){renderCatalog();setNote('Choose an item, or tap an existing item to move it.')}
    else if(m==='avatar'){renderLook();setNote('Make your character your own.')}else setNote('Move with the joystick, or tap the floor.');
   }
+  const zoneNames={living:'living room',bedroom:'bedroom',veranda:'veranda',garden:'garden',planting:'soil bed'};
+  function placementMessage(reason,commitFailed=false){
+   if(reason==='outside-allowed-zone'){
+    const zones=(catalog[pending?.typeId]?.allowedZones||[]).map(z=>zoneNames[z]).filter(Boolean);
+    if(zones.length===1)return 'Choose an open spot in the '+zones[0]+'.';
+    if(zones.length)return 'Try an open spot in: '+zones.join(', ')+'.';
+   }
+   if(reason==='seat-access')return pending?.typeId==='home-swing'?'Leave a clear space in front of the swing.':'Leave a clear way to use the furniture.';
+   const saveFailure='Could not save placement. Tap the spot again or Cancel.';
+   return ({
+    'furniture-overlap':'That spot is occupied. Try beside the furniture.',
+    'wall-clearance':'Too close to a wall. Move it a little away.',
+    'avatar-clearance':'Your character is there. Try another spot.',
+    'not-owned':'This item is no longer ready to place. Choose it again.',
+    'action-active':'Your character is using this item. Try again after leaving it.',
+    'host-unavailable':saveFailure,
+    'host-error':saveFailure,
+    'async-host-not-supported':saveFailure,
+    'rejected':saveFailure,
+    'host-commit-threw':saveFailure,
+    'host-must-be-synchronous':saveFailure,
+    'commit-rejected':saveFailure,
+    'host-accepted-invalid-state':saveFailure,
+    'host-accepted-spatial-state-invalid':saveFailure,
+    'host-snapshot-failed':saveFailure,
+    'missing-instance':'This item has moved. Choose it again.',
+    'wrong-mode':'Open Furnish to place this item.',
+    'serial-collision':'Could not place this item. Try another spot.',
+    'invalid-host-state':saveFailure,
+    'invalid-placement':'Choose an item and tap an open spot.',
+    'invalid-position':'Tap an open floor or garden spot.',
+    'unknown-item':'Choose an item from Furnish again.',
+    'type-mismatch':'Choose this item from Furnish again.',
+    'invalid-rotation':'Rotate the item or choose it again.',
+    'invalid-footprint':'Choose this item from Furnish again.'
+   })[reason]||(commitFailed?saveFailure:'Choose a different open spot.');
+  }
   function placementActions(){
-   acts.replaceChildren();
-   const place=button('Place',()=>{if(!preview?.ok)return;const res=controller.place(preview);if(res!==false&&res?.ok!==false&&!res?.pending){stopPending();refreshCoins();renderCatalog();panel.hidden=false;setNote('Placed! It stays yours.')}},'nh-primary');place.disabled=!preview?.ok;
-   acts.append(place,button('Rotate',()=>{if(!pending)return;pending.r=(pending.r+1)%4;if(preview?.placement){pending.x=preview.placement.x;pending.z=preview.placement.z;doPreview(pending.x,pending.z)}else placementActions()}),button('Cancel',()=>{stopPending();panel.hidden=false;renderCatalog();setNote('Choose where to put your next item.')}));acts.hidden=false;
+   // The live status is a separate row, never underneath the action buttons.
+   // Keep controls and live region mounted while the child tries new positions.
+   if(!placementControls.childElementCount){
+    const place=button('Place',()=>{
+     if(!preview?.ok)return;
+     const res=controller.place(preview);
+     if(res!==false&&res?.ok!==false&&!res?.pending){stopPending();refreshCoins();renderCatalog();panel.hidden=false;setNote('Placed! It stays yours.');}
+     else if(res===false||res?.ok===false){preview={ok:false,reason:res?.reason,placement:preview?.placement};setNote(placementMessage(res?.reason,true));placementActions();}
+    },'nh-primary');
+    place.setAttribute('aria-describedby','nh-placement-feedback');place.dataset.place='true';
+    placementControls.append(place,button('Rotate',()=>{if(!pending)return;pending.r=(pending.r+1)%4;if(preview?.placement){pending.x=preview.placement.x;pending.z=preview.placement.z;doPreview(pending.x,pending.z)}else placementActions()}),button('Cancel',()=>{stopPending();panel.hidden=false;renderCatalog();setNote('Choose where to put your next item.');}));
+   }
+   placementControls.querySelector('[data-place]').disabled=!preview?.ok;
+   placementPanel.dataset.state=preview?.ok?'valid':preview?'blocked':'choose';
+   acts.hidden=true;if(note.parentNode!==placementPanel){note.classList.add('nh-placement-feedback');placementPanel.prepend(note);}placementPanel.hidden=false;
   }
   function doPreview(x,z){
    if(!pending||!Number.isFinite(x)||!Number.isFinite(z))return;
-   preview=controller.preview({...pending,x,z});setNote(preview?.ok?'Looking good! Tap Place.':(preview?.reason==='seat-access'?(pending?.typeId==='home-swing'?'Leave a clear space in front of the swing.':'Leave a clear way to get in.'):pending?.typeId==='home-flowers'&&preview?.reason==='outside-allowed-zone'?'Plant flowers in the soil bed.':preview?.reason||'Choose an open place.'));placementActions();
+   preview=controller.preview({...pending,x,z});
+   setNote(preview?.ok?'Ready to place! Tap Place.':placementMessage(preview?.reason));placementActions();
   }
   function itemActions(id){
    selected=id;const i=findItem(id);if(!i)return;const d=catalog[i.typeId];if(!d)return;acts.replaceChildren(el('strong','',d.label));
@@ -90,7 +143,7 @@
    }
    acts.append(button('Close',()=>{acts.hidden=true;selected=null}));acts.hidden=false;
   }
-  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(e.message||e.text||e.reason);if(e.type==='camera-area'){for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
+  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(pending?placementMessage(e.reason||e.code,true):e.message||e.text||e.reason);if(e.type==='camera-area'){for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
   controller=engine.mount({THREE,canvas,layout,catalog,art,host,quality,emit});
   if(!controller)throw Error('Home engine did not mount');
   let jp=null,keys=new Set(),points=new Map(),moved=false;
