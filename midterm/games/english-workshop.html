@@ -105,6 +105,32 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
 #repairCompleted{display:grid;gap:6px;margin:10px 0}.repair-record{border:1px solid #c4d0bd;background:#f3f4e3;border-radius:8px;color:#233e42;padding:7px 9px;font-size:16px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){.repair-stamp{animation:none}}
 @media(min-width:600px){.repair-text{font-size:19px}.repair-instruction{font-size:15px}.repair-target{min-height:48px}}
+
+/* Essay Architect: playable source-card filing board, no invented school answer. */
+#essayEntry{display:block;width:100%;margin-top:12px;text-align:left;background:linear-gradient(135deg,#315b70,#354b49);border:2px solid #b6e4d0;color:#faffee;font-weight:800;padding:12px;font-size:18px}
+#essayEntry span{display:block;font-size:15px;color:#d7efe4;font-weight:500}
+#essayToggle{width:100%;margin:0 0 7px;background:#315b64;border-color:#aed8cb;color:#f7fff6;font-weight:800;min-height:44px}
+#essayBench{margin:5px 0 0}
+.essay-carry{display:flex;flex-direction:column;gap:4px;background:#fff8e9;border:1px solid #b79d78;border-left:4px solid #917346;border-radius:8px;padding:7px 9px;color:#283c45;font:650 16px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+.essay-note{display:block;color:#526055;font-size:15px;font-weight:800}
+.essay-original-choice{margin:4px 0;padding:5px 8px;border:1px solid #b36a54;border-radius:7px;background:#f5ded3;color:#663b32;font:600 16px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}.essay-original-choice .essay-note{color:#663b32}.essay-carry.essay-corrected{border-color:#40826b;border-left-color:#40826b;background:#e0efdf;color:#264c3e}.essay-carry-text{font-size:16px}
+.essay-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}
+.essay-slot{display:flex;flex-flow:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;min-height:48px;padding:6px 8px;color:#233c46;background:#ece8d9;border:2px dashed #978c75;border-radius:8px;line-height:1.2;text-align:left;font:700 16px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
+.essay-slot:focus-visible{outline:3px solid #265c9b;outline-offset:2px}
+.essay-slot .essay-number{font-size:15px;color:#465b57;font-weight:800}
+.essay-slot:disabled{opacity:1}
+.essay-slot.essay-target{background:#d7ecda;border:2px solid #42846c;color:#224d3d;animation:essay-seat .35s ease-out}
+.essay-slot.essay-missed{background:#f5ded3;border:2px dashed #9b4a3d;color:#793d32}
+.essay-slot .essay-stamp{font-weight:850;font-size:15px}
+.essay-reviewed .essay-target{grid-column:1 / -1}.essay-reviewed .essay-slot{min-height:44px}.essay-card-in-slot{display:block;margin-top:3px;padding:5px;background:#fff8e4;border:1px solid #927f52;border-radius:5px;font-size:16px;font-weight:600;color:#274149;line-height:1.3}
+.essay-topic-group{display:grid;gap:5px;border-radius:10px;padding:8px;border:1px solid #85b2a4;background:#243f50}.essay-topic-group>h3{font-size:18px;margin:0;color:#eff8e8}.essay-board-label{font-size:16px;font-weight:800;color:#e9efdb}
+.essay-filed{display:grid;gap:5px;margin:8px 0}
+.essay-summary-card{border-radius:8px;background:#ecf1e8;color:#243e46;padding:8px;overflow-wrap:anywhere;font-size:16px}
+.essay-summary-card strong{display:block;color:#285848;margin-bottom:3px}
+@keyframes essay-seat{from{transform:translateY(-5px);opacity:.65}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.essay-slot.essay-target{animation:none}}
+@media(min-width:600px){.essay-board{grid-template-columns:repeat(3,minmax(0,1fr))}.essay-slot{min-height:56px}}
+
 </style>
 </head>
 <body>
@@ -117,14 +143,14 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
  <h2 id="paperHeading">Choose an A-Level paper</h2>
  <p>Each paper has its own practice questions.</p>
  <div class="paper-buttons"><button type="button" data-paper="1">Paper 1 <span aria-hidden="true">→</span></button><button type="button" data-paper="2">Paper 2 <span aria-hidden="true">→</span></button></div>
-<button type="button" id="questEntry" hidden>Vocabulary Quest · Paper 2 <span>Find a scene, finish its caption, fill your journal.</span></button><div id="questSelect" hidden></div><button type="button" id="storyEntry" hidden>Story Studio · Paper 2 <span>Build a story on a plot mountain.</span></button><button type="button" id="repairEntry" hidden>Grammar Repair Shop · Paper 1 <span>Open the marked text, fix the word or punctuation, check the new sentence.</span></button><div id="repairSelect" hidden></div>
+<button type="button" id="questEntry" hidden>Vocabulary Quest · Paper 2 <span>Find a scene, finish its caption, fill your journal.</span></button><div id="questSelect" hidden></div><button type="button" id="storyEntry" hidden>Story Studio · Paper 2 <span>Build a story on a plot mountain.</span></button><button type="button" id="essayEntry" hidden>Essay Architect · Paper 1 <span>Choose source-based writing cards and file them in a balanced essay.</span></button><button type="button" id="repairEntry" hidden>Grammar Repair Shop · Paper 1 <span>Open the marked text, fix the word or punctuation, check the new sentence.</span></button><div id="repairSelect" hidden></div>
 </section>
 <section id="play" hidden>
-<button type="button" id="questToggle" hidden>Try illustrated Vocabulary Quest</button><button type="button" id="storyToggle" hidden>Try Story Studio</button><button type="button" id="repairToggle" hidden>Try Grammar Repair Shop</button>
+<button type="button" id="questToggle" hidden>Try illustrated Vocabulary Quest</button><button type="button" id="storyToggle" hidden>Try Story Studio</button><button type="button" id="repairToggle" hidden>Try Grammar Repair Shop</button><button type="button" id="essayToggle" hidden>Try Essay Architect</button>
  <section id="scene" aria-labelledby="scene-label">
    <header class="scene-head"><span class="icon-label"><svg class="scene-icon" viewBox="0 0 54 48" aria-hidden="true"><path d="M8 7h30v38H8z" rx="3" fill="#926b49"/><rect x="4" y="2" width="32" height="40" rx="3" fill="#fff8e8" stroke="#9a7e5f" stroke-width="2"/><path d="M10 12h20M10 19h20M10 26h15M10 33h11" stroke="#a18c70" stroke-width="2" stroke-linecap="round"/><path d="M21 35L44 5l8 6-23 30-10 5z" fill="#dfa752" stroke="#714c29" stroke-width="2"/><path d="M19 46l3-11 7 6z" fill="#54414a"/><path d="M39 11l8 6" stroke="#f6dc9d" stroke-width="3"/></svg><span id="scene-label"></span></span><span id="badge" class="badge"></span></header>
    <p id="context"></p><p id="manuscript" hidden></p><div id="questPhotoGrid" hidden></div><div id="questPinned" hidden></div><div id="storySelected" class="story-card" hidden></div><div id="storyMountain" hidden></div><div id="repairBench" hidden><div class="repair-instruction" id="repairInstruction"></div><div class="repair-text" id="repairText"></div></div>
-   <div id="in-paper"></div>
+   <div id="essayBench" hidden></div><div id="in-paper"></div>
    <div id="result" class="scene-result" hidden></div>
  </section>
  <p id="prompt"></p>
@@ -133,7 +159,7 @@ mark{background:#f3dc88;color:#231c25;border-radius:3px;padding:0 1px}
  <button type="button" id="next" hidden>Continue</button>
 </section>
 <section id="summary" hidden>
- <h2 id="summaryTitle">Workshop complete</h2><p id="status"></p><div id="questAlbum" hidden></div><div id="storyCompleted" hidden></div><div id="repairCompleted" hidden></div>
+ <h2 id="summaryTitle">Workshop complete</h2><p id="status"></p><div id="questAlbum" hidden></div><div id="storyCompleted" hidden></div><div id="repairCompleted" hidden></div><div id="essayCompleted" class="essay-filed" hidden></div>
  <div id="summaryActions"><button type="button" id="again">Play again</button><button type="button" data-return>Return</button></div><button type="button" id="changePaper">Choose another paper</button>
 </section>
 </main>
@@ -144,6 +170,7 @@ let level=1,paper=null,round=[],n=0,score=0,marks=[],answered=false;
 let questMode=false, questGroup=0, questPhotos=[], questPick=null;
 let storyMode=false,storyPick=null,storyFiled={};
 let repairMode=false,repairGroup=null,repairSelected=new Set(),repairFiled=[];
+let essayMode=false,essayPick=null,essayFiled=[];
 const string=x=>typeof x==='string'?x:'';
 const norm=x=>string(x).trim().replace(/\s+/g,' ');
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
@@ -254,40 +281,42 @@ function snippet(label,value,kind,v,cloze=false){
 function updateBar(){
  club.status({level,n,total:round.length,score,marks});
  document.querySelector('#clubBar .cbDots').classList.toggle('dense',round.length>12);
- if(!club.part)document.querySelector('#clubBar .cbLabel').textContent=repairMode?'Grammar Repair Shop':storyMode?'Story Studio':questMode?'Vocabulary Quest':paper?'Paper '+paper+' · L'+level:'Choose paper';
+ if(!club.part)document.querySelector('#clubBar .cbLabel').textContent=essayMode?'Essay Architect':repairMode?'Grammar Repair Shop':storyMode?'Story Studio':questMode?'Vocabulary Quest':paper?'Paper '+paper+' · L'+level:'Choose paper';
 }
 function paperItems(){return DATA.items.filter(q=>Number(q.paper)===paper)}
 function selectPaper(p){
- storyMode=false;questMode=false;repairMode=false;repairGroup=null;paper=p;document.querySelector('#clubBar [data-cb=levels]').disabled=false;$('paperTools').hidden=false;const items=paperItems();
+ essayMode=false;storyMode=false;questMode=false;repairMode=false;repairGroup=null;paper=p;document.querySelector('#clubBar [data-cb=levels]').disabled=false;$('paperTools').hidden=false;const items=paperItems();
  document.querySelectorAll('[data-tier]').forEach(b=>b.hidden=!items.some(q=>q.tier===Number(b.dataset.tier)));
  begin(Math.min(...items.map(q=>q.tier)));
 }
 function showPicker(){
  if(club.part)return;
- storyMode=false;questMode=false;repairMode=false;repairGroup=null;paper=null;round=[];marks=[];n=score=0;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=true;
+ essayMode=false;storyMode=false;questMode=false;repairMode=false;repairGroup=null;paper=null;round=[];marks=[];n=score=0;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=true;
  $('play').hidden=true;$('summary').hidden=true;$('paperPicker').hidden=false;
  document.querySelectorAll('[data-paper]').forEach(b=>b.disabled=!DATA.items.some(q=>Number(q.paper)===Number(b.dataset.paper)));
  document.querySelectorAll('[data-tier]').forEach(b=>b.hidden=true);
-  $('questEntry').hidden=!DATA.items.some(q=>questScenes[q.id]);$('questSelect').hidden=true;$('storyEntry').hidden=!DATA.items.some(q=>Object.hasOwn(storyTarget,q.id));$('repairEntry').hidden=!DATA.items.some(q=>repairMeta(q));$('repairSelect').hidden=true;
+  $('questEntry').hidden=!DATA.items.some(q=>questScenes[q.id]);$('questSelect').hidden=true;$('storyEntry').hidden=!DATA.items.some(q=>Object.hasOwn(storyTarget,q.id));$('repairEntry').hidden=!DATA.items.some(q=>repairMeta(q));$('repairSelect').hidden=true;$('essayEntry').hidden=!DATA.items.some(q=>essayMeta(q));
  updateBar();
  const b=document.querySelector('[data-paper]:not(:disabled)');b?.focus();
 }
 function begin(t){
  if(!club.part&&!paper){showPicker();return}
- level=t;n=0;score=0;marks=[];questPhotos=[];storyFiled={};repairFiled=[];
- const tier=repairMode?DATA.items.filter(q=>repairMeta(q)&&(!repairGroup||repairMeta(q).group===repairGroup)):storyMode?DATA.items.filter(q=>Object.hasOwn(storyTarget,q.id)):questMode?DATA.items.filter(q=>questGroups[questGroup].includes(questScenes[q.id]?.key)):paperItems().filter(q=>q.tier===t);
+ level=t;n=0;score=0;marks=[];questPhotos=[];storyFiled={};repairFiled=[];essayFiled=[];
+ const tier=essayMode?DATA.items.filter(q=>essayMeta(q)):repairMode?DATA.items.filter(q=>repairMeta(q)&&(!repairGroup||repairMeta(q).group===repairGroup)):storyMode?DATA.items.filter(q=>Object.hasOwn(storyTarget,q.id)):questMode?DATA.items.filter(q=>questGroups[questGroup].includes(questScenes[q.id]?.key)):paperItems().filter(q=>q.tier===t);
  round=club.pick(DATA.items,tier);
  $('paperPicker').hidden=true;$('summary').hidden=true;$('play').hidden=false;
  if(round.length)show();else finish();
 }
 function show(){
- answered=false;questPick=null;storyPick=null;repairSelected=new Set();
+ answered=false;essayPick=null;$('essayBench').hidden=true;$('essayBench').replaceChildren();questPick=null;storyPick=null;repairSelected=new Set();
  $('repairBench').hidden=true;$('repairBench').classList.remove('repair-fixed','repair-stamp');$('repairText').replaceChildren();
  $('storyMountain').hidden=true;$('storyMountain').replaceChildren();$('storySelected').hidden=true;$('storySelected').replaceChildren();
  $('questPhotoGrid').hidden=true;$('questPhotoGrid').replaceChildren();$('questPinned').hidden=true;$('questPinned').replaceChildren();
  $('questToggle').hidden=!(club.part&&n===0&&round.every(q=>questScenes[q.id]));$('questToggle').textContent=questMode?'Use Writer’s Workshop instead':'Try illustrated Vocabulary Quest';
  $('storyToggle').hidden=!(club.part&&n===0&&round.every(q=>Object.hasOwn(storyTarget,q.id)));$('storyToggle').textContent=storyMode?'Use Writer’s Workshop instead':'Try Story Studio';
  $('repairToggle').hidden=!(club.part&&n===0&&round.some(q=>repairMeta(q)));$('repairToggle').textContent=repairMode?'Use Writer’s Workshop instead':'Try Grammar Repair Shop';
+ $('essayToggle').hidden=!(club.part&&n===0&&round.some(essayMeta));$('essayToggle').textContent=essayMode?'Use Writer’s Workshop instead':'Try Essay Architect';
+ if(essayMode&&essayMeta(round[n])){showEssay();return}
  if(repairMode&&repairMeta(round[n])){showRepair();return}
  if(storyMode&&Object.hasOwn(storyTarget,round[n].id)){showStory();return}
  if(questMode&&questScenes[round[n].id]){showQuest();return}
@@ -398,6 +427,74 @@ function storyFinish(q,stage){
  const why=$('why');why.append(node('strong',good?'That event belongs here. ':!stageGood?'Compare the stage positions. ':'Choose the matching event. '),document.createTextNode((!stageGood?'You chose '+storyLong[stage]+'. ':'')+q.hint));why.hidden=false;$('next').hidden=false;club.ready($('next'),why);updateBar();
 }
 
+
+// Layout mechanics are shared; all curricular choices and destination keys live in JSON.
+const essayBoards={
+ outline:[['intro','Introduction'],['pros','Body 1 · Pros'],['cons','Body 2 · Cons'],['closing','Closing']],
+ body:[['topic','Topic sentence'],['reason','Reason'],['elaboration','Elaboration'],['example','Example'],['closing','Closing sentence']]
+};
+function essayMeta(q){
+ const m=q?.visual?.essayBuild;
+ return Number(q?.paper)===1&&m&&essayBoards[m.board]?.some(([key])=>key===m.target)&&typeof m.why==='string'&&typeof m.topic==='string'?m:null
+}
+function showEssay(){
+ const q=round[n],v=fields(q),m=essayMeta(q);
+ $('scene-label').textContent='Essay Architect';$('badge').textContent='1 / 2';$('scene').dataset.mode='essay';
+ // Source wording is authoritative; do not abbreviate, paraphrase or infer answers.
+ const question=q.promptEn||q.prompt;
+ $('context').textContent=norm(v.context)===norm(question)?'':v.context;
+ $('manuscript').hidden=true;$('manuscript').replaceChildren();
+ $('result').hidden=true;$('result').replaceChildren();$('why').hidden=true;$('why').replaceChildren();$('next').hidden=true;
+ $('prompt').textContent=question;$('play').insertBefore($('prompt'),$('outside-paper'));$('outside-paper').append($('choices'));
+ const choices=$('choices');choices.hidden=false;choices.classList.remove('in-paper');choices.classList.toggle('short',q.options.every(s=>s.length<=25));choices.replaceChildren();
+ const buttons=q.options.map((value,i)=>{const b=node('button',value,'choice');b.type='button';b.onclick=()=>essayPlace(q,m,i,buttons);choices.append(b);return b});
+ updateBar();club.ask(q.id,{right:[buttons[q.answer]],wrong:buttons.filter((_,i)=>i!==q.answer),see:[$('scene'),$('prompt')]});
+}
+function essayBoard(m,selected,placement=null,correctCard=null,corrected=false){
+ const host=$('essayBench');host.hidden=false;host.replaceChildren();
+ if(placement===null){
+  if(corrected){
+   const rejected=node('div',undefined,'essay-original-choice');
+   rejected.append(node('span','Your first choice — not the answer','essay-note'),node('div',selected));host.append(rejected);
+  }
+  const carry=node('div',undefined,'essay-carry'+(corrected?' essay-corrected':''));
+  carry.append(node('span',corrected?'Correct card to file':'Your selected card · '+m.topic,'essay-note'),node('span',corrected?correctCard:selected,'essay-carry-text'));
+  host.append(carry);
+ }else host.append(node('strong',m.topic,'essay-note'));
+ const slots=node('div',undefined,'essay-board'+(placement===null?'':' essay-reviewed'));host.append(slots);
+ return essayBoards[m.board].map(([key,title],i)=>{
+  const b=node('button',undefined,'essay-slot');b.type='button';b.dataset.essaySlot=key;
+  b.append(node('span',String(i+1),'essay-number'),node('span',title));
+  if(placement!==null){b.disabled=true;if(key===m.target){b.classList.add('essay-target');b.append(node('span','✓ '+title,'essay-stamp'),node('span',correctCard,'essay-card-in-slot'))}else if(key===placement){b.classList.add('essay-missed');b.append(node('span','Your position','essay-stamp'))}}
+  slots.append(b);return b;
+ });
+}
+function essayPlace(q,m,i,buttons){
+ if(answered||essayPick!==null)return;
+ essayPick=i;buttons.forEach(b=>b.disabled=true);$('choices').hidden=true;$('essayToggle').hidden=true;
+ const corrected=i!==q.answer;
+ $('context').textContent='';$('badge').textContent='2 / 2';
+ $('prompt').textContent='File the '+(corrected?'corrected card':'card')+' in the '+(m.board==='body'?'body paragraph.':'essay outline.');
+ // Never ask the learner to put an inappropriate answer in the intended slot.
+ // The selected wrong card remains a comparison only; the correct source card is carried.
+ const slots=essayBoard(m,q.options[i],null,q.options[q.answer],corrected);slots.forEach(b=>b.onclick=()=>essayFinish(q,m,b.dataset.essaySlot));
+ club.step({right:slots.filter(b=>b.dataset.essaySlot===m.target),wrong:slots.filter(b=>b.dataset.essaySlot!==m.target),see:[$('scene'),$('prompt')]});
+}
+function essayFinish(q,m,key){
+ if(answered)return;answered=true;
+ const cardGood=essayPick===q.answer,placeGood=key===m.target,good=cardGood&&placeGood;
+ marks[n]=good?'yes':'no';if(good)score++;club.answer(good);club.sfx(good?'right':'wrong');
+ const target=essayBoards[m.board].find(([k])=>k===m.target)[1];
+ const attempt=essayBoards[m.board].find(([k])=>k===key)[1];
+ essayFiled.push({topic:m.topic,board:m.board,key:m.target,role:target,text:q.options[q.answer]});
+ essayBoard(m,q.options[essayPick],key,q.options[q.answer]);
+ const result=$('result');result.hidden=cardGood;
+ if(!cardGood)result.append(snippet('Your selected card',q.options[essayPick],'try',fields(q)));
+ $('badge').textContent='Filed';$('prompt').textContent='Your writing plan';
+ const why=$('why');why.append(node('strong',good?'Card filed correctly. ':!cardGood?'Compare the corrected card. ':'Compare the paragraph positions. '),document.createTextNode((placeGood?'':'You chose '+attempt+'. ')+m.why+' '+q.hint));why.hidden=false;
+ $('next').hidden=false;club.ready($('next'),why);updateBar();
+}
+
 function repairMeta(q){return Number(q.paper)===1&&q.visual?.mode==='edit'&&q.visual.repair||null}
 function renderRepairLine(host,parts,changed,cls){
  host.replaceChildren();parts.forEach((part,i)=>host.append(changed.includes(i)?node('mark',part,cls):document.createTextNode(part)));
@@ -449,7 +546,7 @@ function repairFinish(q,r,i,buttons){
 }
 
 function choose(q,v,i,buttons){
- if(answered)return;answered=true;$('questToggle').hidden=true;$('storyToggle').hidden=true;$('repairToggle').hidden=true;
+ if(answered)return;answered=true;$('essayToggle').hidden=true;$('questToggle').hidden=true;$('storyToggle').hidden=true;$('repairToggle').hidden=true;
  const good=i===q.answer;
  buttons.forEach(b=>b.disabled=true);
  marks[n]=good?'yes':'no';if(good)score++;
@@ -478,8 +575,20 @@ function choose(q,v,i,buttons){
  why.hidden=false;$('next').hidden=false;club.ready($('next'),why);updateBar();
 }
 function finish(){
- $('summaryTitle').textContent=repairMode?'Your repaired sentences':storyMode?'Your finished story':questMode?'Your field journal':'Workshop complete';const story=$('storyCompleted');story.hidden=!storyMode;story.replaceChildren();if(storyMode)for(const [stage,event] of Object.entries(storyFiled)){const row=node('div',undefined,'story-finale');row.innerHTML=storyArt(Number(stage));const txt=node('div');txt.append(node('strong',storyLong[stage]),document.createTextNode(event));row.append(txt);story.append(row)};const album=$('questAlbum');album.hidden=!questMode;album.replaceChildren();
+ $('summaryTitle').textContent=essayMode?'Your writing toolkit':repairMode?'Your repaired sentences':storyMode?'Your finished story':questMode?'Your field journal':'Workshop complete';const story=$('storyCompleted');story.hidden=!storyMode;story.replaceChildren();if(storyMode)for(const [stage,event] of Object.entries(storyFiled)){const row=node('div',undefined,'story-finale');row.innerHTML=storyArt(Number(stage));const txt=node('div');txt.append(node('strong',storyLong[stage]),document.createTextNode(event));row.append(txt);story.append(row)};const album=$('questAlbum');album.hidden=!questMode;album.replaceChildren();
  const repairs=$('repairCompleted');repairs.hidden=!repairMode;repairs.replaceChildren();if(repairMode)for(const r of repairFiled){const div=node('div',undefined,'repair-record');renderRepairLine(div,r.after,r.changed,'repair-change');repairs.append(div)}
+ const essay=$('essayCompleted');essay.hidden=!essayMode;essay.replaceChildren();if(essayMode){
+ for(const topic of [...new Set(essayFiled.map(card=>card.topic))]){
+  const group=node('section',undefined,'essay-topic-group');group.append(node('h3',topic));essay.append(group);
+  for(const [board,label] of [['outline','Essay outline'],['body','Body paragraph']]){
+   const cards=essayFiled.filter(card=>card.topic===topic&&card.board===board);if(!cards.length)continue;
+   group.append(node('div',label,'essay-board-label'));
+   for(const [key,role] of essayBoards[board])for(const card of cards.filter(c=>c.key===key)){
+    const row=node('div',undefined,'essay-summary-card');row.append(node('strong',role),node('span',card.text));group.append(row)
+   }
+  }
+ }
+}
  if(questMode)for(const photo of questPhotos){const card=node('div',undefined,'quest-album-card');card.innerHTML=illustration(photo.key);card.append(node('div',photo.word));album.append(card)}
  $('play').hidden=true;$('summary').hidden=false;
  $('status').textContent=score+' of '+round.length+' first answers correct. You can revisit any question and learn without losing coins.';
@@ -495,19 +604,21 @@ $('questEntry').onclick=()=>{
  const select=$('questSelect');select.hidden=false;select.replaceChildren();
  ['Neighbourhood cleanup','Describing change','Voyage & discovery','Under the sea','A joyful memory','Describing feelings'].forEach((name,g)=>{
   if(!DATA.items.some(q=>questGroups[g].includes(questScenes[q.id]?.key)))return;
-  const b=node('button',name);b.type='button';b.onclick=()=>{repairMode=false;storyMode=false;questMode=true;questGroup=g;paper=2;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};select.append(b);
+  const b=node('button',name);b.type='button';b.onclick=()=>{essayMode=false;repairMode=false;storyMode=false;questMode=true;questGroup=g;paper=2;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};select.append(b);
  });
 };
-$('questToggle').onclick=()=>{if(n!==0||answered)return;repairMode=false;storyMode=false;questMode=!questMode;begin(level)};
-$('storyEntry').onclick=()=>{repairMode=false;storyMode=true;questMode=false;paper=2;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};
-$('storyToggle').onclick=()=>{if(n!==0||answered)return;repairMode=false;questMode=false;storyMode=!storyMode;begin(level)};
+$('questToggle').onclick=()=>{if(n!==0||answered)return;essayMode=false;repairMode=false;storyMode=false;questMode=!questMode;begin(level)};
+$('storyEntry').onclick=()=>{essayMode=false;repairMode=false;storyMode=true;questMode=false;paper=2;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};
+$('storyToggle').onclick=()=>{if(n!==0||answered)return;essayMode=false;repairMode=false;questMode=false;storyMode=!storyMode;begin(level)};
 
 $('repairEntry').onclick=()=>{
  const host=$('repairSelect');host.hidden=false;host.replaceChildren();
  const groups=new Map();for(const q of DATA.items){const r=repairMeta(q);if(r&&!groups.has(r.group))groups.set(r.group,r.label)}
- for(const [group,label] of groups){const b=node('button',label);b.type='button';b.dataset.repairGroup=group;b.onclick=()=>{storyMode=false;questMode=false;repairMode=true;repairGroup=group;paper=1;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};host.append(b)}
+ for(const [group,label] of groups){const b=node('button',label);b.type='button';b.dataset.repairGroup=group;b.onclick=()=>{essayMode=false;storyMode=false;questMode=false;repairMode=true;repairGroup=group;paper=1;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};host.append(b)}
 };
-$('repairToggle').onclick=()=>{if(n!==0||answered)return;storyMode=false;questMode=false;repairMode=!repairMode;repairGroup=null;begin(level)};
+$('repairToggle').onclick=()=>{if(n!==0||answered)return;essayMode=false;storyMode=false;questMode=false;repairMode=!repairMode;repairGroup=null;begin(level)};
+$('essayEntry').onclick=()=>{essayMode=true;questMode=false;storyMode=false;repairMode=false;repairGroup=null;paper=1;document.querySelector('#clubBar [data-cb=levels]').disabled=true;$('paperTools').hidden=false;begin(1)};
+$('essayToggle').onclick=()=>{if(n!==0||answered)return;essayMode=!essayMode;questMode=false;storyMode=false;repairMode=false;repairGroup=null;begin(level)};
 club.bar({name:'Writer’s Workshop',levels:'#levels',rules:'#rules',tools:'#paperTools',gone:'h1'});
 // A linked lesson opens in its dedicated practice mode when the exact bank IDs support it.
 if(club.part){
@@ -515,6 +626,7 @@ if(club.part){
  if(linked.length&&linked.every(q=>questScenes[q.id]))questMode=true;
  else if(linked.length&&linked.every(q=>Object.hasOwn(storyTarget,q.id)))storyMode=true;
  else if(linked.some(q=>repairMeta(q)))repairMode=true;
+ else if(linked.some(essayMeta))essayMode=true;
  begin(1);
 }else showPicker();
 </script>
