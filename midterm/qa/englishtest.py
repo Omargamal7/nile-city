@@ -61,7 +61,7 @@ def play_questions(f,want,wrong=False):
   answer_question(f,item,wrong=wrong and n==0)
  until(f,'!!club.probe.over')
 def lesson_play(p,k,wrong):
- p.evaluate("(k)=>{pairRate=24;lessonStart(k,'again')}",k)
+ p.evaluate("(k)=>{pairRate=12;lessonStart(k,'again')}",k)
  end=time.monotonic()+60;states=[];checked=set()
  while time.monotonic()<end:
   at=p.evaluate('(k)=>lessonData(k).at',k)
