@@ -146,6 +146,7 @@ body.club.said .choices{display:none!important}
    <!-- MODE 3: DESERT / NILE / FOSSILS -->
    <g id="gEco" display="none">
     <g id="ecPyramids">
+     <g id="ecDesertGroup">
      <rect width="278" height="210" fill="url(#wnDes)"/>
      <rect x="282" width="278" height="210" fill="#08334e"/>
      <text x="140" y="22" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">Desert Chain</text>
@@ -157,7 +158,8 @@ body.club.said .choices{display:none!important}
      <rect x="28" y="138" width="224" height="34" rx="9" fill="#14532d" stroke="#4ade80" stroke-width="2.2"/>
      <text id="ecDes1" x="140" y="159" text-anchor="middle" fill="#bbf7d0" font-size="11.5" font-weight="800">Shrubs &amp; grasses</text>
      <path d="M140 136V116M140 82V64" stroke="#fde047" stroke-width="3"/>
-
+     </g>
+     <g id="ecNileGroup">
      <rect x="358" y="34" width="124" height="28" rx="8" fill="#0f172a" stroke="#4ade80" stroke-width="2"/>
      <text id="ecNil4" x="420" y="52" text-anchor="middle" fill="#86efac" font-size="11" font-weight="800">Nile crocodile</text>
      <rect x="340" y="70" width="160" height="26" rx="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.8"/>
@@ -166,6 +168,7 @@ body.club.said .choices{display:none!important}
      <text id="ecNil2" x="420" y="123" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">Tilapia / shrimp</text>
      <rect x="306" y="142" width="228" height="32" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="2.2"/>
      <text id="ecNil1" x="420" y="162" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="800">Base level ?</text>
+     </g>
     </g>
 
     <g id="ecFossils" display="none">
@@ -332,6 +335,8 @@ function renderStage(){
    $("ecDes2").textContent=hide?"Plant-eater level":"Grasshopper / jerboa (1°)";
    $("ecNil1").textContent=hide?"Nile producer base ?":"Algae & water plants";
    $("ecNil3").textContent=hide?"2° consumer fish ?":"Nile perch (2°)";
+   $("ecDesertGroup").style.opacity=sim.ecoSide==="nile"?".28":"1";
+   $("ecNileGroup").style.opacity=sim.ecoSide==="desert"?".28":"1";
   }
  }
  renderBenchButtons();

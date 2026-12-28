@@ -282,7 +282,7 @@ function renderStage(){
   $("evLiqB").style.opacity=answered?"0":sim.dryLevel?".45":"1";
   $("evVapA").style.opacity=dry?"1":".2";
   const showRes=answered||!st.hideResidue;
-  $("evCrystals").style.opacity=showRes&&answered?"1":"0";
+  $("evCrystals").style.opacity=answered?(showRes?"1":"0"):(sim.dryLevel>0&&st.dish!=="sparkling"?"0.85":"0");
   $("evBubB").style.opacity=st.dish==="sparkling"||answered?"1":".35";
   $("evLblA").textContent=answered?"Solid crystals remain":"Dish A: Aqueous solution";
   $("evLblB").textContent=answered?"CO₂ escaped · no solid":"Dish B: Sparkling solution";
@@ -328,7 +328,7 @@ function renderBenchButtons(){
   mk("↺ Refill Dishes",sim.dryLevel===0,()=>{sim.dryLevel=0});
  }else if(mode==="metals"){
   mk("💧 Solvent Check",sim.solventLens,()=>{sim.solventLens=!sim.solventLens});
-  if(st.phase==="bubbling")mk(sim.tubeRun?"🫧 Bubbling On":"🫧 Replay Tubes",sim.tubeRun,()=>{sim.tubeRun=!sim.tubeRun});
+  mk(sim.tubeRun?"🫧 Bubbling On":"🫧 Run Acid Test",sim.tubeRun,()=>{sim.tubeRun=!sim.tubeRun});
  }else if(mode==="residue"){
   mk("1 · Metal",sim.resStep===1,()=>{sim.resStep=1});
   mk("2 · Clear Liquid",sim.resStep===2,()=>{sim.resStep=2});

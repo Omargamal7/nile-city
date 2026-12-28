@@ -13,7 +13,7 @@
   {"name": "go2", "scene": "rule-table", "set": {"rows": [["1", "8"], ["2", "16"], ["3", "24"]], "rule": "+ 7"}, "do": "test", "say": "One pair is not enough. The rule must work for every row."},
   {"name": "go3", "set": {"arms": 4, "middle": 1, "rule": "4 × n + 1", "stage": 10, "result": "41"}, "do": "ahead", "say": "With a rule you can jump ahead. You don't have to draw it."},
   {"name": "go4", "scene": "rule-table", "set": {"rows": [["2", "3"], ["4", "7"], ["6", "11"]], "rule": "× 2 − 1"}, "do": "find", "say": "Double it, then take one away.", "next": "Use it"},
-  {"name": "use", "scene": "rule-table", "set": {"rows": [["28", "4"]], "rule": "÷ 7"}, "at": "rows", "ask": "Input 28, output 4. Yahia says n × 7, Walid says n ÷ 7. Who is right?", "choices": {"walid": "Walid, n ÷ 7", "yahia": "Yahia, n × 7"}, "right": "walid", "wrong": "What do I do to the input to get the output? Times eight, every time.", "then": {"do": "find", "say": "Walid. 28 ÷ 7 = 4."}},
+  {"name": "use", "scene": "rule-table", "set": {"rows": [["28", "4"]], "rule": "÷ 7"}, "at": "rows", "ask": "Input 28, output 4. Yahia says n × 7, Walid says n ÷ 7. Who is right?", "choices": {"walid": "Walid, n ÷ 7", "yahia": "Yahia, n × 7"}, "right": "walid", "wrong": "28 is bigger than 4, so the rule divides: 28 ÷ 7 = 4.", "then": {"do": "find", "say": "Walid. 28 ÷ 7 = 4."}},
   {"name": "fresh", "scene": "rule-table", "set": {"rows": [["3", "12"], ["6", "24"], ["9", "36"]], "rule": "× 4"}, "at": "rows", "ask": "3 → 12, 6 → 24, 9 → 36. What is the rule?", "choices": {"r": "n × 4", "l": "n + 9", "b": "n ÷ 4"}, "look": "three", "right": "r", "wrong": "One pair is not enough. The rule must work for every row.", "then": {"do": "find", "say": "n × 4"}}
  ],
  "later": {

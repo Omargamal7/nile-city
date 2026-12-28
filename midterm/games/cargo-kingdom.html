@@ -14,7 +14,7 @@ const frame=(caption,art)=>R(9,9,542,282,'chip',14)+T(280,36,caption,'strong')+a
 const nums=a=>String(a).replace(/-/g,'−');
 function render(q,i){
 const {mode,given:g,values:v,input}=q.visual, chosen=i===null?null:v[i], good=i===q.answer;let art='';
-const dock=(x,y,number,groups)=>{let k=Math.min(12,Math.max(1,groups)),a=T(x+120,y-8,number+' items','muted');for(let j=0;j<k;j++){let X=x+(j%6)*40,Y=y+Math.floor(j/6)*48;a+=R(X,Y,35,41,'chip',4);if(groups>0)a+=T(X+17.5,Y+26,Math.floor(number/groups),'tiny')}return a+T(x+120,y+105,groups>0?('Left: '+number%groups):'Unloaded','muted')};
+const dock=(x,y,number,groups)=>{let cols=groups>12?5:6,rows=Math.max(1,Math.ceil(Math.min(20,Math.max(1,groups))/cols)),k=Math.min(20,Math.max(1,groups)),cw=cols===5?44:35,ch=rows>=3?30:41,gx=cols===5?48:40,gy=rows>=3?34:48,a=T(x+120,y-8,number+' items','muted');for(let j=0;j<k;j++){let X=x+(j%cols)*gx,Y=y+Math.floor(j/cols)*gy;a+=R(X,Y,cw,ch,'chip',4);if(groups>0)a+=T(X+cw/2,Y+ch/2+5,Math.floor(number/groups),'tiny')}let extra=groups>20?' (+'+(groups-20)+' more)':'';return a+T(x+120,y+112,groups>0?('Left: '+number%groups+extra):'Unloaded','muted')};
 const row=(num,x,y)=>T(x+120,y-10,nums(num),'muted')+Array.from({length:Math.min(24,Math.max(1,num))},(_,j)=>'<rect x="'+(x+j%12*19)+'" y="'+(y+Math.floor(j/12)*22)+'" width="15" height="18" rx="3" fill="#efb86e" stroke="#7e593f"/>').join('');
 const fac=n=>{let a=[];for(let x=1;x<=n;x++)if(n%x===0)a.push(x);return a};
 if(mode==='div'||mode==='factor'){
@@ -24,7 +24,7 @@ if(mode==='div'||mode==='factor'){
   divisors.forEach((d,j)=>{let x=divisors.length===1?160:38+j*270;art+=dock(x,112,n,Number(d));art+=T(x+120,265,n+' ÷ '+d,'strong')})}}
 else if(mode==='prime'||mode==='tree'){
  if(i===null){art+=T(280,72,input,'muted')+R(195,90,170,55)+T(280,125,'Inspect factors')+ln(280,147,160,206)+ln(280,147,400,206)+chip(90,204,140,'?')+chip(330,204,140,'?')}
- else{let f=mode==='tree'?chosen:fac(chosen),num=mode==='tree'?36:chosen;art+=chip(195,60,170,num)+f.slice(0,8).map((z,j)=>{let x=36+j*488/Math.max(1,f.length);return ln(280,105,x+29,175)+chip(x,173,Math.min(57,480/f.length),z)}).join('')+T(280,267,mode==='tree'?('Product: '+f.reduce((a,b)=>a*b,1)):f.length+' positive factors','strong')}}
+ else{let f=mode==='tree'?chosen:fac(chosen),num=mode==='tree'?36:chosen,opt=String(q.options[i]||''),cls=(mode==='prime'&&/composite|not prime/i.test(opt)&&f.length===2)?'bad':'chip',cap=mode==='tree'?('Product: '+f.reduce((a,b)=>a*b,1)):(cls==='bad'?f.length+' factors — '+num+' is prime, not composite':f.length+' positive factors');art+=chip(195,60,170,num,cls)+f.slice(0,8).map((z,j)=>{let x=36+j*488/Math.max(1,f.length);return ln(280,105,x+29,175)+chip(x,173,Math.min(57,480/f.length),z)}).join('')+T(280,267,cap,'strong')}}
 else if(mode==='gcf'||mode==='groups'||mode==='pair'){
  let pair=mode==='pair'?(chosen??[0,0]):g;
  if(i===null){art+=row(pair[0]||12,32,100)+row(pair[1]||12,298,100)+T(280,231,'Choose a grouping instruction','strong')}

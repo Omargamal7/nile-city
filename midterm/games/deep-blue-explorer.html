@@ -27,7 +27,7 @@ art+=R(20,65,520,65,'chip')+T(280,90,input,'strong')+T(280,117,'Surface and dept
 for(let j=0;j<=10;j++){let k=lo+(hi-lo)*j/10,x=X(k);art+=ln(x,Y-8,x,Y+10);if(j%2===0)art+=T(x,Y+30,nums(Math.round(k*100)/100),'tiny')}
 if(lo<=0&&hi>=0)art+=ln(X(0),Y-16,X(0),Y+13,'#f9d58a',3)+T(X(0),Y-20,'0','tiny');
 if(i!==null){const points=mode==='compare'?[g[2],g[3]]:mode==='distcompare'?[g[2],g[3]]:mode==='smallest'?v:mode==='interval'?[g[2],g[3],ans]:mode==='opposite'?[g[2],ans]:mode==='distance'||mode==='outside'?[g[2],0]:[ans];
-points.forEach((p,j)=>{let x=X(p);art+=C(x,Y,8,p===ans?'#ffdc8a':'#8fd7bd')+ln(x,Y-6,x,Y-35-(j%2)*20)+T(x,Y-42-(j%2)*20,nums(Number(p.toFixed(3))),'tiny')});if(mode.includes('distance')||mode==='outside'||mode==='distcompare'||mode==='opposite'){let p=points[0];art+=ln(X(0),215,X(p),215,'#f8d58a',5)+T((X(0)+X(p))/2,240,'Distance '+Math.abs(p),'tiny')}
+points.forEach((p,j)=>{let over=p>hi,under=p<lo,x=over?524:under?36:X(p),col=p===ans?'#ffdc8a':'#8fd7bd',lbl=nums(Number(p.toFixed(3)))+(over?' →':under?' ←':'');art+=C(x,Y,8,col)+ln(x,Y-6,x,Y-35-(j%2)*20)+T(over?488:under?72:x,Y-42-(j%2)*20,lbl,'tiny')});if(mode.includes('distance')||mode==='outside'||mode==='distcompare'||mode==='opposite'){let p=points[0];art+=ln(X(0),215,X(p),215,'#f8d58a',5)+T((X(0)+X(p))/2,240,'Distance '+Math.abs(p),'tiny')}
 art+=T(280,269, 'Selected: '+q.options[i],'strong')}
 else art+=T(280,269,'Choose a beacon or navigation reading','muted');
 return frame('Deep blue explorer • dive console',art);
