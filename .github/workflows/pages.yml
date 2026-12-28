@@ -7,30 +7,74 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.artifact.outputs.name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build
+      - name: Build once
         env:
           LC_ALL: C.UTF-8
         run: python3 build.py && python3 build.py sample && python3 midterm/web_build.py
-      - name: Test in Chrome, before anything is published
-        timeout-minutes: 45
+      - name: Seal exact artifacts
+        run: |
+          python3 midterm/qa/ci_artifact.py seal
+          tar -cf qa-artifact/build.tar midterm/build midterm/site Nile-City-Two-Lessons.html
+          (cd qa-artifact && sha256sum build.tar > build.sha256)
+      - id: artifact
+        run: echo "name=nile-build-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: qa-artifact/
+          if-no-files-found: error
+          retention-days: 7
+  tests:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        suite: [core, account-reward-arabic, grade6, english5, english6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.artifact }}
+          path: qa-artifact
+      - name: Verify and restore build
+        run: |
+          (cd qa-artifact && sha256sum -c build.sha256)
+          tar -xf qa-artifact/build.tar
+          python3 midterm/qa/ci_artifact.py verify
+      - name: Install Chromium
         run: |
           pip install playwright
           playwright install --with-deps chromium
-          bash midterm/qa/before_publish.sh
+      - name: Test in Chrome, before anything is published
+        if: matrix.suite == 'core'
+        timeout-minutes: 45
+        run: bash midterm/qa/before_publish.sh
       - name: Test account isolation and cloud sync with mock API
+        if: matrix.suite == 'account-reward-arabic'
         timeout-minutes: 20
         env:
           LC_ALL: C.UTF-8
@@ -39,15 +83,23 @@ jobs:
           python3 -u midterm/qa/accounttest.py
           python3 -u midterm/qa/grade_separationtest.py
       - name: Test twentyfold rewards, legacy balances and explanation isolation
+        if: matrix.suite == 'account-reward-arabic'
         timeout-minutes: 15
         run: |
           python3 -u midterm/qa/coin20test.py
           python3 -u midterm/qa/lessonrewardtest.py
+      - name: Test source-linked Arabic parsing and narration in both formats
+        if: matrix.suite == 'account-reward-arabic'
+        timeout-minutes: 15
+        run: |
+          python3 -u midterm/qa/arabicparsingtest.py
+          python3 -u midterm/qa/arabicvoicetest.py
       - name: Test Grade 6 lessons, games and profile separation
+        if: matrix.suite == 'grade6'
         timeout-minutes: 20
         run: python3 -u midterm/qa/g6test.py
       - name: Native Grade 6 touch and rendered typography gate
-        id: native_g6_visual
+        if: matrix.suite == 'grade6'
         timeout-minutes: 25
         env:
           NILE_VISUAL_REPORT: qa-reports/g6-native-visual.json
@@ -55,26 +107,69 @@ jobs:
           python3 -u midterm/qa/visualgate.py
           PHONE_ONLY=1 python3 -u midterm/qa/g6recalltest.py
           python3 -u midterm/qa/g6touchtest.py
-      - name: Test both grades’ A-Level English papers and practice
-        if: success() || steps.native_g6_visual.conclusion == 'failure'
+      - name: Test all English game banks (both grades)
+        if: matrix.suite == 'english6'
+        timeout-minutes: 55
+        run: python3 -u midterm/qa/english_matrix.py
+      - name: Test Grade 5 A-Level English papers and practice
+        if: matrix.suite == 'english5'
         timeout-minutes: 55
         env:
-          NILE_VISUAL_REPORT: qa-reports/english-visual.json
-        run: |
-          python3 -u midterm/qa/english_matrix.py
-          python3 -u midterm/qa/englishtest.py
-      - name: Test source-linked Arabic parsing and narration in both formats
-        timeout-minutes: 15
-        run: |
-          python3 -u midterm/qa/arabicparsingtest.py
-          python3 -u midterm/qa/arabicvoicetest.py
+          ENGLISH_GRADE: '5'
+          NILE_VISUAL_REPORT: qa-reports/english-g5-visual.json
+        run: python3 -u midterm/qa/englishtest.py
+      - name: Test Grade 6 A-Level English papers and practice
+        if: matrix.suite == 'english6'
+        timeout-minutes: 55
+        env:
+          ENGLISH_GRADE: '6'
+          NILE_VISUAL_REPORT: qa-reports/english-g6-visual.json
+        run: python3 -u midterm/qa/englishtest.py
       - name: Retain rendered typography diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lesson-visual-quality
+          name: lesson-visual-quality-${{ matrix.suite }}-${{ github.run_attempt }}
           path: qa-reports/*.json
           if-no-files-found: ignore
+  build:
+    # Keep the existing required check name. A skipped/failed/cancelled
+    # prerequisite must NEVER look like a passing publication gate.
+    if: always()
+    needs: [prepare, tests]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Require every expected suite
+        env:
+          PREPARE: ${{ needs.prepare.result }}
+          TESTS: ${{ needs.tests.result }}
+        run: |
+          test "$PREPARE" = success
+          test "$TESTS" = success
+      - if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - if: github.event_name != 'pull_request'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: github.event_name != 'pull_request'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.artifact }}
+          path: qa-artifact
+      - name: Verify exact tested build before publishing
+        if: github.event_name != 'pull_request'
+        run: |
+          (cd qa-artifact && sha256sum -c build.sha256)
+          tar -xf qa-artifact/build.tar
+          python3 midterm/qa/ci_artifact.py verify
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'
@@ -85,6 +180,9 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
