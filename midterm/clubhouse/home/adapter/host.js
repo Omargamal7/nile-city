@@ -47,19 +47,20 @@
   }
   return true;
  }
+ const layoutFor=(b,layout)=>b.homeGardenExpansion===true&&layout.expanded?layout.expanded:layout;
  function create({bank,tell,buy,catalog,layout,finishes=[]}){
   if(!catalog||!layout)throw Error('Home catalogue/layout unavailable');
   function initialize(){
    const b=bank();
    if(!verifyFinishLinks(b,finishes))throw Error('Room décor inventory is inconsistent. Keep the backup; no changes made.');
    if(b.homeV1!==undefined){
-    if(!validate(b.homeV1,catalog,layout)||!verifyLinks(b,b.homeV1,catalog))throw Error('Home save is inconsistent. Keep the backup; no changes made.');
+    if(!validate(b.homeV1,catalog,layoutFor(b,layout))||!verifyLinks(b,b.homeV1,catalog))throw Error('Home save is inconsistent. Keep the backup; no changes made.');
     return b;
    }
    if(Object.keys(b.put).some(k=>k.startsWith('home:')))throw Error('Existing home placement without coordinates. Keep the backup; no changes made.');
    const items=layout.starterItems.map((i,n)=>cleanItem({instanceId:'h'+(n+1),...i}));
    const state={v:1,items,avatar:{...layout.spawn,heading:0,look:{skin:0,hair:0,shirt:0}},serial:items.length};
-   if(!validate(state,catalog,layout))throw Error('Starter layout invalid.');
+   if(!validate(state,catalog,layoutFor(b,layout)))throw Error('Starter layout invalid.');
    const own={...b.own},put={...b.put};
    for(const i of items){const count=placedCounts(put)[i.typeId]||0;if((own[i.typeId]||0)<=count)own[i.typeId]=count+1;put[key(i.instanceId)]=i.typeId}
    b.own=own;b.put=put;b.homeV1=state;tell({event:'home:initialized'});
@@ -69,7 +70,7 @@
   function reject(reason,b){return {ok:false,reason,state:b?.homeV1?clone(b.homeV1):null}}
   function commit(kind,proposed,details={}){
    let b;try{b=initialize()}catch(e){return reject(e.message)}
-   if(!validate(proposed,catalog,layout))return reject('This placement or home state is invalid.',b);
+   if(!validate(proposed,catalog,layoutFor(b,layout)))return reject('This placement or home state is invalid.',b);
    const next=cleanState(proposed),old=b.homeV1;
    if(next.serial<old.serial)return reject('Item sequence cannot go backwards.',b);
    const oldBy=new Map(old.items.map(i=>[i.instanceId,i])),newBy=new Map(next.items.map(i=>[i.instanceId,i]));
@@ -109,8 +110,8 @@
    tell({event:'put',place:slot,id:active?id:null});
    return true;
   }
-  return {snapshot,commit,roomDecor,setDecor,buy(typeId){initialize();if(!Object.hasOwn(catalog,typeId))return false;return buy(typeId)}};
+  return {snapshot,commit,roomDecor,setDecor,layout:()=>layoutFor(bank(),layout),gardenOffer:()=>({unlocked:bank().homeGardenExpansion===true,price:layout.gardenExpansionPrice||0}),expandGarden(){if(typeof NileAccount==='object'&&NileAccount.isSignedIn())return false;const b=initialize(),price=layout.gardenExpansionPrice;if(!layout.expanded||!Number.isSafeInteger(price)||price<=0||b.homeGardenExpansion===true||!Number.isSafeInteger(b.coins)||b.coins<price)return false;b.coins-=price;b.homeGardenExpansion=true;tell({event:'home:garden-expanded'});return true},buy(typeId){initialize();if(!Object.hasOwn(catalog,typeId))return false;return buy(typeId)}};
  }
- function validateBackup(b,catalog,layout){if(!object(b)||!verifyFinishLinks(b,window.NileHomeFinishes||[]))return false;const has=Object.keys(b.put||{}).some(k=>k.startsWith('home:'));if(b.homeV1===undefined)return !has;if(!catalog||!layout||!object(b.own)||!object(b.put))return false;return validate(b.homeV1,catalog,layout)&&verifyLinks(b,b.homeV1,catalog)}
+ function validateBackup(b,catalog,layout){if(!object(b)||b.homeGardenExpansion!==undefined&&b.homeGardenExpansion!==true||!verifyFinishLinks(b,window.NileHomeFinishes||[]))return false;const has=Object.keys(b.put||{}).some(k=>k.startsWith('home:'));if(b.homeV1===undefined)return !has;if(!catalog||!layout||!object(b.own)||!object(b.put))return false;return validate(b.homeV1,catalog,layoutFor(b,layout))&&verifyLinks(b,b.homeV1,catalog)}
  window.NileHomeHost=Object.freeze({create,validate,validateBackup});
 })();

@@ -383,6 +383,11 @@ function homeGardenBackdrop(T,tr,root,layout,b){
   x.strokeStyle='#d3bf9a';x.lineWidth=1.1*sx;x.beginPath();x.moveTo(X(-8),0);x.lineTo(X(-8),Z(15));x.quadraticCurveTo(X(0),Z(18),X(8),Z(15));x.lineTo(X(8),0);x.stroke();
   x.fillStyle='#669ba7';x.beginPath();x.moveTo(0,Z(18));x.bezierCurveTo(W*.27,Z(16.7),W*.7,Z(20),W,Z(17.5));x.lineTo(W,W);x.lineTo(0,W);x.closePath();x.fill();
   for(let i=0;i<65;i++){x.fillStyle='rgba(202,227,218,.19)';x.fillRect(rnd()*W,Z(19)+rnd()*(W-Z(19)),6+rnd()*20,1)}
+  // Visually communicate unpurchased land without adding a collision surface.
+  if(!layout.gardenUnlocked){
+    x.fillStyle='#bcad80';x.fillRect(X(-6),Z(9.6),12*sx,3.5*sz);
+    x.strokeStyle='rgba(92,77,48,.35)';x.lineWidth=1.3;x.setLineDash([5,5]);x.strokeRect(X(-6)+2,Z(9.6)+2,12*sx-4,3.5*sz-4);x.setLineDash([]);
+  }
   // Top-down orchard texture: flat context, not interactive plants.
   for(let i=0;i<24;i++){const side=i%2?1:-1,a=X(side*(9.5+rnd()*2)),d=Z(-5+rnd()*18),r=5+rnd()*5;x.fillStyle='rgba(50,81,48,.23)';x.beginPath();x.ellipse(a+3,d+4,r*1.1,r*.8,0,0,Math.PI*2);x.fill();x.fillStyle=['#67885a','#779765','#557b50'][i%3];x.beginPath();x.arc(a,d,r,0,Math.PI*2);x.fill()}
   const tex=tr.t(new T.CanvasTexture(c));tex.colorSpace=T.SRGBColorSpace;

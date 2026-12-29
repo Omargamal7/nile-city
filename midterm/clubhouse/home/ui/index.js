@@ -41,7 +41,8 @@
  };
  const itemIcon=id=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 40 42');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','nh-thumbnail');svg.innerHTML=iconByType[id]||'';return svg};
  const pretty={sit:'Sit & relax',rest:'Rest',tea:'Enjoy tea',read:'Read',toggle:'Switch light',swing:'Swing',water:'Water flowers',swim:'Swim',soak:'Relax in Jacuzzi',pet:'Pet cat',cook:'Cook a meal'};
- function mount(container,{THREE,layout,catalog,art,engine,host,onBack,quality={dpr:1,post:false,shadows:false}}){
+ function mount(container,{THREE,layout,catalog,art,engine,host,onBack,onExpand,quality={dpr:1,post:false,shadows:false}}){
+  layout=host.layout?.()||layout;
   let disposed=false,mode='explore',controller=null,pending=null,selected=null,preview=null,styleFilter='all';
   const root=el('section','nh-root'),header=el('header','nh-top'),title=el('span','nh-title','My Home'),coins=el('span','nh-coins'),back=button('Clubhouse',()=>{dispose();onBack?.()},'nh-back');header.append(back,title,coins);root.append(header);
   const stage=el('div','nh-stage'),canvas=el('canvas','nh-canvas');canvas.tabIndex=0;canvas.setAttribute('aria-label','Your home. Tap the floor to walk.');stage.append(canvas);
@@ -55,6 +56,20 @@
    }
    views.setAttribute('aria-label','Home and garden camera views');stage.append(views);
   }
+  const offer=host.gardenOffer?.();
+  const expansion=offer&&!offer.unlocked&&offer.price>0&&onExpand?button('Expand garden · '+offer.price+' coins',async()=>{
+   if(mode!=='explore'||disposed)return;const fresh=host.gardenOffer();if(fresh.unlocked){onExpand();return}
+   if(stock().coins<fresh.price){setNote('Earn '+(fresh.price-stock().coins)+' more coins to unlock this extra land.');return}
+   if(!window.confirm('Unlock the larger garden permanently for '+fresh.price+' coins?'))return;
+   if(typeof NileAccount==='object'&&NileAccount.isSignedIn()){
+    if(typeof NileAccount.expandGarden!=='function'){setNote('Connect and sync your account before expanding.');return}
+    stopJoy();controller.cancelAction?.();controller.stopSteer();root.inert=true;setNote('Confirming garden purchase with your cloud account…');
+    try{const result=await NileAccount.expandGarden();if(disposed)return;if(result?.ok){onExpand();return}setNote(result?.message||'Sync first, then try again. No local coins were taken.');}
+    finally{if(!disposed)root.inert=false}
+   }else if(host.expandGarden())onExpand();else setNote('Garden expansion not purchased.');
+  },'nh-garden-expand'):null;
+  if(expansion){expansion.hidden=true;stage.append(expansion)}
+  let areaView='home';
   const note=el('div','nh-note','Move with the joystick, or tap the floor.');note.setAttribute('role','status');stage.append(note);
   const panel=el('aside','nh-panel');panel.hidden=true;stage.append(panel);
   const acts=el('div','nh-actions');acts.hidden=true;stage.append(acts);
@@ -139,7 +154,7 @@
   }
   function switchMode(m){
    endDecor();
-   stopJoy();controller.stopSteer();controller.setMode(m);mode=m;panel.dataset.mode=m;views.hidden=m==='avatar';stopPending();selected=null;panel.hidden=m==='explore';joy.hidden=m!=='explore';
+   stopJoy();controller.stopSteer();controller.setMode(m);mode=m;if(expansion)expansion.hidden=m!=='explore'||areaView!=='garden';panel.dataset.mode=m;views.hidden=m==='avatar';stopPending();selected=null;panel.hidden=m==='explore';joy.hidden=m!=='explore';
    for(const [b,name] of [[explore,'explore'],[furnish,'furnish'],[avatar,'avatar']]){b.classList.toggle('nh-active',m===name);b.setAttribute('aria-pressed',String(m===name))}
    if(m==='furnish'){renderCatalog();setNote('Choose an item, or tap an existing item to move it.')}
    else if(m==='avatar'){renderLook();setNote('Make your character your own.')}else setNote('Move with the joystick, or tap the floor.');
@@ -211,7 +226,7 @@
    }
    acts.append(button('Close',()=>{acts.hidden=true;selected=null}));acts.hidden=false;
   }
-  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(pending?placementMessage(e.reason||e.code,true):e.message||e.text||e.reason);if(e.type==='camera-area'){for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
+  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(pending?placementMessage(e.reason||e.code,true):e.message||e.text||e.reason);if(e.type==='camera-area'){areaView=e.area;if(expansion)expansion.hidden=mode!=='explore'||areaView!=='garden';for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
   controller=engine.mount({THREE,canvas,layout,catalog,art,host,quality,emit});
   if(!controller)throw Error('Home engine did not mount');
   let jp=null,keys=new Set(),points=new Map(),moved=false;

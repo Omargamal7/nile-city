@@ -59,6 +59,7 @@ var transfer=restore=>{
  btn.onclick=()=>{
   try{
    const v=readCode(box.value)
+   if(v.all&&shelf().house?.homeGardenExpansion===true&&v.all.house?.homeGardenExpansion!==true)throw Error('This older backup would remove your purchased garden. Keep the current save.')
    if(checked!==box.value){checked=box.value;msg.textContent=(v.all?'This has '+saveLessons(v.all)+' and '+(v.all.house?.coins||0)+' coins. ':'This older backup has only Film Studio, Nile Diner and Rescue Egypt. ')+'Replace the progress of Player '+(player+1)+' on this device?';btn.textContent='Yes, replace it';return}
    // Validate and draw the candidate without writing either storage key. The two
    // profile keys must then be committed together or restored to their old values.

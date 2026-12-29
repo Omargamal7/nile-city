@@ -69,3 +69,24 @@ for(const change of [
 assert.equal(vm.runInContext("clubBank.set('finish:walls','home-chair')",ctx),false);
 assert.equal(vm.runInContext("clubBank.set('pitch:2','finish-walls')",ctx),false);
 console.log('PASS reserved décor slots reject malformed backup and generic placement.');
+
+// Paid extension: old profile remains unchanged, a single atomic debit buys the entitlement.
+saved=JSON.parse(oldSave);const untouched=JSON.stringify(saved),writeBefore=writes;
+assert.equal(host.layout().zones.find(z=>z.id==='garden').zMax,9.6);
+assert.equal(host.expandGarden(),false);assert.equal(JSON.stringify(saved),untouched);assert.equal(writes,writeBefore);
+saved.house.coins=11999;assert.equal(host.expandGarden(),false);assert.equal(saved.house.coins,11999);assert.equal(writes,writeBefore);
+saved.house.coins=12800;const oldHome=JSON.stringify(saved.house.homeV1);assert.equal(host.expandGarden(),true);assert.equal(saved.house.coins,800);assert.equal(saved.house.homeGardenExpansion,true);assert.equal(JSON.stringify(saved.house.homeV1),oldHome);assert.equal(writes,writeBefore+1);
+assert.equal(host.expandGarden(),false);assert.equal(saved.house.coins,800);assert.equal(writes,writeBefore+1);
+assert.equal(host.layout().zones.find(z=>z.id==='garden').zMax,13.1);
+assert(host.buy('home-flowers'));const crop=host.snapshot().state;crop.serial++;crop.items.push({instanceId:'h'+crop.serial,typeId:'home-flowers',x:-4.3,z:11.5,r:0});assert(host.commit('place',crop).ok);
+ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;assert(vm.runInContext('saveSound(candidate)',ctx));delete ctx.candidate.house.homeGardenExpansion;assert.equal(vm.runInContext('saveSound(candidate)',ctx),false);
+const paid=JSON.stringify(saved);saved=JSON.parse(JSON.stringify(initial));assert.equal(host.gardenOffer().unlocked,false);assert.equal(host.layout().zones.find(z=>z.id==='garden').zMax,9.6);assert.equal(saved.house.coins,1500);
+saved=JSON.parse(paid);assert.equal(host.gardenOffer().unlocked,true);assert.equal(host.snapshot().coins,550);assert.equal(host.snapshot().state.items.find(i=>i.typeId==='home-flowers').z,11.5);
+console.log('PASS extension: insufficient funds no-op, one atomic spend, duplicate no-op, new bounds, NC2 entitlement/placement validation, profile isolation, reload.');
+// Exact balance and real navigation/placement bounds, including the visible but unowned outer parcel.
+saved=JSON.parse(JSON.stringify(initial));saved.house.coins=12000;host.snapshot();
+vm.runInContext(fs.readFileSync(path.join(root,'home/engine/core.js'),'utf8'),ctx);
+const bounds=vm.runInContext(`(()=>{let h=clubBank.homeHost(),C=NileHomeEngine._core;let w={layout:h.layout(),catalog:NileHomeCatalog,state:h.snapshot().state,available:{'home-flowers':1}};return [C.canOccupy(1,11,w),C.canPlace({typeId:'home-flowers',x:-4.3,z:11.5,r:0},w).ok]})()`,ctx);
+assert.equal(JSON.stringify(bounds),'[false,false]');assert(host.expandGarden());assert.equal(host.snapshot().coins,0);assert.equal(host.expandGarden(),false);
+const unlocked=vm.runInContext(`(()=>{let h=clubBank.homeHost(),C=NileHomeEngine._core;let w={layout:h.layout(),catalog:NileHomeCatalog,state:h.snapshot().state,available:{'home-flowers':1}};return [C.canOccupy(1,11,w),C.canPlace({typeId:'home-flowers',x:-4.3,z:11.5,r:0},w).ok,C.canOccupy(7,11,w)]})()`,ctx);
+assert.equal(JSON.stringify(unlocked),'[true,true,false]');console.log('PASS exact coin balance and locked/outside geometry never walkable or placeable.');
