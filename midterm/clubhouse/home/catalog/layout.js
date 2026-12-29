@@ -23,5 +23,7 @@
  {typeId:'home-plant',x:-5.35,z:4.6,r:0},
  {typeId:'home-rug',x:-4,z:-1.4,r:0}
  ]};
- window.NileHomeLayout=Object.freeze(layout);
+ // One-time virtual-coin expansion; old coordinates and free starter yard are unchanged.
+ const expanded={...layout,zones:layout.zones.map(zone=>zone.id==='garden'?{...zone,zMax:13.1}:zone.id==='planting'?{...zone,zMax:12.65}:zone),gardenUnlocked:true};
+ window.NileHomeLayout=Object.freeze({...layout,gardenExpansionPrice:12000,expanded:Object.freeze(expanded)});
 })();
