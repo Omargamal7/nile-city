@@ -18,10 +18,11 @@ window.addEventListener('message',e=>{
  const frame=[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source),door=frame&&clubFrames.get(frame),m=e.data
  if(!door||!frame.isConnected||!m||typeof m!=='object')return
  if(typeof NileAccount==='object'&&door.gen!==NileAccount.gen())return
- if(door.english&&m.event==='english-stop'){arabicPractice.stopOwner(frame);return}
+ if(door.english&&m.event==='english-stop'){if(typeof arabicPractice==='object')arabicPractice.stopOwner(frame);return}
  if(door.english&&m.event==='english-read'){
   const parts=m.parts,id=m.id;
   if(!Number.isSafeInteger(id)||id<1||!Array.isArray(parts)||!parts.length||parts.length>64||parts.some(t=>typeof t!=='string'||!t.trim()||t.length>4000)||parts.reduce((n,t)=>n+t.length,0)>20000)return;
+  if(typeof arabicPractice!=='object'){frame.contentWindow.postMessage({event:'english-status',id,message:'Read aloud is unavailable in this view.',active:false},'*');return}
   arabicPractice.readEnglishParts({parts:parts.map((text,i)=>({text,label:i?'part '+(i+1):'question'})),owner:frame,notify:message=>{
    if(frame.isConnected&&clubFrames.get(frame)===door&&(typeof NileAccount!=='object'||door.gen===NileAccount.gen()))frame.contentWindow.postMessage({event:'english-status',id,message,active:message.startsWith('Reading ')},'*')
   }});return
