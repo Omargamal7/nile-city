@@ -1001,7 +1001,7 @@
     function cameraZoom(delta) {
       if (disposed || !Number.isFinite(delta)) return false;
       // delta is signed: positive zooms in, negative zooms out.
-      zoom = clamp(zoom * Math.exp(clamp(delta, -2, 2) * 0.12), 0.68, 1.8);
+      zoom = clamp(zoom * Math.exp(clamp(delta, -2, 2) * 0.12), 0.68, mode==='avatar'?1.8:2.6);
       updateCamera(); requestFrame(); return true;
     }
 
@@ -1254,7 +1254,7 @@
         const [a, b] = [...pointerState.values()];
         const distance = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinchDistance > 0) {
-          zoom = clamp(pinchZoom * distance / pinchDistance, 0.68, 1.8);
+          zoom = clamp(pinchZoom * distance / pinchDistance, 0.68, mode==='avatar'?1.8:2.6);
           updateCamera(); requestFrame();
         }
       }

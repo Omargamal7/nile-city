@@ -68,8 +68,8 @@ with sync_playwright() as pw:
         for day in range(2):page.evaluate("(day)=>{window.__rewardDay=day;for(let i=0;i<30;i++)clubBank.answer({game:'kit',id:'cook-'+day+'-'+i,right:true,ms:2200})}",day)
         assert page.evaluate('clubBank.coins')==6000
         page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
-        btn(page,'Furnish').click();btn(page,'Cooking station 180 coins').click()
-        assert state(page)['coins']==5820
+        btn(page,'Furnish').click();btn(page,'Cooking station 1800 coins').click()
+        assert state(page)['coins']==4200
         for dest in [(-3.7,1.3),(-4.5,.9),(-3.75,2.2)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
@@ -83,10 +83,10 @@ with sync_playwright() as pw:
         if w==962:shot(page,'cooking-tablet.png')
         joystick_exit(page)
         btn(page,'Furnish').click();btn(page,'Hide catalog').click();tap(page,'item',cat['instanceId']);btn(page,'Store').click()
-        assert not any(i['instanceId']==cat['instanceId'] for i in state(page)['state']['items']) and state(page)['coins']==5820
+        assert not any(i['instanceId']==cat['instanceId'] for i in state(page)['state']['items']) and state(page)['coins']==4200
         btn(page,'Furnish').click();btn(page,'Cooking station 1 ready to place').click();tap(page,'floor',dest=(-3.7,1.3));btn(page,'Place').click()
         restored=next(i for i in state(page)['state']['items'] if i['typeId']=='home-kitchen')
-        assert restored['instanceId']!=cat['instanceId'] and state(page)['coins']==5820
-        btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded');page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);assert state(page)['coins']==5820 and any(i==restored for i in state(page)['state']['items'])
+        assert restored['instanceId']!=cat['instanceId'] and state(page)['coins']==4200
+        btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded');page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);assert state(page)['coins']==4200 and any(i==restored for i in state(page)['state']['items'])
         assert not errors,errors
         print(f'PASS {w}x{h} {motion}: Cooking station earned, bought, placed, cook, joystick exit, store/re-place/reload',flush=True);b.close()
