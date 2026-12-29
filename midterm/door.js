@@ -6,7 +6,8 @@ function clubOpen(frame,name,{start=name,part=null,saved=null,on}){
  const js=x=>JSON.stringify(x).replace(/</g,'\\u003c')
  const gen=typeof NileAccount==='object'?NileAccount.gen():0
  const arabic=['penalty-shootout','plural-crafting','spot-the-foul','kit','mine'].includes(start)&&(openPack.about[start]?.subject??'ar')==='ar'
- clubFrames.set(frame,{on,game:start,gen,arabic})
+ const english=['english-evidence','english-workshop'].includes(start)
+ clubFrames.set(frame,{on,game:start,gen,arabic,english})
  frame.srcdoc=bundles[name].replace('<head>',()=>`<head><script>
  const clubStart=${js(start)},clubPart=${js(part)},clubSound=${shelf().sound!==false},clubArabic=${js(arabic?arabicPractice.settings():null)},clubExit=()=>parent.postMessage({event:'return'},'*');
  let clubValue=${js(saved)};
@@ -17,6 +18,15 @@ window.addEventListener('message',e=>{
  const frame=[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source),door=frame&&clubFrames.get(frame),m=e.data
  if(!door||!frame.isConnected||!m||typeof m!=='object')return
  if(typeof NileAccount==='object'&&door.gen!==NileAccount.gen())return
+ if(door.english&&m.event==='english-stop'){if(typeof arabicPractice==='object')arabicPractice.stopOwner(frame);return}
+ if(door.english&&m.event==='english-read'){
+  const parts=m.parts,id=m.id;
+  if(!Number.isSafeInteger(id)||id<1||!Array.isArray(parts)||!parts.length||parts.length>64||parts.some(t=>typeof t!=='string'||!t.trim()||t.length>4000)||parts.reduce((n,t)=>n+t.length,0)>20000)return;
+  if(typeof arabicPractice!=='object'){frame.contentWindow.postMessage({event:'english-status',id,message:'Read aloud is unavailable in this view.',active:false},'*');return}
+  arabicPractice.readEnglishParts({parts:parts.map((text,i)=>({text,label:i?'part '+(i+1):'question'})),owner:frame,notify:message=>{
+   if(frame.isConnected&&clubFrames.get(frame)===door&&(typeof NileAccount!=='object'||door.gen===NileAccount.gen()))frame.contentWindow.postMessage({event:'english-status',id,message,active:message.startsWith('Reading ')},'*')
+  }});return
+ }
  if(door.arabic&&m.event==='arabic-setting'){
   if(arabicPractice.change(m.key,m.on))frame.contentWindow.postMessage({event:'arabic-settings',settings:arabicPractice.settings()},'*');return
  }

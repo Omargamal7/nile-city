@@ -28,3 +28,7 @@ body.club .cbNext{position:fixed;z-index:50;bottom:max(10px,env(safe-area-inset-
 @media(prefers-reduced-motion:reduce){.cbLand{animation:none}}
 #clubBar button[hidden]{display:none!important}.cbPracticeToggle{min-height:44px;border:0;border-radius:12px;background:#e3e8ff;color:#192239;font:700 16px system-ui;padding:8px}.cbPracticeToggle[aria-pressed="false"]{background:#d7e0e3;color:#42515d}.cbPracticeStatus{position:sticky;top:48px;z-index:59;margin:0;padding:5px 10px;background:#fff3c7;color:#273443;font:600 13px/1.3 system-ui}.cbPracticeStatus:empty{display:none}.cbHintsOff:not(.said) :is(.trans,.mean,.en,.fb.hint,#explain){display:none!important}.cbHintsOff :is(#transToggle,.kbd-hint){display:none!important}
 @media(max-width:600px){#clubBar:has([data-cb="ar-read"]){gap:3px;padding-inline:4px}#clubBar:has([data-cb="ar-read"]) button{padding-inline:5px}#clubBar:has([data-cb="ar-read"]) .cbDots{gap:2px}#clubBar:has([data-cb="ar-read"]) .cbDots i{min-width:2px}}
+
+.cbEnglishStatus{background:#192740;color:#f0f5ff;border-bottom:1px solid #334667}
+#clubBar [data-cb="en-read"][aria-pressed="true"]{background:#243b65;outline:2px solid #9dbdff}
+@media(max-width:600px){#clubBar:has([data-cb="en-read"]){gap:3px;padding-inline:4px}#clubBar:has([data-cb="en-read"]) button{padding-inline:5px}#clubBar:has([data-cb="en-read"]) .cbLabel{min-width:0}#clubBar:has([data-cb="en-read"]) .cbDots{gap:2px}#clubBar:has([data-cb="en-read"]) .cbDots i{min-width:2px}}
