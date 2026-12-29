@@ -22,6 +22,62 @@ function pilotWritingOpen(groupIndex){
  revMain('writing',`<section aria-label="A-Level Writing Studio"><div id="writing-host"></div></section>`,'en')
  NileWritingStudio.mount({host:document.getElementById('writing-host'),grade:Number(openPack.grade),html:writingStudioHTML,guestSlot:()=>player,onClose:back})
 }
+
+// Temporary, date-scoped route into the existing A-Level games. Read the
+// actual lesson links; do not create another question bank or change lesson state.
+const pilotExamStart='2026-12-29',pilotExamEnd='2026-12-30'
+function pilotExamPlan(){
+ const day=today()
+ if(day<pilotExamStart||day>pilotExamEnd||openPack.term!==1)return null
+ const grade=Number(openPack.grade),paper=grade===5?2:grade===6?1:0
+ if(!paper||openPack.id!=='g'+grade+'t1')return null
+ const groups=grade===5?[
+  ['Reading Detective','Reading',501,505,'english-evidence',()=> 'Reading Detective'],
+  ['Vocabulary Quest','Vocabulary',506,511,'english-workshop',()=> 'Vocabulary Quest'],
+  ['Story Studio and Writer’s Workshop','Writing',512,515,'english-workshop',n=>n===512?'Story Studio':'Writer’s Workshop']
+ ]:[
+  ['Reading Detective','Reading',601,604,'english-evidence',()=> 'Reading Detective'],
+  ['Grammar Repair Shop and Writer’s Workshop','Grammar',605,612,'english-workshop',n=>n===610?'Writer’s Workshop':'Grammar Repair Shop'],
+  ['Essay Architect','Essay',613,615,'english-workshop',()=> 'Essay Architect']
+ ]
+ const prefix=openPack.id+'-en-p'+paper+'-',byOrder=new Map(Object.values(lessons).filter(o=>o.subject==='en').map(o=>[o.order,o]))
+ const sections=[]
+ for(const [name,short,first,last,game,mode] of groups){
+  if(!openPack.games.includes(game)||clubPack(game)!==game)return null
+  const rows=[]
+  for(let n=first;n<=last;n++){
+   const o=byOrder.get(n),links=o&&lessonGames(o).filter(g=>g.game===game)
+   if(!o||pilotGroup('en',o.order)!=='Paper '+paper||links.length!==1)return null
+   const items=links[0].items
+   if(!Array.isArray(items)||!items.length||items.some(id=>typeof id!=='string'||!id.startsWith(prefix)))return null
+   rows.push({n,title:o.title,game,mode:mode(n),items})
+  }
+  sections.push({name,short,rows})
+ }
+ return {grade,paper,sections}
+}
+const pilotExamText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function pilotExamShortcut(){
+ const plan=pilotExamPlan();if(!plan)return ''
+ return `<button class="pExamShortcut" data-aexam-paper="${plan.paper}" onclick="pilotExamOpen()"><span>Wed 30 Dec · A-Level English</span><strong>Paper ${plan.paper} exam practice</strong><small>15 direct game rounds · Grade ${plan.grade} ${icon('next',18)}</small></button>`
+}
+function pilotExamOpen(){
+ const plan=pilotExamPlan();if(!plan){home();return}
+ revMain('learn',`<section class="scene pExamPage" aria-label="English exam practice"><button class="link pExamBack" onclick="home()">${icon('back',20)} Nile City</button>
+ <h1>English Paper ${plan.paper}</h1><p>Grade ${plan.grade} · Wed 30 Dec 2026</p><p>Pick a game and practice its exact lesson questions. Your usual lessons and rewards stay as they are.</p>
+ <div class="pExamJumps" role="group" aria-label="Jump to exam topic">${plan.sections.map((s,i)=>`<button onclick="document.getElementById('aExamGroup-${i}').scrollIntoView({block:'start'})">${s.short}</button>`).join('')}</div>
+ ${plan.sections.map((s,i)=>`<section class="pExamGroup" id="aExamGroup-${i}"><h2>${s.name}</h2><div class="pExamRows">${s.rows.map(r=>`<button class="pExamRound" data-aexam-order="${r.n}" onclick="pilotExamGame(${r.n})"><span><strong>${pilotExamText(r.title)}</strong><small>${r.mode} · ${r.items.length} questions</small></span>${icon('next',20)}</button>`).join('')}</div></section>`).join('')}
+ </section>`,'en')
+}
+function pilotExamGame(order){
+ const plan=pilotExamPlan(),r=plan?.sections.flatMap(s=>s.rows).find(x=>x.n===order)
+ if(!r)return
+ // Use canonical game/IDs and ordinary clubBank scoring. Unlike lessonGame,
+ // this standalone entry deliberately does not write the lesson's at/door/played state.
+ revMain('pilot',`<section class="pair pkRoom"><iframe title="${r.mode}" sandbox="allow-scripts"></iframe></section>`,'en')
+ clubOpen(pairOne('iframe'),clubPack(r.game),{start:r.game,part:{items:r.items,label:r.mode,after:'Back to exam practice',examPractice:true},on:{return:pilotExamOpen,school:pilotExamOpen}})
+}
+
 function home(){
  const all=pilotAll(),subjects=Object.keys(openPack.subjects),names=Object.fromEntries(subjects.map(s=>[s,openPack.subjects[s].name]))
  const paperJumps=all&&subjects.includes('en')?openPack.subjects.en.groups.map(([n,label],i)=>`<button onclick="document.getElementById('pEn-${i}')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${label}</button>`).join(''):''
@@ -31,6 +87,7 @@ function home(){
  }
  revMain('learn',`<div class="city pHome"><div class="sun"></div>${sky()}<div class="headline"><h1>Nile City</h1></div>
  <div class="pModes"><span>Learn Mode</span>${pilotSmall||!Object.keys(revBank).length?'':revBtn('Exam Mode','examHome()','link')}</div>
+ ${pilotExamShortcut()}
  ${typeof NileAccount==='object'?NileAccount.statusBar():''}
  ${courseSwitch()}
  ${pilotSmall||!openPack.games.length?'':`<div class="row center">${revBtn(icon('die')+' Practice · '+gamesLabel(),'originalCity()','pill')}</div>`}

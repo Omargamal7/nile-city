@@ -43,3 +43,14 @@
 .pill,.pill.tiny,.link,.link.tiny,.navtools .pill,.tools .pill{min-height:44px;min-width:44px}.brand{min-height:44px}.pill.x{min-width:44px}.modal summary,dialog summary{min-height:44px;align-content:center}
 /* All lesson pictures have the same shape, and nothing of them is cut away. */
 .pTiles.pMany .pTile .pArt{height:auto;aspect-ratio:560/300}
+
+/* Date-scoped English exam card and direct game menu. */
+.pExamShortcut{width:min(94%,660px);display:grid;gap:4px;text-align:left;padding:12px 16px;background:#203f52;color:#f6f8ed;border:2px solid #142b3a;border-radius:15px;box-shadow:0 4px #142b3a;font-family:var(--big);min-height:74px}
+.pExamShortcut>span{color:#bce4d8;font-size:15px;font-weight:700}.pExamShortcut>strong{font-size:clamp(20px,3vw,27px);line-height:1.2;color:#fff}.pExamShortcut>small{color:#fff;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.pExamPage{width:min(96%,1050px);margin:0 auto;color:var(--ink)}.pExamPage h1{margin:5px 0 8px;font-size:clamp(28px,5vw,40px)}.pExamPage>p{font-size:16px;line-height:1.4;margin:6px 0}
+.pExamBack{margin:0 0 6px;min-height:44px}.pExamGroup{margin:17px 0 18px}.pExamGroup h2{font-size:clamp(19px,3vw,23px);margin:0 0 8px;line-height:1.25}
+.pExamRows{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pExamRound{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:2px solid #30586c;border-radius:11px;background:#fff8e9;color:#203b49;box-shadow:0 2px #30586c;padding:9px 12px;min-height:56px;font-family:var(--big)}
+.pExamRound>span{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.pExamRound strong{font-size:17px;line-height:1.3;color:#203b49}.pExamRound small{font-size:15px;color:#355465}.pExamRound>svg{flex:none}
+.pExamShortcut:focus-visible,.pExamRound:focus-visible{outline:3px solid #2062a6;outline-offset:3px}
+.pExamJumps{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 5px}.pExamJumps button{flex:1 1 auto;border:2px solid #30586c;border-radius:9px;background:#e0f1ed;color:#203b49;font:700 16px var(--big);padding:7px 10px;min-height:44px}.pExamGroup{scroll-margin-top:74px}
