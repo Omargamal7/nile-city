@@ -490,7 +490,7 @@
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
   const isLogout = route === 'logout'
-  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate'
+  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate' || route==='exam/answer' || route.startsWith('exam/enrollment?')
   const headers = { Accept: 'application/json' }
   if (isProtected || token) {
    if (!validToken(token)) throw Object.assign(Error('Sign in again to continue.'), { status: 401, local: true })
@@ -567,6 +567,7 @@
  }
  function teardownActiveView(closeAnyModal = true) {
   accountGen++
+  clearExamProofBackoff();examProofFlight=null;examProofAgain=false;clearExamEnrollment()
   cancelTimers()
   try { if (typeof stopVoice === 'function') stopVoice() } catch {}
   try { if (typeof pairStop === 'function') pairStop() } catch {}
@@ -1002,6 +1003,7 @@
  function handleExpiredSession(message) {
   if (!active) return
   authExpired = true
+  clearExamEnrollment();clearExamProofBackoff();examProofFlight=null;examProofAgain=false
   pendingReauthProfile = { ...active.profile }
   clearSession()
   cancelTimers()
@@ -1009,11 +1011,127 @@
   active.expires = 0
   syncState = 'expired'
   syncDetail = message || 'Your session expired. Sign in again to keep syncing.'
-  renderStatusOnly()
+  renderStatusOnly();renderExamProofStatus()
   if (dialogEl?.open && ['panel', 'conflict'].includes(dialogMode)) {
    dialogMsg = syncDetail
    dialogMsgKind = 'warn'
    renderDialog()
+  }
+ }
+
+ // Exam-proof prototype. Never activate without the reviewed server catalogue,
+ // release version, consent to live enrollment, and end-to-end tests.
+ const examProofVersion = "v1-24f1c4c9e287de14a9235dd7a0c606a21ccd7213314847266c59d935cdac6f86" // pinned compatibility; server enrollment alone enables capture
+ const examProofPrefix = (grade,id)=>'nileExamProof.v1.g'+grade+'.'+id+'.'
+ const examProofId = grade=>grade===5?'en-2026-12-30-g5-p2':'en-2026-12-30-g6-p1'
+ let examProofFlight=null,examProofAgain=false,examProofSerial=0,examProofBackoff=null,examProofTimer=0
+ function clearExamProofBackoff(){if(examProofTimer)clearTimeout(examProofTimer);examProofTimer=0;examProofBackoff=null}
+ function examProofQueue(grade,id){
+  const prefix=examProofPrefix(grade,id),found=[]
+  try{for(let n=0;n<localStorage.length;n++){
+   const key=localStorage.key(n);if(!key?.startsWith(prefix))continue
+   const raw=localStorage.getItem(key),v=parseJson(raw)
+   if(v?.body?.profile===id&&v.body.exam===examProofId(grade)&&v.body.version===examProofVersion&&key===prefix+v.body.attemptId&&validMutationId(v.body.attemptId)&&Number.isSafeInteger(v.at)&&validMutationId(v.tab)&&Number.isSafeInteger(v.serial))found.push({key,raw,...v})
+  }}catch{}
+  return found.sort((a,b)=>a.at-b.at||a.tab.localeCompare(b.tab)||a.serial-b.serial||a.key.localeCompare(b.key))
+ }
+ let examEnrollment=null,examEnrollmentFlight=null,examEnrollmentChecked=0,examProofNotice=''
+ function clearExamEnrollment(){examEnrollment=null;examEnrollmentFlight=null;examEnrollmentChecked=0;examProofNotice=''}
+ const examProofAccount=()=>!!examProofVersion&&!!active&&authAllowed()&&!authExpired&&hasValidBearer()&&active.profile.role==='child'
+ const examEnrollmentMatches=()=>examProofAccount()&&examEnrollment?.gen===accountGen&&examEnrollment.profile===active.profile.id&&examEnrollment.grade===active.grade&&examEnrollment.token===active.token&&examEnrollment.version===examProofVersion
+ const examProofEnabled=()=>examEnrollmentMatches()&&examEnrollment.captureAllowed===true&&nowSec()<=examEnrollment.captureUntil
+ const examProofCanReplay=()=>examEnrollmentMatches()&&nowSec()<=examEnrollment.acceptUntil
+ function examProofStatus(){
+  if(!examProofVersion)return ''
+  if(!active)return 'Sign in to check eligibility for the exam completion bonus.'
+  if(active.profile.role!=='child')return 'The exam completion bonus is not enabled for this account.'
+  const pending=examProofQueue(active.grade,active.profile.id).length
+  const kept=pending?' '+pending+' saved answer attempt'+(pending===1?'':'s')+' awaiting upload.':''
+  if(!hasValidBearer()||authExpired)return 'Sign in again before new exam completion evidence can be saved.'+kept
+  if(examProofNotice)return examProofNotice+kept
+  if(examProofEnabled())return navigator.onLine===false?'Exam eligibility confirmed for this session; offline answers are kept locally.'+kept:'Exam eligibility confirmed. Finish the lesson and answer its game questions.'+kept
+  if(examEnrollmentMatches())return nowSec()>examEnrollment.acceptUntil?'Exam evidence upload grace period has ended. Saved attempts are kept for review.':'Exam capture window closed; saved attempts can sync through the server grace window.'+kept
+  if(navigator.onLine===false)return 'Connect to verify exam eligibility before saving new completion evidence.'+kept
+  return (examEnrollmentFlight||!examEnrollmentChecked?'Checking exam completion eligibility…':'The exam completion bonus is not enabled for this account.')+kept
+ }
+ function renderExamProofStatus(){for(const e of document.querySelectorAll('[data-exam-proof-status]'))e.textContent=examProofStatus()}
+ function noteExamProofProblem(){if(examProofVersion&&active){examProofNotice=examEnrollmentMatches()&&nowSec()>examEnrollment.captureUntil?'Exam capture cutoff passed. New completion evidence was not recorded; ordinary lesson progress remains unchanged.':'New exam evidence was not recorded. Check eligibility or reconnect; ordinary lessons and coins remain unchanged.';renderExamProofStatus()}}
+ async function refreshExamEnrollment(force=false){
+  if(!examProofAccount()||navigator.onLine===false)return false
+  const {grade,id}=active.profile,gen=accountGen,token=active.token
+  const same=()=>gen===accountGen&&active?.profile.id===id&&active?.grade===grade&&active?.token===token&&examProofAccount()
+  if(examEnrollmentFlight)return false
+  if(!force&&examEnrollmentChecked&&Date.now()-examEnrollmentChecked<30000)return examProofCanReplay()
+  const ref={gen,id};examEnrollmentFlight=ref;examEnrollmentChecked=Date.now()
+  try{
+   const r=await apiCall(grade,'exam/enrollment?profile='+encodeURIComponent(id),{token})
+   if(!same())return false
+   examProofNotice=''
+   if(r?.available===true&&r.profile===id&&r.grade===grade&&r.exam===examProofId(grade)&&r.version===examProofVersion&&Number.isSafeInteger(r.captureUntil)&&Number.isSafeInteger(r.acceptUntil)&&r.captureUntil<=r.acceptUntil&&typeof r.captureAllowed==='boolean'&&nowSec()<=r.acceptUntil)examEnrollment={gen,profile:id,grade,token,version:r.version,captureUntil:r.captureUntil,acceptUntil:r.acceptUntil,captureAllowed:r.captureAllowed}
+   else examEnrollment=null
+   if(examProofCanReplay())flushExamProof()
+   return examProofCanReplay()
+  }catch(e){
+   if(!same())return false
+   if(e.status===401){handleExpiredSession(e.message);return false}
+   if(e.status!==0)examEnrollment=null
+   if(!examProofCanReplay())examProofNotice='Could not verify exam eligibility. New evidence is not being captured; reconnect or sync again.'
+   return false
+  }finally{if(examEnrollmentFlight===ref){examEnrollmentFlight=null;renderExamProofStatus()}}
+ }
+ function recordExamChoice(task,choice){
+  if(!examProofEnabled()){noteExamProofProblem();return false}
+  if(typeof task!=='string'||!/^((lesson:E[56][0-9]{2}:(use|fresh))|(game:E[56][0-9]{2}:english-(evidence|workshop):g[56]t1-en-p[12]-[a-z0-9-]+))$/.test(task)||!Number.isInteger(choice)||choice<0||choice>31)return false
+  const {grade,id}=active.profile
+  if(task.split(':')[1][1]!==String(grade)||examProofQueue(grade,id).length>=1000)return false
+  const attemptId=makeId(),body={profile:id,exam:examProofId(grade),version:examProofVersion,task,attemptId,choice}
+  if(!safeSet('localStorage',examProofPrefix(grade,id)+attemptId,JSON.stringify({at:Date.now(),tab:tabId,serial:++examProofSerial,body}))){examProofNotice='Exam evidence could not be saved: device storage is unavailable. Ordinary progress was not reset.';renderExamProofStatus();return false}
+  renderExamProofStatus()
+  // Independent immutable entries avoid overwriting another tab's queue.
+  flushExamProof()
+  return true
+ }
+ async function flushExamProof(retry=false){
+  if(!examProofCanReplay()||navigator.onLine===false)return
+  if(examProofFlight){examProofAgain=true;return}
+  const {grade,id}=active.profile,gen=accountGen,token=active.token
+  if(examProofBackoff&&(examProofBackoff.gen!==gen||examProofBackoff.id!==id))clearExamProofBackoff()
+  if(examProofBackoff&&Date.now()<examProofBackoff.until)return
+  const same=()=>gen===accountGen&&active?.profile.id===id&&active?.grade===grade&&active?.token===token
+  const ref={id,grade,gen};examProofFlight=ref
+  let accepted=false,blocked=false
+  try{
+   // A pending game may predate the lesson. Defer only the server's exact
+   // prerequisite conflict; allow real use/fresh attempts further in the queue.
+   for(const row of examProofQueue(grade,id).slice(0,1000)){
+    if(!same()||!examProofCanReplay()||navigator.onLine===false)break
+    try{
+     const res=await apiCall(grade,'exam/answer',{method:'POST',token,body:row.body})
+     if(!same())break
+     if(res?.ok!==true||typeof res.solved!=='boolean'){blocked=true;break}
+     if(safeGet('localStorage',row.key)===row.raw)safeDel('localStorage',row.key)
+     accepted=true
+    }catch(e){
+     if(e.status===409&&e.data?.code==='EXAM_PREREQUISITE')continue
+     if(e.status===401&&same()){handleExpiredSession(e.message);return}
+     if((e.status===403||e.status===503)&&same()){examEnrollment=null;examProofNotice='Exam evidence is saved locally, but the server has not accepted it. Sync again when available.'}
+     if(e.status===429&&same()){
+      // One bounded retry on the next rate window. A failed timed retry waits
+      // for a new action/visibility/manual/reconnect, never a tight loop.
+      const delay=Math.min(120000,Math.max(65000,(Number(e.retryAfter)||0)*1000))
+      clearExamProofBackoff();examProofBackoff={gen,id,until:Date.now()+delay}
+      if(!retry)examProofTimer=setTimeout(()=>{examProofTimer=0;if(same()&&navigator.onLine!==false)flushExamProof(true)},delay)
+     }
+     blocked=true;break // keep wrong-version, transport, throttled and revoked requests
+    }
+   }
+  }finally{
+   if(examProofFlight!==ref)return
+   examProofFlight=null
+   const again=examProofAgain;examProofAgain=false;renderExamProofStatus()
+   // No retry loop for transport errors, version mismatch or all-deferred queue.
+   // New action / manual sync / session restore / visibility / reconnect retries.
+   if(!blocked&&(again||accepted)&&same()&&examProofQueue(grade,id).length)setTimeout(flushExamProof,0)
   }
  }
 
@@ -1177,6 +1295,7 @@
  }
  async function flushAll(gen = accountGen, opts = {}) {
   if (gen !== accountGen || !active || authExpired) return
+  refreshExamEnrollment(!!opts.manual);flushExamProof()
   if (needsInitialPull) {
    await reconcileWithCloud(gen)
    return
@@ -1192,6 +1311,7 @@
 
  // Compare local cache against cloud revision safely (never silently overwrite cloud revision).
  async function reconcileWithCloud(gen = accountGen) {
+  if(gen===accountGen){refreshExamEnrollment(true);flushExamProof()}
   await reconcileSaveWithCloud(gen)
   if(await refreshStudyRewards(gen,{force:true}))await flushSave(gen)
  }
@@ -2896,6 +3016,7 @@
  })
 
  window.addEventListener('online', () => {
+  refreshExamEnrollment(true);flushExamProof()
   if (!active || !hasValidBearer()) return
   autoRetries = 0
   if (syncState === 'offline' || syncState === 'error' || syncState === 'pending') {
@@ -2903,8 +3024,9 @@
    else flushAll(accountGen,{forceRewards:true})
   } else {const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})}
  })
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&active&&hasValidBearer()){const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})}})
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&active&&hasValidBearer()){refreshExamEnrollment(true);flushExamProof();const gen=accountGen;refreshStudyRewards(gen,{force:true}).then(changed=>{if(changed)flushSave(gen)})}})
  window.addEventListener('offline', () => {
+  renderExamProofStatus()
   if (!active) return
   if (!authExpired && !['conflict', 'tab-conflict', 'expired', 'too-large'].includes(syncState)) {
    syncState = 'offline'
@@ -2951,6 +3073,10 @@
   statusBar,
   openDialog,
   recordEvent,
+  examProofEnabled,
+  examProofStatus,
+  noteExamProofProblem,
+  recordExamChoice,
   syncNow: () => flushAll(accountGen, { manual: true }),
   signOut: signOutToGuest,
   deriveCredential,
