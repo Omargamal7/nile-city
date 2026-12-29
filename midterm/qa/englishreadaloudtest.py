@@ -16,14 +16,14 @@ def check(f,p):
  b=f.locator('[data-cb=en-read]');assert b.is_visible() and b.is_enabled()
  assert min(b.bounding_box()['width'],b.bounding_box()['height'])>=44
  assert f.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
- prev=p.evaluate('utterances.length');b.tap();p.wait_for_function('!!activeU')
+ prev=p.evaluate('utterances.length');b.tap();p.wait_for_function('()=>!!activeU')
  # Assert current DOM question/choices in rendered order, no hidden bank hints.
  expected=f.evaluate(r"""()=>{const v=e=>e&&e.getClientRects().length&&!e.closest('[hidden]')&&getComputedStyle(e).visibility!=='hidden';const text=e=>{let t=e.innerText;const blank=e.querySelector('.blank[aria-label="blank to fill"]');if(blank&&v(blank))t=t.replace(blank.innerText,' blank to fill ');return t.trim().replace(/\s+/g,' ')};const stem=['context','manuscript','questPinned','storySelected','repairInstruction','repairText','essayBench .essay-carry','prompt'].map(id=>document.querySelector('#'+id)).filter(v).map(text).filter(Boolean);const choices=Array.from(document.querySelectorAll('button')).filter(e=>v(e)&&!e.disabled&&[...club.probe.right,...club.probe.wrong].includes(e));return [...new Set(stem),...choices.map((e,i)=>'Option '+(i+1)+'. '+(e.getAttribute('aria-label')||text(e)).trim())]}""")
  actual=p.evaluate('readEvents.at(-1).parts')
  assert actual==expected,(actual,expected)
  assert f.locator('#why').is_hidden() and f.locator('#result').is_hidden()
  assert b.get_attribute('aria-pressed')=='true'
- finish(p);f.wait_for_function("document.querySelector('.cbEnglishStatus').textContent==='Finished reading.'")
+ finish(p);f.wait_for_function("()=>document.querySelector('.cbEnglishStatus').textContent==='Finished reading.'")
  spoken=p.evaluate(f'utterances.slice({prev})');assert [x['text'] for x in spoken]==expected,(spoken,expected)
  assert all(x['lang']=='en-US' for x in spoken)
  assert b.get_attribute('aria-pressed')=='false'
@@ -42,30 +42,30 @@ with sync_playwright() as pw:
   for n in ([501,502,506,512] if g==5 else [601,602,605,613]):
    p.goto('about:blank');p.goto(url+f'#exam-E{n}');p.locator('.pExamRound').wait_for()
    p.evaluate("arabicPractice.change('read',false)")
-   p.locator('.pExamRound').tap();f=p.frames[-1];f.wait_for_function('typeof club==="object"&&!!club.probe.id')
+   p.locator('.pExamRound').tap();f=p.frames[-1];f.wait_for_function('()=>typeof club==="object"&&!!club.probe.id')
    assert p.evaluate('utterances.length')==0
    check(f,p)
    if n==g*100+1 and os.environ.get('READ_PICS'):p.screenshot(path=str(Path(os.environ['READ_PICS'])/f'read-g{g}-{w}.png'))
    # A reading in progress must stop on the next real stage/answer.
-   speaker=f.locator('[data-cb=en-read]');speaker.tap();p.wait_for_function('!!activeU')
+   speaker=f.locator('[data-cb=en-read]');speaker.tap();p.wait_for_function('()=>!!activeU')
    cancelled=p.evaluate('cancelCount')
-   tap(f,'club.probe.right[0]');p.wait_for_function(f'cancelCount>{cancelled}')
+   tap(f,'club.probe.right[0]');p.wait_for_function(f'()=>cancelCount>{cancelled}')
    assert not p.evaluate('activeU')
    if not f.evaluate('!!club.probe.said'):check(f,p)
    # Complete remaining stages; the post-answer control must be disabled.
    for _ in range(12):
     if f.evaluate('!!club.probe.said'):break
     tap(f,'club.probe.right[0]')
-   f.wait_for_function('!!club.probe.said');assert speaker.is_disabled()
-   tap(f,'club.probe.next');f.wait_for_function('!!club.probe.id&&!club.probe.said');assert speaker.is_enabled()
+   f.wait_for_function('()=>!!club.probe.said');assert speaker.is_disabled()
+   tap(f,'club.probe.next');f.wait_for_function('()=>!!club.probe.id&&!club.probe.said');assert speaker.is_enabled()
    p.evaluate('voiceAvailable=false')
    before=p.evaluate('utterances.length');speaker.tap()
-   f.wait_for_function("document.querySelector('.cbEnglishStatus').textContent.includes('No local English')")
+   f.wait_for_function("()=>document.querySelector('.cbEnglishStatus').textContent.includes('No local English')")
    assert p.evaluate('utterances.length')==before and speaker.get_attribute('aria-pressed')=='false'
-   p.evaluate('voiceAvailable=true');speaker.tap();p.wait_for_function('!!activeU')
+   p.evaluate('voiceAvailable=true');speaker.tap();p.wait_for_function('()=>!!activeU')
    # Explicit stop and return both clear active speech.
-   speaker.tap();p.wait_for_function('!activeU');assert speaker.get_attribute('aria-pressed')=='false'
-   speaker.tap();p.wait_for_function('!!activeU');f.locator('[data-cb=back]').tap();p.locator('.pExamPage').wait_for();p.wait_for_function('!activeU')
+   speaker.tap();p.wait_for_function('()=>!activeU');assert speaker.get_attribute('aria-pressed')=='false'
+   speaker.tap();p.wait_for_function('()=>!!activeU');f.locator('[data-cb=back]').tap();p.locator('.pExamPage').wait_for();p.wait_for_function('()=>!activeU')
    assert not errs,errs
    print('PASS',g,w,h,n,'exact visible speech / ordered choices / native stage & answer cancel / missing voice / explicit Stop / Back',flush=True)
   c.close()
