@@ -1,0 +1,95 @@
+{
+  "review_base": "75fa88d2369a91868583f809e3723997af0055aa",
+  "E606_metadata_only": {
+    "base": "a3c34b8732e3399c245cebf49690596d7ddd44dd",
+    "source_change": "9eaa504e25474ed4a185681d341e0bf7dfc0c84d",
+    "reason": "Only redundant punctuation changed; original full source hashes and corresponding mp3 hashes verified. No spoken words changed; retain byte-perfect originals.",
+    "cues": [
+      {
+        "key": "E606Show1",
+        "old_display": "The present continuous tense is for:; an action happening now: He's working at the moment.;",
+        "new_display": "The present continuous tense is for: an action happening now: He's working at the moment.",
+        "unchanged_mp3_sha256": "f25e3bff9e8973b1ca50f5de4494af5b380936cb0d04d935a9e427109dc9ae88",
+        "old_display_sha256": "587fa38d4234bdbafa04a54eb9923409a98fe87ae8a9a177ee4778d98676ebd9",
+        "new_display_sha256": "c621f1f08a464fe94bde10a8a11be68faefee9eba58d5e18e2ed7c09f3014c10"
+      },
+      {
+        "key": "E606Show1b2",
+        "old_display": "the near future: I'm travelling to Paris soon.;",
+        "new_display": "the near future: I'm travelling to Paris soon.",
+        "unchanged_mp3_sha256": "0a25024f1e7451959a62698ebd029e1ca64840309f22b9ddc5439f53e4470fbf",
+        "old_display_sha256": "7841c7419e4bd8c335923d825ef6ace6c2e49a0c0fb865e5cbf228c9995154a2",
+        "new_display_sha256": "8b56aad3d5b9d9fd6d7ab6ee5df84c86457f1b9eb03baace85eab531f36328f3"
+      },
+      {
+        "key": "E606Show1b3",
+        "old_display": "a changing action: I'm getting better at English nowadays.;",
+        "new_display": "a changing action: I'm getting better at English nowadays.",
+        "unchanged_mp3_sha256": "ad0227e49a897edaa08816bcb0a49d0bd2f5903812f55d326ff1eda18682232d",
+        "old_display_sha256": "437a3bef9d385cc61c8f9483f647e7270c278d5e75ef0bd1800a4316232a0df3",
+        "new_display_sha256": "43262aa437376d2ee45fd2396e371bac23b67393cdef1b09d9f317a0dd2ad588"
+      },
+      {
+        "key": "E606Show1b4",
+        "old_display": "Form: am / is / are + verb + ing.;",
+        "new_display": "Form: am / is / are + verb + ing.",
+        "unchanged_mp3_sha256": "e58cc69ab7502ccef0c3836f566034d2539fdebc4bc8bafe3da73e42f0d51a3b",
+        "old_display_sha256": "47c564409f6e6f611ba231764443dc70027373bbac6c13bbb30807a39f5f3010",
+        "new_display_sha256": "a4a9d6c6ad3e2e3447718697209dee8514f8e64b39ac8afa407468f0b176efb2"
+      },
+      {
+        "key": "E606Show2b2",
+        "old_display": "A verb ending consonant-vowel-consonant doubles the last letter: plan, They're planning to travel.;",
+        "new_display": "A verb ending consonant-vowel-consonant doubles the last letter: plan, They're planning to travel.",
+        "unchanged_mp3_sha256": "2e37e7a5af4b145da8934990244a229026709c82d882bf1dd2f682913b18ca44",
+        "old_display_sha256": "6e8e4f20210d18185d0fca8473fb89f9de9ad78a3390f303c28733915c4b63b5",
+        "new_display_sha256": "3091553443be80e3f35eed578f671ec8670d882e6fd55bbd0aedd4964775cee6"
+      },
+      {
+        "key": "E606Show3",
+        "old_display": "Dynamic verbs show activities: drive, watch, listen.;",
+        "new_display": "Dynamic verbs show activities: drive, watch, listen.",
+        "unchanged_mp3_sha256": "4379ee132e422aa41f9f9dde7fc3dcbf1ac76c636fc6404bb122d103b26fa29e",
+        "old_display_sha256": "13ad40d5cdf7ea679a6978215828ca1c2942d7d3ae32f2cb8d10019b935b76a9",
+        "new_display_sha256": "3e85d639612833178810a2fc4234c1ad3ca51a2f8e36a0fd29512339642cbbae"
+      },
+      {
+        "key": "E606Show3b3",
+        "old_display": "They are about thoughts, emotions, ownership, beliefs and senses: think, love, dislike, have, own, be, believe, see, hear, smell.;",
+        "new_display": "They are about thoughts, emotions, ownership, beliefs and senses: think, love, dislike, have, own, be, believe, see, hear, smell.",
+        "unchanged_mp3_sha256": "777d03d93f027dd07462b581946cae04f297e65846a682fa4dd910ce25f9d0be",
+        "old_display_sha256": "cff6e362ffe39e57be8dd5a3240967d95bc0cda6537ae3415e46562084daa31f",
+        "new_display_sha256": "11643bc815d419d36af6bbf2243f9950c73d737c9235a7de6ee5d834be1f00e5"
+      },
+      {
+        "key": "E606Show4b3",
+        "old_display": "I'm loving this new book must become I love.;",
+        "new_display": "I'm loving this new book must become I love.",
+        "unchanged_mp3_sha256": "58e091926e6f5f6b0776c1a9bf954a8e5d4784b80845f2305e4af0f2f6f8c13f",
+        "old_display_sha256": "f5557a3c668255375bd413049d3706aceba8fbec509fdd3bb24e2a5e953627cb",
+        "new_display_sha256": "7fbdf59f8bd89a3bcb4d25dc7347be22488078d10864802794bd8278414db87b"
+      }
+    ]
+  },
+  "E615_recording": {
+    "grade": 6,
+    "key": "E615Show2b2",
+    "display_text": "Read the original school booklet model here: A Double-Edged Sword.",
+    "display_text_sha256": "9263726b75a0822f1a86d76a71f9e931e392d40f243933a79c9b1a55659e266b",
+    "spoken_text": "Read the original school booklet model here: A Double-Edged Sword.",
+    "spoken_text_sha256": "9263726b75a0822f1a86d76a71f9e931e392d40f243933a79c9b1a55659e266b",
+    "model": "Piper en_US-kristin-medium",
+    "model_sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+    "length_scale": 1.12,
+    "noise_scale": 0.49,
+    "noise_w_scale": 0.34,
+    "volume": 0.87,
+    "old_mp3_sha256": "4f46f4765fa0404aa85108660501f6e7d593a38aac61fc8fa729d6896b50214c",
+    "mp3_sha256": "80a3c4369c3a3a2a5bd666060a17f5621ed764e9446a29e72d5ff8d95e364de2",
+    "duration_s": 4.075,
+    "timing_ms": 4075,
+    "bytes": 20419,
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -17.4
+  }
+}

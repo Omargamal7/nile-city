@@ -12,7 +12,7 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 manifest=json.loads((ROOT/'handoff/g6-scimath-narration-manifest.json').read_text())
 rows=manifest['clips'];by={r['key']:r for r in rows}
 assert len(rows)==len(by)==manifest['clip_count']==563
-assert sum(r['reuse_original_bytes'] for r in rows)==550
+assert sum(r['reuse_original_bytes'] for r in rows)==manifest['original_master_bytes_retained']==549
 actual={};files=set();digests=set();audio=ROOT/'midterm/packs/g6t1/audio'
 lessons=[p for p in lesson_folders() if lesson_id(p).startswith(('g6sc','m6'))]
 assert len(lessons)==46
@@ -55,7 +55,7 @@ assert len({d for d,_ in seen.values()})==595
 assert set(f.name for f in audio.glob('en-pilot-*.mp3'))==files
 print('PASS: 23 English lessons, 920 matched cues and 595 distinct recordings')
 assert len(digests)==manifest['unique_audio_blobs']==506
-print('PASS: 46 lessons, 563 source/voice keys, 506 exact unique MP3 hashes, 550 original unchanged')
+print('PASS: 46 lessons, 563 source/voice keys, 506 exact unique MP3 hashes, 549 original unchanged')
 def tracks(p):
  src=p.read_text();pos=src.index('const tracks=')+len('const tracks=');return json.JSONDecoder().raw_decode(src[pos:])[0]
 if len(sys.argv)>1:
