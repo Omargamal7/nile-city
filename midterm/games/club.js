@@ -73,7 +73,7 @@ const club=(()=>{
   bar(o){
    const bar=document.createElement('div');bar.id='clubBar';title=o.name||''
    if(!$('#soundToggle'))document.body.insertAdjacentHTML('beforeend',`<button type="button" id="soundToggle" class="cbSound" aria-pressed="${me.sound}"></button>`)
-   bar.innerHTML=(part?'<button type="button" data-cb="back" aria-label="Back to the lesson">←<span class="cbWide"> Lesson</span></button><span class="cbLabel"></span>':!o.levels?'<span class="cbLabel"></span>':'<button type="button" data-cb="levels"><span class="cbLabel">Level 1</span> <span aria-hidden="true">▾</span></button>')+
+   bar.innerHTML=(part?'<button type="button" data-cb="back" aria-label="'+(part.examPractice===true?'Back to exam practice':'Back to the lesson')+'">←<span class="cbWide"> '+(part.examPractice===true?'Practice':'Lesson')+'</span></button><span class="cbLabel"></span>':!o.levels?'<span class="cbLabel"></span>':'<button type="button" data-cb="levels"><span class="cbLabel">Level 1</span> <span aria-hidden="true">▾</span></button>')+
     '<div class="cbDots" role="img"></div><span class="cbScore" aria-label="Score">0</span>'+(arabic?'<button type="button" data-cb="ar-read" aria-label="Read aloud" title="Read question">🔊</button><button type="button" data-cb="ar-choices" aria-label="Read choices" title="Read choices">☷</button><button type="button" data-cb="ar-hint" aria-label="Hint">?</button>':o.rules?'<button type="button" data-cb="rules" aria-label="Rules">📖</button>':'')+'<button type="button" data-cb="tools" aria-label="Settings">⚙</button>'
    document.body.prepend(bar);document.body.classList.add('club');dots=bar.querySelector('.cbDots')
    const panel=(k,title,list)=>{

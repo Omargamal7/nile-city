@@ -1,0 +1,367 @@
+{
+  "base": "8ea4ad6c92e2ab5e7d1b711e73484df0924becf6",
+  "status": "isolated_patch",
+  "window": {
+    "start": "2026-12-29",
+    "end": "2026-12-30",
+    "timezone": "device-local"
+  },
+  "grades": [
+    {
+      "grade": 5,
+      "paper": 2,
+      "lessons": [
+        {
+          "id": "e501",
+          "title": "Fiction genres: realistic fiction or folktale?",
+          "game": "english-evidence",
+          "items": [
+            "g5t1-en-p2-e501-1",
+            "g5t1-en-p2-e501-2",
+            "g5t1-en-p2-e501-3"
+          ]
+        },
+        {
+          "id": "e502",
+          "title": "Map the story: setting, problem and solution",
+          "game": "english-evidence",
+          "items": [
+            "g5t1-en-p2-e502-1",
+            "g5t1-en-p2-e502-2",
+            "g5t1-en-p2-e502-3"
+          ]
+        },
+        {
+          "id": "e503",
+          "title": "Narrator, traits and character change",
+          "game": "english-evidence",
+          "items": [
+            "g5t1-en-p2-e503-1",
+            "g5t1-en-p2-e503-2",
+            "g5t1-en-p2-e503-3",
+            "g5t1-en-p2-e503-4"
+          ]
+        },
+        {
+          "id": "e504",
+          "title": "Find the theme and use context clues",
+          "game": "english-evidence",
+          "items": [
+            "g5t1-en-p2-e504-1",
+            "g5t1-en-p2-e504-2",
+            "g5t1-en-p2-e504-3",
+            "g5t1-en-p2-e504-4"
+          ]
+        },
+        {
+          "id": "e505",
+          "title": "Five figures of speech",
+          "game": "english-evidence",
+          "items": [
+            "g5t1-en-p2-e505-1",
+            "g5t1-en-p2-e505-2",
+            "g5t1-en-p2-e505-3",
+            "g5t1-en-p2-e505-4",
+            "g5t1-en-p2-e505-5"
+          ]
+        },
+        {
+          "id": "e506",
+          "title": "Prompt 1 vocabulary: a neighbourhood cleanup",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e506-1",
+            "g5t1-en-p2-e506-2",
+            "g5t1-en-p2-e506-3",
+            "g5t1-en-p2-e506-4",
+            "g5t1-en-p2-e506-5"
+          ]
+        },
+        {
+          "id": "e507",
+          "title": "Prompt 1 vocabulary: describing change",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e507-1",
+            "g5t1-en-p2-e507-2",
+            "g5t1-en-p2-e507-3",
+            "g5t1-en-p2-e507-4",
+            "g5t1-en-p2-e507-5"
+          ]
+        },
+        {
+          "id": "e508",
+          "title": "Prompt 2 vocabulary: a voyage and discovery",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e508-1",
+            "g5t1-en-p2-e508-2",
+            "g5t1-en-p2-e508-3",
+            "g5t1-en-p2-e508-4",
+            "g5t1-en-p2-e508-5"
+          ]
+        },
+        {
+          "id": "e509",
+          "title": "Prompt 2 vocabulary: under the sea",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e509-1",
+            "g5t1-en-p2-e509-2",
+            "g5t1-en-p2-e509-3",
+            "g5t1-en-p2-e509-4",
+            "g5t1-en-p2-e509-5"
+          ]
+        },
+        {
+          "id": "e510",
+          "title": "Prompt 3 vocabulary: a joyful memory",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e510-1",
+            "g5t1-en-p2-e510-2",
+            "g5t1-en-p2-e510-3",
+            "g5t1-en-p2-e510-4",
+            "g5t1-en-p2-e510-5"
+          ]
+        },
+        {
+          "id": "e511",
+          "title": "Prompt 3 vocabulary: describing feelings",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e511-1",
+            "g5t1-en-p2-e511-2",
+            "g5t1-en-p2-e511-3",
+            "g5t1-en-p2-e511-4",
+            "g5t1-en-p2-e511-5"
+          ]
+        },
+        {
+          "id": "e512",
+          "title": "Build a plot mountain and four paragraphs",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e512-1",
+            "g5t1-en-p2-e512-2",
+            "g5t1-en-p2-e512-3",
+            "g5t1-en-p2-e512-4"
+          ]
+        },
+        {
+          "id": "e513",
+          "title": "Hooks, setting, mood and voice",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e513-1",
+            "g5t1-en-p2-e513-2",
+            "g5t1-en-p2-e513-3",
+            "g5t1-en-p2-e513-4"
+          ]
+        },
+        {
+          "id": "e514",
+          "title": "FAAVS and linking events",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e514-1",
+            "g5t1-en-p2-e514-2",
+            "g5t1-en-p2-e514-3",
+            "g5t1-en-p2-e514-4",
+            "g5t1-en-p2-e514-5"
+          ]
+        },
+        {
+          "id": "e515",
+          "title": "Revise, proofread and finish a narrative",
+          "game": "english-workshop",
+          "items": [
+            "g5t1-en-p2-e515-1",
+            "g5t1-en-p2-e515-2",
+            "g5t1-en-p2-e515-3"
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "paper": 1,
+      "lessons": [
+        {
+          "id": "E601",
+          "title": "Read a nonfiction page",
+          "game": "english-evidence",
+          "items": [
+            "g6t1-en-p1-e601-1",
+            "g6t1-en-p1-e601-2",
+            "g6t1-en-p1-e601-3",
+            "g6t1-en-p1-e601-narrative"
+          ]
+        },
+        {
+          "id": "E602",
+          "title": "Find the writer's plan",
+          "game": "english-evidence",
+          "items": [
+            "g6t1-en-p1-e602-1",
+            "g6t1-en-p1-e602-2",
+            "g6t1-en-p1-e602-3",
+            "g6t1-en-p1-e602-extra4",
+            "g6t1-en-p1-e602-review1",
+            "g6t1-en-p1-e602-review2"
+          ]
+        },
+        {
+          "id": "E603",
+          "title": "Word clues in nonfiction",
+          "game": "english-evidence",
+          "items": [
+            "g6t1-en-p1-e603-1",
+            "g6t1-en-p1-e603-2",
+            "g6t1-en-p1-e603-3",
+            "g6t1-en-p1-e603-extra4",
+            "g6t1-en-p1-e603-review1",
+            "g6t1-en-p1-e603-review2"
+          ]
+        },
+        {
+          "id": "E604",
+          "title": "Language devices and rereading",
+          "game": "english-evidence",
+          "items": [
+            "g6t1-en-p1-e604-1",
+            "g6t1-en-p1-e604-2",
+            "g6t1-en-p1-e604-3",
+            "g6t1-en-p1-e604-review1",
+            "g6t1-en-p1-e604-review2",
+            "g6t1-en-p1-e604-review3",
+            "g6t1-en-p1-e604-review4",
+            "g6t1-en-p1-e604-review5",
+            "g6t1-en-p1-e604-review6"
+          ]
+        },
+        {
+          "id": "E605",
+          "title": "Present simple",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e605-1",
+            "g6t1-en-p1-e605-2",
+            "g6t1-en-p1-e605-3"
+          ]
+        },
+        {
+          "id": "E606",
+          "title": "Present continuous and stative verbs",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e606-1",
+            "g6t1-en-p1-e606-2",
+            "g6t1-en-p1-e606-3"
+          ]
+        },
+        {
+          "id": "E607",
+          "title": "Past simple and past continuous",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e607-1",
+            "g6t1-en-p1-e607-2",
+            "g6t1-en-p1-e607-3"
+          ]
+        },
+        {
+          "id": "E608",
+          "title": "Present perfect",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e608-1",
+            "g6t1-en-p1-e608-2",
+            "g6t1-en-p1-e608-3"
+          ]
+        },
+        {
+          "id": "E609",
+          "title": "Future forms and conditionals",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e609-1",
+            "g6t1-en-p1-e609-2",
+            "g6t1-en-p1-e609-3"
+          ]
+        },
+        {
+          "id": "E610",
+          "title": "Parts of speech and complete thoughts",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e610-1",
+            "g6t1-en-p1-e610-2",
+            "g6t1-en-p1-e610-3"
+          ]
+        },
+        {
+          "id": "E611",
+          "title": "Clauses and sentence building",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e611-1",
+            "g6t1-en-p1-e611-2",
+            "g6t1-en-p1-e611-3",
+            "g6t1-en-p1-e611-4",
+            "g6t1-en-p1-e611-review1",
+            "g6t1-en-p1-e611-review2"
+          ]
+        },
+        {
+          "id": "E612",
+          "title": "Relative clauses",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e612-1",
+            "g6t1-en-p1-e612-2",
+            "g6t1-en-p1-e612-3",
+            "g6t1-en-p1-e612-review1",
+            "g6t1-en-p1-e612-review2"
+          ]
+        },
+        {
+          "id": "E613",
+          "title": "Build the balanced essay",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e613-1",
+            "g6t1-en-p1-e613-2",
+            "g6t1-en-p1-e613-3",
+            "g6t1-en-p1-e613-4",
+            "g6t1-en-p1-e613-extra5"
+          ]
+        },
+        {
+          "id": "E614",
+          "title": "Reasons, examples and closing",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e614-1",
+            "g6t1-en-p1-e614-2",
+            "g6t1-en-p1-e614-3",
+            "g6t1-en-p1-e614-4",
+            "g6t1-en-p1-e614-extra5",
+            "g6t1-en-p1-e614-extra6"
+          ]
+        },
+        {
+          "id": "E615",
+          "title": "Plan and check your essay",
+          "game": "english-workshop",
+          "items": [
+            "g6t1-en-p1-e615-1",
+            "g6t1-en-p1-e615-2",
+            "g6t1-en-p1-e615-3",
+            "g6t1-en-p1-e615-extra4"
+          ]
+        }
+      ]
+    }
+  ]
+}
