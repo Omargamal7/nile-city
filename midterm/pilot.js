@@ -57,6 +57,44 @@ function pilotExamPlan(){
  return {grade,paper,sections}
 }
 const pilotExamText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+// Prototype answer evidence. Enrollment is disabled in account.js. Stage
+// real marked choices from a normal explanation until its existing finish
+// action, not a navigation/checkbox. Never send an unfinished lesson.
+let pilotExamTrail=null
+function pilotExamBeginLesson(id,first,target,explicit){
+ if(typeof NileAccount!=='object'||!NileAccount.examProofEnabled()){pilotExamTrail=null;return}
+ const plan=pilotExamPlan(),row=plan?.sections.flatMap(s=>s.rows).find(r=>'E'+r.n===String(id).toUpperCase())
+ const gen=typeof NileAccount==='object'?NileAccount.gen():-1
+ if(!row){pilotExamTrail=null;return}
+ if(target===first){pilotExamTrail={id,gen,row:row.n,choices:[]};return}
+ if(explicit||pilotExamTrail?.id!==id||pilotExamTrail?.gen!==gen)pilotExamTrail=null
+}
+function pilotExamChoice(id,name,index){
+ if(!['use','fresh'].includes(name)||!Number.isInteger(index)||index<0)return
+ const t=pilotExamTrail
+ if(t?.id===id&&typeof NileAccount==='object'&&t.gen===NileAccount.gen()&&t.choices.length<64)t.choices.push({name,index})
+}
+// The enrolled exam checklist requires the authored fresh case even after a
+// correct first answer. Ordinary (including disabled) lessons still skip it.
+function pilotExamNeedsFresh(id){
+ const t=pilotExamTrail
+ return t?.id===id&&typeof NileAccount==='object'&&NileAccount.examProofEnabled()&&t.gen===NileAccount.gen()&&t.choices.some(c=>c.name==='use')&&!t.choices.some(c=>c.name==='fresh')
+}
+function pilotExamFinishLesson(id){
+ const t=pilotExamTrail;pilotExamTrail=null
+ if(t?.id!==id||typeof NileAccount!=='object'||t.gen!==NileAccount.gen())return
+ if(!NileAccount.examProofEnabled()){NileAccount.noteExamProofProblem();return}
+ if(!['use','fresh'].every(n=>t.choices.some(c=>c.name===n)))return
+ for(const c of t.choices)NileAccount.recordExamChoice('lesson:E'+t.row+':'+c.name,c.index)
+}
+function pilotExamGameChoice(id,game,item,index){
+ if(typeof NileAccount!=='object'||!NileAccount.examProofEnabled())return
+ if(!Number.isInteger(index)||index<0)return
+ const plan=pilotExamPlan(),row=plan?.sections.flatMap(s=>s.rows).find(r=>'E'+r.n===String(id).toUpperCase())
+ if(row?.game===game&&row.items.includes(item)&&typeof NileAccount==='object')NileAccount.recordExamChoice('game:E'+row.n+':'+game+':'+item,index)
+}
+
+const pilotExamProofStatus=()=>typeof NileAccount==='object'&&NileAccount.examProofStatus()?'<p data-exam-proof-status role="status">'+pilotExamText(NileAccount.examProofStatus())+'</p>':''
 function pilotExamShortcut(){
  const plan=pilotExamPlan();if(!plan)return ''
  return `<button class="pExamShortcut" data-aexam-paper="${plan.paper}" onclick="pilotExamOpen()"><span>Wed 30 Dec · A-Level English</span><strong>Paper ${plan.paper} exam practice</strong><small>15 direct game rounds · Grade ${plan.grade} ${icon('next',18)}</small></button>`
@@ -80,7 +118,7 @@ function pilotExamLinkedOpen({plan,row:r}){
  <h1>English Paper ${plan.paper}</h1><p>Grade ${plan.grade} · Wed 30 Dec 2026</p>
  ${typeof NileAccount==='object'?NileAccount.statusBar():''}
  <section class="pExamGroup"><h2>${pilotExamText(r.title)}</h2><div class="pExamRows"><button class="pExamRound" data-aexam-order="${r.n}" onclick="pilotExamGame(${r.n})"><span><strong>Play ${r.mode}</strong><small>${r.items.length} exact lesson questions</small></span>${icon('next',20)}</button></div></section>
- <p>Opening this link does not complete the game or award coins.</p></section>`,'en')
+ <p>Opening this link does not complete the game or award coins.</p>${pilotExamProofStatus()}</section>`,'en')
 }
 window.addEventListener('hashchange',()=>{
  const linked=pilotExamLinked();if(linked)pilotExamLinkedOpen(linked)
@@ -92,7 +130,7 @@ function pilotExamOpen(){
  pilotExamForgetLink()
  const plan=pilotExamPlan();if(!plan){home();return}
  revMain('learn',`<section class="scene pExamPage" aria-label="English exam practice"><button class="link pExamBack" onclick="home()">${icon('back',20)} Nile City</button>
- <h1>English Paper ${plan.paper}</h1><p>Grade ${plan.grade} · Wed 30 Dec 2026</p><p>Pick a game and practice its exact lesson questions. Your usual lessons and rewards stay as they are.</p>
+ <h1>English Paper ${plan.paper}</h1><p>Grade ${plan.grade} · Wed 30 Dec 2026</p><p>Pick a game and practice its exact lesson questions. Your usual lessons and rewards stay as they are.</p>${pilotExamProofStatus()}
  <div class="pExamJumps" role="group" aria-label="Jump to exam topic">${plan.sections.map((s,i)=>`<button onclick="document.getElementById('aExamGroup-${i}').scrollIntoView({block:'start'})">${s.short}</button>`).join('')}</div>
  ${plan.sections.map((s,i)=>`<section class="pExamGroup" id="aExamGroup-${i}"><h2>${s.name}</h2><div class="pExamRows">${s.rows.map(r=>`<button class="pExamRound" data-aexam-order="${r.n}" onclick="pilotExamGame(${r.n})"><span><strong>${pilotExamText(r.title)}</strong><small>${r.mode} · ${r.items.length} questions</small></span>${icon('next',20)}</button>`).join('')}</div></section>`).join('')}
  </section>`,'en')
@@ -103,7 +141,7 @@ function pilotExamGame(order){
  // Use canonical game/IDs and ordinary clubBank scoring. Unlike lessonGame,
  // this standalone entry deliberately does not write the lesson's at/door/played state.
  revMain('pilot',`<section class="pair pkRoom pExamGame"><iframe title="${r.mode}" sandbox="allow-scripts"></iframe></section>`,'en')
- clubOpen(pairOne('iframe'),clubPack(r.game),{start:r.game,part:{items:r.items,label:r.mode,after:'Back to exam practice',examPractice:true},on:{return:pilotExamOpen,school:pilotExamOpen}})
+ clubOpen(pairOne('iframe'),clubPack(r.game),{start:r.game,part:{items:r.items,label:r.mode,after:'Back to exam practice',examPractice:true,examLesson:'E'+r.n},on:{return:pilotExamOpen,school:pilotExamOpen}})
 }
 
 function home(){

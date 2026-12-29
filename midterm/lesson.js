@@ -107,6 +107,7 @@ function lesson(o){
     for(const [k,b] of Object.entries(buttons)){
      b.disabled=false
      b.onclick=()=>{
+      if(!free&&typeof pilotExamChoice==='function')pilotExamChoice(o.id,name,Object.keys(buttons).indexOf(k))
       L.keep(d=>{if(free){(d.run.guesses??={})[name]??={choice:k,label:b.textContent?.trim()||o.names?.[k]||k}}else (d.run.first??={})[name]??=k===right?'right':k})
       if(k===right||free){for(const x of Object.values(buttons)){x.disabled=true;x.classList.remove('pkLit')}b.classList.add(free?'pkMine':'pkRight');lessonPath.length=0;pairBeat=null;ok(k);return}
       L.keep(d=>{d.run.wrong=true});slips++;b.disabled=true
@@ -122,7 +123,7 @@ function lesson(o){
   },
   // The end of the lesson. The first time through stays on record; later times are kept beside it.
   // A lesson without a school question (Science, Maths) is finished here. So its question for another day comes the next day.
-  record(){let evId='';L.keep(d=>{lessonReward.finish(o.id,d);d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-'+o.id+'-'+today()+'-'+Math.random().toString(36).slice(2,10);evId=d.run.evId;d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()});if(typeof NileAccount==='object'&&evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:'+o.id,label:o.title})},
+  record(){let evId='';if(typeof pilotExamFinishLesson==='function')pilotExamFinishLesson(o.id);L.keep(d=>{lessonReward.finish(o.id,d);d.run.date=today();d.run.result=d.run.wrong?'help':'alone';d.run.evId??='ls-'+o.id+'-'+today()+'-'+Math.random().toString(36).slice(2,10);evId=d.run.evId;d.first??={...d.run};d.latest={...d.run};if(!o.school?.length)d.finished??=today()});if(typeof NileAccount==='object'&&evId)NileAccount.recordEvent({id:evId,kind:'lesson',action:'completed',code:'lesson:'+o.id,label:o.title})},
   finish(){L.record();L.to(lessonGames(o).length?'door':o.school?.length?'q1':'menu')}
  }
  o.start=at=>{
@@ -132,6 +133,7 @@ function lesson(o){
   const d=L.data
   if(!at&&/^q\d/.test(d.at)&&!o.school?.[d.at.slice(1)-1])d.at=first
   const target=at||(lessonDue(o.id)?'day':o.screens[d.at]||/^(q\d|menu)$/.test(d.at)||(d.at==='door'&&lessonGames(o).length)?d.at:first)
+  if(typeof pilotExamBeginLesson==='function')pilotExamBeginLesson(o.id,first,target,explicit)
   lessonReward.begin(o.id,d,first,target,explicit,o.steps||3)
   L.to(target)
  }

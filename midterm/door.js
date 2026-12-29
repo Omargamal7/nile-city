@@ -7,7 +7,7 @@ function clubOpen(frame,name,{start=name,part=null,saved=null,on}){
  const gen=typeof NileAccount==='object'?NileAccount.gen():0
  const arabic=['penalty-shootout','plural-crafting','spot-the-foul','kit','mine'].includes(start)&&(openPack.about[start]?.subject??'ar')==='ar'
  const english=['english-evidence','english-workshop'].includes(start)
- clubFrames.set(frame,{on,game:start,gen,arabic,english})
+ clubFrames.set(frame,{on,game:start,gen,arabic,english,examLesson:part?.examLesson,items:part?.items})
  frame.srcdoc=bundles[name].replace('<head>',()=>`<head><script>
  const clubStart=${js(start)},clubPart=${js(part)},clubSound=${shelf().sound!==false},clubArabic=${js(arabic?arabicPractice.settings():null)},clubExit=()=>parent.postMessage({event:'return'},'*');
  let clubValue=${js(saved)};
@@ -43,7 +43,10 @@ window.addEventListener('message',e=>{
   try{const v=JSON.parse(m.value);if(v&&typeof v==='object'&&!Array.isArray(v))door.on.progress?.(m.value,v)}catch{}
   return
  }
- if(m.event==='answer'&&typeof m.id==='string'&&/^[\w-]{1,40}$/.test(m.id)&&typeof m.right==='boolean')clubBank.answer({game:door.game,id:m.id,right:m.right,help:m.help===true,ms:Number(m.ms)||0})
+ if(m.event==='answer'&&typeof m.id==='string'&&/^[\w-]{1,40}$/.test(m.id)&&typeof m.right==='boolean'){
+  clubBank.answer({game:door.game,id:m.id,right:m.right,help:m.help===true,ms:Number(m.ms)||0})
+  if(typeof pilotExamGameChoice==='function'&&door.examLesson&&door.items?.includes(m.id))pilotExamGameChoice(door.examLesson,door.game,m.id,m.examChoice)
+ }
  if(m.event==='done'){
   clubBank.done({game:door.game})
   if(typeof NileAccount==='object')NileAccount.recordEvent({kind:'game',action:'round-complete',code:'game:'+door.game,label:clubNames[door.game]||door.game,correct:m.right,total:m.total})
@@ -70,6 +73,6 @@ function lessonGame(id,i){
  const over=()=>{keep(d=>{(d.played??={})[i]??=today()});L.to(o.school?.length?'q1':'menu')}
  if(g.game==='film'||g.game==='pilot'){clubCore({...g,back:()=>L.to('door')},over);return}
  revMain('pilot',`<section class="pair pkRoom"><iframe title="${clubNames[g.game]}" sandbox="allow-scripts"></iframe></section>`,o.subject)
- clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:lessonRound(g),label:g.label||clubNames[g.game],after:o.school?.length?'Now the school question':'Back to lesson menu'},saved:L.data.games?.[i]||null,on:{
+ clubOpen(pairOne('iframe'),clubPack(g.game),{start:g.game,part:{items:lessonRound(g),examLesson:id,label:g.label||clubNames[g.game],after:o.school?.length?'Now the school question':'Back to lesson menu'},saved:L.data.games?.[i]||null,on:{
   progress:value=>keep(d=>{(d.games??={})[i]=value}),return:()=>L.to('door'),school:over}})
 }

@@ -260,7 +260,7 @@ function choose(q,v,i,buttons){
  const good=i===q.answer,firstGood=good&&(!clueState||clueState.good);
  buttons.forEach(b=>b.disabled=true);
  marks[n]=firstGood?'yes':'no';if(firstGood)score++;
- club.answer(firstGood);club.sfx(good?'right':'wrong');
+ club.answer(firstGood,{examChoice:i});club.sfx(good?'right':'wrong');
  const result=$('result');result.hidden=false;
  const choice=q.options[i],best=q.options[q.answer];
  $('choices').hidden=true;

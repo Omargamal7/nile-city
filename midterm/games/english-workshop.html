@@ -379,7 +379,7 @@ function questCaption(q,v,key,pictures){
 function questFinish(q,v,i,buttons){
  if(answered)return;answered=true;const key=questScenes[q.id].key,pictureGood=questPick===key,wordGood=i===q.answer,good=pictureGood&&wordGood;
  buttons.forEach(b=>b.disabled=true);$('choices').hidden=true;$('questToggle').hidden=true;
- marks[n]=good?'yes':'no';if(good)score++;club.answer(good);club.sfx(good?'right':'wrong');
+ marks[n]=good?'yes':'no';if(good)score++;club.answer(good,{examChoice:i});club.sfx(good?'right':'wrong');
  if(!wordGood){compose($('manuscript'),v,q.options[i],'try');$('result').hidden=false;$('result').append(snippet('Revised caption',q.options[q.answer],'best',v,true))}
  else compose($('manuscript'),v,q.options[q.answer],'filled');
  pinPicture(key,pictureGood?'Picture filed in your journal':'Matching picture');
@@ -417,7 +417,7 @@ function storyPlace(q,i,buttons){
 }
 function storyFinish(q,stage){
  if(answered)return;answered=true;const where=storyTarget[q.id],eventGood=storyPick===q.answer,stageGood=stage===where,good=eventGood&&stageGood;
- marks[n]=good?'yes':'no';if(good)score++;club.answer(good);club.sfx(good?'right':'wrong');
+ marks[n]=good?'yes':'no';if(good)score++;club.answer(good,{examChoice:storyPick});club.sfx(good?'right':'wrong');
  storyFiled[where]=q.options[q.answer];
  if(where===0)storyFiled[1]='The class discovers a cave.'; // exact event from this item's supplied story plan, not a scored question.
  const result=$('result');result.hidden=false;
@@ -483,7 +483,7 @@ function essayPlace(q,m,i,buttons){
 function essayFinish(q,m,key){
  if(answered)return;answered=true;
  const cardGood=essayPick===q.answer,placeGood=key===m.target,good=cardGood&&placeGood;
- marks[n]=good?'yes':'no';if(good)score++;club.answer(good);club.sfx(good?'right':'wrong');
+ marks[n]=good?'yes':'no';if(good)score++;club.answer(good,{examChoice:essayPick});club.sfx(good?'right':'wrong');
  const target=essayBoards[m.board].find(([k])=>k===m.target)[1];
  const attempt=essayBoards[m.board].find(([k])=>k===key)[1];
  essayFiled.push({topic:m.topic,board:m.board,key:m.target,role:target,text:q.options[q.answer]});
@@ -531,7 +531,7 @@ function repairFinish(q,r,i,buttons){
  if(answered)return;answered=true;const good=i===q.answer;
  buttons.forEach(b=>b.disabled=true);$('choices').hidden=true;$('repairToggle').hidden=true;
  marks[n]=good?'yes':'no';if(good)score++;
- club.answer(good);club.sfx(good?'right':'wrong');
+ club.answer(good,{examChoice:i});club.sfx(good?'right':'wrong');
  const result=$('result');result.hidden=good;result.replaceChildren();
  if(!good){
   const card=node('div',undefined,'snippet try');card.append(node('small','Your repair'));
@@ -550,7 +550,7 @@ function choose(q,v,i,buttons){
  const good=i===q.answer;
  buttons.forEach(b=>b.disabled=true);
  marks[n]=good?'yes':'no';if(good)score++;
- club.answer(good);club.sfx(good?'right':'wrong');
+ club.answer(good,{examChoice:i});club.sfx(good?'right':'wrong');
  const result=$('result');result.hidden=false;
  const choice=q.options[i],best=q.options[q.answer];
  $('choices').hidden=true;

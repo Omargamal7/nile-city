@@ -45,7 +45,7 @@ function sceneLesson(o){
   }
   const n=o.steps.slice(0,i+1).filter(x=>x.name!=='fresh').length
   // Where he goes next: the fresh case only after a wrong tap.
-  const next=()=>{const f=o.steps.slice(i+1).find(x=>x.name!=='fresh'||L.data.run.wrong);f?L.to(f.name):L.finish()}
+  const next=()=>{const f=o.steps.slice(i+1).find(x=>x.name!=='fresh'||L.data.run.wrong||(typeof pilotExamNeedsFresh==='function'&&pilotExamNeedsFresh(o.id)));f?L.to(f.name):L.finish()}
   // One movement with its words. With motion switched off: the picture before, then the picture after.
   const play=(name,key)=>{
    const m=c.moves[name]
