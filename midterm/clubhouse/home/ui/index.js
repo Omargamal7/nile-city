@@ -70,7 +70,7 @@
   function refreshCoins(){coins.textContent='◉ '+stock().coins+' coins'}
   function stopPending(){pending=null;preview=null;if(controller?.cancelPreview)controller.cancelPreview();else if(mode==='furnish'&&controller){controller.setMode('explore');controller.setMode('furnish')}acts.hidden=true;acts.replaceChildren();if(note.parentNode===placementPanel){note.classList.remove('nh-placement-feedback');stage.insertBefore(note,panel);}placementPanel.hidden=true;placementControls.replaceChildren();}
   let trying=null;
-  const tray=el('section','nh-placement nh-finish-preview');tray.hidden=true;stage.append(tray);
+  const tray=el('section','nh-finish-preview');tray.hidden=true;tray.setAttribute('aria-label','Room décor preview');stage.append(tray);
   function endDecor(keep=false){
    if(!trying)return;
    trying=null;tray.hidden=true;note.hidden=false;controller.showDecor(null,keep);
