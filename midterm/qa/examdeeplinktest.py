@@ -16,6 +16,9 @@ def data(grade,paper,start):
   assert all(banks[g['game']][i]['paper']==paper for i in g['items'])
   expected[n]=(f.parent.name.split('-')[0],o['title'],g)
  return expected
+def night(p):
+ assert p.locator('body').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(16, 25, 43)'
+ assert p.locator('nav').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(25, 39, 64)'
 def fresh(p,url):
  p.goto('about:blank');p.goto(url,timeout=40000)
 def frame(p,g,paper):
@@ -57,7 +60,7 @@ with sync_playwright() as pw:
    for n,(lid,title,g) in expected.items():
     if (n-start)%5==0:print('route',n,flush=True)
     link=url+f'#exam-E{n}';fresh(p,link)
-    focus=p.locator(FOCUS);focus.wait_for()
+    focus=p.locator(FOCUS);focus.wait_for();night(p)
     assert p.url==link and focus.locator('h1').inner_text()==f'English Paper {paper}'
     assert focus.locator('h2').inner_text()==title and focus.locator('.pExamRound').count()==1
     assert focus.locator('.na-status').is_visible() and p.locator('iframe').count()==0
@@ -69,7 +72,7 @@ with sync_playwright() as pw:
     btn=focus.locator(f'[data-aexam-order="{n}"]');assert btn.bounding_box()['height']>=44 and btn.bounding_box()['width']>=44
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     if os.environ.get('EXAM_PICS') and n==start:p.screenshot(path=str(Path(os.environ['EXAM_PICS'])/f'deep-g{grade}-{width}.png'))
-    btn.tap();f=frame(p,g,paper);assert snapshot(p)==saved
+    btn.tap();f=frame(p,g,paper);night(p);assert snapshot(p)==saved
     if n==start:
      # A reload during an unanswered linked game returns to exact safe selection.
      p.reload(timeout=40000);focus.wait_for();assert snapshot(p)==saved
@@ -89,6 +92,7 @@ with sync_playwright() as pw:
    fresh(p,url);p.locator('.pExamShortcut').wait_for()
    p.goto(url+f'#exam-E{start}');p.locator(FOCUS).wait_for()
    p.locator('nav .brand').tap();assert not p.evaluate('location.hash') and p.locator('.pExamShortcut').is_visible()
+   assert p.locator('html').evaluate('e=>getComputedStyle(e).backgroundColor')!='rgb(16, 25, 43)'
    for day,want in [(30,True),(31,False),(28,False)]:
     p.clock.set_fixed_time(datetime(2026,12,day,12,tzinfo=timezone.utc));fresh(p,url+f'#exam-E{start}')
     if want:p.locator(FOCUS).wait_for()

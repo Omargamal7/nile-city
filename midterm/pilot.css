@@ -54,3 +54,23 @@
 .pExamRound>span{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.pExamRound strong{font-size:17px;line-height:1.3;color:#203b49}.pExamRound small{font-size:15px;color:#355465}.pExamRound>svg{flex:none}
 .pExamShortcut:focus-visible,.pExamRound:focus-visible{outline:3px solid #2062a6;outline-offset:3px}
 .pExamJumps{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 5px}.pExamJumps button{flex:1 1 auto;border:2px solid #30586c;border-radius:9px;background:#e0f1ed;color:#203b49;font:700 16px var(--big);padding:7px 10px;min-height:44px}.pExamGroup{scroll-margin-top:74px}
+
+/* Exam-night entry only. Match the Study Hub night palette without changing
+   global preferences, regular lesson scenes, account dialogs or framed games. */
+.pExamShortcut{background:#192740;color:#f0f5ff;border-color:#334667;box-shadow:0 4px #10192b}
+.pExamShortcut>span,.pExamShortcut>small{color:#b4c5df}.pExamShortcut>strong{color:#f0f5ff}
+html:has(main:not([hidden]) :is(.pExamPage,.pExamGame)){background:#10192b}
+body:has(main:not([hidden]) :is(.pExamPage,.pExamGame)){background:#10192b;background-image:none;color:#f0f5ff}
+body:has(main:not([hidden]) :is(.pExamPage,.pExamGame)) nav{background:#192740;border-color:#334667;color:#f0f5ff}
+body:has(main:not([hidden]) :is(.pExamPage,.pExamGame)) nav .tag{color:#b4c5df;border-color:#334667}
+body:has(main:not([hidden]) :is(.pExamPage,.pExamGame)) nav .pill{background:#243b65;color:#f0f5ff;border-color:#9dbdff;box-shadow:0 2px #334667}
+body:has(main:not([hidden]) :is(.pExamPage,.pExamGame)) nav .user>svg path{stroke:currentColor}
+.pExamPage{color:#f0f5ff;color-scheme:dark}
+.pExamPage>p{color:#b4c5df}
+.pExamPage .na-status{background:#192740;color:#f0f5ff;border-color:#334667;box-shadow:0 3px #10192b}
+.pExamPage .na-status-btn{background:#243b65;color:#f0f5ff;border-color:#9dbdff;box-shadow:0 2px #334667}
+.pExamPage .na-status[data-state="conflict"] .na-status-btn,.pExamPage .na-status[data-state="tab-conflict"] .na-status-btn,.pExamPage .na-status[data-state="expired"] .na-status-btn{background:#ffdf70;color:#172e4d}
+.pExamRound{background:#192740;color:#f0f5ff;border-color:#334667;box-shadow:0 2px #334667}
+.pExamRound strong{color:#f0f5ff}.pExamRound small{color:#b4c5df}
+.pExamJumps button{background:#243b65;color:#f0f5ff;border-color:#334667}
+.pExamShortcut:focus-visible,.pExamRound:focus-visible,.pExamPage button:focus-visible,body:has(main:not([hidden]) :is(.pExamPage,.pExamGame)) nav button:focus-visible{outline:3px solid #ffc553;outline-offset:3px}

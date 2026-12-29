@@ -27,13 +27,13 @@ const arabicPractice=(()=>{
  }
  const voiceFor=(lang)=>window.speechSynthesis?.getVoices?.().find(v=>v.localService===true&&new RegExp('^'+lang+'(?:[-_]|$)','i').test(v.lang));
  const mediaURL=clip=>/^a\/[0-9a-f]{12}\.mp3$/.test(clip.audio)?clip.audio:'data:audio/mpeg;base64,'+clip.audio;
- function readParts({parts,owner,notify=()=>{},localOnly=false}){
-  if(!settings().read){notify('Read aloud is off.');return false}
+ function readParts({parts,owner,notify=()=>{},localOnly=false,enabled=()=>settings().read}){
+  if(!enabled()){notify('Read aloud is off.');return false}
   stop();if(typeof stopVoice==='function')stopVoice();
   const items=(Array.isArray(parts)?parts:[]).filter(p=>p&&normal(p.text)).map((p,i)=>({text:normal(p.text),key:p.key,label:p.label||'Part '+(i+1)}));
   if(!items.length){notify('No visible text to read.');return false}
   const c={owner,notify,ticket:serial,audio:null,utterance:null,unavailable:[],played:0};current=c;
-  const valid=()=>current===c&&serial===c.ticket&&settings().read;
+  const valid=()=>current===c&&serial===c.ticket&&enabled();
   const mark=(label,lang,reason)=>{const key=(lang==='ar'?'Arabic':lang==='en'?'English':'Recording')+': '+reason;let row=c.unavailable.find(x=>x.key===key);if(!row){row={key,labels:[]};c.unavailable.push(row)}if(!row.labels.includes(label))row.labels.push(label)};
   const finished=()=>{if(!valid())return;current=null;notify(c.unavailable.length?(c.played?'Read available parts. ':'')+'Unavailable: '+c.unavailable.map(x=>x.labels.join(', ')+' ('+x.key+')').join('; '):'Finished reading.')};
   function clipPlay(clip,label,done,failed){if(!valid())return;releaseAudio(c);const audio=new Audio();c.audio=audio;audio.src=mediaURL(clip);let ended=false;const finish=ok=>{if(ended||!valid())return;ended=true;releaseAudio(c);if(ok){c.played++;done()}else failed()};audio.onended=()=>finish(true);audio.onerror=()=>finish(false);notify('Reading '+label+' (recording)…');try{audio.play()?.catch(()=>finish(false))}catch{finish(false)}}
@@ -62,5 +62,5 @@ const arabicPractice=(()=>{
  function stopOwner(owner){if(current?.owner===owner)stop()}
  const observer=new MutationObserver(()=>{if(current&&!current.owner?.isConnected)stop()});observer.observe(document.documentElement,{childList:true,subtree:true});
  window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- return{settings,change,mount,read,readParts,stop,stopOwner,keyFor,arText,segments};
+ return{settings,change,mount,read,readParts,readEnglishParts:opts=>readParts({...opts,localOnly:true,enabled:()=>true}),stop,stopOwner,keyFor,arText,segments};
 })();

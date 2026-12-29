@@ -102,7 +102,7 @@ function pilotExamGame(order){
  if(!r){pilotExamOpen();return}
  // Use canonical game/IDs and ordinary clubBank scoring. Unlike lessonGame,
  // this standalone entry deliberately does not write the lesson's at/door/played state.
- revMain('pilot',`<section class="pair pkRoom"><iframe title="${r.mode}" sandbox="allow-scripts"></iframe></section>`,'en')
+ revMain('pilot',`<section class="pair pkRoom pExamGame"><iframe title="${r.mode}" sandbox="allow-scripts"></iframe></section>`,'en')
  clubOpen(pairOne('iframe'),clubPack(r.game),{start:r.game,part:{items:r.items,label:r.mode,after:'Back to exam practice',examPractice:true},on:{return:pilotExamOpen,school:pilotExamOpen}})
 }
 
