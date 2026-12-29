@@ -95,7 +95,7 @@ function polishedFloorTexture(T, tr, kind, w, h, repX, repY) {
 
 // Local, deterministic surface artwork. Each floor is one textured quad, not hundreds of tile meshes.
 // Texture coordinates cover the whole zone, so metres retain the same pattern scale in every room.
-function homeZoneSurface(T,tr,z,walls=[]) {
+function homeZoneSurface(T,tr,z,walls=[],zones=[]) {
   if(typeof document==='undefined')return null;
   const w=z.xMax-z.xMin,d=z.zMax-z.zMin, isBed=z.id==='bedroom',out=z.id==='veranda',garden=z.id==='garden';
   const c=document.createElement('canvas');c.width=768;c.height=Math.max(128,Math.round(768*d/w));const x=c.getContext('2d');if(!x)return null;
@@ -134,7 +134,7 @@ function homeZoneSurface(T,tr,z,walls=[]) {
       const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(38,59,30,.24)');g.addColorStop(1,'rgba(38,59,30,0)');x.fillStyle=g;x.fillRect(left,top,ww,hh);
     }
     // Weathered limestone, individual shapes, subtly raised by baked occlusion.
-    const stones=[[-.15,.38],[.10,1.03],[.12,1.68],[-.14,2.33],[-.08,2.98],[.10,3.63]];
+    const stones=Array.from({length:Math.floor((d-.15)/.65)},(_,i)=>[[ -.15,.10,.12,-.14,-.08,.10][i%6],.38+i*.65]);
     for(let i=0;i<stones.length;i++){
       const [dx,dz]=stones[i], a=(w*.5+dx)*sc,b=dz*sy,tw=.94*sc,th=.44*sy;
       x.save();x.translate(a,b);x.rotate((i%3-1)*.08);
@@ -144,30 +144,33 @@ function homeZoneSurface(T,tr,z,walls=[]) {
       x.save();x.clip();for(let j=0;j<24;j++){x.fillStyle=j%2?'rgba(115,94,68,.18)':'rgba(255,242,210,.23)';x.fillRect(-tw/2+u()*tw,-th/2+u()*th,1+u()*4,.6+u()*1.5)}x.restore();
       x.strokeStyle='rgba(246,231,193,.62)';x.lineWidth=1.4;x.beginPath();x.moveTo(-tw/2+8,-th/2+1);x.lineTo(tw/2-8,-th/2+1);x.stroke();x.restore();
     }
-    // The left soil surface exactly matches the existing legal planting zone.
-    // Furrows are only a texture; purchased flowers remain the sole live crops.
-    const bedX=.40*sc,bedY=.45*sy,bedW=2.55*sc,bedH=(d-.90)*sy;
-    x.fillStyle='rgba(37,70,32,.25)';x.beginPath();x.roundRect(bedX-2,bedY+1,bedW+6,bedH+5,12);x.fill();
-    const edging=x.createLinearGradient(bedX,bedY,bedX+bedW,bedY+bedH);
-    edging.addColorStop(0,'#dfc6a1');edging.addColorStop(1,'#b09a75');x.fillStyle=edging;x.beginPath();x.roundRect(bedX,bedY,bedW,bedH,11);x.fill();
-    x.strokeStyle='rgba(110,79,44,.34)';x.lineWidth=1.25;
-    for(let i=1;i<8;i++){const t=bedX+i*bedW/8;x.beginPath();x.moveTo(t,bedY+.5);x.lineTo(t,bedY+5.5);x.moveTo(t,bedY+bedH-5.5);x.lineTo(t,bedY+bedH-.5);x.stroke()}
-    for(let i=1;i<9;i++){const t=bedY+i*bedH/9;x.beginPath();x.moveTo(bedX+.5,t);x.lineTo(bedX+5.5,t);x.moveTo(bedX+bedW-5.5,t);x.lineTo(bedX+bedW-.5,t);x.stroke()}
-    const bx=bedX+5,by=bedY+5,bw=bedW-10,bh=bedH-10;
-    x.save();x.beginPath();x.roundRect(bx,by,bw,bh,7);x.clip();
-    x.fillStyle='#77543a';x.fillRect(bx,by,bw,bh);
-    for(let i=0;i<5;i++){
-      const fx=bx+i*bw/5,fw=bw/5,g=x.createLinearGradient(fx,0,fx+fw,0);
-      g.addColorStop(0,'#5f422e');g.addColorStop(.24,'#876043');g.addColorStop(.44,'#a37b53');g.addColorStop(.70,'#896044');g.addColorStop(1,'#654832');
-      x.fillStyle=g;x.fillRect(fx,by+4,fw,bh-8);
+    // Planting bounds are the actual legal region; decorative edging is outside it.
+    // Three broad furrows fit the 0.74m flower footprint, rather than five misleading narrow ones.
+    const soil=zones.find(o=>o.id==='planting');
+    if(soil){
+      const bx=(soil.xMin-z.xMin)*sc,by=(soil.zMin-z.zMin)*sy,bw=(soil.xMax-soil.xMin)*sc,bh=(soil.zMax-soil.zMin)*sy;
+      const ex=.08*sc,ey=.08*sy;
+      x.fillStyle='rgba(37,70,32,.25)';x.fillRect(bx-ex-2,by-ey+1,bw+2*ex+5,bh+2*ey+5);
+      const edging=x.createLinearGradient(bx-ex,by-ey,bx+bw+ex,by+bh+ey);
+      edging.addColorStop(0,'#dfc6a1');edging.addColorStop(1,'#b09a75');x.fillStyle=edging;
+      x.fillRect(bx-ex,by-ey,bw+2*ex,bh+2*ey);
+      x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();
+      x.fillStyle='#77543a';x.fillRect(bx,by,bw,bh);
+      const plantWidth=(typeof NileHomeCatalog!=='undefined'&&NileHomeCatalog['home-flowers']?.footprint.w)||.74;
+      const rows=Math.max(1,Math.floor((soil.xMax-soil.xMin)/plantWidth));
+      for(let i=0;i<rows;i++){
+        const fx=bx+i*bw/rows,fw=bw/rows,g=x.createLinearGradient(fx,0,fx+fw,0);
+        g.addColorStop(0,'#5f422e');g.addColorStop(.24,'#876043');g.addColorStop(.44,'#a37b53');g.addColorStop(.70,'#896044');g.addColorStop(1,'#654832');
+        x.fillStyle=g;x.fillRect(fx,by,fw,bh);
+      }
+      for(let i=0;i<Math.round(650*bh/(3.2*sy));i++){const xx=bx+u()*bw,yy=by+u()*bh;x.fillStyle=i%2?'rgba(198,159,104,.20)':'rgba(40,27,18,.20)';x.beginPath();x.ellipse(xx,yy,.6+u()*2.1,.4+u()*1.1,u()*.7,0,Math.PI*2);x.fill()}
+      const shade=x.createLinearGradient(0,by,0,by+bh);shade.addColorStop(0,'rgba(56,35,21,.27)');shade.addColorStop(.12,'rgba(56,35,21,0)');shade.addColorStop(.89,'rgba(56,35,21,0)');shade.addColorStop(1,'rgba(56,35,21,.28)');x.fillStyle=shade;x.fillRect(bx,by,bw,bh);x.restore();
     }
-    for(let i=0;i<650;i++){const xx=bx+u()*bw,yy=by+u()*bh;x.fillStyle=i%2?'rgba(198,159,104,.20)':'rgba(40,27,18,.20)';x.beginPath();x.ellipse(xx,yy,.6+u()*2.1,.4+u()*1.1,u()*.7,0,Math.PI*2);x.fill()}
-    const shade=x.createLinearGradient(0,by,0,by+bh);shade.addColorStop(0,'rgba(56,35,21,.27)');shade.addColorStop(.12,'rgba(56,35,21,0)');shade.addColorStop(.89,'rgba(56,35,21,0)');shade.addColorStop(1,'rgba(56,35,21,.28)');x.fillStyle=shade;x.fillRect(bx,by,bw,bh);x.restore();
     // Warm running-bond sandstone terrace with an inlaid terracotta rim.
     const px=(w-4.65)*sc,py=.40*sy,pw=4.22*sc,ph=(d-.8)*sy; x.fillStyle='rgba(53,71,43,.24)';x.fillRect(px-2,py,pw+7,ph+5);
     x.fillStyle='#ab9572';x.fillRect(px-3,py-3,pw+6,ph+6);
     x.save();x.beginPath();x.rect(px,py,pw,ph);x.clip();
-    const nn=6,mm=5,tw=pw/nn,th=ph/mm;
+    const nn=6,mm=Math.max(5,Math.round((d-.8)/.66)),tw=pw/nn,th=ph/mm;
     for(let j=0;j<mm;j++)for(let i=-1;i<nn;i++)drawTile(px+(i+j%2*.5)*tw,py+j*th,tw,th,[216,203,169]);
     x.restore();x.strokeStyle='#ba956c';x.lineWidth=3;x.strokeRect(px+4,py+4,pw-8,ph-8);
     x.strokeStyle='rgba(247,229,187,.63)';x.lineWidth=1;x.strokeRect(px+7,py+7,pw-14,ph-14);
@@ -269,4 +272,25 @@ function homeCurtains(T,tr,group,op,side){
     const geo=tr.g(new T.BufferGeometry());geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
     const curtain=new T.Mesh(geo,linen);curtain.raycast=()=>{};group.add(curtain);
   }
+}
+
+// A baked landscape under the house; scenery is deliberately outside collision/layout.
+// One plane, no world objects, no lights or fake owned/purchasable props.
+function homeGardenBackdrop(T,tr,root,layout,b){
+  if(typeof document==='undefined')return;
+  const c=document.createElement('canvas');c.width=c.height=768;const x=c.getContext('2d');if(!x)return;
+  const W=768,loX=b.minX-7,hiX=b.maxX+7,loZ=b.minZ-7,hiZ=Math.max(b.maxZ,13.1)+7;
+  const sx=W/(hiX-loX),sz=W/(hiZ-loZ),X=v=>(v-loX)*sx,Z=v=>(v-loZ)*sz;
+  x.fillStyle='#9caf83';x.fillRect(0,0,W,W);
+  let seed=6453;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(let i=0;i<900;i++){const a=rnd()*W,d=rnd()*W;x.fillStyle=i%3?'rgba(74,111,68,.10)':'rgba(238,227,165,.15)';x.fillRect(a,d,2+rnd()*8,1+rnd()*6)}
+  // Curving path and far bank of the Nile, separate from the actual playable yard.
+  x.strokeStyle='#d3bf9a';x.lineWidth=1.1*sx;x.beginPath();x.moveTo(X(-8),0);x.lineTo(X(-8),Z(15));x.quadraticCurveTo(X(0),Z(18),X(8),Z(15));x.lineTo(X(8),0);x.stroke();
+  x.fillStyle='#669ba7';x.beginPath();x.moveTo(0,Z(18));x.bezierCurveTo(W*.27,Z(16.7),W*.7,Z(20),W,Z(17.5));x.lineTo(W,W);x.lineTo(0,W);x.closePath();x.fill();
+  for(let i=0;i<65;i++){x.fillStyle='rgba(202,227,218,.19)';x.fillRect(rnd()*W,Z(19)+rnd()*(W-Z(19)),6+rnd()*20,1)}
+  // Top-down orchard texture: flat context, not interactive plants.
+  for(let i=0;i<24;i++){const side=i%2?1:-1,a=X(side*(9.5+rnd()*2)),d=Z(-5+rnd()*18),r=5+rnd()*5;x.fillStyle='rgba(50,81,48,.23)';x.beginPath();x.ellipse(a+3,d+4,r*1.1,r*.8,0,0,Math.PI*2);x.fill();x.fillStyle=['#67885a','#779765','#557b50'][i%3];x.beginPath();x.arc(a,d,r,0,Math.PI*2);x.fill()}
+  const tex=tr.t(new T.CanvasTexture(c));tex.colorSpace=T.SRGBColorSpace;
+  const mat=tr.m(new T.MeshBasicMaterial({map:tex}));
+  const mesh=new T.Mesh(tr.g(new T.PlaneGeometry(hiX-loX,hiZ-loZ)),mat);mesh.position.set((loX+hiX)/2,-.42,(loZ+hiZ)/2);mesh.rotation.x=-Math.PI/2;mesh.raycast=()=>{};root.add(mesh);
 }

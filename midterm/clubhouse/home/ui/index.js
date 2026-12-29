@@ -17,12 +17,24 @@
   'home-plant':'<path fill="#b96b4d" d="M11 27h18l-3 13H14z"/><path fill="#437b58" d="M20 27Q5 23 4 10q16 0 16 13Q17 4 25 1q7 13-2 23Q31 10 37 15q-2 14-15 13z"/>',
   'home-lamp':'<path stroke="#cdad6a" stroke-width="3" d="M20 16v22"/><ellipse cx="20" cy="38" rx="10" ry="3" fill="#b9a47e"/><path fill="#efdab0" d="M13 4h14l7 15H6z"/><path stroke="#c4a86e" d="M8 17h24"/>',
   'home-shelf':'<rect x="5" y="4" width="30" height="36" rx="2" fill="#8e6847"/><path fill="#e0ceb1" d="M8 7h24v9H8zM8 19h24v8H8zM8 30h24v7H8z"/><path stroke="#4f8586" stroke-width="4" d="M11 7v9m8 3v8m8 3v7"/><path stroke="#b86a47" stroke-width="4" d="M17 7v9m9 3v8m-14 3v7"/>',
-  'home-rug':'<rect x="3" y="7" width="34" height="29" rx="2" fill="#9b5040"/><rect x="6" y="10" width="28" height="23" fill="none" stroke="#efcf97" stroke-width="2"/><path fill="#eac478" d="M20 13l9 9-9 9-9-9z"/><path stroke="#d8c49d" stroke-width="2" d="M5 4v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3M5 36v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3"/>'
+  'home-rug':'<rect x="3" y="7" width="34" height="29" rx="2" fill="#9b5040"/><rect x="6" y="10" width="28" height="23" fill="none" stroke="#efcf97" stroke-width="2"/><path fill="#eac478" d="M20 13l9 9-9 9-9-9z"/><path stroke="#d8c49d" stroke-width="2" d="M5 4v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3M5 36v3m6-3v3m6-3v3m6-3v3m6-3v3m6-3v3"/>',
+  "home-desk-modern":"<path fill=\"#ede2c7\" d=\"M4 21h32v6H4z\"/><path stroke=\"#263e44\" stroke-width=\"3\" d=\"M7 27v12m26-12v12\"/><rect fill=\"#263e44\" x=\"8\" y=\"4\" width=\"21\" height=\"15\" rx=\"2\"/><rect fill=\"#8fcac4\" x=\"10\" y=\"6\" width=\"17\" height=\"11\"/><rect fill=\"#aa8350\" x=\"25\" y=\"27\" width=\"10\" height=\"10\"/>",
+  "home-arc-modern":"<path stroke=\"#273f45\" stroke-width=\"3\" fill=\"none\" d=\"M10 38V13q0-8 15-8h4\"/><ellipse fill=\"#273f45\" cx=\"10\" cy=\"38\" rx=\"9\" ry=\"3\"/><path fill=\"#b8d6ce\" d=\"M24 9h8l6 13H18z\"/><circle fill=\"#ffe3a0\" cx=\"28\" cy=\"23\" r=\"4\"/>",
+  "home-console-vintage":"<path stroke=\"#9e7847\" stroke-width=\"3\" d=\"M8 31v9m24-9v9\"/><rect fill=\"#58422d\" x=\"3\" y=\"9\" width=\"34\" height=\"23\" rx=\"2\"/><rect fill=\"#be9b65\" x=\"6\" y=\"12\" width=\"28\" height=\"17\"/><path stroke=\"#273f45\" stroke-width=\"2\" d=\"M8 15h13m-13 4h13m-13 4h13m-13 4h13\"/><rect fill=\"#e8debd\" x=\"24\" y=\"14\" width=\"8\" height=\"5\"/><circle fill=\"#b78f41\" cx=\"27\" cy=\"25\" r=\"3\"/>",
+  "home-chaise-vintage":"<path stroke=\"#63452f\" stroke-width=\"3\" d=\"M6 34v6m28-6v6\"/><rect fill=\"#984b61\" x=\"7\" y=\"9\" width=\"29\" height=\"23\" rx=\"6\"/><rect fill=\"#bd7783\" x=\"3\" y=\"24\" width=\"35\" height=\"11\" rx=\"5\"/><ellipse fill=\"#984b61\" cx=\"7\" cy=\"23\" rx=\"5\" ry=\"12\"/><path stroke=\"#d9a9a9\" d=\"M15 17h1m8 0h1m8 0h1\"/>",
+  "home-lantern-egypt":"<path fill=\"#b78c3f\" d=\"M12 8l8-7 8 7 5 9H7zM8 35h24l4 5H4z\"/><path fill=\"#f7bc58\" d=\"M8 17h24v18H8z\"/><path stroke=\"#9b7031\" stroke-width=\"3\" d=\"M8 17v18m12-18v18m12-18v18\"/><ellipse fill=\"#fff1ad\" cx=\"20\" cy=\"25\" rx=\"5\" ry=\"7\"/>",
+  "home-inlay-egypt":"<path fill=\"#6a4930\" d=\"M12 23h16l3 15H9z\"/><path fill=\"#e5d9ad\" stroke=\"#805338\" stroke-width=\"3\" d=\"M10 8h20l8 9-8 10H10L2 17z\"/><path fill=\"#237e74\" d=\"M20 10l3 5 7 2-7 2-3 6-3-6-7-2 7-2z\"/>",
+  "home-vase-egypt":"<path fill=\"#286bad\" d=\"M15 3h10v8q12 13 6 24-3 5-11 5S12 40 9 35Q3 24 15 11z\"/><path stroke=\"#e7d9b4\" stroke-width=\"3\" fill=\"none\" d=\"M9 18h22M9 32h22\"/><path fill=\"#e7d9b4\" d=\"M20 19l5 6-5 6-5-6z\"/>",
+  "home-beanbag-cozy":"<ellipse fill=\"#d88872\" cx=\"20\" cy=\"29\" rx=\"18\" ry=\"11\"/><ellipse fill=\"#e99b83\" cx=\"18\" cy=\"19\" rx=\"14\" ry=\"16\"/><ellipse fill=\"#efdabe\" cx=\"28\" cy=\"20\" rx=\"7\" ry=\"7\"/>",
+  "home-bear-cozy":"<ellipse fill=\"#b98b54\" cx=\"20\" cy=\"29\" rx=\"12\" ry=\"11\"/><circle fill=\"#c99859\" cx=\"11\" cy=\"8\" r=\"6\"/><circle fill=\"#c99859\" cx=\"29\" cy=\"8\" r=\"6\"/><circle fill=\"#c99859\" cx=\"20\" cy=\"15\" r=\"11\"/><ellipse fill=\"#f4dfb9\" cx=\"20\" cy=\"20\" rx=\"6\" ry=\"5\"/><g fill=\"#273f45\"><circle cx=\"15\" cy=\"14\" r=\"2\"/><circle cx=\"25\" cy=\"14\" r=\"2\"/><circle cx=\"20\" cy=\"19\" r=\"2\"/></g><rect fill=\"#267e74\" x=\"11\" y=\"26\" width=\"18\" height=\"8\" rx=\"2\"/>",
+  "home-cabinet-cozy":"<rect fill=\"#b08450\" x=\"3\" y=\"17\" width=\"34\" height=\"22\" rx=\"2\"/><rect fill=\"#267e74\" x=\"6\" y=\"20\" width=\"13\" height=\"16\"/><rect fill=\"#a2533d\" x=\"21\" y=\"20\" width=\"13\" height=\"16\"/><g fill=\"#e2b85d\"><circle cx=\"16\" cy=\"27\" r=\"2\"/><circle cx=\"24\" cy=\"27\" r=\"2\"/></g><rect fill=\"#267e74\" x=\"7\" y=\"8\" width=\"9\" height=\"9\"/><circle fill=\"#e2b85d\" cx=\"28\" cy=\"12\" r=\"5\"/>",
+  "home-herbs-outdoor":"<path stroke=\"#6a4930\" stroke-width=\"3\" d=\"M8 31v9m24-9v9\"/><rect fill=\"#a2533d\" x=\"2\" y=\"23\" width=\"36\" height=\"12\" rx=\"2\"/><path fill=\"#58863e\" d=\"M8 23Q1 10 9 7q7 4 3 16m6 0Q12 4 21 3q8 6 2 20m5 0q-4-13 6-15 7 10-2 15z\"/>",
+  "home-bistro-outdoor":"<path stroke=\"#273f45\" stroke-width=\"3\" d=\"M7 18l4 22m22-22-4 22\"/><ellipse fill=\"#b08450\" cx=\"20\" cy=\"17\" rx=\"17\" ry=\"8\"/><path stroke=\"#267e74\" stroke-width=\"3\" d=\"M9 14h22M6 18h28M12 22h16\"/>"
  };
  const itemIcon=id=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 40 42');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','nh-thumbnail');svg.innerHTML=iconByType[id]||'';return svg};
  const pretty={sit:'Sit & relax',rest:'Rest',tea:'Enjoy tea',read:'Read',toggle:'Switch light',swing:'Swing',water:'Water flowers',swim:'Swim',soak:'Relax in Jacuzzi',pet:'Pet cat',cook:'Cook a meal'};
  function mount(container,{THREE,layout,catalog,art,engine,host,onBack,quality={dpr:1,post:false,shadows:false}}){
-  let disposed=false,mode='explore',controller=null,pending=null,selected=null,preview=null;
+  let disposed=false,mode='explore',controller=null,pending=null,selected=null,preview=null,styleFilter='all';
   const root=el('section','nh-root'),header=el('header','nh-top'),title=el('span','nh-title','My Home'),coins=el('span','nh-coins'),back=button('Clubhouse',()=>{dispose();onBack?.()},'nh-back');header.append(back,title,coins);root.append(header);
   const stage=el('div','nh-stage'),canvas=el('canvas','nh-canvas');canvas.tabIndex=0;canvas.setAttribute('aria-label','Your home. Tap the floor to walk.');stage.append(canvas);
   const camera=el('div','nh-camera');const overview=button('⌂',()=>controller.cameraOverview?.(),'nh-overview');overview.setAttribute('aria-label','Reset camera');overview.title='Reset camera';
@@ -52,8 +64,17 @@
   function renderCatalog(){
    const catalogHead=el('div','nh-catalog-head'),hide=button('×',()=>{panel.hidden=true;setNote('Tap furniture to move it, or tap Furnish to open the catalog.')},'nh-hide-catalog');hide.setAttribute('aria-label','Hide catalog');hide.title='Hide catalog';catalogHead.append(el('h3','','Make it yours'),hide);
    panel.replaceChildren(catalogHead,el('p','nh-hint','Buy once. Move, store and place again freely.'));
+   const filter=el('div','nh-style-filters');filter.setAttribute('aria-label','Furniture styles');
+   for(const [id,label] of [['all','All'],['classic','Original'],['modern','Modern'],['vintage','Vintage'],['nile','Nile'],['cozy','Cozy'],['garden','Outdoor']]){
+    const pick=button(label,()=>{styleFilter=id;renderCatalog()},'nh-style');pick.setAttribute('aria-pressed',String(styleFilter===id));filter.append(pick);
+   }
+   const currentStyle=filter.querySelector('[aria-pressed=true]');
+   const styleLabel=el('div','nh-style-label','Style: '+(currentStyle?.textContent||'All'));panel.append(styleLabel,filter);
+   // A selected style remains in sight inside the narrow phone carousel.
+   if(currentStyle)filter.scrollLeft=Math.max(0,currentStyle.offsetLeft-filter.offsetLeft-filter.clientWidth/2+currentStyle.offsetWidth/2);
    const data=stock(),list=el('div','nh-items');
    for(const spec of Object.values(catalog)){
+    if(styleFilter!=='all'&&styleFilter!==(spec.style||'classic'))continue;
     const n=data.available[spec.id]||0, card=button('',()=>{
      if(!n&&!host.buy(spec.id)){setNote('Keep playing your games to earn more coins.');return}
      pending={typeId:spec.id,r:spec.access?2:0};preview=null;selected=null;setNote('Tap an open place for your '+spec.label.toLowerCase()+'.');

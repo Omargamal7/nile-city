@@ -64,9 +64,9 @@ with sync_playwright() as pw:
         p.evaluate("houseOpen('missions')");assert '200 coins' in p.locator('.house').inner_text()
         before=p.evaluate('clubBank.coins');assert p.evaluate("clubBank.claim('any-row-2')") and not p.evaluate("clubBank.claim('any-row-2')")
         assert p.evaluate('clubBank.coins')==before+200
-        assert p.evaluate("clubThings.find(t=>t.id==='locker-bench').price")==50
+        assert p.evaluate("clubThings.find(t=>t.id==='locker-bench').price")==500
         before=p.evaluate('clubBank.coins');assert p.evaluate("clubBank.buy('locker-bench')")
-        assert p.evaluate('clubBank.coins')==before-50
+        assert p.evaluate('clubBank.coins')==before-500
         # A new day has exactly 30 first-answer rewards, no extra at #31.
         p.evaluate("shelf().house.day.date='2020-01-01'")
         earned=p.evaluate("g=>Array.from({length:31},(_,i)=>clubBank.answer({game:g,id:'fresh-'+i,right:true,ms:3000}))",game)

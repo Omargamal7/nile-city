@@ -47,3 +47,11 @@
 .nh-placement-buttons{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:7px}
 .nh-root .nh-placement-buttons button{min-height:44px;padding:.4rem .25rem;font-size:.96rem}
 .nh-root .nh-placement-buttons button:disabled{background:#3c5653;color:#e8dfc9;opacity:1;border-color:#657b75;cursor:not-allowed}
+
+/* Small accessible horizontal style selector, independent of placement state. */
+.nh-style-filters{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
+.nh-root .nh-style{min-height:44px;padding:5px 8px;font-size:.78rem;flex:1 0 auto}
+.nh-style[aria-pressed=true]{color:#173739;background:var(--accent);border-color:var(--accent)}
+@media(max-width:400px){.nh-style-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}.nh-root .nh-style{min-width:58px}}
+
+.nh-style-label{font-size:.78rem;color:#f4d49a;font-weight:700;margin:0 0 4px}

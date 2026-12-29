@@ -245,6 +245,7 @@
   const wear=clubBank.wear
   return `<section class="house">${header('shop')}
    <div class="hSpread"><h2>Shop</h2><span class="hSub">Calm prices · keep forever</span></div>
+   ${myHomeReady()?'<button type="button" class="hCardBtn hMyHomeEntry" data-go="myhome"><strong>🏡 My Home furniture collections</strong><span>Open My Home, then tap Furnish to buy, style and place furniture.</span></button>':''}
    <div class="hFilter">${cats.map(([k,l])=>`<button type="button" class="hChip ${shopCat===k?'on':''}" onclick="houseSetSCat('${k}')">${l}</button>`).join('')}</div>
    <div class="hGrid">${list.map(t=>{
     const own=clubBank.own[t.id]||0,miss=Math.max(0,t.price-clubBank.coins),isOnceOwned=t.once&&own>0

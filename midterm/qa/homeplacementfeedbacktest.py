@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         c=browser.new_context(viewport={'width':w,'height':h},has_touch=True,reduced_motion=motion,offline=True)
         page=c.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(url,wait_until='domcontentloaded',timeout=90000)
         page.evaluate("()=>{for(let i=0;i<20;i++)clubBank.answer({game:'kit',id:'placement-fixture-'+i,right:true,ms:2200})}")
-        earned=page.evaluate('clubBank.coins');assert earned>=35
+        earned=page.evaluate('clubBank.coins');assert earned>=350
         page.evaluate(PROBE);page.locator('.pHouse').tap();page.get_by_role('button',name='My Home',exact=False).tap();page.locator('.nh-root').wait_for(timeout=30000)
         page.wait_for_function('()=>testHome.snapshot().items.length>0')
         orig=state(page)
@@ -71,28 +71,28 @@ with sync_playwright() as pw:
         # Make a known free, legal spot, retaining the starter sofa in inventory.
         btn(page,'Furnish').tap();btn(page,'Hide catalog').tap();tap(page,'item',sofa['instanceId']);btn(page,'Store').tap()
         assert state(page)['available']['home-sofa']==1
-        btn(page,'Furnish').tap();btn(page,'Armchair 35 coins').tap()
-        assert state(page)['coins']==earned-35 and state(page)['available']['home-chair']==1
+        btn(page,'Furnish').tap();btn(page,'Armchair 350 coins').tap()
+        assert state(page)['coins']==earned-350 and state(page)['available']['home-chair']==1
         feedback(page,'choose','Tap an open place');shot(page,f'{w}-choose.png')
         tap(page,'item',table['instanceId'],dest=(table['x'],table['z']));feedback(page,'blocked','occupied');shot(page,f'{w}-blocked.png')
-        assert state(page)['coins']==earned-35 and state(page)['available']['home-chair']==1
+        assert state(page)['coins']==earned-350 and state(page)['available']['home-chair']==1
         # Cancel retains purchase and returns to the inventory; no second charge.
         btn(page,'Cancel').tap();assert page.locator('.nh-placement').is_hidden()
-        btn(page,'Armchair 1 ready to place').tap();assert state(page)['coins']==earned-35
+        btn(page,'Armchair 1 ready to place').tap();assert state(page)['coins']==earned-350
         tap(page,'floor',dest=(sofa['x'],sofa['z']));feedback(page,'valid','Ready to place');shot(page,f'{w}-valid.png')
         # Inject a rejected commit at the real engine adapter boundary, *after*
         # a valid preview. The native button must not confuse this with overlap.
         page.evaluate("mode=>window.rejectPlacementOnce=mode",'throw' if w==360 else 'reject')
         btn(page,'Place').tap();feedback(page,'blocked','Could not save placement');shot(page,f'{w}-save-rejected.png')
-        refused=state(page);assert refused['coins']==earned-35 and refused['available']['home-chair']==1
+        refused=state(page);assert refused['coins']==earned-350 and refused['available']['home-chair']==1
         assert not any(i['typeId']=='home-chair' for i in refused['state']['items'])
         tap(page,'floor',dest=(sofa['x'],sofa['z']));feedback(page,'valid','Ready to place')
         btn(page,'Place').tap();assert page.locator('.nh-placement').is_hidden()
-        placed=state(page);chair=next(i for i in placed['state']['items'] if i['typeId']=='home-chair');assert placed['available']['home-chair']==0 and placed['coins']==earned-35
+        placed=state(page);chair=next(i for i in placed['state']['items'] if i['typeId']=='home-chair');assert placed['available']['home-chair']==0 and placed['coins']==earned-350
         btn(page,'Hide catalog').tap();tap(page,'item',chair['instanceId']);btn(page,'Store').tap()
-        assert state(page)['available']['home-chair']==1 and state(page)['coins']==earned-35
+        assert state(page)['available']['home-chair']==1 and state(page)['coins']==earned-350
         btn(page,'Furnish').tap();btn(page,'Armchair 1 ready to place').tap();tap(page,'floor',dest=(chair['x'],chair['z']));feedback(page,'valid','Ready to place')
-        btn(page,'Place').tap();finished=state(page);assert finished['available']['home-chair']==0 and finished['coins']==earned-35
+        btn(page,'Place').tap();finished=state(page);assert finished['available']['home-chair']==0 and finished['coins']==earned-350
         assert sum(i['typeId']=='home-chair' for i in finished['state']['items'])==1 and finished['available']['home-sofa']==1
         btn(page,'Clubhouse').tap();page.reload(wait_until='domcontentloaded',timeout=90000)
         restored=state(page);assert restored['coins']==finished['coins'] and restored['state']['items']==finished['state']['items']

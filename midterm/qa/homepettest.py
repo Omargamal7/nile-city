@@ -68,8 +68,8 @@ with sync_playwright() as pw:
         for day in range(11):page.evaluate("(day)=>{window.__rewardDay=day;for(let i=0;i<30;i++)clubBank.answer({game:'kit',id:'pet-'+day+'-'+i,right:true,ms:2200})}",day)
         assert page.evaluate('clubBank.coins')==33000
         page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
-        btn(page,'Furnish').click();btn(page,'Rare Sphynx cat 1500 coins').click()
-        assert state(page)['coins']==31500
+        btn(page,'Furnish').click();btn(page,'Rare Sphynx cat 15000 coins').click()
+        assert state(page)['coins']==18000
         for dest in [(-3.7,1.3),(-4.8,.9),(-3.75,2.2)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
@@ -83,10 +83,10 @@ with sync_playwright() as pw:
         if w==962:shot(page,'sphynx-petting-tablet.png')
         joystick_exit(page)
         btn(page,'Furnish').click();btn(page,'Hide catalog').click();tap(page,'item',cat['instanceId']);btn(page,'Store').click()
-        assert not any(i['instanceId']==cat['instanceId'] for i in state(page)['state']['items']) and state(page)['coins']==31500
+        assert not any(i['instanceId']==cat['instanceId'] for i in state(page)['state']['items']) and state(page)['coins']==18000
         btn(page,'Furnish').click();btn(page,'Rare Sphynx cat 1 ready to place').click();tap(page,'floor',dest=(-3.7,1.3));btn(page,'Place').click()
         restored=next(i for i in state(page)['state']['items'] if i['typeId']=='home-sphynx')
-        assert restored['instanceId']!=cat['instanceId'] and state(page)['coins']==31500
-        btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded');page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);assert state(page)['coins']==31500 and any(i==restored for i in state(page)['state']['items'])
+        assert restored['instanceId']!=cat['instanceId'] and state(page)['coins']==18000
+        btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded');page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);assert state(page)['coins']==18000 and any(i==restored for i in state(page)['state']['items'])
         assert not errors,errors
         print(f'PASS {w}x{h} {motion}: Sphynx earned, bought, placed, pet, joystick exit, store/re-place/reload',flush=True);b.close()

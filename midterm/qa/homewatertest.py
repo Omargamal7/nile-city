@@ -69,16 +69,16 @@ with sync_playwright() as pw:
             page.evaluate("(day)=>{window.__rewardDay=day;for(let i=0;i<30;i++)clubBank.answer({game:'kit',id:'water-'+day+'-'+i,right:true,ms:2200})}",day)
         earned=page.evaluate('clubBank.coins');assert earned==33000,earned
         page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
-        btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Swimming pool 650 coins').click()
-        assert state(page)['coins']==earned-650
+        btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Swimming pool 6500 coins').click()
+        assert state(page)['coins']==earned-6500
         tap(page,'floor',dest=(.6,4.5));assert not btn(page,'Place').is_enabled()
         for dest in [(3.65,7.50),(3.4,7.55),(3.5,7.3)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
         btn(page,'Place').click();pool=next(i for i in state(page)['state']['items'] if i['typeId']=='home-pool')
         print('Pool placed',w,pool,flush=True)
-        btn(page,'Jacuzzi 900 coins').click()
-        assert state(page)['coins']==earned-1550
+        btn(page,'Jacuzzi 9000 coins').click()
+        assert state(page)['coins']==earned-15500
         for dest in [(-1.5,7.6),(-1.6,7.3),(-2.0,7.5)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
@@ -99,13 +99,13 @@ with sync_playwright() as pw:
         if w==962:shot(page,'jacuzzi-relax-tablet.png')
         # Switch mode while soaking; cleanup must put the avatar back on the legal approach.
         btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Hide catalog').click();tap(page,'item',jac['instanceId']);btn(page,'Store').click()
-        assert state(page)['coins']==earned-1550 and state(page)['available']['home-jacuzzi']==1
+        assert state(page)['coins']==earned-15500 and state(page)['available']['home-jacuzzi']==1
         btn(page,'Furnish').click();btn(page,'Jacuzzi 1 ready to place').click()
         for dest in [(-1.7,7.8),(-1.5,7.4),(-2.0,7.5)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
         btn(page,'Place').click();ss=state(page)
-        assert ss['coins']==earned-1550 and ss['available']['home-jacuzzi']==0
+        assert ss['coins']==earned-15500 and ss['available']['home-jacuzzi']==0
         btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded',timeout=60000)
         page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000)
         assert state(page)==ss

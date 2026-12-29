@@ -67,13 +67,13 @@ with sync_playwright() as pw:
         if w==360:shot(page,'garden-follow-phone.png')
         # Choosing Garden does not teleport the avatar; plantable zone is actual data.
         old=state(page)['state']['avatar'];btn(page,'Garden view').click();assert state(page)['state']['avatar']==old
-        btn(page,'Furnish').click();btn(page,'Garden flowers 25 coins').click()
+        btn(page,'Furnish').click();btn(page,'Garden flowers 250 coins').click()
         tap(page,'floor',dest=(3.3,7.6));assert not btn(page,'Place').is_enabled() and 'soil bed' in page.locator('.nh-note').inner_text()
         for dest in [(-4.3,7.3),(-4.7,7.7),(-3.9,8.0)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
         btn(page,'Place').click();s=state(page);item=next(i for i in s['state']['items'] if i['typeId']=='home-flowers')
-        assert s['coins']==earned-25 and s['available']['home-flowers']==0
+        assert s['coins']==earned-250 and s['available']['home-flowers']==0
         assert -5.60+.37<=item['x']<=-3.05-.37 and 5.95+.37<=item['z']<=9.15-.37,item
         btn(page,'Explore').click();tap(page,'item',item['instanceId']);btn(page,'Follow view').click();btn(page,'Water flowers').click()
         wait(page,"homeEvents.some(e=>e.type==='pose'&&e.pose==='water'&&e.phase==='loop')",100)
@@ -85,16 +85,16 @@ with sync_playwright() as pw:
         wait(page,'!waterDrops?.visible')
         count=page.evaluate("new Set(waterFrames.map(x=>JSON.stringify(x))).size")
         assert (count==1 if motion=='reduce' else count>1),(motion,count)
-        assert state(page)['coins']==earned-25
+        assert state(page)['coins']==earned-250
         btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Hide catalog').click();tap(page,'item',item['instanceId']);btn(page,'Store').click()
-        assert state(page)['available']['home-flowers']==1 and state(page)['coins']==earned-25
+        assert state(page)['available']['home-flowers']==1 and state(page)['coins']==earned-250
         btn(page,'Furnish').click()
         btn(page,'Garden flowers 1 ready to place').click()
         for dest in [(-4.6,6.8),(-4.0,7.5),(-4.5,8.2)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
         btn(page,'Place').click();s=state(page)
-        assert s['coins']==earned-25
+        assert s['coins']==earned-250
         btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded',timeout=60000);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for()
         assert state(page)==s
         assert not errors,errors

@@ -62,11 +62,11 @@ with sync_playwright() as pw:
         page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(URL,wait_until='domcontentloaded',timeout=60000)
         page.evaluate("for(let i=0;i<30;i++)clubBank.answer({game:'kit',id:'swing-test-'+i,right:true,ms:2200})")
-        before=page.evaluate('clubBank.coins');assert before>=120
+        before=page.evaluate('clubBank.coins');assert before>=1200
         page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click()
         page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
-        btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Garden swing 120 coins').click()
-        assert state(page)['coins']==before-120
+        btn(page,'Garden view').click();btn(page,'Furnish').click();btn(page,'Garden swing 1200 coins').click()
+        assert state(page)['coins']==before-1200
         # Default faces inward. Deliberately turn it outwards; placement must refuse
         # a pitch whose seat-access point lies beyond the garden.
         btn(page,'Rotate').click();btn(page,'Rotate').click()
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
                 if btn(page,'Place').is_enabled():break
         btn(page,'Place').click()
         s=state(page);item=next(i for i in s['state']['items'] if i['typeId']=='home-swing')
-        assert s['coins']==before-120 and s['available']['home-swing']==0 and item['r']==2,s
+        assert s['coins']==before-1200 and s['available']['home-swing']==0 and item['r']==2,s
         btn(page,'Explore').click();tap(page,'item',item['instanceId']);btn(page,'Swing').click()
         wait(page,"homeEvents.some(e=>e.type==='pose'&&e.pose==='swing'&&e.phase==='loop')",100)
         page.wait_for_timeout(500)
@@ -106,16 +106,16 @@ with sync_playwright() as pw:
         page.wait_for_timeout(1250)
         c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});c.detach()
         wait(page,'Math.abs(swingPose().angle)<.001 && swingPose().avatar.y<.04',15)
-        assert state(page)['coins']==before-120
+        assert state(page)['coins']==before-1200
         btn(page,'Furnish').click();btn(page,'Hide catalog').click();tap(page,'item',item['instanceId']);btn(page,'Store').click()
-        assert state(page)['available']['home-swing']==1 and state(page)['coins']==before-120
+        assert state(page)['available']['home-swing']==1 and state(page)['coins']==before-1200
         if page.locator('.nh-panel').is_hidden():btn(page,'Furnish').click()
         btn(page,'Garden swing 1 ready to place').click()
         for dest in [(2.8,7.6),(1.0,8.55),(-.5,8.5)]:
             tap(page,'floor',dest=dest)
             if btn(page,'Place').is_enabled():break
         btn(page,'Place').click();s=state(page)
-        assert s['coins']==before-120 and s['available']['home-swing']==0
+        assert s['coins']==before-1200 and s['available']['home-swing']==0
         btn(page,'Clubhouse').click();page.reload(wait_until='domcontentloaded',timeout=60000)
         page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000)
         assert state(page)==s,(w,h)

@@ -1,4 +1,4 @@
-"""Garden art regression: visible bed furrows and low hedge outside every walkable point."""
+"""Garden art regression: visible crop-sized bed furrows and low hedge outside every walkable point."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -30,24 +30,26 @@ with sync_playwright() as pw:
             });
             if(!floor||!soil||!hedge)return {error:'garden ground or continuous outside hedge missing'};
             const canvas=floor.material.map.image,ct=canvas.getContext('2d'),sc=canvas.width/w,sy=canvas.height/d;
-            const bx=(soil.xMin-z.xMin)*sc+5,bw=(soil.xMax-soil.xMin)*sc-10;
+            const bx=(soil.xMin-z.xMin)*sc,bw=(soil.xMax-soil.xMin)*sc;
             const by=(soil.zMin-z.zMin)*sy,bh=(soil.zMax-soil.zMin)*sy;
             const luma=(x,y)=>{const [r,g,b]=ct.getImageData(Math.round(x),Math.round(y),1,1).data;return .2126*r+.7152*g+.0722*b};
-            // Stable across minor texturing changes: each of the five visible
+            // Stable across minor texturing changes: each of the crop-sized visible
             // ridges must be appreciably brighter than its neighboring valley.
             const contrasts=[];
-            for(let i=0;i<5;i++){
-                const a=bx+bw*i/5,fw=bw/5;
+            const rows=Math.floor((soil.xMax-soil.xMin)/NileHomeCatalog['home-flowers'].footprint.w);
+            for(let i=0;i<rows;i++){
+                const a=bx+bw*i/rows,fw=bw/rows;
                 let total=0;
                 for(const t of [.3,.4,.5,.6,.7])total+=luma(a+fw*.44,by+bh*t)-luma(a+fw*.04,by+bh*t);
                 contrasts.push(total/5);
             }
-            return {contrasts,hedge:{minZ:hedge.min.z,maxY:hedge.max.y,minX:hedge.min.x,maxX:hedge.max.x},garden:z,layoutUnchanged:before===JSON.stringify(layout)};
+            return {contrasts,rows,hedge:{minZ:hedge.min.z,maxY:hedge.max.y,minX:hedge.min.x,maxX:hedge.max.x},garden:z,layoutUnchanged:before===JSON.stringify(layout)};
         }finally{world.dispose()}
     }""")
     assert 'error' not in data,data
     assert data['layoutUnchanged'] and not errors,(data,errors)
-    assert min(data['contrasts'])>15,data
+    assert min(data['contrasts'])>15 and data['rows']==3,data
+    assert data['garden']['zMax']==9.6,data
     h,z=data['hedge'],data['garden']
     assert h['minZ']>=z['zMax']-.001 and h['maxY']<=.6 and h['minX']>=z['xMin']-.15 and h['maxX']<=z['xMax']+.15,data
     print('PASS baked soil contrast and continuous non-occluding outside hedge:',data,flush=True)
