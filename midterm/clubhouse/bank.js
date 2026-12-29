@@ -16,7 +16,8 @@ const clubBank=(()=>{
   return b
  }
  const tell=what=>{saveClub();for(const f of listeners)f(what)}
- const things=()=>[...(typeof clubThings==='undefined'?[]:clubThings),...(typeof NileHomeCatalog==='undefined'?[]:Object.values(NileHomeCatalog).map(t=>({id:t.id,name:t.label,kind:'home',room:'home',price:t.price}))) ]
+ const finishes=()=>typeof NileHomeFinishes==='undefined'?[]:NileHomeFinishes
+ const things=()=>[...finishes(),...(typeof clubThings==='undefined'?[]:clubThings),...(typeof NileHomeCatalog==='undefined'?[]:Object.values(NileHomeCatalog).map(t=>({id:t.id,name:t.label,kind:'home',room:'home',price:t.price}))) ]
  const missions=()=>typeof clubMissions==='undefined'?[]:clubMissions.map(m=>({...m,give:{...m.give,...(m.give?.coins?{coins:reward(m.give.coins)}:{})}}))
  const fits=(m,game)=>m.game==='*'||[].concat(m.game).includes(game)
  // How far a mission is. A daily one starts again every day; the others keep their count.
@@ -93,7 +94,7 @@ const clubBank=(()=>{
   left(id){const b=bank();return (b.own[id]||0)-Object.values(b.put).filter(v=>v===id).length},
   // A place is a short name such as 'garden:4,7' or 'pitch:shelf'. Putting a thing down, or null to pick it up again. Nothing gets lost.
   set(place,id){
-   const b=bank();if(!/^[a-z]+:[\w,-]{1,20}$/.test(place)||(id&&b.put[place]!==id&&me.left(id)<1))return false
+   const b=bank();if(String(place).startsWith('finish:')||(typeof id==='string'&&id.startsWith('finish-')))return false;if(!/^[a-z]+:[\w,-]{1,20}$/.test(place)||(id&&b.put[place]!==id&&me.left(id)<1))return false
    if(id)b.put[place]=id;else delete b.put[place]
    tell({event:'put',place,id});return true
   },
@@ -107,7 +108,7 @@ const clubBank=(()=>{
    b.put[z]=item
    tell({event:'put',place:z,id:item});return true
   },
-  homeHost(){if(typeof NileHomeHost==='undefined'||typeof NileHomeCatalog==='undefined'||typeof NileHomeLayout==='undefined')return null;return NileHomeHost.create({bank,tell,buy:id=>me.buy(id),catalog:NileHomeCatalog,layout:NileHomeLayout})},
+  homeHost(){if(typeof NileHomeHost==='undefined'||typeof NileHomeCatalog==='undefined'||typeof NileHomeLayout==='undefined')return null;return NileHomeHost.create({bank,tell,buy:id=>me.buy(id),finishes:finishes(),catalog:NileHomeCatalog,layout:NileHomeLayout})},
   // Authenticated Study Hub receipts add only the not-yet-applied cumulative delta.
   // A separate ledger from lesson/game rewards; guest shelves never receive these grants.
   studyCredit(r){

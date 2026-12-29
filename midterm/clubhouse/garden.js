@@ -7,11 +7,11 @@ const houseGarden=(()=>{
  const act={
   chicken:['Cluck!',0],duck:['Splash!',1],pigeon:['Coo!',2],rabbit:['Hop!',3],
   cat:['Purr~',4],goat:['Baa!',5],donkey:['Hee-haw!',6],turtle:['Peek!',7],
-  camel:['Nod!',8],ibis:['Dip!',9],buffalo:['Stomp!',10],horse:['Neigh!',11]
+  camel:['Nod!',8],ibis:['Dip!',9],buffalo:['Stomp!',10],horse:['Neigh!',11],'fennec-fox':['Yip!',12]
  }
  const animalEmoji={
   chicken:'🐔',duck:'🦆',pigeon:'🐦',rabbit:'🐇',cat:'🐱',goat:'🐐',
-  donkey:'🐴',turtle:'🐢',camel:'🐪',ibis:'🦩',buffalo:'🐃',horse:'🐎'
+  donkey:'🐴',turtle:'🐢',camel:'🐪',ibis:'🦩',buffalo:'🐃',horse:'🐎','fennec-fox':'🦊'
  }
  const plantGlyph={
   papyrus:{stem:'#2f8f53',top:'#58c25c',kind:'papyrus'},

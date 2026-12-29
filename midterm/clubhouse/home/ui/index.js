@@ -29,6 +29,14 @@
   "home-bear-cozy":"<ellipse fill=\"#b98b54\" cx=\"20\" cy=\"29\" rx=\"12\" ry=\"11\"/><circle fill=\"#c99859\" cx=\"11\" cy=\"8\" r=\"6\"/><circle fill=\"#c99859\" cx=\"29\" cy=\"8\" r=\"6\"/><circle fill=\"#c99859\" cx=\"20\" cy=\"15\" r=\"11\"/><ellipse fill=\"#f4dfb9\" cx=\"20\" cy=\"20\" rx=\"6\" ry=\"5\"/><g fill=\"#273f45\"><circle cx=\"15\" cy=\"14\" r=\"2\"/><circle cx=\"25\" cy=\"14\" r=\"2\"/><circle cx=\"20\" cy=\"19\" r=\"2\"/></g><rect fill=\"#267e74\" x=\"11\" y=\"26\" width=\"18\" height=\"8\" rx=\"2\"/>",
   "home-cabinet-cozy":"<rect fill=\"#b08450\" x=\"3\" y=\"17\" width=\"34\" height=\"22\" rx=\"2\"/><rect fill=\"#267e74\" x=\"6\" y=\"20\" width=\"13\" height=\"16\"/><rect fill=\"#a2533d\" x=\"21\" y=\"20\" width=\"13\" height=\"16\"/><g fill=\"#e2b85d\"><circle cx=\"16\" cy=\"27\" r=\"2\"/><circle cx=\"24\" cy=\"27\" r=\"2\"/></g><rect fill=\"#267e74\" x=\"7\" y=\"8\" width=\"9\" height=\"9\"/><circle fill=\"#e2b85d\" cx=\"28\" cy=\"12\" r=\"5\"/>",
   "home-herbs-outdoor":"<path stroke=\"#6a4930\" stroke-width=\"3\" d=\"M8 31v9m24-9v9\"/><rect fill=\"#a2533d\" x=\"2\" y=\"23\" width=\"36\" height=\"12\" rx=\"2\"/><path fill=\"#58863e\" d=\"M8 23Q1 10 9 7q7 4 3 16m6 0Q12 4 21 3q8 6 2 20m5 0q-4-13 6-15 7 10-2 15z\"/>",
+  'home-reef':'<path fill="#254976" d="M2 7H38V28H2Z M5 29H35V41H5Z"/><path fill="#ffca65" d="M6 12L12 16Q21 7 27 16Q21 25 12 18L6 21Z"/>',
+  'home-orbit':'<path fill="#254976" d="M7 1H33V24H36V29H32V41H8V29H4V24H7Z"/><path fill="#ffca65" d="M10 7H30V20H10Z M8 24H31V27H8Z"/>',
+  'home-keys':'<path fill="#693337" d="M1 6H39V30H36V41H32V30H8V41H4V30H1Z"/><path fill="#ffca65" d="M4 22H36V28H4ZM14 11H26V19H14Z"/>',
+  'home-pendulum':'<path fill="#693337" d="M7 10L20 1L33 10V22H30V37H34V41H6V37H10V22H7Z"/><path fill="#ffca65" d="M20 8a6 6 0 1 0 .01 0M19 23h2v7a3 3 0 1 1-2 0Z"/>',
+  'home-felucca':'<path fill="#177778" d="M1 28H39L31 36H9ZM5 38H35V41H5Z M6 1L35 25H10Z"/><path fill="#ffca65" d="M10 9L30 25H14Z"/>',
+  'home-hearth':'<path fill="#ae4245" d="M1 7H39V12H36V36H39V41H1V36H4V12H1Z"/><path fill="#ffca65" d="M8 14H32V17H8ZM14 35Q10 30 22 19Q20 23 27 29L26 35Z"/>',
+  'home-camp':'<path fill="#ae4245" d="M3 39L22 1H26L23 9L39 39Z"/><path fill="#ffca65" d="M10 37L21 15L31 37Z"/>',
+  'home-cascade':'<path fill="#13847f" d="M1 30H39L33 40H7ZM7 15H33L23 23V30H17V23Z"/><path fill="#ffca65" d="M20 14L9 4L18 8L20 1L23 8L31 4Z M5 32H35V35H5Z"/>',
   "home-bistro-outdoor":"<path stroke=\"#273f45\" stroke-width=\"3\" d=\"M7 18l4 22m22-22-4 22\"/><ellipse fill=\"#b08450\" cx=\"20\" cy=\"17\" rx=\"17\" ry=\"8\"/><path stroke=\"#267e74\" stroke-width=\"3\" d=\"M9 14h22M6 18h28M12 22h16\"/>"
  };
  const itemIcon=id=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 40 42');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','nh-thumbnail');svg.innerHTML=iconByType[id]||'';return svg};
@@ -54,16 +62,54 @@
   note.id='nh-placement-feedback';note.setAttribute('aria-live','polite');note.setAttribute('aria-atomic','true');
   const placementControls=el('div','nh-placement-buttons');placementPanel.append(placementControls);stage.append(placementPanel);
   const joy=el('div','nh-joystick'),knob=el('div','nh-knob');joy.append(knob);joy.setAttribute('aria-label','Movement joystick, right thumb');joy.title='Drag to move';stage.append(joy);
-  const nav=el('nav','nh-nav'),explore=button('Explore',()=>switchMode('explore')),furnish=button('Furnish',()=>{if(mode==='furnish'&&!pending){panel.hidden=!panel.hidden;setNote(panel.hidden?'Tap furniture to move it, or Furnish to open the catalog.':'Choose something for your home.')}else switchMode('furnish')}),avatar=button('Avatar',()=>switchMode('avatar'));nav.append(explore,furnish,avatar);root.append(stage,nav);
+  const nav=el('nav','nh-nav'),explore=button('Explore',()=>switchMode('explore')),furnish=button('Furnish',()=>{if(trying){endDecor();panel.hidden=false;return}if(mode==='furnish'&&!pending){panel.hidden=!panel.hidden;setNote(panel.hidden?'Tap furniture to move it, or Furnish to open the catalog.':'Choose something for your home.')}else switchMode('furnish')}),avatar=button('Avatar',()=>switchMode('avatar'));nav.append(explore,furnish,avatar);root.append(stage,nav);
   container.replaceChildren(root);
   const setNote=s=>{if(s)note.textContent=String(s)};
   const stock=()=>host.snapshot();
   const findItem=id=>controller.snapshot().items.find(i=>i.instanceId===id);
   function refreshCoins(){coins.textContent='◉ '+stock().coins+' coins'}
   function stopPending(){pending=null;preview=null;if(controller?.cancelPreview)controller.cancelPreview();else if(mode==='furnish'&&controller){controller.setMode('explore');controller.setMode('furnish')}acts.hidden=true;acts.replaceChildren();if(note.parentNode===placementPanel){note.classList.remove('nh-placement-feedback');stage.insertBefore(note,panel);}placementPanel.hidden=true;placementControls.replaceChildren();}
+  let trying=null;
+  const tray=el('section','nh-placement nh-finish-preview');tray.hidden=true;stage.append(tray);
+  function endDecor(keep=false){
+   if(!trying)return;
+   trying=null;tray.hidden=true;note.hidden=false;controller.showDecor(null,keep);
+  }
+  function tryDecor(row){
+   trying=row;selected=null;acts.hidden=true;panel.hidden=true;note.hidden=true;
+   controller.showDecor(row);
+   const message=el('strong','',row.active?'Original living room · '+row.slot:row.name);
+   message.setAttribute('role','status');
+   const confirm=button(row.active?'Restore original':row.owned?'Apply free':'Buy · '+row.price+' coins',()=>{
+    if(trying!==row)return;
+    if(!host.setDecor(row.id,!row.active)){
+     message.textContent='You need '+row.price+' coins. Keep playing to earn more.';return;
+    }
+    endDecor(true);refreshCoins();renderCatalog();panel.hidden=false;
+    setNote(row.active?'Original restored. You still own '+row.name+'.':row.name+' applied.');
+   },'nh-primary');
+   const cancel=button('Cancel',()=>{endDecor();panel.hidden=false});
+   const controls=el('div','nh-placement-buttons');controls.append(confirm,cancel);
+   tray.replaceChildren(message,controls);tray.hidden=false;
+  }
+  function renderDecor(){
+   const back=button('‹ Furniture',()=>{styleFilter='all';renderCatalog()},'nh-decor-link');
+   const list=el('div','nh-decor-list');
+   panel.append(back,el('h3','','Living room'),el('p','nh-hint','Preview first. Switch back for free.'),list);
+   for(const row of host.roomDecor()){
+    const card=button('',()=>tryDecor(row),'nh-item');
+    const swatch=el('span','nh-swatch nh-'+row.slot);
+    const caption=el('div','nh-item-caption');
+    caption.append(el('strong','',row.name),el('span','',row.active?'Applied · Restore':row.owned?'Owned · Apply':row.price+' coins'));
+    card.append(swatch,caption);list.append(card);
+   }
+  }
   function renderCatalog(){
    const catalogHead=el('div','nh-catalog-head'),hide=button('×',()=>{panel.hidden=true;setNote('Tap furniture to move it, or tap Furnish to open the catalog.')},'nh-hide-catalog');hide.setAttribute('aria-label','Hide catalog');hide.title='Hide catalog';catalogHead.append(el('h3','','Make it yours'),hide);
-   panel.replaceChildren(catalogHead,el('p','nh-hint','Buy once. Move, store and place again freely.'));
+   panel.replaceChildren(catalogHead);panel.scrollTop=0;
+   if(styleFilter==='decor'){renderDecor();return}
+   if(host.roomDecor?.().length)panel.append(button('Room décor ›',()=>{styleFilter='decor';renderCatalog()},'nh-decor-link'));
+   panel.append(el('p','nh-hint','Buy once. Move, store and place again freely.'));
    const filter=el('div','nh-style-filters');filter.setAttribute('aria-label','Furniture styles');
    for(const [id,label] of [['all','All'],['classic','Original'],['modern','Modern'],['vintage','Vintage'],['nile','Nile'],['cozy','Cozy'],['garden','Outdoor']]){
     const pick=button(label,()=>{styleFilter=id;renderCatalog()},'nh-style');pick.setAttribute('aria-pressed',String(styleFilter===id));filter.append(pick);
@@ -92,6 +138,7 @@
    }
   }
   function switchMode(m){
+   endDecor();
    stopJoy();controller.stopSteer();controller.setMode(m);mode=m;panel.dataset.mode=m;views.hidden=m==='avatar';stopPending();selected=null;panel.hidden=m==='explore';joy.hidden=m!=='explore';
    for(const [b,name] of [[explore,'explore'],[furnish,'furnish'],[avatar,'avatar']]){b.classList.toggle('nh-active',m===name);b.setAttribute('aria-pressed',String(m===name))}
    if(m==='furnish'){renderCatalog();setNote('Choose an item, or tap an existing item to move it.')}
@@ -181,6 +228,7 @@
   }
   function up(e){if(!points.has(e.pointerId))return;e.preventDefault();points.delete(e.pointerId);
    if(moved||points.size){if(!points.size){moved=false}return}
+   if(trying)return;
    const hit=controller.pick(e.clientX,e.clientY);if(!hit)return;
    if(mode==='furnish'&&pending&&Number.isFinite(hit.x)&&Number.isFinite(hit.z)){doPreview(hit.x,hit.z);return}
    if(hit.kind==='item')itemActions(hit.instanceId);

@@ -55,3 +55,12 @@
 @media(max-width:400px){.nh-style-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}.nh-root .nh-style{min-width:58px}}
 
 .nh-style-label{font-size:.78rem;color:#f4d49a;font-weight:700;margin:0 0 4px}
+.nh-root .nh-decor-link{width:100%;min-height:44px;background:#f3cb7c;color:#153635;font-weight:750}
+.nh-decor-list{display:grid;gap:7px}
+.nh-root .nh-decor-list .nh-item{display:flex;width:100%;align-items:center;text-align:left;gap:8px;padding:8px}
+.nh-swatch{width:38px;height:46px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 1px #fff4}
+.nh-swatch.nh-walls{background:radial-gradient(circle at 65% 24%,#fff6bc 16%,transparent 17%),linear-gradient(153deg,#ffbb86 48%,#c35548 49% 61%,#21505a 62% 78%,#994d2c 79%)}
+.nh-swatch.nh-floor{background:repeating-linear-gradient(45deg,#dfa875 0 6px,#8e552c 7px,#be7e46 8px 14px,#704623 15px)}
+.nh-swatch.nh-windows{border:5px solid #824e30;background:linear-gradient(90deg,transparent 45%,#633c24 45% 55%,transparent 55%),linear-gradient(#99d2ef 46%,#633c24 46% 54%,#81bbb5 54%)}
+.nh-swatch.nh-curtains{background:repeating-linear-gradient(90deg,#ae6020,#ffe395 5px,#ae6020 10px);border-bottom:4px solid #e4a661}
+.nh-finish-preview .nh-placement-buttons{grid-template-columns:1.6fr 1fr}

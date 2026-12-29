@@ -38,10 +38,20 @@
   const count=placedCounts(b.put);
   return Object.keys(catalog).every(id=>(count[id]||0)<=(b.own[id]||0));
  }
- function create({bank,tell,buy,catalog,layout}){
+ function verifyFinishLinks(b,finishes){
+  const specs=new Map(finishes.map(row=>[row.id,row]));
+  for(const [id,n] of Object.entries(b.own||{}))if(id.startsWith('finish-')&&(!specs.has(id)||!whole(n,0,1)))return false;
+  for(const [k,id] of Object.entries(b.put||{})){
+   const isSlot=k.startsWith('finish:'),isFinish=typeof id==='string'&&id.startsWith('finish-');
+   if(isSlot||isFinish){const spec=specs.get(id);if(!spec||k!=='finish:'+spec.slot||b.own?.[id]!==1)return false}
+  }
+  return true;
+ }
+ function create({bank,tell,buy,catalog,layout,finishes=[]}){
   if(!catalog||!layout)throw Error('Home catalogue/layout unavailable');
   function initialize(){
    const b=bank();
+   if(!verifyFinishLinks(b,finishes))throw Error('Room décor inventory is inconsistent. Keep the backup; no changes made.');
    if(b.homeV1!==undefined){
     if(!validate(b.homeV1,catalog,layout)||!verifyLinks(b,b.homeV1,catalog))throw Error('Home save is inconsistent. Keep the backup; no changes made.');
     return b;
@@ -80,8 +90,27 @@
    b.put=put;b.homeV1=next;tell({event:'home:change',kind});
    return {ok:true,state:clone(next)};
   }
-  return {snapshot,commit,buy(typeId){initialize();if(!Object.hasOwn(catalog,typeId))return false;return buy(typeId)}};
+  function roomDecor(){
+   const b=initialize();
+   return finishes.map(spec=>{
+    const owned=b.own[spec.id]>0;
+    return {...spec,owned,active:owned&&b.put['finish:'+spec.slot]===spec.id};
+   });
+  }
+  function setDecor(id,active){
+   const spec=finishes.find(row=>row.id===id);
+   if(!spec||typeof active!=='boolean')return false;
+   const b=initialize(),slot='finish:'+spec.slot;
+   if(active){
+    if(!b.own[id]&&!buy(id))return false;
+    b.put[slot]=id;
+   }else if(b.put[slot]===id)delete b.put[slot];
+   else return false;
+   tell({event:'put',place:slot,id:active?id:null});
+   return true;
+  }
+  return {snapshot,commit,roomDecor,setDecor,buy(typeId){initialize();if(!Object.hasOwn(catalog,typeId))return false;return buy(typeId)}};
  }
- function validateBackup(b,catalog,layout){if(!object(b))return false;const has=Object.keys(b.put||{}).some(k=>k.startsWith('home:'));if(b.homeV1===undefined)return !has;if(!catalog||!layout||!object(b.own)||!object(b.put))return false;return validate(b.homeV1,catalog,layout)&&verifyLinks(b,b.homeV1,catalog)}
+ function validateBackup(b,catalog,layout){if(!object(b)||!verifyFinishLinks(b,window.NileHomeFinishes||[]))return false;const has=Object.keys(b.put||{}).some(k=>k.startsWith('home:'));if(b.homeV1===undefined)return !has;if(!catalog||!layout||!object(b.own)||!object(b.put))return false;return validate(b.homeV1,catalog,layout)&&verifyLinks(b,b.homeV1,catalog)}
  window.NileHomeHost=Object.freeze({create,validate,validateBackup});
 })();

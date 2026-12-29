@@ -2,6 +2,13 @@
 ;(() => {
  const item=(id,label,category,price,rarity,w,d,solid,allowedZones,actions,access)=>Object.freeze({id,label,category,price,rarity,footprint:Object.freeze({w,d}),solid,allowedZones:Object.freeze(allowedZones),actions:Object.freeze(actions),...(access?{access:Object.freeze({...access})}:{})});
  const all=['living','bedroom','veranda','garden'];
+ // Fixed living-room finishes use inventory slots, never floor placements.
+ window.NileHomeFinishes=Object.freeze([
+  ['walls','Sunset palm mural',800],
+  ['floor','Honey oak parquet',650],
+  ['windows','Walnut window frames',450],
+  ['curtains','Amber linen curtains',350]
+ ].map(([slot,name,price])=>Object.freeze({id:'finish-'+slot,slot,name,price,kind:'finish',once:true})));
  const entries=[
  item('home-sofa','Velvet sofa','Living',700,'everyday',2,.9,true,['living'],['sit']),
  item('home-bed','Cozy bed','Bedroom',650,'everyday',1.7,2.1,true,['bedroom'],['rest']),
@@ -32,6 +39,14 @@
  Object.freeze({...item('home-cabinet-cozy','Toy display chest','Bedroom',450,'everyday',1.0,0.55,true,['living','bedroom'],[]),style:'cozy'}),
  Object.freeze({...item('home-herbs-outdoor','Herb planter','Garden',350,'everyday',0.95,0.55,true,['veranda','garden'],[]),style:'garden'}),
  Object.freeze({...item('home-bistro-outdoor','Bistro stool','Garden',300,'everyday',0.65,0.65,true,['veranda','garden'],["sit"]),style:'garden'}),
+ Object.freeze({...item('home-reef','Coral reef aquarium','Decor',1800,'luxury',1.44,0.6,true,['living','bedroom'],['toggle']),style:'modern',studio:true}),
+ Object.freeze({...item('home-orbit','Orbit arcade light','Decor',1250,'upgrade',0.88,0.9,true,['living','bedroom'],['toggle']),style:'modern',studio:true}),
+ Object.freeze({...item('home-keys','Jade upright piano','Decor',1500,'luxury',1.66,0.72,true,['living','bedroom'],[]),style:'vintage',studio:true}),
+ Object.freeze({...item('home-pendulum','Moon dial clock','Decor',850,'upgrade',0.82,0.55,true,['living','bedroom'],[]),style:'vintage',studio:true}),
+ Object.freeze({...item('home-felucca','Golden felucca','Decor',750,'upgrade',1.62,0.54,true,all,[]),style:'nile',studio:true}),
+ Object.freeze({...item('home-hearth','Ember mosaic hearth','Bedroom',1300,'upgrade',1.7,0.7,true,['living','bedroom'],['toggle']),style:'cozy',studio:true}),
+ Object.freeze({...item('home-camp','Candy stripe tent','Bedroom',650,'upgrade',1.52,1.34,true,all,[]),style:'cozy',studio:true}),
+ Object.freeze({...item('home-cascade','Lotus courtyard fountain','Garden',2200,'luxury',1.46,1.46,true,['veranda','garden'],[]),style:'garden',studio:true}),
  ];
  window.NileHomeCatalog=Object.freeze(Object.fromEntries(entries.map(x=>[x.id,x])));
 })();
