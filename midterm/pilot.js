@@ -61,7 +61,35 @@ function pilotExamShortcut(){
  const plan=pilotExamPlan();if(!plan)return ''
  return `<button class="pExamShortcut" data-aexam-paper="${plan.paper}" onclick="pilotExamOpen()"><span>Wed 30 Dec · A-Level English</span><strong>Paper ${plan.paper} exam practice</strong><small>15 direct game rounds · Grade ${plan.grade} ${icon('next',18)}</small></button>`
 }
+// External study-checklist links carry only the public lesson order. Always
+// validate against the current grade, paper, date and exact existing game link.
+function pilotExamLinked(){
+ const m=/^#exam-E([0-9]{3})$/.exec(location.hash),plan=m&&pilotExamPlan()
+ const row=plan?.sections.flatMap(s=>s.rows).find(r=>r.n===Number(m[1]))
+ return row?{plan,row}:null
+}
+function pilotExamForgetLink(){
+ if(/^#exam-E[0-9]{3}$/.test(location.hash)){
+  try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{}
+ }
+}
+function pilotExamLinkedOpen({plan,row:r}){
+ // One explicit Play tap, with account status visible first. A link never
+ // starts scoring, chooses a profile, or silently submits an answer.
+ revMain('learn',`<section class="scene pExamPage" aria-label="Linked English exam practice"><button class="link pExamBack" onclick="pilotExamOpen()">${icon('back',20)} All exam practice</button>
+ <h1>English Paper ${plan.paper}</h1><p>Grade ${plan.grade} · Wed 30 Dec 2026</p>
+ ${typeof NileAccount==='object'?NileAccount.statusBar():''}
+ <section class="pExamGroup"><h2>${pilotExamText(r.title)}</h2><div class="pExamRows"><button class="pExamRound" data-aexam-order="${r.n}" onclick="pilotExamGame(${r.n})"><span><strong>Play ${r.mode}</strong><small>${r.items.length} exact lesson questions</small></span>${icon('next',20)}</button></div></section>
+ <p>Opening this link does not complete the game or award coins.</p></section>`,'en')
+}
+window.addEventListener('hashchange',()=>{
+ const linked=pilotExamLinked();if(linked)pilotExamLinkedOpen(linked)
+})
+// Account restore/sign-in may render home again; retain the exact selection.
+// An explicit tap on the regular home brand, unlike that restore, exits it.
+document.addEventListener('click',e=>{if(e.target.closest?.('nav .brand'))pilotExamForgetLink()},true)
 function pilotExamOpen(){
+ pilotExamForgetLink()
  const plan=pilotExamPlan();if(!plan){home();return}
  revMain('learn',`<section class="scene pExamPage" aria-label="English exam practice"><button class="link pExamBack" onclick="home()">${icon('back',20)} Nile City</button>
  <h1>English Paper ${plan.paper}</h1><p>Grade ${plan.grade} · Wed 30 Dec 2026</p><p>Pick a game and practice its exact lesson questions. Your usual lessons and rewards stay as they are.</p>
@@ -71,7 +99,7 @@ function pilotExamOpen(){
 }
 function pilotExamGame(order){
  const plan=pilotExamPlan(),r=plan?.sections.flatMap(s=>s.rows).find(x=>x.n===order)
- if(!r)return
+ if(!r){pilotExamOpen();return}
  // Use canonical game/IDs and ordinary clubBank scoring. Unlike lessonGame,
  // this standalone entry deliberately does not write the lesson's at/door/played state.
  revMain('pilot',`<section class="pair pkRoom"><iframe title="${r.mode}" sandbox="allow-scripts"></iframe></section>`,'en')
@@ -79,6 +107,8 @@ function pilotExamGame(order){
 }
 
 function home(){
+ const linked=pilotExamLinked();if(linked){pilotExamLinkedOpen(linked);return}
+ pilotExamForgetLink()
  const all=pilotAll(),subjects=Object.keys(openPack.subjects),names=Object.fromEntries(subjects.map(s=>[s,openPack.subjects[s].name]))
  const paperJumps=all&&subjects.includes('en')?openPack.subjects.en.groups.map(([n,label],i)=>`<button onclick="document.getElementById('pEn-${i}')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">${label}</button>`).join(''):''
  const tile=k=>{
