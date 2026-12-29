@@ -52,14 +52,14 @@ def run(browser, width, height):
     ev("""() => {
       clubBank.answer({game:'kit',id:'room-test',right:true,ms:3000})
       clubBank.set('garden:2,2,0','grass')
-      shelf().house.coins=30000
+      shelf().house.coins=40000
       examHome() // initialise the exam defaults that the full restore also opens
       saveClub()
     }""")
     p.reload()
     p.locator('.pHouse').tap()
     tap('Shop')
-    coins = 30000
+    coins = 40000
     for category in ('Blocks', 'Plants', 'Animals', 'Outfits'):
         tap(category)
         tile = p.locator('.hTile').first
@@ -135,7 +135,7 @@ def run(browser, width, height):
     assert q.evaluate('saveCode()') == state
     q.locator('.pHouse').tap()
     q.locator('.hRoomBtn').first.tap()
-    assert q.locator('.hSpot.filled svg').count() == 7
+    assert q.locator('.hSpot.filled svg').count() == sum(t['room'] == 'pitch' for t in rooms)
     assert not errors, errors
     q.close()
     print(width, height, len(rooms), 'pieces, swaps, storage, style, reload and NC2 passed', flush=True)

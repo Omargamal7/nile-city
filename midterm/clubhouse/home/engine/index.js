@@ -162,7 +162,7 @@
       const fill = new THREE.DirectionalLight(0xb9dbe8,.50);
       fill.position.set(7, 5, -8);
       scene.add(fill);
-      world = art.createWorld(THREE, layout, quality);
+      world = art.createWorld(THREE, layout, quality, decorFlags());
       if (!world || !world.root) throw new TypeError('art.createWorld must return {root,setView,dispose}');
       scene.add(world.root);
       buildAvatar(acceptedState.avatar);
@@ -992,6 +992,31 @@
       return true;
     }
 
+    function decorFlags(){
+      return Object.fromEntries((host.roomDecor?.()||[]).map(row=>[row.slot,row.active]));
+    }
+    let decorCamera=null;
+    function showDecor(row,keep=false){
+      if(disposed)return;
+      if(row){
+        decorCamera={zoom,target:{...cameraTarget},angle:cameraAngle,area:cameraAreaMode};
+        cameraAreaMode='detail';cameraAngle=Math.PI/4;
+        const floor=row.slot==='floor',walls=row.slot==='walls';
+        cameraTarget=floor?{x:-3,y:.25,z:-.2}:walls?{x:-4.4,y:1.2,z:-2.25}:{x:-3,y:1.3,z:-3};
+        zoom=floor?.83:walls?1:1.36;
+      }else if(decorCamera){
+        zoom=decorCamera.zoom;cameraTarget=decorCamera.target;cameraAngle=decorCamera.angle;cameraAreaMode=decorCamera.area;
+        decorCamera=null;
+      }else return;
+      if(!keep){
+        const flags=decorFlags();
+        if(row)flags[row.slot]=!row.active;
+        const next=art.createWorld(THREE,layout,quality,flags);
+        scene.remove(world.root);world.dispose();world=next;scene.add(world.root);
+      }
+      updateCamera();requestFrame();emit({type:'camera-area',area:cameraAreaMode});
+    }
+
     function cameraRotate(quarterTurns) {
       if (disposed || !Number.isFinite(quarterTurns)) return false;
       cameraAngle = normalizeAngle(cameraAngle + quarterTurns * Math.PI / 2);
@@ -1342,6 +1367,7 @@
       cameraRotate,
       cameraZoom,
       cameraPan,
+      showDecor,
       cameraOverview,
       cameraArea,
       preview,

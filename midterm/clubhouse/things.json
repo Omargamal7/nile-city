@@ -65,5 +65,17 @@
 {"id": "explorer-hat", "name": "Explorer hat", "kind": "wear", "room": "avatar", "price": 800, "once": true},
 {"id": "golden-boots", "name": "Golden boots", "kind": "wear", "room": "avatar", "price": 2000, "once": true},
 {"id": "captain-armband", "name": "Captain armband", "kind": "wear", "room": "avatar", "price": 2000, "once": true},
+{"id": "table-football", "name": "Table football", "kind": "place", "room": "pitch", "price": 1500, "once": true},
+{"id": "framed-shirt", "name": "Framed shirt", "kind": "place", "room": "pitch", "price": 500, "once": true},
+{"id": "winged-scarab", "name": "Winged scarab", "kind": "place", "room": "museum", "price": 1500, "once": true},
+{"id": "senet-game", "name": "Senet game", "kind": "place", "room": "museum", "price": 500, "once": true},
+{"id": "koshary-cart", "name": "Koshary cart", "kind": "place", "room": "cafe", "price": 500, "once": true},
+{"id": "jukebox", "name": "Jukebox", "kind": "place", "room": "cafe", "price": 1500, "once": true},
+{"id": "microscope-bench", "name": "Microscope bench", "kind": "place", "room": "clinic", "price": 500, "once": true},
+{"id": "dna-model", "name": "DNA model", "kind": "place", "room": "clinic", "price": 1500, "once": true},
+{"id": "lotus-jacket", "name": "Lotus jacket", "kind": "wear", "room": "avatar", "price": 2000, "once": true},
+{"id": "pharaoh-headdress", "name": "Pharaoh headdress", "kind": "wear", "room": "avatar", "price": 2000, "once": true},
+{"id": "trail-boots", "name": "Trail boots", "kind": "wear", "room": "avatar", "price": 800, "once": true},
+{"id": "fennec-fox", "name": "Fennec fox", "kind": "animal", "room": "garden", "price": 2500},
 {"id": "space-helmet", "name": "Space helmet", "kind": "wear", "room": "avatar", "price": 2000, "once": true}
 ]
