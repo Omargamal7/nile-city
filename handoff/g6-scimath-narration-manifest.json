@@ -1,5 +1,5 @@
 {
-  "source_commit": "5bfd68424dd3f3f515c018df1021290c968be053",
+  "source_commit": "a3c34b8732e3399c245cebf49690596d7ddd44dd",
   "scope": "Grade 6 term-one Science and Maths lesson narration only; English and Grade5 audio untouched.",
   "model": "Piper en_US-kristin-medium",
   "model_sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
@@ -8,8 +8,8 @@
   "verification": "Mechanically verified; no claim of independent human listening.",
   "clip_count": 563,
   "unique_audio_blobs": 506,
-  "original_master_bytes_retained": 550,
-  "new_or_revised": 13,
+  "original_master_bytes_retained": 549,
+  "new_or_revised": 14,
   "clips": [
     {
       "key": "g6sc01Explain",
@@ -9554,7 +9554,7 @@
     {
       "key": "m622Fresh",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "c0da294b2b5d84bdb1f5dcf0c3100af6d551046947c6a93794f514ae03c15cb8",
       "spoken_text": "The five-number summary is one, three, five, nine, twelve. What is the upper quartile?",
       "spoken_text_sha256": "5131896582a77fb2077b523d68878d283deacc7c5473f717268516d94ab88412",
@@ -9572,7 +9572,7 @@
     {
       "key": "m622FreshNo",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "a85d75afee2b478f2f69537e928c4c82447ec2fa5ba27b25f8e0359a6057833c",
       "spoken_text": "Look carefully at the numbers and try the rule.",
       "spoken_text_sha256": "a85d75afee2b478f2f69537e928c4c82447ec2fa5ba27b25f8e0359a6057833c",
@@ -9590,7 +9590,7 @@
     {
       "key": "m622FreshThen",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "73b8388056d5d6008c1e27d439b9ee87fccee99287699fc830b8854978cdce82",
       "spoken_text": "The order is minimum, Q one, median, Q three, maximum. Q three is nine.",
       "spoken_text_sha256": "f4b3928dcef86b31f9c8b941605c3ef16c524a47e5f785175e089ed3cad123d7",
@@ -9608,7 +9608,7 @@
     {
       "key": "m622Guess",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "fa37c9649abaf3bfe67bf027b1ff07e3ea85fdee6b4ab3ea9879c3afc4bfdbbe",
       "spoken_text": "Ready to explore?",
       "spoken_text_sha256": "fa37c9649abaf3bfe67bf027b1ff07e3ea85fdee6b4ab3ea9879c3afc4bfdbbe",
@@ -9626,7 +9626,7 @@
     {
       "key": "m622Later",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "37afc1f77b40af47addec93a7f929059b4d42c2a2b4551a7a292858bdf01a6d7",
       "spoken_text": "After sorting nine observations, the values are two, four, four, six, eight, ten, twelve, fourteen, sixteen. Using the school’s rule of excluding the overall median from the halves, what is the upper quartile, Q three?",
       "spoken_text_sha256": "d27450b6195c22ebe4cf0d8d6d05ef35c604b29c94bfe2207a63a203f503ce89",
@@ -9644,7 +9644,7 @@
     {
       "key": "m622LaterA",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
       "spoken_text": "thirteen",
       "spoken_text_sha256": "9ecc81f0a4b6dfb0c30e78370c42a1e0c118d2b426ec4dd1ee06c9f62a832040",
@@ -9662,25 +9662,25 @@
     {
       "key": "m622Show1",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
-      "display_text_sha256": "f84d68f4c5592cd7e6fa10e582427d8a557eb1808650b34b5b83231f09ffff0d",
-      "spoken_text": "Sort the data before finding the median: take the middle value, or average the middle two if there is an even number of values. For the five-number summary: minimum, lower quartile Q one, which is the median of the lower half; median Q two; upper quartile Q three, which is the median of the upper half; maximum. For an odd number of observations, exclude the overall median from each half. In this example with seventeen data points, Q one equals two point five, Q two equals five, Q three equals seven point five. The box extends from Q one to Q three, the middle line marks Q two, and the whiskers reach the minimum and maximum.",
-      "spoken_text_sha256": "33c0e0d0bb517004e9d969551e92a8c496a4e8529772fe8717b28d25c46b5569",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
+      "display_text_sha256": "ca2289c08a8a314d138e3574949274ce0bf18bc181a12c0a7e66a663b4808b16",
+      "spoken_text": "Sort the data before finding the median: take the middle value, or average the middle two if there is an even number of values. For the five-number summary: minimum, lower quartile Q one, which is the median of the lower half; median Q two; upper quartile Q three, which is the median of the upper half; maximum. For an odd number of observations, exclude the overall median from each half. In this example with eight data points: two, four, six, eight, ten, twelve, fourteen, sixteen. Minimum equals two, Q one equals five, Q two equals nine, Q three equals thirteen, and maximum equals sixteen. The box extends from Q one to Q three, the middle line marks Q two, and the whiskers reach the minimum and maximum.",
+      "spoken_text_sha256": "10b50a6fd1a2ca6e3709f95ecd9333df4574aecd316ecfe2c90dacbb5b9d7f40",
       "clip_filename": "en-pilot-m622Show1.mp3",
-      "mp3_sha256": "83c8bdf1916029caedc9fcc4b53f8ebcb438e1c354dbeab1e02dc9fc15ff9b14",
-      "bytes": 245516,
-      "duration_s": 48.992,
-      "peak_dbfs": -1.09,
-      "rms_dbfs": -18.06,
+      "mp3_sha256": "9d09e9bcf7d25da8022d27eece8466bd35e3f90a231d1a87bace08f26c78256d",
+      "bytes": 293921,
+      "duration_s": 58.7754,
+      "peak_dbfs": -0.6,
+      "rms_dbfs": -18.6,
       "sample_rate": 22050,
       "channels": 1,
       "codec": "mp3",
-      "reuse_original_bytes": true
+      "reuse_original_bytes": false
     },
     {
       "key": "m622Show2",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "df8ce6ae490ba26c6ba8f405b1f63dd56227fcdfd7cc884f09a11f04afbb0d47",
       "spoken_text": "Sorted data: two, four, six, eight, ten, twelve, fourteen, sixteen. Minimum equals two. Lower quartile Q one: add four and six, then divide their sum by two, giving five. Median Q two: add eight and ten and divide by two, giving nine. Upper quartile Q three: add twelve and fourteen and divide by two, giving thirteen. Maximum equals sixteen. The box is from five to thirteen, central line at nine, ends two and sixteen.",
       "spoken_text_sha256": "9c2abceddfe9f3eff23d92a809ad4e8b6d97628aee74667da6ac9dfadf4d852a",
@@ -9698,7 +9698,7 @@
     {
       "key": "m622Use",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "f08708f2395511c3ca6fc8c18f809f4d39deb932de81fa8e24bfb1c6b8b8a371",
       "spoken_text": "Median of 2,4,8,10?",
       "spoken_text_sha256": "f08708f2395511c3ca6fc8c18f809f4d39deb932de81fa8e24bfb1c6b8b8a371",
@@ -9716,7 +9716,7 @@
     {
       "key": "m622UseNo",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "a85d75afee2b478f2f69537e928c4c82447ec2fa5ba27b25f8e0359a6057833c",
       "spoken_text": "Look carefully at the numbers and try the rule.",
       "spoken_text_sha256": "a85d75afee2b478f2f69537e928c4c82447ec2fa5ba27b25f8e0359a6057833c",
@@ -9734,7 +9734,7 @@
     {
       "key": "m622UseThen",
       "source": "midterm/packs/g6t1/lessons/m622-box-plot/lesson.json",
-      "source_sha256": "24d013d02242ee0989f3f1c8e9355d27881bbaff31851c96bd1a47d0af6801c8",
+      "source_sha256": "8b7d3d67a921ac98a9cd175acf5a55fcfe65797a32e354173dc1f9aa279e7351",
       "display_text_sha256": "5c48c06d11f2f3a9df59bc1622368206ff5056cf1de15cec0a7c1e12166af317",
       "spoken_text": "The two middle values are four and eight. Add them, then divide by two: the median is six.",
       "spoken_text_sha256": "0741980cb0a6da1914067d05f94ed339156e4aa1e1b461b8b3fd742bc9d598ab",
