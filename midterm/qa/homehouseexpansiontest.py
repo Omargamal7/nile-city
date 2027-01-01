@@ -60,7 +60,7 @@ with sync_playwright() as pw:
       dialogs=[];page.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
       page.goto(os.getenv('NILE_HOME_TEST_'+grade.upper(),(Path(__file__).resolve().parents[3]/('entry-'+grade+'.html')).as_uri()),wait_until='domcontentloaded',timeout=60000)
       page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
-      before=state(page);prices=page.evaluate('[NileHomeLayout.rearExpansionPrice,NileHomeLayout.leftExpansionPrice]')
+      before=state(page);prices=page.evaluate('[NileHomeLayout.rearExpansionPrice,NileHomeLayout.leftExpansionPrice]');assert prices==[50000,20000]
       rear=page.get_by_role('button',name='Expand rear room',exact=False);left=page.get_by_role('button',name='Expand left room',exact=False)
       assert rear.is_visible() and left.is_visible()
       rear.tap();assert not dialogs and state(page)['coins']==before['coins']

@@ -26,7 +26,7 @@
  // One-time virtual-coin expansion; old coordinates and free starter yard are unchanged.
  const expanded={...layout,zones:layout.zones.map(zone=>zone.id==='garden'?{...zone,zMax:13.1}:zone.id==='planting'?{...zone,zMax:12.65}:zone),gardenUnlocked:true};
  // Rear and left wings are independent from the garden and each other.
- const rearPrice=150000,leftPrice=75000;
+ const rearPrice=50000,leftPrice=20000;
  const door=(offset,width)=>({offset,width,bottom:0,height:2.15});
  const win=(offset,width)=>({offset,width,bottom:1.05,height:1.35});
  function resolve(garden=false,rear=false,left=false){

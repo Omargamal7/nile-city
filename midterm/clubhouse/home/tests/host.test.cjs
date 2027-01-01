@@ -93,6 +93,7 @@ assert.equal(JSON.stringify(unlocked),'[true,true,false]');console.log('PASS exa
 
 // House wings coexist with all garden variants without relocating any saved object.
 const rearPrice=ctx.NileHomeLayout.rearExpansionPrice,leftPrice=ctx.NileHomeLayout.leftExpansionPrice;
+assert.equal(rearPrice,50000);assert.equal(leftPrice,20000);assert.equal(ctx.NileHomeLayout.gardenExpansionPrice,120000);
 for(let flags=0;flags<8;flags++){
  saved=JSON.parse(JSON.stringify(initial));saved.house.coins=1000000;
  const original=JSON.stringify(host.snapshot().state);

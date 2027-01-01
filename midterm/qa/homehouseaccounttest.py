@@ -12,7 +12,7 @@ class HouseMockBackend(MockBackend):
         req=route.request
         area=req.url.split('/')[-1].split('-')[0]
         if area not in ('rear','left') or req.method!='POST':return super().handle(route)
-        price=150000 if area=='rear' else 75000; key='home'+area.title()+'Expansion'
+        price=50000 if area=='rear' else 20000; key='home'+area.title()+'Expansion'
         grade=5 if req.url.startswith(API_G5) else 6
         headers={k.lower():v for k,v in req.headers.items()};body=json.loads(req.post_data or '{}');p=self.auth(headers,grade)
         self.requests.append({'method':req.method,'url':req.url,'grade':grade,'sub':area+'-expand','headers':headers,'body':body})
@@ -33,7 +33,7 @@ class HouseMockBackend(MockBackend):
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
  for grade,lost,area in [(5,False,'rear'),(6,False,'left'),(5,True,'left'),(6,True,'rear')]:
-  price=150000 if area=='rear' else 75000
+  price=50000 if area=='rear' else 20000
   backend=HouseMockBackend();leaks=[];profile=backend.by_id[f'child-{grade}'];token,exp=backend.make_token(profile);pid=profile['id'];key=(grade,pid)
   backend.saves[key]={'revision':1,'data':{'version':1,'core':None,'all':{'house':{'coins':price}}},'updatedAt':int(time.time()),'mutations':{}}
   html=[re.sub(r'data:image/[^;]+;base64,[A-Za-z0-9+/=]{1000,}', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+qX2cAAAAASUVORK5CYII=',(Path(os.environ[f'NILE_HOME_G{g}_HTML']) if f'NILE_HOME_G{g}_HTML' in os.environ else BUILD_SITE/('index.html' if g==5 else 'g6t1/index.html')).read_text()).encode() for g in (5,6)]
