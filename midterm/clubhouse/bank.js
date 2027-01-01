@@ -25,6 +25,7 @@ const clubBank=(()=>{
  const count=(m,n)=>{const s=state(m);if(s.got||s.ready)return;s.n=n;if(s.n>=m.n){s.n=m.n;s.ready=true;tell({event:'mission',id:m.id,title:m.title,give:m.give})}}
  const me={
   get coins(){return bank().coins},
+  get blockGardenLevel(){const n=bank().blockGardenLevel;return Number.isInteger(n)&&n>=0&&n<=3?n:0},
   get own(){return {...bank().own}},
   get put(){return {...bank().put}},
   get wear(){return {...bank().wear}},
@@ -94,7 +95,7 @@ const clubBank=(()=>{
   left(id){const b=bank();return (b.own[id]||0)-Object.values(b.put).filter(v=>v===id).length},
   // A place is a short name such as 'garden:4,7' or 'pitch:shelf'. Putting a thing down, or null to pick it up again. Nothing gets lost.
   set(place,id){
-   const b=bank();if(String(place).startsWith('finish:')||(typeof id==='string'&&id.startsWith('finish-')))return false;if(!/^[a-z]+:[\w,-]{1,20}$/.test(place)||(id&&b.put[place]!==id&&me.left(id)<1))return false
+   const b=bank();const cell=/^garden:(\d+),(\d+),(\d+)$/.exec(place);if(cell&&id){const n=10+2*me.blockGardenLevel;if(+cell[1]>=n||+cell[2]>=n||+cell[3]>=4)return false}if(String(place).startsWith('finish:')||(typeof id==='string'&&id.startsWith('finish-')))return false;if(!/^[a-z]+:[\w,-]{1,20}$/.test(place)||(id&&b.put[place]!==id&&me.left(id)<1))return false
    if(id)b.put[place]=id;else delete b.put[place]
    tell({event:'put',place,id});return true
   },

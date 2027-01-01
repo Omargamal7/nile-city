@@ -125,6 +125,7 @@
   if (!isObj(env) || env.version !== 1) return false
   if (env.core !== null && env.core !== undefined && !validCore(env.core)) return false
   if (!isObj(env.all)) return false
+  if (env.all.house?.blockGardenLevel!==undefined&&(!Number.isInteger(env.all.house.blockGardenLevel)||env.all.house.blockGardenLevel<0||env.all.house.blockGardenLevel>3))return false
   if (env.all.house?.studyCredits !== undefined && !validStudyReceipt(env.all.house.studyCredits)) return false
   if (!validMidBox(env.all.mid)) return false
   if (!validPilotsBox(env.all.pilots)) return false
@@ -491,7 +492,7 @@
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
   const isLogout = route === 'logout'
-  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'garden-expand' || route === 'rear-expand' || route === 'left-expand' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate' || route==='exam/answer' || route.startsWith('exam/enrollment?')
+  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'blockgarden-expand' || route === 'garden-expand' || route === 'rear-expand' || route === 'left-expand' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate' || route==='exam/answer' || route.startsWith('exam/enrollment?')
   const headers = { Accept: 'application/json' }
   if (isProtected || token) {
    if (!validToken(token)) throw Object.assign(Error('Sign in again to continue.'), { status: 401, local: true })
@@ -1297,8 +1298,9 @@
  // Garden purchase is authoritative for named accounts: no guest debit or optimistic marker.
  const expansionKeys=['homeGardenExpansion','homeRearExpansion','homeLeftExpansion'];
  const ownedExpansion=(env,area)=>env?.all?.house?.[area==='rear'?'homeRearExpansion':'homeLeftExpansion']===true;
- const expansionSame=(a,b)=>expansionKeys.every(key=>(a?.all?.house?.[key]===true)===(b?.all?.house?.[key]===true));
- const losesExpansion=(a,b)=>expansionKeys.some(key=>a?.all?.house?.[key]===true&&b?.all?.house?.[key]!==true);
+ const blockGardenLevel=env=>env?.all?.house?.blockGardenLevel??0;
+ const expansionSame=(a,b)=>blockGardenLevel(a)===blockGardenLevel(b)&&expansionKeys.every(key=>(a?.all?.house?.[key]===true)===(b?.all?.house?.[key]===true));
+ const losesExpansion=(a,b)=>blockGardenLevel(a)>blockGardenLevel(b)||expansionKeys.some(key=>a?.all?.house?.[key]===true&&b?.all?.house?.[key]!==true);
  const gardenOwned=env=>env?.all?.house?.homeGardenExpansion===true;
  async function expandGarden(){
   const unavailable=message=>({ok:false,message});
@@ -1328,8 +1330,10 @@
    if(gardenPurchase===ref)gardenPurchase=null;releaseLease(grade,id);if(current()&&needsInitialPull)scheduleRetry(200);
   }
  }
- async function expandHouse(area){
-  if(!['rear','left'].includes(area))return {ok:false,message:'Unknown house expansion.'};
+ async function expandHouse(area,level){
+  const block=area==='blockgarden';
+  if(block&&(!Number.isInteger(level)||level<1||level>3))return {ok:false,message:'Invalid Garden level.'};
+  if(!['rear','left','blockgarden'].includes(area))return {ok:false,message:'Unknown house expansion.'};
   const unavailable=message=>({ok:false,message});
   if(!active||!cache||!hasValidBearer()||navigator.onLine===false)return unavailable('Connect and sign in before expanding your room.');
   if(gardenPurchase||inflightSave||cache.conflict||tabConflictRemote||localWriteFailed||authExpired||syncState==='tab-conflict')return unavailable('Finish syncing your progress first, then try again.');
@@ -1337,26 +1341,28 @@
   await flushAll(gen,{manual:true});
   const current=()=>gen===accountGen&&active?.profile.id===id&&active.grade===grade&&active.token===token&&!authExpired;
   if(!current()||!cache||cache.pending||cache.dirty||cache.conflict||needsInitialPull||inflightSave||gardenPurchase||localWriteFailed||syncState!=='synced')return unavailable('Your account must finish syncing before expanding.');
-  if(ownedExpansion(cache.envelope,area))return {ok:true,alreadyPurchased:true};
+  if(block?blockGardenLevel(cache.envelope)>=level:ownedExpansion(cache.envelope,area))return {ok:true,alreadyPurchased:true};
+  if(block&&blockGardenLevel(cache.envelope)+1!==level)return unavailable('Unlock the earlier Garden expansion first.');
   if(checkOtherTabClobber(grade,id)||!acquireLease(grade,id))return unavailable('Another tab is syncing. Try again shortly.');
   const ref={gen,id,grade,seq:cache.seq,baseRevision:cache.revision,mutationId:makeId()};gardenPurchase=ref;
   try{
-   const ack=await apiCall(grade,area+'-expand',{method:'POST',token,body:{profile:id,baseRevision:ref.baseRevision,mutationId:ref.mutationId,expectedPrice:NileHomeLayout[area+'ExpansionPrice']}});
+   const ack=await apiCall(grade,area+'-expand',{method:'POST',token,body:{profile:id,baseRevision:ref.baseRevision,mutationId:ref.mutationId,...(block?{level,expectedPrice:houseGarden.prices[level]}:{expectedPrice:NileHomeLayout[area+'ExpansionPrice']})}});
    if(!current())return unavailable('Account changed. Check the room after signing in again.');
-   if(ack?.ok!==true||ack[area+'Expanded']!==true||!Number.isSafeInteger(ack.revision)||ack.revision<ref.baseRevision||!validEnvelope(ack.data)||!ownedExpansion(ack.data,area))throw Error('Unexpected garden confirmation.');
+   if(ack?.ok!==true||(block?ack.blockGardenLevel<level:ack[area+'Expanded']!==true)||!Number.isSafeInteger(ack.revision)||ack.revision<ref.baseRevision||!validEnvelope(ack.data)||(block?blockGardenLevel(ack.data)<level||ack.blockGardenLevel!==blockGardenLevel(ack.data):!ownedExpansion(ack.data,area)))throw Error('Unexpected garden confirmation.');
    if(cache.seq!==ref.seq||cache.dirty||cache.pending||checkOtherTabClobber(grade,id)){
     needsInitialPull=true;return unavailable('Your purchase was confirmed; reconcile the newer cloud save before continuing.');
    }
    applyEnvelope(ack.data,{render:false});cache.envelope=clone(ack.data);cache.revision=ack.revision;cache.highestServerRev=Math.max(cache.highestServerRev||0,ack.revision);cache.updatedAt=ack.updatedAt;cache.pending=null;cache.dirty=false;cache.seq++;
    if(!writeCacheRaw(grade,id,cache)){localWriteFailed=true;needsInitialPull=true;return unavailable('Room purchased in the cloud. Reconnect to load it safely.');}
-   syncState='synced';syncDetail='Room unlocked and saved to your cloud account.';renderStatusOnly();return {ok:true,alreadyPurchased:ack.alreadyPurchased===true};
+   syncState='synced';syncDetail='Expansion unlocked and saved to your cloud account.';renderStatusOnly();return {ok:true,alreadyPurchased:ack.alreadyPurchased===true};
   }catch(e){
    if(current()){if(e?.status===401)handleExpiredSession(e.message);else{needsInitialPull=true;syncDetail='Checking the cloud for your room purchase.';renderStatusOnly()}}
-   return unavailable(({[area.toUpperCase()+'_INSUFFICIENT_FUNDS']:'Not enough coins in the synced account.',[area.toUpperCase()+'_SYNC_REQUIRED']:'Sync your progress first, then try expanding again.',[area.toUpperCase()+'_SAVE_TOO_LARGE']:'The cloud save is too large. Export a backup before trying again.',[area.toUpperCase()+'_UNAVAILABLE']:'Room expansion is temporarily unavailable for cloud accounts.'})[e?.data?.code]||'Could not confirm the purchase. Your cloud save will be checked before you try again.');
+   return unavailable(({[area.toUpperCase()+'_PRICE_CHANGED']:'Expansion price changed. Reload before buying.',[area.toUpperCase()+'_INSUFFICIENT_FUNDS']:'Not enough coins in the synced account.',[area.toUpperCase()+'_SYNC_REQUIRED']:'Sync your progress first, then try expanding again.',[area.toUpperCase()+'_SAVE_TOO_LARGE']:'The cloud save is too large. Export a backup before trying again.',[area.toUpperCase()+'_UNAVAILABLE']:'Room expansion is temporarily unavailable for cloud accounts.'})[e?.data?.code]||'Could not confirm the purchase. Your cloud save will be checked before you try again.');
   }finally{
    if(gardenPurchase===ref)gardenPurchase=null;releaseLease(grade,id);if(current()&&needsInitialPull)scheduleRetry(200);
   }
  }
+ const expandBlockGarden=level=>expandHouse('blockgarden',level);
  async function flushAll(gen = accountGen, opts = {}) {
   if (gen !== accountGen || !active || authExpired || gardenPurchase) return
   refreshExamEnrollment(!!opts.manual);flushExamProof()
@@ -2109,6 +2115,7 @@
    if (ver === '2' && (typeof saveSound === 'function' ? !saveSound(all) : !isObj(all))) throw Error('This backup is damaged.')
    const env = makeEnvelope(core == null ? (isLite() ? cache.envelope.core : blankCore()) : core, ver === '2' ? all : {})
    if (!validEnvelope(env)) throw Error('This backup is damaged.')
+   if((env.all.house?.blockGardenLevel??0)>0)throw Error('Paid block Garden belongs to its original account. Use that account’s NC3 backup.')
    if(env.all.house?.studyCredits!==undefined)throw Error('Study Hub coins belong to their original cloud account. Use that account’s NC3 backup.')
    return { kind: 'NC' + ver, sourceLabel: `Guest Player ${slot} backup`, env }
   }
@@ -2837,7 +2844,7 @@
    const btn = el('button', { type: 'button', className: 'na-btn', textContent: `Preview Player ${p + 1}` })
    btn.addEventListener('click', () => {
     const env = makeEnvelope(slot.core == null ? (isLite() ? cache.envelope.core : blankCore()) : slot.core, slot.all)
-    if (!validEnvelope(env)||env.all.house?.studyCredits!==undefined) { setMsg(`Guest Player ${p + 1} data could not be verified or contains account-bound Study Hub coins.`, 'err'); return }
+    if (!validEnvelope(env)||env.all.house?.studyCredits!==undefined||(env.all.house?.blockGardenLevel??0)>0) { setMsg(`Guest Player ${p + 1} data could not be verified or contains account-bound Study Hub coins.`, 'err'); return }
     const cancel = el('button', { type: 'button', className: 'na-btn', autofocus: true, textContent: 'Cancel' })
     const yes = el('button', { type: 'button', className: 'na-btn na-btn-warn', textContent: `Yes, copy into ${active.profile.name}` })
     cancel.addEventListener('click', () => confirmBox.replaceChildren())
@@ -3046,6 +3053,7 @@
    if (!next.backupSafety?.envelope) next.backupSafety = clone(old.backupSafety)
    else if (!archivePriorSafety(next.backupSafety.envelope, [old.backupSafety])) { conflict(); return }
   }
+  const blockGardenChanged=blockGardenLevel(old.envelope)!==blockGardenLevel(next.envelope);
   try {
    applyEnvelope(next.envelope, { render: typeof rView !== 'undefined' && rView === 'learn' })
   } catch {
@@ -3055,6 +3063,9 @@
   // write that arrived while this storage event was being handled.
   const needsMetaWrite = JSON.stringify(next) !== e.newValue
   cache = next
+  // Only an adopted clean envelope refreshes an open block Garden. A dirty
+  // tab returns via conflict() above and retains its own unsynced board.
+  if(blockGardenChanged&&typeof houseRefreshBlockGarden==='function')houseRefreshBlockGarden();
   lastWrittenStamp = Math.max(lastWrittenStamp, remote.writtenAt || 0)
   if (needsMetaWrite) {
    const newestRaw = safeGet('localStorage', e.key)
@@ -3146,7 +3157,7 @@
   examProofStatus,
   noteExamProofProblem,
   recordExamChoice,
-  expandGarden,expandHouse,
+  expandGarden,expandHouse,expandBlockGarden,
   syncNow: () => flushAll(accountGen, { manual: true }),
   signOut: signOutToGuest,
   deriveCredential,

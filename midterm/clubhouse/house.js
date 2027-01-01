@@ -217,11 +217,13 @@
  }
  const renderGarden=()=>{
   const all=(typeof clubThings!=='undefined'?clubThings:[]).filter(t=>t.room==='garden'&&t.kind===gardenCat&&(clubBank.own[t.id]||0)>0)
-  const tSel=houseGarden.tool
+  const tSel=houseGarden.tool,level=clubBank.blockGardenLevel,size=houseGarden.size,price=houseGarden.prices[level+1],signed=typeof NileAccount==='object'&&NileAccount.isSignedIn();
   return `<section class="house">${header('garden')}
    <div class="hSpread"><h2>Garden</h2><button type="button" class="hBtn" onclick="houseOpen('shop')">Get more</button></div>
    <p class="hNote" id="hGardenNote" role="status">Pick from the tray, then tap the garden. Tap an animal with no tool to play!</p>
+   <div class="hGardenControls"><div><b>${size} × ${size} garden</b> · ${size*size} building tiles<br><small>${level===3?'Fully expanded':signed?'Next: '+(size+2)+' × '+(size+2):'Sign in to buy more land'}</small></div><button type="button" id="hGardenZoom" class="hBtn" aria-pressed="${houseGarden.zoomed}" onclick="houseGarden.toggleZoom()">${houseGarden.zoomed?'Fit garden':'Zoom to build'}</button></div>
    <div class="hGardenBox" id="hGardenMount"></div>
+   <div class="hGardenExpand"><span>${level===3?'All three expansions owned.':(signed?'Expand to '+(size+2)+' × '+(size+2)+' · '+price.toLocaleString()+' coins':'Sign in to expand. Your existing garden stays free.')}</span>${level<3&&signed?`<button type="button" class="hBtn hGold" id="hGardenExpand" onclick="houseExpandBlockGarden(${level+1})" ${clubBank.coins<price?'disabled':''}>${clubBank.coins<price?'Save more coins':'Expand garden'}</button>`:''}</div>
    <div class="hTray">
     <div class="hFilter">
      <button type="button" class="hChip ${!tSel?'on':''}" aria-pressed="${!tSel}" onclick="houseGardenTool(null)">Pet</button>
@@ -276,6 +278,7 @@
   if(curView==='garden'&&view!=='garden')houseGarden.destroy()
   // The same screen drawn again stays where he was, down the page and along the rows of buttons.
   const same=view===curView&&document.querySelector('.house'),top=same?scrollY:0,along=same?[...document.querySelectorAll('.house .hFilter,.house .hTrayItems')].map(e=>e.scrollLeft):[]
+  if(same&&view==='garden')houseGarden.captureView();
   if(view!==curView&&!keepTools)resetTools()
   curView=view
   const html=view==='myhome'?renderMyHome()
@@ -326,6 +329,16 @@
  }
  window.houseSetMFilter=f=>{missionFilter=f;houseOpen('missions')}
  window.houseSetSCat=c=>{shopCat=c;houseOpen('shop')}
+ window.houseRefreshBlockGarden=()=>{if(curView==='garden'&&document.getElementById('hGardenMount'))houseOpen('garden',true)};
+ window.houseExpandBlockGarden=async level=>{
+  const btn=document.getElementById('hGardenExpand'),note=document.getElementById('hGardenNote'),price=houseGarden.prices[level];
+  if(!btn||btn.disabled||!price||!NileAccount.isSignedIn())return;
+  if(clubBank.blockGardenLevel+1!==level){houseRefreshBlockGarden();const fresh=document.getElementById('hGardenNote');if(fresh)fresh.textContent='Your Garden changed in another tab. Choose the next expansion shown.';return}
+  if(!confirm('Expand your block Garden to '+(10+2*level)+' × '+(10+2*level)+' for '+price.toLocaleString()+' coins? Existing items stay in place.'))return;
+  btn.disabled=true;
+  try{const result=await NileAccount.expandBlockGarden(level);if(document.getElementById('hGardenExpand')!==btn)return;if(result.ok){houseOpen('garden');return}if(note)note.textContent=result.message||'Purchase not confirmed. Check your cloud save.'}
+  finally{if(document.getElementById('hGardenExpand')===btn)btn.disabled=clubBank.coins<price}
+ }
  window.houseSetGCat=c=>{gardenCat=c;houseGarden.select(null);houseOpen('garden')}
  window.houseGardenTool=t=>{houseGarden.select(t);document.querySelectorAll('.hTray .hChip,.hTray .hTrayBtn').forEach(b=>b.classList.remove('on'));houseOpen('garden')}
  window.houseClaim=id=>{if(clubBank.claim(id))sound.sfx('coin');houseOpen('missions')}

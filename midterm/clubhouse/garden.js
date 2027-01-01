@@ -1,6 +1,8 @@
-// 10x10 isometric block garden, up to 4 blocks high (z = 0..3). Draws only when dirty so it stays smooth on slow tablets.
+// Expandable 10–16 tile isometric block garden, up to 4 blocks high (z = 0..3). Draws only when dirty so it stays smooth on slow tablets.
 const houseGarden=(()=>{
- const N=10,MAXZ=4,TW=56,TH=28,BH=22,PAD_T=132,PAD_B=44,CW=N*TW+56,CH=N*TH+MAXZ*BH+PAD_T+PAD_B
+ const MAXZ=4,TW=56,TH=28,BH=22,PAD_T=132,PAD_B=44,prices=Object.freeze([0,5000,8000,12000]);
+ let N=10,CW=N*TW+56,CH=N*TH+MAXZ*BH+PAD_T+PAD_B,zoom=false,viewPos=null,mountEl=null;
+ const boardSize=()=>10+2*clubBank.blockGardenLevel;
  const pond=new Set(['7,7','8,7','7,8','8,8'])
  const steps=new Set(['4,0','5,0'])
  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -286,21 +288,33 @@ const houseGarden=(()=>{
   }
   if(changed)schedule()
  }
+ const stop=()=>{if(walkTimer){clearInterval(walkTimer);walkTimer=0}if(raf){cancelAnimationFrame(raf);raf=0}cv=null;cx=null;mountEl=null}
+ const setZoom=on=>{
+  zoom=!!on;if(!cv||!mountEl)return;
+  const old={x:mountEl.scrollLeft,y:mountEl.scrollTop};
+  mountEl.classList.toggle('hGardenZoom',zoom);cv.style.width=zoom?Math.round(CW*1.6)+'px':'';
+  if(zoom&&!viewPos){mountEl.scrollLeft=Math.max(0,(cv.offsetWidth-mountEl.clientWidth)/2);mountEl.scrollTop=0}
+  else if(zoom){mountEl.scrollLeft=viewPos.x;mountEl.scrollTop=viewPos.y}
+  else{viewPos=old;mountEl.scrollLeft=0;mountEl.scrollTop=0}
+  const btn=document.getElementById('hGardenZoom');if(btn){btn.textContent=zoom?'Fit garden':'Zoom to build';btn.setAttribute('aria-pressed',String(zoom))}
+ };
  const me={
+  prices, get size(){return boardSize()}, get zoomed(){return zoom}, toggleZoom(){setZoom(!zoom)},
+  captureView(){if(mountEl?.isConnected&&zoom)viewPos={x:mountEl.scrollLeft,y:mountEl.scrollTop}},
   mount(el,noteCb,play){
-   me.destroy();onNote=noteCb||(()=>{});sfx=play||(()=>{})
-   cv=document.createElement('canvas');cv.width=CW;cv.height=CH;cv.className='hGardenCv';cv.setAttribute('aria-label','10 by 10 block garden')
-   cv.addEventListener('pointerdown',e=>{const c=pickCell(e);if(c)tapCell(c.x,c.y)})
-   el.innerHTML='';el.append(cv);cx=cv.getContext('2d');baseCv=null;schedule()
+   me.captureView();stop();const oldCW=CW;N=boardSize();CW=N*TW+56;if(zoom&&viewPos)viewPos.x+=Math.round((CW-oldCW)*.8);CH=N*TH+MAXZ*BH+PAD_T+PAD_B;mountEl=el;onNote=noteCb||(()=>{});sfx=play||(()=>{})
+   cv=document.createElement('canvas');cv.width=CW;cv.height=CH;cv.className='hGardenCv';cv.setAttribute('aria-label',N+' by '+N+' block garden')
+   let start=null;cv.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)start={x:e.clientX,y:e.clientY,id:e.pointerId}});cv.addEventListener('pointercancel',()=>start=null);cv.addEventListener('pointerup',e=>{const from=start;start=null;if(!from||from.id!==e.pointerId||Math.hypot(e.clientX-from.x,e.clientY-from.y)>10)return;const c=pickCell(e);if(c)tapCell(c.x,c.y)})
+   el.innerHTML='';el.append(cv);cx=cv.getContext('2d');baseCv=null;if(zoom)setZoom(true);schedule()
    walkTimer=setInterval(stepWanders,3500)
   },
-  destroy(){if(walkTimer){clearInterval(walkTimer);walkTimer=0}if(raf){cancelAnimationFrame(raf);raf=0}cv=null;cx=null},
+  destroy(){stop();zoom=false;viewPos=null;fx.length=0;wanders.clear();reacts.clear()},
   select(t){tool=t;schedule()},
   get tool(){return tool},
   redraw(){schedule()},
   tapCell,
   cellClientPoint(x,y){
-   if(!cv)return null
+   if(!cv||x<0||y<0||x>=N||y>=N)return null
    const r=cv.getBoundingClientRect(),cols=read(),surf=surfaceAt(cols,x,y),{sx,sy}=iso(x,y,Math.min(surf.topZ,MAXZ-1))
    return {x:r.left+sx*(r.width/CW),y:r.top+sy*(r.height/CH)}
   }

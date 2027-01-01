@@ -125,6 +125,7 @@
     let pathKind = 'walk';
     let pathAction = null;
     let activeAction = null;
+    let petTimer=null,petRoam=null,petUsePending=null,petCursor=0;
     let pendingAfterExit = null;
     let previewState = null;
     let previewVisual = null;
@@ -172,7 +173,7 @@
     } catch (error) {
       // Initialization is not a normal close: do not commit a partial avatar or
       // touch saved state. Release anything already allocated before retry.
-      disposed = true;
+      clearPetTimer();disposed = true;
       if (frameHandle) { caf(frameHandle); frameHandle = 0; }
       for (const record of itemVisuals.values()) disposeItemVisual(record);
       itemVisuals.clear();
@@ -353,8 +354,106 @@
           record.root.visible = true;
         }
       }
+      if(petRoam){const it=petItem(petRoam.id);if(!it||petRoam.station!==[it.x,it.z,it.r].join(','))resetPet()}
+      schedulePet();
     }
 
+    // Local, non-authoritative companion routine. Only a placed owned cat can
+    // roam. One companion is awake at once; the engine sleeps between routes.
+    const PET_RADIUS=.42;
+    function petRecord(id){return itemVisuals.get(id)}
+    function petItem(id){return acceptedState.items.find(i=>i.instanceId===id&&i.typeId==='home-sphynx')}
+    function petHome(item){return Core.itemLocalToWorld(item,{x:0,z:-.08})}
+    function petVisual(pose,dt=0){
+      if(!petRoam)return;const it=petItem(petRoam.id),rec=petRecord(petRoam.id);if(!it||!rec)return;
+      const local=Core.rotateLocal(petRoam.point.x-it.x,petRoam.point.z-it.z,-it.r);
+      const y=.14*Math.max(0,1-Math.max(Math.abs(local.x)-.28,Math.abs(local.z)-.22,0)/.25);
+      const travel={...local,y,heading:normalizeAngle(petRoam.heading-it.r*Math.PI/2),pose};
+      rec.root.userData.homePetState={...petRoam.point,pose,activity:petRoam.activity};
+      safeCall(rec.root.userData.homePetTravel,travel,dt);dirty=true;
+    }
+    function clearPetTimer(){if(petTimer!==null){clearTimeout(petTimer);petTimer=null}}
+    function resetPet(){
+      clearPetTimer();petUsePending=null;
+      if(petRoam){const rec=petRecord(petRoam.id),it=petItem(petRoam.id);if(rec&&it){petRoam.point=petHome(it);petRoam.heading=it.r*Math.PI/2;petRoam.activity='nap';petVisual('nap')}petRoam=null}
+    }
+    function schedulePet(delay=4200){
+      if(petTimer!==null||petRoam?.route.length||petUsePending||disposed||hidden||mode!=='explore'||quality.reducedMotion)return;
+      if(![...itemVisuals.values()].some(r=>typeof r.root.userData?.homePetTravel==='function'))return;
+      petTimer=setTimeout(()=>{petTimer=null;if(disposed||hidden||mode!=='explore')return;
+        if(activeAction?.actionId==='pet'||pathAction?.actionId==='pet'){schedulePet();return}
+        if(!petRoam){
+          const cats=acceptedState.items.filter(i=>typeof petRecord(i.instanceId)?.root.userData?.homePetTravel==='function');
+          if(!cats.length)return;const it=cats[petCursor++%cats.length];
+          petRoam={id:it.instanceId,station:[it.x,it.z,it.r].join(','),point:petHome(it),heading:it.r*Math.PI/2,route:[],step:0,activity:'nap'};
+        }
+        planPet();
+      },delay);
+    }
+    function petRoute(goal){
+      const it=petRoam&&petItem(petRoam.id);if(!it)return null;
+      const opts={radius:PET_RADIUS,ignoreInstanceId:it.instanceId,cellSize:.30,goalSnapDistance:.45},worldModel=makeWorld();
+      if(!Core.canOccupy(goal.x,goal.z,worldModel,opts))return null;
+      const route=Core.findPath(petRoam.point,goal,worldModel,opts);if(!route)return null;
+      let prev=petRoam.point;for(const step of route){if(!Core.segmentClear(prev,step,worldModel,opts))return null;prev=step}
+      if(Math.hypot(prev.x-goal.x,prev.z-goal.z)>.18)return null;
+      return route;
+    }
+    function planPet(){
+      if(!petRoam)return;const it=petItem(petRoam.id);if(!it){resetPet();schedulePet();return}
+      const local=(x,z)=>Core.itemLocalToWorld(it,{x,z});
+      const pool=layout.zones.find(z=>z.id==='garden'),reef=acceptedState.items.find(i=>i.typeId==='home-reef');
+      const targets=[
+        ['wander',[local(0,1.5),local(-1.5,0),local(1.5,0),local(0,-1.5)]],
+        ['observe',reef?[Core.itemLocalToWorld(reef,{x:0,z:1}),Core.itemLocalToWorld(reef,{x:1.25,z:0})]:[]],
+        ['potty',pool?[{x:pool.xMax-.85,z:pool.zMax-.85},{x:pool.xMax-.85,z:pool.zMin+.85}]:[]],
+        ['food',[local(.1,.30)]],['nap',[petHome(it)]]
+      ];
+      // Try only a single destination category per wake; missing/blocked props
+      // skip until next wake rather than spending CPU repeatedly planning.
+      const [activity,points]=targets[petRoam.step++%targets.length];
+      for(const point of points){const route=petRoute(point);if(!route)continue;petRoam.route=route;petRoam.activity=activity;
+        if(route.length){requestFrame();return}arrivePet();return}
+      schedulePet();
+    }
+    function arrivePet(){
+      if(!petRoam)return;const activity=petRoam.activity;
+      const it=petItem(petRoam.id),reef=acceptedState.items.find(i=>i.typeId==='home-reef');
+      if(activity==='food'&&it){const bowl=Core.itemLocalToWorld(it,{x:.43,z:.31});petRoam.heading=Math.atan2(bowl.x-petRoam.point.x,bowl.z-petRoam.point.z)}
+      else if(activity==='observe'&&reef)petRoam.heading=Math.atan2(reef.x-petRoam.point.x,reef.z-petRoam.point.z);
+      else if(activity==='nap'&&it)petRoam.heading=it.r*Math.PI/2;
+      petVisual(activity==='wander'?'idle':activity);
+      emit({type:'pet-roam',instanceId:petRoam.id,activity,x:petRoam.point.x,z:petRoam.point.z});
+      if(petUsePending===petRoam.id){const id=petUsePending;petUsePending=null;petRoam=null;use(id,'pet');return}
+      if(activity==='nap'){petRoam=null;schedulePet(8000)}else schedulePet(activity==='potty'?1800:4200);
+    }
+    function recallPet(id){
+      if(!petRoam||petRoam.id!==id)return false;
+      const it=petItem(id);if(!it)return false;
+      const home=petHome(it);if(Math.hypot(home.x-petRoam.point.x,home.z-petRoam.point.z)<.10){resetPet();return false}
+      clearPetTimer();const route=petRoute(home);
+      if(!route){resetPet();return false} // external item movement: recover at the owned safe bed
+      petUsePending=id;petRoam.activity='nap';petRoam.route=route;requestFrame();return true;
+    }
+    function tickPet(dt){
+      if(!petRoam?.route.length)return false;
+      const it=petItem(petRoam.id);if(!it){resetPet();schedulePet();return false}
+      const t=petRoam.route[0],p=petRoam.point,dx=t.x-p.x,dz=t.z-p.z,d=Math.hypot(dx,dz);
+      const step=Math.min(d,dt*1.35),next=d<.015?t:{x:p.x+dx/d*step,z:p.z+dz/d*step};
+      const opts={radius:PET_RADIUS,ignoreInstanceId:it.instanceId};
+      if(!Core.segmentClear(p,next,makeWorld(),opts)){resetPet();schedulePet();return false}
+      const a=currentAvatar(),near=Math.hypot(next.x-a.x,next.z-a.z),oldDistance=Math.hypot(p.x-a.x,p.z-a.z);
+      if(near<.55&&near<oldDistance-.005){
+        petRoam.route=[];petVisual('idle');
+        if(petUsePending){petUsePending=null;emitStatus('pet-needs-room',{instanceId:it.instanceId,message:'Give your cat a little room, then try Pet cat again.'})}
+        schedulePet();return false
+      }
+      if(d>.015)petRoam.heading=Math.atan2(dx,dz);
+      petRoam.point=next;if(d<=step+.015)petRoam.route.shift();
+      petVisual('walk',dt);
+      if(!petRoam.route.length)arrivePet();
+      return true;
+    }
     function updateCamera() {
       const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 1, height: 1 };
       const aspect = Math.max(0.3, (rect.width || 1) / Math.max(1, rect.height || 1));
@@ -662,6 +761,7 @@
 
     function steer(dx, dy) {
       if (disposed || hidden || mode !== 'explore') return false;
+      petUsePending=null;
       if (!Number.isFinite(dx) || !Number.isFinite(dy)) return false;
       if (!refreshHost()) return false;
       const length = Math.hypot(dx, dy);
@@ -681,6 +781,7 @@
     function walkTo(target) {
       if (disposed || hidden || mode !== 'explore' || !target || !Number.isFinite(target.x) || !Number.isFinite(target.z)) return false;
       if (previewState) return false;
+      petUsePending=null;
       if (!refreshHost()) return false;
       if (activeAction) {
         pendingAfterExit = { type: 'walk', target: { x: target.x, z: target.z } };
@@ -828,6 +929,7 @@
         emitStatus('action-unavailable', { instanceId, actionId: selectedAction });
         return false;
       }
+      if(selectedAction!=='pet')petUsePending=null;
       if (activeAction) {
         pendingAfterExit = { type: 'use', instanceId, actionId: selectedAction };
         cancelAction('replace-action');
@@ -835,6 +937,8 @@
       }
       manual = { x: 0, y: 0, active: false };
       clearPath();
+      if(selectedAction==='pet'&&recallPet(instanceId)){emitStatus('pet-returning',{instanceId,message:'Your cat is coming back to its bed.'});return true}
+      if(selectedAction==='pet')clearPetTimer();
       const interaction = interactionFor(item, selectedAction);
       const candidates = interactionCandidates(item, interaction);
       const worldModel = makeWorld(acceptedState, snap.available || {});
@@ -878,6 +982,10 @@
         avatarRoot.position.z = action.seatApproach.z;
       }
       activeAction = null;
+      // Even when the legal saved approach did not change, publish the final
+      // rendered pose (including restored ordinary wardrobe and grounded feet).
+      dirty = true;
+      schedulePet();
 
       // If the user has already queued another command, the current action anchor is
       // a validated walkable exit point. Otherwise return to the art-provided approach.
@@ -919,6 +1027,7 @@
 
     function cancelAction(reason = 'cancel') {
       if (disposed) return false;
+      if(petUsePending){petUsePending=null;return true;}
       if (pathAction) {
         clearPath();
         pathAction = null;
@@ -967,6 +1076,7 @@
         }
       }
       activeAction = null;
+      schedulePet();
       setAvatarPose('idle', 'loop', 0);
       if (reason === 'item-removed') pendingAfterExit = null;
       else commitAvatar('action-force-exit');
@@ -976,6 +1086,7 @@
     function setMode(nextMode) {
       if (disposed || !['explore', 'furnish', 'avatar'].includes(nextMode)) return false;
       if (nextMode !== mode) {
+        resetPet();
         pendingAfterExit = null;
         if (activeAction) forceFinishAction('mode-change');
         manual = { x: 0, y: 0, active: false };
@@ -985,7 +1096,7 @@
         if (nextMode !== 'explore') commitAvatar('mode-change');
         if(nextMode==='avatar'&&mode!=='avatar'){viewBeforeAvatar={zoom,target:{...cameraTarget},angle:cameraAngle,area:cameraAreaMode};zoom=1;cameraAngle=avatarRoot.rotation.y+Math.PI/4;}
         else if(mode==='avatar'&&nextMode!=='avatar'&&viewBeforeAvatar){zoom=viewBeforeAvatar.zoom;cameraTarget=viewBeforeAvatar.target;cameraAngle=viewBeforeAvatar.angle;cameraAreaMode=viewBeforeAvatar.area;viewBeforeAvatar=null;}
-        mode=nextMode;updateCamera();
+        mode=nextMode;updateCamera();if(mode==='explore')schedulePet();else clearPetTimer();
         if (nextMode !== 'explore') setAvatarPose('idle', 'loop', 0);
       }
       dirty = true; requestFrame();
@@ -1232,15 +1343,17 @@
       if (manual.active) active = tickManual(dt) || active;
       if (path.length) active = tickPath(dt) || active;
       if (activeAction) active = tickAction(dt) || active;
-      if(active&&!quality.reducedMotion)for(const record of itemVisuals.values()){if(record.visual?.ambient&&record.root.visible)safeCall(record.visual.ambient.bind(record.visual),dt);}
+      if(petRoam?.route.length)active=tickPet(dt)||active;
+      if(active&&!quality.reducedMotion)for(const record of itemVisuals.values()){if(record!==petRecord(petRoam?.id)&&record.visual?.ambient&&record.root.visible)safeCall(record.visual.ambient.bind(record.visual),dt);}
       if(cameraAreaMode==='follow'&&(manual.active||path.length))updateCamera();
       if (dirty) render();
-      if(manual.active||path.length||activeAction||dirty)requestFrame();else lastFrameTime=0;
+      if(manual.active||path.length||activeAction||petRoam?.route.length||dirty)requestFrame();else lastFrameTime=0;
     }
 
     function onVisibilityChange() {
       hidden = !!(doc && doc.hidden);
       if (hidden) {
+        resetPet();
         manual = { x: 0, y: 0, active: false };
         pointerState.clear(); pinchDistance = 0;
         clearPath();
@@ -1253,7 +1366,7 @@
         lastFrameTime = 0;
         dirty = true;
         resize();
-        requestFrame();
+        schedulePet();requestFrame();
       }
     }
 
@@ -1321,13 +1434,14 @@
 
     function dispose() {
       if (disposed) return;
+      resetPet();
       pendingAfterExit = null;
       if (manual.active) stopSteer();
       if (activeAction) forceFinishAction('dispose');
       clearPath();
       commitAvatar('dispose');
       clearPreview();
-      disposed = true;
+      clearPetTimer();disposed = true;
       if (frameHandle) { caf(frameHandle); frameHandle = 0; }
       if (resize._observer) resize._observer.disconnect();
       if (resize._windowListener && win) win.removeEventListener('resize', resize);
