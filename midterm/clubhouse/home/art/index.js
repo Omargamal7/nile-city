@@ -869,6 +869,7 @@
       const skin=mkMat(THREE,tr,0xc69d8d,.76),inner=mkMat(THREE,tr,0xa36d63,.85),eye=mkMat(THREE,tr,0x8eb9a0,.42),pupil=mkMat(THREE,tr,0x304043,.56),nose=mkMat(THREE,tr,0x854f51,.72),bed=mkMat(THREE,tr,0x678f88,.92,0,{map:mkTex(THREE,tr,'fabric',64,64,2,2)});
       addMesh(THREE,root,bevel(THREE,tr,.98,.075,.78,.12,q),mWal,0,.0375,-.04,0,0,0,sh,sh);
       addMesh(THREE,root,upholstery(THREE,tr,.92,.12,.72,q),bed,0,.12,-.04,0,0,0,sh,sh);
+      addMesh(THREE,root,tr.g(new THREE.CylinderGeometry(.115,.085,.055,8)),mWal,.43,.06,.31,0,0,0,false,false);
       const cat=new THREE.Group(),head=new THREE.Group(),tail=new THREE.Group(),legs=[];cat.name="SphynxCompanion";head.name="SphynxHead";tail.name="SphynxTail";root.add(cat);cat.add(head,tail);head.position.set(0,.38,.22);tail.position.set(0,.29,-.23);
       const ell=(g,mat,r,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{const m=addMesh(THREE,g,tr.g(new THREE.SphereGeometry(r,r>=.12?9:6,r>=.12?6:4)),mat,x,y,z,rx,ry,rz,false,false);m.scale.set(sx,sy,sz);return m};
       ell(cat,skin,.22,0,.25,-.035,.61,.61,1.24);ell(cat,skin,.125,0,.31,.16,.72,1.0,.78);ell(head,skin,.151,0,.07,.01,.88,1.04,.83);
@@ -883,13 +884,16 @@
       const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.07,-.16),new THREE.Vector3(.05,.23,-.21),new THREE.Vector3(.095,.29,-.14)]);
       addMesh(THREE,tail,tr.g(new THREE.TubeGeometry(curve,7,.025,5,false)),skin,0,0,0,0,0,0,false,false);
       batchStatic(THREE,tr,cat,true);cat.position.set(0,.14,-.08);
-      let time=0,petting=false;
+      let time=0,petting=false,travel={x:0,z:-.08,y:.14,heading:0,pose:'nap'};
       const applyCat=(active,dt)=>{const still=!!quality?.reducedMotion;if(dt&&!still)time+=dt;const t=still?0:time;
-        cat.position.set(active?0:Math.sin(t*.65)*.12,.14,active?.13:-.08+Math.cos(t*.65)*.06);
+        if(travel&&!active){cat.position.set(travel.x,travel.y,travel.z);cat.rotation.y=travel.heading;cat.scale.y=travel.pose==='nap'?.73:travel.pose==='potty'?.84:1;head.rotation.x=travel.pose==='food'?-.53:travel.pose==='potty'?-.13:travel.pose==='observe'?-.08:Math.sin(t*1.3)*.05;tail.rotation.y=Math.sin(t*1.8)*.30;legs.forEach((l,i)=>{l.rotation.x=travel.pose==='walk'?Math.sin(t*7.4+(i%2)*Math.PI)*.33:0});return}
+        cat.scale.y=1;cat.position.set(active?0:Math.sin(t*.65)*.12,.14,active?.13:-.08+Math.cos(t*.65)*.06);
         cat.rotation.y=active?0:Math.sin(t*.65)*.48;head.rotation.x=active?-.12+Math.sin(t*3.4)*.12:Math.sin(t*1.3)*.07;tail.rotation.y=Math.sin(t*(active?3.1:1.8))*.38;
         legs.forEach((l,i)=>{l.rotation.x=active?0:Math.sin(t*5.2+(i%2)*Math.PI)*.17});
       };
-      stateFn=(st,dt)=>{petting=!!(st&&st.id==='pet'&&['enter','loop'].includes(st.phase));applyCat(petting,dt||0)};
+      applyCat(false,0);
+      stateFn=(st,dt)=>{petting=!!(st&&st.id==='pet'&&['enter','loop'].includes(st.phase));if(petting)travel=null;else if(st?.phase==='idle')travel={x:0,z:-.08,y:.14,heading:0,pose:'nap'};applyCat(petting,dt||0)};
+      root.userData.homePetTravel=(point,dt)=>{travel=point;applyCat(petting,dt||0)};
       ambientFn=dt=>{if(!petting&&!quality?.reducedMotion)applyCat(false,dt)};
       interactions=[{id:'pet',approach:{x:0,z:d/2+.475},pose:{x:0,y:0,z:d/2+.475,facing:Math.PI},durationMs:0,loop:true}];
     } else if(typeId==='home-kitchen'){

@@ -104,6 +104,11 @@ jobs:
         timeout-minutes: 15
         run: |
           NILE_HOME_TEST_G5="file://$PWD/midterm/site/index.html" NILE_HOME_TEST_G6="file://$PWD/midterm/site/g6t1/index.html" python3 -u midterm/qa/homeavataractiontest.py
+      - name: Test safe companion roaming and hidden-state idle
+        if: matrix.suite == 'account-reward-arabic'
+        timeout-minutes: 15
+        run: |
+          NILE_HOME_TEST_G5="file://$PWD/midterm/site/index.html" NILE_HOME_TEST_G6="file://$PWD/midterm/site/g6t1/index.html" python3 -u midterm/qa/homecatroamtest.py
       - name: Test source-linked Arabic parsing and narration in both formats
         if: matrix.suite == 'account-reward-arabic'
         timeout-minutes: 15
