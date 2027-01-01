@@ -168,6 +168,9 @@
    for(const [k,label,choices] of [['skin','Skin tone',4],['hair','Hair',4],['shirt','Shirt',4]]){
     panel.append(button(label+' · next',()=>{const look={...controller.snapshot().avatar.look};look[k]=(look[k]+1)%choices;controller.changeLook(look);renderLook()},'nh-item'));
    }
+   panel.append(el('h3','','Outfits'));
+   const choices=['Everyday','Sports kit','Explorer','Superhero','Swimsuit','Pajamas'];
+   const list=el('div','nh-outfits');choices.forEach((label,i)=>{const b=button(label,()=>{controller.changeLook({outfit:i});renderLook()},'nh-outfit');b.setAttribute('aria-pressed',String((current.outfit||0)===i));list.append(b)});panel.append(list);
   }
   function switchMode(m){
    endDecor();

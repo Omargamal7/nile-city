@@ -120,3 +120,18 @@ assert(host.commit('move',state).ok);
 ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;assert(vm.runInContext('saveSound(candidate)',ctx));delete ctx.candidate.house.homeRearExpansion;assert(!vm.runInContext('saveSound(candidate)',ctx));
 saved=JSON.parse(JSON.stringify(saved));assert.equal(host.snapshot().state.items.find(i=>i.typeId==='home-sofa').z,-7);
 console.log('PASS rear and left independent purchase, all eight geometry combinations/nav/old edge placement, duplicate and insufficient no-op, room use and reload, NC2 rejects removed entitlement.');
+
+// Optional wardrobe index is backward compatible, exact and never a purchase.
+saved=JSON.parse(JSON.stringify(initial));const oldLook=host.snapshot().state;
+assert(!('outfit' in oldLook.avatar.look));
+const wardrobe=host.snapshot().state;wardrobe.avatar.look.outfit=3;wardrobe.avatar.look.skin=2;
+const oldBalance=host.snapshot().coins,oldOwned=JSON.stringify(saved.house.own);
+assert(host.commit('look',wardrobe).ok);assert.equal(host.snapshot().state.avatar.look.outfit,3);
+assert.equal(host.snapshot().coins,oldBalance);assert.equal(JSON.stringify(saved.house.own),oldOwned);
+saved=JSON.parse(JSON.stringify(saved));assert.equal(host.snapshot().state.avatar.look.outfit,3);
+ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;assert(vm.runInContext('saveSound(candidate)',ctx));
+for(const bad of [-1,6,1.5,'3',null]){
+ const s=host.snapshot().state;s.avatar.look.outfit=bad;assert.equal(host.commit('look',s).ok,false);
+ ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;ctx.candidate.house.homeV1.avatar.look.outfit=bad;assert.equal(vm.runInContext('saveSound(candidate)',ctx),false);
+}
+assert.equal(host.snapshot().state.avatar.look.outfit,3);console.log('PASS old save, selected wardrobe preserved, invalid outfit rejected by host and NC2, no coins/ownership change.');

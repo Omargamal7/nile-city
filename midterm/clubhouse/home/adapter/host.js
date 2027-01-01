@@ -8,7 +8,7 @@
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const key=id=>'home:'+id;
  const cleanItem=i=>({instanceId:i.instanceId,typeId:i.typeId,x:i.x,z:i.z,r:i.r});
- const cleanAvatar=a=>({x:a.x,z:a.z,heading:a.heading,look:{skin:a.look.skin,hair:a.look.hair,shirt:a.look.shirt}});
+ const cleanAvatar=a=>({x:a.x,z:a.z,heading:a.heading,look:{skin:a.look.skin,hair:a.look.hair,shirt:a.look.shirt,...(a.look.outfit===undefined?{}:{outfit:a.look.outfit})}});
  const cleanState=s=>({v:1,items:s.items.map(cleanItem),avatar:cleanAvatar(s.avatar),serial:s.serial});
  const rectangle=(x,z,w,d,r=0)=>({l:x-(r%2?d:w)/2,rr:x+(r%2?d:w)/2,t:z-(r%2?w:d)/2,b:z+(r%2?w:d)/2});
  const overlap=(a,b)=>a.l<b.rr-1e-6&&a.rr>b.l+1e-6&&a.t<b.b-1e-6&&a.b>b.t+1e-6;
@@ -18,7 +18,7 @@
   const a=state.avatar;
   if(!object(a)||!finite(a.x)||!finite(a.z)||!finite(a.heading)||Math.abs(a.heading)>Math.PI*1000||
      !layout.zones.some(z=>a.x>=z.xMin&&a.x<=z.xMax&&a.z>=z.zMin&&a.z<=z.zMax)||
-     !object(a.look)||!['skin','hair','shirt'].every(k=>whole(a.look[k],0,15)))return false;
+     !object(a.look)||!['skin','hair','shirt'].every(k=>whole(a.look[k],0,15))||(a.look.outfit!==undefined&&!whole(a.look.outfit,0,5)))return false;
   const ids=new Set(),solid=[];
   for(const i of state.items){
    if(!object(i)||!validId(i.instanceId)||ids.has(i.instanceId)||typeof i.typeId!=='string'||!Object.hasOwn(catalog,i.typeId)||!finite(i.x)||!finite(i.z)||!whole(i.r,0,3))return false;

@@ -878,6 +878,9 @@
         avatarRoot.position.z = action.seatApproach.z;
       }
       activeAction = null;
+      // Even when the legal saved approach did not change, publish the final
+      // rendered pose (including restored ordinary wardrobe and grounded feet).
+      dirty = true;
 
       // If the user has already queued another command, the current action anchor is
       // a validated walkable exit point. Otherwise return to the art-provided approach.
