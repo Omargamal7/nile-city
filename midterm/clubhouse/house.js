@@ -53,6 +53,7 @@
   return `<section class="house hHome">${header('home')}
    <div class="hHeroWrap">${houseClubhouseScene({wear,style:design(),readyCount:ready.length,gardenCount:countGarden(),roomCounts})}</div>
    ${myHomeEntry()}
+   ${typeof NileLightGames!=='undefined'?'<button type="button" class="hCardBtn hMyHomeEntry" data-go="lightgames"><strong>🧩 Light Games</strong><span>Water Sort and Block Fit · no timer, no coins at stake</span></button>':''}
    <div class="hRoomRow">
     ${Object.entries(ROOM_INFO).map(([id,r])=>`<button type="button" class="hRoomBtn" style="--rc:${r.color}" onclick="houseOpen('${id}')"><strong>${r.short}</strong><span>${roomCounts[id]} / 12</span></button>`).join('')}
    </div>
@@ -266,6 +267,7 @@
  }
 
  window.houseDestroy=()=>{
+  if(typeof NileLightGames!=='undefined')NileLightGames.dispose()
   if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
   if(typeof houseGarden!=='undefined'&&houseGarden.destroy)houseGarden.destroy()
   if(toastTimer){clearTimeout(toastTimer);toastTimer=0}
@@ -273,6 +275,8 @@
   curView='home';resetTools()
  }
  window.houseOpen=(view='home',keepTools=false)=>{
+  if(typeof NileLightGames!=='undefined')NileLightGames.dispose()
+  if(view==='lightgames'&&typeof NileLightGames==='undefined')view='home'
   if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
   if(view==='myhome'&&!myHomeReady())view='home'
   if(curView==='garden'&&view!=='garden')houseGarden.destroy()
@@ -282,6 +286,7 @@
   if(view!==curView&&!keepTools)resetTools()
   curView=view
   const html=view==='myhome'?renderMyHome()
+   :view==='lightgames'?'<section class="house"><div id="hLightGamesMount"></div></section>'
    :view==='missions'?renderMissions()
    :view==='garden'?renderGarden()
    :view==='shop'?renderShop()
@@ -289,6 +294,7 @@
    :ROOM_INFO[view]?renderRoom(view)
    :renderHome()
   revMain('house',html)
+  if(view==='lightgames'){NileLightGames.mount(document.getElementById('hLightGamesMount'),{onBack:()=>houseOpen('home')});return}
   if(view==='myhome'){
    const place=document.getElementById('hMyHomeMount')
    try{

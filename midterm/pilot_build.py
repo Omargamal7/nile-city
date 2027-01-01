@@ -91,6 +91,7 @@ def home_sources():
 def lesson_css():
  out=(r/'rule.css').read_text()+(r/'arabicPractice.css').read_text()+((r/'clubhouse'/'house.css').read_text() if (r/'clubhouse'/'house.css').exists() else '')
  if home_ready():out+='\n'+(r/'clubhouse'/'home'/'ui'/'home.css').read_text()
+ out+='\n'+(r/'clubhouse'/'lightgames'/'style.css').read_text()
  for p in lesson_folders():
   if (p/'lesson.js').exists() and (p/'lesson.css').exists():
    css=(p/'lesson.css').read_text();mine='.L-'+lesson_id(p)
@@ -137,6 +138,7 @@ def pilot_sources(audio,small=False):
  # The clubhouse: things and missions are data, the rest is drawn by houseArt.js, garden.js and house.js.
  js.insert(0,'const clubThings='+json.dumps(json.loads((r/'clubhouse'/'things.json').read_text()),ensure_ascii=False)+',clubMissions='+json.dumps(missions(c),ensure_ascii=False)+';')
  js+=home_sources()
+ js.append((r/'clubhouse'/'lightgames'/'index.js').read_text())
  js+=[(r/'clubhouse'/f).read_text() for f in ('houseArt.js','garden.js','house.js') if (r/'clubhouse'/f).exists()]
  silent=[]
  for p in lesson_folders():
