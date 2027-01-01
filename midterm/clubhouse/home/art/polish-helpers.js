@@ -371,6 +371,67 @@ function livingFinish(T,tr,upper,length,H,op,side){
   strip(op.s,op.e,.16,op.b);strip(op.s,op.e,op.t,H-.06);
 }
 
+// Original room's purchased finish stays on the actual converted portal.
+// No glazing, no painted fake window, no geometry enters the door aperture.
+function livingPortalFinish(T,tr,upper,stub,len,H,stubH,op,side,finish){
+  const c=document.createElement('canvas');c.width=Math.max(256,Math.round(len*96));c.height=Math.round(H*96);
+  const x=c.getContext('2d');if(!x)return;
+  x.scale(c.width/len,c.height/H);
+  const rect=(fill,a,b,w,h)=>{x.fillStyle=fill;x.fillRect(a,b,w,h)};
+  const sunset=(top,height)=>{
+    x.save();x.beginPath();x.rect(0,top,len,height);x.clip();x.translate(0,top);x.scale(1,height);
+    const sky=x.createLinearGradient(0,0,0,1);sky.addColorStop(0,'#e5af81');sky.addColorStop(.48,'#ffe0a7');sky.addColorStop(1,'#d97b65');rect(sky,0,0,len,1);
+    x.fillStyle='#fff3bd';x.beginPath();x.ellipse(Math.min(1.25,len*.22),.30,.33,.22,0,0,Math.PI*2);x.fill();
+    for(const [i,col] of ['#d07957','#a95755','#355f66'].entries()){
+      x.fillStyle=col;x.beginPath();x.moveTo(0,1);for(let j=0;j<=72;j++)x.lineTo(len*j/72,.57+i*.12+.065*Math.sin(j*.25+i));x.lineTo(len,1);x.closePath();x.fill();
+    }
+    for(const u of [.58,len-.65]){
+      x.strokeStyle='#164a51';x.lineWidth=.065;x.beginPath();x.moveTo(u+.05,1);x.quadraticCurveTo(u-.1,.64,u,.37);x.stroke();
+      x.fillStyle='#164a51';for(let i=0;i<7;i++){x.save();x.translate(u,.37);x.rotate(-1.5+i*.50);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(.30,-.10,.60,.12);x.quadraticCurveTo(.26,.02,0,0);x.fill();x.restore();}
+    }
+    x.restore();
+  };
+  if(finish.walls){
+    sunset(0,H-.72);
+    rect('#86543b',0,H-.72,len,.72);
+    for(let u=0;u<len;u+=.09){rect('#613d2e',u,H-.72,.018,.72);rect('#b57e4f',u+.024,H-.72,.012,.72);}
+    // Low cutaway panorama keeps the selected sunset/palm motif visible.
+    sunset(H-stubH+.055,stubH-.075);
+  }
+  const left=op.s,right=op.e,top=H-op.t;
+  if(finish.windows){
+    // Walnut casing hugs the two solid jambs and the genuine lintel.
+    rect('#6c452e',Math.max(0,left-.12),top,.12,H-top);
+    rect('#6c452e',right,top,.12,H-top);
+    rect('#6c452e',Math.max(0,left-.12),Math.max(0,top-.13),right-left+.24,.13);
+    rect('#be925e',Math.max(0,left-.10),top,.025,H-top);
+    rect('#be925e',right+.03,top,.025,H-top);
+  }
+  if(finish.curtains){
+    // Gathered amber textile mounted flat on solid wall beside the door;
+    // all folds are beside, never across, the traversable opening.
+    for(const a of [Math.max(0,left-.48),right+.12]){
+      const w=Math.min(.36,len-a);if(w<=.02)continue;
+      x.save();x.beginPath();x.moveTo(a,top+.04);x.lineTo(a+w,top+.04);x.quadraticCurveTo(a+w*.66,H*.62,a+w,H-.03);x.lineTo(a,H-.03);x.quadraticCurveTo(a+w*.22,H*.61,a,top+.04);x.closePath();x.clip();
+      const cloth=x.createLinearGradient(a,0,a+w,0);for(let i=0;i<=10;i++)cloth.addColorStop(i/10,i%2?'#a15d31':'#efbd78');rect(cloth,a,top,w,H-top);
+      rect('#d4a35f',a,H*.62,w,.05);rect('#b58649',a,H-.075,w,.04);x.restore();
+    }
+  }
+  const texture=tr.t(new T.CanvasTexture(c));texture.colorSpace=T.SRGBColorSpace;
+  const mat=tr.m(new T.MeshBasicMaterial({map:texture,transparent:!finish.walls,depthWrite:!!finish.walls,side:T.DoubleSide}));
+  function add(group,spans,part){
+    const positions=[],uv=[],indices=[];
+    for(const [a,b,lo,hi] of spans){if(b-a<.005||hi-lo<.005)continue;const i=positions.length/3;
+      for(const [px,py] of [[a,lo],[b,lo],[b,hi],[a,hi]]){positions.push(px,py,side*.112);uv.push(px/len,py/H);}
+      indices.push(i,i+1,i+2,i,i+2,i+3);}
+    if(!indices.length)return;
+    const geo=tr.g(new T.BufferGeometry());geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();
+    const mesh=new T.Mesh(geo,mat);mesh.userData.homeOriginalFinish={part,walls:!!finish.walls,windows:!!finish.windows,curtains:!!finish.curtains};mesh.userData.noBatch=true;mesh.raycast=()=>{};group.add(mesh);
+  }
+  add(stub,[[0,left,.11,stubH-.015],[right,len,.11,stubH-.015]],'skirting');
+  add(upper,[[0,left,stubH,H-.045],[right,len,stubH,H-.045],[left,right,op.t,H-.045]],'wall');
+}
+
 function homeGardenBackdrop(T,tr,root,layout,b){
   if(typeof document==='undefined')return;
   const c=document.createElement('canvas');c.width=c.height=768;const x=c.getContext('2d');if(!x)return;

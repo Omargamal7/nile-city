@@ -88,6 +88,16 @@ jobs:
         run: |
           python3 -u midterm/qa/coin20test.py
           python3 -u midterm/qa/lessonrewardtest.py
+      - name: Test independent rear and left Home purchases and geometry
+        if: matrix.suite == 'account-reward-arabic'
+        timeout-minutes: 15
+        env:
+          LC_ALL: C.UTF-8
+        run: |
+          node midterm/clubhouse/home/tests/host.test.cjs
+          NILE_HOME_TEST_G5="file://$PWD/midterm/site/index.html" NILE_HOME_TEST_G6="file://$PWD/midterm/site/g6t1/index.html" python3 -u midterm/qa/homehouseexpansiontest.py
+          NILE_HOME_TEST_URL="file://$PWD/midterm/site/g6t1/index.html" python3 -u midterm/qa/homehousebudgettest.py
+          NILE_HOME_G5_HTML="$PWD/midterm/site/index.html" NILE_HOME_G6_HTML="$PWD/midterm/site/g6t1/index.html" python3 -u midterm/qa/homehouseaccounttest.py
       - name: Test source-linked Arabic parsing and narration in both formats
         if: matrix.suite == 'account-reward-arabic'
         timeout-minutes: 15

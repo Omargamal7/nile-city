@@ -171,6 +171,7 @@
   function createWorld(THREE, layout, quality, finishes={}) {
     const q = (typeof quality === 'string' ? quality : quality && quality.level) || 'medium', sh = q !== 'low' && !(quality && quality.shadows === false), tr = makeTracker(), root = new THREE.Group();
     const zones = (layout && layout.zones) || [], walls = (layout && layout.walls) || [];
+    const expandedWorld=!!(layout.rearUnlocked||layout.leftUnlocked);
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     const grow = (x, z) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z); };
     zones.forEach(z => { grow(z.xMin, z.zMin); grow(z.xMax, z.zMax); });
@@ -182,10 +183,27 @@
     const mTrim = mkMat(THREE, tr, PAL.darkWood, 0.48), mBrass = mkMat(THREE, tr, PAL.brass, 0.28, 0.85);
     const mSill = mkMat(THREE, tr, PAL.stone, 0.62), mWainscot=mkMat(THREE,tr,0x658f85,.84), mRail=mkMat(THREE,tr,0xa68859,.68), mGlass = mkMat(THREE, tr, PAL.glass, 0.08, 0.1, { transparent: true, opacity: 0.34, depthWrite: false });
     homeGardenBackdrop(THREE,tr,root,layout,{minX,maxX,minZ,maxZ});
-    homeStageShadow(THREE,tr,root,spanX,spanZ,midX,midZ);
     const plinthMat=mkMat(THREE,tr,0x705344,.77),lipMat=mkMat(THREE,tr,0xd8c4a2,.68);
-    addMesh(THREE,root,bevel(THREE,tr,spanX+.48,.22,spanZ+.48,.045,q),plinthMat,midX,-.23,midZ,0,0,0,false,sh);
-    addMesh(THREE,root,bevel(THREE,tr,spanX+.40,.12,spanZ+.40,.024,q),lipMat,midX,-.10,midZ,0,0,0,false,sh);
+    if(layout.rearUnlocked||layout.leftUnlocked){
+      // Geometric union, not the bounding rectangle: the garden-side strip
+      // outside the left wing stays normal terrain, never raised pseudo-floor.
+      const floorZones=zones.filter(z=>z.surface!==false),left=floorZones.find(z=>z.id==='left');
+      const main=floorZones.filter(z=>z!==left);
+      const x0=Math.min(...main.map(z=>z.xMin)),x1=Math.max(...main.map(z=>z.xMax));
+      const z0=Math.min(...main.map(z=>z.zMin)),z1=Math.max(...main.map(z=>z.zMax));
+      const plinth=(mat,y,h,edge)=>{
+        const parts=[{x0:x0-edge,x1:x1+edge,z0:z0-edge,z1:z1+edge}];
+        if(left)parts.push({x0:left.xMin-edge,x1:x0-edge,z0:left.zMin-edge,z1:left.zMax+edge});
+        parts.forEach(p=>{const mesh=addMesh(THREE,root,tr.g(new THREE.BoxGeometry(p.x1-p.x0,h,p.z1-p.z0)),mat,(p.x0+p.x1)/2,y,(p.z0+p.z1)/2,0,0,0,false,sh);mesh.userData.homeFoundation=true;mesh.raycast=()=>{};});
+      };
+      homeStageShadow(THREE,tr,root,x1-x0,z1-z0,(x0+x1)/2,(z0+z1)/2);
+      plinth(plinthMat,-.23,.22,.24);plinth(lipMat,-.10,.12,.20);
+    }else{
+      // Keep the unexpanded original artwork byte-for-byte in geometry.
+      homeStageShadow(THREE,tr,root,spanX,spanZ,midX,midZ);
+      addMesh(THREE,root,bevel(THREE,tr,spanX+.48,.22,spanZ+.48,.045,q),plinthMat,midX,-.23,midZ,0,0,0,false,sh);
+      addMesh(THREE,root,bevel(THREE,tr,spanX+.40,.12,spanZ+.40,.024,q),lipMat,midX,-.10,midZ,0,0,0,false,sh);
+    }
     zones.filter(z=>z.surface!==false).forEach(z=>{
       const zw = z.xMax - z.xMin, zd = z.zMax - z.zMin, cx = (z.xMin + z.xMax) / 2, cz = (z.zMin + z.zMax) / 2, id = String(z.id || '');
       const isOut = /veranda|terrace|balcony|patio|outdoor/i.test(id), isBed = /bed/i.test(id);
@@ -209,7 +227,7 @@
       const count=Math.max(4,Math.ceil(w/.80)),step=w/count;
       for(let i=0;i<count;i++){
         const xx=z.xMin+(i+.5)*step, h=.24+(i%5)*.013;
-        const canopy=tr.g(new THREE.SphereGeometry(1,6,4));canopy.scale(step*.60,h,.145);
+        const canopy=tr.g(new THREE.SphereGeometry(1,expandedWorld?5:6,expandedWorld?3:4));canopy.scale(step*.60,h,.145);
         // Every lobe's minimum z is outside zMax, preserving the full garden.
         addMesh(THREE,hedges,canopy,i%3===0?leaf:deep,xx,h*.78,z.zMax+.16,0,0,0,false,false);
         if(i%3===0){
@@ -231,6 +249,8 @@
         const t=tr.t(new THREE.CanvasTexture(c));t.colorSpace=THREE.SRGBColorSpace;windowViewMat=tr.m(new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));
       }
     }
+    const thinBrass=mBrass;
+    if(expandedWorld){thinBrass.side=THREE.DoubleSide;mGlass.side=THREE.DoubleSide;}
     const cutables = [];
     const hasEdge = (ax, az, bx, bz) => {
       const mx = (ax + bx) / 2, mz = (az + bz) / 2, el = Math.hypot(bx - ax, bz - az) || 1;
@@ -254,7 +274,18 @@
     const mkWallBox = (grp, x0, x1, y0, y1, mat, thick) => {
       const bw = x1 - x0, bh = y1 - y0;
       if (bw < 0.005 || bh < 0.005) return;
-      addMesh(THREE, grp, tr.g(new THREE.BoxGeometry(bw, bh, thick || WALL_T)), mat, (x0 + x1) / 2, (y0 + y1) / 2, 0, 0, 0, 0, sh, sh);
+      let g;
+      if(expandedWorld&&(mat===mGlass||mat===mBrass&&thick>0&&thick<.05)){
+        g=new THREE.PlaneGeometry(bw,bh);if(mat===mBrass)mat=thinBrass;
+      }else{
+        g=new THREE.BoxGeometry(bw,bh,thick||WALL_T);
+        // All rooms are viewed from above. Remove concealed undersides of
+        // the expanded architectural boxes, but retain true side thickness.
+        if(expandedWorld){
+          const old=Array.from(g.index.array);g.clearGroups();g.setIndex([...old.slice(0,18),...old.slice(24)]);
+        }
+      }
+      addMesh(THREE, grp, tr.g(g), mat, (x0 + x1) / 2, (y0 + y1) / 2, 0, 0, 0, 0, sh, sh);
     };
     walls.forEach(w => {
       const dx = w.b.x - w.a.x, dz = w.b.z - w.a.z, len = Math.hypot(dx, dz), H = w.height || 2.8;
@@ -270,12 +301,21 @@
       const innerSide=inside(1)?1:-1, outerSide=-innerSide;
       const internal=inside(1)&&inside(-1);
       const lounge=zones.find(z=>z.id==='living'&&z.xMin===w.a.x&&z.zMin===w.a.z);
-      const finishLength=lounge?(dx?lounge.xMax-lounge.xMin:lounge.zMax-lounge.zMin):0;
+      const finishLength=w.relocatedLivingFinish?len:lounge?(dx?lounge.xMax-lounge.xMin:lounge.zMax-lounge.zMin):0;
       const stubH=internal?.46:STUB_H;
+      const wallVeneer=(width,height,thick,mat,x,y,depth)=>{
+        const g=expandedWorld?new THREE.PlaneGeometry(width,height):new THREE.BoxGeometry(width,height,thick);
+        addMesh(THREE,upper,tr.g(g),mat,x,y,innerSide*depth,0,expandedWorld&&innerSide<0?Math.PI:0,0,false,sh);
+      };
       const panel=(x0,x1,y0,y1)=>{
         if(internal||x1-x0<.04)return;
-        addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,y1-y0,.014)),mWainscot,(x0+x1)/2,(y0+y1)/2,innerSide*(WALL_T/2+.007));
-        addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,.026,.031)),mRail,(x0+x1)/2,y1,innerSide*(WALL_T/2+.015));
+        if(expandedWorld){
+          wallVeneer(x1-x0,y1-y0,.014,mWainscot,(x0+x1)/2,(y0+y1)/2,WALL_T/2+.014);
+          wallVeneer(x1-x0,.026,.031,mRail,(x0+x1)/2,y1,WALL_T/2+.031);
+        }else{
+          addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,y1-y0,.014)),mWainscot,(x0+x1)/2,(y0+y1)/2,innerSide*(WALL_T/2+.007));
+          addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,.026,.031)),mRail,(x0+x1)/2,y1,innerSide*(WALL_T/2+.015));
+        }
       };
       const ops = (w.openings || []).map(o => ({
         s: clamp(o.offset || 0, 0, len), e: clamp((o.offset || 0) + (o.width || 0), 0, len),
@@ -289,7 +329,10 @@
         panel(x0,x1,stubH,.88);
         mkWallBox(stub, x0, x1, 0, 0.1, mBase, WALL_T + 0.022);
         mkWallBox(upper,x0,x1,H-.06,H,mSill,WALL_T+.03);
-        if(!internal)addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,.06,.027)),mRail,(x0+x1)/2,H-.18,innerSide*(WALL_T/2+.012));
+        if(!internal&&!w.wingWall){
+          if(expandedWorld)wallVeneer(x1-x0,.06,.027,mRail,(x0+x1)/2,H-.18,WALL_T/2+.027);
+          else addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(x1-x0,.06,.027)),mRail,(x0+x1)/2,H-.18,innerSide*(WALL_T/2+.012));
+        }
       };
       let cur = 0;
       ops.forEach(o => {
@@ -305,9 +348,9 @@
           if(o.b>stubH)mkWallBox(upper,s,o.e,stubH,o.b,mPlaster,WALL_T);
           panel(s,o.e,stubH,Math.min(.88,o.b-.02));
           mkWallBox(upper, s - 0.02, o.e + 0.02, o.b - 0.022, o.b + 0.012, mSill, WALL_T + 0.075);
-          if(windowViewMat)addMesh(THREE,upper,tr.g(new THREE.PlaneGeometry(o.e-s-2*ft,o.t-o.b-2*ft)),windowViewMat,(s+o.e)/2,(o.b+o.t)/2,-innerSide*.070,0,innerSide<0?Math.PI:0,0,false,false);
+          if(windowViewMat&&!((layout.rearUnlocked||layout.leftUnlocked)&&internal))addMesh(THREE,upper,tr.g(new THREE.PlaneGeometry(o.e-s-2*ft,o.t-o.b-2*ft)),windowViewMat,(s+o.e)/2,(o.b+o.t)/2,-innerSide*.070,0,innerSide<0?Math.PI:0,0,false,false);
           mkWallBox(upper,s+ft,o.e-ft,o.b+ft,o.t-ft,mGlass,.016);
-          homeCurtains(THREE,tr,upper,o,innerSide,finishes.curtains&&o.e<=finishLength);
+          if(!w.wingWall||w.relocatedLivingFinish)homeCurtains(THREE,tr,upper,o,innerSide,finishes.curtains&&o.e<=finishLength);
           if(finishes.windows&&o.e<=finishLength){
             mkWallBox(upper,s-.09,o.e+.09,o.b-.07,o.b,mBase,WALL_T+.105);
             mkWallBox(upper,s-.06,o.e+.06,o.t,o.t+.07,mBase,WALL_T+.09);
@@ -316,7 +359,7 @@
           mkWallBox(upper, (s + o.e) / 2 - 0.012, (s + o.e) / 2 + 0.012, o.b + ft, o.t - ft, mBrass, 0.028);
           mkWallBox(upper, s + ft, o.e - ft, (o.b + o.t) / 2 - 0.012, (o.b + o.t) / 2 + 0.012, mBrass, 0.026);
         } else {
-          mkWallBox(stub, s, o.e, 0, 0.009, mBrass, WALL_T + 0.01);
+          mkWallBox(stub, s, o.e, 0, 0.009, w.livingPortalSide&&finishes.windows?mBase:mBrass, WALL_T + 0.01);
         }
         mkWallBox(upper, s, s + ft, o.b, o.t, mTrim, fd);
         mkWallBox(upper, o.e - ft, o.e, o.b, o.t, mTrim, fd);
@@ -326,15 +369,20 @@
       solid(cur, len);
 
       const nx = -dz / len, nz = dx / len, mx = (w.a.x + w.b.x) / 2, mz = (w.a.z + w.b.z) / 2;
-      const isOuter = (Math.abs(nx) > 0.7 && (Math.abs(mx - minX) < 0.25 || Math.abs(mx - maxX) < 0.25)) || (Math.abs(nz) > 0.7 && (Math.abs(mz - minZ) < 0.25 || Math.abs(mz - maxZ) < 0.25));
+      const isOuter = (layout.rearUnlocked||layout.leftUnlocked)?!internal&&(inside(1)||inside(-1)):(Math.abs(nx) > 0.7 && (Math.abs(mx - minX) < 0.25 || Math.abs(mx - maxX) < 0.25)) || (Math.abs(nz) > 0.7 && (Math.abs(mz - minZ) < 0.25 || Math.abs(mz - maxZ) < 0.25));
       if(isOuter && typeof document!=='undefined'){
-        const mural=finishes.walls&&finishLength&&ops.length;
+        const mural=finishes.walls&&finishLength&&ops.length&&ops[0].b>0.05;
         if(mural)livingFinish(THREE,tr,upper,finishLength,H,ops[0],innerSide);
-        if(!mural||finishLength<len)decorateHomeWall(THREE,tr,upper,len,H,ops,innerSide);
+        if((!w.wingWall||w.relocatedLivingFinish)&&(!mural||finishLength<len))decorateHomeWall(THREE,tr,upper,len,H,ops,innerSide);
       }
+      const portalSide=w.livingPortalSide||0,portalDecor=portalSide&&ops.length&&(finishes.walls||finishes.windows||finishes.curtains);
+      if(portalDecor&&typeof document!=='undefined')livingPortalFinish(THREE,tr,upper,stub,len,H,stubH,ops[0],portalSide,finishes);
       upper.userData.homeCutaway={kind:'wall',outer:isOuter,nx:nx*outerSide,nz:nz*outerSide};
-      cutables.push({upper,mx,mz,nx:nx*outerSide,nz:nz*outerSide,isOuter,stub});
+      if(portalDecor)upper.userData.homeLivingPortal={nx:nx*portalSide,nz:nz*portalSide};
+      cutables.push({upper,mx,mz,nx:nx*outerSide,nz:nz*outerSide,isOuter,stub,portalDecor,portalNx:nx*portalSide,portalNz:nz*portalSide});
     });
+    const postTrim=expandedWorld?tr.m(mTrim.clone()):mTrim,postBrass=expandedWorld?tr.m(mBrass.clone()):mBrass;
+    if(expandedWorld){postTrim.side=THREE.DoubleSide;postBrass.side=THREE.DoubleSide;}
     zones.filter(z => /veranda|terrace|balcony|patio|outdoor/i.test(String(z.id || ''))).forEach(z => {
       [[z.xMin, z.zMin, z.xMax, z.zMin], [z.xMin, z.zMax, z.xMax, z.zMax], [z.xMin, z.zMin, z.xMin, z.zMax], [z.xMax, z.zMin, z.xMax, z.zMax]].forEach(e => {
         if (hasEdge(e[0], e[1], e[2], e[3])) return;
@@ -343,7 +391,15 @@
         addMesh(THREE, rg, tr.g(new THREE.BoxGeometry(len, 0.1, 0.12)), mSill, len / 2, 0.05, 0, 0, 0, 0, sh, sh);
         addMesh(THREE, upper, tr.g(new THREE.BoxGeometry(len, 0.045, 0.08)), mBrass, len / 2, 0.88, 0, 0, 0, 0, sh, sh);
         const cnt = Math.max(2, Math.floor(len / 0.28));
-        for (let i = 0; i <= cnt; i++) addMesh(THREE, upper, tr.g(new THREE.BoxGeometry(0.024, 0.76, 0.024)), i % 4 ? mTrim : mBrass, (i / cnt) * len, 0.48, 0, 0, 0, 0, sh, false);
+        for (let i = 0; i <= cnt; i++){
+          const xx=(i/cnt)*len;
+          if(expandedWorld){
+            const mat=i%4?postTrim:postBrass;
+            // Thin balusters at the fixed isometric quadrants: a slightly
+            // wider double-sided face has the same projected silhouette.
+            addMesh(THREE,upper,tr.g(new THREE.PlaneGeometry(.032,.76)),mat,xx,.48,0,0,0,0,false,false);
+          }else addMesh(THREE,upper,tr.g(new THREE.BoxGeometry(.024,.76,.024)),i%4?mTrim:mBrass,xx,.48,0,0,0,0,sh,false);
+        }
         const ex=(e[0]+e[2])/2,ez=(e[1]+e[3])/2, nx=-dz/len,nz=dx/len,sgn=(ex-(z.xMin+z.xMax)/2)*nx+(ez-(z.zMin+z.zMax)/2)*nz>0?1:-1;
         upper.userData.homeCutaway={kind:'rail',outer:true,nx:nx*sgn,nz:nz*sgn};
         cutables.push({upper,mx:ex,mz:ez,nx:nx*sgn,nz:nz*sgn,isOuter:true});
@@ -375,7 +431,11 @@
         const dist = (w.mx - ox) * vx + (w.mz - oz) * vz, align = Math.abs(w.nx * vx + w.nz * vz);
         // A fixed outward normal makes cutaway independent of camera pan/zoom and prevents
         // a near exterior wall or railing suddenly obscuring the avatar.
-        w.upper.visible = w.isOuter && (w.nx*vx+w.nz*vz < -0.15);
+        const livingFocus=(info.area==='follow'||info.area==='detail')&&zones.some(z=>z.id==='living'&&ox>z.xMin&&ox<z.xMax&&oz>z.zMin&&oz<z.zMax);
+        // A real original living wall is only raised in close living-room
+        // view from its room-facing side, where it sits behind the avatar.
+        // In every overview its decorative low skirting remains visible.
+        w.upper.visible = w.isOuter && (w.nx*vx+w.nz*vz < -0.15) || !!(livingFocus&&w.portalDecor&&(w.portalNx*vx+w.portalNz*vz>.25));
       });
     }
     return { root, setView, dispose: () => tr.dispose(root) };
