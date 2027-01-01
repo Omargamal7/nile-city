@@ -25,5 +25,35 @@
  ]};
  // One-time virtual-coin expansion; old coordinates and free starter yard are unchanged.
  const expanded={...layout,zones:layout.zones.map(zone=>zone.id==='garden'?{...zone,zMax:13.1}:zone.id==='planting'?{...zone,zMax:12.65}:zone),gardenUnlocked:true};
- window.NileHomeLayout=Object.freeze({...layout,gardenExpansionPrice:120000,expanded:Object.freeze(expanded)});
+ // Rear and left wings are independent from the garden and each other.
+ const rearPrice=50000,leftPrice=20000;
+ const door=(offset,width)=>({offset,width,bottom:0,height:2.15});
+ const win=(offset,width)=>({offset,width,bottom:1.05,height:1.35});
+ function resolve(garden=false,rear=false,left=false){
+   const base=garden?expanded:layout;
+   if(!rear&&!left)return base;
+   const zones=[...base.zones],obstacles=[...base.obstacles];
+   const walls=base.walls.filter((_,i)=>(i!==0||!rear)&&(i!==1||!left));
+   if(rear){
+     zones.push(z('rear',-6,6,-9,-4));
+     // Collision thickness lies wholly in the new wing. The existing
+     // boundary and every legal pre-expansion placement stay unchanged.
+     obstacles.push(o(-4.1,-4.12,3.8,.18),o(2.8,-4.12,6.4,.18));
+     walls.push({...wall(-6,-4.12,0,-4.12,[door(3.8,1.8)]),livingPortalSide:1},
+       {...wall(0,-4.12,6,-4.12,[win(2.1,1.8)]),wingWall:true},
+       {...wall(-6,-9,6,-9,[win(2,2.1),win(7.9,2.1)]),wingWall:true},
+       {...wall(-6,-9,-6,-4,[win(1.5,2)]),relocatedLivingFinish:true,wingWall:true},{...wall(6,-9,6,-4),wingWall:true});
+   }
+   if(left){
+     zones.push(z('left',-9,-6,-4,3.5));
+     obstacles.push(o(-6.12,-2.7,.18,2.6),o(-6.12,1.95,.18,3.1));
+     walls.push({...wall(-6.12,-4,-6.12,3.5,[door(2.6,1.8)]),livingPortalSide:-1},
+       {...wall(-9,-4,-6,-4),wingWall:true},
+       {...wall(-9,-4,-9,3.5,[win(2.6,1.8)]),relocatedLivingFinish:true,wingWall:true},{...wall(-9,3.5,-6,3.5),wingWall:true});
+   }
+   return {...base,zones,obstacles,walls,rearUnlocked:rear,leftUnlocked:left};
+ }
+ const variants=Array.from({length:8},(_,i)=>Object.freeze(resolve(!!(i&1),!!(i&2),!!(i&4))));
+ window.NileHomeLayout=Object.freeze({...layout,gardenExpansionPrice:120000,expanded:Object.freeze(expanded),rearExpansionPrice:rearPrice,leftExpansionPrice:leftPrice,
+   forEntitlements:(g,r,l)=>variants[(g?1:0)|(r?2:0)|(l?4:0)]});
 })();

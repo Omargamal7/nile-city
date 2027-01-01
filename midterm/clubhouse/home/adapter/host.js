@@ -47,7 +47,7 @@
   }
   return true;
  }
- const layoutFor=(b,layout)=>b.homeGardenExpansion===true&&layout.expanded?layout.expanded:layout;
+ const layoutFor=(b,layout)=>layout.forEntitlements?layout.forEntitlements(b.homeGardenExpansion===true,b.homeRearExpansion===true,b.homeLeftExpansion===true):b.homeGardenExpansion===true&&layout.expanded?layout.expanded:layout;
  function create({bank,tell,buy,catalog,layout,finishes=[]}){
   if(!catalog||!layout)throw Error('Home catalogue/layout unavailable');
   function initialize(){
@@ -110,8 +110,18 @@
    tell({event:'put',place:slot,id:active?id:null});
    return true;
   }
-  return {snapshot,commit,roomDecor,setDecor,layout:()=>layoutFor(bank(),layout),gardenOffer:()=>({unlocked:bank().homeGardenExpansion===true,price:layout.gardenExpansionPrice||0}),expandGarden(){if(typeof NileAccount==='object'&&NileAccount.isSignedIn())return false;const b=initialize(),price=layout.gardenExpansionPrice;if(!layout.expanded||!Number.isSafeInteger(price)||price<=0||b.homeGardenExpansion===true||!Number.isSafeInteger(b.coins)||b.coins<price)return false;b.coins-=price;b.homeGardenExpansion=true;tell({event:'home:garden-expanded'});return true},buy(typeId){initialize();if(!Object.hasOwn(catalog,typeId))return false;return buy(typeId)}};
+  const expansionOffer=area=>{if(!['rear','left'].includes(area))return null;const key=area==='rear'?'homeRearExpansion':'homeLeftExpansion';return {unlocked:bank()[key]===true,price:layout[area+'ExpansionPrice']||0}};
+  function expandHouse(area){
+   if(typeof NileAccount==='object'&&NileAccount.isSignedIn())return false;
+   const offer=expansionOffer(area);if(!offer||offer.unlocked||!Number.isSafeInteger(offer.price)||offer.price<=0)return false;
+   const b=initialize(),key=area==='rear'?'homeRearExpansion':'homeLeftExpansion';
+   if(b[key]===true||!Number.isSafeInteger(b.coins)||b.coins<offer.price)return false;
+   // Validate before debit, including every existing placement.
+   if(!validate(b.homeV1,catalog,layoutFor({...b,[key]:true},layout)))return false;
+   b.coins-=offer.price;b[key]=true;tell({event:'home:'+area+'-expanded'});return true;
+  }
+  return {expansionOffer,expandHouse,snapshot,commit,roomDecor,setDecor,layout:()=>layoutFor(bank(),layout),gardenOffer:()=>({unlocked:bank().homeGardenExpansion===true,price:layout.gardenExpansionPrice||0}),expandGarden(){if(typeof NileAccount==='object'&&NileAccount.isSignedIn())return false;const b=initialize(),price=layout.gardenExpansionPrice;if(!layout.expanded||!Number.isSafeInteger(price)||price<=0||b.homeGardenExpansion===true||!Number.isSafeInteger(b.coins)||b.coins<price)return false;b.coins-=price;b.homeGardenExpansion=true;tell({event:'home:garden-expanded'});return true},buy(typeId){initialize();if(!Object.hasOwn(catalog,typeId))return false;return buy(typeId)}};
  }
- function validateBackup(b,catalog,layout){if(!object(b)||b.homeGardenExpansion!==undefined&&b.homeGardenExpansion!==true||!verifyFinishLinks(b,window.NileHomeFinishes||[]))return false;const has=Object.keys(b.put||{}).some(k=>k.startsWith('home:'));if(b.homeV1===undefined)return !has;if(!catalog||!layout||!object(b.own)||!object(b.put))return false;return validate(b.homeV1,catalog,layoutFor(b,layout))&&verifyLinks(b,b.homeV1,catalog)}
+ function validateBackup(b,catalog,layout){if(!object(b)||['homeGardenExpansion','homeRearExpansion','homeLeftExpansion'].some(key=>b[key]!==undefined&&b[key]!==true)||!verifyFinishLinks(b,window.NileHomeFinishes||[]))return false;const has=Object.keys(b.put||{}).some(k=>k.startsWith('home:'));if(b.homeV1===undefined)return !has;if(!catalog||!layout||!object(b.own)||!object(b.put))return false;return validate(b.homeV1,catalog,layoutFor(b,layout))&&verifyLinks(b,b.homeV1,catalog)}
  window.NileHomeHost=Object.freeze({create,validate,validateBackup});
 })();

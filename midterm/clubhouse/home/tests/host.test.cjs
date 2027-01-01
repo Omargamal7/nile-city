@@ -90,3 +90,33 @@ const bounds=vm.runInContext(`(()=>{let h=clubBank.homeHost(),C=NileHomeEngine._
 assert.equal(JSON.stringify(bounds),'[false,false]');assert(host.expandGarden());assert.equal(host.snapshot().coins,0);assert.equal(host.expandGarden(),false);
 const unlocked=vm.runInContext(`(()=>{let h=clubBank.homeHost(),C=NileHomeEngine._core;let w={layout:h.layout(),catalog:NileHomeCatalog,state:h.snapshot().state,available:{'home-flowers':1}};return [C.canOccupy(1,11,w),C.canPlace({typeId:'home-flowers',x:-4.3,z:11.5,r:0},w).ok,C.canOccupy(7,11,w)]})()`,ctx);
 assert.equal(JSON.stringify(unlocked),'[true,true,false]');console.log('PASS exact coin balance and locked/outside geometry never walkable or placeable.');
+
+// House wings coexist with all garden variants without relocating any saved object.
+const rearPrice=ctx.NileHomeLayout.rearExpansionPrice,leftPrice=ctx.NileHomeLayout.leftExpansionPrice;
+assert.equal(rearPrice,50000);assert.equal(leftPrice,20000);assert.equal(ctx.NileHomeLayout.gardenExpansionPrice,120000);
+for(let flags=0;flags<8;flags++){
+ saved=JSON.parse(JSON.stringify(initial));saved.house.coins=1000000;
+ const original=JSON.stringify(host.snapshot().state);
+ if(flags&1)assert(host.expandGarden());
+ if(flags&2)assert(host.expandHouse('rear'));
+ if(flags&4)assert(host.expandHouse('left'));
+ assert.equal(JSON.stringify(host.snapshot().state),original);
+ const result=vm.runInContext(`(()=>{const h=clubBank.homeHost(),C=NileHomeEngine._core,w={layout:h.layout(),catalog:NileHomeCatalog,state:h.snapshot().state,available:{'home-chair':1}};
+ return [C.canOccupy(-2,-7,w),C.canOccupy(-7.5,1.5,w),C.canOccupy(2,11,w),C.canPlace({typeId:'home-chair',x:-5.575,z:-3.575,r:0},w).ok,
+ C.canPlace({typeId:'home-chair',x:-3,z:-7,r:0},w).ok,C.canPlace({typeId:'home-chair',x:-7.5,z:1.5,r:0},w).ok,
+ (C.findPath({x:-2,z:1.75},{x:-2,z:-7},w)?.at(-1)?.z??0)<-6.9,(C.findPath({x:-2,z:1.75},{x:-7.5,z:1.5},w)?.at(-1)?.x??0)<-7.4]})()`,ctx);
+ const rear=!!(flags&2),left=!!(flags&4);
+ assert.equal(JSON.stringify(result),JSON.stringify([rear,left,!!(flags&1),true,rear,left,rear,left]),flags+' '+JSON.stringify(result));
+ const c=host.snapshot().coins;
+ assert.equal(host.expandHouse('invalid'),false);if(rear)assert.equal(host.expandHouse('rear'),false);if(left)assert.equal(host.expandHouse('left'),false);
+ assert.equal(host.snapshot().coins,c);
+ assert.equal(host.layout().zones.find(z=>z.id==='garden').zMax,flags&1?13.1:9.6);
+ assert.equal(host.layout().walls.filter(w=>w.relocatedLivingFinish).length,(rear?1:0)+(left?1:0));
+}
+saved=JSON.parse(JSON.stringify(initial));saved.house.coins=leftPrice-1;host.snapshot();assert(!host.expandHouse('left'));assert.equal(host.snapshot().coins,leftPrice-1);
+saved.house.coins=rearPrice+leftPrice;assert(host.expandHouse('rear'));assert(host.expandHouse('left'));assert.equal(host.snapshot().coins,0);
+const state=host.snapshot().state;state.items.find(i=>i.typeId==='home-sofa').x=-3;state.items.find(i=>i.typeId==='home-sofa').z=-7;
+assert(host.commit('move',state).ok);
+ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;assert(vm.runInContext('saveSound(candidate)',ctx));delete ctx.candidate.house.homeRearExpansion;assert(!vm.runInContext('saveSound(candidate)',ctx));
+saved=JSON.parse(JSON.stringify(saved));assert.equal(host.snapshot().state.items.find(i=>i.typeId==='home-sofa').z,-7);
+console.log('PASS rear and left independent purchase, all eight geometry combinations/nav/old edge placement, duplicate and insufficient no-op, room use and reload, NC2 rejects removed entitlement.');

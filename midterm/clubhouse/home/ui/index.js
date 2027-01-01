@@ -69,6 +69,23 @@
    }else if(host.expandGarden())onExpand();else setNote('Garden expansion not purchased.');
   },'nh-garden-expand'):null;
   if(expansion){expansion.hidden=true;stage.append(expansion)}
+  const houseOffers=el('div','nh-house-expansions');
+  for(const [area,label] of [['rear','Expand rear room'],['left','Expand left room']]){
+   const offer=host.expansionOffer?.(area);if(!offer||offer.unlocked||!offer.price||!onExpand)continue;
+   houseOffers.append(button(label+' · '+offer.price.toLocaleString('en-US')+' coins',async()=>{
+    if(mode!=='explore'||disposed)return;
+    const fresh=host.expansionOffer(area);if(fresh.unlocked){onExpand('home');return}
+    if(stock().coins<fresh.price){setNote('Earn '+(fresh.price-stock().coins)+' more coins to unlock this room.');return}
+    if(!window.confirm('Unlock this room permanently for '+fresh.price+' coins?'))return;
+    if(typeof NileAccount==='object'&&NileAccount.isSignedIn()){
+      if(typeof NileAccount.expandHouse!=='function'){setNote('Connect and sync your account before expanding.');return}
+      stopJoy();controller.cancelAction?.();controller.stopSteer();root.inert=true;setNote('Confirming room purchase with your cloud account…');
+      try{const result=await NileAccount.expandHouse(area);if(disposed)return;if(result?.ok){onExpand('home');return}setNote(result?.message||'Sync first, then try again. No local coins were taken.');}
+      finally{if(!disposed)root.inert=false}
+    }else if(host.expandHouse(area))onExpand('home');else setNote('Room expansion not purchased.');
+   },'nh-house-expand'));
+  }
+  if(houseOffers.children.length)stage.append(houseOffers);
   let areaView='home';
   const note=el('div','nh-note','Move with the joystick, or tap the floor.');note.setAttribute('role','status');stage.append(note);
   const panel=el('aside','nh-panel');panel.hidden=true;stage.append(panel);
@@ -154,15 +171,15 @@
   }
   function switchMode(m){
    endDecor();
-   stopJoy();controller.stopSteer();controller.setMode(m);mode=m;if(expansion)expansion.hidden=m!=='explore'||areaView!=='garden';panel.dataset.mode=m;views.hidden=m==='avatar';stopPending();selected=null;panel.hidden=m==='explore';joy.hidden=m!=='explore';
+   stopJoy();controller.stopSteer();controller.setMode(m);mode=m;if(expansion)expansion.hidden=m!=='explore'||areaView!=='garden';houseOffers.hidden=m!=='explore'||areaView!=='home';panel.dataset.mode=m;views.hidden=m==='avatar';stopPending();selected=null;panel.hidden=m==='explore';joy.hidden=m!=='explore';
    for(const [b,name] of [[explore,'explore'],[furnish,'furnish'],[avatar,'avatar']]){b.classList.toggle('nh-active',m===name);b.setAttribute('aria-pressed',String(m===name))}
    if(m==='furnish'){renderCatalog();setNote('Choose an item, or tap an existing item to move it.')}
    else if(m==='avatar'){renderLook();setNote('Make your character your own.')}else setNote('Move with the joystick, or tap the floor.');
   }
-  const zoneNames={living:'living room',bedroom:'bedroom',veranda:'veranda',garden:'garden',planting:'soil bed'};
+  const zoneNames={living:'living room',bedroom:'bedroom',veranda:'veranda',garden:'garden',planting:'soil bed',rear:'rear room',left:'left room'};
   function placementMessage(reason,commitFailed=false){
    if(reason==='outside-allowed-zone'){
-    const zones=(catalog[pending?.typeId]?.allowedZones||[]).map(z=>zoneNames[z]).filter(Boolean);
+    const zones=(catalog[pending?.typeId]?.allowedZones||[]).filter(z=>layout.zones.some(zone=>zone.id===z)).map(z=>zoneNames[z]).filter(Boolean);
     if(zones.length===1)return 'Choose an open spot in the '+zones[0]+'.';
     if(zones.length)return 'Try an open spot in: '+zones.join(', ')+'.';
    }
@@ -226,7 +243,7 @@
    }
    acts.append(button('Close',()=>{acts.hidden=true;selected=null}));acts.hidden=false;
   }
-  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(pending?placementMessage(e.reason||e.code,true):e.message||e.text||e.reason);if(e.type==='camera-area'){areaView=e.area;if(expansion)expansion.hidden=mode!=='explore'||areaView!=='garden';for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
+  const emit=e=>{if(disposed||!e)return;if(e.type==='status')setNote(pending?placementMessage(e.reason||e.code,true):e.message||e.text||e.reason);if(e.type==='camera-area'){areaView=e.area;if(expansion)expansion.hidden=mode!=='explore'||areaView!=='garden';houseOffers.hidden=mode!=='explore'||areaView!=='home';for(const [area,b] of viewButtons)b.setAttribute('aria-pressed',String(area===e.area));}if(e.type==='change'){refreshCoins();if(mode==='furnish'&&!pending)renderCatalog()}};
   controller=engine.mount({THREE,canvas,layout,catalog,art,host,quality,emit});
   if(!controller)throw Error('Home engine did not mount');
   let jp=null,keys=new Set(),points=new Map(),moved=false;

@@ -65,3 +65,7 @@
 .nh-swatch.nh-curtains{background:repeating-linear-gradient(90deg,#ae6020,#ffe395 5px,#ae6020 10px);border-bottom:4px solid #e4a661}
 .nh-finish-preview .nh-placement-buttons{grid-template-columns:1.6fr 1fr}
 .nh-root .nh-garden-expand{position:absolute;top:61px;left:9px;max-width:calc(100% - 18px);min-height:44px;background:#e9bd68;color:#173739;font-weight:750;font-size:.81rem;z-index:3;padding:.35rem .7rem}
+
+.nh-root .nh-house-expansions{position:absolute;top:61px;left:9px;max-width:calc(100% - 18px);display:flex;flex-direction:column;gap:4px;z-index:3}
+.nh-root .nh-house-expansions[hidden]{display:none}
+.nh-root .nh-house-expand{min-height:44px;background:#e9bd68;color:#173739;font-weight:750;font-size:.81rem;padding:.35rem .7rem}

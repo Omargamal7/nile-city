@@ -289,7 +289,7 @@
   if(view==='myhome'){
    const place=document.getElementById('hMyHomeMount')
    try{
-    myHomeMounted=NileHomeUI.mount(place,{THREE:NileHomeThree,layout:NileHomeLayout,catalog:NileHomeCatalog,art:NileHomeArt,engine:NileHomeEngine,host:clubBank.homeHost(),onBack:()=>houseOpen('home'),onExpand:()=>{houseOpen('myhome');myHomeMounted?.controller.cameraArea?.('garden')}})
+    myHomeMounted=NileHomeUI.mount(place,{THREE:NileHomeThree,layout:NileHomeLayout,catalog:NileHomeCatalog,art:NileHomeArt,engine:NileHomeEngine,host:clubBank.homeHost(),onBack:()=>houseOpen('home'),onExpand:(area='garden')=>{houseOpen('myhome');myHomeMounted?.controller.cameraArea?.(area)}})
    }catch(e){
     if(myHomeMounted){myHomeMounted.dispose();myHomeMounted=null}
     const webgl=e?.code==='webgl-unavailable'

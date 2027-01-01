@@ -1,6 +1,6 @@
 // My Home catalogue v1; coordinator-owned. Price is host-only, model geometry uses footprint.
 ;(() => {
- const item=(id,label,category,price,rarity,w,d,solid,allowedZones,actions,access)=>Object.freeze({id,label,category,price,rarity,footprint:Object.freeze({w,d}),solid,allowedZones:Object.freeze(allowedZones),actions:Object.freeze(actions),...(access?{access:Object.freeze({...access})}:{})});
+ const item=(id,label,category,price,rarity,w,d,solid,allowedZones,actions,access)=>Object.freeze({id,label,category,price,rarity,footprint:Object.freeze({w,d}),solid,allowedZones:Object.freeze((allowedZones.includes('living')||allowedZones.includes('bedroom'))?[...allowedZones,'rear','left']:allowedZones),actions:Object.freeze(actions),...(access?{access:Object.freeze({...access})}:{})});
  const all=['living','bedroom','veranda','garden'];
  // Fixed living-room finishes use inventory slots, never floor placements.
  window.NileHomeFinishes=Object.freeze([

@@ -491,7 +491,7 @@
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
   const isLogout = route === 'logout'
-  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'garden-expand' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate' || route==='exam/answer' || route.startsWith('exam/enrollment?')
+  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'garden-expand' || route === 'rear-expand' || route === 'left-expand' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate' || route==='exam/answer' || route.startsWith('exam/enrollment?')
   const headers = { Accept: 'application/json' }
   if (isProtected || token) {
    if (!validToken(token)) throw Object.assign(Error('Sign in again to continue.'), { status: 401, local: true })
@@ -1295,6 +1295,10 @@
   finally{if(rewardCheck===ref)rewardCheck=null}
  }
  // Garden purchase is authoritative for named accounts: no guest debit or optimistic marker.
+ const expansionKeys=['homeGardenExpansion','homeRearExpansion','homeLeftExpansion'];
+ const ownedExpansion=(env,area)=>env?.all?.house?.[area==='rear'?'homeRearExpansion':'homeLeftExpansion']===true;
+ const expansionSame=(a,b)=>expansionKeys.every(key=>(a?.all?.house?.[key]===true)===(b?.all?.house?.[key]===true));
+ const losesExpansion=(a,b)=>expansionKeys.some(key=>a?.all?.house?.[key]===true&&b?.all?.house?.[key]!==true);
  const gardenOwned=env=>env?.all?.house?.homeGardenExpansion===true;
  async function expandGarden(){
   const unavailable=message=>({ok:false,message});
@@ -1320,6 +1324,35 @@
   }catch(e){
    if(current()){if(e?.status===401)handleExpiredSession(e.message);else{needsInitialPull=true;syncDetail='Checking the cloud for your garden purchase.';renderStatusOnly()}}
    return unavailable(({GARDEN_PRICE_CHANGED:'Garden price changed. Reload Nile City before purchasing.',GARDEN_INSUFFICIENT_FUNDS:'Not enough coins in the synced account.',GARDEN_SYNC_REQUIRED:'Sync your progress first, then try expanding again.',GARDEN_SAVE_TOO_LARGE:'The cloud save is too large. Export a backup before trying again.',GARDEN_UNAVAILABLE:'Garden expansion is temporarily unavailable for cloud accounts.'})[e?.data?.code]||'Could not confirm the purchase. Your cloud save will be checked before you try again.');
+  }finally{
+   if(gardenPurchase===ref)gardenPurchase=null;releaseLease(grade,id);if(current()&&needsInitialPull)scheduleRetry(200);
+  }
+ }
+ async function expandHouse(area){
+  if(!['rear','left'].includes(area))return {ok:false,message:'Unknown house expansion.'};
+  const unavailable=message=>({ok:false,message});
+  if(!active||!cache||!hasValidBearer()||navigator.onLine===false)return unavailable('Connect and sign in before expanding your room.');
+  if(gardenPurchase||inflightSave||cache.conflict||tabConflictRemote||localWriteFailed||authExpired||syncState==='tab-conflict')return unavailable('Finish syncing your progress first, then try again.');
+  const gen=accountGen,{grade,profile,token}=active,id=profile.id;
+  await flushAll(gen,{manual:true});
+  const current=()=>gen===accountGen&&active?.profile.id===id&&active.grade===grade&&active.token===token&&!authExpired;
+  if(!current()||!cache||cache.pending||cache.dirty||cache.conflict||needsInitialPull||inflightSave||gardenPurchase||localWriteFailed||syncState!=='synced')return unavailable('Your account must finish syncing before expanding.');
+  if(ownedExpansion(cache.envelope,area))return {ok:true,alreadyPurchased:true};
+  if(checkOtherTabClobber(grade,id)||!acquireLease(grade,id))return unavailable('Another tab is syncing. Try again shortly.');
+  const ref={gen,id,grade,seq:cache.seq,baseRevision:cache.revision,mutationId:makeId()};gardenPurchase=ref;
+  try{
+   const ack=await apiCall(grade,area+'-expand',{method:'POST',token,body:{profile:id,baseRevision:ref.baseRevision,mutationId:ref.mutationId,expectedPrice:NileHomeLayout[area+'ExpansionPrice']}});
+   if(!current())return unavailable('Account changed. Check the room after signing in again.');
+   if(ack?.ok!==true||ack[area+'Expanded']!==true||!Number.isSafeInteger(ack.revision)||ack.revision<ref.baseRevision||!validEnvelope(ack.data)||!ownedExpansion(ack.data,area))throw Error('Unexpected garden confirmation.');
+   if(cache.seq!==ref.seq||cache.dirty||cache.pending||checkOtherTabClobber(grade,id)){
+    needsInitialPull=true;return unavailable('Your purchase was confirmed; reconcile the newer cloud save before continuing.');
+   }
+   applyEnvelope(ack.data,{render:false});cache.envelope=clone(ack.data);cache.revision=ack.revision;cache.highestServerRev=Math.max(cache.highestServerRev||0,ack.revision);cache.updatedAt=ack.updatedAt;cache.pending=null;cache.dirty=false;cache.seq++;
+   if(!writeCacheRaw(grade,id,cache)){localWriteFailed=true;needsInitialPull=true;return unavailable('Room purchased in the cloud. Reconnect to load it safely.');}
+   syncState='synced';syncDetail='Room unlocked and saved to your cloud account.';renderStatusOnly();return {ok:true,alreadyPurchased:ack.alreadyPurchased===true};
+  }catch(e){
+   if(current()){if(e?.status===401)handleExpiredSession(e.message);else{needsInitialPull=true;syncDetail='Checking the cloud for your room purchase.';renderStatusOnly()}}
+   return unavailable(({[area.toUpperCase()+'_INSUFFICIENT_FUNDS']:'Not enough coins in the synced account.',[area.toUpperCase()+'_SYNC_REQUIRED']:'Sync your progress first, then try expanding again.',[area.toUpperCase()+'_SAVE_TOO_LARGE']:'The cloud save is too large. Export a backup before trying again.',[area.toUpperCase()+'_UNAVAILABLE']:'Room expansion is temporarily unavailable for cloud accounts.'})[e?.data?.code]||'Could not confirm the purchase. Your cloud save will be checked before you try again.');
   }finally{
    if(gardenPurchase===ref)gardenPurchase=null;releaseLease(grade,id);if(current()&&needsInitialPull)scheduleRetry(200);
   }
@@ -1806,7 +1839,7 @@
    renderStatusOnly()
    return
   }
-  if(gardenOwned(c.remoteData)!==gardenOwned(cache.envelope)){syncDetail='Keep the cloud copy to protect your purchased garden. Your local copy remains available to export.';renderStatusOnly();return}
+  if(!expansionSame(c.remoteData,cache.envelope)){syncDetail='Keep the cloud copy to protect your purchased expansion. Your local copy remains available to export.';renderStatusOnly();return}
   if(studyTotal(c.remoteData)>studyTotal(cache.envelope)){
    syncDetail='The cloud copy includes Study Hub coins not in this device copy. Keep the cloud copy to protect those coins and purchases; your local copy stays in safety backup.';renderStatusOnly();if(dialogEl?.open)setMsg(syncDetail,'warn');return
   }
@@ -1868,7 +1901,7 @@
  function resolveTabUseOther() {
   if (!active || !tabConflictRemote || !validEnvelope(tabConflictRemote.envelope)) return
   const liveLocal = snapshotCurrentEnvelope()
-  if(gardenOwned(liveLocal)&&!gardenOwned(tabConflictRemote.envelope)){syncDetail='This older tab copy would remove your purchased garden.';renderStatusOnly();return}
+  if(losesExpansion(liveLocal,tabConflictRemote.envelope)){syncDetail='This older tab copy would remove your purchased expansion.';renderStatusOnly();return}
   const localEvents = cache?.events || []
   const localSent = cache?.sentEventIds || []
   const localHighRev = cache?.highestServerRev || 0
@@ -1950,7 +1983,7 @@
    : (isObj(rawStored) && rawStored.v === 1 && rawStored.writer !== tabId && validEnvelope(rawStored.envelope))
     ? rawStored
     : tabConflictRemote
-  if(gardenOwned(other?.envelope)&&!gardenOwned(liveLocal)){syncDetail='Keep the other tab copy to retain your purchased garden.';renderStatusOnly();return}
+  if(losesExpansion(other?.envelope,liveLocal)){syncDetail='Keep the other tab copy to retain your purchased expansion.';renderStatusOnly();return}
   const otherSeq = other?.seq || 0
   const otherRev = other?.revision || 0
   // Safety-backup the other tab's snapshot before replacing shared cache.
@@ -2087,7 +2120,7 @@
   // On the small build, keep existing cloud core intact if backup had core:null.
   const nextEnv = makeEnvelope(env.core == null && isLite() ? cache.envelope.core : env.core, env.all)
   if (!validEnvelope(nextEnv)) throw Error('This backup is damaged.')
-  if(gardenOwned(prev)!==gardenOwned(nextEnv))throw Error('Garden expansion belongs to its original cloud account and cannot be changed by restoring a backup. Keep your current cloud save.');
+  if(!expansionSame(prev,nextEnv))throw Error('Purchased expansion belongs to its original cloud account and cannot be changed by restoring a backup. Keep your current cloud save.');
   const marker=nextEnv.all.house?.studyCredits
   if(marker&&(marker.profile!==active.profile.id||marker.grade!==active.grade))throw Error('Study Hub coins belong to a different account.')
   if(studyTotal(nextEnv)<studyTotal(prev))throw Error('This backup predates your Study Hub coin history. Restoring it could lose spent coins or duplicate grants; keep your current cloud save.')
@@ -2569,7 +2602,7 @@
   const c = cache.conflict
   const remoteMatched = !!(c.remoteData && validEnvelope(c.remoteData) && c.remoteDataRevision === c.revision)
   const remoteExported = c.remoteExportedRevision === c.revision
-  const canReplace = remoteMatched && gardenOwned(cache.envelope)===gardenOwned(c.remoteData) && (!localWriteFailed || remoteExported)
+  const canReplace = remoteMatched && expansionSame(cache.envelope,c.remoteData) && (!localWriteFailed || remoteExported)
   const live = el('p', { id: 'naLive', role: 'status', 'aria-live': 'polite', className: 'na-live' + (dialogMsgKind ? ' na-' + dialogMsgKind : dialogMsg ? ' na-note' : ''), textContent: dialogMsg })
   body.append(
    el('p', { className: 'na-warn', textContent: 'This account has different progress on this device and in the cloud. Neither version has been deleted, and coins are never merged.' }),
@@ -2637,7 +2670,7 @@
   }
   btns.push(keepCloud, replaceCloud)
   if (!remoteMatched) body.append(el('p', { className: 'na-hint', textContent: 'Cloud preview must load and match revision ' + c.revision + ' before replacing cloud progress.' }))
-  else if(gardenOwned(cache.envelope)!==gardenOwned(c.remoteData))body.append(el('p',{className:'na-hint',textContent:'Keep the cloud copy to retain the purchased garden. Export your local progress first.'}))
+  else if(!expansionSame(cache.envelope,c.remoteData))body.append(el('p',{className:'na-hint',textContent:'Keep the cloud copy to retain the purchased garden. Export your local progress first.'}))
   else if (localWriteFailed && !remoteExported) body.append(el('p', { className: 'na-hint', textContent: `Storage is full on this device — export the cloud copy of rev ${c.revision} first before replacing cloud.` }))
   body.append(el('div', { className: 'na-actions' }, ...btns), confirmBox, live)
   renderSafetyArchive(body)
@@ -2695,12 +2728,12 @@
      return b
     })() : null,
     (() => {
-     const b = el('button', { type: 'button', className: 'na-btn na-btn-primary', disabled: !otherEnv||(gardenOwned(mineEnv)&&!gardenOwned(otherEnv)), textContent: 'Load other tab’s progress' })
+     const b = el('button', { type: 'button', className: 'na-btn na-btn-primary', disabled: !otherEnv||(losesExpansion(mineEnv,otherEnv)), textContent: 'Load other tab’s progress' })
      b.addEventListener('click', () => askTabConfirm('Yes, load other tab', 'Replace this tab with the other tab’s progress? This tab’s copy is kept in safety backup.', resolveTabUseOther))
      return b
     })(),
     (() => {
-     const b = el('button', { type: 'button', className: 'na-btn na-btn-danger', disabled:gardenOwned(otherEnv)&&!gardenOwned(mineEnv),textContent: 'Keep this tab’s progress' })
+     const b = el('button', { type: 'button', className: 'na-btn na-btn-danger', disabled:losesExpansion(otherEnv,mineEnv),textContent: 'Keep this tab’s progress' })
      b.addEventListener('click', () => askTabConfirm('Yes, keep this tab', 'Replace the other tab’s saved copy with this tab’s progress? The other copy is kept in safety backup.', resolveTabKeepMine))
      return b
     })()
@@ -3113,7 +3146,7 @@
   examProofStatus,
   noteExamProofProblem,
   recordExamChoice,
-  expandGarden,
+  expandGarden,expandHouse,
   syncNow: () => flushAll(accountGen, { manual: true }),
   signOut: signOutToGuest,
   deriveCredential,
