@@ -19,10 +19,12 @@ with sync_playwright() as pw:
         for(const wall of walls)for(const o of wall.openings||[]){if(o.bottom<=.1)continue;const one=homeZoneSurface(T,tracker,z,[{...wall,openings:[o]}]),d=diff(one.image,blank.image);if(d.ratio>.005)used.push(d);one.dispose()}
         blank.dispose();full.dispose();checks.push({zone:z.id,...q,used})}
       const world=NileHomeArt.createWorld(T,L,Q),curtain=[];world.root.traverse(m=>{const i=m.material?.map?.image;if(i?.width===64&&i?.height===128)curtain.push({uv:m.geometry.attributes.uv?.count||0,positions:m.geometry.attributes.position.count})});world.dispose();
-      const items=[];for(const type of ['home-sofa','home-bed']){const item=NileHomeArt.createItem(T,type,NileHomeCatalog[type],Q),maps=new Set(),alpha=[];
-       item.root.traverse(m=>{const i=m.material?.map?.image;if(i?.width===96&&i?.height===96)maps.add(i);if(i?.width===128&&i?.height===128&&m.material.transparent){const x=i.getContext('2d');alpha.push([x.getImageData(64,64,1,1).data[3],x.getImageData(0,0,1,1).data[3]])}});
-       items.push({type,maps:maps.size,alpha});item.dispose()}
-      return {checks,curtain,items};
+      const items=[];for(const type of ['home-sofa','home-bed']){const item=NileHomeArt.createItem(T,type,NileHomeCatalog[type],Q),maps=new Set(),alpha=[],colors=[];
+       item.root.traverse(m=>{const i=m.material?.map?.image;if(m.material?.color)colors.push(m.material.color.getHex());if(i?.width===96&&i?.height===96)maps.add(i);if(i?.width===128&&i?.height===128&&m.material.transparent){const x=i.getContext('2d');alpha.push([x.getImageData(64,64,1,1).data[3],x.getImageData(0,0,1,1).data[3]])}});
+       items.push({type,maps:maps.size,alpha,colors});item.dispose()}
+      const rug=NileHomeArt.createItem(T,'home-rug',NileHomeCatalog['home-rug'],Q),rugColors=[];
+      rug.root.traverse(m=>{const i=m.material?.map?.image;if(i?.width===512&&i?.height===256)rugColors.push(m.material.color.getHex())});rug.dispose();
+      return {checks,curtain,items,rugColors};
     }""")
     for row in evidence['checks']:
         if row['zone'] in ('living','bedroom'):
@@ -32,5 +34,9 @@ with sync_playwright() as pw:
     assert len(evidence['curtain'])>=4 and all(m['uv']==m['positions']>0 for m in evidence['curtain']),evidence['curtain']
     for item in evidence['items']:
         assert item['maps']>=2 and item['alpha'] and all(center>135 and edge==0 for center,edge in item['alpha']),item
+    sofa=next(item for item in evidence['items'] if item['type']=='home-sofa')
+    assert {0x41979c,0x88c4ba}.issubset(sofa['colors']),sofa
+    assert len(sofa['alpha'])==2 and sofa['alpha'][0][0]<sofa['alpha'][1][0],sofa
+    assert evidence['rugColors']==[0xffffff],evidence['rugColors']
     print('PASS real opening-aligned baked daylight and original shaded materials:',evidence,flush=True)
     b.close()

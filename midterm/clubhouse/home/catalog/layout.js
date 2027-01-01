@@ -25,5 +25,5 @@
  ]};
  // One-time virtual-coin expansion; old coordinates and free starter yard are unchanged.
  const expanded={...layout,zones:layout.zones.map(zone=>zone.id==='garden'?{...zone,zMax:13.1}:zone.id==='planting'?{...zone,zMax:12.65}:zone),gardenUnlocked:true};
- window.NileHomeLayout=Object.freeze({...layout,gardenExpansionPrice:12000,expanded:Object.freeze(expanded)});
+ window.NileHomeLayout=Object.freeze({...layout,gardenExpansionPrice:120000,expanded:Object.freeze(expanded)});
 })();

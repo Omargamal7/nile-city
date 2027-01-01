@@ -6,7 +6,7 @@ const ctx=vm.createContext({window:null,shelf:()=>saved,saveClub:()=>writes++,to
 for(const f of ['home/catalog/items.js','home/catalog/layout.js','home/adapter/host.js','bank.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx);
 const host=vm.runInContext('clubBank.homeHost()',ctx);
 let snap=host.snapshot();assert.equal(snap.coins,1500);assert.equal(snap.state.items.length,6);assert.equal(saved.house.put['pitch:1'],'locker-bench');assert.equal(saved.house.own['locker-bench'],1);assert.equal(writes,1);host.snapshot();assert.equal(writes,1);
-assert.equal(host.buy('home-chair'),true);assert.equal(host.snapshot().coins,1150);assert.equal(host.snapshot().available['home-chair'],1);
+saved.house.coins+=3150;assert.equal(host.buy('home-chair'),true);assert.equal(host.snapshot().coins,1150);assert.equal(host.snapshot().available['home-chair'],1);
 let s=host.snapshot().state;s.serial++;s.items.push({instanceId:'h7',typeId:'home-chair',x:-1.5,z:1,r:0});assert.equal(host.commit('place',s).ok,true);assert.equal(saved.house.put['home:h7'],'home-chair');assert.equal(host.snapshot().available['home-chair'],0);
 let dup=host.snapshot().state;dup.serial++;dup.items.push({instanceId:'h8',typeId:'home-chair',x:-1.5,z:2.4,r:0});assert.equal(host.commit('place',dup).ok,false);assert.equal(host.snapshot().coins,1150);
 let move=host.snapshot().state;move.items.find(x=>x.instanceId==='h7').z=2.4;move.items.find(x=>x.instanceId==='h7').r=1;assert.equal(host.commit('move',move).ok,true);let blocked=host.snapshot().state;blocked.items.find(x=>x.instanceId==='h7').x=-4;blocked.items.find(x=>x.instanceId==='h7').z=-3;assert.equal(host.commit('move',blocked).ok,false);
@@ -74,17 +74,17 @@ console.log('PASS reserved décor slots reject malformed backup and generic plac
 saved=JSON.parse(oldSave);const untouched=JSON.stringify(saved),writeBefore=writes;
 assert.equal(host.layout().zones.find(z=>z.id==='garden').zMax,9.6);
 assert.equal(host.expandGarden(),false);assert.equal(JSON.stringify(saved),untouched);assert.equal(writes,writeBefore);
-saved.house.coins=11999;assert.equal(host.expandGarden(),false);assert.equal(saved.house.coins,11999);assert.equal(writes,writeBefore);
-saved.house.coins=12800;const oldHome=JSON.stringify(saved.house.homeV1);assert.equal(host.expandGarden(),true);assert.equal(saved.house.coins,800);assert.equal(saved.house.homeGardenExpansion,true);assert.equal(JSON.stringify(saved.house.homeV1),oldHome);assert.equal(writes,writeBefore+1);
-assert.equal(host.expandGarden(),false);assert.equal(saved.house.coins,800);assert.equal(writes,writeBefore+1);
+saved.house.coins=119999;assert.equal(host.expandGarden(),false);assert.equal(saved.house.coins,119999);assert.equal(writes,writeBefore);
+saved.house.coins=125300;const oldHome=JSON.stringify(saved.house.homeV1);assert.equal(host.expandGarden(),true);assert.equal(saved.house.coins,5300);assert.equal(saved.house.homeGardenExpansion,true);assert.equal(JSON.stringify(saved.house.homeV1),oldHome);assert.equal(writes,writeBefore+1);
+assert.equal(host.expandGarden(),false);assert.equal(saved.house.coins,5300);assert.equal(writes,writeBefore+1);
 assert.equal(host.layout().zones.find(z=>z.id==='garden').zMax,13.1);
 assert(host.buy('home-flowers'));const crop=host.snapshot().state;crop.serial++;crop.items.push({instanceId:'h'+crop.serial,typeId:'home-flowers',x:-4.3,z:11.5,r:0});assert(host.commit('place',crop).ok);
 ctx.candidate=JSON.parse(JSON.stringify(saved));delete ctx.candidate.other;assert(vm.runInContext('saveSound(candidate)',ctx));delete ctx.candidate.house.homeGardenExpansion;assert.equal(vm.runInContext('saveSound(candidate)',ctx),false);
 const paid=JSON.stringify(saved);saved=JSON.parse(JSON.stringify(initial));assert.equal(host.gardenOffer().unlocked,false);assert.equal(host.layout().zones.find(z=>z.id==='garden').zMax,9.6);assert.equal(saved.house.coins,1500);
-saved=JSON.parse(paid);assert.equal(host.gardenOffer().unlocked,true);assert.equal(host.snapshot().coins,550);assert.equal(host.snapshot().state.items.find(i=>i.typeId==='home-flowers').z,11.5);
+saved=JSON.parse(paid);assert.equal(host.gardenOffer().unlocked,true);assert.equal(host.snapshot().coins,2800);assert.equal(host.snapshot().state.items.find(i=>i.typeId==='home-flowers').z,11.5);
 console.log('PASS extension: insufficient funds no-op, one atomic spend, duplicate no-op, new bounds, NC2 entitlement/placement validation, profile isolation, reload.');
 // Exact balance and real navigation/placement bounds, including the visible but unowned outer parcel.
-saved=JSON.parse(JSON.stringify(initial));saved.house.coins=12000;host.snapshot();
+saved=JSON.parse(JSON.stringify(initial));saved.house.coins=120000;host.snapshot();
 vm.runInContext(fs.readFileSync(path.join(root,'home/engine/core.js'),'utf8'),ctx);
 const bounds=vm.runInContext(`(()=>{let h=clubBank.homeHost(),C=NileHomeEngine._core;let w={layout:h.layout(),catalog:NileHomeCatalog,state:h.snapshot().state,available:{'home-flowers':1}};return [C.canOccupy(1,11,w),C.canPlace({typeId:'home-flowers',x:-4.3,z:11.5,r:0},w).ok]})()`,ctx);
 assert.equal(JSON.stringify(bounds),'[false,false]');assert(host.expandGarden());assert.equal(host.snapshot().coins,0);assert.equal(host.expandGarden(),false);

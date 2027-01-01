@@ -66,9 +66,9 @@ with sync_playwright() as pw:
         page.goto(URL,wait_until='domcontentloaded',timeout=60000)
         assert page.evaluate("clubBank.coins===0&&!clubBank.buy('home-sphynx')")
         for day in range(11):page.evaluate("(day)=>{window.__rewardDay=day;for(let i=0;i<30;i++)clubBank.answer({game:'kit',id:'pet-'+day+'-'+i,right:true,ms:2200})}",day)
-        assert page.evaluate('clubBank.coins')==33000
+        assert page.evaluate('clubBank.coins')==33000;page.evaluate('shelf().house.coins+=135000;saveClub()')
         page.evaluate(PROBE);page.locator('.pHouse').click();page.get_by_role('button',name='My Home',exact=False).click();page.locator('.nh-root').wait_for(timeout=20000);wait(page,'!!window.testHome')
-        btn(page,'Furnish').click();btn(page,'Rare Sphynx cat 15000 coins').click()
+        btn(page,'Furnish').click();btn(page,'Rare Sphynx cat 150000 coins').click()
         assert state(page)['coins']==18000
         for dest in [(-3.7,1.3),(-4.8,.9),(-3.75,2.2)]:
             tap(page,'floor',dest=dest)

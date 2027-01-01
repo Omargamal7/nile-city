@@ -1308,7 +1308,7 @@
   if(checkOtherTabClobber(grade,id)||!acquireLease(grade,id))return unavailable('Another tab is syncing. Try again shortly.');
   const ref={gen,id,grade,seq:cache.seq,baseRevision:cache.revision,mutationId:makeId()};gardenPurchase=ref;
   try{
-   const ack=await apiCall(grade,'garden-expand',{method:'POST',token,body:{profile:id,baseRevision:ref.baseRevision,mutationId:ref.mutationId}});
+   const ack=await apiCall(grade,'garden-expand',{method:'POST',token,body:{profile:id,baseRevision:ref.baseRevision,mutationId:ref.mutationId,expectedPrice:NileHomeLayout.gardenExpansionPrice}});
    if(!current())return unavailable('Account changed. Check the garden after signing in again.');
    if(ack?.ok!==true||ack.gardenExpanded!==true||!Number.isSafeInteger(ack.revision)||ack.revision<ref.baseRevision||!validEnvelope(ack.data)||!gardenOwned(ack.data))throw Error('Unexpected garden confirmation.');
    if(cache.seq!==ref.seq||cache.dirty||cache.pending||checkOtherTabClobber(grade,id)){
@@ -1319,7 +1319,7 @@
    syncState='synced';syncDetail='Garden unlocked and saved to your cloud account.';renderStatusOnly();return {ok:true,alreadyPurchased:ack.alreadyPurchased===true};
   }catch(e){
    if(current()){if(e?.status===401)handleExpiredSession(e.message);else{needsInitialPull=true;syncDetail='Checking the cloud for your garden purchase.';renderStatusOnly()}}
-   return unavailable(({GARDEN_INSUFFICIENT_FUNDS:'Not enough coins in the synced account.',GARDEN_SYNC_REQUIRED:'Sync your progress first, then try expanding again.',GARDEN_SAVE_TOO_LARGE:'The cloud save is too large. Export a backup before trying again.',GARDEN_UNAVAILABLE:'Garden expansion is temporarily unavailable for cloud accounts.'})[e?.data?.code]||'Could not confirm the purchase. Your cloud save will be checked before you try again.');
+   return unavailable(({GARDEN_PRICE_CHANGED:'Garden price changed. Reload Nile City before purchasing.',GARDEN_INSUFFICIENT_FUNDS:'Not enough coins in the synced account.',GARDEN_SYNC_REQUIRED:'Sync your progress first, then try expanding again.',GARDEN_SAVE_TOO_LARGE:'The cloud save is too large. Export a backup before trying again.',GARDEN_UNAVAILABLE:'Garden expansion is temporarily unavailable for cloud accounts.'})[e?.data?.code]||'Could not confirm the purchase. Your cloud save will be checked before you try again.');
   }finally{
    if(gardenPurchase===ref)gardenPurchase=null;releaseLease(grade,id);if(current()&&needsInitialPull)scheduleRetry(200);
   }

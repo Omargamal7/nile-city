@@ -9,9 +9,9 @@ from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[2]
 pages = {'g5': root/'midterm/build/index.html', 'g6': root/'midterm/build/g6t1/index.html'}
-NEW = {'table-football': 1500, 'framed-shirt': 500, 'winged-scarab': 1500, 'senet-game': 500,
-       'koshary-cart': 500, 'jukebox': 1500, 'microscope-bench': 500, 'dna-model': 1500,
-       'lotus-jacket': 2000, 'pharaoh-headdress': 2000, 'trail-boots': 800, 'fennec-fox': 2500}
+NEW = {'table-football': 15000, 'framed-shirt': 5000, 'winged-scarab': 15000, 'senet-game': 5000,
+       'koshary-cart': 5000, 'jukebox': 15000, 'microscope-bench': 5000, 'dna-model': 15000,
+       'lotus-jacket': 20000, 'pharaoh-headdress': 20000, 'trail-boots': 8000, 'fennec-fox': 25000}
 TAB = {'place': 'Rooms', 'wear': 'Outfits', 'animal': 'Animals'}
 SLOT = {'lotus-jacket': 'kit', 'pharaoh-headdress': 'hat', 'trail-boots': 'boots'}
 ROOM = {'pitch': 'Pitch', 'museum': 'Museum', 'cafe': 'Diner', 'clinic': 'Clinic'}
@@ -84,8 +84,8 @@ def run(browser, grade, width, height):
         o.locator('.pHouse').click()
         ok('opening the clubhouse leaves the old save alone', o.evaluate('saveCode()') == old_saves[grade])
         before = o.evaluate('JSON.stringify([clubBank.coins,clubBank.own,clubBank.put,clubBank.wear])')
-        o.evaluate("""() => {const h=shelf().house;h.coins+=1500;saveClub();houseOpen('shop');houseSetSCat('room')}""")
-        o.locator('.hTile').filter(has_text='Jukebox').get_by_role('button', name='Get · 1500').click()
+        o.evaluate("""() => {const h=shelf().house;h.coins+=15000;saveClub();houseOpen('shop');houseSetSCat('room')}""")
+        o.locator('.hTile').filter(has_text='Jukebox').get_by_role('button', name='Get · 15000').click()
         after = o.evaluate("""() => {const own={...clubBank.own};if(own.jukebox!==1)return 'not bought';delete own.jukebox
           return JSON.stringify([clubBank.coins,own,clubBank.put,clubBank.wear])}""")
         ok('buying a new item from an old save changes only coins and that item', before == after)
@@ -119,12 +119,12 @@ def run(browser, grade, width, height):
             shot('shop-'+t['kind']+'-'+i)
         press(card.get_by_role('button', name=f'Get · {price}', exact=True))
         ok(f'{i}: bought for exactly {price}', coins() == 0 and ev('clubBank.own')[i] == 1)
-        seed(10000)
+        seed(100000)
         shop(t['kind'])
         if t.get('once'):
             ok(f'{i}: owned, cannot be bought again', card.get_by_role('button', name='Get', exact=False).count() == 0)
             ev('i=>{houseBuy(i);houseBuy(i)}', i)
-            ok(f'{i}: two more tries cost nothing', coins() == 10000 and ev('clubBank.own')[i] == 1)
+            ok(f'{i}: two more tries cost nothing', coins() == 100000 and ev('clubBank.own')[i] == 1)
         if t['kind'] == 'place':
             room, spot = t['room'], 6+nr % 2
             press(card.get_by_role('button', name='Place · '+ROOM[room], exact=True))
@@ -145,7 +145,7 @@ def run(browser, grade, width, height):
             ok(f'{i}: stored, still owned', room+':11' not in ev('clubBank.put') and ev('i=>clubBank.left(i)', i) == 1)
             press(p.locator('.hPickItem').filter(has_text=t['name']))
             press(p.locator(f'[data-spot="{spot}"]'))
-            ok(f'{i}: placed again from storage', ev('clubBank.put').get(f'{room}:{spot}') == i and coins() == 10000)
+            ok(f'{i}: placed again from storage', ev('clubBank.put').get(f'{room}:{spot}') == i and coins() == 100000)
             ok(f'{i}: room fits', fits())
             placed[f'{room}:{spot}'] = i
             if nr % 2:
@@ -163,7 +163,7 @@ def run(browser, grade, width, height):
             ok(f'{i}: taken off', not ev('clubBank.wear').get(SLOT[i]) and ev('clubBank.own')[i] == 1)
             shot('wear-none', p.locator('.hOutfitStage'))
             press(tile(t).get_by_role('button', name='Wear'))
-            ok(f'{i}: put on again on the outfit page', ev('clubBank.wear')[SLOT[i]] == i and coins() == 10000 and fits())
+            ok(f'{i}: put on again on the outfit page', ev('clubBank.wear')[SLOT[i]] == i and coins() == 100000 and fits())
             # Alone on the player for the picture; then all pieces go on together below.
             shot('wear-'+i, p.locator('.hOutfitStage'))
             press(tile(t).get_by_role('button', name='Take off'))
@@ -193,8 +193,8 @@ def run(browser, grade, width, height):
             shot('garden', p.locator('.hGardenBox'))
             # Like every animal it can be bought again. That is a second fox, at the same price.
             shop('animal')
-            press(card.get_by_role('button', name='Get · 2500', exact=True))
-            ok(f'{i}: a second one costs its price once', coins() == 7500 and ev('clubBank.own')[i] == 2)
+            press(card.get_by_role('button', name='Get · 25000', exact=True))
+            ok(f'{i}: a second one costs its price once', coins() == 75000 and ev('clubBank.own')[i] == 2)
     shop('wear')
     for i in SLOT:
         press(tile(things[i]).get_by_role('button', name='Wear', exact=True))
@@ -210,7 +210,7 @@ def run(browser, grade, width, height):
     code = ev('saveCode()')
     p.reload()
     ok('the save is the same after a reload', ev('saveCode()') == code)
-    ok('pieces, outfit and coins are there after a reload', ev('clubBank.put') == placed and ev('clubBank.wear') == wear and coins() == 7500)
+    ok('pieces, outfit and coins are there after a reload', ev('clubBank.put') == placed and ev('clubBank.wear') == wear and coins() == 75000)
     enter()
     for room, short in ROOM.items():
         press(p.locator('.hRoomBtn').filter(has_text=short))

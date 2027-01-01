@@ -17,30 +17,31 @@ class GardenMockBackend(MockBackend):
         def reply(data,status=200):
             route.fulfill(status=status,headers={'Access-Control-Allow-Origin':CANONICAL,'Access-Control-Allow-Headers':'Authorization, Content-Type, Accept','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Content-Type':'application/json'},body=json.dumps(data))
         if not p:return reply({'error':'Sign in expired'},401)
-        if set(body or {})!={'profile','baseRevision','mutationId'} or body['profile']!=p['id']:return reply({'error':'Profile mismatch'},400)
+        if set(body or {})!={'profile','baseRevision','mutationId','expectedPrice'} or body['profile']!=p['id']:return reply({'error':'Profile mismatch'},400)
+        if body['expectedPrice']!=120000:return reply({'error':'Price changed','code':'GARDEN_PRICE_CHANGED'},409)
         rec=self.saves.get((grade,p['id']))
         if not rec:return reply({'error':'Sync required','code':'GARDEN_SYNC_REQUIRED'},409)
         prev=rec.get('purchaseRevision')
         if body['baseRevision']!=rec['revision'] and body['mutationId']!=rec.get('purchaseId'):return reply({'error':'Conflict','revision':rec['revision'],'updatedAt':rec['updatedAt']},409)
         if prev:return reply({'ok':True,'revision':rec['revision'],'data':rec['data'],'updatedAt':rec['updatedAt'],'gardenExpanded':True,'charged':0,'alreadyPurchased':True,'purchaseRevision':prev})
         h=rec['data']['all']['house']
-        if h['coins']<12000:return reply({'error':'Insufficient','code':'GARDEN_INSUFFICIENT_FUNDS'},409)
-        h['coins']-=12000;h['homeGardenExpansion']=True;rec['revision']+=1;rec['purchaseRevision']=rec['revision'];rec['purchaseId']=body['mutationId'];rec['updatedAt']=int(time.time())
+        if h['coins']<120000:return reply({'error':'Insufficient','code':'GARDEN_INSUFFICIENT_FUNDS'},409)
+        h['coins']-=120000;h['homeGardenExpansion']=True;rec['revision']+=1;rec['purchaseRevision']=rec['revision'];rec['purchaseId']=body['mutationId'];rec['updatedAt']=int(time.time())
         if getattr(self,'lose_garden_ack',False): self.lose_garden_ack=False;return route.abort('connectionreset')
-        return reply({'ok':True,'revision':rec['revision'],'data':rec['data'],'updatedAt':rec['updatedAt'],'gardenExpanded':True,'charged':12000,'alreadyPurchased':False,'purchaseRevision':rec['revision']})
+        return reply({'ok':True,'revision':rec['revision'],'data':rec['data'],'updatedAt':rec['updatedAt'],'gardenExpanded':True,'charged':120000,'alreadyPurchased':False,'purchaseRevision':rec['revision']})
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
  for grade,lost in [(5,False),(6,False),(5,True),(6,True)]:
   backend=GardenMockBackend();leaks=[];profile=backend.by_id[f'child-{grade}'];token,exp=backend.make_token(profile);pid=profile['id'];key=(grade,pid)
-  backend.saves[key]={'revision':1,'data':{'version':1,'core':None,'all':{'house':{'coins':12000}}},'updatedAt':int(time.time()),'mutations':{}}
+  backend.saves[key]={'revision':1,'data':{'version':1,'core':None,'all':{'house':{'coins':120000}}},'updatedAt':int(time.time()),'mutations':{}}
   html=[re.sub(r'data:image/[^;]+;base64,[A-Za-z0-9+/=]{1000,}', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+qX2cAAAAASUVORK5CYII=',(Path(os.environ[f'NILE_HOME_G{g}_HTML']) if f'NILE_HOME_G{g}_HTML' in os.environ else BUILD_SITE/('index.html' if g==5 else 'g6t1/index.html')).read_text()).encode() for g in (5,6)]
   ctx=b.new_context(viewport={'width':360 if grade==5 else 962,'height':640 if grade==5 else 601},has_touch=True,service_workers='block')
   route_app(ctx,backend,html[0],leaks,html[1]);session={'token':token,'expires':exp,'profile':backend.public(profile)};k='nileAccount.v1.session'+('.g6' if grade==6 else '')
   ctx.add_init_script(script=f"if(!sessionStorage.getItem({json.dumps(k)}))sessionStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(session))});")
   q=ctx.new_page();errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.goto(CANONICAL+('/g6t1/' if grade==6 else '/'),wait_until='domcontentloaded');wait_for(q,"NileAccount.isSignedIn()&&NileAccount.getState().state==='synced'",45000)
-  assert q.evaluate('clubBank.coins')==12000;assert q.evaluate('clubBank.homeHost().expandGarden()') is False
+  assert q.evaluate('clubBank.coins')==120000;assert q.evaluate('clubBank.homeHost().expandGarden()') is False
   q.evaluate('NileAccount.syncNow()');wait_for(q,"NileAccount.getState().state==='synced'",45000)
-  ctx.set_offline(True);r=q.evaluate('NileAccount.expandGarden()');assert not r['ok'] and q.evaluate('clubBank.coins')==12000;ctx.set_offline(False)
+  ctx.set_offline(True);r=q.evaluate('NileAccount.expandGarden()');assert not r['ok'] and q.evaluate('clubBank.coins')==120000;ctx.set_offline(False)
   wait_for(q,"NileAccount.getState().state==='synced'",45000)
   backend.lose_garden_ack=lost
   r=q.evaluate('NileAccount.expandGarden()');print(grade,'purchase',r,q.evaluate('NileAccount.getState()'),flush=True);
