@@ -125,6 +125,7 @@
   if (!isObj(env) || env.version !== 1) return false
   if (env.core !== null && env.core !== undefined && !validCore(env.core)) return false
   if (!isObj(env.all)) return false
+  if (env.all.house?.zooRewardTotal!==undefined&&(!Number.isSafeInteger(env.all.house.zooRewardTotal)||env.all.house.zooRewardTotal<0))return false
   if (env.all.house?.blockGardenLevel!==undefined&&(!Number.isInteger(env.all.house.blockGardenLevel)||env.all.house.blockGardenLevel<0||env.all.house.blockGardenLevel>3))return false
   if (env.all.house?.studyCredits !== undefined && !validStudyReceipt(env.all.house.studyCredits)) return false
   if (!validMidBox(env.all.mid)) return false
@@ -492,7 +493,7 @@
   const base = apiBase(grade)
   if (!base) throw Object.assign(Error('Choose Grade 5 or Grade 6.'), { status: 400, local: true })
   const isLogout = route === 'logout'
-  const isProtected = isLogout || route === 'me' || route === 'events' || route === 'blockgarden-expand' || route === 'garden-expand' || route === 'rear-expand' || route === 'left-expand' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate' || route==='exam/answer' || route.startsWith('exam/enrollment?')
+  const isProtected = isLogout || route === 'me' || route === 'events' || route.startsWith('zoo/') || route === 'blockgarden-expand' || route === 'garden-expand' || route === 'rear-expand' || route === 'left-expand' || route === 'save' || route.startsWith('save?') || route.startsWith('rewards?') || route==='rewards/validate' || route==='exam/answer' || route.startsWith('exam/enrollment?')
   const headers = { Accept: 'application/json' }
   if (isProtected || token) {
    if (!validToken(token)) throw Object.assign(Error('Sign in again to continue.'), { status: 401, local: true })
@@ -1299,8 +1300,9 @@
  const expansionKeys=['homeGardenExpansion','homeRearExpansion','homeLeftExpansion'];
  const ownedExpansion=(env,area)=>env?.all?.house?.[area==='rear'?'homeRearExpansion':'homeLeftExpansion']===true;
  const blockGardenLevel=env=>env?.all?.house?.blockGardenLevel??0;
- const expansionSame=(a,b)=>blockGardenLevel(a)===blockGardenLevel(b)&&expansionKeys.every(key=>(a?.all?.house?.[key]===true)===(b?.all?.house?.[key]===true));
- const losesExpansion=(a,b)=>blockGardenLevel(a)>blockGardenLevel(b)||expansionKeys.some(key=>a?.all?.house?.[key]===true&&b?.all?.house?.[key]!==true);
+ const zooRewardTotal=env=>env?.all?.house?.zooRewardTotal??0;
+ const expansionSame=(a,b)=>zooRewardTotal(a)===zooRewardTotal(b)&&blockGardenLevel(a)===blockGardenLevel(b)&&expansionKeys.every(key=>(a?.all?.house?.[key]===true)===(b?.all?.house?.[key]===true));
+ const losesExpansion=(a,b)=>zooRewardTotal(a)>zooRewardTotal(b)||blockGardenLevel(a)>blockGardenLevel(b)||expansionKeys.some(key=>a?.all?.house?.[key]===true&&b?.all?.house?.[key]!==true);
  const gardenOwned=env=>env?.all?.house?.homeGardenExpansion===true;
  async function expandGarden(){
   const unavailable=message=>({ok:false,message});
@@ -1363,6 +1365,54 @@
   }
  }
  const expandBlockGarden=level=>expandHouse('blockgarden',level);
+ // Zoo outcomes are server-only. Reuse the account's existing save lease
+ // around each action, including auto-claim at level 10 and early collect.
+ async function zooRequest(action,payload={}){
+  const fail=message=>({ok:false,message});
+  if(!['status','start','open','collect'].includes(action))return fail('Unknown Zoo action.');
+  if(!active||!cache||!hasValidBearer()||navigator.onLine===false)return fail('Connect and sign in to play your daily Zoo runs.');
+  const gen=accountGen,{grade,profile,token}=active,id=profile.id;
+  const current=()=>gen===accountGen&&active?.profile.id===id&&active.grade===grade&&active.token===token&&!authExpired;
+  if(action==='status'){
+   try{
+    const data=await apiCall(grade,'zoo/status?profile='+encodeURIComponent(id),{token});
+    if(!current())return fail('Account changed.');
+    // Another device may have banked a checkpoint (even a zero-coin badge).
+    // Refresh the accepted wallet before the next action; dirty reconciliation
+    // still uses the existing conflict/journal path, never silently overwrites.
+    if(Number.isSafeInteger(data?.walletRevision)&&data.walletRevision>cache.revision){
+     needsInitialPull=true;
+     if(syncState!=='syncing'&&!gardenPurchase)await flushAll(gen,{manual:true});
+    }
+    if(!current())return fail('Account changed.');
+    return {ok:true,round:data}
+   }
+   catch(e){if(current()&&e?.status===401)handleExpiredSession(e.message);return fail(e.message||'Zoo is unavailable right now.')}
+  }
+  if(gardenPurchase||inflightSave||cache.conflict||tabConflictRemote||localWriteFailed||authExpired||syncState==='tab-conflict')return fail('Finish syncing your progress, then try again.');
+  await flushAll(gen,{manual:true});
+  if(!current()||!cache||cache.pending||cache.dirty||cache.conflict||needsInitialPull||inflightSave||gardenPurchase||localWriteFailed||syncState!=='synced')return fail('Sync your account before playing Zoo.');
+  if(checkOtherTabClobber(grade,id)||!acquireLease(grade,id))return fail('Another tab is syncing. Try again shortly.');
+  const ref={gen,id,grade,seq:cache.seq,baseRevision:cache.revision};gardenPurchase=ref;
+  try{
+   const body={profile:id,day:payload.day,run:payload.run,...(action==='start'?{}:{version:payload.version,baseRevision:ref.baseRevision}),...(action==='open'?{door:payload.door}:{})};
+   const ack=await apiCall(grade,'zoo/'+action,{method:'POST',token,body});
+   if(!current())return fail('Account changed. Check Zoo after signing in again.');
+   if(!ack||ack.available!==true)throw Error('Unexpected Zoo response.');
+   const {data,revision,updatedAt,credited,...round}=ack;
+   if(data!==undefined){
+    if(!Number.isSafeInteger(revision)||revision<ref.baseRevision||!validEnvelope(data)||zooRewardTotal(data)!==round.total||zooRewardTotal(data)<zooRewardTotal(cache.envelope))throw Error('Unexpected Zoo reward confirmation.');
+    if(cache.seq!==ref.seq||cache.dirty||cache.pending||checkOtherTabClobber(grade,id)){needsInitialPull=true;return fail('Zoo reward was confirmed. Reconcile your newer cloud save before continuing.')}
+    applyEnvelope(data,{render:false});cache.envelope=clone(data);cache.revision=revision;cache.highestServerRev=Math.max(cache.highestServerRev||0,revision);cache.updatedAt=updatedAt;cache.pending=null;cache.dirty=false;cache.seq++;
+    if(!writeCacheRaw(grade,id,cache)){localWriteFailed=true;needsInitialPull=true;return fail('Zoo reward saved in the cloud. Reconnect to load it safely.')}
+    syncState='synced';syncDetail='Zoo rewards collected and saved.';renderStatusOnly();
+   }
+   return {ok:true,round};
+  }catch(e){
+   if(current()){if(e?.status===401)handleExpiredSession(e.message);else{needsInitialPull=true;syncDetail='Checking your cloud Zoo progress.';renderStatusOnly()}}
+   return fail(e?.data?.code==='ZOO_DAY_CHANGED'?'A new Cairo day has started. Refresh Zoo.':e?.data?.code==='ZOO_ROUND_CHANGED'?'The Zoo changed in another tab. Refresh to continue.':e?.data?.code==='ZOO_SAVE_CONFLICT'?'Sync your coins and refresh Zoo before continuing.':'Could not confirm Zoo progress. Refresh safely before retrying.');
+  }finally{if(gardenPurchase===ref)gardenPurchase=null;releaseLease(grade,id);if(current()&&needsInitialPull)scheduleRetry(200)}
+ }
  async function flushAll(gen = accountGen, opts = {}) {
   if (gen !== accountGen || !active || authExpired || gardenPurchase) return
   refreshExamEnrollment(!!opts.manual);flushExamProof()
@@ -1525,9 +1575,11 @@
    writeTabJournal(snapProfile.grade, snapProfile.id, snapshotCurrentEnvelope())
    return
   }
-  // Safe hydration of newer/matching cloud snapshot.
+  // Safe hydration of newer/matching cloud snapshot. A lost Zoo ACK can
+  // reconcile coins while the current Light Games view remains open, rather than
+  // unexpectedly taking the child out of the game. No dirty path reaches here.
   try {
-   applyEnvelope(remote.data, { render: true })
+   applyEnvelope(remote.data, { render: !document.getElementById('hLightGamesMount') })
    cache.envelope = makeEnvelope(remote.data.core, remote.data.all)
    cache.revision = remote.revision
    cache.updatedAt = Number.isInteger(remote.updatedAt) ? remote.updatedAt : null
@@ -2115,6 +2167,7 @@
    if (ver === '2' && (typeof saveSound === 'function' ? !saveSound(all) : !isObj(all))) throw Error('This backup is damaged.')
    const env = makeEnvelope(core == null ? (isLite() ? cache.envelope.core : blankCore()) : core, ver === '2' ? all : {})
    if (!validEnvelope(env)) throw Error('This backup is damaged.')
+   if(zooRewardTotal(env)>0)throw Error('Collected Zoo rewards belong to the original account. Use that account’s NC3 backup.')
    if((env.all.house?.blockGardenLevel??0)>0)throw Error('Paid block Garden belongs to its original account. Use that account’s NC3 backup.')
    if(env.all.house?.studyCredits!==undefined)throw Error('Study Hub coins belong to their original cloud account. Use that account’s NC3 backup.')
    return { kind: 'NC' + ver, sourceLabel: `Guest Player ${slot} backup`, env }
@@ -2844,7 +2897,7 @@
    const btn = el('button', { type: 'button', className: 'na-btn', textContent: `Preview Player ${p + 1}` })
    btn.addEventListener('click', () => {
     const env = makeEnvelope(slot.core == null ? (isLite() ? cache.envelope.core : blankCore()) : slot.core, slot.all)
-    if (!validEnvelope(env)||env.all.house?.studyCredits!==undefined||(env.all.house?.blockGardenLevel??0)>0) { setMsg(`Guest Player ${p + 1} data could not be verified or contains account-bound Study Hub coins.`, 'err'); return }
+    if (!validEnvelope(env)||env.all.house?.studyCredits!==undefined||(env.all.house?.blockGardenLevel??0)>0||zooRewardTotal(env)>0) { setMsg(`Guest Player ${p + 1} data could not be verified or contains account-bound Study Hub coins.`, 'err'); return }
     const cancel = el('button', { type: 'button', className: 'na-btn', autofocus: true, textContent: 'Cancel' })
     const yes = el('button', { type: 'button', className: 'na-btn na-btn-warn', textContent: `Yes, copy into ${active.profile.name}` })
     cancel.addEventListener('click', () => confirmBox.replaceChildren())
@@ -3157,7 +3210,7 @@
   examProofStatus,
   noteExamProofProblem,
   recordExamChoice,
-  expandGarden,expandHouse,expandBlockGarden,
+  expandGarden,expandHouse,expandBlockGarden,zooRequest,
   syncNow: () => flushAll(accountGen, { manual: true }),
   signOut: signOutToGuest,
   deriveCredential,

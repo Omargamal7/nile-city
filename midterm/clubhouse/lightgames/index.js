@@ -83,8 +83,8 @@
   <div class="lg-actions">${btn('Undo','undo',B.history.length?'':'disabled')} ${btn('Restart','restart')} ${won?btn(B.level===BLOCKS.length-1?'Play again':'Next puzzle →','next','class="lg-primary"'):''}</div>`
  }
  function menuHTML(){
-  return `${title('Light Games','TAKE A BREATHER')}<p class="lg-sub">Two little puzzles for a relaxed break. No clock, no coins at stake.</p>
-  <div class="lg-menu">${btn('<span class="lg-icon lg-water-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>Water Sort</strong><small>Pour, match, relax</small><em>'+W.cleared.size+' / 4 puzzles cleared</em></span>','water','class="lg-card"')} ${btn('<span class="lg-icon lg-block-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Block Fit</strong><small>Turn pieces, fill the board</small><em>'+B.cleared.size+' / 4 puzzles cleared</em></span>','block','class="lg-card"')}</div><p class="lg-note">Play as often as you like. These games do not spend or award coins. Your puzzles stay open until this page is reloaded.</p>`
+  return `${title('Light Games','TAKE A BREATHER')}<p class="lg-sub">Puzzles and a free daily Zoo adventure for a relaxed break. No clock, no coins at stake.</p>
+  <div class="lg-menu">${btn('<span class="lg-icon lg-water-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>Water Sort</strong><small>Pour, match, relax</small><em>'+W.cleared.size+' / 4 puzzles cleared</em></span>','water','class="lg-card"')} ${btn('<span class="lg-icon lg-block-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>Block Fit</strong><small>Turn pieces, fill the board</small><em>'+B.cleared.size+' / 4 puzzles cleared</em></span>','block','class="lg-card"')} ${typeof NileZoo!=='undefined'?btn('<span class="lg-icon" aria-hidden="true">🦒</span><span><strong>Zoo Surprise</strong><small>Two free daily adventures · collect or continue</small></span>','zoo','class="lg-card"'):''}</div><p class="lg-note">Water Sort and Block Fit can be played as often as you like, without spending or earning coins. Your puzzles stay open until this page is reloaded.</p>`
  }
  function mount(root,{onBack}){
   dispose()
@@ -100,6 +100,7 @@
    const b=e.target.closest('button[data-action]');if(!b||!root.contains(b)||busy||b.disabled)return
    const a=b.dataset.action
    if(a==='back'){if(active==='menu')onBack();else{active='menu';draw();root.querySelector('.lg-card')?.focus()}return}
+   if(a==='zoo'&&typeof NileZoo!=='undefined'){active='zoo';NileZoo.mount(root,{onBack:()=>{NileZoo.dispose();active='menu';draw()}});return}
    if(a==='water'||a==='block'){active=a;draw();root.querySelector('.lg-back')?.focus();return}
    let msg='',focus=null
    if(active==='water'){
@@ -155,6 +156,6 @@
   root.addEventListener('click',action);draw()
   mounted=()=>{alive=false;clearTimeout(timer);root.removeEventListener('click',action);root.replaceChildren()}
  }
- function dispose(){if(mounted){mounted();mounted=null}}
+ function dispose(){if(typeof NileZoo!=='undefined')NileZoo.dispose();if(mounted){mounted();mounted=null}}
  window.NileLightGames=Object.freeze({mount,dispose,_core:Object.freeze({waterBoards:()=>WATERS.map(copy),blockRows:()=>BLOCKS.map(rows=>rows.slice()),waterWon,pour,norm,rotate,shape,pieces,fit})})
 })()

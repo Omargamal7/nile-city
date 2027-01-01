@@ -52,7 +52,7 @@ with sync_playwright() as pw:
      if motion=='no-preference':page.wait_for_timeout(485)
    assert 'Every color has a home' in page.locator('.lg-status').inner_text(),(g,level,page.locator('.lg-status').inner_text())
    if level<3:tap(page,'next')
-  tap(page,'back');assert '4 / 4 puzzles cleared' in page.locator('.lg-card').first.inner_text();tap(page,'block')
+  tap(page,'back');assert '4 / 4 puzzles cleared' in page.locator('.lg-card[data-action="water"]').inner_text();tap(page,'block')
   for level in range(4):
    dims(page)
    rows=page.evaluate(f'NileLightGames._core.blockRows()[{level}]')
@@ -75,14 +75,15 @@ with sync_playwright() as pw:
    assert 'Every square is filled' in page.locator('.lg-status').inner_text(),(g,level)
    if level<3:tap(page,'next')
   # Leaving the game and returning retains the current session only.
-  tap(page,'back');assert '4 / 4 puzzles cleared' in page.locator('.lg-card').last.inner_text()
+  tap(page,'back');assert '4 / 4 puzzles cleared' in page.locator('.lg-card[data-action="block"]').inner_text()
   tap(page,'back')
   for name in ['Pitch','Museum','Diner','Clinic']:
    page.get_by_role('button',name=name,exact=False).last.tap()
    assert page.locator('.hRoomRow').count()==0
    page.evaluate("houseOpen('home')")
   page.get_by_role('button',name='Light Games',exact=False).tap()
-  assert page.locator('.lg-card').count()==2
+  assert page.locator('.lg-card').count()==3
+  assert {card.get_attribute('data-action') for card in page.locator('.lg-card').all()}=={'water','block','zoo'}
   assert page.evaluate('clubBank.homeHost().snapshot()')==before
   assert page.evaluate('clubBank.coins')==balance and not errors,errors
   print('PASS',g,(w,h),'offline,',motion,'all 8 exact native-touch solutions, invalid placement, undo, exit, legacy rooms, no balance/save writes',flush=True)

@@ -1,0 +1,21 @@
+.zoo-shell{margin:0 auto;max-width:760px;padding:12px;color:#183934;background:#f4ffe4;border:2px solid #274d43;border-radius:18px;box-shadow:0 4px #274d43}
+.zoo-top,.zoo-actions,.zoo-meter{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.zoo-shell button{font:inherit;font-weight:800;color:#173b32;background:#fff;font-size:16px;padding:9px 14px;border:2px solid #275648;border-radius:13px;min-height:44px;cursor:pointer}
+.zoo-shell button:focus-visible{outline:3px solid #bb630c;outline-offset:2px}.zoo-shell button:disabled{opacity:.65;cursor:default}
+.zoo-shell .zoo-primary{background:#ffd36b;color:#28361a}
+.zoo-hero{margin:12px 0;padding:12px;border-radius:16px;background:linear-gradient(#bceef1,#dbf7b6);text-align:center;border:2px solid #588a6d}
+.zoo-hero h2{margin:6px 0;color:#144c37;font-size:clamp(24px,5vw,36px)}.zoo-hero p{margin:7px 0;font-size:15px;line-height:1.4}
+.zoo-sky{font-size:clamp(24px,6vw,46px);letter-spacing:4px}
+.zoo-meter,.zoo-pending{background:#fff7cf;padding:10px;border-radius:12px;color:#264f3f;border:1px solid #90ad75;margin:8px 0;font-weight:700}
+.zoo-pending div{margin-top:6px}
+.zoo-doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+.zoo-doors button{padding:6px 1px;background:#d8f2bd;display:grid;gap:7px;place-items:center;min-width:0;min-height:100px;font-size:12px}
+.zoo-door{position:relative;display:block;width:min(44px,84%);height:74px;border:3px solid #5e4730;border-radius:23px 23px 4px 4px;background:linear-gradient(90deg,#9d693f,#dfb16a,#aa7544);box-shadow:inset 0 0 0 3px #a77947}
+.zoo-door:after{content:'';position:absolute;width:8px;height:8px;border:1px solid #583d10;right:5px;top:43%;border-radius:50%;background:#ffe489}
+.zoo-result,.zoo-banked,.zoo-rest,.zoo-preview{padding:11px;border-radius:12px;background:#e0e9ff;border:1px solid #6787ac;font-size:15px}
+.zoo-gallery{background:#edf5e2;border-radius:12px;padding:9px;margin:12px 0}.zoo-gallery h3{margin:3px 0 10px}.zoo-gallery div{display:flex;flex-wrap:wrap;gap:6px}
+.zoo-chip{display:inline-block;padding:5px 7px;border-radius:9px;border:1px solid #76a380;background:#fff;font-size:12px;color:#173b32;line-height:1.5}.zoo-locked{background:#e4e8dc;color:#526657}
+.zoo-note{font-size:14px;min-height:1.1em;color:#203d50}.zoo-actions button{flex:1 1 140px}
+@media(max-width:480px){.zoo-doors{gap:5px}.zoo-doors button{min-height:96px}.zoo-door{height:64px}.zoo-shell{padding:8px}.zoo-hero{padding:7px}.zoo-hero p{font-size:14px}}
+
+.zoo-safe{background:#d5f5dc;color:#153d2b;border:2px solid #49825a;border-radius:12px;padding:10px;margin:8px 0}.zoo-safe div{margin:6px 0}.zoo-safe small{font-weight:700}
