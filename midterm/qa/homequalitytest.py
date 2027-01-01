@@ -84,7 +84,7 @@ with sync_playwright() as pw:
         print(f'PASS {w}x{h} camera, avatar portrait/restore and four cutaway quadrants: {r["calls"]} calls / {r["triangles"]} triangles',flush=True)
     page.get_by_role('button',name='Furnish',exact=True).click()
     assert page.locator('.nh-thumbnail').count()==35
-    assert page.get_by_role('button',name='Armchair 350 coins').count()==1
+    assert page.get_by_role('button',name='Armchair 3500 coins').count()==1
     shot(page,'catalog')
     assert not errors,errors
     print('PASS all 35 local illustrated shop cards; no page errors',flush=True)

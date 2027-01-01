@@ -52,14 +52,14 @@ def run(browser, width, height):
     ev("""() => {
       clubBank.answer({game:'kit',id:'room-test',right:true,ms:3000})
       clubBank.set('garden:2,2,0','grass')
-      shelf().house.coins=40000
+      shelf().house.coins=400000
       examHome() // initialise the exam defaults that the full restore also opens
       saveClub()
     }""")
     p.reload()
     p.locator('.pHouse').tap()
     tap('Shop')
-    coins = 40000
+    coins = 400000
     for category in ('Blocks', 'Plants', 'Animals', 'Outfits'):
         tap(category)
         tile = p.locator('.hTile').first

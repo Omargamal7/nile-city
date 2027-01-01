@@ -77,12 +77,13 @@ with sync_playwright() as pw:
  # Full game: the catalog contains the actual locker bench, and its saved placement travels in NC2.
  ev("""() => { for(let i=0;clubBank.coins<500 && i<20;i++) clubBank.answer({game:'kit',id:'bench-test-'+i,right:true,ms:2000}) }""")
  assert coins()>=500,'bench test earnings'
+ ev('shelf().house.coins+=4500;saveClub()')
  beforeBench=coins();ev('home()');p.click('.pHouse')
  p.get_by_role('button',name='Shop',exact=True).click()
  p.get_by_role('button',name='Rooms',exact=True).click()
  bench=p.locator('.hTile').filter(has_text='Locker bench')
- bench.get_by_role('button',name='Get · 500',exact=True).click()
- assert coins()==beforeBench-500 and ev("clubBank.own['locker-bench']")==1
+ bench.get_by_role('button',name='Get · 5000',exact=True).click()
+ assert coins()==beforeBench-5000 and ev("clubBank.own['locker-bench']")==1
  p.get_by_role('button',name='House',exact=True).click()
  p.locator('.hRoomRow .hRoomBtn').filter(has_text='Pitch').click()
  p.get_by_role('button',name='Bench, empty',exact=True).click()

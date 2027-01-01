@@ -1216,7 +1216,7 @@ def main():
         backend.events.clear()
         backend.reject_event_ids = {'ev-bad-iso-01'}
         hook_res = pmb.evaluate("""() => {
-            shelf().house.coins = Math.max(shelf().house.coins || 0, 100);
+            shelf().house.coins = Math.max(shelf().house.coins || 0, 1000);
             const item = (typeof clubThings !== 'undefined' ? clubThings : []).find(t => t.price > 0 && t.price <= clubBank.coins && !(t.once && shelf().house.own?.[t.id]));
             const bought = item ? clubBank.buy(item.id) : false;
             const ms = clubBank.missions();

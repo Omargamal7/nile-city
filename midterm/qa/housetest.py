@@ -101,6 +101,8 @@ with sync_playwright() as pw:
         store.house.day.date = '2020-01-01';
         for (let i = 1; i <= 30; i++) clubBank.answer({ game: 'penalty-shootout', id: 'd2q' + i, right: true, ms: 2000 });
         const coinsDay2 = clubBank.coins;
+        // Synthetic pre-existing wallet for expensive purchases, after verifying rewards.
+        store.house.coins += 28000;
         const buyGrass = clubBank.buy('grass');
         const buyLotus = clubBank.buy('lotus');
         const buyDuck = clubBank.buy('duck');
@@ -171,7 +173,7 @@ with sync_playwright() as pw:
     page.get_by_role('button', name='Shop', exact=True).click()
     page.get_by_role('button', name='Rooms', exact=True).click()
     bench = page.locator('.hTile').filter(has_text='Locker bench')
-    if bench.count() != 1 or bench.locator('.hPic svg').count() != 1 or not bench.get_by_text('500 more coins', exact=True).is_visible():
+    if bench.count() != 1 or bench.locator('.hPic svg').count() != 1 or not bench.get_by_text('5000 more coins', exact=True).is_visible():
       note(size_name, 'fresh bench is missing its art / insufficient coins message')
     if page.evaluate("() => clubBank.buy('locker-bench') || clubBank.coins !== 0 || !!clubBank.own['locker-bench']"):
       note(size_name, 'fresh player can buy bench with no coins')
@@ -189,8 +191,9 @@ with sync_playwright() as pw:
     # Preserve the historical 120-coin save; earn the difference through the real bank.
     page.evaluate("for(let i=0;i<4;i++)clubBank.answer({game:'kit',id:'price-bench-fixture-'+i,right:true,ms:3000})")
     assert snapshot()['coins']==520
+    page.evaluate('shelf().house.coins+=4500;saveClub()')
     page.evaluate("houseOpen('shop')")
-    bench.get_by_role('button', name='Get · 500', exact=True).click()
+    bench.get_by_role('button', name='Get · 5000', exact=True).click()
     after_buy = {**legacy, 'coins': 20, 'own': {**legacy['own'], 'locker-bench':1}}
     if snapshot() != after_buy or not bench.get_by_text('Owned', exact=True).is_visible():
       note(size_name, 'bench purchase failed, deducted wrong coins, or changed existing progress')

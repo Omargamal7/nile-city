@@ -59,7 +59,7 @@ with sync_playwright() as pw:
         page.goto(URL,wait_until='domcontentloaded',timeout=60000)
         # Award via the actual bank's public lesson/game answer boundary; no mock currency.
         page.evaluate("for(let i=0;i<12;i++)clubBank.answer({game:'kit',id:'home-test-'+i,right:true,ms:2200})")
-        coins=page.evaluate('clubBank.coins');assert coins>=350,coins
+        page.evaluate('shelf().house.coins+=3500;saveClub()');coins=page.evaluate('clubBank.coins');assert coins>=3500,coins
         open_home(page);check_buttons(page);assert len(snapshot(page)['state']['items'])==6
         joystick(page)
         page.get_by_role('button',name='↷',exact=True).click()
@@ -71,8 +71,8 @@ with sync_playwright() as pw:
         # have a legal position after completing/releasing the action.
         page.wait_for_timeout(1500)
         page.get_by_role('button',name='Furnish',exact=True).click()
-        page.get_by_role('button',name='Armchair 350 coins',exact=True).click()
-        assert snapshot(page)['coins']==coins-350
+        page.get_by_role('button',name='Armchair 3500 coins',exact=True).click()
+        assert snapshot(page)['coins']==coins-3500
         # Catalog is hidden during placement so the whole room remains usable.
         assert page.locator('.nh-panel').is_hidden()
         for dest in [(-4,1.5),(-3,2.5),(3,1.5),(4,4.4)]:
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
             if page.get_by_role('button',name='Place',exact=True).is_enabled():break
         page.get_by_role('button',name='Place',exact=True).click()
         result=snapshot(page); chair=next(x for x in result['state']['items'] if x['typeId']=='home-chair')
-        assert result['coins']==coins-350
+        assert result['coins']==coins-3500
         page.get_by_role('button',name='Furnish',exact=True).click()
         tap(page,'item',chair['instanceId'])
         page.get_by_role('button',name='Rotate',exact=True).click()
@@ -90,14 +90,14 @@ with sync_playwright() as pw:
         tap(page,'item',chair['instanceId'])
         page.get_by_role('button',name='Store',exact=True).click()
         assert snapshot(page)['available']['home-chair']==1
-        assert snapshot(page)['coins']==coins-350
+        assert snapshot(page)['coins']==coins-3500
         if page.locator('.nh-panel').is_hidden():page.get_by_role('button',name='Furnish',exact=True).click()
         page.get_by_role('button',name='Armchair 1 ready to place',exact=True).click()
         for dest in [(-3,2.5),(-4,1.5),(3,1.5),(4,4.4)]:
             tap(page,'floor',dest=dest)
             if page.get_by_role('button',name='Place',exact=True).is_enabled():break
         page.get_by_role('button',name='Place',exact=True).click()
-        assert snapshot(page)['coins']==coins-350 and len(snapshot(page)['state']['items'])==7
+        assert snapshot(page)['coins']==coins-3500 and len(snapshot(page)['state']['items'])==7
         page.get_by_role('button',name='Avatar',exact=True).click()
         page.get_by_role('button',name='Shirt · next',exact=True).click()
         page.get_by_role('button',name='Explore',exact=True).click()
