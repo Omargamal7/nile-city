@@ -53,7 +53,7 @@
   return `<section class="house hHome">${header('home')}
    <div class="hHeroWrap">${houseClubhouseScene({wear,style:design(),readyCount:ready.length,gardenCount:countGarden(),roomCounts})}</div>
    ${myHomeEntry()}
-   ${typeof NileLightGames!=='undefined'?'<button type="button" class="hCardBtn hMyHomeEntry" data-go="lightgames"><strong>🧩 Light Games</strong><span>Water Sort and Block Fit · no timer, no coins at stake</span></button>':''}
+   ${typeof NileLightGames!=='undefined'?'<button type="button" class="hCardBtn hMyHomeEntry" data-go="lightgames"><strong>🧩 Light Games</strong><span>Water Sort, Block Fit and Zoo Surprise · no entry cost</span></button>':''}
    <div class="hRoomRow">
     ${Object.entries(ROOM_INFO).map(([id,r])=>`<button type="button" class="hRoomBtn" style="--rc:${r.color}" onclick="houseOpen('${id}')"><strong>${r.short}</strong><span>${roomCounts[id]} / 12</span></button>`).join('')}
    </div>
